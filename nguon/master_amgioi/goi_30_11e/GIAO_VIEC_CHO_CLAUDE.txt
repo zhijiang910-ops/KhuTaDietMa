@@ -1,0 +1,27 @@
+# BÀN GIAO NÂNG CẤP ĐOẠN HỒN CỐC: Q 3 ĐƯỜNG NỨT ĐẤT MÀU MÁU (2 TẦNG), F 2 CÁNH TAY QUỶ CHAU CHUỐT, BUFF V KHIÊN HUYẾT VỤ ĐẦU LÂU XÍCH SẮT & 2 ICON MỚI
+
+Đọc kỹ `CLAUDE.md` trước khi sửa `game/index.html`. Bản cập nhật này tổng hợp đầy đủ 4 yêu cầu chốt của chủ game (**0 LƯỢT PIXELLAB**, gắn `?v=2911dhblood` chống cache):
+
+## 1. CẬP NHẬT 2 ICON HUD MỚI (`256×256` chuẩn Master viền đồng mảnh, `crop 8%` mép ngoài, `imageSmoothingEnabled = false`)
+- `assets/ui/doanhon/icon_dh_q.png?v=2911dhblood`: 3 đường huyết khí đỏ-trắng hình quạt.
+- `assets/ui/doanhon/icon_dh_f.png?v=2911dhblood`: Cánh tay giáp sắt quấn xích máu + bùa vàng cầm Trọng Đao Huyết Ma.
+
+## 2. CHIÊU Q (`Huyết Địa Tam Trảm` — 3 ĐƯỜNG NỨT ĐẤT MÀU MÁU HÌNH QUẠT + TẦNG 2 TỤ BỔ, CD `7,0s`, `16 NL`)
+- **Tầng 1 — Bấm Q lần 1 (`Q1` · 3 Đường Nứt Đất Màu Máu Hình Quạt)**:
+  * Bổ mạnh xuống trước chân nhân vật, vẽ **`assets/vfx/vfx_dh_q_tri_fissure.png?v=2911dhblood`** (`460×424` — 3 đường nứt đá đen phun mạch máu đỏ rực & bùng huyết hỏa ở 3 đầu, vẽ ở **Ground Decal Layer `drawDecals`** dưới chân quái/người chơi!).
+  * Kích thước & vị trí: `w = 310, h = 285` (lật ngang theo `dir`, đặt gốc hố nứt bên trái tại `P.x + dir * 20, P.y - 6`), bung nhanh từ `scale: 0.35 -> 1.0` trong `0,16s`, giữ sáng `0,55s` rồi mờ dần `0,30s`.
+  * Gây `115%` ATK trên cả 3 đường hình quạt (góc `-24°, 0°, +24°`, tầm `285px`), **hất tung nhẹ `0,25s` + làm chậm `50%` trong `1,2s`**, mở cửa sổ **`4,0s`** để bấm `Q2`!
+- **Tầng 2 — Bấm Q lần 2 trong `4,0s` (`Q2` · Chém Khóa + Tụ Lực Bổ Nổ % Máu)**:
+  * Chém nhanh 1 nhát cắt trước mặt (`60%` ATK), lập tức tụ huyết khí `0,75s` (Bá Thể `-30%` ST nhận, cho bấm Space lướt giữ tụ lực) rồi phóng sóng đao huyết hỏa **`assets/vfx/vfx_dh_q_charge_wave.png?v=2911dhblood`** (`w = 250, h = 132`, bay xuyên `340px` trong `0,36s`) gây **`240%` ATK + `5%` Máu tối đa mục tiêu** + rung camera `4.5px` + `2 frame` hit-stop!
+
+## 3. CHIÊU F (`Huyết Quỷ Song Thủ` — 2 CÁNH TAY QUỶ CẦM ĐAO CHỦ ĐỘNG ĐÁNH PHỤ, CD `10,0s`, `14 NL`, `5,0s`)
+- Dùng bộ đôi **`assets/vfx/vfx_dh_f_demon_arm_blade.png?v=2911dhblood`** (`w = 175, h = 84`, lơ lửng 2 bên vai `(-48, -74)` và `(+48, -74)`) + **`assets/vfx/vfx_dh_f_demon_slash.png?v=2911dhblood`** (`165px`).
+- Tự hiến `12%` Máu hiện tại (sàn `15%` HP) → cứ mỗi `0,50s` luân phiên tay Trái/Phải tự khóa quái trong `230px` (và chém bồi mỗi khi nhân vật đánh thường/dùng Q,C): vung ngược `-55°` → bổ `+75°` lao tới `42px` + quét nhát `vfx_dh_f_demon_slash.png`, gây `55%` ATK + hút `15%` Máu. Kết thúc `5,0s` chém chéo chữ X (`135%` ATK, đẩy lùi).
+
+## 4. CHIÊU BUFF V (`Huyết Giáp Phản Thệ` — KHIÊN HUYẾT VỤ ĐẦU LÂU XÍCH SẮT CHAU CHUỐT CHUẨN CARBON, CD `15,0s`, `18 NL`)
+- Dùng **`assets/vfx/vfx_dh_blood_shield_aura.png?v=2911dhblood`** (`340×340` — nâng cấp chuẩn Carbon từ mẫu Đầu Lâu Xích Sắt: vòng xích sắt & 3 đầu lâu sừng mắt đỏ đặc nét dưới chân, **lòng vòm máu ở giữa trong suốt kính đỏ `alpha ~ 25%` thấy rõ nhân vật 100%**, các dải huyết khí xoáy quanh vòm rực sắc nét!).
+- Kích thước & vị trí: `w = 195, h = 195`, đặt tâm tại **`P.x, P.y - 60`** (vòng xích đầu lâu ôm sát bàn chân, vòm kính máu bao trọn người), vẽ `source-over` (`globalAlpha = 0.94`), nhấp nhô nhẹ `scale = 1 + 0.02 * Math.sin(G.t * 5)`.
+
+## 5. Nghiệm thu bắt buộc
+- Gắn `?v=2911dhblood`, chạy `pack_check.sh` đảm bảo `PACKS.vfx.dao <= 3.5 MB`.
+- Soi đủ **8 cỡ màn ngang** (`550×278` → `1280×720`) và quay clip `doanhon_Q_F_V` gửi chủ game!
