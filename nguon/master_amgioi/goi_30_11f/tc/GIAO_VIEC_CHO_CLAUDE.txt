@@ -1,0 +1,25 @@
+# BÀN GIAO ĐỒNG BỘ MÀU TRỪ TÀ ĐỒNG CỔ – CHU SA – KHÓI MỰC – BÙA CỔ CHO BỘ ĐÁNH THƯỜNG `A - B - C (+6)` — THIÊN CƯƠNG MÔN
+
+Đọc kỹ `CLAUDE.md` trước khi sửa `game/index.html`. Bộ 3 sprite `A - B - C` mới đã được thiết kế lại hoàn toàn theo đúng bảng màu **Kiếm hiệp u tối – Trừ tà (Đồng cổ xỉn `#C49642` · Chu sa trầm `#8C1D18` · Khói mực đen · Bùa vàng cổ · 7 sao Bắc Đẩu)** đồng bộ 100% với Q (`vfx_q_fist_projectile`), F (`vfx_f_thien_cuong_tinh_luan`), C (`vfx_c_single_palm`), X và Kim Chung Tráo — bỏ hoàn toàn tông lửa cam sáng lòe loẹt! (**0 LƯỢT PIXELLAB**, gắn `?v=2911tctruta` chống cache).
+
+## 1. ĐÒN ĐÁNH THƯỜNG `A - B - C (+6)` — TRỪ TÀ BẠCH HỔ QUYỀN (ĐỒNG BỘ 100% BẢNG MÀU BỘ KỸ NĂNG)
+Vẽ bằng `source-over` (giữ nguyên chất đồng cổ xỉn, khói mực & bùa vàng, **KHÔNG** dùng `lighter` làm cháy sáng):
+
+- **Đòn A (`0.22s` · Phá Tà Trực Quyền)**:
+  * Sprite: `assets/vfx/vfx_tc_a_punch_shock.png?v=2911tctruta` (`340×209` — Vòng ấn đồng cổ 12 mũi vỡ bung luồng quyền kình chu sa–đồng cổ–khói mực kèm 2 lá bùa cổ bay).
+  * Diễn hoạt: đâm thẳng từ `P.x + dir * 24` → `P.x + dir * 68`, `P.y - 54` (`w = 160, h = 98`, `scale: 0.85 -> 1.06`, `alpha: 0.96 -> 0.0` trong `0.18s`) + rung camera nhẹ `2px`.
+
+- **Đòn B (`0.24s` · Cương Phong Phản Chưởng)**:
+  * Sprite: `assets/vfx/vfx_tc_b_hook_arc.png?v=2911tctruta` (`340×309` — Vệt chưởng viền đồng cổ cuộn khói mực, mạch chu sa trầm, bùa vàng & ánh sao Bắc Đẩu hất ngược lên).
+  * Diễn hoạt: vung ngược từ `P.x + dir * 22` → `P.x + dir * 60`, `P.y - 54` (`w = 158, h = 144`, `scale: 0.85 -> 1.08`, `alpha: 0.96 -> 0.0` trong `0.20s`) + rung camera `3px`.
+
+- **Đòn C (`+6` · *Bạch Hổ Trấn Tà Cước*, `0.38s` — QUÉT CHÂN TRIỆU HỒI HỔ ĐỒNG CỔ ÁM KHÓI!)**:
+  * Sprite: `assets/vfx/vfx_tc_c_sweep_25d.png?v=2911tctruta` (`400×378` — Linh Hổ Đồng Cổ Ám Khói & Chu Sa Trầm mắt vàng vồ tới, đuôi quét vòng kèm 7 sao Bắc Đẩu và bùa cổ, tiệp 100% màu Ấn Thiên Cương Tinh Luân!).
+  * **KHÔNG ép dẹt thành elip!** Giữ nguyên tỷ lệ con Hổ (`w = 225, h = 212`, lật ngang theo `dir`), lao vồ mạnh từ `P.x + dir * 10, P.y - 52` → `P.x + dir * 88, P.y - 54` trong `0.32s` (`scale: 0.72 -> 1.08`, `alpha: 0.98 -> 0.0`) + `2 frame` hit-stop + rung camera `4.5px`.
+
+## 2. BUFF `V` (*THIÊN CƯƠNG TINH CHUNG*)
+- Giữ nguyên `assets/vfx/vfx_tc_kimchung_dome.png?v=2911tctruta` (`w = 216, h = 216`, tâm `P.x, P.y - 84`, `source-over`, `globalAlpha = 0.95`).
+
+## 3. Nghiệm thu bắt buộc
+- Gắn `?v=2911tctruta`, chạy `pack_check.sh` đảm bảo ngân sách VFX phái `<= 3.5 MB`.
+- Soi đủ **8 cỡ màn ngang** (`550×278` → `1280×720`) và quay clip `thiencuong_ABC` kiểm chứng độ tiệp màu với bộ kỹ năng Q/F/C/X!

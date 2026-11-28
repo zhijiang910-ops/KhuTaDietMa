@@ -1,0 +1,38 @@
+# BÀN GIAO ĐẠI TU ĐOẠN HỒN CỐC: ABC GỌN SẮC (KHÔNG TRÙNG X), Q 3 RÃNH NỨT MÁU, CHIÊU C MỚI (XÍCH CÂU HỒN + CHÉM CHỮ X) & 7 ICON MỚI TÁCH BIỆT 100%
+
+Đọc kỹ `CLAUDE.md` trước khi sửa `game/index.html`. Chủ game đã xem clip test và chốt 4 nâng cấp dứt điểm cho Đoạn Hồn Cốc (**0 LƯỢT PIXELLAB**, gắn `?v=2911dhrevamp` chống cache):
+
+## 1. ĐÒN ĐÁNH THƯỜNG `A - B - C (+6)` — GỌN SẮC TRƯỚC MẶT (KHÔNG DÙNG VÒNG TRÒN TO TRÙNG ĐẠI CHIÊU X!)
+**KHÔNG dùng `vfx_dh_cleaver_slash_arc.png` (vòng tròn to 360° trùng với X) cho đánh thường nữa!** Thay bằng 3 sprite riêng nhỏ gọn sắc lẹm:
+- **Đòn A (`0.26s` · Hoành Đao Chém Ngang)**: `assets/vfx/vfx_dh_basic_a.png?v=2911dhrevamp` (`w = 122, h = 68`, đặt gọn trước mặt tại `P.x + dir * 48, P.y - 48`).
+- **Đòn B (`0.28s` · Nghịch Đao Hất Chéo)**: `assets/vfx/vfx_dh_basic_b.png?v=2911dhrevamp` (`w = 124, h = 92`, đặt tại `P.x + dir * 50, P.y - 52`).
+- **Đòn C (`+6` · *Trọng Đao Bổ Dọc*, `0.40s`)**: `assets/vfx/vfx_dh_basic_c.png?v=2911dhrevamp` (`w = 138, h = 122`, bổ dọc nặng tay trước mặt tại `P.x + dir * 54, P.y - 46`, `2 frame` hit-stop) — tách biệt 100% với vòng Trăng Máu Đen của Đại Chiêu `X`!
+
+## 2. CHIÊU Q (`Huyết Địa Tam Trảm`) — DÙNG 3 RÃNH NỨT ĐẤT MÀU MÁU CHÍNH TÔNG (KHÔNG DÙNG VỆT LỬA GIẢ!)
+- **Tầng 1 (`Q1` · 3 Rãnh Nứt Đất Màu Máu Hình Quạt)**:
+  * Dùng **`assets/vfx/vfx_dh_q_blood_furrow.png?v=2911dhrevamp`** (chuyển sắc đỏ máu trực tiếp từ chính rãnh nứt đá thật `vfx_dh_molten_furrow.png` mà chủ game ưng nhất!).
+  * Vẽ **3 vệt `vfx_dh_q_blood_furrow.png`** xuất phát từ trước chân nhân vật (`P.x + dir * 24, P.y - 4`), xoay 3 góc hình quạt **`-24°`, `0°`, `+24°`** (`w = 225, h = 92` mỗi rãnh, vẽ ở **Ground Decal Layer `drawDecals`**), bung nối tiếp cực mượt trong `0,16s`, giữ `0,65s` rồi mờ dần `0,35s`!
+  * Gây `115%` ATK, hất tung nhẹ `0,25s`, làm chậm `50%` trong `1,2s`, mở cửa sổ `4,0s` bấm `Q2`!
+- **Tầng 2 (`Q2` · Bấm lần 2 trong `4,0s`)**: Giữ nguyên tụ lực `0,75s` rồi bổ sóng đao huyết hỏa `assets/vfx/vfx_dh_q_charge_wave.png?v=2911dhrevamp` (`w = 250, h = 132`, `240%` ATK + `5%` HP tối đa).
+
+## 3. CHIÊU C MỚI (`Xích Sắt Câu Hồn · Huyết Đao Chữ X`, CD `11,0s`, `20 NL` — THAY HẲN `Liệt Địa Hất Trảm` CŨ!)
+Bỏ hoàn toàn kiểu kéo đất cũ. Chiêu `C` mới biến Đoạn Hồn thành ác mộng gom quái cực sướng tay:
+- **Pha 1 (`0.0s -> 0.24s` · Quăng 3 Móc Xích Sắt Câu Hồn)**:
+  * Phóng **`assets/vfx/vfx_dh_c_hook_chains.png?v=2911dhrevamp`** (`w = 235, h = 195`, gốc đặt tại `P.x + dir * 18, P.y - 46`, bung phóng nhanh `scaleX: 0.2 -> 1.0` trong `0,12s` rồi **giật thu ngược về `scaleX: 1.0 -> 0.25`** trong `0,12s`!).
+  * Gây `75%` ATK và **KÉO GIẬT MẠNH toàn bộ quái trong hình nón `240px` tụ sát về điểm trước mặt nhân vật (`P.x + dir * 68, P.y`)**!
+- **Pha 2 (`0.24s -> 0.50s` · Chém Chữ X Đoạn Hồn)**:
+  * Ngay khi quái bị kéo tụ thành 1 cụm, chém bùng **`assets/vfx/vfx_dh_c_cross_cleave.png?v=2911dhrevamp`** (`w = 185, h = 185`, đặt tại `P.x + dir * 68, P.y - 50`) gây **`230%` ATK + Choáng `0,75s` + `2 frame` hit-stop + rung camera `4.5px`**!
+
+## 4. CẬP NHẬT 7 ICON MỚI (`256×256` VIỀN ĐỒNG MẢNH — TÁCH BIỆT HẲN HÌNH KHỐI, KHÔNG GIỐNG NHAU NỮA!)
+Chép đè toàn bộ vào `assets/ui/doanhon/` với `?v=2911dhrevamp` (`crop 8%` mép ngoài, `imageSmoothingEnabled = false`):
+- `icon_dh_q.png`: 3 vết nứt đất đỏ máu hình quạt trên nền đá đen.
+- `icon_dh_c.png`: Móc xích sắt gai góc quấn phù văn đỏ (khớp chiêu C mới).
+- `icon_dh_buff.png`: Khiên vòm máu đỏ kèm vòng xích sắt & đầu lâu quỷ có sừng mắt đỏ (đồng bộ 100% VFX Buff V!).
+- `icon_dh_pas1_huyethon.png`: Trái tim huyết tinh nứt bốc lửa đỏ.
+- `icon_dh_pas2_xichsat.png`: Ổ khóa sắt đen & xích gai trói hồn cầu đỏ.
+- `icon_dh_pas3_cuongchien.png`: Mặt nạ Ác Quỷ đồng-đỏ nứt sáng 2 mắt đỏ.
+- `icon_dh_pas4_huyetnguc.png`: Song sắt ngục tối chắn trước vầng Trăng Máu tròn.
+
+## 5. Nghiệm thu bắt buộc
+- Gắn `?v=2911dhrevamp`, chạy `pack_check.sh` đảm bảo `PACKS.vfx.dao <= 3.5 MB`.
+- Soi đủ **8 cỡ màn ngang** (`550×278` → `1280×720`), kiểm tra HUD + bảng Kỹ năng (`renderKN`) để xác nhận toàn bộ icon Q, F, C, Buff V và 4 Passive đã đổi mới tách biệt rõ ràng!
