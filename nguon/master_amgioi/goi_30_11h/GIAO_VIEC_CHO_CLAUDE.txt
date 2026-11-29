@@ -1,0 +1,28 @@
+# BÀN GIAO NÂNG CẤP ĐÒN ĐÁNH `A - B - C (+6)` TẢ HỮU QUYỀN CHẤN ĐỘNG KHÔNG KHÍ & KIM CHUNG TRÁO CHUẨN CARBON — THIÊN CƯƠNG MÔN
+
+Đọc kỹ `CLAUDE.md` trước khi sửa `game/index.html`. Theo đúng ý chủ game: bộ đánh thường `ABC` của Thiên Cương Môn bỏ hoàn toàn tia lửa lòe loẹt, chuyển sang **Đấm Tay Trái → Đấm Tay Phải làm không khí biến động chấn động** đúng chất phái Quyền thuần túy (**0 LƯỢT PIXELLAB**, gắn `?v=2911tcairshock` chống cache)!
+
+## 1. ĐÒN ĐÁNH THƯỜNG `A - B - C (+6)` — TẢ HỮU CHẤN KHÔNG QUYỀN (CHUẨN CARBON)
+Vẽ bằng `source-over` (giữ nguyên độ trong suốt áp suất không khí bạc-ngà & giáp đồng cổ, **KHÔNG** dùng `lighter` làm cháy trắng):
+
+- **Đòn A (`0.22s` · Tả Quyền Phá Không — Tay Trái, làn trên)**:
+  * Sprite: `assets/vfx/vfx_tc_a_punch_shock.png?v=2911tcairshock` (`294×257` — Nắm đấm giáp đồng cổ tay trái đấm xuyên 2 vòng sóng nén không khí).
+  * Diễn hoạt: đặt tại làn trên `P.y - 60`, phóng trượt mạnh từ `P.x + dir * 28` → `P.x + dir * 70` trong `0.16s` (`w = 138, h = 120`, góc hơi chếch `-5°`, `alpha: 0.96 -> 0.0`).
+  * **Biến động không khí**: vẽ kèm 1 vòng sóng áp suất không khí mỏng (`rgba(235, 228, 210, alpha * 0.45)`, `lineWidth = 2`, ép elip đứng `scale(0.42, 1)`) bung nhanh từ `r = 22 -> 68` ngay trước mũi nắm đấm + rung nhẹ camera `2px`.
+
+- **Đòn B (`0.24s` · Hữu Quyền Chấn Không — Tay Phải, làn dưới)**:
+  * Sprite: `assets/vfx/vfx_tc_b_hook_arc.png?v=2911tcairshock` (`294×279` — Nắm đấm giáp đồng cổ tay phải tung chớp sóng nón chấn động xé gió cực nặng lực).
+  * Diễn hoạt: đặt tại làn dưới `P.y - 42` (lệch rõ với tay trái để thấy rõ nhịp đấm **Trái – Phải** liên hoàn!), phóng trượt từ `P.x + dir * 30` → `P.x + dir * 78` trong `0.18s` (`w = 146, h = 138`, góc hơi chếch `+6°`, `alpha: 0.96 -> 0.0`).
+  * **Biến động không khí**: vẽ kèm 2 vòng sóng xung kích áp suất nối đuôi bung về phía trước + thổi dạt 5–6 hạt bụi khí mảnh dọc hướng đấm + rung camera `3px`.
+
+- **Đòn C (`+6` · *Chấn Không Tảo Tinh*, `0.36s` — Nổ Sóng Xung Kích Không Khí 2.5D)**:
+  * Sprite: `assets/vfx/vfx_tc_c_sweep_25d.png?v=2911tcairshock` (`331×219` — Vòng xoáy áp suất không khí bạc-ngà đồng cổ 2.5D kèm 7 sao Bắc Đẩu).
+  * Diễn hoạt: bung nhanh tại `P.x + dir * 16, P.y - 18` (`scale: 0.65 -> 1.12`, `w = 235, h = 155`, `alpha: 0.95 -> 0.0` trong `0.26s`) + `2 frame` hit-stop + vòng sóng áp suất không khí dẹt 2.5D (`scale(1, 0.62)`) lan rộng `r = 35 -> 148` + rung camera `4.5px`!
+
+## 2. BUFF `V` (*THIÊN CƯƠNG TINH CHUNG*) — KIM CHUNG TRÁO ĐẦU HỔ KÍNH TRONG SUỐT CHUẨN CARBON
+- Xóa bỏ các file chuông cũ (`vfx_tc_bell_back_halo.png`, `vfx_tc_bell_ground_ring.png`, `vfx_tc_bell_aura.png`).
+- Dùng duy nhất **`assets/vfx/vfx_tc_kimchung_dome.png?v=2911tcairshock`** (`w = 216, h = 216`, đặt tâm tại `P.x, P.y - 84`, vẽ `source-over`, `globalAlpha = 0.95`): Đỉnh Đầu Hổ đồng cổ nằm trên đầu nhân vật, thân kính linh khí trong suốt 100% thấy rõ người + 7 sao Bắc Đẩu, vành chân chuông khắc cổ tự ôm quanh bàn chân.
+
+## 3. Nghiệm thu bắt buộc
+- Gắn `?v=2911tcairshock`, chạy `pack_check.sh` đảm bảo ngân sách VFX phái `<= 3.5 MB`.
+- Soi đủ **8 cỡ màn ngang** (`550×278` → `1280×720`) và quay lại clip `thiencuong_ABC` kiểm chứng nhịp đấm **Tay Trái – Tay Phải – Chấn Không**!
