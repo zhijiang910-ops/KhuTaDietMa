@@ -4534,6 +4534,8 @@ function castQueuedHumanSkill(){
  P.manualLock=G.t+0.13;
  return true;
 }
+/* 30/11 (chủ game): tốc đánh thường NỀN thấp nhất cho mọi phái, để sau tăng dần bằng trang bị (aspd/bSpd). Chỉnh một số này để đổi nhịp nền. */
+const BASIC_BASE_CD=0.85;
 function castHuman(dt){
  const k=P.kit,asp=1+S.aspd/100+S.bSpd/100;
  if(msOn())msGuard();
@@ -4545,7 +4547,7 @@ function castHuman(dt){
  if(k.basic.cd<=0){
   const _rg=chOn()?chRng():k.basic.def.range;const tg=nearest(P.x,P.y,_rg*Ar())||nearBrk(P.x,P.y,_rg*Ar()*0.8);
   if(tg&&P.dashT<=0&&!P.swordCut&&P.av<=0&&!P._dhQ&&!(P._cLock&&P._cLock.until>G.t)&&!(P._vkp2&&G.t-P._vkp2.t0>2.05&&G.t-P._vkp2.t0<3.45)){
-   k.basic.def.cast(tg,k.basic);k.basic.cd=k.basic.def.cd/asp;P.hpN=(P.hpN||0)+1;if(P.hpN%3===0)hpSummon();
+   k.basic.def.cast(tg,k.basic);k.basic.cd=Math.max(k.basic.def.cd,BASIC_BASE_CD)/asp;P.hpN=(P.hpN||0)+1;if(P.hpN%3===0)hpSummon();
   }
  }
  for(const s of k.act){
