@@ -1,0 +1,250 @@
+{
+  "cacheBust": "?v=3011master3phai",
+  "phasat": {
+    "aliases": [
+      "phasat",
+      "phucma"
+    ],
+    "palette": "Hắc Thiết & Bạch Kim Trắng Bạc (điểm tua đỏ sẫm)",
+    "weapon": "assets/weapons/phasat/wpn_ps_thuong_long_thuong.png",
+    "abc": {
+      "name": "Thứ Thương",
+      "rangeBodies": 2.2,
+      "cVfx": "assets/vfx/phasat/vfx_ps_c_barrage_spears.png"
+    },
+    "actives": [
+      {
+        "slot": "Q",
+        "name": "Thương Long Xung Kích",
+        "cd": 7,
+        "vfx": "assets/vfx/phasat/vfx_ps_q_dragon_charge.png",
+        "icon": "assets/icons/phasat/icon_ps_q.png"
+      },
+      {
+        "slot": "F",
+        "name": "Bạch Kim Phản Sát",
+        "cd": 8,
+        "vfxStance": "assets/vfx/phasat/vfx_ps_f_parry_shield.png",
+        "vfxCounter": "assets/vfx/phasat/vfx_ps_f_parry_wave.png",
+        "icon": "assets/icons/phasat/icon_ps_f.png"
+      },
+      {
+        "slot": "C",
+        "name": "Bổ Thương Xé Đất",
+        "cd": 10,
+        "vfx": "assets/vfx/phasat/vfx_ps_c_ground_fissure.png",
+        "icon": "assets/icons/phasat/icon_ps_c.png"
+      },
+      {
+        "slot": "X",
+        "name": "Phi Thiên Trịch Thương",
+        "cd": 15,
+        "vfx": "assets/vfx/phasat/vfx_ps_x_sky_spear.png",
+        "icon": "assets/icons/phasat/icon_ps_x_ult.png"
+      }
+    ],
+    "buff": {
+      "slot": "V",
+      "name": "Chiến Kỳ Bạch Kim",
+      "cd": 28,
+      "vfx": "assets/vfx/phasat/vfx_ps_buff_war_banner.png",
+      "icon": "assets/icons/phasat/icon_ps_buff.png"
+    },
+    "passives": [
+      {
+        "id": "ps_pas1_muithuong",
+        "name": "Đà Xung Phong",
+        "startUnlocked": true,
+        "icon": "assets/ui/phasat/icon_ps_pas1_muithuong.png",
+        "desc": "Di chuyển, lướt hoặc đâm trúng địch tích thanh Đà Xung Phong (0–100). Mỗi 10 Đà tăng +3% Tốc đánh & +4% Xuyên giáp; đạt 100 Đà kích hoạt Phá Trận tăng +45% sát thương đòn kế tiếp."
+      },
+      {
+        "id": "ps_pas2_huyetsat",
+        "name": "Thương Tiêm Phá Giáp",
+        "startUnlocked": true,
+        "icon": "assets/ui/phasat/icon_ps_pas2_huyetsat.png",
+        "desc": "Đòn C và Bổ Thương Xé Đất trúng ở 30% rìa ngoài mũi thương tăng +15% sát thương và giảm 20% Thủ mục tiêu trong 4s."
+      },
+      {
+        "id": "ps_pas3_thatsat",
+        "name": "Hồi Mã Phản Kích",
+        "startUnlocked": false,
+        "icon": "assets/ui/phasat/icon_ps_pas3_thatsat.png",
+        "desc": "Chặn đòn thành công bằng Bạch Kim Phản Sát (F) làm mới ngay CD chiêu Q; chiêu Q kế tiếp xuyên 40% giáp và chắc chắn Chí mạng."
+      },
+      {
+        "id": "ps_pas4_chienhon",
+        "name": "Chiến Hồn Bất Khuất",
+        "startUnlocked": false,
+        "icon": "assets/ui/phasat/icon_ps_pas4_chienhon.png",
+        "desc": "Khi bật Chiến Kỳ Bạch Kim (V), gỡ choáng/trói/chậm, giảm 25% sát thương nhận trong 3s và mỗi 20 Đà tiêu hao hồi 4% Máu tối đa."
+      }
+    ]
+  },
+  "cuuu": {
+    "aliases": [
+      "cuuu",
+      "huyenlinh"
+    ],
+    "palette": "Xanh Lá Ngọc (#3CE0A0) & Tím Đen (#5B2C8A)",
+    "weapon": "assets/weapons/cuuu/wpn_cu_van_hon_phien.png",
+    "abc": {
+      "name": "Dẫn Hồn",
+      "rangeBodies": 5.5,
+      "aVfx": "assets/vfx/cuuu/vfx_cu_basic_a.png",
+      "cVfx": "assets/vfx/cuuu/vfx_cu_basic_c_wave.png"
+    },
+    "actives": [
+      {
+        "slot": "Q",
+        "name": "Triệu Hồn Xuất Phiên",
+        "cd": 6,
+        "vfx": "assets/vfx/cuuu/vfx_cu_q_soul_minion.png",
+        "icon": "assets/icons/cuuu/icon_cu_q.png"
+      },
+      {
+        "slot": "F",
+        "name": "Xiềng Xích Nhiếp Hồn",
+        "cd": 8,
+        "vfx": "assets/vfx/cuuu/vfx_cu_f_soul_chain.png",
+        "orbVfx": "assets/vfx/cuuu/vfx_cu_soul_orb.png",
+        "icon": "assets/icons/cuuu/icon_cu_f.png"
+      },
+      {
+        "slot": "C",
+        "name": "Lệnh Bạo Hồn",
+        "cd": 8.5,
+        "vfx": "assets/vfx/cuuu/vfx_cu_c_soul_detonate.png",
+        "icon": "assets/icons/cuuu/icon_cu_c.png"
+      },
+      {
+        "slot": "X",
+        "name": "Vạn Quỷ Dạ Hành · Quỷ Tướng Xuất Chinh",
+        "cd": 15,
+        "vfxBanner": "assets/vfx/cuuu/vfx_cu_x_underworld_banner.png",
+        "vfxGeneral": "assets/vfx/cuuu/vfx_cu_x_ghost_general.png",
+        "vfxCavalry": "assets/vfx/cuuu/vfx_cu_x_ghost_cavalry.png",
+        "icon": "assets/icons/cuuu/icon_cu_x_ult.png"
+      }
+    ],
+    "buff": {
+      "slot": "V",
+      "name": "U Minh Hộ Hồn Trướng",
+      "cd": 28,
+      "vfx": "assets/vfx/cuuu/vfx_cu_buff_soul_veil.png",
+      "icon": "assets/icons/cuuu/icon_cu_buff.png"
+    },
+    "passives": [
+      {
+        "id": "cu_pas1_tuhon",
+        "name": "Thu Hồn Nhập Phiên",
+        "startUnlocked": true,
+        "icon": "assets/ui/cuuu/icon_cu_pas1_tuhon.png",
+        "desc": "Quái chết gần đó (hoặc mỗi 4 đòn trúng Boss) rơi 1 Hồn Phách tự bay vào cờ (tối đa 6 Hồn). Mỗi Hồn đang giữ tăng +4% Công Phép cho cả chủ lẫn đàn Âm Binh."
+      },
+      {
+        "id": "cu_pas2_minhhoa",
+        "name": "Lân Hỏa Thực Cốt",
+        "startUnlocked": true,
+        "icon": "assets/ui/cuuu/icon_cu_pas2_minhhoa.png",
+        "desc": "Đòn của Âm Binh, Xiềng Xích (F) và Bạo Hồn (C) thiêu đốt địch 4s (-18% Kháng phép); quái chết khi đang cháy nhả thêm 1 Hồn Phách."
+      },
+      {
+        "id": "cu_pas3_bachquy",
+        "name": "Bách Quỷ Cộng Hưởng",
+        "startUnlocked": false,
+        "icon": "assets/ui/cuuu/icon_cu_pas3_bachquy.png",
+        "desc": "Mỗi Âm Binh đang sống tăng +8% Tốc đánh & +6% Hút máu phép cho chủ; kích nổ Bạo Hồn (C) trúng >=2 địch giảm 2s CD chiêu Q."
+      },
+      {
+        "id": "cu_pas4_quymon",
+        "name": "Quỷ Môn Thế Mệnh",
+        "startUnlocked": false,
+        "icon": "assets/ui/cuuu/icon_cu_pas4_quymon.png",
+        "desc": "Chịu đòn chí tử khi còn Âm Binh hoặc >=3 Hồn sẽ hiến tế toàn bộ để chặn chết, hồi 30% Máu tối đa và đẩy văng quái (hồi 60s)."
+      }
+    ]
+  },
+  "truynguyet": {
+    "aliases": [
+      "truynguyet",
+      "truyhon"
+    ],
+    "palette": "Xanh Dương Ánh Trăng (#3FA9FF) & Bạc Trắng",
+    "weapon": "assets/weapons/truynguyet/wpn_tn_truy_nguyet_cung.png",
+    "abc": {
+      "name": "Tam Tiễn",
+      "rangeBodies": 7.0,
+      "aVfx": "assets/vfx/truynguyet/vfx_tn_basic_arrow.png",
+      "cVfx": "assets/vfx/truynguyet/vfx_tn_c_pierce_beam.png"
+    },
+    "actives": [
+      {
+        "slot": "Q",
+        "name": "Ngân Cung Loạn Ảnh",
+        "cd": 6,
+        "vfx": "assets/vfx/truynguyet/vfx_tn_q_fan_arrows.png",
+        "icon": "assets/icons/truynguyet/icon_tn_q.png"
+      },
+      {
+        "slot": "F",
+        "name": "Nguyệt Kính Phân Ảnh",
+        "cd": 8,
+        "vfx": "assets/vfx/truynguyet/vfx_tn_f_moon_mirror.png",
+        "icon": "assets/icons/truynguyet/icon_tn_f.png"
+      },
+      {
+        "slot": "C",
+        "name": "Ảnh Nguyệt Thoái Kích",
+        "cd": 8,
+        "vfx": "assets/vfx/truynguyet/vfx_tn_basic_arrow.png",
+        "icon": "assets/icons/truynguyet/icon_tn_c.png"
+      },
+      {
+        "slot": "X",
+        "name": "Thái Âm Thần Cung",
+        "cd": 12,
+        "vfx": "assets/vfx/truynguyet/vfx_tn_x_giant_moon_bow.png",
+        "beamVfx": "assets/vfx/truynguyet/vfx_tn_c_pierce_beam.png",
+        "icon": "assets/icons/truynguyet/icon_tn_x_ult.png"
+      }
+    ],
+    "buff": {
+      "slot": "V",
+      "name": "Thanh Phong Bộ",
+      "cd": 26,
+      "vfx": "assets/vfx/truynguyet/vfx_tn_buff_moon_cloak.png",
+      "icon": "assets/icons/truynguyet/icon_tn_buff.png"
+    },
+    "passives": [
+      {
+        "id": "tn_pas1_kinhnguyet",
+        "name": "Khúc Xạ Ánh Trăng",
+        "startUnlocked": true,
+        "icon": "assets/ui/truynguyet/icon_tn_pas1_kinhnguyet.png",
+        "desc": "Mũi tên bắn xuyên Kính Nguyệt (F) tách đôi thành 2 tia và tăng +40% sát thương; mũi tên trúng biên sân tự nảy 1 lần về địch gần nhất (+25% ST)."
+      },
+      {
+        "id": "tn_pas2_bactien",
+        "name": "Ngân Tiễn Xuyên Ảnh",
+        "startUnlocked": true,
+        "icon": "assets/ui/truynguyet/icon_tn_pas2_bactien.png",
+        "desc": "Bắn mục tiêu cách >=5 thân tăng +15% sát thương & +15% Chí mạng; mũi tên đã tách qua Kính Nguyệt xuyên thêm 1 mục tiêu phía sau."
+      },
+      {
+        "id": "tn_pas3_bayanh",
+        "name": "Kính Ảnh Liên Hoàn",
+        "startUnlocked": false,
+        "icon": "assets/ui/truynguyet/icon_tn_pas3_bayanh.png",
+        "desc": "Mỗi 3 mũi tên xuyên qua Kính Nguyệt (F) tự phóng thêm 1 Nguyệt Tiễn truy kích vào mục tiêu nhiều máu nhất (110% ATK) và giảm 0,5s CD F & X."
+      },
+      {
+        "id": "tn_pas4_tinhquang",
+        "name": "Bộ Ảnh Tinh Quang",
+        "startUnlocked": false,
+        "icon": "assets/ui/truynguyet/icon_tn_pas4_tinhquang.png",
+        "desc": "Sau khi lướt bằng Ảnh Nguyệt Thoái Kích (C) hoặc bật Thanh Phong Bộ (V), đòn thường kế tiếp bắn thẳng bước C (Khắc Nguyệt Xuyên Tiễn) và tăng +30% Tốc bắn trong 3s."
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+================================================================================
+GÓI MASTER CHỐT CUỐI — 3 MÔN PHÁI PHÁ SÁT · CỬU U · TRUY NGUYỆT
+Cache-bust: ?v=3011master3phai | 0 PixelLab | Chuẩn Carbon Ultra-Sharp RGBA
+================================================================================
+
+QUY TẮC TÍCH HỢP CHUNG CHO CLAUDE CODE:
+1. Copy toàn bộ thư mục `assets/` vào `game/assets/` (gắn `?v=3011master3phai`).
+2. Ánh xạ đủ alias `normSectKey`: `phucma -> phasat`, `huyenlinh -> cuuu`, `truyhon -> truynguyet`.
+3. Lazy-load VFX & Vũ khí riêng theo từng phái (tất cả đều dưới 1.6 MB/phái, đạt chuẩn <= 3.5 MB của `pack_check.sh`).
+4. Render canvas: `ctx.imageSmoothingEnabled = false`, Alpha 65/35 (`globalAlpha = 1.0` suốt 65% đầu, mờ dần 35% cuối), 32-bit RGBA PNG.
+5. Đọc đầy đủ thông số, đường dẫn ảnh, 4 chiêu chủ động, 4 nội tại và 1 buff của cả 3 phái trong `config_master_3_phai.json`.
+6. Kiểm thử đủ 8 viewport landscape (`550x278`, `811x260`, `667x375`, `852x393`, `932x430`, `956x440`, `1100x620`, `1280x720`) và chạy `pack_check.sh`.
+
+TÓM TẮT CHIÊU ĐÃ CHỐT CÙNG CHỦ GAME:
+- PHÁ SÁT (Hắc Thiết & Bạch Kim Trắng Bạc, điểm tua đỏ sẫm — KHÔNG vàng/đồng):
+  * ABC Thứ Thương (2,2 thân): Thốc Mũi -> Quét Cán -> Tam Liên Xuyên Giáp (`vfx_ps_c_barrage_spears.png`).
+  * Q Thương Long Xung Kích (7s): Lao xuyên kèm đầu rồng bạch kim siêu rõ nét (`vfx_ps_q_dragon_charge.png`).
+  * F Bạch Kim Phản Sát (8s): Hiện vòng khiên thương xoay bạch kim (`vfx_ps_f_parry_shield.png`) suốt 0,8s thủ thế; bị đánh trúng vỡ khiên phản sát (`vfx_ps_f_parry_wave.png`) + choáng 1,2s.
+  * C Bổ Thương Xé Đất (10s): Giơ thương bổ dọc xé ra đường rạch kình lực thép trắng xuyên thẳng (`vfx_ps_c_ground_fissure.png`).
+  * X Phi Thiên Trịch Thương (15s): Main bay vọt lên không trung quăng mạnh Đại Thương Long Hắc Thiết–Bạch Kim lao chéo góc 45° cắm đất nổ chấn động (`vfx_ps_x_sky_spear.png`).
+  * Buff V Chiến Kỳ Bạch Kim (28s): Gỡ choáng/trói/chậm, giảm 25% ST nhận, hiện cặp Chiến Kỳ Hắc Thiết & khí thế bạc bốc dọc sau lưng (`vfx_ps_buff_war_banner.png`).
+
+- CỬU U (Xanh Lá Ngọc #3CE0A0 & Tím Đen #5B2C8A — Triệu Hồi Sư Vạn Hồn Phiên):
+  * ABC Dẫn Hồn (5,5 thân): Hồn Châm (`vfx_cu_basic_a.png`) -> Âm Phách -> Bách Quỷ Chỉ Điểm (`vfx_cu_basic_c_wave.png`, chỉ điểm cho đàn Âm Binh hội đồng).
+  * Q Triệu Hồn Xuất Phiên (6s): Gọi tối đa 3 Âm Binh Hồn Tướng (`vfx_cu_q_soul_minion.png`) tự truy sát & chắn đòn.
+  * F Xiềng Xích Nhiếp Hồn (8s): Bắn xích trói (`vfx_cu_f_soul_chain.png`) rút Hồn Phách (`vfx_cu_soul_orb.png`) về lá cờ; quái chết khi bị xích hóa Ác Hồn Tinh Anh.
+  * C Lệnh Bạo Hồn (8,5s): Ra lệnh toàn bộ Âm Binh lao cảm tử kích nổ (`vfx_cu_c_soul_detonate.png`) diện rộng + hồi HP cho chủ.
+  * X Vạn Quỷ Dạ Hành · Quỷ Tướng Xuất Chinh (15s): Cắm Đại Hồn Phiên (`vfx_cu_x_underworld_banner.png`) mở Âm Vực, gọi Quỷ Tướng Hắc Giáp khổng lồ (`vfx_cu_x_ghost_general.png`) dẫn đầu đoàn Kỵ Binh Âm Phủ (`vfx_cu_x_ghost_cavalry.png`) càn quét cả màn hình, sau đó Quỷ Tướng ở lại chém tiếp trong Âm Vực suốt 8s!
+  * Buff V U Minh Hộ Hồn Trướng (28s): `vfx_cu_buff_soul_veil.png` gỡ khống chế, tăng +30% tốc đánh cho cả chủ lẫn đệ và chuyển 40% sát thương chủ nhận sang đàn Âm Binh gánh thay.
+
+- TRUY NGUYỆT (Xanh Dương Ánh Trăng #3FA9FF & Bạc Trắng — Kính Khúc Xạ & Đại Cung Xuyên Phá):
+  * ABC Tam Tiễn (7 thân): Dẫn Tiễn (`vfx_tn_basic_arrow.png`) -> Song Tiễn (2 mũi) -> Khắc Nguyệt Xuyên Tiễn (xuyên 2 mục tiêu).
+  * Q Ngân Cung Loạn Ảnh (6s): Bắn quạt 5 mũi tên ánh trăng (`vfx_tn_q_fan_arrows.png`).
+  * F Nguyệt Kính Phân Ảnh (8s): Đặt tấm Kính Trăng Khuyết (`vfx_tn_f_moon_mirror.png`) tồn tại 7s; mọi mũi tên bắn xuyên qua Kính tách đôi thành 2 tia và tăng +40% sát thương!
+  * C Ảnh Nguyệt Thoái Kích (8s): Lướt lùi 2,5 thân để lại tàn ảnh xanh băng né đòn và bắn trả 1 mũi xuyên thấu.
+  * X Thái Âm Thần Cung (12s): Hiện Cự Cung Ánh Trăng khổng lồ (`vfx_tn_x_giant_moon_bow.png`), tụ lực ngắn rồi bắn luồng đại tiễn xanh dương–bạc (`vfx_tn_c_pierce_beam.png`) xé gió xuyên toàn bộ màn hình!
+  * Buff V Thanh Phong Bộ (26s): `vfx_tn_buff_moon_cloak.png` gỡ trói/chậm, tăng +30% tốc chạy & +30% tốc bắn trong 3s.
