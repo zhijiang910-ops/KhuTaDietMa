@@ -2104,6 +2104,25 @@ html body #inv .gs .item.gset canvas,html body #inv .gb .item.gset canvas,html b
 .pnav button.on{color:#fff2d4}
 .pnav button:not(.on):active{background:rgba(255,220,150,.08)}
 
+/* 30/11 header chung (neo thân vệt son trong ảnh nền: x 555-966, y 60-160 trên 1672x941) cho Hành Nang, Nhân Vật, Âm Giới */
+#inv .ipT::after{display:none!important}
+#inv .ipT,#lbm.fr3 .fT{position:absolute!important;left:33.2%!important;top:6.4%!important;width:24.6%!important;height:10.6%!important;padding:0!important;margin:0!important;display:flex!important;align-items:center;justify-content:center;text-align:center;font:700 calc(var(--u)*62)/1.5 Charmonman,"Noto Serif",serif!important;letter-spacing:0!important;white-space:nowrap;overflow:visible;color:#f1e2bf;text-shadow:0 2px 0 #2a0406,0 0 8px #3a0508}
+/* 30/11 tờ giấy Hành Nang: bỏ ảnh món, tên dùng hết bề ngang */
+#inv #idet{top:29.4%!important;height:11.4%!important;left:77.1%!important;width:19.9%!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:calc(var(--u)*4);overflow:hidden}
+#inv #idet:empty{display:none}
+#inv .dhd{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*4);padding-bottom:calc(var(--u)*6)}
+#inv #ipStat{top:29.4%!important;height:44%!important;left:77.1%!important;width:19.9%!important}
+#inv .ipStat .dnm{display:block;max-width:100%;color:#2a1608!important;filter:none!important;text-shadow:none!important;font:700 max(10px,calc(var(--u)*34))/1.15 Georgia,"Noto Serif",serif;white-space:normal;overflow-wrap:anywhere}
+#inv .dmeta{display:block;font:600 max(7px,calc(var(--u)*20))/1.25 "Noto Serif",serif;color:#5b4024}
+#inv .wornb{display:inline-block;white-space:nowrap;font:700 max(7px,calc(var(--u)*20))/1 "Noto Serif",serif;font-style:normal;color:#fff0d0;background:#8a1c1c;padding:calc(var(--u)*4) calc(var(--u)*10);border-radius:calc(var(--u)*4)}
+#inv .fgi{margin-top:calc(var(--u)*8);padding-top:calc(var(--u)*8);border-top:1px solid rgba(90,50,20,.35)}
+#inv .fgi>b{display:block;font:700 max(8px,calc(var(--u)*23))/1.2 "Noto Serif",serif;color:#3a2614;margin-bottom:calc(var(--u)*4)}
+#inv .fgr{display:flex;gap:calc(var(--u)*8);align-items:baseline;font:600 max(7px,calc(var(--u)*20))/1.3 "Noto Serif",serif;color:#7a6a58}
+#inv .fgr i{font-style:normal;font-weight:700;min-width:2em}
+#inv .fgr.on{color:#24603a}
+#inv .dscb{display:block;margin:calc(var(--u)*12) auto 0;min-height:0;padding:calc(var(--u)*6) calc(var(--u)*14);border:1px solid rgba(90,50,20,.5);border-radius:calc(var(--u)*5);background:rgba(255,240,205,.35);color:#5a2a16;font:600 max(7px,calc(var(--u)*20))/1.2 "Noto Serif",serif;cursor:pointer;white-space:normal}
+#inv .ipAct .cbtns .btn{flex:0 1 auto!important;max-width:none!important;border:0!important}
+
 /* 29/11 khung chung Nhân Vật / Âm Giới / 18 Tầng (nền khung3.webp = Hành Nang đã xóa vùng nội dung) */
 #lbm.fr3{background:rgba(3,2,6,.72)!important;padding:0!important;display:flex;align-items:center;justify-content:center}
 #lbm.fr3 .lbmp{position:relative;width:min(100vw,calc(100vh*1672/941))!important;width:min(100vw,calc(100dvh*1672/941))!important;max-width:none!important;max-height:none!important;aspect-ratio:1672/941;background:url(assets/ui/popup/khung3.webp) 0 0/100% 100% no-repeat!important;box-shadow:none!important;border:0!important;padding:0!important;container-type:size;flex:none}
@@ -2164,6 +2183,25 @@ html body #inv .gs .item.gset canvas,html body #inv .gb .item.gset canvas,html b
 #lbm.fr3 .fr.off{opacity:.55}#lbm.fr3 .fr .lkimg{width:calc(var(--u)*30);height:calc(var(--u)*30);position:static}
 #lbm.fr3 .fgo{position:absolute;left:30%;width:40%;right:auto;bottom:3%;height:11%;margin:0;padding:0;min-height:0!important;border:calc(var(--u)*4) solid #6b2a24;border-radius:calc(var(--u)*7);background:linear-gradient(#7a1418,#3a0808);color:#f6e6c2;font:700 max(11px,calc(var(--u)*44))/1 Charmonman,"Noto Serif",serif;cursor:pointer;box-shadow:0 0 calc(var(--u)*14) rgba(190,40,30,.45)}
 #lbm.fr3 .fgo:disabled{filter:grayscale(.7) brightness(.6);cursor:default}
+
+/* 30/11 menu đang chọn dùng nền son có sẵn của Hành Nang (bỏ túi, ghép icon ngà từng mục) */
+#lbm.fr3 .pnav button.on{background:none!important;box-shadow:none!important;border-radius:0}
+#lbm.fr3 .pnav button.on::before{content:"";position:absolute;inset:-9.5% -3.6%;background:var(--on) 0 0/100% 100% no-repeat;pointer-events:none}
+#lbm.fr3 .pnav button[data-nav=nhanvat]{--on:url(assets/ui/popup/menu_on_nhanvat.webp?v=3011)}#lbm.fr3 .pnav button[data-nav=inv]{--on:url(assets/ui/popup/menu_on_inv.webp?v=3011)}#lbm.fr3 .pnav button[data-nav=luyendan]{--on:url(assets/ui/popup/menu_on_luyendan.webp?v=3011)}#lbm.fr3 .pnav button[data-nav=luyenvk]{--on:url(assets/ui/popup/menu_on_luyenvk.webp?v=3011)}#lbm.fr3 .pnav button[data-nav=tangbao]{--on:url(assets/ui/popup/menu_on_tangbao.webp?v=3011)}#lbm.fr3 .pnav button[data-nav=amgioi]{--on:url(assets/ui/popup/menu_on_amgioi.webp?v=3011)}#lbm.fr3 .pnav button[data-nav=caidat]{--on:url(assets/ui/popup/menu_on_caidat.webp?v=3011)}
+/* Nhân Vật: sân sprite + khối thông tin + hàng 3 nút dưới cả hai cột */
+#lbm.fr3 .fyard{position:absolute;left:0;right:0;top:3%;height:62%}
+#lbm.fr3 .fhero{position:absolute;left:0;top:0;transform:none;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;image-rendering:pixelated}
+#lbm.fr3 #nvHero{max-width:none!important;width:100%!important;height:100%!important;aspect-ratio:auto!important}
+#lbm.fr3 .fid{position:absolute;left:0;right:0;top:67%;bottom:2%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4);font-size:max(8px,calc(var(--u)*27));line-height:1.2}
+#lbm.fr3 .fbrow{left:14.2%;top:79.2%;width:82.4%;height:9.8%;display:flex;gap:2.4%}
+#lbm.fr3 .fbt{flex:1 1 0;flex-direction:row;gap:calc(var(--u)*14);padding:0 calc(var(--u)*10);border:calc(var(--u)*4) solid #8a6a40;border-radius:calc(var(--u)*6);background:linear-gradient(#3a2a1c,#1a110b);box-shadow:inset 0 0 0 1px #0a0604,inset 0 0 calc(var(--u)*14) rgba(0,0,0,.55)}
+#lbm.fr3 .fbt i{flex:none;height:76%;aspect-ratio:1;background:center/contain no-repeat}
+#lbm.fr3 .fbt b{font:700 max(10px,calc(var(--u)*36))/1 Georgia,"Noto Serif",serif;color:#f1e2bf;text-shadow:0 1px 0 #000}
+/* Âm Giới: thẻ raid = ảnh bìa (cổng) + khối thông tin ngay dưới */
+#lbm.fr3 .fcard{flex:0 0 33%;padding:0;display:flex;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden;background:#0a0c0e;gap:0;text-align:left}
+#lbm.fr3 .fcard .fcn{font-size:max(11px,calc(var(--u)*42))}#lbm.fr3 .fcard .fci span{font-size:max(8px,calc(var(--u)*23))}
+#lbm.fr3 .fcv{flex:0 0 57%;background-size:270% auto;background-position:50% 0;background-repeat:no-repeat;border-bottom:calc(var(--u)*4) solid #6b5030;image-rendering:auto}
+#lbm.fr3 .fci{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:calc(var(--u)*5);padding:0 calc(var(--u)*18);min-height:0}
 /* Thụ Lộc nền mới */
 #lbm.dt3{background:rgba(3,2,6,.72)!important;padding:0!important;display:flex;align-items:center;justify-content:center}
 #lbm.dt3 .lbmp{position:relative;width:min(100vw,calc(100vh*1672/941))!important;width:min(100vw,calc(100dvh*1672/941))!important;max-width:none!important;max-height:none!important;aspect-ratio:1672/941;background:url(assets/ui/popup/thuloc2.webp) 0 0/100% 100% no-repeat!important;box-shadow:none!important;border:0!important;padding:0!important;container-type:size;flex:none}
@@ -5943,21 +5981,26 @@ let lbmBack=null;
 let amOpener=null;
 $('#lbmX').addEventListener('click',()=>{clearInterval(window.__nvT);if(lbmK==='amraid'){openLbm('amgioi',amOpener);return}if(lbmBack==='inv'){$('#lbm').hidden=true;$('#lbm').classList.remove('fr3');invFrom='lobby';invSel=null;$('#inv').hidden=false;renderInv();return}if(lbmBack){openLbm(lbmBack);return}$('#lbm').hidden=true;$('#lbm').classList.remove('fr3');showLobby()});
 /* 28/11 popup Nhân Vật (Kỹ Năng, Luyện Đan, Luyện Khí) và Sự Kiện (Thụ Lộc). Dùng khung #lbm hiện có. */
-function nvHeroDraw(){const P0=prof(),cn=$('#nvHero');if(!P0||!cn)return;const g=cn.getContext('2d');g.clearRect(0,0,cn.width,cn.height);const prev=HERO;window.__lbW=profWeapon();try{if(useHero(P0.gender,profWeapon())){const A=HERO.meta.anims.idle,fi=Math.floor((window.__nvF=(window.__nvF||0)+0.125)*(A.fps||6))%A.f.length;g.save();g.scale(2,2);g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(60,104,34,8,0,0,TAU);g.fill();drawHeroFrame(g,'idle',fi,60,104,1,1.25,false);g.restore();HERO=prev}}catch(e){}finally{window.__lbW=null}}
-const STAT_MAIN=[['hp','Sinh lực'],['armor','Phòng thủ'],['dmgW','Ngoại công'],['crit','Chí mạng'],['dmgM','Nội công'],['bSpd','Tốc đánh']];
+function nvHeroDraw(){const P0=prof(),cn=$('#nvHero');if(!P0||!cn)return;const g=cn.getContext('2d'),W=cn.width,H=cn.height;g.clearRect(0,0,W,H);const prev=HERO;window.__lbW=profWeapon();try{if(useHero(P0.gender,profWeapon())){const A=HERO.meta.anims.idle,fi=Math.floor((window.__nvF=(window.__nvF||0)+0.125)*(A.fps||6))%A.f.length,o=window.__nvOff||[W/2-120,H/2-110];
+ g.save();g.translate(o[0],o[1]);g.scale(2,2);g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(60,104,34,8,0,0,TAU);g.fill();drawHeroFrame(g,'idle',fi,60,104,1,1.25,false);g.restore();HERO=prev;
+ /* canh sprite theo bounds của cả người lẫn vũ khí (đo vài khung đầu, ảnh vũ khí có thể tải trễ) */
+ if((window.__nvN=(window.__nvN||0)+1)<=24){const d=g.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1>x0){const bw=x1-x0+1,bh=y1-y0+1;window.__nvOff=[o[0]+(W-bw)/2-x0,o[1]+(H-bh)/2-y0]}}}}catch(e){}finally{window.__lbW=null}}
+const STAT_MAIN=[['hp','Sinh lực'],['armor','Phòng thủ'],['dmgW','Cộng Ngoại công'],['crit','Chí mạng'],['dmgM','Cộng Nội công'],['bSpd','Cộng Tốc đánh']];
 const STAT_MORE=['critD','aspd','speed','dodge','regen','mp','mpR','area','cdr','luck','lifeKill','pickup','dashCdr','godDmg','xp'];
-function fStat(k,v){const u=sn(k)[1],a=Math.abs(v);return (v<0?'−':'')+(a<100&&a%1?a.toFixed(1).replace('.',','):Math.round(a).toLocaleString('vi-VN'))+u}
+function fStat(k,v){const u=sn(k)[1],a=Math.abs(v);return (v<0?'−':(['dmgW','dmgM','bSpd'].includes(k)?'+':''))+(a<100&&a%1?a.toFixed(1).replace('.',','):Math.round(a).toLocaleString('vi-VN'))+u}
 function nvStatsHTML(){const s=lobbyStats();return STAT_MAIN.map(([k,n])=>`<div class="fst"><small>${n}</small><b>${fStat(k,s[k]||0)}</b></div>`).join('')}
 function nvDetailHTML(){const s=lobbyStats(),eb=equipBonus(),bb=bookBonus(),tr=(save.trucco||0)*TRUCCO.hp,rows=[];
  for(const k of [...STAT_MAIN.map(x=>x[0]),...STAT_MORE]){const v=s[k]||0,e=eb[k]||0,b=bb[k]||0,t=k==='hp'?tr:0,bs=BASE[k]||0;if(!v&&!e&&!b&&!t)continue;if(STAT_MAIN.some(x=>x[0]===k)===false&&v===bs&&!e&&!b&&!t)continue;
-  const src=[bs?'Gốc '+fStat(k,bs):'',e?'Trang bị +'+fStat(k,e):'',b?'Bí tịch +'+fStat(k,b):'',t?'Tu luyện +'+fStat(k,t):''].filter(Boolean).join(' · ');
+  const sg=(kk,v)=>(v>0&&!['dmgW','dmgM','bSpd'].includes(kk)?'+':'')+fStat(kk,v),src=[bs?'Gốc '+fStat(k,bs):'',e?'Trang bị '+sg(k,e):'',b?'Bí tịch '+sg(k,b):'',t?'Tu luyện '+sg(k,t):''].filter(Boolean).join(' · ');
   rows.push(`<div class="fdr"><span>${sn(k)[0]}</span><b>${fStat(k,v)}</b><em>${src||'—'}</em></div>`)}
  return rows.join('')||'<p>Chưa có chỉ số phụ.</p>'}
-function renderNV(){$('#lbmT').textContent='Nhân Vật';const P0=prof()||{},S0=(typeof SECTS!=='undefined'&&SECTS[P0.sect])||{},w=eqWeapon();
- const bt=(k,n,sb)=>`<button class="fbt" data-nv="${k}" type="button"><b>${n}</b><small>${sb}</small></button>`;
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT" style="left:33.49%;top:11.9%;width:31.7%;height:10.95%">Nhân Vật</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
- <section class="fp" style="left:14.2%;top:23%;width:40.8%;height:66%"><canvas id="nvHero" class="fhero" width="240" height="220" aria-label="Nhân vật đang dùng"></canvas><div class="fid"><b class="fnm">${P0.name||''}</b><span>Cấp ${P0.lv||1}${S0.n?' · '+S0.n:''}</span><span>Lực chiến <b id="nvCp">${lobbyPower().toLocaleString('vi-VN')}</b></span></div><div class="fbts">${bt('kynang','Kỹ Năng',(S0.n||'Võ học'))}${bt('luyendan','Luyện Đan',MATN.duoc+' '+mats().duoc)}${bt('luyenvk','Luyện Khí',w?w.name:'Chưa có vũ khí')}</div></section>
- <section class="fp fpaper" style="left:56.4%;top:23%;width:40.2%;height:66%"><div class="frib">Thuộc Tính</div><div class="fgrid" id="nvGrid">${nvStatsHTML()}</div><div class="fdet" id="nvDet" hidden>${nvDetailHTML()}</div><button class="fmore" id="nvMore" type="button" aria-expanded="false">Chi tiết</button></section>`;
+function renderNV(){$('#lbmT').textContent='Nhân Vật';const P0=prof()||{},S0=(typeof SECTS!=='undefined'&&SECTS[P0.sect])||{};window.__nvN=0;window.__nvOff=null;
+ const bt=(k,n,ic)=>`<button class="fbt" data-nv="${k}" type="button"><i style="background-image:url(assets/ui/lobby/${ic}.webp)"></i><b>${n}</b></button>`;
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Nhân Vật</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
+ <section class="fp" style="left:14.2%;top:23%;width:40.5%;height:54%"><div class="fyard"><canvas id="nvHero" class="fhero" width="320" height="300" aria-label="Nhân vật đang dùng"></canvas></div><div class="fid"><b class="fnm">${P0.name||''}</b><span>Cấp ${P0.lv||1}${S0.n?' · '+S0.n:''}</span><span>Lực chiến <b id="nvCp">${lobbyPower().toLocaleString('vi-VN')}</b></span></div></section>
+ <section class="fp fpaper" style="left:56.4%;top:23%;width:40.2%;height:54%"><div class="frib">Thuộc Tính</div><div class="fgrid" id="nvGrid">${nvStatsHTML()}</div><div class="fdet" id="nvDet" hidden>${nvDetailHTML()}</div><button class="fmore" id="nvMore" type="button" aria-expanded="false">Chi tiết</button></section>
+ <div class="fbrow">${bt('kynang','Kỹ Năng','nv_kynang')}${bt('luyendan','Luyện Đan','nv_luyendan')}${bt('luyenvk','Luyện Khí','nv_luyenkhi')}</div>`;
  popNav('fNav','inv',false,'nhanvat');nvHeroDraw();window.__nvT=setInterval(()=>{if($('#lbm').hidden||lbmK!=='nhanvat'){clearInterval(window.__nvT);return}nvHeroDraw()},125)}
 function renderSK(){$('#lbmT').textContent='Sự Kiện';
  $('#lbmB').innerHTML=`<div class="skl"><button class="skit" data-skev="diemtam" type="button"><i style="background-image:url(assets/ui/lobby/ic_diemtam.webp)"></i><div><b>Thụ Lộc</b><small>Mở lúc ${DT.slots.map(h=>String(h).padStart(2,'0')+':00').join(', ')}</small><small id="skDT">${dtStatus()}</small></div><span class="skgo">Vào</span></button><p class="dim sm">Các sự kiện khác sẽ mở ở bản sau.</p></div>`}
@@ -6570,14 +6613,14 @@ const RAIDS=[{id:'dia',name:'18 Tầng Địa Ngục',zh:'十八層地獄',cover
  rows:()=>Array.from({length:AM_RULES.floors},(_,i)=>{const n=i+1,F=amFloor(n),e=AM_ENC[n];return{n,area:MAPS[F.map].name,guard:(e?(e.tier==='boss'?'Trùm ':'Mini-boss '):'Canh tầng: ')+amGuardName(n),open:n<=AM_OPEN}}),start:()=>amStartRun()}];
 let amRaidId='dia';
 function renderAM(){$('#lbmT').textContent='Âm Giới';
- const cards=RAIDS.map(r=>`<button class="fcard" data-raid="${r.id}" type="button" style="background-image:linear-gradient(to top,rgba(6,4,8,.92),rgba(6,4,8,.2) 55%,rgba(6,4,8,.05)),url(${r.cover})"><b class="fcn">${r.name}</b><small class="fcz">${r.zh}</small><span>Tầng cao nhất đã qua: <b>${r.best()}</b></span><span>Lượt hôm nay: <b>${r.runs()}</b></span></button>`).join('');
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT" style="left:33.49%;top:11.9%;width:31.7%;height:10.95%">Âm Giới</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
+ const cards=RAIDS.map(r=>`<button class="fcard" data-raid="${r.id}" type="button"><div class="fcv" style="background-image:url(${r.cover})"></div><div class="fci"><b class="fcn">${r.name}</b><small class="fcz">${r.zh}</small><span>Đã vượt <b>${r.best()}/${r.floors}</b> tầng</span><span>${r.runs()}</span></div></button>`).join('');
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Âm Giới</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
  <section class="fp fetch" style="left:14.2%;top:23%;width:82.4%;height:66%"><div class="fcards">${cards}</div></section>`;
  popNav('fNav','inv',false,'amgioi')}
 function renderAMD(){const r=RAIDS.find(x=>x.id===amRaidId)||RAIDS[0],cp=r.cp(),left=r.left(),rows=r.rows();$('#lbmT').textContent=r.name;
  const lst=rows.map(x=>`<div class="fr${x.open?'':' off'}${x.n===cp?' cur':''}" data-fl="${x.n}"><i>${x.n}</i><div><b>${x.area}</b><small>${x.guard}</small></div>${x.n===cp?'<em>'+(cp>1?'Điểm lưu':'Khởi đầu')+'</em>':''}${x.open?'':LOCK_IMG}</div>`).join('');
  const can=left>0&&cp<=AM_OPEN;
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT" style="left:33.49%;top:11.9%;width:31.7%;height:10.95%">Âm Giới</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Âm Giới</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
  <section class="fp fraid" style="left:14.2%;top:23%;width:82.4%;height:66%"><div class="frh"><div><b>${r.name} <small>${r.zh}</small></b><span>Tầng cao nhất đã qua: <b>${r.best()}</b></span><span>Lượt hôm nay: <b>${r.runs()}</b></span></div></div><div class="frl" id="amList">${lst}</div><button id="amGo" class="fgo" type="button" ${can?'':'disabled'}>${cp>1?'Tiếp tục tầng '+cp:'Xuống tầng 1'}</button></section>`;
  popNav('fNav','inv',false,'amgioi');const cur=$('#amList .cur');if(cur)cur.scrollIntoView({block:'nearest'})}
 $('#lbmB').addEventListener('click',e=>{if(e.target.closest('#fX')){$('#lbmX').click();return}const rc=e.target.closest('[data-raid]');if(rc){amRaidId=rc.dataset.raid;openLbm('amraid','amgioi');return}if(e.target.closest('#nvMore')){const d=$('#nvDet'),bt=$('#nvMore'),o=d.hidden;d.hidden=!o;$('#nvGrid').hidden=false;bt.textContent=o?'Thu gọn':'Chi tiết';bt.setAttribute('aria-expanded',o);if(o){d.innerHTML=nvDetailHTML()}return}if(e.target.closest('#amGo')&&!window.__amBusy){window.__amBusy=1;(RAIDS.find(x=>x.id===amRaidId)||RAIDS[0]).start();setTimeout(()=>{window.__amBusy=0},1500)}});
@@ -7041,6 +7084,11 @@ function eqCompareHTML(it){const inv=invList(),eq=eqMap(),cur=inv.find(x=>x.id==
  const head=`<div class="cmph">${cur?'So với <b>'+cur.name+'</b>':'Ô đang trống'}</div>`;
  if(!rows.length)return `<div class="cmp">${head}<div class="cmpr eq">Chỉ số không đổi</div></div>`;
  return `<div class="cmp">${head}${rows.slice(0,3).map(line).join('')}${rows.length>3?`<details class="cmpm"><summary>Xem thêm (${rows.length-3})</summary>${rows.slice(3).map(line).join('')}</details>`:''}</div>`}
+/* 30/11 thông tin cường hóa gọn cho tờ giấy Hành Nang (thao tác nâng cấp ở Luyện Khí) */
+function forgeInfoHTML(it){const lv=forgeLevel(it),rows=[];
+ if(it.slot==='vk'){for(const[n,t,seen]of[[3,'Đòn thường bỏ qua 5% giáp',true],[6,'Phá Thế Trảm (C)',forgeSeen(6)],[9,'Kiếm khí',forgeSeen(9)]])rows.push([n,seen?t:'Hiệu ứng +'+n+' chưa mở'])}
+ else{const pk=forgePerk(it);if(pk)FORGE_MILESTONES.forEach((m,i)=>rows.push([m,sn(pk.stat)[0]+' +'+pk.values[i].toLocaleString('vi-VN')+(sn(pk.stat)[1]||'')]))}
+ return '<div class="fgi"><b>'+(it.damaged?'Hư hỏng':'Cường hóa +'+lv)+'</b>'+rows.map(([n,t])=>'<div class="fgr'+(lv>=n?' on':'')+'"><i>+'+n+'</i><span>'+t+'</span></div>').join('')+'</div>'}
 function renderInv(){const inv=invList(),eq=eqMap();
  /* 27/11 nền mới (menu trái, khung ô vẽ sẵn): chỉ ghép icon thật, chữ, chỉ số; ô trang bị và 20 ô túi đặt theo toạ độ ảnh 1672x941 */
  popNav('ipNav','inv',invFrom!=='lobby');
@@ -7064,12 +7112,11 @@ function renderInv(){const inv=invList(),eq=eqMap();
  if(!it&&String(invSel).startsWith('vat:')){const v=vatList().find(x=>'vat:'+x.k===invSel);if(v){$('#idet').innerHTML=`<div class="gdh"><div class="gdi3"><i class="gv" style="${v.st}">${v.g||''}</i></div><div class="gdn2"><b>${v.n}</b><span>Vật phẩm · Số lượng ${v.q}</span></div></div>`;$('#ipStat').innerHTML=`<p class="gds">${v.d}</p>`;$('#ipAct').replaceChildren();return}}
  if(!it&&String(invSel).startsWith('slot:')){const k=invSel.slice(5),S0=SLOTS[k];if(S0){$('#idet').innerHTML=`<div class="gdh"><div class="gdi3"><i class="sil" style="${slotSil(k)}"></i></div><div class="gdn2"><b>${({boi:'Nhẫn / Ngọc bội'})[k]||S0.n}</b><span>Ô đang trống</span></div></div>`;$('#ipStat').innerHTML=`<p class="gds">Chọn một món cùng loại trong túi để xem so sánh và mặc.</p>`;$('#ipAct').replaceChildren();return}}
  if(!it){$('#idet').innerHTML=`<p class="gdp3">Chạm vào món đồ để xem chi tiết</p>`;$('#ipStat').innerHTML='';$('#ipAct').replaceChildren();return}
- const worn=eq[it.slot]===it.id,need=TIER_LV[it.tier],lock=!worn&&(it.damaged?'Đồ hư hỏng, cần sửa chữa trước khi mặc':heroLv()<need?'Cần đạt Cấp '+need+' để mặc đồ '+TIERS[it.tier].n:'');
- $('#idet').innerHTML=`<div class="gdh"><div class="gdi3">${itemEl(it,0)}</div><div class="gdn2"><b class="tname t${it.tier}">${it.name}</b><span>${TIERS[it.tier].n} · ${TIERS[it.tier].k} · ${SLOTS[it.slot].n} · ${it.lv?'Cấp '+it.lv:'Màn '+it.st}${worn?' · <i>Đang mặc</i>':''}</span></div></div>`;
- $('#ipStat').innerHTML=`<div class="istat">${itemStats(it)}</div>${worn?'':eqCompareHTML(it)}${forgeMarkup(it)}
-  <div class="cbtns">${worn?'<button class="btn" id="ueq">Tháo ra</button>':'<button class="btn gold" id="deq"'+(lock?' disabled':'')+'>Mặc</button>'}<button class="btn" id="dsc" ${worn?'disabled title="Đang mặc, tháo ra trước"':'title="Phân giải lấy '+TIERS[it.tier].v+' Đồng Tệ"'}>Phân giải${worn?'':' +'+TIERS[it.tier].v}</button></div>`;
- why.textContent=lock;
- {const act=$('#ipAct'),cb=$('#ipStat .cbtns');if(act)act.replaceChildren(...(cb?[cb]:[]))}
+ const worn=eq[it.slot]===it.id,need=TIER_LV[it.tier],lock=worn?'':(it.damaged?'Đồ hư hỏng, cần sửa chữa trước khi mặc':heroLv()<need?'Cần đạt Cấp '+need+' để mặc đồ '+TIERS[it.tier].n:'');
+ $('#idet').innerHTML='';
+ $('#ipStat').innerHTML=`<div class="dhd"><b class="dnm tname t${it.tier}">${it.name}</b><span class="dmeta">${TIERS[it.tier].n} · ${TIERS[it.tier].k} · ${SLOTS[it.slot].n} · ${it.lv?'Cấp '+it.lv:'Màn '+it.st}</span>${worn?'<em class="wornb">Đang mặc</em>':''}</div><div class="istat">${itemStats(it)}</div>${worn?'':eqCompareHTML(it)}${forgeInfoHTML(it)}${worn?'':'<button class="dscb" id="dsc" type="button" title="Phân giải lấy '+TIERS[it.tier].v+' Đồng Tệ">Phân giải · +'+TIERS[it.tier].v+' Đồng Tệ</button>'}`;
+ $('#ipAct').innerHTML=`<div class="cbtns">${worn?'<button class="btn" id="ueq" type="button">Tháo ra</button>':'<button class="btn gold" id="deq" type="button"'+(lock?' disabled':'')+'>Mặc</button>'}</div>`;
+ why.textContent=lock||'';
  fitText($('#ipName'));
  if(it){paintIcons($('#idet'));paintIcons($('#ipStat'));const q=$('#deq'),u=$('#ueq');if(q)q.onclick=()=>{equip(it.id);renderInv()};if(u)u.onclick=()=>{unequip(it.slot);renderInv()};
   const forge=$('#forgeDo');
@@ -7086,7 +7133,7 @@ function renderInv(){const inv=invList(),eq=eqMap();
     $('#idet').prepend(result);
    }
   };
-  $('#dsc').onclick=()=>{if(eqMap()[it.slot]===it.id)return;save.inv=inv.filter(x=>x.id!==it.id);save.ngoc=(save.ngoc||0)+TIERS[it.tier].v;invSel=null;persist();renderInv()}}
+  const ds=$('#dsc');if(ds)ds.onclick=()=>{if(eqMap()[it.slot]===it.id)return;if(ds.dataset.ok!=='1'){ds.dataset.ok='1';ds.textContent='Bấm lần nữa để phân giải';clearTimeout(ds._t);ds._t=setTimeout(()=>{ds.dataset.ok='';ds.textContent='Phân giải · +'+TIERS[it.tier].v+' Đồng Tệ'},3000);return}save.inv=inv.filter(x=>x.id!==it.id);save.ngoc=(save.ngoc||0)+TIERS[it.tier].v;invSel=null;persist();renderInv()}}
 }
 $('#inv').addEventListener('click',e=>{const tb=e.target.closest('#ipTabs button');if(tb){invTab=tb.dataset.tab;invPg=0;renderInv();return}const pg=e.target.closest('#ipPg button');if(pg){invPg=Math.max(0,invPg+(+pg.dataset.pg));renderInv();return}const vt=e.target.closest('[data-vat]');if(vt){invSel='vat:'+vt.dataset.vat;renderInv();return}const gs=e.target.closest('.gs3');if(gs){invSel=eqMap()[gs.dataset.k]||'slot:'+gs.dataset.k;renderInv();return}const d=e.target.closest('.item');if(d&&d.dataset.id&&!e.target.closest('#idet')&&!e.target.closest('#ipStat')){invSel=d.dataset.id;renderInv()}});
 /* TEST (25/11, chủ game muốn xem full đồ): mỗi lần bấm phát và MẶC cả bộ kế tiếp (7 bộ x 7 phẩm màu), bỏ qua yêu cầu cấp. Xóa khi duyệt xong. */
