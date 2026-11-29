@@ -1,0 +1,82 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE — ĐỒNG BỘ "CỐT NHA HUYẾT ĐAO" (BẢN CHUẨN NÉT GAME V2) — ĐOẠN HỒN CỐC (doanhon)
+Cache-busting bắt buộc cho mọi ảnh trong gói này: ?v=2911dhcotdao2
+================================================================================
+
+MỤC TIÊU TỔNG THỂ:
+Đồng bộ tuyệt đối 100% cùng MỘT thanh Trọng Đao duy nhất ("Cốt Nha Huyết Đao" — vẽ đúng chuẩn hội họa bán tả thực u tối trầm cổ của IMG_7812 / Thiên Cương: xương ố cổ gai nanh #B8A689, hộ thủ đầu lâu sừng quỷ, lưỡi sắt đen rãnh máu #A81818, chuôi quấn vải kèm xích sắt đỏ thẫm & dải bùa vàng rách) xuyên suốt Vũ khí cầm tay (WSOCK), Đánh thường ABC, Skill Q (cầm đao xoay + di chuyển), Skill F (Pháp Tướng Quỷ Cốt chém bồi), Skill C (đổi thành Nội Tại khi Chí Mạng gọi Cánh Tay Quỷ cầm Cốt Đao đánh thường phụ) và 4 Icon HUD tràn khung.
+- Giữ nguyên 100% Đại Chiêu X (A Tỳ / Vạn Cốt Huyết Nguyệt Ngục) và Buff V (Huyết Giáp Phản Thệ).
+- Giữ tương thích ngược normSectKey: tramyeu -> doanhon.
+
+--------------------------------------------------------------------------------
+1. DANH SÁCH FILE TÀI NGUYÊN MỚI CẦN COPY VÀO game/assets/ (Tổng VFX+Đao = 1.34 MB <= 3.5 MB)
+--------------------------------------------------------------------------------
+[Vũ khí gắn tay nhân vật — 32-bit RGBA khóa đặc alpha=255]
+- game/assets/weapons/doanhon/wpn_dh_cot_nha_dao.png?v=2911dhcotdao2     (184×69)
+
+[VFX Kỹ năng & Đánh thường — 32-bit RGBA sạch nền #000000, mượt Lanczos, KHÔNG quantize 8-bit]
+- game/assets/vfx/doanhon/vfx_dh_basic_a.png?v=2911dhcotdao2             (380×242 — Nhịp A Hoành Trảm sóng tơ khí)
+- game/assets/vfx/doanhon/vfx_dh_basic_b.png?v=2911dhcotdao2             (380×245 — Nhịp B Nghịch Phách Trảm hất xéo)
+- game/assets/vfx/doanhon/vfx_dh_basic_c_cleave.png?v=2911dhcotdao2      (400×386 — Nhịp C+6 Bổ Đôi Cốt Nha Huyết Đao)
+- game/assets/vfx/doanhon/vfx_dh_q_spin_blade.png?v=2911dhcotdao2        (280×105 — Thanh Cốt Nha Huyết Đao HD quay theo tay ở Skill Q)
+- game/assets/vfx/doanhon/vfx_dh_q_whirlwind_slash.png?v=2911dhcotdao2   (460×433 — Vòng lốc tơ khí xương-máu-xích-bùa vàng của Skill Q)
+- game/assets/vfx/doanhon/vfx_dh_f_bone_avatar.png?v=2911dhcotdao2       (390×400 — Pháp Tướng Quỷ Cốt cầm Cốt Nha Huyết Đao)
+- game/assets/vfx/doanhon/vfx_dh_f_avatar_cleave.png?v=2911dhcotdao2     (430×285 — Vệt đại trảm của Pháp Tướng Quỷ Cốt)
+- game/assets/vfx/doanhon/vfx_dh_c_crit_demon_arm.png?v=2911dhcotdao2    (430×249 — Cánh Tay Quỷ xích sắt cầm Cốt Đao phóng sóng khí khi Chí Mạng)
+- game/assets/vfx/doanhon/vfx_dh_c_crit_slash_arc.png?v=2911dhcotdao2    (390×259 — Vệt chém đòn thường phụ kèm tia chớp Bạo Kích)
+
+[Icons HUD 1:1 256×256 tràn khung đồng bộ HUD game (#0E1018, không viền lồng thừa bên trong)]
+- game/assets/icons/doanhon/icon_dh_attack_cot_dao.png?v=2911dhcotdao2   (Nút Đánh thường / Vũ khí)
+- game/assets/icons/doanhon/icon_dh_q_toan_phong.png?v=2911dhcotdao2     (Nút Skill Q — 1 Cốt Đao quét lốc, thay hẳn icon song kiếm cũ)
+- game/assets/icons/doanhon/icon_dh_f_phap_tuong.png?v=2911dhcotdao2     (Nút Skill F — Pháp Tướng Quỷ Cốt)
+- game/assets/icons/doanhon/icon_dh_c_quy_thu_passive.png?v=2911dhcotdao2(Nút Skill C Nội Tại — Tay Quỷ Cốt Đao Chí Mạng)
+
+--------------------------------------------------------------------------------
+2. QUY TẮC RENDER BẮT BUỘC TRONG game/index.html
+--------------------------------------------------------------------------------
+- Giữ quy chuẩn render của engine (`ctx.imageSmoothingEnabled = false` theo luật CLAUDE.md) và đặc biệt tuân thủ quy tắc Alpha 65/35 cho MỌI đòn VFX (ABC, F, C Passive):
+  + Trong 65% thời lượng đầu (`progress <= 0.65`): BẮT BUỘC giữ `ctx.globalAlpha = 1.0` (không mờ dần ngay từ t = 0).
+  + Chỉ trong 35% cuối (`progress > 0.65`): giảm dần `ctx.globalAlpha = 1.0 - (progress - 0.65) / 0.35`.
+
+--------------------------------------------------------------------------------
+3. CHI TIẾT TRIỂN KHAI TỪNG KỸ NĂNG CỦA PHÁI ĐOẠN HỒN CỐC (doanhon)
+--------------------------------------------------------------------------------
+
+A. VŨ KHÍ CẦM TAY (`wpn_dh_cot_nha_dao.png` — XÓA BỎ ĐAO TÍM CŨ)
+- Thay hoàn toàn sprite cây đao màu tím cũ của phái `doanhon` bằng `wpn_dh_cot_nha_dao.png` (184×69, vẽ chiều dài hiển thị ~100–108px tương xứng với nhân vật ~104px).
+- Tọa độ tâm nắm chuôi gắn vào `WSOCK`: `anchorX = 0.21 * width`, `anchorY = 0.48 * height`, mũi đao hướng sang phải (+X), lật theo hướng mặt nhân vật.
+- Khi đang xoay `Skill Q`, tạm ẩn cây đao tĩnh ở `WSOCK` để vẽ cây đao xoay 360° liền tay của Skill Q.
+
+B. ĐÒN ĐÁNH THƯỜNG A - B - C (+6) (Thực chiến 3 nhịp Trọng Đao)
+- XÓA BỎ HOÀN TOÀN vòng elip màu cam vẽ code dưới đất ở nhịp đánh cũ và con Quỷ Ảnh ở nhịp 3 cũ.
+- 3 nhịp mới:
+  + Nhịp A (`vfx_dh_basic_a.png`, w=195, h=124, dur=0.25s, 100% ATK): Hoành Trảm ngang trước mặt theo `aimAngle`.
+  + Nhịp B (`vfx_dh_basic_b.png`, w=195, h=126, dur=0.25s, 115% ATK): Nghịch Phách Trảm hất xéo ngược từ dưới lên.
+  + Nhịp C (+6) (`vfx_dh_basic_c_cleave.png`, w=220, h=212, dur=0.36s, 185% ATK): Nhân vật nhích tới `16px`, bổ dọc Cốt Nha Huyết Đao từ trên xuống trước mặt, kích hoạt `2 frame hit-stop` + rung nhẹ `3px`. Không vẽ vòng tròn 360°.
+
+C. SKILL Q — "BẠCH CỐT TOÀN PHONG TRẢM" (Nhân vật cầm Cốt Đao xoay 360° + Di chuyển tự do)
+- Thời lượng xoay: `4.5s`, Hồi chiêu: `9.0s`.
+- Nhân vật VỪA XOAY VỪA DI CHUYỂN TỰ DO BẰNG JOYSTICK, nhận **+20% tốc độ di chuyển**, miễn làm chậm nhẹ và đi xuyên va chạm thân quái thường.
+- Gây sát thương bán kính `155px` mỗi `0.35s` (**65% ATK / nhịp** + **Hút 10% Máu**, có tính Chí Mạng để kích hoạt Nội Tại C).
+- Render 2.5D đồng bộ:
+  + `qSpinAngle += dt * 15.0` (rad/s).
+  + Lốc xoáy: `ctx.translate(P.x, P.y - 34)` -> `ctx.scale(1, 0.62)` -> `ctx.rotate(qSpinAngle)` -> vẽ `vfx_dh_q_whirlwind_slash.png` cỡ `340×320` tại tâm (0,0).
+  + Cốt Nha Huyết Đao quay liền tay: `ctx.translate(P.x, P.y - 42)` -> `ctx.scale(1, 0.68)` -> `ctx.rotate(qSpinAngle)` -> vẽ `vfx_dh_q_spin_blade.png` cỡ `180×68` với điểm chuôi tại `(-38, -32)` vươn thẳng từ tay nhân vật quét dọc vành lốc xoáy.
+
+D. SKILL F — "ĐOẠN MẠCH HUYẾT THỆ · CỐT MA PHÁP TƯỚNG" (Pháp Tướng hiện sau lưng chém bồi)
+- XÓA BỎ HOÀN TOÀN 2 cánh tay cầm đao đen-đỏ to bè chĩa ngang hông ở bản cũ.
+- Hiến **12% Máu hiện tại** (sàn an toàn **15% HP tối đa**), duy trì `5.0s`, Hồi chiêu `12.0s`.
+- Mỗi khi nhân vật vung đòn A/B/C (hoặc tự động mỗi `0.60s` lên mục tiêu gần nhất khi đang xoay `Skill Q`):
+  + Hiện **Pháp Tướng Quỷ Cốt** (`vfx_dh_f_bone_avatar.png`, vẽ cỡ `230×236`) ngay sau lưng nhân vật `(P.x - dirX * 26, P.y - 100)` trong `0.42s` (giữ `alpha = 1.0` suốt 65% đầu).
+  + Đồng thời quét vệt đại trảm `vfx_dh_f_avatar_cleave.png` (vẽ cỡ `250×165`, giữ `alpha = 1.0` suốt 65% đầu) chồng lên hướng đao nhân vật, gây **85% ATK diện rộng** + **Hút 15% Máu** (có tính Chí Mạng).
+
+E. SKILL C (ĐỔI THÀNH KỸ NĂNG NỘI TẠI / PASSIVE Ô C) — "HUYẾT THỆ QUỶ THỦ"
+- Ô Skill C trên HUD đổi thành **Kỹ Năng Nội Tại** dùng `icon_dh_c_quy_thu_passive.png` (không tốn NL, cộng nền **+8% Tỉ Lệ Chí Mạng** cho phái `doanhon`, hồi nội tại ngắn `ICD = 0.75s` hiển thị vòng quay mờ trên ô C khi vừa nổ).
+- Khi bất kỳ đòn đao nào (ABC, Q xoay, hoặc F) gây **BẠO KÍCH (Critical Hit)** và hết ICD `0.75s`:
+  + Sau `0.08s`, từ sát vai nhân vật phóng vọt ra **Cánh Tay Quỷ xích sắt cầm Cốt Nha Huyết Đao bọc sóng khí nón** (`vfx_dh_c_crit_demon_arm.png`, vẽ cỡ `250×145` xoay hướng thẳng vào mục tiêu vừa bị chí mạng, nhích lao tới `24px` trong `0.36s`, giữ `alpha = 1.0` suốt 65% đầu) kèm hiệu ứng chém bồi `vfx_dh_c_crit_slash_arc.png` (`210×140`).
+  + Đòn này tính là **1 Đòn Đánh Thường Phụ (140% ATK)** + hồi **6% Máu đã mất** + cộng +1 Liên Kích.
+
+F. KIỂM TRA CUỐI (CLAUDE.md)
+- 0 lượt PixelLab.
+- Kiểm tra đủ 8 cỡ màn ngang (#rot): 550×278, 811×260, 667×375, 852×393, 932×430, 956×440, 1100×620, 1280×720; nút HUD crop 6–8% mép ngoài đồng bộ.
+- Chạy `pack_check.sh` xác nhận VFX phái `doanhon` <= 3.5 MB, Boot <= 6.1 MB.
