@@ -2624,6 +2624,8 @@ html body #dashBtn.ms svg,html body #dashBtn.ms>span{display:none!important}
 #inv .ipStat .cmpr.dn b{color:#a3220f}
 #inv .ipStat .cmpr.eq{display:block;text-align:center;color:#5a3e24}
 #inv .ipStat .cmpm summary{cursor:pointer;color:#6a4a20;font:700 max(7px,calc(var(--u)*20))/1.5 "Noto Serif",serif;margin-top:calc(var(--u)*4)}
+#godInfo{margin-top:8px;display:flex;flex-direction:column;gap:5px}#godInfo h3{margin:2px 0 2px}#godInfo .gik{display:flex;gap:8px;align-items:flex-start;background:rgba(0,0,0,.28);border:1px solid #3a2a1e;border-radius:6px;padding:5px 8px}#godInfo .gik i{flex:none;font-style:normal;font-weight:800;min-width:20px;text-align:center;color:#e8c878;border:1px solid #7a5a2a;border-radius:4px;font-size:12px;padding:1px 3px}#godInfo .gik b{display:block;font-size:13px;color:#ecdcb6}#godInfo .gik small{display:block;color:#a9998a;font-size:11px;line-height:1.35}@media (max-height:460px){#godInfo .gik small{display:none}}
+/* 30/11 tiêu đề Vượt Ải gọn ở màn thấp để khỏi che nội dung khi cuộn */@media (max-height:460px){#menu .wrap{padding-top:0!important}#menu .mhead{margin-top:0!important;padding:3px 10px!important;background:#120b08!important;opacity:1!important;border-bottom:1px solid #3a2418}html body #menu .mhead h1{font-size:17px!important;margin:0!important}#menu .mhead .btn{padding:3px 10px!important;min-height:0!important}}
 </style>
 </head>
 <body>
@@ -2731,7 +2733,7 @@ html body #dashBtn.ms svg,html body #dashBtn.ms>span{display:none!important}
    <div class="lbgrid" id="lbGrid"></div>
   </div>
   <div id="lbm" class="lbm" hidden><div class="lbmp"><div class="lbmh"><b id="lbmT"></b><button id="lbmX" class="btn">Trở lại</button></div><div id="lbmB" class="lbmb"></div></div></div>
-  <span id="lbRes" class="lbcurs"><span class="lbcur" data-c="dong" role="img"><i></i><b>0</b></span><span class="lbcur" data-c="hon" role="img"><i></i><b>0</b></span><span class="lbcur" data-c="nap" role="img"><i></i><b>0</b></span></span><button id="lbGear" class="lbgear" type="button" aria-label="Cài đặt" title="Cài đặt">⚙</button>
+  <span id="lbRes" class="lbcurs"><span class="lbcur" data-c="dong" role="img" tabindex="0" title="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp" aria-label="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp" data-tip="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp"><i></i><b>0</b></span><span class="lbcur" data-c="hon" role="img" tabindex="0" title="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi" aria-label="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi" data-tip="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi"><i></i><b>0</b></span><span class="lbcur" data-c="nap" role="img" tabindex="0" title="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận" aria-label="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận" data-tip="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận"><i></i><b>0</b></span></span><button id="lbGear" class="lbgear" type="button" aria-label="Cài đặt" title="Cài đặt">⚙</button>
   <footer class="lbfoot"><button id="lbSwap" class="lbswap" type="button" title="Đổi giới tính, tên, kiểu tóc">⇄ Đổi nhân vật</button><span class="seglb">Tầm nhìn</span><div class="seg" data-seg="view"><button data-v="gan">Gần</button><button data-v="vua">Vừa</button><button data-v="xa">Xa</button></div><span class="seglb lbrow">Độ nét</span><div class="seg" data-seg="res"><button data-v="cao">Cao</button><button data-v="vua">Vừa</button><button data-v="thap">Thấp</button></div><label class="toggle"><input type="checkbox" id="lowfx3"> Giảm hiệu ứng</label><label class="toggle"><input type="checkbox" id="perf3"> Đo hiệu năng</label><small class="credit">Nhân vật NPC: HOANTDZ · Đồ họa, âm thanh: Wuxia Pixel Assets (DQYYY) · VFX: KanaWorks_AI (@KanaWorks_AI)</small></footer>
  </div>
 </section>
@@ -2758,6 +2760,7 @@ html body #dashBtn.ms svg,html body #dashBtn.ms>span{display:none!important}
    <div class="panel">
     <h2>Thần tướng</h2>
     <div id="gods"></div>
+    <div id="godInfo"></div>
     <p class="dim sm">Đủ Nộ thì thần giáng: đổi toàn bộ ngoại hình, vũ khí và bộ chiêu. Hết Nộ trở về người phàm với nguyên vẹn nâng cấp.</p>
    </div>
   </div>
@@ -6023,6 +6026,7 @@ function tutRender(){
  }else action.textContent=d.action;
  if(wasHidden)target.focus({preventScroll:true});
 }
+document.addEventListener('click',e=>{const cu=e.target.closest&&e.target.closest('.lbcur');if(cu&&cu.dataset.tip){try{notice(cu.dataset.tip.split(': ')[0],cu.dataset.tip.split(': ').slice(1).join(': '))}catch(x){}}});
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#tutSkip'))return;if(!G||!G.tut)return;G.tut.step=TUT.length;tutSave();G.tut=null;try{tutRender()}catch(x){}const p=$('#tut'),sh=$('#tutShade'),fo=$('#tutFocus');if(p)p.hidden=true;if(sh)sh.hidden=true;if(fo)fo.hidden=true});
 function tutSave(){
  const {step,started}=G.tut;
@@ -7534,6 +7538,7 @@ function buildMenu(){
   <div class="stafee"><b>Nhận rương trùm: ${CHEST_STA} thể lực</b> · đang có ${staTick().v}/${STA.max}${staTick().v<CHEST_STA?' · <em>không đủ, lượt này chỉ là tập ải</em>':''}<br><small>${dropTableTxt(sel.star)}</small></div>
   <label class="toggle keo"><input type="checkbox" id="keoChk" ${sel.keo?'checked':''}> <span><b>Kèo săn trùm</b>: phá 2 cột băng trước khi hạ trùm → rương trùm thêm 1 lượt roll dược liệu</span></label>`}
  if(!godOwned(sel.god))sel.god=CM.start;$('#gods').innerHTML=Object.entries(GODS).map(([k,g])=>`<button class="opt gopt${sel.god===k?' on':''}${godOwned(k)?'':' lockg'}" data-o="${k}" ${godOwned(k)?'':'disabled'}><canvas></canvas><span><b>${g.name}</b><small>${g.wname} · ${g.role}</small><small>Thần giáng ${g.dur}s · Hồi ${g.cd}s · ×${g.mult}</small></span><span class="tier" style="background:${TIERC[g.tier]}">${g.tier}</span></button>`).join('');
+ {const g=GODS[sel.god];const gi=$('#godInfo');if(g&&gi)gi.innerHTML='<h3>Bộ chiêu '+g.name+'</h3>'+[{n:g.basic.name,k:'A',d:'Đánh thường tự động'}].concat((g.skills||[]).map(k=>({n:k.name,k:k.hotkey||'',d:k.desc||''}))).map(k=>'<div class="gik"><i>'+k.k+'</i><span><b>'+k.n+'</b><small>'+k.d+'</small></span></div>').join('')}
  document.querySelectorAll('#gods canvas').forEach((cn,i)=>{const g=Object.values(GODS)[i];portrait(cn,g.look,g.wpn,'#4a2a0c')});
  const b=save.best?`Kỷ lục: ${save.best>10?'đã hạ Ngưu Ma Vương':'đợt '+save.best}${save.wins?' · '+save.wins+' lần thắng':''} · Đồng Tệ: ${save.ngoc||0}`:'';$('#best').textContent=b;
  $('#lowfx1').checked=LOWFX;
@@ -7661,6 +7666,7 @@ $('#optNums').addEventListener('change',e=>{SET.nums=e.target.checked;saveSet()}
 function pauseStats(){const t=Math.floor(G.t),mm=String(Math.floor(t/60)).padStart(2,'0'),ss=String(t%60).padStart(2,'0');
  const row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
  $('#pzStats').innerHTML=row('Màn',G.stage)+row('Đợt',G.wave>=10?'Trùm':G.sw+'/5')+row('Thời gian',mm+':'+ss)+row('Hạ gục',G.kills)+row('Cấp',G.level)+row('Tiền',G.coins)+row('Sát thương',G.dmgDealt>=1e6?(G.dmgDealt/1e6).toFixed(1)+'M':G.dmgDealt>=1e4?Math.round(G.dmgDealt/1e3)+'K':Math.round(G.dmgDealt))+row('Bản đồ',MAPS[G.cfg.map].name)}
+ for(const c of $('#pzStats').children){if(/Bản đồ/.test(c.textContent)){c.style.gridColumn='1/-1';c.style.overflow='visible';for(const d of c.querySelectorAll('*')){d.style.whiteSpace='normal';d.style.overflow='visible';d.style.textOverflow='clip'}}}
 {const p=document.getElementById('optPerf');if(p)p.addEventListener('change',e=>perfSet(e.target.checked))}
 for(const id of['#lowfx1','#lowfx2'])$(id).addEventListener('change',e=>{LOWFX=e.target.checked;save.lowfx=LOWFX;persist();wispSync()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!rotationBlocked()&&G&&G.state==='play'&&!G.paused&&!G.inspect)togglePause()});
