@@ -4780,7 +4780,7 @@ function hudFit(){const hud=$('#hud');if(!hud||hud.hidden)return;const vb=$('#vb
 setInterval(hudFit,300);addEventListener('resize',()=>setTimeout(hudFit,50));
 
 function resize(){
- DPR=Math.min(devicePixelRatio||1,LOWFX?1.5:MOBILE?3:2);{const rc=window.__resAuto||(SET.res==='thap'?1:SET.res==='vua'?1.5:0);if(rc)DPR=Math.min(DPR,rc)}/* 27/11 Độ nét: Cao = như cũ, Vừa ≤1,5, Thấp = 1; __resAuto = tự hạ khi máy chậm *//* 24/11: trước đây điện thoại bị chặn ở 1,5 nên khung vẽ bị trình duyệt phóng lên (iPhone DPR 3 = phóng gấp 2) và game bị mờ; nay dùng độ phân giải thật (tối đa 3). Bật "Giảm hiệu ứng" thì hạ về 1,5 cho máy yếu. */VW=cv.offsetWidth||innerWidth;VH=cv.offsetHeight||innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
+ if(window.__resAuto==null){try{window.__resAuto=+localStorage.getItem('tdst_ra')||0}catch(e){window.__resAuto=0}}DPR=Math.min(devicePixelRatio||1,LOWFX?1.5:MOBILE?2:2);{const rc=window.__resAuto||(SET.res==='thap'?1:SET.res==='vua'?1.5:0);if(rc)DPR=Math.min(DPR,rc)}/* 27/11 Độ nét: Cao = như cũ, Vừa ≤1,5, Thấp = 1; __resAuto = tự hạ khi máy chậm *//* 24/11: trước đây điện thoại bị chặn ở 1,5 nên khung vẽ bị trình duyệt phóng lên (iPhone DPR 3 = phóng gấp 2) và game bị mờ; nay dùng độ phân giải thật (tối đa 3). Bật "Giảm hiệu ứng" thì hạ về 1,5 cho máy yếu. */VW=cv.offsetWidth||innerWidth;VH=cv.offsetHeight||innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
  ZOOM=clamp(Math.min(VW,VH)/(Math.min(VW,VH)<520?470:700)*(window.__zboost||1),0.5,1.5);/* 25/11: thử phóng cả game ×1,33 nhưng vùng nhìn hẹp khó né skill (chủ game) -> hoàn nguyên; nhân vật chính phóng riêng bằng HERO.SC (xem dưới); window.__zboost=1,33 để thử lại */
  /* 25/11: ép ZOOM×DPR về SỐ NGUYÊN (mỗi pixel art = cả số nguyên pixel màn hình) để nền/quái/nhân vật nét, không lởm chởm. Làm tròn lên nếu ≤+25%, không thì xuống nếu ≥-20%; tắt bằng window.__noSnap=1 */
  /* 25/11 chủ game: "zoom out xíu, nhìn gần quá không thấy quái và né đòn". Tầm nhìn (SET.view): 'gan' = như cũ (làm tròn LÊN thành số nguyên, có máy bị gần hơn thiết kế tới 20%); 'vua' (mặc định) = đúng thiết kế, làm tròn GẦN NHẤT (màn DPR>=2 cho nửa bậc (2,5 hoặc 1,5) nên pixel xen 2 và 3 điểm màn hình, ít thấy ở màn ~330-460 ppi; DPR<2 vẫn số nguyên; luôn lấy min với bậc của 'gan' để không bao giờ gần hơn cũ); 'xa' = thu thêm 20%. */
@@ -7635,7 +7635,7 @@ $('#pauseBtn').addEventListener('click',()=>togglePause());
 $('#tnBye').addEventListener('click',closeShop);$('#tnList').addEventListener('click',e=>{const b=e.target.closest('[data-tn]');if(b)buyShop(+b.dataset.tn)});
 $('#tlGo').addEventListener('click',()=>{if(G.am)amLootDone();else exitArena()});$('#tlList').addEventListener('click',e=>{const b=e.target.closest('[data-eq]');if(!b)return;equip(b.dataset.eq);b.textContent='Đã trang bị';b.disabled=true});
 function resSync(){for(const b of document.querySelectorAll('.seg[data-seg="res"] button'))b.classList.toggle('on',b.dataset.v===(SET.res||'cao'))}
-document.addEventListener('click',e=>{const b=e.target.closest('.seg[data-seg="res"] button');if(!b)return;SET.res=b.dataset.v;window.__resAuto=0;saveSet();resize();resSync()});
+document.addEventListener('click',e=>{const b=e.target.closest('.seg[data-seg="res"] button');if(!b)return;SET.res=b.dataset.v;window.__resAuto=0;try{localStorage.removeItem('tdst_ra')}catch(e){}saveSet();resize();resSync()});
 /* 27/11 BẢNG ĐO HIỆU NĂNG (chủ game báo lag ~0,25x trên Chrome máy tính): bật ở menu Tạm dừng hoặc thêm ?perf=1 vào link. Đo thời gian thật từng hàm vẽ (gộp cả hàm con), trung bình 1 giây */
 const PERF={on:false,w:false,acc:{},n:0,t0:0,fr:0,el:null,names:[]};
 let PT0=0;function pm0(){if(PERF.on)PT0=performance.now()}function pm(n){if(!PERF.on)return;const t=performance.now();PERF.acc[n]=(PERF.acc[n]||0)+t-PT0;PT0=t}
@@ -7723,8 +7723,11 @@ function frame(now){
  const raw=(now-lastT)/1000,dt=Math.min(0.05,raw);lastT=now;perfTick();
  /* 26/11 lag Âm Giới (chủ game: như chỉnh tốc độ 0,25): đo khung hình, nếu trung bình > 34 ms trong ~2 s thì tự TẮT lớp trang trí map (ánh sáng, hạt, sương, bóng, vết nền); bật lại không tự động */
  /* 27/11: đo theo THỜI GIAN (trước đếm 150 khung: máy 5 khung/giây phải chờ 30 giây). Mọi trận (Âm Giới + vượt ải): khung trung bình > 34 ms trong 2 s -> tắt trang trí map; vẫn chậm thêm 2 s -> tự hạ độ nét (DPR) xuống 1 (chỉ khi Độ nét = Cao) */
- if(G&&G.state==='play'&&!G.paused&&raw>0&&raw<1){window.__ft=(window.__ft||0.016)*0.9+raw*0.1;window.__ftT=(window.__ftT||0)+raw;if(window.__ft<=0.034)window.__ftT=0;
-  else if(window.__ftT>2){window.__ftT=0;if(!window.__mapLite)window.__mapLite=1;else if(!window.__resAuto&&(SET.res||'cao')==='cao'&&DPR>1){window.__resAuto=1;resize();try{notice('Máy đang chậm','Đã tự hạ độ nét để chơi mượt hơn (chỉnh ở menu Tạm dừng)')}catch(e){}}}}
+ if(G&&G.state==='play'&&!G.paused&&raw>0&&raw<1){window.__ft=(window.__ft||0.016)*0.9+raw*0.1;window.__ftT=(window.__ftT||0)+raw;if(window.__ft<=0.029)window.__ftT=0;
+  else if(window.__ftT>1.4){window.__ftT=0;/* 30/11 máy chậm: hạ DẦN từng bậc (tắt trang trí map -> độ nét 2 -> 1,5 -> 1 -> giảm hiệu ứng), nhớ bậc cho lần mở sau */
+   if(!window.__mapLite)window.__mapLite=1;
+   else if((SET.res||'cao')==='cao'){const cur=window.__resAuto||DPR,nx=cur>2?2:cur>1.5?1.5:cur>1?1:0;if(nx&&nx<cur){window.__resAuto=nx;try{localStorage.setItem('tdst_ra',String(nx))}catch(e){}resize();try{notice('Máy đang chậm','Đã tự hạ độ nét để chơi mượt hơn (chỉnh ở menu Tạm dừng)')}catch(e){}}else if(!LOWFX){LOWFX=true;try{notice('Máy đang chậm','Đã bật giảm hiệu ứng tạm thời')}catch(e){}}}
+   else if(!LOWFX)LOWFX=true}}
  if(rotationBlocked()){lastTutControl=null;requestAnimationFrame(frame);return}
  try{
   const tutorial=tutControl(), waiting=tutorial||G?.inspect;
