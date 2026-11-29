@@ -1,0 +1,22 @@
+================================================================================
+GÓI NÂNG CẤP HOẠT ẢNH SỐNG ĐỘNG & SCALE VFX — CÂU HỒN ĐIỆN (?v=3011chanim)
+================================================================================
+
+MỤC TIÊU:
+Khắc phục triệt để cảm giác "ảnh tĩnh phóng to" trong clip test Câu Hồn Điện vừa quay:
+
+1. ĐẠI CHIÊU X1 (TỬ THẦN GIÁNG TRẢM) — DÙNG SPRITE SHEET 4 FRAME CHÉM THẬT!
+- Copy `assets/vfx/cauhon/vfx_ch_x1_reaper_sheet.png` (1280×320 RGBA = 4 frame ngang, mỗi ô `320×320px`) vào `game/assets/vfx/cauhon/` (gắn `?v=3011chanim`).
+- Khi thi triển X1, vẽ bằng `ctx.drawImage(img, frameIdx * 320, 0, 320, 320, dx, dy, drawW, drawH)` với `drawW = drawH = 250` (căn đáy ngay sau lưng mục tiêu/nhân vật), tổng thời lượng `0.88s` (KHÔNG chỉ scale 1 ảnh tĩnh!):
+  * `0.00s -> 0.22s`: **Frame 0** (Tử Thần trồi lên giơ cao song hái tụ sét tím).
+  * `0.22s -> 0.38s`: **Frame 1** (Vung song hái bổ chéo mạnh xuống).
+  * `0.38s -> 0.62s`: **Frame 2** (Chém chữ X chạm nổ rực sáng — kích hoạt gây sát thương chính + rung màn hình `shake = 9` + hit-stop ngắn).
+  * `0.62s -> 0.88s`: **Frame 3** (Tử Thần tan thành sương tím trên vết rạch chữ X, mờ dần theo Alpha 65/35).
+
+2. SỬA 4 CHỖ SCALE & CHUYỂN ĐỘNG CÒN LẠI TRONG CLIP TEST:
+- **Đại Chiêu X2 (Vô Thường Tỏa Hồn Trận)**: Tăng kích thước vẽ `vfx_ch_x2_chain_web.png` lên **`290px`** (`scaleY = 0.62` trên mặt sàn), tồn tại **`2.6s`** (nở nhanh từ `0.25 -> 1.0` trong `0.2s` đầu, xoay nhẹ + nhấp nháy tím rồi giật nổ sáng rực ở cuối chiêu).
+- **Chiêu F1 (Bạo Xích Song Luân)**: Tăng kích thước vẽ `vfx_ch_f1_buzzsaw.png` lên **`180px`**, giữ hoạt ảnh xoay tốc độ cao (`angle += dt * 13`) suốt **`0.8s`** quanh nhân vật.
+- **Chiêu C1 (Tử Thần Ảnh Bộ) tách biệt hẳn đánh thường**:
+  * Đánh thường cận chiến bước A/B xoay góc lệch `-25° / +25°` cỡ gọn; bước C mới bung chữ X rõ.
+  * Chiêu C1 bắt buộc để lại **tàn ảnh tím–đen (`ghost afterimage`, alpha 0.7 mờ dần trong 0.45s)** ở vị trí đứng cũ + vẽ vệt lướt chớp tím–đen nối từ chỗ cũ tới sau lưng mục tiêu -> mới nổ `vfx_ch_basic_slash.png` phóng to `1.45x`!
+- **Buff V (Ám Ảnh Du Hồn)**: Luôn vẽ `vfx_ch_buff_shadow_veil.png` (`130px`, `scaleY = 0.72`, xoay chậm `angle += dt * 2.2`) quanh chân nhân vật suốt đủ **`4.0s`** hiệu lực buff!
