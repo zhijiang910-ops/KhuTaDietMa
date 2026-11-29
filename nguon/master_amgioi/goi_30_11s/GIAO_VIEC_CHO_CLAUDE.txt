@@ -1,0 +1,36 @@
+================================================================================
+GÓI NÂNG CẤP KIẾM & CÂN BẰNG MAO SƠN PHÁI (?v=3011mskiem)
+================================================================================
+
+Copy 2 file VFX mới vào `game/assets/vfx/` (gắn `?v=3011mskiem`, 0 PixelLab, giữ nguyên F Bát Quái Tỏa Ma Trận & Q Du Long Ngự Kiếm):
+- `assets/vfx/vfx_ms_colossal_sword.png` (Đại Kiếm Thái Thanh nâng cấp chi tiết: Hoàng Phù cháy mép, đồng tiền cổ, ngọc lục bảo, Thái Cực sét vàng)
+- `assets/vfx/vfx_ms_flying_sword.png` (Thái Thanh Lôi Quang Kiếm mảnh cho 3 thanh Linh Kiếm Hộ Pháp, nằm ngang hướng +X)
+
+1. Nâng cấp Chiêu X (Bát Quái Vạn Kiếm Quy Tông):
+   - Giữ cổng Đại Pháp Luân hiện tại; cho loạt kiếm nhỏ tụ lại trước cổng rồi NGẮT NHỊP 0.16s trước khi phóng nhát Đại Kiếm cuối (`vfx_ms_colossal_sword.png`, vẽ đúng tỷ lệ ảnh).
+   - Khi ngắt nhịp và phóng Đại Kiếm: phủ tối nhẹ nền xung quanh (dim 18–22% trong 0.35s), thêm vệt kiếm khí mảnh theo đuôi.
+   - Điểm Đại Kiếm trúng địch: lóe chớp đỏ hình chữ thập (impact cross-flash), rung màn hình nhẹ (camera shake) và bung 3–4 lá bùa vàng có sẵn bay tản ra (không thêm hố nứt đất hay khói dày).
+
+2. Sửa chuỗi đánh thường ABC của Mao Sơn sang ĐƠN MỤC TIÊU:
+   - A (Phù Tiễn): 1 đạo phù vàng vào 1 mục tiêu (90% Công Phép, hồi +2 Nội lực).
+   - B (Linh Kiếm Khí): 1 tia kiếm khí vàng gọn vào 1 mục tiêu (100% Công Phép, hồi +2 Nội lực).
+   - C (Lôi Phù Điểm Sát): 1 đạo phù lôi chú đơn mục tiêu (135% Công Phép, bỏ nổ lan AoE); trúng địch tự triệu hồi 1 thanh Linh Kiếm (tối đa 3 thanh).
+
+3. Đổi Chiêu C sang "Linh Kiếm Hộ Pháp" có giới hạn cân bằng & hoạt ảnh 4 pha:
+   - Nguồn gọi & giới hạn: Không có sẵn vĩnh viễn; gọi 1 thanh khi trúng đòn C của ABC hoặc Q/F trúng địch (tối đa 3 thanh). Mỗi thanh tồn tại tối đa 6s hoặc tự tan sau khi đâm đủ 4 nhát.
+   - Bấm nút C (CD 9s, tốn Nội lực chuẩn): Gọi đầy ngay 3 thanh Linh Kiếm mới (nếu đã có thì làm mới 4 nhát/6s và tăng +40% tốc độ đâm trong 3s).
+   - Hoạt ảnh 4 pha độc lập dùng `vfx_ms_flying_sword.png` (vẽ dài ~42px giữ đúng aspectRatio, xoay góc atan2, KHÔNG dựng thẳng cứng):
+     * ORBIT: bay lượn quỹ đạo elip 2.5D quanh nhân vật (bán kính 46–62px).
+     * AIM (0.12s): xoay mũi nhắm thẳng mục tiêu gần nhất trong 280px và giật lùi 10px lấy đà.
+     * DASH_STRIKE (0.15s): lao vút xuyên mục tiêu kèm vệt kiếm khí vàng mảnh + tia lóe sáng, gây 55% Công Phép đơn mục tiêu rồi trừ 1 lượt đâm.
+     * RETURN (0.24s): lượn cong mượt về quỹ đạo, nghỉ 0.4s rồi nhắm đòn kế.
+   - Buff V (Kim Quang Hộ Thể): hiển thị rõ vòng sáng kim quang quanh nhân vật suốt hiệu lực và gọi đủ 3 Linh Kiếm đúng mô tả.
+
+4. Phân cấp số sát thương (toàn game):
+   - Số hit nhỏ/liên thanh: giảm cỡ chữ ~20%, hạ alpha ~0.7 để không che đường kiếm.
+   - Giữ số Chí mạng & nhát kết Đại Chiêu to, đậm, viền sắc nổi bật.
+
+5. Tinh chỉnh HUD nút X & popup:
+   - Tăng kích thước & vùng bấm (hit-area) nút X nhỉnh hơn Q/F/C khoảng 15%, nới khoảng cách với nút kế bên thêm 6–8px.
+   - Giảm nhẹ padding/font-size popup mô tả kỹ năng để không bị lẹm mép trên màn ngang.
+   - Chạy pack_check.sh và kiểm thử đủ 8 viewport landscape (đặc biệt 550x278 và 811x260).
