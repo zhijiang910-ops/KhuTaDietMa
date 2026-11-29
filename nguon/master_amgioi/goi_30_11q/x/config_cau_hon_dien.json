@@ -1,0 +1,120 @@
+{
+  "cacheBust": "?v=3011cauhon",
+  "renameSect": {
+    "id": "doanhon",
+    "alias": "tramyeu",
+    "newDisplayName": "Trảm Yêu Môn",
+    "note": "Đổi tên hiển thị Đoạn Hồn / Đoạn Hồn Cốc thành Trảm Yêu Môn trên toàn bộ UI nhưng giữ nguyên ID/alias save cũ."
+  },
+  "cauhon": {
+    "id": "cauhon",
+    "displayName": "Câu Hồn Điện",
+    "palette": "Đen Huyền & Tím Điện (#A855F7)",
+    "weapon": "assets/weapons/cauhon/wpn_ch_song_liem_xich.png",
+    "weaponRule": "Song liềm nối chung 1 sợi xích: Thế Cận Chiến thu xích 2 tay cầm 2 liềm; Thế Tầm Xa 1 liềm trong tay làm neo, 1 liềm quăng đi giật về và đổi vai trái-phải giữa các đòn.",
+    "stanceSwitch": {
+      "slot": "Q",
+      "name": "Hoán Thế Song Liềm",
+      "cdSec": 1.5,
+      "icon": "assets/icons/cauhon/icon_ch_q_switch.png",
+      "toMeleeBonus": "Lướt áp sát ngắn + đòn thường kế chắc chắn Chí mạng",
+      "toRangedBonus": "Bật lùi nhẹ thoát vòng vây + tăng +20% tốc đánh tầm xa trong 2s"
+    },
+    "balanceRule": "X1 (Cận) và X2 (Xa) dùng CHUNG 1 thanh Nộ & 1 hồi chiêu 15s; F1/F2 và C1/C2 chuẩn hóa hệ số sát thương & chia sẻ hồi chiêu nhóm để tổng DPS cân bằng tuyệt đối với 6 môn phái còn lại.",
+    "meleeStance": {
+      "abc": {
+        "name": "Song Liềm Khép Xích",
+        "rangeBodies": 2.0,
+        "vfx": "assets/vfx/cauhon/vfx_ch_basic_slash.png"
+      },
+      "F": {
+        "id": "ch_f1_song_luan",
+        "name": "Bạo Xích Song Luân",
+        "cdSec": 7.5,
+        "vfx": "assets/vfx/cauhon/vfx_ch_f1_buzzsaw.png",
+        "icon": "assets/icons/cauhon/icon_ch_f.png"
+      },
+      "C": {
+        "id": "ch_c1_anh_bo",
+        "name": "Tử Thần Ảnh Bộ",
+        "cdSec": 8.5,
+        "vfx": "assets/vfx/cauhon/vfx_ch_basic_slash.png",
+        "icon": "assets/icons/cauhon/icon_ch_c.png"
+      },
+      "X": {
+        "id": "ch_x1_tu_than",
+        "name": "Tử Thần Giáng Trảm",
+        "sharedUltCdSec": 15.0,
+        "vfx": "assets/vfx/cauhon/vfx_ch_x1_reaper_slash.png",
+        "icon": "assets/icons/cauhon/icon_ch_x_ult.png"
+      }
+    },
+    "rangedStance": {
+      "abc": {
+        "name": "Xích Liềm Đổi Vai",
+        "rangeBodies": 5.2,
+        "vfx": "assets/vfx/cauhon/vfx_ch_f2_chain_hook.png",
+        "sweepVfx": "assets/vfx/cauhon/vfx_ch_c2_anchor_sweep.png"
+      },
+      "F": {
+        "id": "ch_f2_cau_hon",
+        "name": "Đoạt Mệnh Câu Hồn",
+        "cdSec": 7.5,
+        "vfx": "assets/vfx/cauhon/vfx_ch_f2_chain_hook.png",
+        "icon": "assets/icons/cauhon/icon_ch_f.png"
+      },
+      "C": {
+        "id": "ch_c2_cam_neo",
+        "name": "Cắm Neo Cắt Xích",
+        "cdSec": 8.5,
+        "vfx": "assets/vfx/cauhon/vfx_ch_c2_anchor_sweep.png",
+        "icon": "assets/icons/cauhon/icon_ch_c.png"
+      },
+      "X": {
+        "id": "ch_x2_toa_hon",
+        "name": "Vô Thường Tỏa Hồn Trận",
+        "sharedUltCdSec": 15.0,
+        "vfx": "assets/vfx/cauhon/vfx_ch_x2_chain_web.png",
+        "icon": "assets/icons/cauhon/icon_ch_x_ult.png"
+      }
+    },
+    "buff": {
+      "slot": "V",
+      "name": "Ám Ảnh Du Hồn",
+      "cdSec": 26,
+      "durationSec": 4.0,
+      "vfx": "assets/vfx/cauhon/vfx_ch_buff_shadow_veil.png",
+      "icon": "assets/icons/cauhon/icon_ch_buff.png"
+    },
+    "passives": [
+      {
+        "id": "ch_pas1_songthe",
+        "name": "Song Thế Liên Hoàn",
+        "startUnlocked": true,
+        "icon": "assets/ui/cauhon/icon_ch_pas1_songthe.png",
+        "desc": "Sau khi bấm Q đổi thế, tăng +15% sát thương trong 3s (hồi nội tại 6s để giữ cân bằng)."
+      },
+      {
+        "id": "ch_pas2_doivai",
+        "name": "Xích Neo Đổi Vai",
+        "startUnlocked": true,
+        "icon": "assets/ui/cauhon/icon_ch_pas2_doivai.png",
+        "desc": "Ở Thế Tầm Xa, mỗi lần đổi vai đánh trúng địch tăng +6% Tốc đánh (tối đa 4 tầng trong 4s)."
+      },
+      {
+        "id": "ch_pas3_cauhon",
+        "name": "Câu Hồn Đoạt Mệnh",
+        "startUnlocked": false,
+        "icon": "assets/ui/cauhon/icon_ch_pas3_cauhon.png",
+        "desc": "Kéo trúng địch bằng Đoạt Mệnh Câu Hồn (F2) rồi bấm Q sang Thế Cận Chiến lập tức giảm 1,5s CD cho F1 & C1."
+      },
+      {
+        "id": "ch_pas4_vothuong",
+        "name": "Tử Thần Vô Thường",
+        "startUnlocked": false,
+        "icon": "assets/ui/cauhon/icon_ch_pas4_vothuong.png",
+        "desc": "Địch dưới 30% Sinh lực chịu thêm +25% sát thương từ cả hai Đại Chiêu Tử Thần Giáng Trảm (X1) và Vô Thường Tỏa Hồn Trận (X2)."
+      }
+    ]
+  }
+}

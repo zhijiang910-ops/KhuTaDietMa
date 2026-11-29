@@ -1,0 +1,25 @@
+================================================================================
+GÓI THÊM MÔN PHÁI #7: CÂU HỒN ĐIỆN (2 THẾ 6 CHIÊU — SONG LIỀM XÍCH)
+& ĐỔI TÊN ĐOẠN HỒN -> TRẢM YÊU MÔN
+Cache-bust: ?v=3011cauhon | VFX+Weapon: 1.39 MB (đạt chuẩn <= 3.5 MB)
+================================================================================
+
+1. ĐỔI TÊN HIỂN THỊ MÔN PHÁI #3
+- Đổi toàn bộ tên hiển thị "Đoạn Hồn" / "Đoạn Hồn Cốc" trên UI (Chọn Phái, Nhân Vật, Kỹ Năng, Hồ Sơ) thành **"Trảm Yêu Môn"**.
+- Giữ nguyên alias tương thích save cũ trong `normSectKey` (`doanhon` <-> `tramyeu`) để nhân vật đã tạo không bị mất dữ liệu.
+
+2. THÊM MÔN PHÁI #7: CÂU HỒN ĐIỆN (`cauhon`) — TÔNG MÀU ĐEN & TÍM (#A855F7)
+- Copy toàn bộ thư mục `assets/` vào `game/assets/` (gắn `?v=3011cauhon`, lazy-load riêng cho `cauhon`, 0 PixelLab, `imageSmoothingEnabled = false`, Alpha 65/35).
+- Vũ khí: `assets/weapons/cauhon/wpn_ch_song_liem_xich.png` (Song Liềm nối chung 1 sợi xích).
+  * Thế Cận Chiến: thu xích, mỗi tay cầm 1 liềm chém sát thân.
+  * Thế Tầm Xa: 1 liềm giữ trong tay làm neo, liềm kia quăng xích bay ra rồi giật về; tự động luân phiên đổi vai trái–phải giữa các đòn đánh!
+- Cơ chế 2 Thế 6 Chiêu (đọc đủ cấu hình tại `config_cau_hon_dien.json`):
+  * Phím `Q` — **Hoán Thế Song Liềm** (CD 1,5s): Đổi giữa Thế Cận Chiến (`F1 · C1 · X1`) và Thế Tầm Xa (`F2 · C2 · X2`), tự động đổi luôn chuỗi đánh thường ABC và nhãn kỹ năng trên HUD.
+  * **Cân bằng tuyệt đối với 6 phái còn lại**:
+    - `X1` (*Tử Thần Giáng Trảm*) và `X2` (*Vô Thường Tỏa Hồn Trận*) **dùng chung 1 thanh Nộ & 1 hồi chiêu 15s** (không thể xả 2 Ult liên tiếp).
+    - `F1/F2` và `C1/C2` chuẩn hóa hệ số sát thương & chia sẻ hồi chiêu nhóm để tổng DPS ngang 6 môn phái còn lại.
+  * Buff `V` — **Ám Ảnh Du Hồn** (26s): Gỡ choáng/trói/chậm, +30% tốc chạy & giảm 30% CD F/C trong 4s.
+  * Đủ 4 Nội tại (`ch_pas1_songthe` .. `ch_pas4_vothuong`) kèm 4 icon `assets/ui/cauhon/icon_ch_pas*.png`.
+
+3. KIỂM THỬ BẮT BUỘC
+- Chạy `pack_check.sh` và test đủ 8 viewport landscape (`550x278` .. `1280x720`), xác nhận UI chọn phái hiển thị gọn cả 7 môn phái và nút `Q` đổi thế hoạt động mượt trên cả phím lẫn cảm ứng.
