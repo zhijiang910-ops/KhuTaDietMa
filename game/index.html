@@ -2197,6 +2197,23 @@ html body #inv .gs .item.gset canvas,html body #inv .gb .item.gset canvas,html b
 /* khi mở chi tiết: lưới thu thấp lại */
 #lbm.fr3 .fpaper:has(.fdet:not([hidden])) .fgrid{height:30%}
 #lbm.fr3 .fpaper:has(.fdet:not([hidden])) .fdet{top:48%}
+/* 30/11 bảng Thuộc tính (popup Nhân Vật): nền đá xanh đen + viền đồng mảnh, danh sách 2 cột, dòng cao theo chữ */
+#lbm.fr3 .fpaper.nvp{background:linear-gradient(#0f1c20,#0a1316);border:1px solid #8c6a3a;border-radius:calc(var(--u)*6);box-shadow:inset 0 0 0 calc(var(--u)*3) #0a1114,inset 0 0 0 calc(var(--u)*4) rgba(140,106,58,.35),0 0 calc(var(--u)*10) rgba(0,0,0,.6);color:#efe3c4;display:flex;flex-direction:column;overflow:hidden}
+#lbm.fr3 .fpaper.nvp .frib{position:static;flex:0 0 auto;margin:calc(var(--u)*10) calc(var(--u)*12) 0;height:calc(var(--u)*50);clip-path:none;background:linear-gradient(#2c1b10,#160d08);border:1px solid #6b4c28;border-radius:calc(var(--u)*4);color:#f1e4c4;font:700 max(9px,calc(var(--u)*27))/1 Lora,"Noto Serif",serif;letter-spacing:.02em;display:flex;align-items:center;justify-content:center}
+#lbm.fr3 .fpaper.nvp .fbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8a6a40 transparent;margin:calc(var(--u)*8) calc(var(--u)*12) 0;padding:0 calc(var(--u)*2)}
+#lbm.fr3 .fpaper.nvp .fgrid{position:static;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:0 calc(var(--u)*22);height:auto;align-content:start}
+#lbm.fr3 .fpaper.nvp .fst{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:calc(var(--u)*8);min-height:calc(var(--u)*52);padding:0 calc(var(--u)*2);border:0;border-bottom:1px solid rgba(240,225,190,.14);background:none;border-radius:0;overflow:hidden}
+#lbm.fr3 .fpaper.nvp .fst small{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 max(8px,calc(var(--u)*20.5))/1.2 "Noto Serif",serif;color:#e3d5b0;text-align:left}
+#lbm.fr3 .fpaper.nvp .fst b{flex:0 0 auto;font:700 max(9px,calc(var(--u)*31))/1.2 "Noto Serif",serif;color:#f4e9cc;text-align:right}
+#lbm.fr3 .fpaper.nvp .fst.add b{color:#6fd4b0}
+#lbm.fr3 .fpaper.nvp .fdet{position:static;overflow:visible;margin-top:calc(var(--u)*10);font-size:max(8px,calc(var(--u)*20))}
+#lbm.fr3 .fpaper.nvp .fgh{margin:calc(var(--u)*8) 0 calc(var(--u)*2);font:800 max(8px,calc(var(--u)*19))/1.3 "Noto Serif",serif;letter-spacing:.08em;color:#c9a870;text-transform:uppercase;border-bottom:1px solid rgba(201,168,112,.4)}
+#lbm.fr3 .fpaper.nvp .fdr{display:grid;grid-template-columns:1fr auto;padding:calc(var(--u)*4) calc(var(--u)*2);border-bottom:1px solid rgba(240,225,190,.12)}
+#lbm.fr3 .fpaper.nvp .fdr span{font-weight:600;color:#e3d5b0}#lbm.fr3 .fpaper.nvp .fdr b{color:#f4e9cc;text-align:right}#lbm.fr3 .fpaper.nvp .fdr em{grid-column:1/3;font-style:normal;color:#9a8a68;font-size:.9em}
+#lbm.fr3 .fpaper.nvp .fno{color:#9a8a68;margin:calc(var(--u)*8) 0}
+#lbm.fr3 .fpaper.nvp .fmore{position:static;flex:0 0 auto;align-self:center;width:calc(var(--u)*150);height:calc(var(--u)*42);margin:calc(var(--u)*8) 0 calc(var(--u)*12);border:1px solid #8c6a3a;border-radius:calc(var(--u)*5);background:linear-gradient(#3a1612,#1e0a08);color:#f0dcae;font:700 max(8px,calc(var(--u)*21))/1 "Noto Serif",serif}
+#lbm.fr3 .fpaper.nvp:has(.fdet:not([hidden])) .fgrid{height:auto}
+#lbm.fr3 .fpaper.nvp:has(.fdet:not([hidden])) .fdet{top:auto}
 /* Âm Giới */
 #lbm.fr3 .fetch{background:linear-gradient(rgba(12,14,16,.78),rgba(8,10,12,.85)),url(assets/map/bg_nghiepkinh.png) center/cover}
 #lbm.fr3 .fcards{position:absolute;inset:4%;display:flex;gap:2%;align-items:stretch;overflow-x:auto}
@@ -6031,17 +6048,20 @@ function nvHeroDraw(){const P0=prof(),cn=$('#nvHero');if(!P0||!cn)return;const g
 const STAT_MAIN=[['hp','Sinh lực'],['armor','Phòng thủ'],['dmgW','Cộng Ngoại công'],['crit','Chí mạng'],['dmgM','Cộng Nội công'],['bSpd','Cộng Tốc đánh']];
 const STAT_MORE=['critD','aspd','speed','dodge','regen','mp','mpR','area','cdr','luck','lifeKill','pickup','dashCdr','godDmg','xp'];
 function fStat(k,v){const u=sn(k)[1],a=Math.abs(v);return (v<0?'−':(['dmgW','dmgM','bSpd'].includes(k)?'+':''))+(a<100&&a%1?a.toFixed(1).replace('.',','):Math.round(a).toLocaleString('vi-VN'))+u}
-function nvStatsHTML(){const s=lobbyStats();return STAT_MAIN.map(([k,n])=>`<div class="fst"><small>${n}</small><b>${fStat(k,s[k]||0)}</b></div>`).join('')}
-function nvDetailHTML(){const s=lobbyStats(),eb=equipBonus(),bb=bookBonus(),tr=(save.trucco||0)*TRUCCO.hp,rows=[];
- for(const k of [...STAT_MAIN.map(x=>x[0]),...STAT_MORE]){const v=s[k]||0,e=eb[k]||0,b=bb[k]||0,t=k==='hp'?tr:0,bs=BASE[k]||0;if(!v&&!e&&!b&&!t)continue;if(STAT_MAIN.some(x=>x[0]===k)===false&&v===bs&&!e&&!b&&!t)continue;
-  const sg=(kk,v)=>(v>0&&!['dmgW','dmgM','bSpd'].includes(kk)?'+':'')+fStat(kk,v),src=[bs?'Gốc '+fStat(k,bs):'',e?'Trang bị '+sg(k,e):'',b?'Bí tịch '+sg(k,b):'',t?'Tu luyện '+sg(k,t):''].filter(Boolean).join(' · ');
-  rows.push(`<div class="fdr"><span>${sn(k)[0]}</span><b>${fStat(k,v)}</b><em>${src||'—'}</em></div>`)}
- return rows.join('')||'<p>Chưa có chỉ số phụ.</p>'}
+function nvStatsHTML(){const s=lobbyStats(),isAdd=k=>['dmgW','dmgM','bSpd'].includes(k);return STAT_MAIN.map(([k,n])=>`<div class="fst${isAdd(k)?' add':''}"><small>${n}</small><b>${fStat(k,s[k]||0)}</b></div>`).join('')+(window.__nvTest||[]).map(([n,v])=>`<div class="fst"><small>${n}</small><b>${v}</b></div>`).join('')}
+const STAT_GRP=[['Cơ bản',['regen','mp','mpR']],['Chiến đấu',['critD','aspd','area']],['Cơ động',['speed','dodge','dashCdr','pickup']],['Khác',['cdr','luck','lifeKill','godDmg','xp']]];
+function nvDetailHTML(){const s=lobbyStats(),eb=equipBonus(),bb=bookBonus(),out=[];
+ const sg=(kk,v)=>(v>0&&!['dmgW','dmgM','bSpd'].includes(kk)?'+':'')+fStat(kk,v);
+ for(const [gn,ks] of STAT_GRP){const rows=[];for(const k of ks){const v=s[k]||0,e=eb[k]||0,b=bb[k]||0,bs=BASE[k]||0;if(!v&&!e&&!b)continue;if(v===bs&&!e&&!b)continue;
+   const src=[bs?'Gốc '+fStat(k,bs):'',e?'Trang bị '+sg(k,e):'',b?'Bí tịch '+sg(k,b):''].filter(Boolean).join(' · ');
+   rows.push(`<div class="fdr"><span>${sn(k)[0]}</span><b>${fStat(k,v)}</b>${src?`<em>${src}</em>`:''}</div>`)}
+  if(rows.length)out.push(`<div class="fgh">${gn}</div>`+rows.join(''))}
+ return out.join('')||'<p class="fno">Chưa có chỉ số phụ.</p>'}
 function renderNV(){$('#lbmT').textContent='Nhân Vật';const P0=prof()||{},S0=(typeof SECTS!=='undefined'&&SECTS[P0.sect])||{};window.__nvN=0;window.__nvOff=null;
  const bt=(k,n,ic)=>`<button class="fbt" data-nv="${k}" type="button"><i style="background-image:url(assets/ui/lobby/${ic}.webp)"></i><b>${n}</b></button>`;
  $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Nhân Vật</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
  <section class="fp" style="left:14.2%;top:23%;width:40.5%;height:54%"><div class="fyard"><canvas id="nvHero" class="fhero" width="320" height="300" aria-label="Nhân vật đang dùng"></canvas></div><div class="fid"><b class="fnm">${P0.name||''}</b><span>Cấp ${P0.lv||1}${S0.n?' · '+S0.n:''}</span><span>Lực chiến <b id="nvCp">${lobbyPower().toLocaleString('vi-VN')}</b></span></div></section>
- <section class="fp fpaper" style="left:56.4%;top:23%;width:40.2%;height:54%"><div class="frib">Thuộc Tính</div><div class="fgrid" id="nvGrid">${nvStatsHTML()}</div><div class="fdet" id="nvDet" hidden>${nvDetailHTML()}</div><button class="fmore" id="nvMore" type="button" aria-expanded="false">Chi tiết</button></section>
+ <section class="fp fpaper nvp" style="left:56.4%;top:23%;width:40.2%;height:54%"><div class="frib">Thuộc tính</div><div class="fbody" id="nvBody"><div class="fgrid" id="nvGrid">${nvStatsHTML()}</div><div class="fdet" id="nvDet" hidden>${nvDetailHTML()}</div></div><button class="fmore" id="nvMore" type="button" aria-expanded="false">Chi tiết</button></section>
  <div class="fbrow">${bt('kynang','Kỹ Năng','nv_kynang')}${bt('luyendan','Luyện Đan','nv_luyendan')}${bt('luyenvk','Luyện Khí','nv_luyenkhi')}</div>`;
  popNav('fNav','inv',false,'nhanvat');nvHeroDraw();window.__nvT=setInterval(()=>{if($('#lbm').hidden||lbmK!=='nhanvat'){clearInterval(window.__nvT);return}nvHeroDraw()},125)}
 function renderSK(){$('#lbmT').textContent='Sự Kiện';
