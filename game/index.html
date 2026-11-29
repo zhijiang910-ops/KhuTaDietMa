@@ -2654,7 +2654,7 @@ html body #dashBtn.ms svg,html body #dashBtn.ms>span{display:none!important}
  </button>
  <div id="lowEdge" aria-hidden="true"></div>
  <div id="tutShade" aria-hidden="true" hidden><i id="tutFocus" hidden></i></div>
- <div id="tut" role="group" aria-labelledby="tutT" aria-describedby="tutS" hidden><b id="tutT"></b><span id="tutS"></span><button id="tutDo" class="btn gold" type="button"></button><i id="tutP"></i></div>
+ <div id="tut" role="group" aria-labelledby="tutT" aria-describedby="tutS" hidden><b id="tutT"></b><span id="tutS"></span><button id="tutDo" class="btn gold" type="button"></button><button id="tutSkip" class="btn" type="button" style="padding:2px 8px;font-size:11px;min-height:0">Bỏ qua hướng dẫn</button><i id="tutP"></i></div>
  <button id="danBtn" hidden aria-label="Dùng Cuồng Huyết Đan"><b>狂</b><small id="danN">0</small><em class="hud-press" aria-hidden="true">BẤM</em></button>
  <button type="button" id="dashHelp" class="hud-help" data-info="dash" aria-label="Xem chi tiết Lướt" hidden>i</button>
  <button type="button" id="godHelp" class="hud-help" data-info="god" aria-label="Xem chi tiết Thần Giáng" hidden>i</button>
@@ -2680,7 +2680,7 @@ html body #dashBtn.ms svg,html body #dashBtn.ms>span{display:none!important}
  <div class="cx">
   <div class="cxp cxL">
    <label for="crName" class="cxh cxh1">Tên nhân vật</label>
-   <div class="crnw"><input id="crName" maxlength="8" autocomplete="off" spellcheck="false" placeholder="Nhập tên (4–8 ký tự)"><button type="button" id="crDice" class="crdice" aria-label="Đặt tên ngẫu nhiên" title="Đặt tên ngẫu nhiên"><img src="assets/ui/xucxac.webp" alt="" draggable="false"></button></div>
+   <div class="crnw"><input id="crName" autocomplete="off" spellcheck="false" placeholder="Nhập tên (4–8 ký tự)"><button type="button" id="crDice" class="crdice" aria-label="Đặt tên ngẫu nhiên" title="Đặt tên ngẫu nhiên"><img src="assets/ui/xucxac.webp" alt="" draggable="false"></button></div>
    <div class="cxg" id="crGender"></div>
    <div class="cxavw top left"><h3 class="cxh">Ảnh đại diện</h3><div id="crAvatars" class="cxavatars" role="group" aria-label="Chọn ảnh đại diện"></div></div>
    <div class="cxdeco"><img id="crDeco" src="assets/ui/creation/deco-dao.webp" alt="" decoding="async"></div>
@@ -6023,6 +6023,7 @@ function tutRender(){
  }else action.textContent=d.action;
  if(wasHidden)target.focus({preventScroll:true});
 }
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#tutSkip'))return;if(!G||!G.tut)return;G.tut.step=TUT.length;tutSave();G.tut=null;try{tutRender()}catch(x){}const p=$('#tut'),sh=$('#tutShade'),fo=$('#tutFocus');if(p)p.hidden=true;if(sh)sh.hidden=true;if(fo)fo.hidden=true});
 function tutSave(){
  const {step,started}=G.tut;
  save.tut={step,started};
@@ -6569,7 +6570,7 @@ function randomName(){for(let i=0;i<60;i++){const n=NAME_HO[Math.random()*NAME_H
 (function(){const b=document.getElementById('crDice'),i=document.getElementById('crName');if(!b||!i)return;b.addEventListener('click',()=>{i.value=randomName();document.getElementById('crErr').textContent='';if(window.crNa)window.crNa();b.classList.remove('roll');void b.offsetWidth;b.classList.add('roll')})})();
 $('#crName').addEventListener('input',()=>{$('#crErr').textContent=''});
 $('#crName').addEventListener('keydown',e=>{if(e.key==='Enter')$('#crGo').click()});
-window.crNa=()=>{const n=($('#crName').value||'').replace(/\s+/g,' ').trim(),L=[...n].length;$('#crGo').classList.toggle('na',L<4||L>8)};$('#crName').addEventListener('input',window.crNa);
+window.crNa=()=>{const n=($('#crName').value||'').replace(/\s+/g,' ').trim(),L=[...n].length;$('#crGo').classList.toggle('na',L<4||L>8)};$('#crName').addEventListener('input',e=>{const i=e.target;let v=i.value.normalize('NFC');const a=[...v];if(a.length>8){v=a.slice(0,8).join('');const er=document.getElementById('crErr');if(er)er.textContent='Tên tối đa 8 ký tự'}if(v!==i.value)i.value=v;window.crNa()});
 /* 27/11: sau khi bấm Khởi hành thành công, chặn chạm 0,7 s để cú chạm thừa không rơi xuống sảnh (trước: bấm liên tiếp mở luôn Luyện Công) */
 function crShield(){window.__crBusy=1;$('#crGo').classList.add('busy');const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:transparent;touch-action:none';['pointerdown','pointerup','click','touchstart','touchend'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();e.stopPropagation()},{passive:false}));document.body.appendChild(d);setTimeout(()=>{d.remove();window.__crBusy=0;$('#crGo').classList.remove('busy')},700)}
 $('#crGo').addEventListener('click',()=>{if(window.__crBusy)return;/* 27/11: chạm liên tục chỉ tạo một lần */const n=($('#crName').value||'').replace(/\s+/g,' ').trim();
@@ -7634,7 +7635,7 @@ $('#godBtn').addEventListener('pointerdown',e=>{e.preventDefault();tryTransform(
 $('#pauseBtn').addEventListener('click',()=>togglePause());
 $('#tnBye').addEventListener('click',closeShop);$('#tnList').addEventListener('click',e=>{const b=e.target.closest('[data-tn]');if(b)buyShop(+b.dataset.tn)});
 $('#tlGo').addEventListener('click',()=>{if(G.am)amLootDone();else exitArena()});$('#tlList').addEventListener('click',e=>{const b=e.target.closest('[data-eq]');if(!b)return;equip(b.dataset.eq);b.textContent='Đã trang bị';b.disabled=true});
-function resSync(){for(const b of document.querySelectorAll('.seg[data-seg="res"] button'))b.classList.toggle('on',b.dataset.v===(SET.res||'cao'))}
+function resSync(){const ra=window.__resAuto||0,cur=(SET.res&&SET.res!=='cao')?SET.res:(ra&&ra<=1?'thap':ra&&ra<=1.5?'vua':'cao');for(const b of document.querySelectorAll('.seg[data-seg="res"] button'))b.classList.toggle('on',b.dataset.v===cur)}
 document.addEventListener('click',e=>{const b=e.target.closest('.seg[data-seg="res"] button');if(!b)return;SET.res=b.dataset.v;window.__resAuto=0;try{localStorage.removeItem('tdst_ra')}catch(e){}saveSet();resize();resSync()});
 /* 27/11 BẢNG ĐO HIỆU NĂNG (chủ game báo lag ~0,25x trên Chrome máy tính): bật ở menu Tạm dừng hoặc thêm ?perf=1 vào link. Đo thời gian thật từng hàm vẽ (gộp cả hàm con), trung bình 1 giây */
 const PERF={on:false,w:false,acc:{},n:0,t0:0,fr:0,el:null,names:[]};
@@ -7650,7 +7651,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.seg[data-seg="v
 function togglePause(){if(!G||G.state!=='play')return;G.paused=!G.paused;$('#pause').hidden=!G.paused;$('#lowfx2').checked=LOWFX;if(G.paused){pauseStats();setSnd();$('#optShake').checked=SET.shake;$('#optNums').checked=SET.nums;resSync();{const p=$('#optPerf');if(p)p.checked=PERF.on}}joy.on=false;joyEl.hidden=true;tutRender()}
 $('#resumeBtn').addEventListener('click',togglePause);
 let quitArm=0;
-$('#quitBtn').addEventListener('click',()=>{if(!quitArm){quitArm=1;$('#quitBtn').textContent='Bấm lần nữa để bỏ';$('#quitBtn').classList.add('warn');setTimeout(()=>{quitArm=0;$('#quitBtn').textContent='Bỏ trận';$('#quitBtn').classList.remove('warn')},2500);return}quitArm=0;$('#quitBtn').textContent='Bỏ trận';$('#quitBtn').classList.remove('warn');G.paused=false;$('#pause').hidden=true;P.hp=0;endRun(false)});
+$('#quitBtn').addEventListener('click',()=>{if(!quitArm){quitArm=1;$('#quitBtn').textContent='Bấm lần nữa để BỎ TRẬN (mất tiến độ ải)';$('#quitBtn').classList.add('warn');setTimeout(()=>{quitArm=0;$('#quitBtn').textContent='Bỏ trận';$('#quitBtn').classList.remove('warn')},6000);return}quitArm=0;$('#quitBtn').textContent='Bỏ trận';$('#quitBtn').classList.remove('warn');G.paused=false;$('#pause').hidden=true;P.hp=0;endRun(false)});
 function setSnd(){$('#optSnd').checked=!MUTE;$('#optVol').value=SET.vol;$('#optVolV').textContent=SET.vol+'%';$('#optVol').disabled=MUTE;if(AC&&AC._g)AC._g.gain.value=MUTE?0:SET.vol/100}
 $('#optSnd').addEventListener('change',e=>{MUTE=!e.target.checked;try{localStorage.setItem('tdst_mute',MUTE?'1':'0')}catch(_){}setSnd();if(!MUTE)sfx('sword_hit',0.4,0)});
 $('#optVol').addEventListener('input',e=>{SET.vol=+e.target.value;saveSet();setSnd()});
@@ -7723,10 +7724,11 @@ function frame(now){
  const raw=(now-lastT)/1000,dt=Math.min(0.05,raw);lastT=now;perfTick();
  /* 26/11 lag Âm Giới (chủ game: như chỉnh tốc độ 0,25): đo khung hình, nếu trung bình > 34 ms trong ~2 s thì tự TẮT lớp trang trí map (ánh sáng, hạt, sương, bóng, vết nền); bật lại không tự động */
  /* 27/11: đo theo THỜI GIAN (trước đếm 150 khung: máy 5 khung/giây phải chờ 30 giây). Mọi trận (Âm Giới + vượt ải): khung trung bình > 34 ms trong 2 s -> tắt trang trí map; vẫn chậm thêm 2 s -> tự hạ độ nét (DPR) xuống 1 (chỉ khi Độ nét = Cao) */
- if(G&&G.state==='play'&&!G.paused&&raw>0&&raw<1){window.__ft=(window.__ft||0.016)*0.9+raw*0.1;window.__ftT=(window.__ftT||0)+raw;if(window.__ft<=0.029)window.__ftT=0;
+ if(G&&G.state==='play'&&!G.paused&&raw>0&&raw<8){const rr=Math.min(raw,0.25);window.__ft=(window.__ft||0.016)*0.8+rr*0.2;window.__ftT=(window.__ftT||0)+rr;if(window.__ft<=0.029)window.__ftT=0;
   else if(window.__ftT>1.4){window.__ftT=0;/* 30/11 máy chậm: hạ DẦN từng bậc (tắt trang trí map -> độ nét 2 -> 1,5 -> 1 -> giảm hiệu ứng), nhớ bậc cho lần mở sau */
-   if(!window.__mapLite)window.__mapLite=1;
-   else if((SET.res||'cao')==='cao'){const cur=window.__resAuto||DPR,nx=cur>2?2:cur>1.5?1.5:cur>1?1:0;if(nx&&nx<cur){window.__resAuto=nx;try{localStorage.setItem('tdst_ra',String(nx))}catch(e){}resize();try{notice('Máy đang chậm','Đã tự hạ độ nét để chơi mượt hơn (chỉnh ở menu Tạm dừng)')}catch(e){}}else if(!LOWFX){LOWFX=true;try{notice('Máy đang chậm','Đã bật giảm hiệu ứng tạm thời')}catch(e){}}}
+   if(window.__ft>0.15&&(SET.res||'cao')==='cao'){/* dưới ~7 khung/giây: hạ hết một lượt */window.__mapLite=1;window.__resAuto=1;try{localStorage.setItem('tdst_ra','1')}catch(e){}LOWFX=true;resize();try{resSync();notice('Máy đang rất chậm','Đã hạ độ nét và hiệu ứng xuống thấp nhất')}catch(e){}}
+   else if(!window.__mapLite)window.__mapLite=1;
+   else if((SET.res||'cao')==='cao'){const cur=window.__resAuto||DPR,nx=cur>2?2:cur>1.5?1.5:cur>1?1:0;if(nx&&nx<cur){window.__resAuto=nx;try{localStorage.setItem('tdst_ra',String(nx))}catch(e){}resize();try{resSync()}catch(e){}try{notice('Máy đang chậm','Đã tự hạ độ nét để chơi mượt hơn (chỉnh ở menu Tạm dừng)')}catch(e){}}else if(!LOWFX){LOWFX=true;try{notice('Máy đang chậm','Đã bật giảm hiệu ứng tạm thời')}catch(e){}}}
    else if(!LOWFX)LOWFX=true}}
  if(rotationBlocked()){lastTutControl=null;requestAnimationFrame(frame);return}
  try{
