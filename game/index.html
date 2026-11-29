@@ -7158,7 +7158,7 @@ function renderInv(){const inv=invList(),eq=eqMap();
  if(!it){$('#idet').innerHTML=`<p class="gdp3">Chạm vào món đồ để xem chi tiết</p>`;$('#ipStat').innerHTML='';$('#ipAct').replaceChildren();return}
  const worn=eq[it.slot]===it.id,need=TIER_LV[it.tier],lock=worn?'':(it.damaged?'Đồ hư hỏng, cần sửa chữa trước khi mặc':heroLv()<need?'Cần đạt Cấp '+need+' để mặc đồ '+TIERS[it.tier].n:'');
  $('#idet').innerHTML='';
- $('#ipStat').innerHTML=`<div class="dhd"><b class="dnm tname t${it.tier}">${it.name}</b>${worn?'<em class="wornb">Đang mặc</em>':''}</div><div class="irow"><i>Loại</i><span>${itemLoai(it)}</span></div><div class="irow"><i>Phẩm chất</i><span class="tname t${it.tier}">${TIERS[it.tier].n}</span></div><div class="irow"><i>Lực chiến</i><span class="ipw">+${f(itemPower(it))}</span></div><div class="istat">${itemStats(it)}</div>${itemSetHTML(it)}${worn?'':'<button class="dscb" id="dsc" type="button" title="Phân giải lấy '+TIERS[it.tier].v+' Đồng Tệ">Phân giải · +'+TIERS[it.tier].v+' Đồng Tệ</button>'}`;
+ $('#ipStat').innerHTML=`<div class="dhd"><b class="dnm tname t${it.tier}">${it.name}</b>${worn?'<em class="wornb">Đang mặc</em>':''}</div><div class="irow"><i>Loại</i><span>${itemLoai(it)}</span></div><div class="irow"><i>Phẩm chất</i><span class="tname t${it.tier}">${TIERS[it.tier].n}</span></div><div class="irow"><i>Lực chiến</i><span class="ipw">+${f(itemPower(it))}</span></div><div class="istat">${itemStats(it)}</div>${itemSetHTML(it)}`;
  $('#ipAct').innerHTML=`<div class="cbtns">${worn?'<button class="btn" id="ueq" type="button">Tháo ra</button>':'<button class="btn gold" id="deq" type="button"'+(lock?' disabled':'')+'>Mặc</button>'}</div>`;
  why.textContent=lock||'';
  fitText($('#ipName'));
