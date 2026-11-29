@@ -2050,7 +2050,7 @@ html body #inv .gs .item.gset canvas,html body #inv .gb .item.gset canvas,html b
 #lbm.dtbg .dtr .dtl b{color:#7a1810}
 #lbm.dtbg #dtGo{font-family:Charmonman,"Noto Serif",serif!important;font-size:max(12px,calc(var(--u)*58))!important;letter-spacing:0}
 /* 27/11 NỀN MỚI CÓ MENU TRÁI (1672x941): khung, ô, bánh ú vẽ sẵn; chỉ ghép icon, chữ, chỉ số, lớp sáng ngọc. Vị trí từng phần ghi inline (% ảnh) trong HTML */
-#inv .ipf.v3{width:min(100vw,calc(100vh*1672/941));width:min(100vw,calc(100dvh*1672/941));aspect-ratio:1672/941;background:url(assets/ui/popup/hanhnang2.webp) 0 0/100% 100% no-repeat}
+#inv .ipf.v3{width:min(100vw,calc(100vh*1672/941));width:min(100vw,calc(100dvh*1672/941));aspect-ratio:1672/941;background:url(assets/ui/popup/hanhnang3.webp) 0 0/100% 100% no-repeat}
 #inv .ipf.v3>*{--u:calc(100cqw/1672)}
 #inv .ipf.v3 .ipT{font-size:calc(var(--u)*86);padding:0}
 #inv .ipf.v3 .ipP{font-size:max(9px,calc(var(--u)*34))}
@@ -2090,7 +2090,7 @@ html body #inv .gs .item.gset canvas,html body #inv .gb .item.gset canvas,html b
 #inv .ipBody .gdd{text-align:center;color:#3a2614;font-size:max(7px,calc(var(--u)*20))}
 #inv .ipBody .gdp3{margin:calc(var(--u)*8) 0;text-align:center;color:#5a3e24;font:700 max(8px,calc(var(--u)*25))/1.3 "Noto Serif",serif}
 #inv .ipBody .gds,#inv .ipBody .gds *{color:#2a1a0c;font-size:max(8px,calc(var(--u)*22))}
-#inv .ipStat .istat,#inv .ipStat .istat *{color:#2a1a0c;font-size:max(8px,calc(var(--u)*23))!important;line-height:1.35}
+#inv .ipStat .istat,#inv .ipStat .istat *{color:#2a1a0c;font-size:max(8px,calc(var(--u)*22))!important;line-height:1.3}
 #inv .ipStat .istat .aff{color:#24603a}#inv .ipStat [style*="ff7a6a"]{color:#a3220f!important}
 #inv .ipStat .forgery,#inv .ipStat .forgery *{font-size:max(7px,calc(var(--u)*20))!important;color:#3a2614}
 #inv .ipStat .dim,#inv .ipStat .sm{color:#5a3e24!important}
@@ -2433,6 +2433,43 @@ html body #dashBtn.sx-cu{background:url(assets/ui/skill/cu_dash.webp?v=2911all) 
 html body #dashBtn.sx-tn{background:url(assets/ui/skill/tn_dash.webp?v=2911all) center/116% 116% no-repeat,#0b0b10!important;overflow:hidden}html body #dashBtn.sx-tn svg,html body #dashBtn.sx-tn>span{display:none!important}
 html body #dashBtn.ms{background:url(assets/ui/maoson/ms_dash.webp?v=2911all) center/116% 116% no-repeat,#071613!important;overflow:hidden}
 html body #dashBtn.ms svg,html body #dashBtn.ms>span{display:none!important}
+
+/* 29/11 Hành Nang: 7 ô vuông + thẻ Tổng cộng thêm (bảng trái), tờ giấy chi tiết có so sánh chỉ số */
+#inv .ipf.v3 .gs3{position:absolute;display:block;cursor:pointer}
+#inv .ipf.v3 .gs3 .gc{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;box-sizing:border-box;background:linear-gradient(160deg,#2a2d2f,#17191b 70%);border:calc(var(--u)*4) solid #6f5f48;border-radius:calc(var(--u)*5);box-shadow:inset 0 0 0 1px #0b0a09,inset 0 0 calc(var(--u)*14) rgba(0,0,0,.65),0 0 0 1px #0b0a09}
+#inv .ipf.v3 .gs3 .gc::after{content:"";position:absolute;inset:calc(var(--u)*3);border:1px solid rgba(190,160,110,.18);pointer-events:none}
+#inv .ipf.v3 .gs3.sel .gc{border-color:#d8aa5a;box-shadow:inset 0 0 0 1px #3a2a10,inset 0 0 calc(var(--u)*12) rgba(0,0,0,.55),0 0 0 1px #0b0a09,0 0 calc(var(--u)*13) rgba(226,176,80,.75)}
+#inv .ipf.v3 .gs3 .gc .item{position:absolute!important;left:8%!important;top:8%!important;width:84%!important;height:auto!important;aspect-ratio:1;border:0!important;background:none!important;box-shadow:none!important;margin:0!important}
+#inv .ipf.v3 .gs3 .gc .item.gset canvas{transform:scale(1.28);clip-path:inset(11%)}
+#inv .ipf.v3 .gs3.sel{box-shadow:none}
+#inv .ipf.v3 .sil{position:absolute;left:14%;top:14%;width:72%;height:72%;opacity:.3;filter:grayscale(1) brightness(.75)}
+#inv .ipf.v3 .gs3 .gsn3{position:absolute;left:calc(var(--u)*-8);right:calc(var(--u)*-8);top:calc(100%*96/124 + var(--u)*3);bottom:auto;text-align:center;color:#ecdcb6;font:700 max(7px,calc(var(--u)*22))/1.1 "Noto Serif",serif;white-space:nowrap;text-shadow:0 1px 0 #000,0 0 3px #000}
+#inv .ipf.v3 .eqc{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(var(--u)*14) calc(var(--u)*18);background:linear-gradient(#1b1714,#100d0b);border:calc(var(--u)*3) solid #7a5e38;border-radius:calc(var(--u)*6);box-shadow:inset 0 0 0 1px #0a0806,inset 0 0 calc(var(--u)*20) rgba(0,0,0,.6),0 0 0 1px #000;color:#e8dcc0;font-family:"Noto Serif",serif}
+#inv .ipf.v3 .eqc .eqt{display:block;text-align:center;font:700 max(8px,calc(var(--u)*29))/1 "Noto Serif",serif;color:#efdfb6;padding-bottom:calc(var(--u)*10);margin-bottom:calc(var(--u)*8);border-bottom:1px solid rgba(160,120,70,.55);text-shadow:0 1px 0 #000}
+#inv .ipf.v3 .eqc .eqr{display:flex;align-items:center;justify-content:space-between;flex:1;font:600 max(8px,calc(var(--u)*27))/1 "Noto Serif",serif;border-bottom:1px solid rgba(120,95,60,.28)}
+#inv .ipf.v3 .eqc .eqr:last-child{border-bottom:0}
+#inv .ipf.v3 .eqc .eqr em{font-style:normal;font-weight:700;color:#5fe0b4;text-shadow:0 0 calc(var(--u)*8) rgba(60,220,170,.35)}
+#inv .ipf.v3 .eqc .eqr.bk em{color:#efdfb6;text-shadow:none}
+#inv .ipf.v3 .ipWhy{position:absolute;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#8a1a10;font:700 max(7px,calc(var(--u)*19))/1.15 "Noto Serif",serif;overflow:hidden}
+#inv .ipBody .gdp3{padding:0 calc(var(--u)*24)}
+#inv .ipBody:has(>.gdp3){height:43%!important;display:flex;align-items:center;justify-content:center}
+#inv .ipBody .gdh{display:flex;align-items:center;gap:calc(var(--u)*10);width:100%}
+#inv .ipBody .gdh .gdi3{width:calc(var(--u)*80);flex:none;margin:0;aspect-ratio:1}
+#inv .ipBody .gdn2{min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*4);text-align:left}
+#inv .ipBody .gdn2 b{font:700 max(9px,calc(var(--u)*29))/1.12 "Noto Serif",serif;color:#2a1608!important;overflow-wrap:anywhere}
+#inv .ipBody .gdn2 span{font:600 max(7px,calc(var(--u)*20))/1.25 "Noto Serif",serif;color:#4a3320}
+#inv .ipBody .gdn2 span i{font-style:normal;font-weight:700;color:#8a4a10}
+#inv .ipStat .cmp{margin-top:calc(var(--u)*10);padding-top:calc(var(--u)*8);border-top:1px solid rgba(90,60,30,.4)}
+#inv .ipStat .cmph{font:600 max(7px,calc(var(--u)*21))/1.25 "Noto Serif",serif;color:#4a3320;margin-bottom:calc(var(--u)*4)}
+#inv .ipStat .cmph b{color:#2a1608}
+#inv .ipStat .cmpr{display:flex;flex-direction:column;gap:0;margin-top:calc(var(--u)*3);font:600 max(8px,calc(var(--u)*22))/1.3 "Noto Serif",serif!important;color:#2a1a0c}
+#inv .ipStat .cmpr b{font-weight:700;text-align:left;white-space:normal}
+#inv .ipStat .cmpr span{color:#4a3320;font-size:max(7px,calc(var(--u)*19))}
+#inv .ipStat .cmpr b em{font-style:normal}
+#inv .ipStat .cmpr.up b{color:#1f6a3a}
+#inv .ipStat .cmpr.dn b{color:#a3220f}
+#inv .ipStat .cmpr.eq{display:block;text-align:center;color:#5a3e24}
+#inv .ipStat .cmpm summary{cursor:pointer;color:#6a4a20;font:700 max(7px,calc(var(--u)*20))/1.5 "Noto Serif",serif;margin-top:calc(var(--u)*4)}
 </style>
 </head>
 <body>
@@ -2654,10 +2691,10 @@ html body #dashBtn.ms svg,html body #dashBtn.ms>span{display:none!important}
   <div class="ipRes" id="ipRes" style="left:62.20%;top:15.52%;width:27.21%;height:4.25%"></div>
   <b class="ipP" style="left:21.53%;top:23.91%;width:12.56%;height:6.38%">Đang mặc</b><b class="ipP" style="left:53.53%;top:23.91%;width:11.96%;height:6.38%">Túi đồ <span id="bagn"></span></b>
   <div class="ipTabs" id="ipTabs"><button data-tab="all" style="left:44.74%;top:31.14%;width:5.68%;height:4.78%" class="on"><span class="tl">Tất cả</span><span class="ts">Tất cả</span></button><button data-tab="vk" style="left:50.84%;top:31.14%;width:5.26%;height:4.78%"><span class="tl">Vũ khí</span><span class="ts">Vũ khí</span></button><button data-tab="ao" style="left:56.58%;top:31.14%;width:5.32%;height:4.78%"><span class="tl">Y phục</span><span class="ts">Y phục</span></button><button data-tab="phap" style="left:62.38%;top:31.14%;width:5.38%;height:4.78%"><span class="tl">Pháp cụ</span><span class="ts">Pháp</span></button><button data-tab="vat" style="left:68.24%;top:31.14%;width:5.32%;height:4.78%"><span class="tl">Vật phẩm</span><span class="ts">Vật</span></button></div>
-  <div id="slots" class="ipLayer"></div><div id="bag" class="ipLayer"></div><div class="ipPg" id="ipPg" style="left:44.56%;top:84.17%;width:29.37%;height:3.61%"></div>
+  <div id="slots" class="ipLayer"></div><div class="eqc" id="eqCard" style="left:15.25%;top:61.32%;width:25.48%;height:24.23%"></div><div class="ipWhy" id="ipWhy" style="left:77.27%;top:71.9%;width:19.80%;height:3.6%"></div><div id="bag" class="ipLayer"></div><div class="ipPg" id="ipPg" style="left:44.56%;top:84.17%;width:29.37%;height:3.61%"></div>
   <div class="ipName" id="ipName" style="left:78.83%;top:24.23%;width:17.17%;height:4.99%"></div>
-  <div class="ipBody" id="idet" style="left:77.27%;top:31.03%;width:19.80%;height:26.67%"></div>
-  <div class="ipStat" id="ipStat" style="left:77.27%;top:59.72%;width:19.80%;height:13.39%"></div>
+  <div class="ipBody" id="idet" style="left:77.27%;top:30.2%;width:19.80%;height:13.6%"></div>
+  <div class="ipStat" id="ipStat" style="left:77.27%;top:44.2%;width:19.80%;height:27.2%"></div>
   <div class="ipAct" id="ipAct" style="left:78.95%;top:75.66%;width:17.05%;height:8.29%"></div>
   <div class="ipHide"><div id="eqsum" class="istat"></div><div id="pendBox"></div><div id="bookBox"></div></div>
   <div class="cbtns iptest" style="left:0.84%;top:75.66%;width:11.72%;height:9.35%"><button id="invTest" class="btn" type="button">TEST: mặc bộ đồ tiếp theo</button><button id="invTestAll" class="btn" type="button">TEST: phát TẤT CẢ đồ</button><button id="invTestClr" class="btn" type="button">Dọn đồ TEST</button><button id="invClose" class="btn gold">Đóng</button></div>
@@ -3865,7 +3902,9 @@ function newRun(skip){
 }
 /* Lực chiến: tổng chỉ số quy đổi + cấp nhân vật (chỉ để hiển thị, không ảnh hưởng chiến đấu) */
 function powerOf(s,lv){const v=k=>s[k]||0;return Math.max(0,Math.round(v('hp')*2+v('armor')*30+v('dodge')*25+(v('dmgW')+v('dmgM'))*20+v('wDmg')*20+v('crit')*30+(v('critD')-150)*5+v('aspd')*20+v('cdr')*25+v('speed')*8+v('mp')+v('mpR')*15+v('area')*10+v('regen')*40+v('lifeKill')*50+v('godDmg')*10+lv*25))}
-function lobbyPower(){const s={...BASE};const eb=equipBonus();for(const k in eb)if(k in s)s[k]+=eb[k];const bb=bookBonus();for(const k in bb)if(k in s)s[k]+=bb[k];s.hp+=(save.trucco||0)*TRUCCO.hp;return powerOf(s,heroLv())}
+/* chỉ số ngoài trận (màn Nhân Vật, Hành Nang): eqOv = bản đồ trang bị giả định để xem trước, không ghi gì */
+function lobbyStats(eqOv){const s={...BASE};const eb=equipBonus(eqOv);for(const k in eb)if(k in s)s[k]+=eb[k];const bb=bookBonus();for(const k in bb)if(k in s)s[k]+=bb[k];s.hp+=(save.trucco||0)*TRUCCO.hp;return s}
+function lobbyPower(){return powerOf(lobbyStats(),heroLv())}
 function recalc(){
  const s={...BASE};for(const k in P.mods)s[k]+=P.mods[k];{const eb=equipBonus();for(const k in eb)if(k in s)s[k]+=eb[k]}{const bb=bookBonus();for(const k in bb)if(k in s)s[k]+=bb[k]}s.hp+=(save.trucco||0)*TRUCCO.hp;
  P.pf={};for(const p of P.kit.pas)if(p.on)P.pf[p.def.id]=1;
@@ -6762,7 +6801,7 @@ const AFF={hp:10,armor:2,dodge:1.2,speed:3,regen:.3,dmgW:4,dmgM:4,area:4,aspd:3,
 const SPEC=['Khí linh hộ chủ','Nhận chủ','Biến hóa kích thước','Pháp tắc thiên địa','Uy áp Cổ thần','Nguyên khí khai thiên'];
 const STATN={hp:['Khí huyết',''],armor:['Hộ giáp',''],dodge:['Né tránh','%'],speed:['Thân pháp','%'],regen:['Hồi huyết/giây',''],dmgW:['Ngoại công','%'],dmgM:['Nội công','%'],area:['Phạm vi chiêu','%'],aspd:['Tốc độ ra chiêu','%'],crit:['Bạo kích','%'],critD:['Bạo thương','%'],mp:['Nội lực',''],mpR:['Hồi nội lực/giây',''],luck:['Cơ duyên',''],cdr:['Giảm hồi chiêu','%'],pickup:['Tầm hút vật phẩm','%'],lifeKill:['Hồi huyết khi hạ',''],dashCdr:['Giảm hồi Dash','%'],bSpd:['Tốc độ đòn thường','%'],godDmg:['Uy lực thần giáng','%'],xp:['Tu vi nhận','%']};
 const sn=k=>STATN[k]||[k,''];
-const fmtv=(k,v)=>{const u=sn(k)[1];return '+'+(Math.abs(v)<10&&v%1?v.toFixed(1):Math.round(v))+(u||'')};
+const fmtv=(k,v)=>{const u=sn(k)[1],a=Math.abs(v);return (v<0?'\u2212':'+')+(a<10&&a%1?a.toFixed(1):Math.round(a))+(u||'')};
 function rollTier(st,boss){const w=[60,28,9,2.5,.4,.08,.02].map((b,i)=>b*Math.pow(1+0.55*(st-1),i));if(boss&&st>=2)w[0]=0;let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<7;i++){if((r-=w[i])<=0)return Math.min(i,4)}return 0}
 /* 25/11: tên món theo PHẨM: danh sách names xếp từ thấp lên cao, phẩm t (0..6) ứng vị trí t*(n-1)/6, chọn ngẫu nhiên trong khoảng ±1 vị trí quanh đó (Huyền Giáp rơi ở phẩm 2-3, Bát Quái Bào ở 5-6). */
 function nameForTier(names,t){const n=names.length,c=t*(n-1)/6,L=names.filter((_,i)=>Math.abs(i-c)<=1);return pick(L.length?L:[names[Math.round(c)]])}
@@ -6837,7 +6876,7 @@ function forgeMarkup(it){
  return '<div class="forgery"><b>'+(it.damaged?'Hư hỏng':('Cường hóa +'+level))+'</b><span class="dim sm"> · '+MATN.thiet+' '+forgeStones()+'</span>'+detail+
  (cost?'<p class="dim sm">'+(it.damaged?'Sửa đưa về +0':('Lên +'+(level+1)+' · '+odds))+'</p><button class="btn" id="forgeDo" '+(forgeStones()<cost?'disabled':'')+'>'+(it.damaged?'Sửa':'Cường hóa')+' · '+cost+' '+MATN.thiet+'</button>':'<p class="dim sm">Đã đạt +'+FORGE_OPEN+' · +'+(FORGE_OPEN+1)+' đến +'+FORGE_MAX+' sẽ mở sau</p>')+'</div>';
 }
-function equipBonus(){const b={},inv=invList(),eq=eqMap();for(const sl in eq){const it=inv.find(x=>x.id===eq[sl]);if(!it||it.damaged)continue;const factor=forgeBaseFactor(it);for(const k in it.base)b[k]=(b[k]||0)+it.base[k]*factor;for(const[k,v]of it.aff)b[k]=(b[k]||0)+v;if(it.sp)b.godDmg=(b.godDmg||0)+it.spv;
+function equipBonus(eqOv){const b={},inv=invList(),eq=eqOv||eqMap();for(const sl in eq){const it=inv.find(x=>x.id===eq[sl]);if(!it||it.damaged)continue;const factor=forgeBaseFactor(it);for(const k in it.base)b[k]=(b[k]||0)+it.base[k]*factor;for(const[k,v]of it.aff)b[k]=(b[k]||0)+v;if(it.sp)b.godDmg=(b.godDmg||0)+it.spv;
  const perk=forgePerk(it),rank=Math.min(3,Math.floor(forgeLevel(it)/3));
  if(perk&&rank>0)b[perk.stat]=(b[perk.stat]||0)+perk.values[rank-1];
  }return b}
@@ -6910,12 +6949,21 @@ function vatList(){const m=mats(),p=pots(),d=save.danBag||{},L=[];
  for(const k in DAN)if(d[k]>0)L.push({k:'dan_'+k,n:DAN[k].n,d:DAN[k].d,q:d[k],g:DAN[k].g,st:`color:${DAN[k].c};background:radial-gradient(circle at 40% 35%,#3a2a1a,#120d0a 75%)`});
  return L}
 function openInv(){invFrom='menu';$('#menu').hidden=true;$('#inv').hidden=false;renderInv()}
+/* 29/11 xem trước khi mặc: chỉ ĐỌC dữ liệu. Hai bộ chỉ số cùng hàm lobbyStats (màn Nhân Vật): hiện tại và giả định đã thay món vào đúng ô it.slot */
+function eqCompareHTML(it){const inv=invList(),eq=eqMap(),cur=inv.find(x=>x.id===eq[it.slot]),A=lobbyStats(),B=lobbyStats({...eq,[it.slot]:it.id}),dir=new Set([...Object.keys(it.base||{}),...(it.aff||[]).map(a=>a[0])]),rows=[];
+ for(const k in B){if(!STATN[k])continue;const d=B[k]-A[k];if(Math.abs(d)<1e-6)continue;rows.push({k,a:A[k],b:B[k],d})}
+ rows.sort((x,y)=>(dir.has(y.k)-dir.has(x.k))||Math.abs(y.d)-Math.abs(x.d));
+ const n=v=>{const r=Math.round(v*10)/10;return String(r).replace('.',',')},u=k=>STATN[k][1],sg=d=>(d<0?'−':'+')+n(Math.abs(d)),line=r=>`<div class="cmpr ${r.d<0?'dn':'up'}"><span>${STATN[r.k][0]}</span><b>${n(r.a)}${u(r.k)} → ${n(r.b)}${u(r.k)} <em>(${sg(r.d)}${u(r.k)?' điểm %':''})</em></b></div>`;
+ const head=`<div class="cmph">${cur?'So với <b>'+cur.name+'</b>':'Ô đang trống'}</div>`;
+ if(!rows.length)return `<div class="cmp">${head}<div class="cmpr eq">Chỉ số không đổi</div></div>`;
+ return `<div class="cmp">${head}${rows.slice(0,3).map(line).join('')}${rows.length>3?`<details class="cmpm"><summary>Xem thêm (${rows.length-3})</summary>${rows.slice(3).map(line).join('')}</details>`:''}</div>`}
 function renderInv(){const inv=invList(),eq=eqMap();
  /* 27/11 nền mới (menu trái, khung ô vẽ sẵn): chỉ ghép icon thật, chữ, chỉ số; ô trang bị và 20 ô túi đặt theo toạ độ ảnh 1672x941 */
  popNav('ipNav','inv',invFrom!=='lobby');
- const SLP={vk:'left:16.03%;top:36.13%;width:7.89%;height:29.76%',phu:'left:24.64%;top:36.13%;width:7.95%;height:29.76%',ao:'left:33.07%;top:36.13%;width:7.89%;height:29.76%',non:'left:15.43%;top:69.08%;width:5.98%;height:14.88%',boi:'left:22.01%;top:69.08%;width:5.98%;height:14.88%',tay:'left:28.59%;top:69.08%;width:5.98%;height:14.88%',hai:'left:35.17%;top:69.08%;width:5.98%;height:14.88%'},CELL=['left:44.56%;top:38.26%;width:5.56%;height:10.41%','left:50.51%;top:38.26%;width:5.56%;height:10.41%','left:56.46%;top:38.26%;width:5.56%;height:10.41%','left:62.41%;top:38.26%;width:5.56%;height:10.41%','left:68.36%;top:38.26%;width:5.56%;height:10.41%','left:44.56%;top:49.84%;width:5.56%;height:10.41%','left:50.51%;top:49.84%;width:5.56%;height:10.41%','left:56.46%;top:49.84%;width:5.56%;height:10.41%','left:62.41%;top:49.84%;width:5.56%;height:10.41%','left:68.36%;top:49.84%;width:5.56%;height:10.41%','left:44.56%;top:61.42%;width:5.56%;height:10.41%','left:50.51%;top:61.42%;width:5.56%;height:10.41%','left:56.46%;top:61.42%;width:5.56%;height:10.41%','left:62.41%;top:61.42%;width:5.56%;height:10.41%','left:68.36%;top:61.42%;width:5.56%;height:10.41%','left:44.56%;top:73.01%;width:5.56%;height:10.41%','left:50.51%;top:73.01%;width:5.56%;height:10.41%','left:56.46%;top:73.01%;width:5.56%;height:10.41%','left:62.41%;top:73.01%;width:5.56%;height:10.41%','left:68.36%;top:73.01%;width:5.56%;height:10.41%'],f=n=>Number(n||0).toLocaleString('vi-VN');
- $('#slots').innerHTML=Object.keys(SLP).map(k=>{const S0=SLOTS[k],it=inv.find(x=>x.id===eq[k]);return `<div class="gs3${it&&invSel===it.id?' sel':''}${k==='vk'||k==='phu'||k==='ao'?' tall':''}" style="${SLP[k]}" title="${S0.n}">${it?itemEl(it,0):''}<span class="gsn3">${({boi:'Nhẫn',tay:'Đai lưng'})[k]||S0.n}</span></div>`}).join('');
- const b=equipBonus();$('#eqsum').innerHTML=Object.keys(b).length?Object.entries(b).map(([k,v])=>`<div>${sn(k)[0]} <b>${fmtv(k,v)}</b></div>`).join(''):'<span>Chưa mặc trang bị nào.</span>';
+ const SLP={vk:[15.25,32.84],phu:[21.83,32.84],ao:[28.41,32.84],non:[34.99,32.84],boi:[15.25,46.87],tay:[21.83,46.87],hai:[28.41,46.87]},CELL=['left:44.56%;top:38.26%;width:5.56%;height:10.41%','left:50.51%;top:38.26%;width:5.56%;height:10.41%','left:56.46%;top:38.26%;width:5.56%;height:10.41%','left:62.41%;top:38.26%;width:5.56%;height:10.41%','left:68.36%;top:38.26%;width:5.56%;height:10.41%','left:44.56%;top:49.84%;width:5.56%;height:10.41%','left:50.51%;top:49.84%;width:5.56%;height:10.41%','left:56.46%;top:49.84%;width:5.56%;height:10.41%','left:62.41%;top:49.84%;width:5.56%;height:10.41%','left:68.36%;top:49.84%;width:5.56%;height:10.41%','left:44.56%;top:61.42%;width:5.56%;height:10.41%','left:50.51%;top:61.42%;width:5.56%;height:10.41%','left:56.46%;top:61.42%;width:5.56%;height:10.41%','left:62.41%;top:61.42%;width:5.56%;height:10.41%','left:68.36%;top:61.42%;width:5.56%;height:10.41%','left:44.56%;top:73.01%;width:5.56%;height:10.41%','left:50.51%;top:73.01%;width:5.56%;height:10.41%','left:56.46%;top:73.01%;width:5.56%;height:10.41%','left:62.41%;top:73.01%;width:5.56%;height:10.41%','left:68.36%;top:73.01%;width:5.56%;height:10.41%'],f=n=>Number(n||0).toLocaleString('vi-VN');
+ const selIt=inv.find(x=>x.id===invSel);
+ $('#slots').innerHTML=Object.keys(SLP).map(k=>{const S0=SLOTS[k],it=inv.find(x=>x.id===eq[k]),on=(selIt&&selIt.slot===k)||invSel==='slot:'+k,lb=({boi:'Nhẫn',tay:'Đai lưng'})[k]||S0.n,sil=it?'':slotSil(k);return `<div class="gs3${on?' sel':''}${it?'':' emp'}" data-k="${k}" style="left:${SLP[k][0]}%;top:${SLP[k][1]}%;width:5.74%;height:12.9%" title="${S0.n}"><div class="gc">${it?itemEl(it,0):`<i class="sil" style="${sil}"></i>`}</div><span class="gsn3">${lb}</span></div>`}).join('');
+ {const b=equipBonus(),B=books(),ks=Object.keys(BOOKS),own=ks.filter(k=>B[k]).length;$('#eqCard').innerHTML=`<b class="eqt">Tổng cộng thêm</b><div class="eqr"><span>Ngoại công</span><em>${fmtv('dmgW',b.dmgW||0)}</em></div><div class="eqr"><span>Nội công</span><em>${fmtv('dmgM',b.dmgM||0)}</em></div><div class="eqr bk"><span>Bí tịch</span><em>${own}/${ks.length}</em></div>`}
  const sorted=[...inv].sort((a,b)=>b.tier-a.tier||a.slot.localeCompare(b.slot));
  renderBooks();renderPend();
  $('#bagn').textContent='('+inv.length+'/'+INV_MAX+')';
@@ -6927,13 +6975,16 @@ function renderInv(){const inv=invList(),eq=eqMap();
   $('#ipPg').innerHTML=pages>1?`<button data-pg="-1" ${invPg?'':'disabled'}>‹</button><span>${invPg+1}/${pages}</span><button data-pg="1" ${invPg<pages-1?'':'disabled'}>›</button>`:''}
  paintIcons($('#inv'));
  $('#ipRes').innerHTML=`<span class="pchip" title="Đồng Tệ"><i class="pico ri-ngoc"></i>${f(save.ngoc)}</span><span class="pchip" title="${MATN.thiet}"><i class="pico ri-thiet">鐵</i>${f(mats().thiet)}</span><span class="pchip" title="${MATN.duoc}"><i class="pico ri-duoc">參</i>${f(mats().duoc)}</span>`;
- const it=inv.find(x=>x.id===invSel);
- if(!it&&String(invSel).startsWith('vat:')){const v=vatList().find(x=>'vat:'+x.k===invSel);if(v){$('#ipName').innerHTML=`<span>${v.n}</span>`;$('#idet').innerHTML=`<div class="gdi3"><i class="gv" style="${v.st}">${v.g||''}</i></div><p class="gds">${v.d}</p>`;$('#ipStat').innerHTML=`<div class="istat"><div>Số lượng: <b>${v.q}</b></div></div>`;$('#ipAct').replaceChildren();return}}
- if(!it){$('#ipName').innerHTML='<span>Hành Nang</span>';$('#idet').innerHTML=`<p class="gdp3">Chọn một món để xem chi tiết.</p><p class="gdd">Túi đồ: <b>${inv.length}/${INV_MAX}</b>${$('#bookBox h3')?' · '+$('#bookBox h3').textContent:''}</p>`;$('#ipStat').innerHTML=`<div class="istat"><b>Tổng cộng thêm</b>${$('#eqsum').innerHTML}</div>`;$('#ipAct').replaceChildren();return}
- $('#ipName').innerHTML=`<span class="tname t${it.tier}">${it.name}</span>`;
- $('#idet').innerHTML=`<div class="gdi3">${itemEl(it,0)}</div><div class="gdd">${TIERS[it.tier].n} · ${TIERS[it.tier].k} · ${SLOTS[it.slot].n} · ${it.lv?'Cấp '+it.lv:'Màn '+it.st}${eq[it.slot]===it.id?' · <b>Đang mặc</b>':''}</div>`;
- $('#ipStat').innerHTML=`<div class="istat">${itemStats(it)}</div>${forgeMarkup(it)}
-  <div class="cbtns">${eq[it.slot]===it.id?'<button class="btn" id="ueq">Tháo ra</button>':it.damaged?'':'<button class="btn gold" id="deq">Mặc</button>'}<button class="btn" id="dsc" ${eq[it.slot]===it.id?'disabled title="Đang mặc, tháo ra trước"':'title="Phân giải lấy '+TIERS[it.tier].v+' Đồng Tệ"'}>Phân giải${eq[it.slot]===it.id?'':' +'+TIERS[it.tier].v}</button></div>`;
+ const it=inv.find(x=>x.id===invSel),why=$('#ipWhy');why.textContent='';
+ $('#ipName').innerHTML='<span>Chi tiết vật phẩm</span>';fitText($('#ipName'));
+ if(!it&&String(invSel).startsWith('vat:')){const v=vatList().find(x=>'vat:'+x.k===invSel);if(v){$('#idet').innerHTML=`<div class="gdh"><div class="gdi3"><i class="gv" style="${v.st}">${v.g||''}</i></div><div class="gdn2"><b>${v.n}</b><span>Vật phẩm · Số lượng ${v.q}</span></div></div>`;$('#ipStat').innerHTML=`<p class="gds">${v.d}</p>`;$('#ipAct').replaceChildren();return}}
+ if(!it&&String(invSel).startsWith('slot:')){const k=invSel.slice(5),S0=SLOTS[k];if(S0){$('#idet').innerHTML=`<div class="gdh"><div class="gdi3"><i class="sil" style="${slotSil(k)}"></i></div><div class="gdn2"><b>${({boi:'Nhẫn / Ngọc bội'})[k]||S0.n}</b><span>Ô đang trống</span></div></div>`;$('#ipStat').innerHTML=`<p class="gds">Chọn một món cùng loại trong túi để xem so sánh và mặc.</p>`;$('#ipAct').replaceChildren();return}}
+ if(!it){$('#idet').innerHTML=`<p class="gdp3">Chạm vào món đồ để xem chi tiết</p>`;$('#ipStat').innerHTML='';$('#ipAct').replaceChildren();return}
+ const worn=eq[it.slot]===it.id,need=TIER_LV[it.tier],lock=!worn&&(it.damaged?'Đồ hư hỏng, cần sửa chữa trước khi mặc':heroLv()<need?'Cần đạt Cấp '+need+' để mặc đồ '+TIERS[it.tier].n:'');
+ $('#idet').innerHTML=`<div class="gdh"><div class="gdi3">${itemEl(it,0)}</div><div class="gdn2"><b class="tname t${it.tier}">${it.name}</b><span>${TIERS[it.tier].n} · ${TIERS[it.tier].k} · ${SLOTS[it.slot].n} · ${it.lv?'Cấp '+it.lv:'Màn '+it.st}${worn?' · <i>Đang mặc</i>':''}</span></div></div>`;
+ $('#ipStat').innerHTML=`<div class="istat">${itemStats(it)}</div>${worn?'':eqCompareHTML(it)}${forgeMarkup(it)}
+  <div class="cbtns">${worn?'<button class="btn" id="ueq">Tháo ra</button>':'<button class="btn gold" id="deq"'+(lock?' disabled':'')+'>Mặc</button>'}<button class="btn" id="dsc" ${worn?'disabled title="Đang mặc, tháo ra trước"':'title="Phân giải lấy '+TIERS[it.tier].v+' Đồng Tệ"'}>Phân giải${worn?'':' +'+TIERS[it.tier].v}</button></div>`;
+ why.textContent=lock;
  {const act=$('#ipAct'),cb=$('#ipStat .cbtns');if(act)act.replaceChildren(...(cb?[cb]:[]))}
  fitText($('#ipName'));
  if(it){paintIcons($('#idet'));paintIcons($('#ipStat'));const q=$('#deq'),u=$('#ueq');if(q)q.onclick=()=>{equip(it.id);renderInv()};if(u)u.onclick=()=>{unequip(it.slot);renderInv()};
@@ -6953,7 +7004,7 @@ function renderInv(){const inv=invList(),eq=eqMap();
   };
   $('#dsc').onclick=()=>{if(eqMap()[it.slot]===it.id)return;save.inv=inv.filter(x=>x.id!==it.id);save.ngoc=(save.ngoc||0)+TIERS[it.tier].v;invSel=null;persist();renderInv()}}
 }
-$('#inv').addEventListener('click',e=>{const tb=e.target.closest('#ipTabs button');if(tb){invTab=tb.dataset.tab;invPg=0;renderInv();return}const pg=e.target.closest('#ipPg button');if(pg){invPg=Math.max(0,invPg+(+pg.dataset.pg));renderInv();return}const vt=e.target.closest('[data-vat]');if(vt){invSel='vat:'+vt.dataset.vat;renderInv();return}const d=e.target.closest('.item');if(d&&d.dataset.id&&!e.target.closest('#idet')&&!e.target.closest('#ipStat')){invSel=d.dataset.id;renderInv()}});
+$('#inv').addEventListener('click',e=>{const tb=e.target.closest('#ipTabs button');if(tb){invTab=tb.dataset.tab;invPg=0;renderInv();return}const pg=e.target.closest('#ipPg button');if(pg){invPg=Math.max(0,invPg+(+pg.dataset.pg));renderInv();return}const vt=e.target.closest('[data-vat]');if(vt){invSel='vat:'+vt.dataset.vat;renderInv();return}const gs=e.target.closest('.gs3');if(gs){invSel=eqMap()[gs.dataset.k]||'slot:'+gs.dataset.k;renderInv();return}const d=e.target.closest('.item');if(d&&d.dataset.id&&!e.target.closest('#idet')&&!e.target.closest('#ipStat')){invSel=d.dataset.id;renderInv()}});
 /* TEST (25/11, chủ game muốn xem full đồ): mỗi lần bấm phát và MẶC cả bộ kế tiếp (7 bộ x 7 phẩm màu), bỏ qua yêu cầu cấp. Xóa khi duyệt xong. */
 window.__tg=window.__tg||{s:0,t:0};
 $('#invTest').addEventListener('click',()=>{const T=window.__tg,inv=invList(),eq=eqMap();for(let i=inv.length-1;i>=0;i--)if(inv[i].test)inv.splice(i,1);
@@ -7343,7 +7394,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
 buildMenu();paintMap();if(prof()&&location.hash!=='#tao-nhan-vat')showLobby();else openCreate();
 if(document.fonts)document.fonts.ready.then(()=>{paintMap()});
 requestAnimationFrame(frame);
-window.TDST={hit,tutHook,wardSk,hurtPlayer,get S(){return S},useDanNow,bossPhase2,huntList,forgeItem,weaponForge,startSwordCut,claimChest,routeChest,addItems,dtInfo,openLbm,eatBite,chestRoll,gods,danBag,secOn,eqWeapon,saveCP,resumeCP,finishRoute,rprog,mats,needFork,openChest,dropChest,endRun,showLobby,openCreate,renderCreate,profGain,staTick,chestTier,addStatus,brkTier,openInv,makeItem,enterArena,exitArena,openShop,useDan,gainBook,brkTrap,BOOKS,openMarket,openEv,evTick,qHook,hudSkills,hitBrk,drinkPot,gotPot,pots,openBreak,gotGear,get G(){return G},get P(){return P},get S(){return S},keys,newRun,tryTransform,endWave,sel,startWave,kill,openInv,makeItem};
+window.TDST={lobbyStats,invList,eqMap,persist,heroLv,hit,tutHook,wardSk,hurtPlayer,get S(){return S},useDanNow,bossPhase2,huntList,forgeItem,weaponForge,startSwordCut,claimChest,routeChest,addItems,dtInfo,openLbm,eatBite,chestRoll,gods,danBag,secOn,eqWeapon,saveCP,resumeCP,finishRoute,rprog,mats,needFork,openChest,dropChest,endRun,showLobby,openCreate,renderCreate,profGain,staTick,chestTier,addStatus,brkTier,openInv,makeItem,enterArena,exitArena,openShop,useDan,gainBook,brkTrap,BOOKS,openMarket,openEv,evTick,qHook,hudSkills,hitBrk,drinkPot,gotPot,pots,openBreak,gotGear,get G(){return G},get P(){return P},get S(){return S},keys,newRun,tryTransform,endWave,sel,startWave,kill,openInv,makeItem};
 }
 </script>
 <script>
