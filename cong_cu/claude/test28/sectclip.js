@@ -10,7 +10,7 @@ const ROOT='/home/user/hoathan';const L=require(ROOT+'/cong_cu/claude/rec_lib');
  await pg.evaluate(()=>{const P=TDST.P;for(const s of P.kit.act)s.lvl=Math.max(1,s.lvl);P.kit.ult.lvl=Math.max(1,P.kit.ult.lvl);TDST.hudSkills()});
  let n=0;for(const it of SEQ.split(',')){const [name,key,sec,hold]=it.split(':');
   await pg.evaluate(()=>{const P=TDST.P;for(const s of P.kit.act)s.cd=0;P.kit.ult.cd=0;P.mp=999;P.facing=1;P.aimAng=0;if(window.__near){const es=TDST.GG().enemies.filter(e=>!e.dead);if(es.length){const m=es.reduce((a,e)=>e.x<a.x&&e.x>P.x-300?e:a,es[0]);P.x=m.x-60;P.y=m.y}}});
-  if(key){if(hold)await pg.evaluate(()=>{window.__dhQdown=true});await pg.keyboard.press(key)}
+  if(key){if(hold)await pg.evaluate(()=>{window.__dhQdown=true});await pg.keyboard.press(key);if(process.env.AIMCLICK&&key==='KeyX'){await pg.waitForTimeout(150);await pg.mouse.click(W*0.8,H*0.5)}}
   const tot=Math.round(+sec*30),hh=hold?Math.round(+hold*30):-1;
   for(let i=0;i<tot;i++){if(i===hh)await pg.evaluate(()=>{window.__dhQdown=false});await step(2);await pg.screenshot({path:`${O}/${String(n++).padStart(4,'0')}_${name}.png`})}}
  console.log('errors',errs.length,errs.slice(0,3));await b.close()})();
