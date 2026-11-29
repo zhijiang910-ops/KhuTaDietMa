@@ -1,0 +1,40 @@
+# BÀN GIAO CHỐT CUỐI PHÁI #3: ĐOẠN HỒN CỐC — BẠCH CỐT HUYẾT SÁT (HƯỚNG 3 GHÉP QUỶ ẢNH ĐÒN C + SONG ĐAO XOAY CHIÊU Q)
+
+Đọc kỹ `CLAUDE.md` trước khi sửa `game/index.html`. Chủ game đã xem video test & bảng gợi ý và **CHỐT CHÍNH THỨC BỘ KỸ NĂNG ĐOẠN HỒN CỐC BẠCH CỐT HUYẾT SÁT** (**0 LƯỢT PIXELLAB**, gắn `?v=2911dhbachcot` chống cache, bảng màu thống nhất 100% **Xương Trắng Ngà `#E6DAC4` · Huyết Khí Đỏ Tươi `#C8161A` · Sương Đen**):
+
+## 1. ĐỒNG BỘ 11 ICON HUD & PASSIVE MỚI (`256×256`, `crop 8%` mép ngoài, `imageSmoothingEnabled = false`)
+Chép đè toàn bộ vào `assets/ui/doanhon/` với `?v=2911dhbachcot`:
+- Active HUD: `icon_dh_basic.png` (Đao Bạch Cốt chém trắng-đỏ), `icon_dh_dash.png`, `icon_dh_q.png` (2 thanh Trọng Đao Bạch Cốt xoay vòng xoáy trắng-đỏ), `icon_dh_f.png` (Cánh Tay Giáp Xương trắng bọc huyết khí cầm đao), `icon_dh_c.png` (Móc xích sắt câu hồn), `icon_dh_x_ult.png` (Viền vàng ngọc đỏ: Trăng Máu + Cọc Xương + Ấn Trận), `icon_dh_buff.png` (Khiên Huyết Vụ Đầu Lâu Xích Sắt).
+- 4 Passive tách biệt 100%: `icon_dh_pas1_huyethon.png` (Tim huyết tinh nứt cháy), `icon_dh_pas2_xichsat.png` (Ổ khóa xích sắt trói hồn cầu), `icon_dh_pas3_cuongchien.png` (Mặt nạ Ác Quỷ mắt đỏ), `icon_dh_pas4_huyetnguc.png` (Song sắt ngục tối trước Trăng Máu).
+
+## 2. ĐÒN ĐÁNH THƯỜNG `A - B - C (+6)` — BẠCH CỐT QUỶ TRẢM (ĐÒN C TRIỆU HỒI QUỶ ẢNH CHÉM!)
+**KHÔNG dùng vòng tròn to 360° cũ cho đánh thường!**
+- **Đòn A (`0.26s` · Hướng 3)**: `assets/vfx/vfx_dh_basic_a.png?v=2911dhbachcot` (`w = 128, h = 76`, chém ngang trắng-đỏ gọn sắc tại `P.x + dir * 48, P.y - 48`).
+- **Đòn B (`0.28s` · Hướng 3)**: `assets/vfx/vfx_dh_basic_b.png?v=2911dhbachcot` (`w = 126, h = 98`, hất chéo ngược trắng-đỏ tại `P.x + dir * 50, P.y - 52`).
+- **Đòn C (`+6` · *Quỷ Ảnh Bạch Cốt Trảm*, `0.44s`)**:
+  * **TRIỆU HỒI QUỶ ẢNH BẠCH CỐT (`assets/vfx/vfx_dh_c_demon_spirit.png?v=2911dhbachcot`, `w = 215, h = 215`)** mọc vọt lên ngay phía sau-lệch vai nhân vật (`P.x + dir * 18, P.y - 72`, lật ngang theo `dir`, `scale: 0.72 -> 1.06`, `alpha: 0.96 -> 0.0` trong `0.36s`) vung thanh cự đao xương-máu bổ mạnh về phía trước!
+  * Gây `185%` ATK trên vùng quạt `155px`, gắn Dấu Đoạn Mạch + `2 frame` hit-stop + rung camera `4px`!
+
+## 3. SKILL Q (`Bạch Cốt Toàn Đao` — LẤY CƠ CHẾ SONG ĐAO XOAY HƯỚNG 2 ĐỔI MÀU HƯỚNG 3, CD `8,0s`, `16 NL`)
+- Triệu hồi **vòng xoáy đao khí trắng-đỏ 2.5D `assets/vfx/vfx_dh_q_orbit_ring.png?v=2911dhbachcot`** (`w = 230, h = 148`, đặt quanh người `P.x, P.y - 34`, xoay tròn liên tục theo `G.t * 4.5`) cùng **2 thanh Trọng Đao Bạch Cốt `assets/vfx/vfx_dh_q_orbit_blade.png?v=2911dhbachcot`** (`w = 115, h = 52`) **bay xoay quỹ đạo elip 2.5D (`rx = 108, ry = 66`, góc ngược nhau `180°`, tự xoay mũi đao tiếp tuyến quỹ đạo!) quanh nhân vật trong `4,5s`**!
+- Trong `4,5s`: mỗi `0,40s` cắt trúng toàn bộ quái trong bán kính `125px` gây **`65%` ATK**, tích 1 tầng Huyết Nộ và **hút `10%` sát thương thành Máu**.
+
+## 4. SKILL F (`Quỷ Cốt Song Thủ` — GIỮ NGUYÊN HƯỚNG 3, CD `10,0s`, `14 NL`, `5,0s`)
+- Hiến `12%` Máu hiện tại (sàn `15%` HP) → triệu hồi **2 Cánh Tay Giáp Xương Bạch Cốt bọc huyết khí `assets/vfx/vfx_dh_f_bone_arm.png?v=2911dhbachcot`** (`w = 160, h = 145`) lơ lửng 2 bên vai (`(-52, -74)` lật ngang và `(+52, -74)`).
+- Tự khóa quái gần nhất trong `230px` và luân phiên vung chém mỗi `0,50s` (kèm chém bồi khi nhân vật đánh): giơ ngược `-50°` → bổ `+70°` lao tới `40px` + quét nhát **`vfx_dh_f_demon_slash.png`** (`160px`), gây `55%` ATK + hút `15%` Máu! Hết `5,0s` chém chéo chữ X (`135%` ATK, đẩy lùi).
+
+## 5. SKILL C (`Xích Sắt Câu Hồn · Huyết Đao Chữ X`, CD `11,0s`, `20 NL`)
+- Pha 1 (`0.24s`): Phóng 3 móc xích `vfx_dh_c_hook_chains.png` (`235×195`) giật gom toàn bộ quái trong hình nón `240px` về trước mặt (`75%` ATK).
+- Pha 2 (`0.26s`): Chém bùng chữ X `vfx_dh_c_cross_cleave.png` (`185×185`, `230%` ATK, Choáng `0,75s`, `2 frame` hit-stop).
+
+## 6. ĐẠI CHIÊU X (`Vạn Cốt Huyết Nguyệt Ngục` — GIỮ NGUYÊN HƯỚNG 3, CD `28,0s`, `40 NL`, 0 VŨ KHÍ RƠI TỪ TRỜI)
+- Vẽ **Ấn Trận Lục Giác Đỏ-Trắng `assets/vfx/vfx_dh_x_hex_seal.png?v=2911dhbachcot`** (`diam = 320px`, ép `scale(1, 0.62)` xoay chậm trên mặt đất `drawDecals`).
+- Trồi **8 Cọc Xương Bạch Cốt quấn xích `assets/vfx/vfx_dh_chain_stake.png?v=2911dhbachcot`** (`w = 72, h = 92`) dựng lồng giam + dây xích `vfx_dh_blood_chain_seg.png` (`3,2s`).
+- Chém 2 nhát gom vào tâm rồi nhát thứ 3 bổ **Vầng Trăng Máu `vfx_dh_bloodmoon_wave.png`** (`380%` ATK, `3 frame` hit-stop) phá vỡ lồng xích!
+
+## 7. BUFF V (`Huyết Giáp Phản Thệ`, CD `15,0s`, `18 NL`)
+- Giữ nguyên Khiên Huyết Vụ Đầu Lâu Xích Sắt `assets/vfx/vfx_dh_blood_shield_aura.png?v=2911dhbachcot` (`w = 195, h = 195`, tâm `P.x, P.y - 60`, `globalAlpha = 0.88`).
+
+## 8. Nghiệm thu bắt buộc
+- Gắn `?v=2911dhbachcot`, chạy `pack_check.sh` kiểm tra `PACKS.vfx.dao <= 3.5 MB`.
+- Soi đủ **8 cỡ màn ngang** (`550×278` → `1280×720`) và quay clip test `ABC (Quỷ C) · Q (Song Đao Xoay) · F (2 Tay Xương) · C · X · Buff V` gửi chủ game!

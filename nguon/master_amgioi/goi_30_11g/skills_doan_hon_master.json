@@ -1,0 +1,208 @@
+{
+  "sect_id": "doanhon",
+  "legacy_alias": "tramyeu",
+  "sect_name": "Đoạn Hồn Cốc — Hướng 1: Huyết Đao Đánh Đổi (Trọng Đao)",
+  "han": "斷魂谷",
+  "weapon_key": "dao",
+  "damage_type": "phys",
+  "cache_bust": "2911dhh1",
+  "zero_pixellab": true,
+  "anti_skydrop_rule": "0 vũ khí rơi từ trời. Không dùng hố ấn F giống Thiên Cương.",
+  "passives_4": [
+    {
+      "id": "dh_pas1_huyethon",
+      "name": "Nghiệp Hỏa Huyết Nộ",
+      "startUnlocked": true,
+      "icon": "assets/ui/doanhon/icon_dh_pas1_huyethon.png",
+      "desc": "Mỗi 2% Máu đã mất tăng +1% sát thương Vật lý (tối đa +35%); dưới 50% Máu nhận +8% Hút máu. Tích tối đa 5 tầng Huyết Nộ (+20% độ rộng nhát chém ở 5 tầng)."
+    },
+    {
+      "id": "dh_pas2_xichsat",
+      "name": "Xích Sắt Trói Hồn (Dấu Đoạn Mạch)",
+      "startUnlocked": true,
+      "icon": "assets/ui/doanhon/icon_dh_pas2_xichsat.png",
+      "vfx_mark": "assets/vfx/vfx_dh_passive_mark.png",
+      "desc": "Địch trúng đòn C (+6), Q gồng, F, C hoặc X bị gắn Dấu Đoạn Mạch 5s (treo vfx_dh_passive_mark 36px trên đầu): giảm 15% Thủ, giảm 40% hồi máu và chậm 30%."
+    },
+    {
+      "id": "dh_pas3_cuongchien",
+      "name": "Đoạn Hồn Cuồng Chiến",
+      "startUnlocked": false,
+      "icon": "assets/ui/doanhon/icon_dh_pas3_cuongchien.png",
+      "desc": "Mỗi 10% Máu đã mất tăng thêm +3,5% Sát thương cuối và +3% Kháng gián đoạn (tối đa ở mốc 30% Máu)."
+    },
+    {
+      "id": "dh_pas4_huyetnguc",
+      "name": "Bất Tử Huyết Ngục",
+      "startUnlocked": false,
+      "icon": "assets/ui/doanhon/icon_dh_pas4_huyetnguc.png",
+      "desc": "Khi đứng trong Lồng Xích X hoặc bật Huyết Giáp Phản Thệ (Buff V), nhận +25% Giảm thương và mỗi đòn trúng giảm 0,5s CD cho Q và C."
+    }
+  ],
+  "skills": [
+    {
+      "id": "d0",
+      "slot": "basic_attack",
+      "name": "Trảm Ngục Trọng Đao",
+      "icon": "assets/ui/doanhon/icon_dh_basic.png",
+      "range_px": 118,
+      "combo": {
+        "A": {
+          "dur_sec": 0.28,
+          "atk_pct": 75
+        },
+        "B": {
+          "dur_sec": 0.3,
+          "atk_pct": 95
+        },
+        "C_plus6": {
+          "requires_plus": 6,
+          "name": "Nghiệp Hỏa Toàn Trảm",
+          "dur_sec": 0.44,
+          "atk_pct": 170,
+          "radius_px": 135,
+          "hitstop_frames": 2,
+          "vfx": "assets/vfx/vfx_dh_cleaver_slash_arc.png"
+        }
+      }
+    },
+    {
+      "id": "dhDash",
+      "slot": "dash",
+      "hotkey": "Space",
+      "name": "Đạp Hỏa Trùng Xung",
+      "icon": "assets/ui/doanhon/icon_dh_dash.png",
+      "cooldown_sec": 2.6,
+      "distance_px": 150,
+      "impact_atk_pct": 65,
+      "burn_atk_pct_per_sec": 35,
+      "burn_dur_sec": 2.0,
+      "charge_dash_cancel": "Bấm Lướt khi đang giữ gồng Q giữ nguyên tiến độ gồng trượt tới chỗ mới!"
+    },
+    {
+      "id": "d1",
+      "slot": "Q",
+      "hotkey": "Q",
+      "name": "Khai Sơn Huyết Tụ",
+      "icon": "assets/ui/doanhon/icon_dh_q.png",
+      "cooldown_sec": 6.0,
+      "mana_cost": 16,
+      "tap_mode": {
+        "threshold_sec": 0.25,
+        "atk_pct": 165,
+        "cd_refund_sec": 1.5,
+        "lane_px": [
+          240,
+          95
+        ],
+        "vfx": "assets/vfx/vfx_dh_cleaver_slash_arc.png"
+      },
+      "charge_mode": {
+        "max_charge_sec": 0.85,
+        "perfect_window_sec": [
+          0.65,
+          0.85
+        ],
+        "super_armor_dr_pct": 30,
+        "lane_px": [
+          330,
+          115
+        ],
+        "atk_pct": 290,
+        "stun_sec": 0.9,
+        "sunder_pct": 20,
+        "perfect_bonus": "Chắc chắn Chí mạng + hồi 6% Máu + hồi 8 NL + 2 frame hit-stop",
+        "vfx": "assets/vfx/vfx_dh_q_charge_wave.png"
+      }
+    },
+    {
+      "id": "d2",
+      "slot": "F",
+      "hotkey": "F",
+      "name": "Đoạn Mạch Huyết Thệ",
+      "icon": "assets/ui/doanhon/icon_dh_f.png",
+      "cooldown_sec": 10.0,
+      "mana_cost": 14,
+      "hp_sacrifice_current_pct": 12,
+      "hp_floor_max_pct": 15,
+      "duration_sec": 4.0,
+      "phantom_blades_count": 2,
+      "extra_slash_atk_pct": 35,
+      "lifesteal_pct": 12,
+      "end_knockback_atk_pct": 120,
+      "no_ground_crater": true,
+      "vfx_blade": "assets/vfx/vfx_dh_f_phantom_blade.png",
+      "vfx_slash": "assets/vfx/vfx_dh_cleaver_slash_arc.png"
+    },
+    {
+      "id": "d3",
+      "slot": "C",
+      "hotkey": "C",
+      "name": "Liệt Địa Hất Trảm (Kéo Đao Cày Đất)",
+      "icon": "assets/ui/doanhon/icon_dh_c.png",
+      "cooldown_sec": 11.5,
+      "mana_cost": 22,
+      "phase1_plow_drag": {
+        "dur_sec": 0.26,
+        "distance_px": 185,
+        "ticks_3x_atk_pct": [
+          40,
+          40,
+          40
+        ],
+        "drags_enemies_along": true,
+        "vfx_furrow": "assets/vfx/vfx_dh_molten_furrow.png"
+      },
+      "phase2_uppercut": {
+        "dur_sec": 0.3,
+        "atk_pct": 210,
+        "knockup_sec": 0.85,
+        "hitstop_frames": 2,
+        "vfx_slash": "assets/vfx/vfx_dh_cleaver_slash_arc.png"
+      }
+    },
+    {
+      "id": "d6",
+      "slot": "X",
+      "hotkey": "X",
+      "name": "A Tỳ Huyết Nguyệt Ngục",
+      "icon": "assets/ui/doanhon/icon_dh_x_ult.png",
+      "cooldown_sec": 28.0,
+      "mana_cost": 40,
+      "cage_ellipse_px": [
+        185,
+        114
+      ],
+      "cage_duration_sec": 3.2,
+      "slash_1_at_035s_pct": 165,
+      "slash_2_at_090s_pct": 185,
+      "slash_3_bloodmoon_at_155s_pct": 380,
+      "total_atk_pct": 730,
+      "hitstop_finisher_frames": 3,
+      "vfx": {
+        "stake": "assets/vfx/vfx_dh_chain_stake.png",
+        "chain": "assets/vfx/vfx_dh_blood_chain_seg.png",
+        "seal": "assets/vfx/vfx_dh_abyss_seal.png",
+        "slash12": "assets/vfx/vfx_dh_cleaver_slash_arc.png",
+        "bloodmoon_finisher": "assets/vfx/vfx_dh_bloodmoon_wave.png",
+        "x_scar_decal": "assets/vfx/vfx_dh_x_scar_decal.png"
+      }
+    },
+    {
+      "id": "d_buff",
+      "slot": "hud_bottom_buff",
+      "name": "Huyết Giáp Phản Thệ",
+      "icon": "assets/ui/doanhon/icon_dh_buff.png",
+      "cooldown_sec": 15.0,
+      "mana_cost": 18,
+      "cast_while_cc": true,
+      "auto_trigger_below_hp_pct": 35,
+      "duration_sec": 4.0,
+      "shield_max_hp_pct": 24,
+      "super_armor_initial_sec": 1.5,
+      "recast_after_sec": 1.0,
+      "on_end_or_break": "Nổ sóng máu 140% Công VL + PHẢN 50% TỔNG SÁT THƯƠNG KHIÊN ĐÃ HẤP THỤ + hồi 12% Máu đã mất",
+      "vfx": "assets/vfx/vfx_dh_blood_shield_aura.png"
+    }
+  ]
+}
