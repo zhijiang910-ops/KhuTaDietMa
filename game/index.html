@@ -2869,7 +2869,7 @@ html body #dashBtn.ms svg,html body #dashBtn.ms>span{display:none!important}
 <script>
 {
 'use strict';
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let X=ctx;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false,desynchronized:true});let X=ctx;
 const $=s=>document.querySelector(s);
 const TAU=Math.PI*2,AW=3200,AH=2280,CELL=80;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.random()*a.length|0];
@@ -5521,8 +5521,8 @@ function render(){
   c.textAlign='center';c.lineJoin='round';
   for(const n of G.nums){const k=n.t/0.85,crit=n.k==='c';const pop=crit?1+Math.max(0,0.35-n.t)*2.2:1+Math.max(0,0.12-n.t)*3;const zs=1/ZOOM;
    const base=(crit?24:n.k==='p'?19:n.k==='w'||n.k==='m'?16:15)*zs*pop*(n.sc||1);c.globalAlpha=k>0.65?(1-k)/0.35:1;const y=n.y-(crit?n.t*30:n.t*42)*zs;const x=n.x+(n.dx||0)*n.t;if(P&&n.k!=='p'&&n.k!=='h'&&n.k!=='d'&&n.k!=='mpn'&&Math.abs(x-P.x)<46&&y>P.y-90&&y<P.y+10)c.globalAlpha*=0.4;
-   c.font=`400 ${base}px Silkscreen,"Be Vietnam Pro",sans-serif`;c.lineWidth=4*zs;c.strokeStyle='#1a0904';c.strokeText(n.v,x,y);
-   let fill;if(crit){const g=c.createLinearGradient(0,y-base,0,y);g.addColorStop(0,'#fff3a0');g.addColorStop(.5,'#ff9a1c');g.addColorStop(1,'#e2380e');fill=g}
+   c.font=`400 ${base}px Silkscreen,"Be Vietnam Pro",sans-serif`;c.lineWidth=4*zs;c.strokeStyle='#1a0904';if(LOWFX){c.fillStyle='#1a0904';c.fillText(n.v,x+zs*1.5,y+zs*1.5)}else c.strokeText(n.v,x,y);
+   let fill;if(LOWFX)fill=crit?'#ffb83a':n.k==='w'?'#ff8a4a':({m:'#9ad4ff',p:'#ff4a3a',h:'#7dff9a',d:'#cfe9ff',b:'#ffb36a',mpn:'#6fb8ff'}[n.k]||'#fff');else if(crit){const g=c.createLinearGradient(0,y-base,0,y);g.addColorStop(0,'#fff3a0');g.addColorStop(.5,'#ff9a1c');g.addColorStop(1,'#e2380e');fill=g}
    else if(n.k==='w'){const g=c.createLinearGradient(0,y-base,0,y);g.addColorStop(0,'#ffd0a0');g.addColorStop(1,'#ff5a2a');fill=g}
    else fill={m:'#9ad4ff',p:'#ff4a3a',h:'#7dff9a',d:'#cfe9ff',b:'#ffb36a',mpn:'#6fb8ff'}[n.k]||'#fff';
    c.fillStyle=fill;c.fillText(n.v,x,y);
@@ -7732,9 +7732,9 @@ function frame(now){
  /* 27/11: đo theo THỜI GIAN (trước đếm 150 khung: máy 5 khung/giây phải chờ 30 giây). Mọi trận (Âm Giới + vượt ải): khung trung bình > 34 ms trong 2 s -> tắt trang trí map; vẫn chậm thêm 2 s -> tự hạ độ nét (DPR) xuống 1 (chỉ khi Độ nét = Cao) */
  if(G&&G.state==='play'&&!G.paused&&raw>0&&raw<8){const rr=Math.min(raw,0.25);window.__ft=(window.__ft||0.016)*0.8+rr*0.2;window.__ftT=(window.__ftT||0)+rr;if(window.__ft<=0.029)window.__ftT=0;
   else if(window.__ftT>1.4){window.__ftT=0;/* 30/11 máy chậm: hạ DẦN từng bậc (tắt trang trí map -> độ nét 2 -> 1,5 -> 1 -> giảm hiệu ứng), nhớ bậc cho lần mở sau */
-   if(window.__ft>0.15&&(SET.res||'cao')==='cao'){/* dưới ~7 khung/giây: hạ hết một lượt */window.__mapLite=1;window.__resAuto=1;try{localStorage.setItem('tdst_ra','1')}catch(e){}LOWFX=true;resize();try{resSync();notice('Máy đang rất chậm','Đã hạ độ nét và hiệu ứng xuống thấp nhất')}catch(e){}}
+   if(window.__ft>0.15&&(SET.res||'cao')==='cao'){/* dưới ~7 khung/giây: hạ hết một lượt */window.__mapLite=1;const vv=1;window.__resAuto=vv;try{localStorage.setItem('tdst_ra',String(vv))}catch(e){}LOWFX=true;resize();try{resSync();notice('Máy đang rất chậm','Đã hạ độ nét và hiệu ứng xuống thấp nhất')}catch(e){}}
    else if(!window.__mapLite)window.__mapLite=1;
-   else if((SET.res||'cao')==='cao'){const cur=window.__resAuto||DPR,nx=cur>2?2:cur>1.5?1.5:cur>1?1:0;if(nx&&nx<cur){window.__resAuto=nx;try{localStorage.setItem('tdst_ra',String(nx))}catch(e){}resize();try{resSync()}catch(e){}try{notice('Máy đang chậm','Đã tự hạ độ nét để chơi mượt hơn (chỉnh ở menu Tạm dừng)')}catch(e){}}else if(!LOWFX){LOWFX=true;try{notice('Máy đang chậm','Đã bật giảm hiệu ứng tạm thời')}catch(e){}}}
+   else if((SET.res||'cao')==='cao'){const cur=window.__resAuto||DPR,nx=cur>2?2:cur>1.5?1.5:cur>1?1:0;if(nx&&nx<cur){window.__resAuto=nx;if(nx<=1)LOWFX=true;try{localStorage.setItem('tdst_ra',String(nx))}catch(e){}resize();try{resSync()}catch(e){}try{notice('Máy đang chậm','Đã tự hạ độ nét để chơi mượt hơn (chỉnh ở menu Tạm dừng)')}catch(e){}}else if(!LOWFX){LOWFX=true;try{notice('Máy đang chậm','Đã bật giảm hiệu ứng tạm thời')}catch(e){}}}
    else if(!LOWFX)LOWFX=true}}
  if(rotationBlocked()){lastTutControl=null;requestAnimationFrame(frame);return}
  try{
