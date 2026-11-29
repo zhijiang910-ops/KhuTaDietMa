@@ -1,0 +1,65 @@
+================================================================================
+GÓI REWORK TOÀN DIỆN PHÁI #5: CỬU U TÔNG — TRIỆU HỒI SƯ VẠN HỒN PHIÊN (NECROMANCER)
+Phiên bản cache-bust: ?v=2911cuunecro
+Chuẩn mỹ thuật: Carbon Ultra-Sharp Antique Bronze & Jade Soulfire (#3CE0A0)
+Tổng dung lượng VFX + Vũ khí: 1.32 MB (đạt chuẩn <= 3.5 MB của pack_check.sh)
+================================================================================
+
+1. QUY TẮC BẮT BUỘC (CLAUDE.MD & MASTER CARBON)
+- KHÔNG dùng PixelLab (0 credits).
+- Giữ nguyên alias tương thích ngược trong `normSectKey`: `huyenlinh` -> `cuuu`.
+- Lazy-load toàn bộ `assets/vfx/cuuu/*` và `assets/weapons/cuuu/*` khi chọn phái Cửu U Tông.
+- Render canvas:
+  * `ctx.imageSmoothingEnabled = false`
+  * Quy tắc Alpha 65/35: giữ `globalAlpha = 1.0` trong 65% đầu thời lượng hoạt ảnh, chỉ fade out dần trong 35% cuối.
+  * Giữ nguyên 32-bit RGBA PNG (không nén 8-bit quantize).
+  * HUD Icons (`256×256` full-bleed nền `#0E1018`, không viền vuông trong): bo tròn theo khung nút HUD chuẩn, crop nhẹ 6% mép ngoài nếu cần.
+- Bắt buộc chạy `pack_check.sh` và kiểm thử thị giác đủ 8 viewport landscape:
+  550x278, 811x260, 667x375, 852x393, 932x430, 956x440, 1100x620, 1280x720.
+
+2. DANH SÁCH TÀI NGUYÊN TRONG GÓI (?v=2911cuunecro)
+- Vũ khí:
+  * `assets/weapons/cuuu/wpn_cu_van_hon_phien.png` — Cửu U Vạn Hồn Phiên.
+- VFX & Đơn vị Triệu Hồi (BỎ HẲN ấn trên đầu quái & các chiêu AoE giống Mao Sơn):
+  * `assets/vfx/cuuu/vfx_cu_soul_orb.png` — Hồn Phách Lân Hỏa (Chuông đồng cổ bọc lửa hồn xanh ngọc rơi từ quái/Boss, bay vào lá cờ).
+  * `assets/vfx/cuuu/vfx_cu_basic_a.png` — Tia Dẫn Hồn Chỉ Điểm (Đánh thường A-B-C).
+  * `assets/vfx/cuuu/vfx_cu_q_soul_minion.png` — Âm Binh Hồn Tướng (Chiêu Q — giáp đồng cổ, kích lửa hồn xanh ngọc, mặc định hướng phải +X, lật scaleX=-1 khi quay trái).
+  * `assets/vfx/cuuu/vfx_cu_f_soul_chain.png` — Xiềng Xích Nhiếp Hồn (Chiêu F — kéo giãn nối từ Vạn Hồn Phiên tới mục tiêu bị trói).
+  * `assets/vfx/cuuu/vfx_cu_c_soul_detonate.png` — Lệnh Bạo Hồn (Chiêu C — sóng nổ Lân Hỏa + mảnh phù văn đồng vỡ).
+  * `assets/vfx/cuuu/vfx_cu_x_underworld_banner.png` — Đại Hồn Phiên cắm từ lòng đất mở Âm Vực (Đại Chiêu X).
+  * `assets/vfx/cuuu/vfx_cu_x_ghost_general.png` — Quỷ Tướng Hắc Giáp Khổng Lồ (Đại Chiêu X — đơn vị Boss đồng minh tự càn quét).
+  * `assets/vfx/cuuu/vfx_cu_buff_soul_veil.png` — Vòng U Minh Hộ Hồn Trướng rỗng tâm (Buff V).
+- HUD Icons (256x256 full-bleed):
+  * `assets/icons/cuuu/icon_cu_attack_hon_phien.png`, `icon_cu_dash.png`, `icon_cu_q.png`, `icon_cu_f.png`, `icon_cu_c.png`, `icon_cu_x_ult.png`, `icon_cu_buff.png`.
+
+3. BỘ KỸ NĂNG REWORK — TRIỆU HỒI SƯ ĐIỀU KHIỂN OÁN HỒN (0% TRÙNG MAO SƠN, 0% TÍCH ẤN)
+- Nội tại — THU HỒN NHẬP PHIÊN (Soul Harvest, tối đa 6 Hồn):
+  * Quái chết trong bán kính 360px (hoặc cứ mỗi 4 đòn đánh trúng Boss) sẽ rớt ra 1 `vfx_cu_soul_orb.png` tồn tại 8s trên sân.
+  * Khi nhân vật ở gần (160px) hoặc vung Vạn Hồn Phiên, Hồn Phách tự bay hút vào lá cờ (tích tối đa 6 Hồn, hiển thị thành các quả cầu `vfx_cu_soul_orb.png` thu nhỏ `20x20px` bay quay chậm quanh nhân vật/lá cờ — KHÔNG gắn ấn lên đầu quái!).
+
+- Đánh thường A - B - C — PHẤT CỜ CHỈ ĐIỂM (Focus-Fire Command):
+  * Vung Vạn Hồn Phiên phóng `vfx_cu_basic_a.png` tầm trung (0.85x / 0.95x / 1.25x ATK) và gắn cờ ưu tiên nội bộ `cuCommandTargetId` lên con quái vừa trúng đòn trong 4s.
+  * **Cơ chế điều khiển**: Mọi Âm Binh (`Q`) và Quỷ Tướng (`X`) đang trên sân lập tức chuyển mục tiêu, tăng +25% tốc chạy lao thẳng vào hội đồng đúng con quái chủ vừa chỉ điểm!
+
+- Chiêu Q — TRIỆU HỒN XUẤT PHIÊN (CD 5s):
+  * Tiêu hao tối đa 3 Hồn trong cờ để triệu hồi **Âm Binh Hồn Tướng** (`vfx_cu_q_soul_minion.png`, kích thước render ~68x68px, tồn tại 12s, tối đa 3 con trên sân; nếu đang có 0 Hồn vẫn triệu hồi được 1 Âm Binh cơ bản).
+  * Mỗi Âm Binh có HP = 45% MaxHP chủ, tự di chuyển áp sát chém quái mỗi 0.9s gây 0.85x ATK, biết chắn đạn/hút aggro nhẹ cho chủ, và tuân lệnh đánh mục tiêu bị chỉ điểm.
+
+- Chiêu F — XIỀNG XÍCH NHIẾP HỒN (CD 7.5s, thời lượng 3.5s):
+  * Bắn sợi `vfx_cu_f_soul_chain.png` (xoay góc `atan2(dy, dx)`, kéo dài đúng khoảng cách từ nhân vật tới mục tiêu) trói chặt 1 quái/Boss gần nhất trong tầm 300px:
+    - Làm chậm mục tiêu 60%, gây 0.65x ATK mỗi giây và **rút thẳng 1 Hồn/giây** (với Boss rút **2 Hồn/giây** để đảm bảo luôn dư Hồn triệu hồi đệ khi solo Boss!).
+    - Nếu quái thường chết khi đang bị xích -> **biến trực tiếp xác nó thành 1 Ác Hồn Tinh Anh** (scale 1.25x, viền sáng ngọc mạnh hơn, sát thương x1.8 lần Âm Binh thường, tồn tại 14s).
+
+- Chiêu C — LỆNH BẠO HỒN (Kamikaze Soul Detonation, CD 8s):
+  * Nếu đang có ít nhất 1 Âm Binh trên sân: ra lệnh toàn bộ Âm Binh lập tức lao tốc độ cao về phía `cuCommandTargetId` (hoặc quái gần nhất) rồi **kích nổ cảm tử** bằng `vfx_cu_c_soul_detonate.png` (bán kính 145px mỗi vụ nổ).
+  * Mỗi Âm Binh phát nổ gây 2.2x ATK diện rộng + hồi ngay 5% MaxHP cho chủ (nổ 3 con cùng lúc = 6.6x ATK + hồi 15% HP cực đã!).
+  * Nếu chưa có Âm Binh nào: phóng xung kích hút hồn về phía trước gây 1.3x ATK và rút ngay 2 Hồn từ quái trúng đòn.
+
+- Đại Chiêu X — CẮM CỜ GỌI QUỶ TƯỚNG (CD 22s, tiêu hao Nộ):
+  * Cắm `vfx_cu_x_underworld_banner.png` trồi từ lòng đất ngay tại vị trí mục tiêu tạo **Âm Vực** bán kính 260px trong 8s (rơi thêm 1 Hồn Phách mỗi 1.5s).
+  * Đồng thời hợp thể toàn bộ Hồn đang trữ để triệu hồi **1 Quỷ Tướng Hắc Giáp Khổng Lồ** (`vfx_cu_x_ghost_general.png`, render ~135x135px, tồn tại 8s, bất tử):
+    - Quỷ Tướng tự động lướt chém đại kích diện rộng mỗi 1.1s gây `2.4x ATK` (+15% sát thương cho mỗi Hồn đã hiến tế khi gọi), mỗi nhát chém hất tung/đẩy lùi quái và rớt thêm Hồn Phách.
+
+- Buff V — U MINH HỘ HỒN TRƯỚNG (Hiệu lực 7s, CD 17s):
+  * Bật vòng chuông đồng `vfx_cu_buff_soul_veil.png` rỗng tâm xoay quanh nhân vật.
+  * Tăng +30% Tốc đánh cho cả chủ lẫn toàn bộ Âm Binh & Quỷ Tướng trên sân, đồng thời **chuyển 40% sát thương chủ nhận vào sang chia đều cho các Âm Binh đang sống gánh thay**.
