@@ -1,0 +1,26 @@
+# BÀN GIAO NÂNG CẤP ĐIỆN ẢNH 3 PHA CHO ĐẠI CHIÊU `X` (*QUỶ MÔN TRẤN NGỤC ẤN*) — THIÊN CƯƠNG MÔN
+
+Đọc kỹ `CLAUDE.md` trước khi sửa `game/index.html`. Giữ nguyên tấm **Bàn Tay Khổng Lồ Giáp Đồng Cổ** hiện có (đã rất đẹp!), chỉ bổ sung 3 sprite sắc nét trong `assets/vfx/` để nâng Đại Chiêu `X` lên chuẩn điện ảnh 3 pha (**0 LƯỢT PIXELLAB**, gắn `?v=2911tcx3pha` chống cache):
+- `assets/vfx/vfx_tc_x_dipper_array.png?v=2911tcx3pha` (Đại Trận Bắc Đẩu 7 Sao khóa sân)
+- `assets/vfx/vfx_tc_x_shockwave_ring.png?v=2911tcx3pha` (Sóng xung kích đồng cổ–chu sa kèm bùa bay 360°)
+- `assets/vfx/vfx_tc_x_handprint_crater.png?v=2911tcx3pha` (Dấu Bàn Tay 5 ngón khổng lồ nứt sân cháy đỏ đồng 2.5D)
+
+## DIỄN HOẠT 3 PHA ĐỒNG BỘ TẠI TÂM CHIÊU `(cx, cy)` (`imageSmoothingEnabled = false`)
+
+1. **Pha 1 · Áp Lực Thiên Uy (`0.00s -> 0.35s` trước khi bàn tay giáng xuống)**:
+   - Kéo nhẹ lớp phủ tối 4 góc màn hình (`vignette` đen `alpha = 0.25`, mượt vào trong `0.15s` và tan sau `0.85s`).
+   - Vẽ **`vfx_tc_x_dipper_array.png`** ở `drawDecals` tại `(cx, cy)`, ép phối cảnh **`ctx.scale(1, 0.62)`** rồi `rotate(angle)`, bung nhanh từ `scale: 0.45 -> 1.05 -> 1.0` (`diam = 360px`, `alpha = 0.92`).
+   - Ngay tâm `(cx, cy)` vẽ **bóng đen elip bàn tay khổng lồ (`rgba(0,0,0,0.52)`) thu gọn dần** từ `r = 220 -> 130` trong `0.35s` để tạo cảm giác bàn tay đang lao từ tầng mây xuống!
+
+2. **Pha 2 · Đập Sập Sân (`t = 0.35s`, Impact Peak)**:
+   - Bàn tay khổng lồ giáp đồng cổ giáng thẳng xuống `(cx, cy)` kèm **`4 frame` hit-stop + chớp sáng đồng cổ cực ngắn (`rgba(255,220,150,0.22)` trong `0.06s`) + rung camera mạnh `9px`**.
+   - Lập tức bung **2 đợt sóng xung kích `vfx_tc_x_shockwave_ring.png`** cách nhau `0.08s`:
+     * Đợt 1 (`0.35s -> 0.65s`): bung nhanh `w: 160 -> 460`, `h: 105 -> 300`, `alpha: 1.0 -> 0.0`.
+     * Đợt 2 (`0.43s -> 0.78s`): bung rộng hơn `w: 200 -> 520`, `h: 130 -> 340`, `alpha: 0.78 -> 0.0`.
+
+3. **Pha 3 · Dư Chấn Trấn Ngục (`0.35s -> 2.85s`)**:
+   - In ngay **Dấu Bàn Tay 5 Ngón Nứt Sân `vfx_tc_x_handprint_crater.png`** ở `drawDecals` tại `(cx, cy)` (`w = 370, h = 340`, **đã có sẵn phối cảnh 2.5D nên KHÔNG ép `scaleY`!**), giữ sáng đặc `alpha = 0.96` suốt `1.8s` rồi mờ dần trong `0.7s` cuối.
+   - Cho **Bàn Tay Khổng Lồ đè rung bần bật nhẹ (`±2px`) trên dấu bàn tay trong `0.45s`** (`0.35s -> 0.80s`) rồi mới mờ dần và nhấc nhẹ lên (`yOffset: 0 -> -28`, `alpha: 1.0 -> 0.0` trong `0.35s`) trả lại dấu bàn tay cháy nứt cực ngầu trên sân!
+
+## Nghiệm thu bắt buộc
+- Gắn `?v=2911tcx3pha`, chạy `pack_check.sh` kiểm tra ngân sách VFX Thiên Cương `<= 3.5 MB`, soi đủ 8 cỡ màn ngang!

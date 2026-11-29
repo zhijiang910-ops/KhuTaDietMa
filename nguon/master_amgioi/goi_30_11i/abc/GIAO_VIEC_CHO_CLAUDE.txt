@@ -1,0 +1,18 @@
+# BÀN GIAO TĂNG ĐỘ NÉT PIXEL ART CHO `A - B - C` (ĐẶC BIỆT ĐÒN C HỔ PHÁ KHÔNG) & CHAU CHUỐT NHẸ CHIÊU C — THIÊN CƯƠNG MÔN
+
+Đọc kỹ `CLAUDE.md` trước khi sửa `game/index.html`. Bản trước đòn `A–B–C` (nhất là đòn `C` Đầu Hổ) bị mờ vì 2 lý do: alpha bị quá mỏng và code cho mờ dần ngay từ frame đầu. Gói này đã **khóa đặc pixel `alpha = 255` + tăng sắc nét cho cả `A, B, C`** (**0 LƯỢT PIXELLAB**, gắn `?v=2911tchosharp` chống cache):
+
+## 1. BẮT BUỘC KHI VẼ `A - B - C` ĐỂ SẮC NÉT NHƯ Q / F / X
+- Luôn bật **`ctx.imageSmoothingEnabled = false`** khi vẽ cả 3 sprite `A, B, C` (`source-over`, không dùng `lighter`).
+- **KHÔNG làm mờ ngay từ `t = 0`!** Giữ **`alpha = 1.0` đặc nét suốt `65%` thời gian đầu** của mỗi đòn đánh, chỉ mờ dần từ `1.0 -> 0.0` ở **`35%` cuối cùng**!
+  * **Đòn A (`0.22s`)**: `assets/vfx/vfx_tc_a_punch_shock.png?v=2911tchosharp` (`w = 142, h = 124`, làn trên `P.y - 60`, trượt `P.x + dir * 28 -> P.x + dir * 70`).
+  * **Đòn B (`0.24s`)**: `assets/vfx/vfx_tc_b_hook_arc.png?v=2911tchosharp` (`w = 150, h = 142`, làn dưới `P.y - 42`, trượt `P.x + dir * 30 -> P.x + dir * 78`).
+  * **Đòn C (`+6` · *Bạch Hổ Phá Không*, `0.38s`)**: `assets/vfx/vfx_tc_c_sweep_25d.png?v=2911tchosharp` (`400×374` — đã khóa đặc pixel Đầu Hổ & 2 vòng đồng cổ siêu nét!). Giữ nguyên tỷ lệ, `w = 205, h = 192`, giữ `alpha = 1.0` suốt `0.24s` đầu rồi mới mờ dần trong `0.12s` cuối, phóng từ `P.x + dir * 26 -> P.x + dir * 92` tại `P.y - 54` + `2 frame` hit-stop + rung `4.5px`!
+
+## 2. CHAU CHUỐT NHẸ CHIÊU C (*TOÁI PHÁCH BÁT CỰC CHƯỞNG* — KHỚP ĐỘ HOÀNH TRÁNG VỚI Q, F, X, V)
+Giữ nguyên toàn bộ `Q`, `F`, `X` và `Buff V` (đều đã rất nét và đẹp trong clip!). Chỉ chau chuốt nhẹ diễn hoạt chiêu `C`:
+- 6 đợt chưởng liên hoàn đầu: tăng kích thước bàn tay `vfx_c_single_palm.png` lên `width = 155px`, tách khoảng lệch `offsetY` thoáng hơn (`-34px` và `+18px`), giữ `alpha = 1.0` suốt `75%` đầu để rõ từng ngón giáp đồng & ấn sao.
+- Cú Đại Chưởng thứ 7 kết thúc: phóng bàn tay `width = 225px` kèm **1 vòng sóng nén không khí màu đồng cổ (`rgba(226, 158, 62, alpha * 0.6)`)** bung ra trước mặt và nâng cỡ vụ nổ `vfx_c_dark_talisman_burst.png` lên `230×230px`!
+
+## 3. Nghiệm thu bắt buộc
+- Gắn `?v=2911tchosharp`, chạy `pack_check.sh` đảm bảo ngân sách VFX phái `<= 3.5 MB`, soi đủ 8 cỡ màn ngang!
