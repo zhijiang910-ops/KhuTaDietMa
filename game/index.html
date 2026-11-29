@@ -3975,8 +3975,8 @@ const CARDS=[
  ['dodge','Thân Pháp Né Tránh','閃',3,'%','Tỷ lệ né đòn (tối đa 60%)','Chỉ số',12],
  ['speed','Khinh Công','輕',5,'%','Tốc độ di chuyển','Chỉ số',10],
  ['regen','Căn Cốt','骨',1.5,'','Hồi khí huyết mỗi 5 giây','Chỉ số',99],
- ['dmgW','Ngoại Công','武',8,'%','Sát thương vũ khí','Chỉ số',99,w=>!WEAPONS[w].magic],
- ['dmgM','Pháp Lực','法',8,'%','Sát thương pháp thuật','Chỉ số',99,w=>!!WEAPONS[w].magic],
+ ['dmgW','Ngoại Công','武',8,'','Sát thương vũ khí','Chỉ số',99,w=>!WEAPONS[w].magic],
+ ['dmgM','Pháp Lực','法',8,'','Sát thương pháp thuật','Chỉ số',99,w=>!!WEAPONS[w].magic],
  ['area','Khí Tràng','圍',6,'%','Phạm vi chiêu thức','Chỉ số',10],
  ['aspd','Khoái Thủ','快',7,'%','Tốc độ đánh','Chỉ số',99],
  ['crit','Hội Tâm','會',3,'%','Tỷ lệ chí mạng','Chỉ số',99],
@@ -4047,8 +4047,10 @@ function recalc(){
  s.dodge=Math.min(s.dodge,60);s.godCdr=Math.min(s.godCdr,50);S=s;
  P.hp=Math.min(P.hp,S.hp);P.mp=Math.min(P.mp,S.mp);
 }
-function pw(){const m=WEAPONS[P.kit.w].magic;let v=(1+(m?S.dmgM:S.dmgW)/100+S.wDmg/100)*(bfOn('cuong')?1.25:1);if(P.pf.huyetchien)v*=1+0.5*(1-P.hp/S.hp);if(P.kit.w==='dao'&&P.form!=='god'){const lost=1-P.hp/S.hp;if(P.pf.dh_pas1_huyethon)v*=1+Math.min(0.35,lost*0.5);if(P.pf.dh_pas3_cuongchien)v*=1+0.035*Math.min(3,Math.floor(lost*10))}if(P.pf.kiemy)v*=1+Math.min(0.3,Math.floor(P.combo/5)*0.01);return v}
-function gp(){const h=1+(Math.max(S.dmgW,S.dmgM)+S.wDmg)/100;return P.god.def.mult*(1+0.7*(h-1))*(1+S.godDmg/100)*(bfOn('cuong')?1.25:1)}
+/* 30/11 Ngoại công/Nội công là điểm CỘNG THẲNG (không %): sát thương chiêu x(1+điểm/ATK_BASE). ATK_BASE=100 giữ đúng cân bằng cũ (+30 điểm = x1,3); muốn chỉnh độ mạnh của điểm công sau này chỉ đổi số này. */
+const ATK_BASE=100;
+function pw(){const m=WEAPONS[P.kit.w].magic;let v=(1+(m?S.dmgM:S.dmgW)/ATK_BASE+S.wDmg/100)*(bfOn('cuong')?1.25:1);if(P.pf.huyetchien)v*=1+0.5*(1-P.hp/S.hp);if(P.kit.w==='dao'&&P.form!=='god'){const lost=1-P.hp/S.hp;if(P.pf.dh_pas1_huyethon)v*=1+Math.min(0.35,lost*0.5);if(P.pf.dh_pas3_cuongchien)v*=1+0.035*Math.min(3,Math.floor(lost*10))}if(P.pf.kiemy)v*=1+Math.min(0.3,Math.floor(P.combo/5)*0.01);return v}
+function gp(){const h=1+Math.max(S.dmgW,S.dmgM)/ATK_BASE+S.wDmg/100;return P.god.def.mult*(1+0.7*(h-1))*(1+S.godDmg/100)*(bfOn('cuong')?1.25:1)}
 
 /* ================= WAVES ================= */
 function startWave(sw){
@@ -6899,7 +6901,7 @@ function openBreak(t){
   <div class="panel"><h2>Thần tướng · ${gd.name}</h2><p class="dim sm" style="margin-bottom:6px">${gd.wname} · Bậc ${gd.tier} · Thần giáng ${gd.dur}s (hoàn Nộ tối đa ${Math.round(S.refund)}%) · Hồi ${Math.round(gd.cd*(1-S.godCdr/100))}s · Hệ số ×${gd.mult} · kế thừa 70% thưởng sát thương người phàm · +${gd.armor} giáp</p>
   ${row(GODS[sel.god]&&gd.basic.g,gd.basic.name,'Đánh thường',-1,'Thay đòn đánh của người phàm khi thần giáng.')}${gd.skills.map(s=>row(s.g,s.name,'Thần thông tự kích hoạt',-1,s.desc)).join('')}${gd.ult?row(gd.ult.g,gd.ult.name,'Tuyệt kỹ tự kích hoạt',-1,gd.ult.desc):''}</div></div>`;
  }
- const sv=[['hp','Khí huyết',''],['armor','Giáp',''],['dodge','Né tránh','%'],['speed','Thân pháp','%'],['regen','Căn cốt',''],['dmgW','Vũ lực','%'],['dmgM','Pháp lực','%'],['area','Phạm vi','%'],['aspd','Tốc đánh','%'],['crit','Hội tâm','%'],['critD','Bạo kích','%'],['mp','Nội lực',''],['mpR','Nội tức',''],['rage','Tích Nộ','%'],['xp','Ngộ tính','%'],['luck','Phúc duyên','']];
+ const sv=[['hp','Khí huyết',''],['armor','Giáp',''],['dodge','Né tránh','%'],['speed','Thân pháp','%'],['regen','Căn cốt',''],['dmgW','Vũ lực',''],['dmgM','Pháp lực',''],['area','Phạm vi','%'],['aspd','Tốc đánh','%'],['crit','Hội tâm','%'],['critD','Bạo kích','%'],['mp','Nội lực',''],['mpR','Nội tức',''],['rage','Tích Nộ','%'],['xp','Ngộ tính','%'],['luck','Phúc duyên','']];
  $('#strip').innerHTML=sv.map(s=>`<div><span>${s[1]}</span><b>${Math.round(S[s[0]]*10)/10}${s[2]}</b></div>`).join('');
  rrSync();$('#rerollBtn').hidden=tab!=='cul';
  $('#picksLeft').textContent=G.picks>0?'Còn '+G.picks+' lượt tu luyện':needFork()?'Chọn đường đi ở Kết toán':'';
@@ -6960,7 +6962,7 @@ function gearSetOf(lv){let a=0;GSETS.forEach((g,i)=>{if(lv>=g[2])a=i});const r=M
 const GATL={};function gearAtlas(col){let a=GATL[col];if(!a){a=GATL[col]=new Image();a.onload=()=>{try{paintIcons(document)}catch(e){}};a.src='assets/gear/'+col+'.png'}return a}
 const AFF={hp:10,armor:2,dodge:1.2,speed:3,regen:.3,dmgW:4,dmgM:4,area:4,aspd:3,crit:1.5,critD:8,mpR:.8,luck:3,cdr:2,pickup:8,lifeKill:.3,godDmg:4};
 const SPEC=['Khí linh hộ chủ','Nhận chủ','Biến hóa kích thước','Pháp tắc thiên địa','Uy áp Cổ thần','Nguyên khí khai thiên'];
-const STATN={hp:['Khí huyết',''],armor:['Hộ giáp',''],dodge:['Né tránh','%'],speed:['Thân pháp','%'],regen:['Hồi huyết/giây',''],dmgW:['Ngoại công','%'],dmgM:['Nội công','%'],area:['Phạm vi chiêu','%'],aspd:['Tốc độ ra chiêu','%'],crit:['Bạo kích','%'],critD:['Bạo thương','%'],mp:['Nội lực',''],mpR:['Hồi nội lực/giây',''],luck:['Cơ duyên',''],cdr:['Giảm hồi chiêu','%'],pickup:['Tầm hút vật phẩm','%'],lifeKill:['Hồi huyết khi hạ',''],dashCdr:['Giảm hồi Dash','%'],bSpd:['Tốc độ đòn thường','%'],godDmg:['Uy lực thần giáng','%'],xp:['Tu vi nhận','%']};
+const STATN={hp:['Khí huyết',''],armor:['Hộ giáp',''],dodge:['Né tránh','%'],speed:['Thân pháp','%'],regen:['Hồi huyết/giây',''],dmgW:['Ngoại công',''],dmgM:['Nội công',''],area:['Phạm vi chiêu','%'],aspd:['Tốc độ ra chiêu','%'],crit:['Bạo kích','%'],critD:['Bạo thương','%'],mp:['Nội lực',''],mpR:['Hồi nội lực/giây',''],luck:['Cơ duyên',''],cdr:['Giảm hồi chiêu','%'],pickup:['Tầm hút vật phẩm','%'],lifeKill:['Hồi huyết khi hạ',''],dashCdr:['Giảm hồi Dash','%'],bSpd:['Tốc độ đòn thường','%'],godDmg:['Uy lực thần giáng','%'],xp:['Tu vi nhận','%']};
 const sn=k=>STATN[k]||[k,''];
 const fmtv=(k,v)=>{const u=sn(k)[1],a=Math.abs(v);return (v<0?'\u2212':'+')+(a<10&&a%1?a.toFixed(1):Math.round(a))+(u||'')};
 function rollTier(st,boss){const w=[60,28,9,2.5,.4,.08,.02].map((b,i)=>b*Math.pow(1+0.55*(st-1),i));if(boss&&st>=2)w[0]=0;let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<7;i++){if((r-=w[i])<=0)return Math.min(i,4)}return 0}
