@@ -1,0 +1,16 @@
+================================================================================
+GÓI BỔ SUNG ĐỦ 12 NỘI TẠI (4 NỘI TẠI/PHÁI) CHO PHÁ SÁT MÔN, CỬU U TÔNG & TRUY NGUYỆT CÁC
+Phiên bản cache-bust: ?v=2911pas12rework
+================================================================================
+
+MỤC TIÊU:
+Bổ sung đầy đủ 4 ô Nội tại (`pas1`, `pas2`, `pas3`, `pas4`) đồng bộ 100% với cơ chế rework MỚI (KHÔNG dùng tích ấn trên đầu quái) cho 3 môn phái:
+- Phá Sát Môn (`phasat`, alias `phucma`) — Hệ Đà Xung Phong & Phản Đòn
+- Cửu U Tông (`cuuu`, alias `huyenlinh`) — Hệ Triệu Hồi Âm Binh & Quỷ Tướng
+- Truy Nguyệt Các (`truynguyet`, alias `truyhon`) — Hệ Đạn Nảy Ricochet & Kính Khúc Xạ
+
+HƯỚNG DẪN TÍCH HỢP CHO CLAUDE CODE:
+1. Copy thư mục `assets/ui/{phasat,cuuu,truynguyet}/icon_*_pas*.png` vào `game/assets/ui/` (giữ nguyên tên file và ID nội tại chuẩn của hệ thống để không lỗi UI màn Hình Nhân Vật / Bảng Kỹ Năng).
+2. Mở `passives_3_phai_rework.json` trong gói này và cập nhật đè toàn bộ 3 khối `phasat`, `cuuu`, `truynguyet` trong cấu hình nội tại của `game/index.html` (mỗi phái đủ 4 nội tại: 2 `startUnlocked: true`, 2 `startUnlocked: false` mở theo cấp/bí tịch).
+3. Lập trình đúng hiệu ứng thực chiến của cả 12 nội tại (chi tiết trong trường `desc` của `passives_3_phai_rework.json`), bỏ toàn bộ logic ấn cũ trên đầu quái của 3 phái này.
+4. Chạy `pack_check.sh` và kiểm tra hiển thị đủ 4 ô nội tại ở bảng Nhân Vật / Kỹ Năng trên đủ 8 viewport landscape.

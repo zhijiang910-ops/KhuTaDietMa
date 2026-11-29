@@ -1,0 +1,92 @@
+{
+  "phasat": [
+    {
+      "id": "ps_pas1_muithuong",
+      "name": "Đà Xung Phong",
+      "startUnlocked": true,
+      "icon": "assets/ui/phasat/icon_ps_pas1_muithuong.png",
+      "desc": "Di chuyển, lướt hoặc đâm trúng địch tích thanh Đà Xung Phong (0–100). Mỗi 10 Đà tăng +3% Tốc đánh & +4% Xuyên giáp. Đạt 100 Đà kích hoạt Phá Trận: đòn thường hoặc Q/C kế gây thêm +45% ST xuyên thấu + đẩy lùi mạnh rồi tiêu hao 50 Đà."
+    },
+    {
+      "id": "ps_pas2_huyetsat",
+      "name": "Thương Mang Phá Giáp",
+      "startUnlocked": true,
+      "icon": "assets/ui/phasat/icon_ps_pas2_huyetsat.png",
+      "desc": "Đòn đánh trúng ở rìa mũi thương (145–250px Sweet-Spot) hoặc nhát thứ 8 của Chiêu C tự động xé giáp mục tiêu (-20% Thủ trong 4s) và cộng thêm +10 Đà Xung Phong."
+    },
+    {
+      "id": "ps_pas3_thatsat",
+      "name": "Hồi Mã Thất Sát",
+      "startUnlocked": false,
+      "icon": "assets/ui/phasat/icon_ps_pas3_thatsat.png",
+      "desc": "Phản đòn hoàn hảo bằng Chiêu F (hoặc Lướt né sát đòn địch) làm mới ngay CD Chiêu Q; Chiêu Q kế tiếp xuyên 40% giáp và chắc chắn Chí mạng."
+    },
+    {
+      "id": "ps_pas4_chienhon",
+      "name": "Chiến Long Bất Khuất",
+      "startUnlocked": false,
+      "icon": "assets/ui/phasat/icon_ps_pas4_chienhon.png",
+      "desc": "Khi Đà Xung Phong >= 50 nhận +15% Giảm thương; trong lúc bật Buff V (Chiến Long Thiết Giáp), mỗi 20 Đà tiêu hao hồi ngay 4% Máu tối đa và kéo dài Buff V thêm 0,5s (tối đa +3s)."
+    }
+  ],
+  "cuuu": [
+    {
+      "id": "cu_pas1_tuhon",
+      "name": "Thu Hồn Nhập Phiên",
+      "startUnlocked": true,
+      "icon": "assets/ui/cuuu/icon_cu_pas1_tuhon.png",
+      "desc": "Quái chết trong 360px (hoặc mỗi 4 đòn trúng Boss) rơi 1 Hồn Phách Lân Hỏa tự bay vào cờ (tối đa 6 Hồn bay quanh Vạn Hồn Phiên). Mỗi Hồn đang trữ tăng +4% Công Phép cho cả chủ lẫn đàn Âm Binh."
+    },
+    {
+      "id": "cu_pas2_minhhoa",
+      "name": "Lân Hỏa Thực Cốt",
+      "startUnlocked": true,
+      "icon": "assets/ui/cuuu/icon_cu_pas2_minhhoa.png",
+      "desc": "Đòn chém của Âm Binh (Q), Xiềng Xích (F) và vụ nổ Bạo Hồn (C) thiêu đốt mục tiêu 4s (-18% Kháng phép & -25% hồi phục); quái chết lúc đang cháy lập tức nhả thêm 1 Hồn Phách."
+    },
+    {
+      "id": "cu_pas3_bachquy",
+      "name": "Bách Quỷ Cộng Hưởng",
+      "startUnlocked": false,
+      "icon": "assets/ui/cuuu/icon_cu_pas3_bachquy.png",
+      "desc": "Mỗi Âm Binh đang sống trên sân tăng +8% Tốc đánh & +6% Hút máu phép cho chủ (tối đa 3 tầng); kích nổ Bạo Hồn (C) trúng >= 2 địch giảm ngay 2s hồi chiêu Q."
+    },
+    {
+      "id": "cu_pas4_quymon",
+      "name": "Quỷ Môn Thế Mệnh",
+      "startUnlocked": false,
+      "icon": "assets/ui/cuuu/icon_cu_pas4_quymon.png",
+      "desc": "Chịu đòn chí tử khi còn Âm Binh trên sân hoặc >= 3 Hồn trong cờ sẽ hiến tế toàn bộ Âm Binh/Hồn để chặn chết, hồi ngay 30% Máu tối đa và nổ sóng U Minh đẩy văng quái (hồi 60s)."
+    }
+  ],
+  "truynguyet": [
+    {
+      "id": "tn_pas1_kinhnguyet",
+      "name": "Khúc Xạ Ánh Trăng",
+      "startUnlocked": true,
+      "icon": "assets/ui/truynguyet/icon_tn_pas1_kinhnguyet.png",
+      "desc": "Mũi tên trúng tường biên, Kính Nguyệt (F) hoặc vách Lồng Kính (X) tự nảy hướng về kẻ địch gần nhất (tối đa 2 lần với đòn thường). Mỗi lần nảy tăng +25% sát thương và +20% tốc độ bay."
+    },
+    {
+      "id": "tn_pas2_bactien",
+      "name": "Ngân Tiễn Xuyên Ảnh",
+      "startUnlocked": true,
+      "icon": "assets/ui/truynguyet/icon_tn_pas2_bactien.png",
+      "desc": "Mũi tên bắn ở khoảng cách >= 180px hoặc đã tách tia qua Kính Nguyệt (F) được tăng +20% Tỷ lệ Chí mạng và tự xuyên thấu thêm 1 mục tiêu phía sau (75% sát thương)."
+    },
+    {
+      "id": "tn_pas3_bayanh",
+      "name": "Kính Ảnh Liên Hoàn",
+      "startUnlocked": false,
+      "icon": "assets/ui/truynguyet/icon_tn_pas3_bayanh.png",
+      "desc": "Mỗi 3 mũi tên bắn xuyên qua Kính Nguyệt (F) tự động phóng thêm 1 mũi Nguyệt Tiễn truy kích vào mục tiêu nhiều máu nhất (110% Công Vật Lý) và giảm 0,5s hồi chiêu F & C."
+    },
+    {
+      "id": "tn_pas4_tinhquang",
+      "name": "Tinh Quang Bộ Pháp",
+      "startUnlocked": false,
+      "icon": "assets/ui/truynguyet/icon_tn_pas4_tinhquang.png",
+      "desc": "Sau khi Lướt, bật lộn lùi bằng Chiêu Q hoặc kích hoạt Buff V (Ẩn Nguyệt Huyễn Thân), nhận +30% Tốc bắn trong 3s và phát đánh thường đầu tiên chắc chắn Chí mạng kèm thêm 1 lần nảy Ricochet."
+    }
+  ]
+}
