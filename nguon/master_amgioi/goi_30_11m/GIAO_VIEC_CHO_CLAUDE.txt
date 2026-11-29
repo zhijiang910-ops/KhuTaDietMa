@@ -1,0 +1,72 @@
+================================================================================
+GÓI ĐỒNG BỘ TÀI NGUYÊN & CƠ CHẾ PHÁI #6: TRUY NGUYỆT CÁC (NGÂN CUNG)
+Phiên bản cache-bust: ?v=2911tnngancung
+Chuẩn mỹ thuật: Semi-Realistic Dark-Gritty Chinese Wuxia (đồng bộ Đoạn Hồn Cốc & Cửu U Tông)
+Tổng dung lượng VFX + Vũ khí: 1.02 MB (đạt chuẩn <= 3.5 MB của pack_check.sh)
+================================================================================
+
+1. QUY TẮC BẮT BUỘC (CLAUDE.MD & MASTER CARBON)
+- KHÔNG dùng PixelLab (0 credits).
+- Giữ nguyên alias tương thích ngược trong `normSectKey`: `truyhon` -> `truynguyet`.
+- Lazy-load toàn bộ `assets/vfx/truynguyet/*` và `assets/weapons/truynguyet/*` khi chọn phái Truy Nguyệt Các.
+- Render canvas:
+  * `ctx.imageSmoothingEnabled = false`
+  * Quy tắc Alpha 65/35: giữ `globalAlpha = 1.0` trong 65% đầu thời lượng hoạt ảnh, chỉ fade out dần trong 35% cuối.
+  * `wpn_tn_truy_nguyet_cung.png` đã được lật chuẩn cánh cung hướng phải (+X) sẵn sàng giương bắn.
+  * Các nút HUD `icon_tn_*.png` (256x256 full-bleed nền `#0E1018`, không viền vuông trong): bo tròn theo khung nút HUD chuẩn, crop nhẹ 6% mép ngoài nếu cần.
+- Bắt buộc chạy `pack_check.sh` và kiểm thử thị giác đủ 8 viewport landscape:
+  550x278, 811x260, 667x375, 852x393, 932x430, 956x440, 1100x620, 1280x720.
+
+2. DANH SÁCH TÀI NGUYÊN TRONG GÓI (?v=2911tnngancung)
+- Vũ khí:
+  * `assets/weapons/truynguyet/wpn_tn_truy_nguyet_cung.png` — Ngân Nguyệt Phản Khúc Cung (bạc cổ khảm lam tinh, hướng phải +X).
+- VFX kỹ năng:
+  * `assets/vfx/truynguyet/vfx_tn_basic_arrow.png` — Mũi tên ánh trăng bạc-lam (Đánh thường & đạn nảy Ricochet).
+  * `assets/vfx/truynguyet/vfx_tn_q_fan_arrows.png` — Quạt 5 mũi tên trăng khuyết (Chiêu Q: Lăng Ba Hồi Tiễn).
+  * `assets/vfx/truynguyet/vfx_tn_f_moon_mirror.png` — Kính Khúc Xạ Nguyệt Luân đặt trên sân (Chiêu F: Nguyệt Ảnh Phản Kính).
+  * `assets/vfx/truynguyet/vfx_tn_c_pierce_beam.png` — Tia tiễn xuyên toàn màn hình (Chiêu C: Xuyên Tâm Nguyệt Tiễn).
+  * `assets/vfx/truynguyet/vfx_tn_x_moon_cage.png` — Lồng Kính 4 Cánh Trăng Khuyết rỗng tâm (Đại Chiêu X: Vạn Nguyệt Phản Xạ Trận).
+  * `assets/vfx/truynguyet/vfx_tn_buff_moon_cloak.png` — Áo Choàng Trăng Khuyết rỗng tâm (Buff V: Ẩn Nguyệt Huyễn Thân).
+- HUD Icons (256x256 full-bleed):
+  * `assets/icons/truynguyet/icon_tn_attack_cung.png` — Đánh thường A-B-C
+  * `assets/icons/truynguyet/icon_tn_q.png` — Chiêu Q (Lăng Ba Hồi Tiễn)
+  * `assets/icons/truynguyet/icon_tn_f.png` — Chiêu F (Nguyệt Ảnh Phản Kính)
+  * `assets/icons/truynguyet/icon_tn_c.png` — Chiêu C (Xuyên Tâm Nguyệt Tiễn)
+  * `assets/icons/truynguyet/icon_tn_x_ult.png` — Đại Chiêu X (Vạn Nguyệt Phản Xạ Trận)
+  * `assets/icons/truynguyet/icon_tn_buff.png` — Buff V (Ẩn Nguyệt Huyễn Thân)
+
+3. BỘ KỸ NĂNG ĐỘC BẢN — VẬT LÝ ĐẠN NẢY (RICOCHET) & KÍNH KHÚC XẠ, KHÔNG DÙNG TÍCH ẤN
+Truy Nguyệt Các chơi theo lối Xạ Thủ Thả Diều + Bắn Xuyên Gương Tách Tia + Pinball Đạn Nảy (hoàn toàn khác Mao Sơn, Thiên Cương, Đoạn Hồn, Cửu U):
+
+- Nội tại: KHÚC XẠ ÁNH TRĂNG (Ricochet Physics — KHÔNG phải ấn trên đầu quái)
+  * Mọi mũi tên khi trúng tường biên bản đồ, trúng Kính Nguyệt (Chiêu F), hoặc trúng vách Lồng Kính (Đại Chiêu X) đều tự động nảy hướng về kẻ địch gần nhất (tối đa 2 lần nảy với đòn thường).
+  * Mỗi lần nảy tăng ngay +25% sát thương và +20% tốc độ bay (tối đa +50% với 2 lần nảy).
+
+- Đánh thường A - B - C (Cung tầm xa cơ động):
+  * Đòn A: Bắn 1 mũi `vfx_tn_basic_arrow.png` tốc độ cao (0.95x ATK).
+  * Đòn B: Bắn 2 mũi song song lệch nhẹ ±4° (2 × 0.65x ATK).
+  * Đòn C (+6): Giương cung bắn mũi tên cường hóa xuyên thấu (pierce 2 mục tiêu, 1.5x ATK) và kích hoạt 1 lần nảy tự động sang kẻ địch kế tiếp.
+
+- Chiêu Q — LĂNG BA HỒI TIỄN (Backflip Fan Shot, CD 5s):
+  * Nhân vật bật lộn lùi lại 150px khỏi hướng quái (có 0.25s i-frame né đòn cực mượt), đồng thời tung quạt 5 mũi tên hình rẽ quạt 45° phía trước (`vfx_tn_q_fan_arrows.png`, mỗi mũi 0.9x ATK).
+  * Nếu dùng sát quái (shotgun), cả 5 mũi trúng cùng lúc gây sát thương bùng nổ và đẩy lùi quái truy đuổi.
+
+- Chiêu F — NGUYỆT ẢNH PHẢN KÍNH (Placeable Moon Mirror, CD 8s, tồn tại 7s):
+  * Triệu hồi 1 tấm Kính Khúc Xạ Nguyệt Luân (`vfx_tn_f_moon_mirror.png`) đứng lơ lửng phía trước nhân vật 160px (tối đa 1 kính trên sân).
+  * **Cơ chế tương tác cốt lõi**:
+    - Bất kỳ mũi tên đánh thường hoặc Chiêu Q nào bắn xuyên qua Kính đều được **TÁCH ĐÔI thành 2 mũi** (góc lệch ±10°) và **TĂNG +40% SÁT THƯƠNG**!
+    - Đặc biệt: Chiêu C bắn xuyên qua Kính sẽ nhân rộng tia năng lượng gấp 1.5 lần và tự bẻ góc nhắm thẳng Boss/quái đông nhất!
+    - Kính còn chặn 1 viên đạn của quái mỗi 2s.
+
+- Chiêu C — XUYÊN TÂM NGUYỆT TIỄN (Full-Screen Sniper Beam, CD 9.5s):
+  * Tụ lực nhanh 0.35s (vẽ đường laser ngắm mảnh màu lam nhạt), sau đó phóng tia tiễn `vfx_tn_c_pierce_beam.png` xuyên thẳng toàn bộ chiều ngang màn hình (xuyên mọi quái, không bị cản).
+  * Gây 3.8x ATK + 100% xuyên giáp. Nếu bắn xuyên qua Kính Nguyệt (Chiêu F), gây 5.2x ATK và đẩy giật toàn bộ mục tiêu trúng tia.
+
+- Đại Chiêu X — VẠN NGUYỆT PHẢN XẠ TRẬN (4-Wing Moon Cage Pinball, CD 22s, tiêu hao Nộ):
+  * Dựng Lồng Kính 4 Cánh Trăng Khuyết `vfx_tn_x_moon_cage.png` (rỗng tâm, bán kính 240px, tồn tại 4.5s) nhốt toàn bộ quái bên trong (quái không chạy thoát ra ngoài được, làm chậm 35%).
+  * Ngay khi dựng lồng, bắn loạt 12 mũi `vfx_tn_basic_arrow.png` vào trong lồng — mỗi mũi nảy pinball liên tục 4 lần giữa 4 cánh kính (mỗi lần nảy +25% sát thương, tổng sát thương cực lớn lên cả đàn quái lẫn Boss đơn).
+  * Trong 4.5s lồng tồn tại, mọi đòn đánh thường & chiêu Q bắn vào lồng cũng tự động nảy pinball thêm 2 lần.
+
+- Buff V — ẨN NGUYỆT HUYỄN THÂN (Stealth Moon Cloak, Hiệu lực 6s, CD 17s):
+  * Bật Áo Choàng Trăng Khuyết rỗng tâm `vfx_tn_buff_moon_cloak.png` xoay quanh thân.
+  * Tăng +35% Tốc chạy, +25% Tốc đánh, +30% Tỷ lệ Bạo kích; trong 1.5s đầu bước vào trạng thái **Ảo Ảnh Mờ** (quái mất mục tiêu truy đuổi & bỏ qua va chạm thân người để định vị góc bắn qua Kính F).

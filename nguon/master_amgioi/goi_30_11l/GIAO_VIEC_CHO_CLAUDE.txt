@@ -1,0 +1,71 @@
+================================================================================
+GÓI ĐỒNG BỘ TÀI NGUYÊN & CƠ CHẾ PHÁI #4: PHÁ SÁT MÔN (TRƯỜNG THƯƠNG)
+Phiên bản cache-bust: ?v=2911pslongthuong
+Chuẩn mỹ thuật: Semi-Realistic Dark-Gritty Chinese Wuxia (đồng bộ Đoạn Hồn Cốc & Cửu U Tông)
+Tổng dung lượng VFX + Vũ khí: 0.77 MB (đạt chuẩn <= 3.5 MB của pack_check.sh)
+================================================================================
+
+1. QUY TẮC BẮT BUỘC (CLAUDE.MD & MASTER CARBON)
+- KHÔNG dùng PixelLab (0 credits).
+- Giữ nguyên alias tương thích ngược trong `normSectKey`: `phucma` -> `phasat`.
+- Lazy-load toàn bộ `assets/vfx/phasat/*` và `assets/weapons/phasat/*` khi chọn phái Phá Sát Môn (không nhét vào boot bundle).
+- Render canvas:
+  * `ctx.imageSmoothingEnabled = false`
+  * Quy tắc Alpha 65/35: giữ `globalAlpha = 1.0` trong 65% đầu thời lượng hoạt ảnh, chỉ fade out dần trong 35% cuối.
+  * Vũ khí `wpn_ps_thuong_long_thuong.png` và tất cả VFX giữ nguyên 32-bit RGBA PNG (không nén 8-bit quantize).
+  * Các nút HUD `icon_ps_*.png` (256x256 full-bleed nền `#0E1018`, không viền vuông trong): bo tròn theo khung nút HUD chuẩn, crop nhẹ 6% mép ngoài nếu cần.
+- Bắt buộc chạy `pack_check.sh` và kiểm thử thị giác đủ 8 viewport landscape:
+  550x278, 811x260, 667x375, 852x393, 932x430, 956x440, 1100x620, 1280x720.
+
+2. DANH SÁCH TÀI NGUYÊN TRONG GÓI (?v=2911pslongthuong)
+- Vũ khí:
+  * `assets/weapons/phasat/wpn_ps_thuong_long_thuong.png` — Thương Long Hắc Thiết (cán sắt đen, tua đỏ thẫm, mũi thương thép xanh ánh điện).
+- VFX kỹ năng:
+  * `assets/vfx/phasat/vfx_ps_c_barrage_spears.png` — Loạt mũi thương điện xanh xuyên phá (dùng cho Đòn C+6 đâm 3 nhát & Chiêu C Liên Hoàn Bá Vương Thương 8 nhát).
+  * `assets/vfx/phasat/vfx_ps_q_dragon_charge.png` — Mũi thương hóa đầu Thương Long xé gió (Chiêu Q: Phá Trận Xung Phong).
+  * `assets/vfx/phasat/vfx_ps_f_parry_wave.png` — Vòng chấn động Phản Đòn kim-lam nổ 360° (Chiêu F: Hồi Mã Phản Sát).
+  * `assets/vfx/phasat/vfx_ps_x_zigzag_dragon.png` — Vệt Thương Long chớp giật 5 đường zic-zac (Đại Chiêu X: Cửu Tiêu Phá Sát Trận).
+  * `assets/vfx/phasat/vfx_ps_buff_dragon_scales.png` — Vòng giáp vảy Thương Long rỗng giữa quanh thân (Buff V: Chiến Long Thiết Giáp).
+- HUD Icons (256x256 full-bleed):
+  * `assets/icons/phasat/icon_ps_attack_thuong.png` — Đánh thường A-B-C
+  * `assets/icons/phasat/icon_ps_q.png` — Chiêu Q (Phá Trận Xung Phong)
+  * `assets/icons/phasat/icon_ps_f.png` — Chiêu F (Hồi Mã Phản Sát)
+  * `assets/icons/phasat/icon_ps_c.png` — Chiêu C (Liên Hoàn Bá Vương Thương)
+  * `assets/icons/phasat/icon_ps_x_ult.png` — Đại Chiêu X (Cửu Tiêu Phá Sát Trận)
+  * `assets/icons/phasat/icon_ps_buff.png` — Buff V (Chiến Long Thiết Giáp)
+
+3. BỘ KỸ NĂNG ĐỘC BẢN — KHÔNG DÙNG CƠ CHẾ TÍCH ẤN TRÊN ĐẦU QUÁI
+Phá Sát Môn chơi theo lối Đấu Sĩ Trường Thương dồn lực xung kích + phản đòn cận chiến (hoàn toàn khác Mao Sơn, Thiên Cương, Đoạn Hồn, Cửu U):
+
+- Nội tại: ĐÀ XUNG PHONG (Thanh Momentum `0 -> 100`, KHÔNG phải ấn trên đầu quái)
+  * Khi di chuyển, lướt hoặc đâm trúng địch, tích dần thanh Đà Xung Phong (tối đa 100; giảm chậm sau 2.5s đứng yên không giao chiến).
+  * Cứ mỗi 10 điểm Đà tăng +3% Tốc đánh và +4% Xuyên giáp.
+  * Đạt 100 Đà -> trạng thái **PHÁ TRẬN**: đòn đánh thường kế tiếp hoặc chiêu Q/C gây thêm +45% sát thương xuyên thấu + đẩy lùi mạnh (knockback), rồi tiêu hao 50 Đà.
+
+- Đánh thường A - B - C (Trường Thương tầm xa nhất nhóm cận chiến):
+  * Đòn A: Đâm thẳng tầm xa (1.0x ATK), +12 Đà.
+  * Đòn B: Quét ngang rộng phá vòng vây (1.15x ATK), +12 Đà.
+  * Đòn C (+6): Đâm liên hoàn 3 nhát siêu nhanh phía trước bằng `vfx_ps_c_barrage_spears.png` (3 × 0.65x ATK, tầm xa +25%), +24 Đà.
+
+- Chiêu Q — PHÁ TRẬN XUNG PHONG (CD 5.5s):
+  * Lướt xuyên thẳng qua hàng quái một đoạn dài 260px, render `vfx_ps_q_dragon_charge.png` theo hướng lướt (xoay góc `atan2(vy, vx)`).
+  * Gây 2.2x ATK lên mọi kẻ địch trên đường lướt và cộng ngay +35 Đà.
+  * **Cơ chế đặc biệt**: Nếu lướt kết liễu được ít nhất 1 quái (hoặc xuyên trúng >= 3 quái), giảm ngay 50% thời gian hồi chiêu Q.
+
+- Chiêu F — HỒI MÃ PHẢN SÁT (Counter Parry, CD 7s):
+  * Vào tư thế thủ thương trong 0.75s (giảm 70% sát thương nhận vào, khung viền thép xanh lóe quanh nhân vật).
+  * Nếu bị quái đánh trúng trong 0.75s đó -> **PHẢN ĐÒN HOÀN HẢO**: chặn 100% sát thương, nổ sóng `vfx_ps_f_parry_wave.png` 360° bán kính 190px gây 3.2x ATK + choáng (Stun) 1.5s toàn bộ quái xung quanh + đầy ngay 100 Đà.
+  * Nếu hết 0.75s không bị đánh -> vẫn quét phản kích nhẹ 1.4x ATK đẩy lùi quái gần.
+
+- Chiêu C — LIÊN HOÀN BÁ VƯƠNG THƯƠNG (CD 9s):
+  * Đứng tấn đâm liên thanh 8 nhát cực nhanh trong 0.85s theo hình nón phía trước bằng `vfx_ps_c_barrage_spears.png` (scale dao động nhẹ + rung góc ±8° mỗi nhát, tổng 8 × 0.55x = 4.4x ATK).
+  * Nhát thứ 8 gây bạo kích chắc chắn (100% Crit) và đẩy văng quái. Nếu đang ở 100 Đà, thời gian thi triển rút ngắn còn 0.6s và tầm đâm tăng +30%.
+
+- Đại Chiêu X — CỬU TIÊU PHÁ SÁT TRẬN (CD 22s, tiêu hao Nộ):
+  * Nhân vật hóa Thương Long chớp giật lướt 5 đường zic-zac tốc độ cao xuyên qua đám quái trong vùng 420px (bất tử / i-frame suốt 1.1s).
+  * Mỗi đường lướt vẽ vệt `vfx_ps_x_zigzag_dragon.png` nối điểm đầu -> điểm cuối, gây 1.8x ATK (tổng 5 đường = 9.0x ATK lên Boss đơn hoặc quét sạch cả màn quái).
+  * Đường thứ 5 kết thúc bằng cú đập thương nổ sóng `vfx_ps_f_parry_wave.png`.
+
+- Buff V — CHIẾN LONG THIẾT GIÁP (Hiệu lực 8s, CD 18s):
+  * Bật vòng vảy Thương Long rỗng giữa `vfx_ps_buff_dragon_scales.png` xoay chậm quanh nhân vật (không che sprite nhân vật).
+  * Tăng +35% Giáp, miễn nhiễm đẩy lùi/choáng (Unstoppable), và tự động hồi +12 Đà/giây.
