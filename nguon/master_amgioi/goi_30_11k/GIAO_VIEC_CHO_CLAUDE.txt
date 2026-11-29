@@ -1,0 +1,63 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE — ĐỒNG BỘ PHÁI #5: CỬU U TÔNG ("VẠN HỒN PHIÊN" — HỒN PHIÊN TẦM XA)
+Cache-busting bắt buộc cho mọi ảnh trong gói này: ?v=2911cuuhonphien
+================================================================================
+
+MỤC TIÊU TỔNG THỂ:
+Triển khai & đồng bộ 100% chuẩn hội họa bán tả thực kiếm hiệp u tối (cùng đẳng cấp gói Cốt Nha Huyết Đao của Đoạn Hồn Cốc) cho môn phái **Cửu U Tông (`cuuu`, alias cũ `huyenlinh` trong `normSectKey`)** với bảng màu độc quyền **Lân Hỏa Xanh Ngọc U Minh (`#3CE0A0`) · Khói Tím Đen (`#3A1E54`) · Đồng Cổ Xỉn & Chuông Nhiếp Hồn**:
+- **KHÔNG dùng hố đá nứt ở Chiêu F** (dùng **Tam Minh Hỏa Đài Sen 2.5D** độc quyền).
+- **Đại Chiêu X TRỒI NGƯỢC TỪ LÒNG ĐẤT** (0 vũ khí rơi từ trời!).
+- Tuân thủ quy tắc **Alpha 65/35** (`alpha = 1.0` suốt `65%` đầu, chỉ mờ dần ở `35%` cuối) và `ctx.imageSmoothingEnabled = false`.
+
+--------------------------------------------------------------------------------
+1. DANH SÁCH FILE TÀI NGUYÊN (Copy vào `game/assets/`, gắn `?v=2911cuuhonphien`)
+--------------------------------------------------------------------------------
+[Vũ khí gắn tay `WSOCK`]
+- `assets/weapons/cuuu/wpn_cu_van_hon_phien.png`        (210×102 — Cây Cửu U Vạn Hồn Phiên gắn chuông đồng & cờ phù văn Lân Hỏa)
+
+[VFX Kỹ năng & Đánh thường — 32-bit RGBA sạch nền #000000, KHÔNG quantize 8-bit]
+- `assets/vfx/cuuu/vfx_cu_basic_a.png`                  (Đòn A — Đạn Lân Hỏa xanh ngọc kéo khói tím bay tầm xa 265px)
+- `assets/vfx/cuuu/vfx_cu_q_soul_claw.png`              (Đòn B bản nhỏ & Skill Q — U Minh Quỷ Trảo xương khói vồ xuyên)
+- `assets/vfx/cuuu/vfx_cu_basic_c_wave.png`             (Đòn C +6 — Bách Quỷ Dạ Hành 3 luồng oán hồn Lân Hỏa)
+- `assets/vfx/cuuu/vfx_cu_f_lotus_altar.png`            (Skill F — Tam Minh Hỏa Đài Sen 2.5D hút kéo quái, 0 hố đá!)
+- `assets/vfx/cuuu/vfx_cu_c_soul_vortex.png`            (Skill C — Vạn Quỷ Phệ Hồn Phong lốc xoáy oán hồn & chuông đồng)
+- `assets/vfx/cuuu/vfx_cu_x_underworld_banner.png`      (Đại Chiêu X — Đại Hồn Phiên khổng lồ trồi ngược từ lòng đất)
+- `assets/vfx/cuuu/vfx_cu_buff_soul_veil.png`           (Buff V — U Minh Hộ Hồn Trướng vòng chuông đồng lân hỏa rỗng tâm)
+- `assets/vfx/cuuu/vfx_cu_passive_mark.png`             (Ấn Nhiếp Hồn treo trên đầu quái `34×34px`, tối đa 3 tầng)
+
+[Icons HUD 1:1 256×256 tràn khung đồng bộ HUD game (`#0E1018`, không viền thừa)]
+- `assets/icons/cuuu/icon_cu_attack_hon_phien.png`      (Nút Đánh thường)
+- `assets/icons/cuuu/icon_cu_dash.png`                  (Nút Lướt Space — Hóa Ảnh Độn Hồn)
+- `assets/icons/cuuu/icon_cu_q.png`                     (Skill Q — U Minh Quỷ Trảo)
+- `assets/icons/cuuu/icon_cu_f.png`                     (Skill F — Tam Minh Hỏa Đài Sen)
+- `assets/icons/cuuu/icon_cu_c.png`                     (Skill C — Vạn Quỷ Phệ Hồn Phong)
+- `assets/icons/cuuu/icon_cu_x_ult.png`                 (Đại Chiêu X — Vạn Hồn Phiên · Quỷ Vương Giáng)
+- `assets/icons/cuuu/icon_cu_buff.png`                  (Buff V — U Minh Hộ Hồn Trướng)
+
+--------------------------------------------------------------------------------
+2. CHI TIẾT TRIỂN KHAI KỸ NĂNG CỬU U TÔNG (`cuuu`)
+--------------------------------------------------------------------------------
+- **Vũ khí (`WSOCK`)**: Gắn `wpn_cu_van_hon_phien.png` (`w = 112, h = 56`, `anchorX = 0.24 * w, anchorY = 0.50 * h`, lật theo hướng mặt).
+- **Nội Tại — `Nhiếp Hồn Lân Hỏa Ấn`**: Treo `vfx_cu_passive_mark.png` (`34×34px`) trên đầu quái (tối đa 3 tầng); kích nổ gây `+30%` ATK/tầng + hồi `4 NL`/tầng + hút `2%` Máu/tầng.
+- **Đánh thường tầm xa `A - B - C (+6)` (`range = 265px`)**:
+  + `A` (`0.22s`, `55%` ATK): Bắn đạn `vfx_cu_basic_a.png` (`w = 95, h = 44`) bay thẳng mục tiêu.
+  + `B` (`0.22s`, `68%` ATK): Phóng Quỷ Trảo nhỏ `vfx_cu_q_soul_claw.png` (`w = 110, h = 68`) xuyên mục tiêu.
+  + `C (+6)` (`0.34s`, `135%` ATK): Phóng sóng 3 oán hồn `vfx_cu_basic_c_wave.png` (`w = 195, h = 155`) xuyên bầy quái + khắc `+1 Nhiếp Hồn Ấn`.
+- **Skill `Q` — `U Minh Quỷ Trảo` (CD `5,0s`, `15 NL`)**:
+  + Phóng **Quỷ Trảo lớn `vfx_cu_q_soul_claw.png`** (`w = 215, h = 135`) xuyên tới 5 mục tiêu (`175%` ATK, chậm `45%` trong `2,0s`, khắc `+1 Nhiếp Hồn Ấn`, giữ `alpha = 1.0` suốt `65%` đầu).
+- **Skill `F` — `Tam Minh Hỏa Đài Sen` (CD `9,5s`, `20 NL`, `3,5s`)**:
+  + Đặt **`vfx_cu_f_lotus_altar.png`** tại vị trí đám quái (`drawDecals`, `w = 280, h = 215` — **ĐÃ có sẵn phối cảnh 2.5D nên KHÔNG ép `scaleY` và KHÔNG xoay**!).
+  + Liên tục rút máu mỗi `0,45s` (`45%` ATK) và **kéo lê quái chầm chậm về tâm Đài Sen** suốt `3,5s`.
+- **Skill `C` — `Vạn Quỷ Phệ Hồn Phong` (CD `12,0s`, `22 NL`)**:
+  + Triệu hồi cơn lốc **`vfx_cu_c_soul_vortex.png`** (`w = 215, h = 215`, xoay/phập phồng tại điểm mục tiêu trong `2,2s`), gây `5×48%` ATK rồi nhịp cuối **kích nổ toàn bộ Nhiếp Hồn Ấn** hồi Nội lực & Sinh lực!
+- **Đại Chiêu `X` — `Vạn Hồn Phiên · Quỷ Vương Giáng` (CD `24,0s`, `35 NL`, TRỒI NGƯỢC TỪ LÒNG ĐẤT)**:
+  + Pha 1 (`0.0s -> 0.25s`): Vẽ vết nứt ánh xanh ngọc dưới chân đám quái + hút gom toàn bộ quái trong bán kính `220px` vào tâm.
+  + Pha 2 (`0.25s -> 1.80s`): **Đại Hồn Phiên `vfx_cu_x_underworld_banner.png` (`w = 275, h = 285`) TRỒI VỌT TỪ DƯỚI LÒNG ĐẤT LÊN** (`clip`/trồi `yOffset: +90 -> 0` trong `0.22s`, `3 frame hit-stop` + rung `7px`), bùng nổ `360%` ATK + kích nổ toàn bộ Nhiếp Hồn Ấn!
+- **Buff `V` — `U Minh Hộ Hồn Trướng` (CD `15,0s`, `18 NL`, `3,5s`)**:
+  + Giải khống + tự bật `< 35%` HP, cấp Khiên `22%` HP tối đa. Vẽ **`vfx_cu_buff_soul_veil.png`** (`w = 210, h = 155`, đặt tại `P.x, P.y - 42`, rỗng tâm thấy rõ nhân vật 100%, phập phồng nhẹ).
+
+--------------------------------------------------------------------------------
+3. NGHIỆM THU BẮT BUỘC (`CLAUDE.md`)
+--------------------------------------------------------------------------------
+- 0 lượt PixelLab, gắn `?v=2911cuuhonphien`, chạy `pack_check.sh` xác nhận VFX phái `cuuu <= 3.5 MB`, Boot `<= 6.1 MB`.
+- Soi đủ **8 cỡ màn ngang** (`550×278` → `1280×720`) và quay clip test `ABC · Q · F · C · X · Buff V` gửi chủ game!
