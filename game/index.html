@@ -3503,11 +3503,11 @@ function clearCC(){if(!P.st)return;for(const k in P.st)if(k!=='doc')delete P.st[
 function stunE(e,t){if(!e||e.dead||e.boss)return;e.stun=Math.max(e.stun||0,t*(e.elite?0.5:1))}
 function msBlades3(){const z=G.zones.find(q=>q.kind==='mslk');return !!(z&&z.bl.length>=3)}
 function tcBell(){clearCC();const sh=S.hp*0.22;if(P.ward)wardEnd(false,1);P.ward={k:'bell',t0:G.t,until:G.t+3,hp:sh,max:sh,pulses:0,lp:-9,ba:G.t+1.2};tcRingDecal(1,3);addZone({kind:'ward',T:3.05,src:'h',follow:1});sfx('rulai_impact',0.55,0.08);G.shake=Math.max(G.shake||0,3);if(vok('tc_bell_ring'))fx({k:'qimg',n:'tc_bell_ring',x:P.x,y:P.y,h:96,s0:1,s1:1.99,T:0.24,al:0.9,fo:0.14,gr:1});if(P.pf.tc_pas2_thattinh)P.ttT=G.t+3}
-function tcC2(){const q=P._c2;if(!q||q.until<=G.t||P.deadAt||!qcOn())return false;P._c2=null;const k=lv(q.l)*pw(),dmg=22*k,d=P.facing===-1?-1:1;
+function tcC2(){const q=P._c2;if(!q||q.until<=G.t||P.deadAt||!qcOn())return false;P._c2=null;if(q.sk){q.sk._hold=false;q.sk.cd=Math.max(0,q.sk.cdMax-(q.bonus||0))}const k=lv(q.l)*pw(),dmg=22*k,d=P.facing===-1?-1:1;
  const t0=nearest(P.x,P.y,230*Ar());if(t0&&Math.abs(Math.cos(angTo(t0)))>0.15)P.facing=Math.cos(angTo(t0))>=0?1:-1;const fd=P.facing===-1?-1:1,cx=P.x+fd*70,cy=P.y,R=92*Ar();
  P.avAnim='attack3';swing(fd>0?0:Math.PI,fd);P.av=P.avTotal=0.22;P.runSwing=false;sfx('rulai_impact',0.4,0.1);
- if(vok('tc_c_stun_kick'))fx({k:'qimg',n:'tc_c_stun_kick',x:P.x+fd*52,y:P.y-52,h:110,s0:0.9,s1:1.05,T:0.18,fo:0.12,al:0.85,flx:fd});
- let mp=0;const cb={n:2};for(const e of enemiesIn(cx,cy,R)){hit(e,dmg,H({stun:0.8,kb:60,cb,nofx:1,noflash:1}),P.x,P.y);if(!e.dead){e.brk=Math.max(e.brk||0,(e.armor||0)*0.25);e.brkT=Math.max(e.brkT||0,4)}mp+=detonateChuSa(e)}qcMpBack(mp);
+ if(vok('tc_c_stun_kick')){fx({k:'qimg',n:'tc_c_stun_kick',x:P.x+fd*58,y:P.y-24,h:132,s0:0.7,s1:1.2,T:0.3,fo:0.2,al:0.95,flx:fd,sy:0.46,mx:fd*26,my:0});fx({k:'qimg',n:'tc_c_stun_kick',x:P.x+fd*46,y:P.y-18,h:96,s0:0.6,s1:1.05,T:0.24,fo:0.16,al:0.6,flx:fd,sy:0.36,mx:fd*18,my:0,gr:1})}
+ let mp=0;const cb={n:2};for(const e of enemiesIn(cx,cy,R)){if(vok('tc_hit_burst'))fx({k:'qimg',n:'tc_hit_burst',x:e.x,y:e.y-26,h:78,s0:0.7,s1:1.1,T:0.2,fo:0.12,al:0.9,px:1});hit(e,dmg,H({stun:0.8,kb:60,cb,nofx:1,noflash:1}),P.x,P.y);if(!e.dead){e.brk=Math.max(e.brk||0,(e.armor||0)*0.25);e.brkT=Math.max(e.brkT||0,4)}mp+=detonateChuSa(e)}qcMpBack(mp);
  G.hs2=Math.max(G.hs2||0,0.033);G.shake=Math.max(G.shake||0,4);return true}
 function tcRingDecal(kind,T){if(!vok('tc_x_arr')||G.decals.length>=40||LOWFX&&kind===1)return;G.decals.push({img:'tc_x_arr',tcr:kind,x:P.x,y:P.y,w:300,h:300*VFX.tc_x_arr.naturalHeight/VFX.tc_x_arr.naturalWidth,t:0,T})}
 function tcBellBack(){}/* 30/11 bản master: kim chung 1 sprite vẽ ở lớp TRÊN (lòng kính trong suốt), không còn 2 lớp */
@@ -3805,8 +3805,8 @@ const WEAPONS={
     const mx=x0+ca*L/2,my=y0+sa*L/2;if(L>20&&vok('tc_c_lunge_trail'))fx({k:'qimg',n:'tc_c_lunge_trail',x:mx,y:my-30,h:110,s0:0.9,s1:1.05,T:0.3,fo:0.2,al:0.9,rot:a-(ca<0?Math.PI:0),flx:ca<0?-1:1,gr:1});
     if(!LOWFX)for(let i=0;i<2;i++){const[an0,fi0]=heroFrame();later(0.04*i,()=>fx({k:'chghost',x:x0+ca*L*(0.25+0.3*i),y:y0+sa*L*(0.25+0.3*i),T:0.26,al:0.45,an:an0,fi:fi0,fc:P.facing,gr:1,col:'rgba(214,138,52,.7)'}),'h')}
     for(let i=1;i<=6;i++)later(0.03*i,()=>{if(P.deadAt)return;P.x=x0+ca*L*i/6;P.y=y0+sa*L*i/6},'h');
-    if(hitE&&sk)later(0.05,()=>{sk.cd=Math.max(0,sk.cd-1.5)},'h');
-    P._c2={until:G.t+1.6,l,t0:G.t,sk}}},
+    if(sk)sk._hold=true;
+    P._c2={until:G.t+1.6,l,t0:G.t,sk,bonus:hitE?1.5:0}}},
   {id:'y_bell',ic:'tc_ic_bell2',hotkey:'V',low:1,cc:1,name:'Thiên Cương Tinh Chung',g:'鐘',kind:'active',cd:14,mp:15,range:0,tl:'Hộ thể · bấm được cả khi bị khống chế · tự bật khi Máu dưới 35%',desc:'Xóa sạch khống chế, chụp Đại Hồng Chung Bắc Đẩu quanh người 3 giây: Giáp Chuông 22% Máu tối đa, giảm 40% sát thương nhận, 1,2 giây đầu Bá Thể. Mỗi khi bị đánh (tối đa 3 nhịp, cách nhau 0,45 giây) chuông ngân sóng đồng bán kính 155 gây 85% ATK và khắc 1 Ấn Chu Sa; hết giờ hoặc vỡ chuông thì chấn choáng 0,6 giây.',up:'-6% hồi chiêu',
    qi(l){return ['Quanh người, 3 giây','Khiên '+hudNumber(S.hp*0.22)+' Máu · mỗi nhịp ngân '+hudNumber(qcP(85)*pw()),'Xóa khống chế, giảm 40% sát thương nhận, Bá Thể 1,2 giây, nhịp ngân khắc Ấn Chu Sa, kết thúc chấn choáng 0,6 giây. Tự bật khi Máu dưới 35% nếu đã hồi xong.']},
    cast(){tcBell()}},
@@ -4735,7 +4735,7 @@ function castHuman(dt){
  const k=P.kit,asp=1+S.aspd/100+S.bSpd/100;
  if(msOn())msGuard();
  k.basic.cd-=dt;
- for(const s of k.act)if(s.lvl)s.cd-=dt*(1+S.aspd/300);
+ for(const s of k.act)if(s.lvl){if(s._hold){if(P._c2&&P._c2.until>G.t&&P._c2.sk===s)continue;s._hold=false;s.cd=Math.max(0,s.cdMax-((P._c2&&P._c2.sk===s&&P._c2.bonus)||0))}s.cd-=dt*(1+S.aspd/300)}
  const u=k.ult;
  if(u.lvl)u.cd-=dt;
  if(castQueuedHumanSkill())return;
