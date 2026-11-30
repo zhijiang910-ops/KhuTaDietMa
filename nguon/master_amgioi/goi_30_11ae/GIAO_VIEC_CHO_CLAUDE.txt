@@ -1,0 +1,16 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE CODE — LẮP BỘ 4 SPRITE UI/HUD CARBON HD (32-BIT RGBA)
+Cache-bust bắt buộc: ?v=3011uihud
+================================================================================
+
+1. CHÉP 4 SPRITE UI CARBON VÀO `game/assets/ui/hud/` (?v=3011uihud)
+- assets/ui/hud/ui_joystick_base.png   (220x220 -> Vòng la bàn cổ đồng nền Joystick)
+- assets/ui/hud/ui_joystick_knob.png   (96x96   -> Nút kéo tâm đồng đen + kim cương vàng)
+- assets/ui/hud/ui_bar_frame.png       (480px   -> Khung thanh HP & Nội lực đồng cổ rỗng ruột)
+- assets/ui/hud/ui_thangiang_frame.png (180x180 -> Khung Thần Giáng vàng kim-chu sa thay khung hồng!)
+
+2. LẮP VÀO `game/index.html` (THAY HẲN ĐỒ HỌA CSS/CANVAS THÔ CŨ)
+- **Joystick mobile:** Thay vòng tròn trắng mờ & cục be cũ bằng `ui_joystick_base.png` (opacity 0.72 lúc nghỉ, 0.95 lúc kéo) và `ui_joystick_knob.png` di chuyển bên trong.
+- **Thanh HP & Nội lực (Mana):** Vẽ lớp màu fill bên trong ruột rỗng (HP: đỏ chu sa trầm `#D93829 -> #8A1916`; Mana: lam ngọc sâu `#3898E8 -> #1A4E8A`), rồi phủ **`ui_bar_frame.png`** đè lên viền ngoài. Đổi chữ `100 / 100` sang font gọn sắc màu ngà `#F5E9CE` có bóng chữ tối.
+- **Khung Thần Giáng:** Xóa hẳn khung vuông hồng cánh sen `#C84B89` cũ; đặt ảnh nhân vật Thần Giáng vào ruột rỗng và phủ **`ui_thangiang_frame.png`** lên trên.
+- **Font số Hạ gục / Liên kích & Nút Skill:** Đổi số Hạ gục/Liên kích từ font pixel gạch trắng sang font cổ phong có chân màu vàng cổ đồng (`#FFF3C4 -> #D4A14E`, Liên kích >=10 chuyển cam-chu sa), và **XÓA HẲN 6 nhãn chữ `"BẤM"`** che trên các nút skill (chỉ giữ phím tắt nhỏ gọn góc dưới trái + nút `i` opacity 0.55).

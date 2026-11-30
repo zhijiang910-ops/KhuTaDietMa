@@ -1,0 +1,30 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE CODE — CỤM NÚT VÒNG CUNG TRÒN TRỪ TÀ (KIỂU TỐC CHIẾN / ROGUELIKE)
+Cache-bust bắt buộc: ?v=3011arcui
+================================================================================
+
+1. CHÉP 3 SPRITE VÒNG VIỀN TRỪ TÀ CARBON VÀO `game/assets/ui/hud/` (?v=3011arcui)
+- assets/ui/hud/ui_btn_ring_basic.png (144x144 -> Vòng Bát Quái Cổ Đồng cho nút Đánh Thường ABC)
+- assets/ui/hud/ui_btn_ring_skill.png (112x112 -> Vòng Sắt Đen Viền Đồng mảnh cho Q, F, C, V, Dash)
+- assets/ui/hud/ui_btn_ring_ult.png   (128x128 -> Vòng Vàng Kim 4 Ngàm Chu Sa cho Đại Chiêu X)
+
+2. CHUYỂN BỐ CỤC NÚT KỸ NĂNG SANG VÒNG CUNG TRÒN TRỪ TÀ TRÊN MOBILE (PC GIỮ HÀNG NGANG)
+Cập nhật CSS & HTML HUD trong `game/index.html`:
+- **Mỗi nút tròn** gồm: ảnh icon kỹ năng Carbon cắt tròn (`border-radius: 50%`, cỡ ~82% đường kính nút) nằm dưới + phủ 1 trong 3 vòng viền Carbon trên đè lên viền ngoài (`pointer-events: none`).
+- **XÓA SẠCH nhãn chữ `"BẤM"`** ở mọi nút; chỉ giữ 1 huy hiệu phím tắt nhỏ tròn nền tối viền vàng góc dưới trái và nút `i` siêu nhỏ (`opacity: 0.5`).
+- **Hiệu ứng bấm & hồi chiêu:**
+  * Nhấn nút: co nhẹ `scale(0.92)` trong `0.08s`.
+  * Đang hồi chiêu: phủ lớp quét đồng hồ tối bán trong suốt (`conic-gradient`) + số giây đếm ngược cổ phong chính giữa.
+  * Khi `X` đầy Nộ/sẵn sàng: viền `ui_btn_ring_ult.png` phát nhịp thở sáng nhẹ màu vàng kim.
+
+3. TỌA ĐỘ VÒNG CUNG GÓC DƯỚI PHẢI (MOBILE / CẢM ỨNG — GỌN <= 32% CHIỀU CAO MÀN HÌNH)
+Lấy tâm nút **Đánh thường (ABC)** ở góc dưới phải (`right: 18px; bottom: 16px`, đường kính `66px`):
+- **Đánh thường (ABC):** `66px` — dùng `ui_btn_ring_basic.png`.
+- **Dash (Lướt):** `46px` — đặt bên trái-dưới nút ABC (góc ~8 giờ, cách tâm ABC ~`70px`) — dùng `ui_btn_ring_skill.png`.
+- **Skill Q:** `48px` — đặt vòng cung góc ~9h30 (cách tâm ABC ~`74px`) — dùng `ui_btn_ring_skill.png`.
+- **Skill F:** `48px` — đặt vòng cung góc ~11 giờ (cách tâm ABC ~`76px`) — dùng `ui_btn_ring_skill.png`.
+- **Skill C:** `48px` — đặt vòng cung góc ~12h30 (cách tâm ABC ~`76px`) — dùng `ui_btn_ring_skill.png`.
+- **Đại Chiêu X:** `56px` — đặt nổi ở góc ~1h30 phía trên (cách tâm ABC ~`122px` hoặc trên C một nấc) — dùng `ui_btn_ring_ult.png`.
+- **Buff V:** `44px` — đặt gọn bên ngoài góc 10h30 (phía trên Q) — dùng `ui_btn_ring_skill.png`.
+- **PC (không cảm ứng / viewport rộng):** vẫn giữ bố cục hàng ngang gọn gàng nhưng áp dụng luôn 3 vòng viền tròn Trừ Tà Carbon này cho đồng bộ!
+- **Kiểm tra 8 khung hình ngang chuẩn** (`550x278` -> `1280x720`) đảm bảo cụm vòng cung không đè lên thanh HP/Mana, không đè nút Thần Giáng, và kéo ngắm target bằng ngón tay mượt mà.

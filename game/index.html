@@ -2674,6 +2674,69 @@ html body .sk.ult5{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 2px #E8B84B,
 #joy i{width:44px!important;height:44px!important;margin:-22px!important;background:radial-gradient(circle at 40% 35%,#7a5f34,#3a2a14 70%)!important;border:2px solid #E8C47A!important;box-sizing:border-box;opacity:.75!important}
 #joy:not([hidden]) i{opacity:1!important;box-shadow:0 0 10px rgba(232,196,122,.55)}
 </style>
+<style id="arcHud">/* 30/11 cụm nút VÒNG CUNG + sprite HUD Carbon (gói cum-nut-vong-cung-tru-ta + ui-hud-carbon-hd). Vòng viền đè lên icon tròn; cảm ứng hoặc màn thấp xếp vòng cung góc dưới phải quanh tâm (ô Đánh thường ảo, game tự đánh nên không có nút ABC). */
+:root{--rb:url(assets/ui/hud/ui_btn_ring_basic.png?v=3011arcui);--rs:url(assets/ui/hud/ui_btn_ring_skill.png?v=3011arcui);--ru:url(assets/ui/hud/ui_btn_ring_ult.png?v=3011arcui)}
+html body #hud #skills .sk:not(.emp),html body #hud #dashBtn{border-radius:50%!important;clip-path:none!important;overflow:visible!important;background-color:#0b0907!important;box-shadow:none!important;border:0!important;filter:none;transition:transform .08s}
+html body #hud #skills .sk.emp{border-radius:50%!important;clip-path:none!important;box-shadow:none!important}
+html body #hud #skills .sk:not(.emp)>b:has(>.skic){inset:9%;border-radius:50%}
+html body #hud #skills .sk:not(.emp)::after,html body #hud #dashBtn::after{content:""!important;display:block!important;position:absolute;inset:0;border-radius:0;background:var(--rs) center/100% 100% no-repeat!important;z-index:6;pointer-events:none;width:auto;height:auto;opacity:1;transform:none;clip-path:none}
+html body #hud #skills .sk.ult5::after{background-image:var(--ru)!important}
+html body #hud #skills .sk.ult5:not(.off){animation:arcBreath 2.2s ease-in-out infinite}
+@keyframes arcBreath{0%,100%{filter:drop-shadow(0 0 2px rgba(232,184,75,.35))}50%{filter:drop-shadow(0 0 7px rgba(255,214,110,.85))}}
+html body #hud #skills .sk:not(.emp):not(.off):active,html body #hud #dashBtn:active,html body #hud #godBtn:active{transform:scale(.92)}
+html body #hud #dashBtn{box-sizing:border-box}
+html body #hud #dashBtn.qc,html body #hud #dashBtn.ms,html body #hud #dashBtn[class*="sx-"]{background-size:82% 82%!important;background-position:center!important;background-repeat:no-repeat!important}
+html body #hud #dashBtn i{inset:9%;border-radius:50%}
+html body #hud #skills .sk:not(.emp)::before{content:"";position:absolute;inset:9%;border-radius:50%;z-index:4;pointer-events:none;background:conic-gradient(rgba(6,5,4,.66) calc((100 - var(--ring-offset,100))*1%),transparent 0)}
+html body #hud #skills .sk.off::before{display:none}
+html body #hud #skills .sk-ring{display:none!important}
+html body #hud #skills .sk-remaining{position:absolute!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%);z-index:7;background:none!important;padding:0;font:800 14px/1 "Noto Serif",Georgia,serif;color:#F5E6C0;text-shadow:0 1px 3px #000,0 0 4px #000}
+html body #hud #skills .sk.manual .sk-key{display:grid!important;place-items:center;position:absolute;left:-2px!important;right:auto!important;bottom:-2px!important;top:auto;z-index:8;width:15px;height:15px;border-radius:50%;background:#14100a;box-shadow:0 0 0 1px #c9a45e;font:800 9px/1 "Noto Serif",serif;color:#F5E6C0!important;padding:0;text-shadow:none}
+html body #hud #skills .sk-slot{position:relative}
+html body #hud #skills .sk-info{top:-3px!important;right:-3px!important;z-index:9;opacity:.5}
+html body .vt{container-type:size;background:none!important;clip-path:none!important;filter:none!important;padding:0!important;position:relative}
+html body .vt .tr{position:absolute!important;left:42cqh;right:42cqh;top:17cqh;bottom:19cqh;height:auto!important;clip-path:none!important;border-radius:1px;background:#14100c!important}
+html body .vt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;border-style:solid;border-width:0 51cqh;border-image:url(assets/ui/hud/ui_bar_frame.png?v=3011uihud) 0 44 fill/0 51cqh stretch}
+html body .vt span{z-index:4}
+html body .ve{margin-right:3px!important}
+html body .vr.hp .vt .tr i{background:linear-gradient(180deg,#D93829,#8A1916)!important}
+html body .vr.mp .vt .tr i{background:linear-gradient(180deg,#3898E8,#1A4E8A)!important}
+html body .vt span{color:#F5E9CE!important}
+html body #godBtn{border-radius:0!important;background:none!important;box-shadow:none!important}
+html body #godBtn:before{content:""!important;inset:-4%!important;background:url(assets/ui/hud/ui_thangiang_frame.png?v=3011uihud) center/100% 100% no-repeat!important;z-index:5!important;animation:none!important;border-radius:0!important}
+html body #godBtn:after{inset:15%!important;border-radius:50%;background:radial-gradient(circle,#3b1614,#14090a 75%)!important;z-index:-1}
+html body #godBtn .god-ring{inset:15%!important;padding:3px!important}
+html body #godBtn.ready:before{filter:drop-shadow(0 0 6px rgba(255,200,90,.8))}
+html body #godBtn.ready,html body #godBtn.cd,html body #godBtn.active{box-shadow:none!important}
+html body #joy{border:0!important;background:url(assets/ui/hud/ui_joystick_base.png?v=3011uihud) center/100% 100% no-repeat!important;opacity:.95}
+html body #joy.base[hidden]{opacity:.72!important}
+html body #joy:before{display:none!important}
+html body #joy i{width:46px!important;height:46px!important;margin:-23px!important;background:url(assets/ui/hud/ui_joystick_knob.png?v=3011uihud) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;opacity:1!important}
+@media (pointer:coarse),(max-height:520px){
+ html body #hud{--s:1;--AR:calc(51px + env(safe-area-inset-right,0px));--AB:calc(42px + env(safe-area-inset-bottom,0px))}
+ html body #hud #skills,html body #hud #acts{position:absolute!important;inset:0!important;max-width:none!important;display:block!important;pointer-events:none!important;gap:0!important;transform:none!important}
+ html body #hud #skills .skr,html body #hud #skills .skr.s2{display:contents!important}
+ html body #hud #skills .sk.emp:not(.ph){display:none!important}
+ html body #hud #godBtn #godTxt{display:none!important}
+ html body #hud #skills .sk.emp:not(.ph){display:none!important}
+ html body #hud #skills .sk-slot,html body #hud #skills .skr.s2>.sk,html body #hud #skills .sk.emp.ph,html body #hud #dashBtn,html body #hud #godBtn{position:absolute!important;pointer-events:auto;margin:0!important;box-sizing:border-box;left:auto!important;top:auto!important;width:calc(var(--d)*var(--s)*1px)!important;height:calc(var(--d)*var(--s)*1px)!important;right:calc(var(--AR) + (var(--x) - var(--d)/2)*var(--s)*1px)!important;bottom:calc(var(--AB) + (var(--y) - var(--d)/2)*var(--s)*1px)!important}
+ html body #hud #skills .sk-slot>.sk{width:100%!important;height:100%!important;position:absolute!important;inset:0!important}
+ html body #hud #skills .skr:first-child>:nth-child(1){--d:48;--x:78;--y:44}
+ html body #hud #skills .skr:first-child>:nth-child(2){--d:48;--x:42;--y:78}
+ html body #hud #skills .skr:first-child>:nth-child(3){--d:48;--x:-4;--y:92}
+ html body #hud #skills .skr:first-child>:nth-child(4){--d:56;--x:34;--y:6}
+ html body #hud #skills .skr:first-child>:nth-child(5){--d:44;--x:130;--y:20}
+ html body #hud #dashBtn{--d:46;--x:84;--y:-6}
+ html body #hud #godBtn{--d:56;--x:116;--y:104}
+ html body #hud #skills .skr.s2>.sk:nth-child(1){--d:30;--x:-22;--y:28}
+ html body #hud #skills .skr.s2>.sk:nth-child(2){--d:30;--x:-22;--y:-10}
+ html body #hud #skills .sk-slot .sk-remaining{font-size:calc(14px*var(--s))}
+ html body #hud #vbars{left:150px!important;right:calc(var(--AR) + 160px*var(--s))!important;width:auto!important;transform:none!important;bottom:max(6px,env(safe-area-inset-bottom))!important}
+}
+@media (max-height:380px){html body #hud{--s:.92}}
+@media (max-height:350px){html body #hud{--s:.85}}
+@media (max-height:300px){html body #hud{--s:.78}html body #hud #killbox{top:68px!important;transform:scale(.78);transform-origin:top right}}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -4900,6 +4963,7 @@ setInterval(viewApply,500);
 
 /* HUD điện thoại ngang: đo vị trí thật của nút Lướt và cụm kỹ năng rồi đặt thanh máu nằm giữa, nút Thần Giáng ngồi trên cụm kỹ năng -> không bao giờ đè nhau ở mọi cỡ màn */
 function hudFit(){const hud=$('#hud');if(!hud||hud.hidden)return;const vb=$('#vbars'),gb=$('#godBtn'),sk=$('#skills'),dh=$('#dashBtn');if(!vb||!sk||!dh)return;
+ if(window.matchMedia('(pointer:coarse),(max-height:520px)').matches){vb.style.left=vb.style.right='';gb&&(gb.style.left=gb.style.right=gb.style.bottom='');return}/* 30/11 vòng cung: vị trí do CSS (#arcHud) */
  const low=(VIEW.on?(VIEW.rot?VIEW.W:VIEW.H):innerHeight)<=520;
  if(!low){vb.style.left=vb.style.right='';if(gb){gb.style.right=gb.style.bottom='';gb.style.left='';/* 26/11: CSS giả định ô kỹ năng rộng 222px nhưng ô to hơn (231px) nên nút Thần Giáng đè lên ô Q; đặt sát mép trái cụm kỹ năng thật */{const W0=VIEW.on?(VIEW.rot?VIEW.H:VIEW.W):innerWidth,k0=lrect(sk);if(k0&&k0.width>0&&getComputedStyle(gb).position!=='static')gb.style.setProperty('right',Math.round(W0-k0.left+8)+'px','important')}}return}
  const W=VIEW.on?(VIEW.rot?VIEW.H:VIEW.W):innerWidth,H=VIEW.on?(VIEW.rot?VIEW.W:VIEW.H):innerHeight,d=lrect(dh),k=lrect(sk);
@@ -7755,7 +7819,7 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(!rotationBlock
 const joyEl=$('#joy');
 const JOY_R=95;/* bán kính vùng nhận chạm của cần */
 function joyCenter(){const W=VIEW.on?(VIEW.rot?VIEW.H:VIEW.W):innerWidth,H=VIEW.on?(VIEW.rot?VIEW.W:VIEW.H):innerHeight,d=$('#dashBtn');let x=82,y=H-92;
- if(d&&!$('#hud').hidden){const r=lrect(d);if(r.width){x=Math.max(70,r.left-82);y=Math.min(H-68,r.top+r.height/2-18)}}return [Math.round(x),Math.round(y)]}
+ if(d&&!$('#hud').hidden&&!matchMedia('(pointer:coarse),(max-height:520px)').matches){const r=lrect(d);if(r.width){x=Math.max(70,r.left-82);y=Math.min(H-68,r.top+r.height/2-18)}}return [Math.round(x),Math.round(y)]}
 /* luôn hiện đế cần (mờ) ở chỗ cố định khi đang chơi trên điện thoại */
 setInterval(()=>{const show=MOBILE&&G&&G.state==='play'&&!G.paused&&!$('#hud').hidden;joyEl.classList.toggle('base',!!show);if(show&&!joy.on){const c=joyCenter();joyEl.style.left=c[0]+'px';joyEl.style.top=c[1]+'px'}},250);
 function updateRotation(){
