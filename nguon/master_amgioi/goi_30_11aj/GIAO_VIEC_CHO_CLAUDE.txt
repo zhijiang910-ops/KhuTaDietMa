@@ -1,0 +1,28 @@
+HUD POLISH (WAVE BAR, MINIMAL DEFAULT AVATAR, KILL/COMBO CLIP FIX) + SOUL ORB & COPPER COIN DROPS (?v=3011huddrops2)
+
+Register active assets inside `SHARED_ASSETS` with cache-bust `?v=3011huddrops2`:
+- `assets/ui/hud/ui_wave_bar_frame.png` (480x78px hollow bronze wave progress bar frame)
+- `assets/drops/drop_soul_orb.png` (96x96px glowing jade-cyan soul orb)
+- `assets/drops/drop_coin_copper.png` (96x96px ancient square-hole bronze-gold coin)
+*(Archive asset — DO NOT equip by default)*:
+- Store `assets/ui/hud/frames/ui_avatar_frame_achievement_01.png` in the repo for future achievement-unlockable portrait frames; do NOT apply it to the default starter avatar yet.
+
+1. [Top-Center Monster Wave Progress Bar ("Ai 1/5 — 10%")]:
+   - Replace the plain dark-purple CSS bar with `assets/ui/hud/ui_wave_bar_frame.png` as an overlay (`position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;`).
+   - Fit the progress fill bar cleanly inside the hollow inner slot (`left: 11%; right: 11%; top: 27%; bottom: 27%; overflow: hidden; border-radius: 2px;`) using a fiery bronze-crimson liquid gradient (`linear-gradient(180deg, #FFD27A 0%, #D96B27 50%, #8C2318 100%)`) with the same glossy top highlight (`::before`) as the HP/Mana bars.
+   - Style the "Ai 1/5" and "10%" labels in crisp antique gold (`#F5DFB0`) with subtle dark shadow, and replace the purple tint on the "Bo qua huong dan" button with dark obsidian-bronze (`rgba(20,16,14,0.85)`, `1px solid #8C6A3A`).
+
+2. [Top-Left Character Portrait (Minimal Default Ring), EXP Bar & Coin HUD Icon]:
+   - Keep the starter character portrait clean and minimalist so unlockable achievement frames feel rewarding later: use only a sleek simple thin dark-iron & antique-bronze CSS ring (`border: 2px solid #8C6A3A; box-shadow: inset 0 0 4px rgba(0,0,0,0.85), 0 0 0 1px rgba(24,18,14,0.9);`) — NO ornate sprite overlay by default.
+   - Change the EXP bar fill from purple to refined jade-gold (`linear-gradient(90deg, #3A8C78, #78E2C2)`) with a crisp thin bronze border (`1px solid #7A5C32`) and clean readable percentage text.
+   - Replace the small plain yellow coin icon under the avatar with `assets/drops/drop_coin_copper.png` (`20x20px`).
+
+3. [Fix Clipped Kill/Combo Numbers & Bottom-Edge "Than Giang" Overlap]:
+   - Fix the top-clipping bug on the right-side "Ha guc" / "Lien kich" numbers (top half of combo digit `6` cut off): set `overflow: visible; line-height: 1.15; font-size: 28px-32px;` with warm ivory-gold (`#FFF2C6`, and `#FFB347` when combo >= 10) + crisp `2px` dark outline shadow.
+   - Lift the bottom HUD cluster (HP/Mana bars + Than Giang frame) upward by `8-10px` (`bottom: 14px` on PC) so the "Than Giang" label at the bottom of the gold frame is never cut off at the bottom screen edge.
+   - Tighten the small `i` info badge position closer to each circular button rim (`top: -2px; right: -2px;`).
+
+4. [Floor Drops — Linh Hon (`drop_soul_orb.png`) & Dong Xu (`drop_coin_copper.png`)]:
+   - When enemies die, pop out collectibles with a crisp short bounce arc (`vx/vy` scatter + `offsetY` parabolic hop over `0.32s`):
+     * **Linh Hon (`drop_soul_orb.png`)**: draw at `~26x26px` gently bobbing vertically (`Math.sin(t * 4.5) * 3px`) with a soft jade-cyan additive under-glow (`lighter`, alpha `0.35`, pre-cached radial sprite — NO `ctx.shadowBlur`). When within pickup magnet range, accelerate smoothly into the player and trigger a small pickup sparkle + EXP/Soul increment.
+     * **Dong Xu (`drop_coin_copper.png`)**: draw at `~22x22px` gently bobbing with a subtle horizontal spin illusion (`scaleX = 0.72 + 0.28 * Math.abs(Math.cos(t * 5))`) so the coin glints on the dark ground. When magnetized into the player, increment the top-left coin counter with a quick scale pop (`1.0 -> 1.25 -> 1.0`).
