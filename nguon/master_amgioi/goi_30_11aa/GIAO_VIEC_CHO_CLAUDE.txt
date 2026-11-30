@@ -1,0 +1,54 @@
+================================================================================
+PHẦN 0 — 11 ICON HUD & NỘI TẠI THIÊN CƯƠNG (256x256 CARBON FULL-BLEED, ?v=3011tcfull)
+Chép đủ 11 icon vào thư mục icons Thiên Cương hiện có trong repo & xóa icon cũ:
+- assets/icons/icon_tc_basic.png           -> Đánh thường ABC
+- assets/icons/icon_tc_dash.png            -> Lướt (Dash)
+- assets/icons/icon_tc_q.png               -> Skill Q (Chưởng Bàn Tay)
+- assets/icons/icon_tc_f.png               -> Skill F (Toái Địa Thiên Cước)
+- assets/icons/icon_tc_c.png               -> Skill C (Toàn Phong Bạch Hổ Cước)
+- assets/icons/icon_tc_x_ult.png           -> Đại Chiêu X (Quỷ Môn Trấn Ngục Ấn)
+- assets/icons/icon_tc_buff.png            -> Buff V (Kim Cang Hộ Thể)
+- assets/icons/icon_tc_pas1_chusa.png      -> Nội tại 1 (Chu Sa Ấn)
+- assets/icons/icon_tc_pas2_thattinh.png   -> Nội tại 2 (Thất Tinh — bản ChatGPT full-bleed)
+- assets/icons/icon_tc_pas3_phamacuong.png -> Nội tại 3 (Phá Ma Cương)
+- assets/icons/icon_tc_pas4_bachho.png     -> Nội tại 4 (Bạch Hổ Sát)
+================================================================================
+
+================================================================================
+GIAO VIỆC CHO CLAUDE CODE — GÓI GỘP CHỐT HOÀN THIỆN 100% VFX THIÊN CƯƠNG (CARBON)
+Cache-bust bắt buộc: ?v=3011tcfull
+QUY TẮC: DÙNG 100% 16 SPRITE CARBON 32-BIT RGBA TRONG GÓI — KHÔNG VẼ VÒNG/TIA LỬA THÔ BẰNG CANVAS!
+================================================================================
+
+1. CHÉP ĐỦ 16 VFX CARBON VÀO `game/assets/vfx/` (?v=3011tcfull) & XÓA FILE CŨ
+- Đòn thường ABC:
+  * vfx_tc_basic_ab_arc.png        -> Đòn A (vẽ thường) & Đòn B (lật dọc scaleY(-1)) — cỡ gọn 75%
+  * vfx_tc_basic_c_kickclaw.png    -> Đòn C (đá xoáy cào hổ) — ĐẶT ĐÚNG TÂM CHÂN NHÂN VẬT!
+- Skill Q (Chưởng Bàn Tay):
+  * vfx_tc_q_palm_wave.png         -> Đạn Chưởng Bàn Tay Cổ Đồng bay ngang (thay đạn cũ!)
+  * vfx_tc_q_burst.png             -> Sóng đẩy khí ngay trước tay lúc phóng + nổ gọn khi trúng
+- Skill F (Toái Địa Thiên Cước):
+  * vfx_tc_f_crater.png            -> Hố đất nứt phát sáng chu sa dưới chân
+  * vfx_tc_f_shockwave.png         -> Vòng sóng chấn động Carbon bung nhanh 360° (bỏ hẳn vòng vẽ tay Canvas & xóa vfx_tc_f_axekick.png!)
+- Skill C (Toàn Phong Bạch Hổ Cước):
+  * vfx_tc_c_whirlwind_sheet.png   -> Sprite sheet 4 frame (1280x320, 4x 320x320 @ 16 FPS — xóa vfx_tc_c_whirlwind.png tĩnh cũ!)
+- Đại Chiêu X (Quỷ Môn Trấn Ngục Ấn — 4 Pha):
+  * vfx_tc_x_seal_ring.png         -> Pha 1: Vòng Bắc Đẩu Thất Tinh Cổ Đồng (tối nền 22%)
+  * vfx_tc_x_descent_wake.png      -> Pha 2: Luồng khí áp lửa gió kéo theo sau bàn tay rơi
+  * vfx_tc_x_giant_palm.png        -> Pha 2-3: Bàn Tay Cổ Đồng 3D xích đứt (bản ChatGPT đã tách nền sạch 329x460)
+  * vfx_tc_x_impact_shockwave.png  -> Pha 3 & 4: Vòng sóng xung kích bụi lửa 360° + dư chấn đợt 2
+  * vfx_tc_x_pillar_burst.png      -> Pha 3: Cột trụ lửa chu sa & tia sét xung thiên
+- 4 Nội tại (P1–P4):
+  * vfx_passive_chu_sa_mark.png    -> P1 Chu Sa Ấn: Dấu ấn lơ lửng trên đầu quái (71x72, vẽ 36-44px)
+  * vfx_tc_pas2_thattinh_burst.png -> P2 Thất Tinh: Chớp chòm sao Bắc Đẩu 7 sao khi kích hoạt
+  * vfx_tc_pas3_phama_break.png    -> P3 Phá Ma Cương: Hiệu ứng vỡ xiềng xích sắt & giáp khi kích hoạt
+  * vfx_tc_pas4_bachho_claws.png   -> P4 Bạch Hổ Sát: 3 vết cào hổ chu sa-hổ phách chém chéo lên quái khi kích hoạt
+
+2. CHI TIẾT CODE & TIMING TRONG game/index.html
+- [ABC]: Vẽ `vfx_tc_basic_ab_arc.png` gọn ôm sát tay (~75% cỡ cũ, đòn B lật dọc `scaleY(-1)`). Đòn C gắn `vfx_tc_basic_c_kickclaw.png` ĐÚNG TÂM CHÂN NHÂN VẬT `(player.x, player.y + 4)` (KHÔNG đẩy lệch ra cọc gỗ!), cỡ ~1.15x bề ngang nhân vật.
+- [Q]: Thay đạn cũ bằng `vfx_tc_q_palm_wave.png` (xoay theo góc bay); lúc phóng bật `vfx_tc_q_burst.png` (0.45 -> 0.85 trong 0.16s) ngay trước tay và bật lại khi trúng mục tiêu.
+- [F]: Nhảy bật `offsetY: 0 -> -26px` (0.12s) -> đập xuống squash + bung đồng thời `vfx_tc_f_crater.png` và `vfx_tc_f_shockwave.png` (scale 0.4 -> 1.15 trong 0.22s, mờ dần) + rung màn hình 0.08s + choáng/đẩy lùi 0.8s. XÓA vệt cong cũ `vfx_tc_f_axekick.png`.
+- [C]: Chạy `vfx_tc_c_whirlwind_sheet.png` ở 16 FPS lấy chân nhân vật làm tâm trong 1.4s (cho phép di chuyển 75% tốc độ). Sửa xoay thân mượt bằng `spinScaleX = Math.cos(t * 16)` (kẹp biên >= 0.28) + dịch tâm siêu nhỏ `dx = cos*3, dy = sin*1.5` + 2 bóng mờ afterimage (BỎ lật gắt +1/-1 gây lag!).
+- [X]: Giữ đúng 4 pha (`0.00-0.30s` tối nền 22% + xoay `vfx_tc_x_seal_ring.png` -> `0.30-0.46s` `vfx_tc_x_giant_palm.png` rơi gia tốc `easeInCubic` kèm `vfx_tc_x_descent_wake.png` -> `0.46s` hitstop 0.09s + `vfx_tc_x_impact_shockwave.png` + `vfx_tc_x_pillar_burst.png` -> `1.05s` dư chấn đợt 2 trên hố chưởng đã lật đúng chiều 5 ngón chỉ xuống).
+- [P1–P4]: Gắn đúng 4 sprite nội tại tương ứng khi từng nội tại kích hoạt (`0.28-0.35s` scale pop + fade out).
+- [QA]: Giữ `ctx.imageSmoothingEnabled = false`, kiểm tra `pack_check.sh` <= 3.5 MB và 8 khung hình ngang chuẩn.
