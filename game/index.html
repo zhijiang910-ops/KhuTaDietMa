@@ -2760,6 +2760,9 @@ html body .vt .tr i:not(.gh){border-right:2px solid rgba(255,245,220,.85)}
 <style id="hudV2">
 /* 30/11 ẨN TẠM khung Nhiệm vụ trong trận (chủ game sẽ sửa rồi làm lại). Hiện lại: xóa dòng này */
 html body #quests{display:none!important}
+/* 30/11 số Hạ gục/Liên kích và % EXP dùng chữ pixel (TDST Pixel/Silkscreen) bị vỡ nét trên điện thoại -> đổi sang Noto Serif như phần còn lại của HUD */
+html body #killv,html body #killv *,html body #comboDigits,html body #comboDigits *,html body #combov b{font-family:"Noto Serif",serif!important;font-weight:800!important;font-variant-numeric:tabular-nums;letter-spacing:0!important}
+html body .axp em,html body #tPct,html body #coins,html body #coinv{font-family:"Noto Serif",serif!important;font-weight:800!important;font-variant-numeric:tabular-nums}
 /* 30/11 gói HUD tiến độ + avatar + rơi Linh Hồn/Đồng Tệ (?v=3011huddrops2) */
 html body #top #tbar{background:rgba(14,10,10,.55)!important;border:1px solid #5a432a!important}
 html body #top #wbar{position:relative;height:22px;margin:0 8px;border:0!important;border-radius:2px;background:none!important;box-shadow:none!important;overflow:visible}
