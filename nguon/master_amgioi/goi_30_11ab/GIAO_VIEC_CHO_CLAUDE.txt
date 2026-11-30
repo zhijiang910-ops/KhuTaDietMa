@@ -1,0 +1,19 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE CODE — BẢN VÁ CUỐI CHỐT 100% THIÊN CƯƠNG (ABC + Q + X)
+Cache-bust bắt buộc: ?v=3011tcfinal
+================================================================================
+
+1. CHÉP 2 SPRITE CARBON VÀO `game/assets/vfx/` (?v=3011tcfinal)
+- assets/vfx/vfx_tc_basic_c_tiger.png -> Đầu Hổ Cổ Đồng gầm lao tới chuẩn Carbon cho đòn đánh thường C (220px)
+- assets/vfx/vfx_tc_q_palm_wave.png   -> Đạn Chưởng Bàn Tay Cổ Đồng mới cho Skill Q (thay hẳn bàn tay đỏ cũ đang bị sót!)
+
+2. SỬA CHÍNH XÁC 4 ĐIỂM TRONG `game/index.html` (GIỮ NGUYÊN F & C ĐANG CỰC ĐẸP!)
+- [Đòn A & B]: Tăng kích thước hiển thị `vfx_tc_basic_ab_arc.png` lên `1.25x` so với bản test hiện tại để vệt đấm rõ lực hơn (đòn B lật dọc `scaleY(-1)`).
+- [Đòn C (Hit 3)]:
+  * Chuyển animation nhân vật hit 3 sang dáng **lên gối / húc quyền lao ngắn về phía trước** (`dash +10px`, hơi nghiêng người tiến tới) để khớp 100% với đầu hổ gầm lao ra.
+  * Thay vòng đá cũ bằng **`vfx_tc_basic_c_tiger.png`** phóng gọn ngay trước người (~`1.25x` chiều ngang nhân vật, tiến ngắn 24px trong `0.22s` rồi mờ dần).
+- [Skill Q — Chưởng Bàn Tay]: Thay hẳn sprite bàn tay đỏ cũ ở đạn bay ngang bằng **`vfx_tc_q_palm_wave.png`** chuẩn Carbon Cổ Đồng (xoay theo góc bắn, giữ nguyên `vfx_tc_q_burst.png` lúc phóng & trúng).
+- [Skill X — Quỷ Môn Trấn Ngục Ấn]: Giữ nguyên Bàn Tay 3D + Vòng Bắc Đẩu + Hố Chưởng đang 10/10, chỉ đẩy lớp `vfx_tc_x_pillar_burst.png` và `vfx_tc_x_impact_shockwave.png` sáng rõ hơn (`alpha 0.95`, `lighter`, vẽ ĐÈ lên lớp sau bàn tay trong `0.38s` ngay lúc chạm đất) để khoảnh khắc nổ màn hình bùng nổ hơn nữa!
+- [TÁCH HẲN KHỎI `ms_burst` CỦA MAO SƠN]:
+  * Đã kèm riêng sprite **`assets/vfx/vfx_tc_hit_burst.png`** (vụ nổ nội lực Cổ Đồng · Hổ Phách · Chu Sa chuẩn Carbon, KHÔNG có lá bùa).
+  * Tìm toàn bộ mọi chỗ trong code của phái Thiên Cương còn đang dùng `ms_burst` hoặc `vfx_ms_tal_burst` (nổ trúng đòn, nổ nội tại, nổ skill) và thay 100% sang `vfx_tc_hit_burst.png`!
