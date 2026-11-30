@@ -1,0 +1,34 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE CODE — NÂNG CẤP MAO SƠN V2 FULL VFX CARBON (7 ASSET)
+Cache-bust bắt buộc: ?v=3011msv2full
+QUY TẮC QUAN TRỌNG: DÙNG 100% SPRITE CARBON CÓ SẴN TRONG GÓI — KHÔNG TỰ VẼ TIA LỬA/CHỚP THÔ BẰNG CANVAS 2D!
+================================================================================
+
+1. CHÉP ĐỦ 7 ASSET CARBON 32-BIT RGBA VÀO REPO (?v=3011msv2full)
+- assets/icons/icon_ms_q2_blink.png        (256x256 full-bleed -> Icon nút Q khi mở cửa sổ Q2)
+- assets/vfx/vfx_ms_bagua_outer.png        (340x339 -> Vòng Bát Quái Thanh Đồng ngoài của skill C)
+- assets/vfx/vfx_ms_bagua_inner.png        (229x230 -> Ấn Thái Cực lõi trong xoay ngược chiều của skill C)
+- assets/vfx/vfx_ms_talisman_particle.png  (43x56   -> Hạt lá phù vàng-chu sa bay theo đuôi Đại Kiếm X & rìa Bát Quái C)
+- assets/vfx/vfx_ms_x_tail_stream.png      (340px   -> Luồng tia lửa vàng-chu sa & gió thanh đồng gắn sau đuôi Đại Kiếm X)
+- assets/vfx/vfx_ms_q2_blink_bolt.png      (340px   -> Vệt chớp vàng-thanh đồng nối từ chỗ cũ tới tâm kiếm khi bấm Q2)
+- assets/vfx/vfx_ms_q2_slash_ring.png      (260x260 -> Vòng chém kiếm 360° kích nổ bùa khi đáp xuống ở Q2)
+
+2. CHI TIẾT 3 NÂNG CẤP TRONG game/index.html
+
+[MỤC 1] SKILL Q — DU LONG NGỰ KIẾM PHÙ (Q2 THUẤN DI KIẾM TRẢM):
+- Kéo dài thời gian kiếm cắm xoáy tại đích từ (0.24-0.56s) lên **1.6 giây**.
+- Trong suốt 1.6s mở Q2: đổi nút Q sang `icon_ms_q2_blink.png` + viền sáng vàng phù `#F2C95C` + thanh đếm ngược 1.6s trên nút Q.
+- Khi bấm Q2:
+  * Dịch chuyển nhân vật tức thời tới tâm thanh kiếm.
+  * Vẽ **`vfx_ms_q2_blink_bolt.png`** nối từ vị trí cũ sang vị trí mới (xoay theo góc dịch chuyển, co giãn đúng khoảng cách, mờ dần trong 0.24s) — KHÔNG tự vẽ đường thẳng Canvas thô!
+  * Tại điểm đáp xuống: bật **`vfx_ms_q2_slash_ring.png`** (scale 0.55 -> 1.15, xoay nhẹ trong 0.24s) + kích nổ toàn bộ Ấn Bùa (`vfx_ms_passive_mark`) trong bán kính 115px bằng `vfx_ms_tal_burst.png`, hoàn 1.2s hồi chiêu nếu kích nổ trúng quái.
+  * Cập nhật mô tả kỹ năng Q cho khớp cửa sổ Q2 1.6 giây.
+
+[MỤC 2] SKILL C — BÁT QUÁI TỎA MA TRẬN (GIỮ CƠ CHẾ, NÂNG CẤP VFX 2 LỚP):
+- Thay vòng cũ bằng `vfx_ms_bagua_outer.png` xoay chậm thuận chiều kim đồng hồ (`+0.45 rad/s`) + `vfx_ms_bagua_inner.png` (cỡ 68% vòng ngoài) xoay ngược chiều (`-0.75 rad/s`), chớp sáng nhẹ theo tick sát thương.
+- Thỉnh thoảng thả 4-6 sprite `vfx_ms_talisman_particle.png` (scale 0.38-0.55) bay nhẹ lên từ rìa trận.
+
+[MỤC 3] TUYỆT KỸ X — ĐẠI KIẾM BAY CHẬM HƠN + ĐUÔI TIA LỬA & LÁ PHÙ CARBON:
+- Giảm tốc độ bay của `vfx_ms_colossal_sword.png` xuống còn **~58% tốc độ hiện tại** để thấy rõ uy lực Cự Kiếm xé gió.
+- Gắn trực tiếp sprite **`vfx_ms_x_tail_stream.png`** ngay phía sau chuôi/đuôi của `vfx_ms_colossal_sword.png` (cùng góc xoay, nhấp nháy scaleX nhẹ `0.92 - 1.08` để luồng lửa sống động).
+- Đồng thời cứ mỗi `0.03s` trong lúc Đại Kiếm bay, thả 1-2 sprite **`vfx_ms_talisman_particle.png`** (scale `0.5 - 0.85`, xoay tự do, bay tạt ra 2 bên ngược hướng kiếm rồi mờ dần trong `0.45s`).
