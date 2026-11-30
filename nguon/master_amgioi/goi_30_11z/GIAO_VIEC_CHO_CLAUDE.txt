@@ -1,0 +1,44 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE CODE — GÓI GỘP CHỐT HOÀN THIỆN 100% MAO SƠN (CARBON)
+Cache-bust bắt buộc: ?v=3011ms100
+QUY TẮC: DÙNG 100% 8 SPRITE CARBON 32-BIT RGBA TRONG GÓI — KHÔNG TỰ VẼ TIA LỬA/CHỚP THÔ BẰNG CANVAS!
+================================================================================
+
+1. CHÉP ĐỦ 8 ASSET CARBON 32-BIT RGBA VÀO REPO (?v=3011ms100) & XÓA ASSET CŨ
+- assets/icons/icon_ms_q2_blink.png        (256x256 full-bleed -> Icon nút Q khi đang mở cửa sổ Q2)
+- assets/vfx/vfx_ms_q2_blink_bolt.png      (340x105 -> Vệt chớp vàng-thanh đồng nối từ chỗ cũ tới tâm kiếm khi bấm Q2)
+- assets/vfx/vfx_ms_q2_slash_ring.png      (260x251 -> Vòng chém kiếm 360° kích nổ Ấn Bùa khi đáp xuống ở Q2)
+- assets/vfx/vfx_ms_bagua_outer.png        (340x339 -> Vòng Bát Quái Thanh Đồng ngoài cho C & dưới chân X)
+- assets/vfx/vfx_ms_bagua_inner.png        (229x230 -> Ấn Thái Cực lõi trong xoay ngược chiều cho C & dưới chân X)
+- assets/vfx/vfx_ms_x_portal.png           (274x360 -> Cổng Bát Quái Đứng lơ lửng góc 3/4 mới cho Đại Chiêu X)
+- assets/vfx/vfx_ms_x_tail_stream.png      (340x104 -> Luồng tia lửa vàng-chu sa & gió thanh đồng gắn sau đuôi Đại Kiếm X)
+- assets/vfx/vfx_ms_talisman_particle.png  (43x56   -> Hạt lá phù vàng-chu sa dùng cho đuôi X, rìa C, Dash F và Buff V)
+=> XÓA các sprite Cổng Bát Quái đứng cũ và vòng Bát Quái mặt đất cũ của Mao Sơn.
+
+2. CHI TIẾT 4 HẠNG MỤC CẬP NHẬT TRONG game/index.html
+
+[MỤC 1] SKILL Q — DU LONG NGỰ KIẾM PHÙ (Q2 THUẤN DI KIẾM TRẢM):
+- Kéo dài cửa sổ kiếm cắm xoáy tại đích từ (0.24-0.56s) lên **1.6 giây**.
+- Trong suốt 1.6s mở Q2: đổi ảnh nút Q trên HUD sang `icon_ms_q2_blink.png` + viền sáng nhấp nháy vàng phù (`#F2C95C`) + vòng/thanh đếm ngược 1.6s trên nút Q.
+- Khi bấm Q2:
+  * Dịch chuyển nhân vật tức thời tới tâm thanh kiếm.
+  * Vẽ `vfx_ms_q2_blink_bolt.png` nối từ vị trí cũ sang vị trí mới (xoay đúng góc, co giãn theo khoảng cách, mờ dần trong 0.24s).
+  * Tại điểm đáp xuống: bật `vfx_ms_q2_slash_ring.png` (scale 0.55 -> 1.15, xoay nhẹ trong 0.24s) + kích nổ toàn bộ Ấn Bùa (`vfx_ms_passive_mark`) trong bán kính 115px bằng `vfx_ms_tal_burst.png`, hoàn 1.2s hồi chiêu nếu kích nổ trúng quái.
+  * Cập nhật lại text mô tả kỹ năng Q cho khớp cửa sổ Q2 1.6 giây.
+
+[MỤC 2] SKILL C — BÁT QUÁI TỎA MA TRẬN (GIỮ NGUYÊN CƠ CHẾ, NÂNG CẤP VFX 2 LỚP):
+- Thay vòng cũ bằng `vfx_ms_bagua_outer.png` xoay thuận chiều kim đồng hồ (`+0.45 rad/s`) + `vfx_ms_bagua_inner.png` (cỡ ~68% vòng ngoài) xoay ngược chiều (`-0.75 rad/s`), chớp sáng nhẹ theo nhịp tick sát thương.
+- Thỉnh thoảng thả 4-6 hạt `vfx_ms_talisman_particle.png` (scale 0.38-0.55) bay nhẹ lên từ rìa trận pháp.
+
+[MỤC 3] TUYỆT KỸ X — BÁT QUÁI VẠN KIẾM QUY TÔNG (CỔNG MỚI + ĐẠI KIẾM BAY CHẬM + ĐUÔI TIA LỬA & LÁ PHÙ):
+- Thay cổng đứng cũ bằng `vfx_ms_x_portal.png` đặt sau lưng nhân vật (nếu nhân vật quay trái thì lật ngang `ctx.scale(-1, 1)` để mặt cổng luôn hướng về phía phóng kiếm), mở cổng nhanh `scale 0.2 -> 1.05 -> 1.0` trong `0.18s` và lắc nổi nhẹ (`offsetY = Math.sin(t * 6) * 3`).
+- Thay vòng Bát Quái mờ cũ dưới chân lúc phóng X bằng chính bộ 2 lớp mới (`vfx_ms_bagua_outer.png` + `vfx_ms_bagua_inner.png`) xoay ngược chiều, nén `scaleY = 0.68` theo phối cảnh mặt đất.
+- Giảm tốc độ bay của Đại Kiếm (`vfx_ms_colossal_sword.png`) xuống còn **~58% tốc độ hiện tại** để thấy rõ uy lực Cự Kiếm xé gió.
+- Gắn trực tiếp `vfx_ms_x_tail_stream.png` ngay phía sau chuôi/đuôi Đại Kiếm (cùng góc xoay, nhấp nháy scaleX nhẹ `0.92 - 1.08`), và cứ mỗi `0.03s` thả 1-2 hạt `vfx_ms_talisman_particle.png` (scale `0.5 - 0.85`, xoay tự do, bay tạt ra 2 bên rồi mờ dần trong `0.45s`).
+
+[MỤC 4] ĐÁNH BÓNG DASH F & BUFF V (0 THÊM ẢNH MỚI):
+- Dash F (Hình Nhân Thế Mạng): Khi nhân vật lướt ra khỏi hình nhân, vẽ thêm 2 bóng mờ xanh thanh đồng (`alpha 0.35 -> 0`) và rải 3-4 hạt `vfx_ms_talisman_particle.png` (scale 0.35-0.45) dọc quãng lướt.
+- Buff V: Lúc kích hoạt cho vòng hào quang nở nhanh `scale 0.45 -> 1.08 -> 1.0` trong `0.2s`, hạ nhẹ alpha vòng hào quang xuống `~0.75` (nhịp thở sin nhẹ ±0.06) để nhân vật nổi nét hơn, và thêm 3 hạt `vfx_ms_talisman_particle.png` (scale 0.35) bay xoay quỹ đạo elip quanh người suốt thời gian Buff.
+
+[MỤC 5] KIỂM TRA CHẤT LƯỢNG:
+- Giữ `ctx.imageSmoothingEnabled = false`, chạy `pack_check.sh` đảm bảo tổng VFX+Weapon Mao Sơn <= 3.5 MB, test đủ 8 khung hình ngang chuẩn.
