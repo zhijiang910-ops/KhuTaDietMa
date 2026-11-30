@@ -2743,6 +2743,15 @@ html body #hud #skills .sk:not(.emp):not(.off),html body #hud #dashBtn{box-shado
 html body #hud #skills .sk:not(.emp):not(.off):active,html body #hud #dashBtn:active{box-shadow:0 0 18px rgba(var(--sect-glow-rgb),.82)!important}
 @keyframes arcBreath{0%,100%{box-shadow:0 0 10px rgba(var(--sect-glow-rgb),.5)}50%{box-shadow:0 0 22px rgba(var(--sect-glow-rgb),.9)}}
 html body #hud #skills .sk.ult5:not(.off){filter:none;animation:arcBreath 2.2s ease-in-out infinite}
+
+/* ===== Ruột thanh HP/Mana: lọt khung, bóng kính, vệt sáng lướt (30/11) ===== */
+html body .vt .tr{left:8.5%!important;right:8.5%!important;top:20%!important;bottom:20%!important;overflow:hidden!important;border-radius:3px!important}
+html body .vr.hp .vt .tr i:not(.gh){background:linear-gradient(180deg,#FF6B5B 0%,#D4261E 48%,#7A100D 100%)!important;position:relative;overflow:hidden;box-shadow:none!important}
+html body .vr.mp .vt .tr i:not(.gh){background:linear-gradient(180deg,#74C7FF 0%,#2478D4 48%,#0E3468 100%)!important;position:relative;overflow:hidden;box-shadow:none!important}
+html body .vt .tr i:not(.gh):before{display:block!important;content:"";position:absolute;inset:0 0 52% 0;background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.06))!important;pointer-events:none}
+html body .vt .tr i:not(.gh):after{display:block!important;content:"";position:absolute;top:0;bottom:0;left:0;right:auto;height:auto;width:45%;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.42) 50%,transparent 80%)!important;transform:translateX(-120%);animation:barSheen 2.8s linear infinite;pointer-events:none;will-change:transform;filter:none!important;opacity:1!important}
+html body .vt .tr i:not(.gh){border-right:2px solid rgba(255,245,220,.85)}
+@keyframes barSheen{from{transform:translateX(-120%)}to{transform:translateX(280%)}}
 </style>
 </head>
 <body>
