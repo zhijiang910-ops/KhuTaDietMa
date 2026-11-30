@@ -2820,6 +2820,11 @@ html body #create .cxR #crSk .cxs{flex:none!important}
 html body #create .cxR #crSkH{order:2}html body #create .cxR #crSk{order:3}html body #create .cxR #crInfo{order:4}html body #create .cxR #crWInfo{order:5}html body #create .cxR #crSkD{order:6}
 html body #create .cxR #crSk .cxskr:first-child .cxs{width:var(--ic)!important;height:var(--ic)!important}
 html body #create .cxR #crSk .cxskr:not(:first-child) .cxs{width:var(--ip)!important;height:var(--ip)!important}
+/* 30/11 màn tạo nhân vật: thẻ phái canh icon cùng hàng, Võ học tiêu biểu chỉ vài kỹ năng, chữ Khởi hành to hơn */
+html body #create .cxR #crSect .cxwb{justify-content:flex-start!important}
+@media (min-height:421px){html body #create .cxR #crSect .cxwb b{min-height:2.4em;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}}
+html body #create .cxbar #crGo{font-size:calc(var(--nd)*.56)!important}
+html body #create .cxR #crSk .cxskr:not(:first-child){display:none!important}
 </style>
 </head>
 <body>
@@ -6969,7 +6974,7 @@ function renderCreate(){const SC=SECTS[cr.sect]||SECTS.maoson,open=sectOpen(cr.s
  const go=$('#crGo');go.disabled=!open;if(window.crNa)window.crNa();
  if(!open){$('#crSkH').hidden=true;$('#crSk').innerHTML='';$('#crSkD').innerHTML=`<p>Bộ chiêu của ${SC.n} đang được chuẩn bị.</p>`;return}
  $('#crSkH').hidden=false;
- const kit=W.kit,rows=[['Chủ động',kit.filter(x=>x.hotkey).sort((a,b)=>'QFCVX'.indexOf(a.hotkey)-'QFCVX'.indexOf(b.hotkey))/* 30/11 chủ game: thứ tự Q F C V X ở màn tạo nhân vật */],['Tự động',kit.filter(x=>x.kind!=='passive'&&!x.hotkey)],['Nội tại',kit.filter(x=>x.kind==='passive'&&!x.legacy)]].filter(([,arr])=>arr.length);
+ const kit=W.kit,rows=[['Chủ động',kit.filter(x=>x.hotkey&&x.hotkey!=='V').sort((a,b)=>'QFCVX'.indexOf(a.hotkey)-'QFCVX'.indexOf(b.hotkey))/* 30/11 chủ game: thứ tự Q F C V X ở màn tạo nhân vật */],['Tự động',kit.filter(x=>x.kind!=='passive'&&!x.hotkey)],['Nội tại',kit.filter(x=>x.kind==='passive'&&!x.legacy)]].filter(([,arr])=>arr.length);
  $('#crSk').innerHTML=rows.map(([lab,arr])=>`<div class="cxskr"><span${lab==='Tự động'?' class="sl"':''}>${lab}</span><div>${arr.map(x=>{const i=kit.indexOf(x);return `<button class="cxs ${x.kind}${cr.sk===i?' on':''}" data-sk="${i}" title="${x.name}">${skG(x)}</button>`}).join('')}</div></div>`).join('');
  const X=kit[cr.sk]||kit[0],KN=X.hotkey?'Chủ động · '+X.hotkey:{basic:'Đánh thường tự động',active:'Chiêu tự kích hoạt',auto:'Bị động tự kích hoạt',ult:'Tuyệt kỹ tự kích hoạt',passive:'Nội tại'}[X.kind]||'';
  $('#crSkD').innerHTML=`<b>${X.ic?skG(X).replace('class="skic"','class="skic sm"'):X.g} ${X.name}</b><small>${KN}${X.cd&&X.kind!=='basic'?' · hồi '+String(X.cd).replace('.',',')+' giây':''}${X.mp?' · '+X.mp+' nội lực':''}</small><p>${X.desc}</p>`;
