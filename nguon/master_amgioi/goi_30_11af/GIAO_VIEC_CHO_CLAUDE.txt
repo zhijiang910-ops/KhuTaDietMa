@@ -1,0 +1,29 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE CODE — HỆ THỐNG 9 HIỆU ỨNG TRẠNG THÁI CHUNG + ĐIỂM NỔ ẤN + NỘI TẠI THIÊN CƯƠNG MỚI
+Cache-bust bắt buộc: ?v=3011status9
+================================================================================
+
+1. CHÉP 9 SPRITE TRẠNG THÁI CARBON VÀO `game/assets/vfx/status/` (?v=3011status9)
+- status_stun.png           (84px  -> Choáng: xoay nhẹ trên đầu quái)
+- status_armor_break.png    (84px  -> Phá Giáp: nhún nhẹ trên đầu quái, giảm 25% giáp)
+- status_slow.png           (84px  -> Làm Chậm: trên đầu quái, giảm tốc chạy)
+- status_root.png           (180px -> Trói Chân: vòng xích khóa dưới chân quái, không di chuyển)
+- status_freeze.png         (180px -> Đóng Băng: khối băng ôm bọc thân quái)
+- status_poison.png         (84px  -> Trúng Độc: bốc lên trên đầu/thân quái, sát thương theo giây)
+- status_bleed.png          (84px  -> Chảy Máu: trên đầu/thân quái, sát thương chảy máu)
+- status_burn.png           (84px  -> Thiêu Đốt: ngọn lửa chu sa trên đầu/thân quái)
+- status_detonate_ready.png (160px -> Vòng báo hiệu ĐIỂM NỔ dưới chân quái khi mang Ấn sẵn sàng nổ!)
+
+2. CƠ CHẾ NHẬN BIẾT "ĐIỂM NỔ" (DETONATION READABILITY — DÙNG CHUNG MAO SƠN, THIÊN CƯƠNG & CÁC PHÁI CÓ ẤN)
+- Bất kỳ quái nào đang mang Ấn sẵn sàng kích nổ (ví dụ: **Ấn Bùa Mao Sơn**, **Chưởng Ấn Chu Sa Thiên Cương**):
+  * Vẽ **`status_detonate_ready.png`** xoay chậm (`+1.2 rad/s`) + nhấp nháy nhịp tim (`scale = 1 + 0.08 * Math.sin(t * 9)`) ngay DƯỚI CHÂN con quái đó (giữa bầy 20 con quái vẫn nhìn thấy ngay con nào nổ được!).
+  * Phóng nhẹ dấu ấn trên đầu quái lên `1.22x` kèm nhấp nháy nhẹ.
+  * Trên HUD: nếu trong tầm đánh có ít nhất 1 quái đang mang Ấn sẵn sàng nổ, hiện **1 chấm sáng vàng-đỏ nhấp nháy nhỏ ở góc nút skill kích nổ** (ví dụ Q2 Mao Sơn, hoặc F / C2 Thiên Cương).
+  * Khoảnh khắc kích nổ Ấn: thêm hitstop mini `0.035s` + số sát thương nổ màu vàng-cam đậm hơn chữ thường.
+
+3. CẬP NHẬT LẠI BỘ 4 NỘI TẠI THIÊN CƯƠNG MÔN CHO KHỚP 100% BỘ SKILL MỚI (game/index.html)
+- **P1 — Chưởng Ấn Chu Sa:** Đòn `Q` và đòn `C` đánh thường (húc gối đầu hổ) gắn **Chưởng Ấn Chu Sa** (`vfx_passive_chu_sa_mark.png`, bật vòng **`status_detonate_ready.png`** dưới chân!). Dùng **F (Toái Địa Thiên Cước)** hoặc **C2 (Đá Choáng)** trúng quái mang Ấn sẽ **KÍCH NỔ Ấn Chu Sa** (`vfx_tc_hit_burst.png`) gây sát thương nổ AoE + **Thiêu Đốt (`status_burn.png`)** trong `2.5s`.
+- **P2 — Thất Tinh Liên Hoàn:** Mỗi `4` đòn trúng liên tiếp (hoặc trúng đủ 2 nhịp `C1 -> C2`) kích hoạt **`vfx_tc_pas2_thattinh_burst.png`**, tăng `+18%` tốc đánh trong `3s` và hồi `8` Nội lực.
+- **P3 — Phá Ma Cương:** Các đòn Cước (**F** và **C2**) trúng mục tiêu gây **Phá Giáp (`status_armor_break.png`)** giảm `25%` giáp trong `4s`, kèm chớp **`vfx_tc_pas3_phama_break.png`**.
+- **P4 — Bạch Hổ Sát:** Đánh vào mục tiêu đang chịu **Choáng (`status_stun.png`)** hoặc **Phá Giáp (`status_armor_break.png`)** sẽ kích hoạt thêm nhát cào **`vfx_tc_pas4_bachho_claws.png`** gây thêm `+30%` sát thương.
+- Cập nhật mô tả 4 nội tại Thiên Cương trong bảng thông tin cho khớp 100%.
