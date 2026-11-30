@@ -1,0 +1,3 @@
+# GOI 2 VFX NOI TAI P3 & P4 MAO SON (?v=3011msp34)
+1. assets/vfx/vfx_ms_pas3_thien_loi.png (204x420 RGBA) — Noi tai P3 Ngu Loi Dan Phap
+2. assets/vfx/vfx_ms_pas4_gio_thanh_dong.png (260x228 RGBA) — Noi tai P4 Ngu Phong Dao The
