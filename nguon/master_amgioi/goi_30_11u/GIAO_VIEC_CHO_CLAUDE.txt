@@ -1,0 +1,3 @@
+# THAY DẤU LINH PHÙ ẤN MAO SƠN (vfx_ms_passive_mark.png / ms_mark.png) — CHUẨN CARBON (?v=3011msmark)
+- Copy `assets/vfx/vfx_ms_passive_mark.png` (và bản sao `assets/vfx/ms_mark.png`, cỡ gốc gọn 72px) vào `game/assets/vfx/` thay file cũ.
+- Vẽ rõ trên đầu mục tiêu dính Linh Phù Ấn ở kích thước ~38–44px kèm số tầng `1–3` (gắn `?v=3011msmark`, 0 PixelLab).
