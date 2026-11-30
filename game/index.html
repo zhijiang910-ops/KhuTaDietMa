@@ -4482,7 +4482,7 @@ function confirmSkillAim(clientX,clientY){
    targetMode: 'instant' (tung ngay, không khung) | 'line' (range,width) | 'cone' (range,angle rad) | 'circle_ground' (range = tầm đặt, radius).
    Khóa phái theo vũ khí (SKILL_TARGET_SECT); cauhon có near/far theo thế (P.chSt). Thêm/đổi skill chỉ sửa bảng này. */
 const SKILL_TARGET_CONFIG={
- maoson:{Q:{targetMode:'line',range:275,width:50},F:{targetMode:'instant'},C:{targetMode:'instant'},X:{targetMode:'line',range:700,width:110},V:{targetMode:'instant'}},
+ maoson:{Q:{targetMode:'line',range:275,width:50},F:{targetMode:'circle_ground',range:155,radius:140},C:{targetMode:'instant'},X:{targetMode:'line',range:700,width:110},V:{targetMode:'instant'}},
  thiencuong:{Q:{targetMode:'line',range:300,width:68},F:{targetMode:'instant'},C:{targetMode:'instant'},X:{targetMode:'circle_ground',range:360,radius:220},V:{targetMode:'instant'}},
  tramyeu:{Q:{targetMode:'cone',range:285,angle:1.0},F:{targetMode:'line',range:200,width:60},C:{targetMode:'cone',range:150,angle:2.0},X:{targetMode:'line',range:300,width:100},V:{targetMode:'instant'}},
  phasat:{Q:{targetMode:'line',range:260,width:70},F:{targetMode:'instant'},C:{targetMode:'line',range:440,width:60},X:{targetMode:'circle_ground',range:400,radius:170},V:{targetMode:'instant'}},
