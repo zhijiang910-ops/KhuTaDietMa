@@ -3555,7 +3555,7 @@ function detonateChuSa(e){const n=chuSaOf(e);if(!n||e.dead)return 0;e.chuSa=0;e.
  if(msOn()){/* 30/11 P1 Tam Thanh Linh Phù: nổ ms_burst ~95px, lan 95, +30% Công Phép/tầng, hồi 3 Nội lực/tầng (chỗ gọi kẹp 12); đếm cho P3 */if(vok('ms_burst')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'ms_burst',x:e.x,y:e.y-e.r*1.3,h:95,s0:0.5,s1:1.08,T:0.45,fo:0.25,al:1});const ex=e.x,ey=e.y,dd=qcP(30*n)*pw();for(const q of enemiesIn(ex,ey,95))hit(q,dd,H({nofx:1,noflash:1,detn:1}),ex,ey);msNL();return 3*n}
  if(cuOn()){/* 30/11 Cửu U: Nhiếp Hồn Ấn nổ +30% ATK/tầng, hồi 4 Nội lực/tầng (chỗ gọi kẹp 12), hút 2% Máu/tầng */const ex=e.x,ey=e.y;if(vok('cu_mark')&&G.fx.length<(MOBILE?60:150))fx({k:'ring',x:ex,y:ey,r0:12,r1:58,c:'#3ce0a0',T:0.3,sy:0.5,lw:2});hit(e,qcP(30*n)*pw(),H({nofx:1,noflash:1,detn:1}),ex,ey);heal(S.hp*0.02*n,true);return 4*n}
  if(n>=3)e.tanHon=G.t+4;
- if(vok('tc_hit_burst')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'tc_hit_burst',x:e.x,y:e.y-e.r*1.4,h:70+18*n,s0:0.55,s1:1.1,T:0.45,al:1});
+ if(dhOn()){if(vok('ty_f_blood_burst')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'ty_f_blood_burst',x:e.x,y:e.y-e.r*1.2,h:70+18*n,s0:0.55,s1:1.1,T:0.35,al:0.95,add:1,fo:0.2})}else if(vok('tc_hit_burst')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'tc_hit_burst',x:e.x,y:e.y-e.r*1.4,h:70+18*n,s0:0.55,s1:1.1,T:0.45,al:1});
  e.burnT=Math.max(e.burnT||0,2.5);e.burnD=Math.max(e.burnD||0,qcP(6)*pw());hit(e,qcP(35*n)*pw(),H({nofx:1,detn:1}),e.x,e.y);for(let i=0;i<2*n;i++)addCombo();if(n>=3)wardCdCut(1);return 4*n}
 function qcMpBack(v){if(v>0)P.mp=Math.min(S.mp,P.mp+Math.min(12,v))}
 
@@ -5694,7 +5694,7 @@ function hdTorch(c,t){if(!hdOn()||window.__mapLite||!G)return;const M=MAPS[curMa
 /* rim-light 1 px: canvas nhỏ tái sử dụng, tint silhouette nhân vật sang màu phái, vẽ lệch +1,-1 TRƯỚC sprite chính (gọi trong hệ tọa độ đã dịch/lật của drawHeroFrame) */
 function hdRim(c,M,fr,img){if(!hdOn())return;const col=hdCol();let R=HD2D.rim;if(!R){R=HD2D.rim=document.createElement('canvas');R.width=200;R.height=160;R.g=R.getContext('2d')}
  const key=img.src+'|'+(img.width||0)+'|'+fr[0]+','+fr[1]+'|'+col+'|'+M.w+'x'+M.h;if(HD2D.rimK!==key||HD2D.rimI!==img){HD2D.rimI=img;const g=R.g;g.clearRect(0,0,200,160);g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=false;g.drawImage(img,fr[0],fr[1],M.w,M.h,0,0,M.w,M.h);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,200,160);g.globalCompositeOperation='source-over';HD2D.rimK=key}
- const ga=c.globalAlpha;c.globalAlpha=ga*0.55;c.drawImage(R,0,0,M.w,M.h,-M.ax+1,-M.ay-1,M.w,M.h);c.globalAlpha=ga}
+ const ga=c.globalAlpha;c.globalAlpha=ga*(dhOn()&&P.dhV&&P.dhV.until>G.t?0.85:0.55);c.drawImage(R,0,0,M.w,M.h,-M.ax+1,-M.ay-1,M.w,M.h);c.globalAlpha=ga}
 /* vignette 4 góc vẽ sẵn, dựng lại khi đổi kích thước */
 function hdVignette(c){if(!hdOn())return;const k=VW+'x'+VH;if(HD2D.vgK!==k){HD2D.vgK=k;let V=HD2D.vg;if(!V)V=HD2D.vg=document.createElement('canvas');V.width=Math.max(2,Math.round(VW/2));V.height=Math.max(2,Math.round(VH/2));const g=V.getContext('2d'),w=V.width,h=V.height,gr=g.createRadialGradient(w/2,h/2,Math.min(w,h)*0.35,w/2,h/2,Math.hypot(w,h)/2);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=gr;g.fillRect(0,0,w,h)}c.drawImage(HD2D.vg,0,0,VW,VH)}
 /* 14 hạt bụi lửa cố định, trôi chậm trong khung hình, 1,5-2,5 px */
@@ -5910,7 +5910,7 @@ function render(){
  if(vign)c.drawImage(vign,0,0,VW,VH);hdVignette(c);hdDust(c,tt);pm('than bay + viền tối');
  if(G){const Mg=MAPS[curMap()];if(Mg&&Mg.am){drawAmbient(c,tt);pm('sương/khói map');if(Mg.grade){c.fillStyle=Mg.grade;c.fillRect(0,0,VW,VH)}}}
  if(G&&G._fl1>0){c.fillStyle=`rgba(255,236,190,${G._fl1})`;c.fillRect(0,0,VW,VH);G._fl1=0}if(G&&G.flash>0){c.fillStyle=`rgba(255,240,200,${G.flash*0.8})`;c.fillRect(0,0,VW,VH)}
- if(G&&G.dim&&G.dim.t>0){c.fillStyle=`rgba(0,0,0,${G.dim.a*Math.min(1,G.dim.t/0.12)*Math.min(1,(G.dim.T-G.dim.t)/0.05+0.2)})`;c.fillRect(0,0,VW,VH)}
+ if(G&&G.dim&&G.dim.t>0){c.fillStyle=`rgba(${G.dim.c||'0,0,0'},${G.dim.a*Math.min(1,G.dim.t/0.12)*Math.min(1,(G.dim.T-G.dim.t)/0.05+0.2)})`;c.fillRect(0,0,VW,VH)}
  if(G&&MAPS[curMap()]&&MAPS[curMap()].dark){c.fillStyle='rgba(6,3,10,'+MAPS[curMap()].dark+')';c.fillRect(0,0,VW,VH)}
  if(G&&G.state==='play')drawNpcArrow(c);
  if(G&&P.hp<S.hp*0.3&&G.state==='play'){c.fillStyle=`rgba(160,0,0,${0.12+0.08*Math.sin(tt*6)})`;c.fillRect(0,0,VW,VH)}
@@ -6118,7 +6118,7 @@ function dhBasic(tg,basic){
  if(step===2){P.x=clamp(P.x+Math.cos(a)*16,40,AW-40);P.y=clamp(P.y+Math.sin(a)*16,40,AH-40)}
  later(DUR*0.45,()=>{if(P._dhTok!==tok||!dhOn()||P.deadAt)return;const r=(step===2?150:118)*Ar(),dmg=qcP(pct)*pw(),o=H({kb:step===2?130:45,nofx:1,noflash:1,swordBasic:true,ty:1,tyB:step===2?1.25:0}),sp=step===2?2.6:2.1;
   const hs=enemiesIn(P.x,P.y-8,r).filter(e=>!e.dead&&(sp>6||Math.abs(angDiff(Math.atan2(e.y-P.y+8,e.x-P.x),a))<=sp/2+0.2||Math.hypot(e.x-P.x,e.y-P.y)<e.r+16));
-  arc(P.x,P.y-8,a,r,sp,dmg,o,null,step===1?-1:1);{const dr=Math.cos(a)>=0?1:-1;if(step===2){if(vok('ty_basic_c_xslash'))fx({k:'qimg',n:'ty_basic_c_xslash',x:P.x+dr*58,y:P.y-52,mx:dr*14,h:176,s0:0.85,s1:1.05,T:0.3,al:1,fo:0.15})}else if(vok('ty_basic_slash'))fx({k:'qimg',n:'ty_basic_slash',x:P.x+dr*58,y:P.y-50,mx:dr*20,h:128,s0:0.9,s1:1.05,T:0.24,al:0.95,flx:dr,sy:step===1?-1:1,fo:0.12})}
+  arc(P.x,P.y-8,a,r,sp,dmg,o,null,step===1?-1:1);{const dr=Math.cos(a)>=0?1:-1;if(step===2){if(vok('ty_basic_c_xslash'))fx({k:'qimg',n:'ty_basic_c_xslash',x:P.x+dr*58,y:P.y-52,mx:dr*14,h:176,s0:0.85,s1:1.05,T:0.3,al:1,fo:0.15})}else if(vok('ty_basic_slash')){const ca=Math.cos(a),sa=Math.sin(a),bx=P.x+ca*22,by=P.y-50+sa*11;for(const [al,ad] of [[0.95,0],[0.45,1]])fx({k:'qimg',n:'ty_basic_slash',x:bx,y:by,mx:ca*34,my:sa*17,h:115,s0:0.9,s1:1.05,T:0.24,al,flx:-dr,sy:step===1?-1:1,fo:0.12,add:ad})}}
   if(step===2){if(hs.length)G.hs2=Math.max(G.hs2||0,0.04);G.shake=Math.max(G.shake||0,3)}},'h')}
 /* Lướt Huyết Ảnh Trảm Bộ: vệt chém đỏ-ngà mờ 0,22 s (KHÔNG tàn ảnh nhân vật), làm mới Chảy Máu quái bị lướt xuyên */
 function dhDash(){const a=P.dashAng,x0=P.x,y0=P.y,ca=Math.cos(a),sa=Math.sin(a),len=190;
@@ -6136,15 +6136,15 @@ function dhQ(tg,l){const k=lv(l)*pw(),a=tg?angTo(tg):(P.facing===-1?Math.PI:0),c
 function dhF(tg,l){const k=lv(l)*pw(),a=tg?angTo(tg):(P.facing===-1?Math.PI:0);dhFace(a);swing(a,1);P.avAnim='attack3';P.av=P.avTotal=0.4;P.runSwing=false;notice('Cự Quỷ Thủ');sfx('rulai_fall',0.45,0.1);
  P.dhArm={t0:G.t,until:G.t+4.5,k,n:0,nx:G.t+0.8,sw:-9,fl:-9,dir:P.facing===-1?-1:1};G.zones=G.zones.filter(z=>z.kind!=='dhgh');addZone({kind:'dhgh',T:4.9,src:'h',follow:1});G.shake=Math.max(G.shake||0,3);fx({k:'ring',x:P.x,y:P.y,r0:16,r1:90*Ar(),c:'#D91E2A',T:0.3,sy:0.45,lw:3})}
 function dhArmStrike(){const g=P.dhArm;if(!g||P.deadAt||!dhOn())return;const R=260*Ar(),e=enemiesIn(P.x,P.y,R).filter(q=>!q.dead&&(q.bleedN|0)>=5&&q.bleedT>0)[0]||nearest(P.x,P.y,R);if(!e||e.dead)return;g.n++;const a=angTo(e),dr=Math.cos(a)>=0?1:-1;g.dir=dr;g.sw=G.t;g.fl=G.t;
+ {const ca=Math.cos(a),sa=Math.sin(a),dd=Math.min(Math.hypot(e.x-P.x,e.y-P.y),110);later(0.1,()=>{if(P.deadAt||!dhOn())return;if(vok('ty_f_great_cleave'))fx({k:'qimg',n:'ty_f_great_cleave',x:P.x+ca*dd,y:P.y-40+sa*dd*0.5,h:190,s0:1.15,s1:1.3,T:0.34,al:1,flx:dr,fo:0.2,add:1})},'h')}
  later(0.2,()=>{if(P.deadAt||!dhOn())return;const ex=e.dead?e.x:e.x,ey=e.y,Rc=130*Ar(),ready=enemiesIn(ex,ey,Rc).filter(q=>!q.dead&&(q.bleedN|0)>=5&&q.bleedT>0);
-  if(vok('ty_f_great_cleave'))fx({k:'qimg',n:'ty_f_great_cleave',x:ex,y:ey-28,h:190,s0:0.85,s1:1.08,T:0.34,al:1,flx:dr,fo:0.2});
   circ(ex,ey,Rc,qcP(150)*g.k,H({kb:40,nofx:1,noflash:1,ty:1}),null);G.shake=Math.max(G.shake||0,2);sfx('sword_hit',0.35,0.1);
   if(P.pf.ty_pas1&&ready.length){let n=0;for(const q of ready){if(q.dead||(q.bleedN|0)<5)continue;q.bleedN=0;q.bleedT=0;n++;rawDmg(q,qcP(180)*g.k);if(vok('ty_f_blood_burst')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'ty_f_blood_burst',x:q.x,y:q.y-24,h:150,s0:0.7,s1:1.08,T:0.3,al:0.95,add:1,fo:0.2})}
    if(n&&P.pf.ty_pas4)for(const s of P.kit.act)if(s.def.hotkey==='F')s.cd=Math.max(0,s.cd-1.5)}},'h')}
-function dhArmDraw(c,z){const g=P.dhArm;if(!g||P.deadAt||!vok('ty_f_cu_quy_arm'))return;const t=G.t-g.t0,al=0.9*Math.min(1,t/0.2)*Math.min(1,Math.max(0,(g.until+0.2-G.t)/0.25)),dr=g.dir||(P.facing===-1?-1:1),p=(G.t-g.sw)/0.34;let ang=0.35;if(p>=0&&p<1){ang=p<0.35?0.35+(0.96-0.35)*(p/0.35):0.96-(0.96+0.79)*((p-0.35)/0.65)}else if(p>=1&&p<1.5)ang=-0.79+(0.35+0.79)*((p-1)/0.5);
- const h=196,w=h*VFX.ty_f_cu_quy_arm.naturalWidth/VFX.ty_f_cu_quy_arm.naturalHeight,bob=Math.sin(t*4)*3;c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.translate(P.x-dr*30,P.y-92+bob);c.scale(dr,1);c.rotate(ang);
- if(G.t-g.fl<0.12){c.globalAlpha=al;c.drawImage(VFX.ty_f_cu_quy_arm,-w*0.42,-h*0.07,w,h);c.globalCompositeOperation='lighter';c.globalAlpha=0.55}else c.globalAlpha=al;
- c.drawImage(VFX.ty_f_cu_quy_arm,-w*0.42,-h*0.07,w,h);c.restore()}
+function dhArmDraw(c,z){const g=P.dhArm;if(!g||P.deadAt||!vok('ty_f_cu_quy_arm'))return;const t=G.t-g.t0,al=0.95*Math.min(1,t/0.2)*Math.min(1,Math.max(0,(g.until+0.2-G.t)/0.25)),dr=g.dir||(P.facing===-1?-1:1),im=VFX.ty_f_cu_quy_arm,p=(G.t-g.sw)/0.22;
+ let ang=Math.sin(t*2.2)*0.05,lun=0;if(p>=0&&p<1){const q=p<0.3?p/0.3:1-(p-0.3)/0.7*0;ang=p<0.3?-0.6*Math.min(1,p/0.3)*0.0-0.6:-0.6+1.3*Math.pow((p-0.3)/0.7,0.8);lun=24*Math.sin(Math.PI*Math.min(1,p));if(p<0.3)lun=24*(p/0.3)}else if(p>=1&&p<1.6){const r=(p-1)/0.6;ang=0.7*(1-r)+Math.sin(t*2.2)*0.05*r}
+ const h=105,w=h*im.naturalWidth/im.naturalHeight,bob=Math.sin(t*3.4)*3;c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.translate(P.x-dr*24+dr*lun,P.y-30+bob);c.scale(dr,1);c.rotate(ang);c.globalAlpha=al;c.drawImage(im,-w*0.55,-h*0.14,w,h);
+ if(p>=0&&p<0.8){c.globalCompositeOperation='lighter';c.globalAlpha=al*0.5;c.drawImage(im,-w*0.55,-h*0.14,w,h)}c.restore()}
 /* C Huyết Vực Nhị Trảm: lướt chém ngắn, hai vệt chéo +28°/-32° tại điểm cuối, 2 tầng Chảy Máu */
 function dhC(tg,l){const k=lv(l)*pw(),a=tg?angTo(tg):(P.facing===-1?Math.PI:0),ca=Math.cos(a),sa=Math.sin(a);dhFace(a);swing(a,1);P.avAnim='attack2';P.av=P.avTotal=0.32;P.runSwing=false;notice('Huyết Vực Nhị Trảm');sfx('suodi_cast',0.35,0.15);P.inv=Math.max(P.inv,0.25);
  const x0=P.x,y0=P.y,len=150,ex=clamp(x0+ca*len,40,AW-40),ey=clamp(y0+sa*len,40,AH-40);for(let i=1;i<=4;i++)later(i*0.025,()=>{if(P.deadAt)return;P.x=x0+(ex-x0)*i/4;P.y=y0+(ey-y0)*i/4},'h');
@@ -6153,26 +6153,28 @@ function dhC(tg,l){const k=lv(l)*pw(),a=tg?angTo(tg):(P.facing===-1?Math.PI:0),c
   for(let i=0;i<2;i++)for(const e of hs)if(!e.dead)hit(e,qcP(110)*k,H({kb:i?80:20,nofx:1,noflash:1,ty:1}),x0,y0);G.shake=Math.max(G.shake||0,3);sfx('sword_hit',0.4,0.1)},'h')}
 /* V Thị Huyết Cuồng Y: buff thuần + gỡ khống chế, miễn khống chế 0,8 giây, +15% tốc đánh, 8% hút máu trong 6 giây */
 function dhBuff(){clearCC();P.dhImm=G.t+0.8;P.dhV={t0:G.t,until:G.t+6};G.zones=G.zones.filter(z=>z.kind!=='dhaura');addZone({kind:'dhaura',T:6.1,src:'h',follow:1});notice('Thị Huyết Cuồng Y');sfx('rulai_impact',0.45,0.1);G.shake=Math.max(G.shake||0,2);
- if(vok('ty_f_blood_burst'))fx({k:'qimg',n:'ty_f_blood_burst',x:P.x,y:P.y-48,h:154,s0:0.8,s1:1.12,T:0.35,al:0.75,add:1,fo:0.2})}
-function dhAuraDraw(c){const v=P.dhV;if(!v||P.deadAt||v.until<=G.t)return;const t=G.t-v.t0,al=0.45*Math.min(1,t/0.2)*Math.min(1,Math.max(0,(v.until-G.t)/0.3));c.save();c.translate(P.x,P.y+2);c.scale(1,0.5);c.rotate(t*0.9);c.globalAlpha=al;c.lineWidth=2;c.strokeStyle='#D91E2A';c.setLineDash([16,10]);c.beginPath();c.arc(0,0,64,0,TAU);c.stroke();c.setLineDash([]);c.lineWidth=1.2;c.strokeStyle='#EFE7D6';c.beginPath();c.arc(0,0,52,0,TAU);c.stroke();c.restore()}
+ if(vok('ty_f_blood_burst'))fx({k:'qimg',n:'ty_f_blood_burst',x:P.x,y:P.y-40,h:200,s0:0.45,s1:1.05,T:0.24,al:0.9,add:1,fo:0.15})}
+function dhAuraDraw(c){const v=P.dhV;if(!v||P.deadAt||v.until<=G.t||!vok('ty_x_domain_ring'))return;const t=G.t-v.t0,al=0.72*Math.min(1,t/0.2)*Math.min(1,Math.max(0,(v.until-G.t)/0.3)),D=190;c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.globalCompositeOperation='lighter';c.globalAlpha=al;c.translate(P.x,P.y+2);c.scale(1,0.65);c.rotate(t*1.8);c.drawImage(VFX.ty_x_domain_ring,-D/2,-D/2,D,D);c.restore()}
 /* X Huyết Cốt Lao Ngục: 6 cột đá khắc rune dựng nhà tù elip 5 giây, quái thường không ra được (bật vào +24 px, +1 Chảy Máu), người trong lồng +20% sát thương, +15% bạo kích */
 function dhX(tg,l){const a0=tg?angTo(tg):(P.facing===-1?Math.PI:0),dir=Math.abs(Math.cos(a0))>0.15?(Math.cos(a0)>=0?1:-1):(P.facing||1);let cx=tg&&tg.x!=null?tg.x:P.x+dir*120,cy=tg&&tg.y!=null?tg.y:P.y;const dd=Math.hypot(cx-P.x,cy-P.y);if(dd>320){cx=P.x+(cx-P.x)*320/dd;cy=P.y+(cy-P.y)*320/dd}cx=clamp(cx,160,AW-160);cy=clamp(cy,130,AH-130);
  const RX=155,RY=Math.round(RX*0.76),DUR=5.0;dhFace(a0);notice('Huyết Cốt Lao Ngục');sfx('rulai_fall',0.55,0.1);swing(a0,1);P.avAnim='attack3';P.av=P.avTotal=0.4;P.runSwing=false;
- const Z={kind:'dhx',T:DUR+0.35,src:'h',cx,cy,RX,RY};Z.locked=enemiesIn(cx,cy,RX+40).filter(e=>!e.dead&&!e.boss&&((e.x-cx)/RX)**2+((e.y-cy)/RY)**2<1);addZone(Z);P.dhCage=G.t+DUR;P.dhCageZ=Z;G.dim={t:DUR+0.25,T:DUR+0.25,a:0.32};G.shake=Math.max(G.shake||0,4);
- if(!LOWFX)for(const s of dhxStakes(Z))for(let i=0;i<4;i++)part(s.x+rnd(-8,8),s.y,rnd(-34,34),rnd(-56,-20),rnd(0.4,0.7),rnd(5,9),'rgba(124,98,84,.62)',0)}
+ const Z={kind:'dhx',T:DUR+0.35,src:'h',cx,cy,RX,RY};Z.locked=enemiesIn(cx,cy,RX+40).filter(e=>!e.dead&&!e.boss&&((e.x-cx)/RX)**2+((e.y-cy)/RY)**2<1);addZone(Z);P.dhCage=G.t+DUR;P.dhCageZ=Z;G.dim={t:DUR+0.25,T:DUR+0.25,a:0.42,c:'6,2,4'};G.shake=Math.max(G.shake||0,5);G.hs2=Math.max(G.hs2||0,0.08);
+ if(!LOWFX){const stk=dhxStakes(Z);for(const s of stk)for(let i=0;i<4;i++)part(s.x+rnd(-8,8),s.y,rnd(-34,34),rnd(-56,-20),rnd(0.4,0.7),rnd(5,9),'rgba(124,98,84,.62)',0);for(let i=0;i<10;i++){const s=stk[i%6];part(s.x+rnd(-6,6),s.y-rnd(0,16),rnd(-14,14),-rnd(60,120),rnd(0.7,1.1),rnd(2,4),i%2?'#D91E2A':'#EFE7D6',1)}}}
 function dhxStakes(z){if(z._st)return z._st;z._st=[];for(let i=0;i<6;i++){const an=i*TAU/6+0.5236;z._st.push({x:z.cx+Math.cos(an)*z.RX,y:z.cy+Math.sin(an)*z.RY,s:Math.sin(an),i})}return z._st}
-function dhxDraw(c,z,top){const t=z.t;if(t>5.3)return;const open=Math.min(1,t/0.16),sink=t>5?Math.max(0,1-(t-5)/0.25):1,r=open*sink;if(r<=0.01)return;const st=dhxStakes(z),D=z.RX*2+30;
+function dhxDraw(c,z,top){const t=z.t;if(t>5.3)return;const open=Math.min(1,t/0.16),sink=t>5?Math.max(0,1-(t-5)/0.25):1,r=open*sink;if(r<=0.01)return;const st=dhxStakes(z),D=z.RX*2.748;
  c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
  if(!top){if(vok('ty_x_domain_ring')){c.save();c.globalAlpha=0.9*Math.min(1,t/0.25)*sink;c.translate(z.cx,z.cy);c.scale(1,0.76);c.drawImage(VFX.ty_x_domain_ring,-D/2,-D/2,D,D);c.restore()}
-  if(vok('ty_x_floating_runes')){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=0.85*Math.min(1,Math.max(0,(t-0.25)/0.3))*sink;c.translate(z.cx,z.cy);c.scale(1,0.76);c.rotate(t*0.55);c.drawImage(VFX.ty_x_floating_runes,-D/2,-D/2,D,D);c.restore()}}
+  if(vok('ty_x_floating_runes'))for(const [yy,sp,a0] of [[-26,0.65,0.9],[-54,-0.45,0.65]]){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a0*Math.min(1,Math.max(0,(t-0.25)/0.3))*sink;c.translate(z.cx,z.cy+yy);c.scale(1,0.76);c.rotate(t*sp);c.drawImage(VFX.ty_x_floating_runes,-D/2,-D/2,D,D);c.restore()}}
  c.globalCompositeOperation='lighter';c.lineWidth=1.6;
  for(let i=0;i<6;i++){const a=st[i],b=st[(i+1)%6];if(((a.s+b.s)/2<0)!==!top)continue;for(const [hh,ph] of [[96,0],[56,1.7]]){c.strokeStyle='rgba(217,30,42,'+(r*(0.34+0.3*Math.sin(t*5+ph))).toFixed(3)+')';c.beginPath();c.moveTo(a.x,a.y-hh*open);c.lineTo(b.x,b.y-hh*open);c.stroke()}}
  c.globalCompositeOperation='source-over';
- if(vok('ty_x_rune_pillar'))for(const s of st){if((s.s<0)===top)continue;const h=150,w=h*VFX.ty_x_rune_pillar.naturalWidth/VFX.ty_x_rune_pillar.naturalHeight,oy=(1-r)*28;c.save();c.globalAlpha=Math.min(1,r*2);c.drawImage(VFX.ty_x_rune_pillar,s.x-w/2,s.y+8-h+oy,w,h);c.restore()}
+ if(vok('ty_x_rune_pillar'))for(const s of st){if((s.s<0)===top)continue;const h=134,w=h*VFX.ty_x_rune_pillar.naturalWidth/VFX.ty_x_rune_pillar.naturalHeight,oy=(1-r)*28,gl=hdSpr('#D91E2A');c.save();c.globalCompositeOperation='lighter';c.globalAlpha=0.35*Math.min(1,r*2);c.drawImage(gl,s.x-60,s.y+8-30,120,60);c.restore();c.save();c.globalAlpha=Math.min(1,r*2);c.drawImage(VFX.ty_x_rune_pillar,s.x-w/2,s.y+8-h+oy,w,h);c.globalCompositeOperation='lighter';c.globalAlpha=Math.min(1,r*2)*(0.38+0.14*Math.sin(t*6));c.drawImage(VFX.ty_x_rune_pillar,s.x-w/2,s.y+8-h+oy,w,h);c.restore()}
  c.restore()}
-function dhTick(){const g=P.dhArm;if(g&&g.until>G.t&&!P.deadAt&&g.n<4&&G.t>=g.nx){g.nx=G.t+1.0;dhArmStrike()}
+function dhTick(){const v=P.dhV;if(v&&v.until>G.t&&!P.deadAt&&!LOWFX&&G.t>=(v._em||0)){v._em=G.t+0.22;for(let i=0;i<5;i++)part(P.x+rnd(-14,14),P.y-rnd(0,6),rnd(-8,8),-rnd(40,80),rnd(0.5,0.8),rnd(2,4),i%2?'#D91E2A':'#EFE7D6',1)}
+ const cz=P.dhCageZ;if(cz&&P.dhCage>G.t&&!P.deadAt&&!LOWFX&&G.t>=(cz._sp||0)){cz._sp=G.t+0.2;const st=dhxStakes(cz),q=st[(Math.random()*6)|0];part(q.x+rnd(-8,8),q.y-rnd(0,20),rnd(-10,10),-rnd(40,90),rnd(0.6,1),rnd(2,4),'#D91E2A',1)}
+const g=P.dhArm;if(g&&g.until>G.t&&!P.deadAt&&g.n<4&&G.t>=g.nx){g.nx=G.t+1.0;dhArmStrike()}
  const z=P.dhCageZ;if(z&&P.dhCage>G.t&&z.locked&&!P.deadAt)for(const e of z.locked){if(e.dead)continue;const dx=(e.x-z.cx)/z.RX,dy=(e.y-z.cy)/z.RY,d=Math.hypot(dx,dy);if(d>0.96){e.x=z.cx+dx/d*z.RX*0.96;e.y=z.cy+dy/d*z.RY*0.96;const vx=z.cx-e.x,vy=z.cy-e.y,L=Math.hypot(vx,vy)||1;e.x+=vx/L*24;e.y+=vy/L*24;e.kx=0;e.ky=0;
-   if(G.t>(e._tyB||0)){e._tyB=G.t+0.6;tyBleed(e,1);if(P.pf.ty_pas2)e.tyVuln=G.t+2;if(vok('ty_f_blood_burst')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'ty_f_blood_burst',x:e.x-vx/L*10,y:e.y-20,h:112,s0:0.8,s1:1.05,T:0.28,al:0.85,add:1,fo:0.2})}}}}
+   if(G.t>(e._tyB||0)){e._tyB=G.t+0.6;tyBleed(e,1);if(P.pf.ty_pas2)e.tyVuln=G.t+2;if(vok('ty_f_blood_burst')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'ty_f_blood_burst',x:e.x-vx/L*10,y:e.y-20,h:200,s0:0.45,s1:0.7,T:0.28,al:0.9,add:1,fo:0.2})}}}}
 document.addEventListener('click',e=>{if(window.__dhSkip&&performance.now()-window.__dhSkip<900&&e.target.closest&&e.target.closest('[data-cast]')){e.stopImmediatePropagation();e.preventDefault()}},true);
 /* 30/11 icon 4 phái còn lại (gói chủ game, nguon/master_amgioi/icon_6_phai_30-11/): gắn theo id chiêu */
 {const SI={truong:{p0:'ps_basic',p1:'ps_q',p2:'ps_f',p3:'ps_buff',p4:'ps_c',p6:'ps_x'},quat:{q0:'cu_basic',q1:'cu_q',q2:'cu_f',q6:'cu_x'},cung:{c0:'tn_basic',c1:'tn_q',c2:'tn_f',c6:'tn_x'}};
