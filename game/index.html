@@ -5602,6 +5602,11 @@ function drawProj(p){
  c.restore();
 }
 function drawOrb(o){const c=X,bob=Math.sin(G.t*5+o.x*0.05)*2;
+ /* 30/11 icon rơi: kinh nghiệm = Linh Hồn ngọc lục (drop_soul_orb), xu = đồng xu đồng (drop_coin_copper), thay hình tinh thể tím và vòng vàng cũ (chủ game: "còn icon cũ"); hp/mp giữ vì chưa có hình mới */
+ if(o.k==='xp'||o.k==='coin'){const im=imgFor(o.k==='xp'?'drop_soul_orb':'drop_coin_copper');if(im.complete&&im.naturalWidth){const t=G.t+o.x*0.013;c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.fillStyle='rgba(0,0,0,.28)';ell(o.x,o.y,7,2.4);
+  if(o.k==='xp'){const by=o.y-14+Math.sin(t*4.5)*3;if(!LOWFX){c.globalCompositeOperation='lighter';c.globalAlpha=.35;const g=hdSpr('#78E2C2');c.drawImage(g,o.x-20,by-20,40,40);c.globalCompositeOperation='source-over';c.globalAlpha=1}c.drawImage(im,o.x-13,by-13,26,26)}
+  else{const by=o.y-11+Math.sin(t*4)*1.5,sx=0.72+0.28*Math.abs(Math.cos(t*5));c.translate(o.x,by);c.scale(sx,1);c.drawImage(im,-11,-11,22,22)}
+  c.restore();return}}
  if(o.k==='mat'){const x=o.x,y=o.y-8+bob;c.save();c.globalCompositeOperation='lighter';c.fillStyle='rgba(120,230,110,.35)';circle(x,y,11);c.restore();c.fillStyle='#1a0e06';c.fillRect(x-5,y-7,10,14);c.fillStyle='#7ee06a';c.fillRect(x-4,y-6,8,6);c.fillStyle='#c8a060';c.fillRect(x-1,y,2,6);c.fillStyle='#e8ffd0';c.fillRect(x-3,y-5,2,2);return}
  if(o.k==='dan'){const D=DAN[o.it],x=o.x,y=o.y-8+bob;c.save();c.globalCompositeOperation='lighter';c.fillStyle=D.c+'55';circle(x,y,9);c.restore();c.fillStyle='#1a0e06';circle(x,y,6.5);c.fillStyle=D.c;circle(x,y,5.2);c.fillStyle='rgba(255,255,255,.8)';c.fillRect(x-2.5,y-3,2,2);return}
  if(o.k==='xp'){const x=o.x,y=o.y-2+bob*0.6;c.save();c.translate(x,y);c.scale(1.1,1.1);
