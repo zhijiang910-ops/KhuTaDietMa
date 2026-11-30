@@ -1,0 +1,50 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE CODE — NÂNG CẤP HỆ THỐNG KHUNG TARGET CARBON (DÙNG CHUNG 7 PHÁI)
+Cache-bust bắt buộc: ?v=3011target
+================================================================================
+
+1. CHÉP 4 SPRITE 32-BIT RGBA VÀO REPO
+Chép vào `game/assets/ui/target/` (thêm `?v=3011target` khi load):
+- assets/ui/target/ui_target_line.png   -> Ngắm đường thẳng (hướng mặc định sang PHẢI)
+- assets/ui/target/ui_target_circle.png -> Ngắm vòng tròn mặt đất AoE (xoay chậm được)
+- assets/ui/target/ui_target_cone.png   -> Ngắm hình quạt (đỉnh trái, mở sang PHẢI)
+- assets/ui/target/ui_target_lock.png   -> Dấu khóa mục tiêu dưới chân/trên người quái
+
+2. BỎ HOÀN TOÀN KHUNG NÉT ĐỨT CŨ — VẼ BẰNG 4 SPRITE CARBON + TỰ ĐỔI MÀU THEO PHÁI
+Tạo 1 hàm cache tint offscreen (`getTintedTargetSprite(sprite, hexColor)`) dùng `globalCompositeOperation = 'source-atop'` nhẹ (hoặc `multiply` / `lighter` alpha 0.45) để giữ nguyên độ sáng lõi ngà-vàng mà nhuộm ánh viền đúng bảng màu từng phái:
+- maoson:     #488E7F (Thanh Đồng) / #F2C95C (Vàng Phù)
+- thiencuong: #FFB347 (Cam Hổ Phách) / #B88340 (Cổ Đồng)
+- tramyeu:    #D91E2A (Đỏ Huyết)
+- phasat:     #E8EEF5 (Bạch Kim Trắng Bạc)
+- cuuu:       #3CE0A0 (Xanh Lá Ngọc)
+- truynguyet: #3FA9FF (Xanh Dương Ánh Trăng)
+- cauhon:     #A855F7 (Tím Điện)
+
+Cách đặt điểm neo (anchor) & chuyển động:
+- `line` (`ui_target_line.png`): đặt gốc tại nhân vật, xoay theo `aimAngle`, vẽ `drawImage(img, 0, -drawH/2, drawW, drawH)` với `drawW = skill.range`, `drawH = Math.max(skill.width * 1.25, 52)`.
+- `circle_ground` (`ui_target_circle.png`): vẽ tại `(targetX, targetY)` với cỡ `skill.radius * 2.15`, xoay chậm `rotation += 0.65 * dt` + nhịp thở scale nhẹ `1 + 0.03 * Math.sin(t * 5)`.
+- `cone` (`ui_target_cone.png`): đặt gốc trái (đỉnh quạt) tại nhân vật, xoay theo `aimAngle`, vẽ `drawImage(img, 0, -drawH/2, skill.range, drawH)` với `drawH = 2 * skill.range * Math.tan(skill.angle / 2)`.
+- `lock` (`ui_target_lock.png`): vẽ dưới chân quái đang bị ngắm/auto-aim, nhịp co giãn nhẹ `scale = 1 + 0.08 * Math.sin(t * 7)`.
+
+3. TẠO BẢNG CẤU HÌNH TẬP TRUNG `SKILL_TARGET_CONFIG` CHO ĐỦ 7 PHÁI (ĐỂ KHÔNG BAO GIỜ NHẦM SKILL NÀO CẦN TARGET)
+Khai báo 1 object duy nhất `SKILL_TARGET_CONFIG` trong `game/index.html` (và ghi tóm tắt quy tắc này vào `CLAUDE.md` của repo):
+- `maoson`:
+  * Q: `line`, F: `instant` (lướt để lại hình nhân), C: `instant` (Linh Kiếm Hộ Pháp), X: `line` (Vạn Kiếm Quy Tông), V: `instant`
+- `thiencuong`:
+  * Q: `line` (Chưởng Bàn Tay), F: `instant` (Toái Địa Thiên Cước), C: `instant` (Toàn Phong Bạch Hổ Cước), X: `circle_ground` (Quỷ Môn Trấn Ngục Ấn), V: `instant`
+- `tramyeu` (alias `doanhon`):
+  * Q: `cone` (Chém Trọng Đao), F: `line` (Lướt Chém), C: `cone` (Quét Đao Rộng), X: `line` (Trảm Yêu Đại Đao), V: `instant`
+- `phasat` (alias `phucma`):
+  * Q: `line` (Thương Rồng Đâm), F: `instant` (Khiên Phản Đòn), C: `line` (Nứt Đất), X: `circle_ground` (Thương Giáng Trời), V: `instant`
+- `cuuu` (alias `huyenlinh`):
+  * Q: `line` (Hồn Tiễn), F: `instant`, C: `circle_ground` (Vùng Hồn), X: `circle_ground` (Quỷ Tướng & Quỷ Kỵ), V: `instant`
+- `truynguyet` (alias `truyhon`):
+  * Q: `cone` (5 Mũi Tên Quạt), F: `circle_ground` (Kính Trăng), C: `instant` (Lộn Ngược Bắn), X: `line` (Đại Cung Ánh Trăng), V: `instant`
+- `cauhon`:
+  * Thế Cận Chiến: Q: `instant` (Đổi thế), F1: `cone`, C1: `instant`, X1: `cone` (Tử Thần Trảm)
+  * Thế Tầm Xa: Q: `instant` (Đổi thế), F2: `line` (Phóng Xích Kéo), C2: `line`, X2: `circle_ground` (Trận Xích Câu Hồn), V: `instant`
+
+4. UX THAO TÁC NGẮM (MƯỢT CẢ MOBILE & PC):
+- Bấm nhanh (Tap): tự khóa quái gần nhất (chớp nhanh `ui_target_lock.png`) và tung chiêu luôn cho mượt tay.
+- Nhấn giữ & kéo (Hold + Drag) hoặc bấm nút ngắm: hiện đúng sprite khung target (`line` / `cone` / `circle_ground`) xoay mượt theo ngón tay/chuột, thả tay ra là phóng chiêu; giữ nguyên nút "Hủy ngắm".
+- Sau khi làm xong, in ra bảng tóm tắt `SKILL_TARGET_CONFIG` và test hiển thị trên đủ 8 khung hình ngang chuẩn.

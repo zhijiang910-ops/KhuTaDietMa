@@ -4426,7 +4426,7 @@ const HUMAN_SKILL_KEYS={KeyQ:'a0',KeyF:'a1',KeyC:'a3',KeyX:'u'};
 function canRequestHumanSkill(){
  return G?.state==='play'&&!G.paused&&!G.inspect&&!G.clearing&&P.form==='human'&&P.transT<=0&&(arguments[0]||!stOn('choang'))&&!tutControl();
 }
-function requestHumanSkill(key){
+function requestHumanSkill(key,aimT){
  if(key[0]==='g'){requestGodSkill(key);return}
  const sk=hudSkill(key);
  if(sk&&sk.def.id==='k1'&&msOn()&&canRequestHumanSkill()&&msQTp())return;
@@ -4441,7 +4441,7 @@ function requestHumanSkill(key){
  if(P.mp<(sk.def.mp||0)){notice(sk.def.name,'Không đủ Nội lực.');return}
  cancelSkillAim();
  if(sk.def.cc){applyHumanSkill(sk,{x:P.x,y:P.y});return}
- if(sk.def.ground){
+ if(sk.def.ground&&!aimT&&!skillTargetCfg(key)){
   P.manualQueue=null;
   const dir=P.moving?P.moveAng:P.facing===-1?Math.PI:0;
   const lane=sk.def.aim==='lane',near=lane?nearest(P.x,P.y,sk.def.range):null;
@@ -4450,11 +4450,11 @@ function requestHumanSkill(key){
   $('#aimHelp span').textContent=lane?'Chạm hoặc nhấp để chọn hướng phóng Vạn Kiếm.':'Chạm hoặc nhấp vào vị trí muốn thả Vạn Kiếm.';
   $('#aimHelp').hidden=false;
  }else{
-  queueHumanSkill(key,null);
+  queueHumanSkill(key,aimT||null);
  }
 }
 function cancelSkillAim(){
- if(P)P.skillAim=null;
+ if(P){P.skillAim=null;P.sAim=null}AIMH.key=null;
  $('#aimHelp').hidden=true;
 }
 function limitSkillAim(aim){
@@ -4478,25 +4478,79 @@ function confirmSkillAim(clientX,clientY){
  queueHumanSkill(aim.key,{x:aim.x,y:aim.y});
  cancelSkillAim();
 }
+/* ===== 30/11 SKILL TARGET INDICATOR (gói goi_30_11x, cache ?v=3011target) =====
+   targetMode: 'instant' (tung ngay, không khung) | 'line' (range,width) | 'cone' (range,angle rad) | 'circle_ground' (range = tầm đặt, radius).
+   Khóa phái theo vũ khí (SKILL_TARGET_SECT); cauhon có near/far theo thế (P.chSt). Thêm/đổi skill chỉ sửa bảng này. */
+const SKILL_TARGET_CONFIG={
+ maoson:{Q:{targetMode:'line',range:275,width:50},F:{targetMode:'instant'},C:{targetMode:'instant'},X:{targetMode:'line',range:700,width:110},V:{targetMode:'instant'}},
+ thiencuong:{Q:{targetMode:'line',range:300,width:68},F:{targetMode:'instant'},C:{targetMode:'instant'},X:{targetMode:'circle_ground',range:360,radius:220},V:{targetMode:'instant'}},
+ tramyeu:{Q:{targetMode:'cone',range:285,angle:1.0},F:{targetMode:'line',range:200,width:60},C:{targetMode:'cone',range:150,angle:2.0},X:{targetMode:'line',range:300,width:100},V:{targetMode:'instant'}},
+ phasat:{Q:{targetMode:'line',range:260,width:70},F:{targetMode:'instant'},C:{targetMode:'line',range:440,width:60},X:{targetMode:'circle_ground',range:400,radius:170},V:{targetMode:'instant'}},
+ cuuu:{Q:{targetMode:'line',range:330,width:60},F:{targetMode:'instant'},C:{targetMode:'circle_ground',range:300,radius:140},X:{targetMode:'circle_ground',range:340,radius:260},V:{targetMode:'instant'}},
+ truynguyet:{Q:{targetMode:'cone',range:360,angle:0.79},F:{targetMode:'circle_ground',range:300,radius:120},C:{targetMode:'instant'},X:{targetMode:'line',range:1100,width:80},V:{targetMode:'instant'}},
+ cauhon:{Q:{targetMode:'instant'},
+  F:{near:{targetMode:'cone',range:130,angle:2.0},far:{targetMode:'line',range:340,width:60}},
+  C:{near:{targetMode:'instant'},far:{targetMode:'line',range:340,width:50}},
+  X:{near:{targetMode:'cone',range:160,angle:1.6},far:{targetMode:'circle_ground',range:340,radius:180}},V:{targetMode:'instant'}}
+};
+SKILL_TARGET_CONFIG.doanhon=SKILL_TARGET_CONFIG.tramyeu;SKILL_TARGET_CONFIG.phucma=SKILL_TARGET_CONFIG.phasat;SKILL_TARGET_CONFIG.huyenlinh=SKILL_TARGET_CONFIG.cuuu;SKILL_TARGET_CONFIG.truyhon=SKILL_TARGET_CONFIG.truynguyet;
+const SKILL_TARGET_SECT={kiem:'maoson',quyen:'thiencuong',dao:'tramyeu',truong:'phasat',quat:'cuuu',cung:'truynguyet',liem:'cauhon'};
+const TARGET_COL={maoson:'#488E7F',thiencuong:'#FFB347',tramyeu:'#D91E2A',phasat:'#E8EEF5',cuuu:'#3CE0A0',truynguyet:'#3FA9FF',cauhon:'#A855F7'};
+function skillTargetCfg(key){const sk=hudSkill(key);if(!sk||!sk.def.hotkey||!P||!P.kit)return null;const sect=SKILL_TARGET_SECT[P.kit.w];let c=SKILL_TARGET_CONFIG[sect]&&SKILL_TARGET_CONFIG[sect][sk.def.hotkey];if(!c)return null;if(c.near)c=P.chSt?c.far:c.near;return Object.assign({sect},c)}
+const TGT={};for(const n of['line','cone','circle','lock'])lazyImg(TGT,n,new Image(),'assets/ui/target/ui_target_'+n+'.webp?v=3011target',preDecode);
+const _tgtTint=new Map();
+function getTintedTargetSprite(img,hex){const k=img.src+hex;let cv=_tgtTint.get(k);if(cv)return cv;cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;const g=cv.getContext('2d');g.drawImage(img,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=0.45;g.fillStyle=hex;g.fillRect(0,0,cv.width,cv.height);_tgtTint.set(k,cv);return cv}
+const tgtOk=n=>{const i=TGT[n];return i&&i.complete&&i.naturalWidth>0};
+const AIMH={key:null,src:null,ptr:null,code:null,t0:0,x0:0,y0:0,cx:0,cy:0,mx:0,my:0};
+/* Bấm nhanh (<0,2 s, ít kéo) = khóa quái gần nhất và tung ngay; giữ hoặc kéo = hiện khung, xoay theo ngón/chuột, thả tay là phóng. Trả true nếu đã vào chế độ giữ-ngắm. */
+function aimHoldBegin(key,src,id,x,y){
+ if(!G||!P||P.form!=='human'||!canRequestHumanSkill())return false;
+ const cfg=skillTargetCfg(key);if(!cfg||cfg.targetMode==='instant')return false;
+ const sk=hudSkill(key);if(!sk||!sk.lvl||sk.cd>0||P.mp<(sk.def.mp||0)||sk.def.hold||sk.def.cc)return false;
+ cancelSkillAim();
+ const px=x??AIMH.mx,py=y??AIMH.my;
+ Object.assign(AIMH,{key,src,ptr:src==='ptr'?id:null,code:src==='key'?id:null,t0:performance.now(),x0:px,y0:py,cx:px,cy:py});
+ P.sAim={key,cfg,ang:0,tx:P.x,ty:P.y,active:false,t0:0,lock:null};
+ TGT.line;TGT.cone;TGT.circle;TGT.lock;
+ return true}
+function aimCompute(){
+ const a=P.sAim;if(!a)return;const cfg=a.cfg,R=Math.max(cfg.range||0,cfg.radius||0);let ang,dist;
+ const autoNear=nearest(P.x,P.y,R+80);
+ const auto=()=>{if(autoNear){ang=angTo(autoNear);dist=Math.hypot(autoNear.x-P.x,autoNear.y-P.y)}else{ang=P.facing===-1?Math.PI:0;dist=cfg.range*0.6}};
+ if(AIMH.src==='ptr'){const dx=AIMH.cx-AIMH.x0,dy=AIMH.cy-AIMH.y0,L=Math.hypot(dx,dy);if(L>14){ang=Math.atan2(dy,dx);dist=clamp(L/110,0.3,1)*cfg.range}else auto()}
+ else{const[lx,ly]=toLocal(AIMH.cx,AIMH.cy),wx=(G.cam.dx??G.cam.x)+(lx-VW/2)/ZOOM,wy=(G.cam.dy??G.cam.y)+(ly-VH/2)/ZOOM;if(Math.hypot(wx-P.x,wy-P.y)>8){ang=Math.atan2(wy-P.y,wx-P.x);dist=Math.hypot(wx-P.x,wy-P.y)}else auto()}
+ if(cfg.targetMode==='circle_ground')dist=Math.min(dist,cfg.range);else dist=cfg.range;
+ a.ang=ang;a.tx=clamp(P.x+Math.cos(ang)*dist,0,AW);a.ty=clamp(P.y+Math.sin(ang)*dist,0,AH);
+ a.lock=nearest(cfg.targetMode==='circle_ground'?a.tx:P.x+Math.cos(ang)*cfg.range*0.5,cfg.targetMode==='circle_ground'?a.ty:P.y+Math.sin(ang)*cfg.range*0.5,cfg.targetMode==='circle_ground'?cfg.radius:Math.max(60,(cfg.width||cfg.range*0.5)))}
+function aimHoldEnd(){
+ const a=P&&P.sAim;if(!AIMH.key||!a)return;
+ const held=(performance.now()-AIMH.t0)/1000,L=AIMH.src==='ptr'?Math.hypot(AIMH.cx-AIMH.x0,AIMH.cy-AIMH.y0):0,tap=held<0.2&&L<14;
+ aimCompute();const key=AIMH.key,cfg=a.cfg,sk=hudSkill(key);
+ const ang=a.ang,tx=a.tx,ty=a.ty;cancelSkillAim();
+ if(tap){const n=nearest(P.x,P.y,Math.max((sk&&sk.def.range)||0,cfg.range||0,cfg.radius||0));if(n)G.lockFx={e:n,t0:G.t};requestHumanSkill(key,n||null);return}
+ P.aimAng=ang;if(Math.abs(Math.cos(ang))>0.15)P.facing=Math.cos(ang)>=0?1:-1;
+ requestHumanSkill(key,{x:tx,y:ty,r:16,hp:1,aimed:1})}
+function aimInstallListeners(){
+ addEventListener('pointermove',e=>{AIMH.mx=e.clientX;AIMH.my=e.clientY;if(AIMH.key){if(AIMH.src==='ptr'&&e.pointerId!==AIMH.ptr)return;AIMH.cx=e.clientX;AIMH.cy=e.clientY}},true);
+ document.addEventListener('pointerdown',e=>{if(AIMH.key)return;const b=e.target&&e.target.closest&&e.target.closest('[data-cast]');if(!b)return;aimHoldBegin(b.dataset.cast,'ptr',e.pointerId,e.clientX,e.clientY)},true);
+ addEventListener('pointerup',e=>{if(AIMH.key&&AIMH.src==='ptr'&&e.pointerId===AIMH.ptr){window.__aimBlk=performance.now();aimHoldEnd()}},true);
+ addEventListener('pointercancel',e=>{if(AIMH.key&&AIMH.src==='ptr'&&e.pointerId===AIMH.ptr){window.__aimBlk=performance.now();cancelSkillAim()}},true);
+ addEventListener('keyup',e=>{if(AIMH.key&&AIMH.src==='key'&&e.code===AIMH.code)aimHoldEnd()})}
+function drawTargetLock(c,e,col,t){if(!tgtOk('lock')||!e||e.dead)return;const sp=getTintedTargetSprite(TGT.lock,col),s=(e.r||18)*3.1*(1+0.08*Math.sin(t*7));c.save();c.translate(e.x,e.y+2);c.drawImage(sp,-s/2,-s/2,s,s);c.restore()}
 function drawSkillAim(c){
- if(!P.skillAim)return;
- const {x,y}=P.skillAim;
- c.save();
- if(hudSkill(P.skillAim.key)?.def.aim==='lane'){
-  const dd=Math.hypot(x-P.x,y-P.y),a=dd>24?Math.atan2(y-P.y,x-P.x):(P.facing===-1?Math.PI:0),L=560,W=70;
-  c.translate(P.x,P.y-20);c.rotate(a);
-  c.fillStyle='#ecd87a26';c.fillRect(0,-W,L,W*2);
-  c.strokeStyle='#ffe291';c.lineWidth=2;c.setLineDash([10,7]);c.strokeRect(0,-W,L,W*2);c.setLineDash([]);
-  c.lineWidth=3;c.beginPath();c.moveTo(0,0);c.lineTo(L-22,0);c.stroke();
-  c.fillStyle='#ffe291';c.beginPath();c.moveTo(L,0);c.lineTo(L-26,-12);c.lineTo(L-26,12);c.closePath();c.fill();
-  c.restore();return}
- c.strokeStyle='#f2cc79aa';c.lineWidth=2;c.setLineDash([9,6]);
- c.beginPath();c.arc(P.x,P.y,VAN_KIEM.range,0,TAU);c.stroke();
- c.setLineDash([]);
- c.fillStyle='#ecd87a30';c.strokeStyle='#ffe291';c.lineWidth=3;
- c.beginPath();c.arc(x,y,VAN_KIEM.radius*Ar(),0,TAU);c.fill();c.stroke();
- c.beginPath();c.moveTo(x-9,y);c.lineTo(x+9,y);c.moveTo(x,y-9);c.lineTo(x,y+9);c.stroke();
+ if(G.lockFx&&G.t-G.lockFx.t0<0.5){const col=TARGET_COL[SKILL_TARGET_SECT[P.kit&&P.kit.w]]||'#ffd27a';c.save();c.globalAlpha=Math.min(1,(0.5-(G.t-G.lockFx.t0))*3);drawTargetLock(c,G.lockFx.e,col,G.t);c.restore()}
+ const a=P.sAim;if(!a)return;
+ if(!canRequestHumanSkill()){cancelSkillAim();return}
+ aimCompute();
+ if(!a.active){const L=AIMH.src==='ptr'?Math.hypot(AIMH.cx-AIMH.x0,AIMH.cy-AIMH.y0):0;if((performance.now()-AIMH.t0)/1000>0.18||L>14){a.active=true;a.t0=G.t;$('#aimHelp span').textContent='Kéo để xoay khung ngắm, thả tay để phóng chiêu.';$('#aimHelp').hidden=false}}
+ if(!a.active)return;
+ const cfg=a.cfg,col=TARGET_COL[cfg.sect]||'#ffd27a',t=G.t,al=Math.min(1,(t-a.t0)/0.12)*0.95;
+ c.save();c.globalAlpha=al;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+ if(cfg.targetMode==='line'&&tgtOk('line')){const sp=getTintedTargetSprite(TGT.line,col),W=cfg.range,Hh=Math.max(cfg.width*1.25,52);c.translate(P.x,P.y-20);c.rotate(a.ang);c.drawImage(sp,0,-Hh/2,W,Hh)}
+ else if(cfg.targetMode==='cone'&&tgtOk('cone')){const sp=getTintedTargetSprite(TGT.cone,col),Hh=2*cfg.range*Math.tan(Math.min(cfg.angle,2.9)/2);c.translate(P.x,P.y-20);c.rotate(a.ang);c.drawImage(sp,0,-Hh/2,cfg.range,Hh)}
+ else if(cfg.targetMode==='circle_ground'&&tgtOk('circle')){const sp=getTintedTargetSprite(TGT.circle,col),s=cfg.radius*2.15*(1+0.03*Math.sin(t*5));c.translate(a.tx,a.ty);c.rotate(0.65*t);c.drawImage(sp,-s/2,-s/2,s,s)}
  c.restore();
+ if(a.lock){c.save();c.globalAlpha=al;drawTargetLock(c,a.lock,col,t);c.restore()}
 }
 function queueHumanSkill(key,target){
  P.manualQueue={key,target,until:G.t+0.28};
@@ -5991,7 +6045,7 @@ function openSkillInspect(key,trigger){
 }
 $('#hud').addEventListener('click',e=>{
  const cast=e.target.closest('[data-cast]');
- if(cast){requestHumanSkill(cast.dataset.cast);return}
+ if(cast){if(performance.now()-(window.__aimBlk||0)<250)return;requestHumanSkill(cast.dataset.cast);return}
  const trigger=e.target.closest('[data-info]');
  if(trigger)openSkillInspect(trigger.dataset.info,trigger);
 });
@@ -7609,9 +7663,9 @@ function paintMapPack(cn,g,W,H_,MP,bare){g.save();g.fillStyle=MP.edge;g.fillRect
 addEventListener('keydown',e=>{
  if(rotationBlocked())return;
  if(G?.state==='play'&&!G.paused){
-  if(e.code==='Escape'&&P.skillAim){cancelSkillAim();e.preventDefault();return}
+  if(e.code==='Escape'&&(P.skillAim||P.sAim)){cancelSkillAim();e.preventDefault();return}
   let slot=HUMAN_SKILL_KEYS[e.code];if(e.code==='KeyV'&&P&&P.kit){const vi=P.kit.act.findIndex(s=>s.def.low);if(vi>=0)slot='a'+vi}if(e.code==='KeyC'&&P&&P.kit){const ci=P.kit.act.findIndex(s=>s.def.hotkey==='C');if(ci>=0)slot='a'+ci}
-  if(slot&&P.form==='human'){if(!e.repeat)requestHumanSkill(slot);e.preventDefault();return}
+  if(slot&&P.form==='human'){if(!e.repeat){if(!aimHoldBegin(slot,'key',e.code))requestHumanSkill(slot)}e.preventDefault();return}
   {const gk={KeyQ:'g0',KeyF:'g1',KeyX:'g2',KeyR:'gu'}[e.code];if(gk&&P.form==='god'){if(!e.repeat)requestGodSkill(gk);e.preventDefault();return}}
  }
  keys[e.code]=true;if(e.code==='Space'){dash();e.preventDefault()}if(e.code==='KeyR'||e.code==='KeyE')tryTransform();if(e.code==='KeyM'){MUTE=!MUTE;try{localStorage.setItem('tdst_mute',MUTE?'1':'0')}catch(_){}setSnd();if(G)notice(MUTE?'Tắt âm thanh':'Bật âm thanh','Phím M')}if(e.code==='Escape'||e.code==='KeyP')togglePause();/* phím 1/2 bình máu/nội lực đã bỏ 29/11 */});
@@ -7638,7 +7692,7 @@ function updateRotation(){
 if(portraitViewport.addEventListener)portraitViewport.addEventListener('change',updateRotation);
 else portraitViewport.addListener(updateRotation);
 updateRotation();window.__rotReady=true;
-$('#aimCancel').addEventListener('click',cancelSkillAim);
+$('#aimCancel').addEventListener('click',cancelSkillAim);aimInstallListeners();
 cv.addEventListener('pointerdown',e=>{
  if(G?.state==='play'&&!G.paused&&P.skillAim&&!tutControl()){if(e.button===0){e.preventDefault();confirmSkillAim(e.clientX,e.clientY)}return}
  if(!G||G.state!=='play'||e.pointerType==='mouse')return;if(joy.on)return;
