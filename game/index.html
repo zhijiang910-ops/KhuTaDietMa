@@ -2782,6 +2782,45 @@ html body #killbox{overflow:visible}
 html body #hud .sk .info,html body #hud .sk .i,html body #hud .sk>i{top:-2px;right:-2px}
 @media (min-width:900px){html body #godBtn{bottom:30px!important}html body #godTxt{bottom:-12px!important}}
 </style>
+<style id="hudFix3">
+/* 30/11 sửa 3 lỗi iPhone 956×440: (1) HUD trái trên, (2) thanh HP/Mana, (3) hàng võ học màn chọn phái */
+html body #hud #coins::before{position:static!important;top:auto!important;left:auto!important;transform:none!important;margin:0!important;width:22px!important;height:22px!important;flex:none!important;box-shadow:none!important;background:url(assets/drops/drop_coin_copper.png?v=3011huddrops2) center/contain no-repeat!important}
+html body #hud #coins #coinv{font:800 14px/1 "Be Vietnam Pro",sans-serif!important;color:#F5E3BD!important;min-width:18px;text-align:left}
+html body #hud #coins{padding:3px 16px 3px 8px!important}
+html body #hud #coins{left:max(12px,env(safe-area-inset-left))!important;top:calc(max(10px,env(safe-area-inset-top)) + 2px + 65px + 14px)!important;display:inline-flex!important;align-items:center!important;gap:10px!important;min-width:64px!important;margin:0!important;transform:none!important;z-index:6}
+@media (max-height:520px){html body #hud #coins{top:calc(max(10px,env(safe-area-inset-top)) + 2px + 57px + 14px)!important}}
+html body #hud #avaLv{right:-4px!important;bottom:-2px!important;left:auto!important;top:auto!important}
+html body #hud #vbars{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;width:min(390px,44vw)!important}
+html body #hud #vbars .vr{width:100%!important;display:flex!important;align-items:center!important}
+html body #hud #vbars .vr.hp .ve{width:28px!important;height:28px!important}
+html body #hud #vbars .vr.mp .ve{width:26px!important;height:26px!important}
+html body #hud #vbars .vr.hp .vt{height:28px!important;flex:1!important}
+html body #hud #vbars .vr.mp .vt{height:24px!important;flex:1!important}
+html body #hud #vbars .vr.hp .vt span{font:800 13px/1 "Noto Serif","Be Vietnam Pro",serif!important;text-shadow:0 1px 2px #000,0 0 3px #000,1px 0 0 #000,-1px 0 0 #000!important}
+html body #hud #vbars .vr.mp .vt span{font:700 11px/1 "Noto Serif","Be Vietnam Pro",serif!important;text-shadow:0 1px 2px #000,0 0 3px #000!important}
+@media (pointer:coarse),(max-height:520px){html body #hud #vbars{width:min(390px,44vw,calc(100vw - 366px))!important;left:calc(50vw - 25px)!important;right:auto!important;transform:translateX(-50%)!important;bottom:max(14px,env(safe-area-inset-bottom))!important}}
+/* máu thấp (<30%): khung HP phát sáng đỏ nhịp + viền màn hình đỏ nhạt (alpha tối đa .18), chỉ dùng opacity/box-shadow */
+html body #hud #vbars .vr.hp .vt::before{content:"";position:absolute;inset:2px 4px;border-radius:3px;pointer-events:none;z-index:2;opacity:0;box-shadow:0 0 0 1px rgba(255,60,40,.9),0 0 10px 2px rgba(255,40,20,.75)}
+html body #hud #vbars.low .vr.hp .vt::before{opacity:1;animation:lowHpGlow .75s ease-in-out infinite alternate}
+html body #hud #vbars.low .vr.hp .vt{animation:none!important}
+@keyframes lowHpGlow{from{opacity:.35}to{opacity:1}}
+#lowVig{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;background:radial-gradient(ellipse at center,rgba(190,20,20,0) 58%,rgba(190,20,20,.18) 100%)}
+#hud:has(#vbars.low) #lowVig{opacity:1;animation:lowVigP 1.1s ease-in-out infinite alternate}
+@keyframes lowVigP{from{opacity:.4}to{opacity:1}}
+/* màn chọn phái: hàng Chủ động 5 icon 36px một dòng, hàng Tự động + Nội tại 34px, nhãn trên icon, không cắt */
+html body #create .cxR #crSk{container-type:inline-size;flex-direction:row!important;width:100%!important;align-self:stretch!important;box-sizing:border-box;display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:3px 12px!important;--ic:min(36px,calc((100cqw - 24px)/5),8.4vh);--ip:min(34px,calc((100cqw - 30px)/5),7.9vh)}
+html body #create .cxR #crSk .cxskr{display:block!important;gap:0!important;flex:0 0 auto!important;min-width:0}
+html body #create .cxR #crSk .cxskr:first-child{flex:0 0 100%!important}
+html body #create .cxR #crSk .cxskr>span{display:block!important;width:0!important;overflow:visible!important;white-space:nowrap!important;font:700 10px/12px "Be Vietnam Pro",sans-serif!important;margin:0 0 2px!important;color:#a8987a}
+html body #create .cxR #crSk .cxskr>div{display:flex!important;flex-wrap:nowrap!important;gap:6px!important}
+html body #create .cxR #crSk .cxs{flex:none!important}
+@media (max-height:520px){html body #create .cxR .cxRb.cxRb{gap:4px!important}html body #create .cxR #crSk{gap:3px 12px!important}}
+@media (max-height:420px){html body #create .cxR #crSect{grid-template-columns:repeat(4,1fr)!important}}
+@media (max-height:300px){html body #create .cxR #crSect{gap:3px!important}html body #create .cxR #crSect .cxsb{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:3px!important;height:25px!important;min-height:0!important;padding:2px 4px!important}html body #create .cxR #crSect .cxsb .sic.big{display:none!important}html body #create .cxR #crSect .cxsb{justify-content:center!important;padding:2px 3px!important}html body #create .cxR #crSect .cxsb b{font-size:8px!important;line-height:9px!important;text-align:center!important;white-space:normal;flex:1}html body #create .cxR #crSk .cxskr>span{font-size:8px!important}html body #create .cxR #crSk .cxskr>span.sl{font-size:7px!important;letter-spacing:-.2px}}
+html body #create .cxR #crSkH{order:2}html body #create .cxR #crSk{order:3}html body #create .cxR #crInfo{order:4}html body #create .cxR #crWInfo{order:5}html body #create .cxR #crSkD{order:6}
+html body #create .cxR #crSk .cxskr:first-child .cxs{width:var(--ic)!important;height:var(--ic)!important}
+html body #create .cxR #crSk .cxskr:not(:first-child) .cxs{width:var(--ip)!important;height:var(--ip)!important}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -2790,6 +2829,7 @@ html body #hud .sk .info,html body #hud .sk .i,html body #hud .sk>i{top:-2px;rig
   <div class="ltip"><span>Chỉ dẫn</span><p id="ldgTip">Chạm giữ vòng điều khiển ở góc trái dưới để di chuyển; nhân vật tự đánh quái gần nhất.</p></div></div></div>
 
 <div id="hud" hidden>
+ <div id="lowVig" aria-hidden="true"></div>
  <div id="ava"><button id="avaBtn" tabindex="-1" aria-hidden="true"><canvas id="avaC" width="64" height="64"></canvas><b id="avaLv">1</b><em class="avtag">Thần Giáng!</em></button><div class="avn"><span id="avaName">Người phàm</span><div class="axp"><b id="lvlv">Cấp 1</b><div class="axb"><i id="xpfill"></i></div><em id="xptxt"></em></div><div class="acp" title="Lực chiến"><i class="cpi" aria-hidden="true"></i><small>Lực chiến</small><b id="cpv">0</b></div><small id="avaSt" hidden></small><div id="avaFx"></div></div></div>
  <div id="coins" class="frm"><canvas id="coinIco" width="13" height="13"></canvas><b id="coinv">0</b></div>
  <div id="top"><div id="tbar"><b id="tStage">Màn 1</b><i class="tsep"></i><span id="tWave">Đợt 1/5</span><div id="wbar"><i id="wfill"></i></div><em id="tPct">0%</em><span id="wl2" hidden></span><span id="wr2" hidden></span></div><div id="wtime"><svg viewBox="0 0 12 16" class="hgs"><path d="M1 1h10M1 15h10M2 1c0 4 4 5 4 7s-4 3-4 7M10 1c0 4-4 5-4 7s4 3 4 7" fill="none" stroke="#f5e3bd" stroke-width="1.6"/><path d="M4 13h4l-2-3z" fill="#f5e3bd"/></svg><span id="wtimeT">00:20</span></div></div>
@@ -6927,8 +6967,8 @@ function renderCreate(){const SC=SECTS[cr.sect]||SECTS.maoson,open=sectOpen(cr.s
  const go=$('#crGo');go.disabled=!open;if(window.crNa)window.crNa();
  if(!open){$('#crSkH').hidden=true;$('#crSk').innerHTML='';$('#crSkD').innerHTML=`<p>Bộ chiêu của ${SC.n} đang được chuẩn bị.</p>`;return}
  $('#crSkH').hidden=false;
- const kit=W.kit,rows=[['Chủ động',kit.filter(x=>x.hotkey).sort((a,b)=>'QFCVX'.indexOf(a.hotkey)-'QFCVX'.indexOf(b.hotkey))/* 30/11 chủ game: thứ tự Q F C V X ở màn tạo nhân vật */],['Tự kích hoạt',kit.filter(x=>x.kind!=='passive'&&!x.hotkey)],['Nội tại',kit.filter(x=>x.kind==='passive'&&!x.legacy)]].filter(([,arr])=>arr.length);
- $('#crSk').innerHTML=rows.map(([lab,arr])=>`<div class="cxskr"><span>${lab}</span><div>${arr.map(x=>{const i=kit.indexOf(x);return `<button class="cxs ${x.kind}${cr.sk===i?' on':''}" data-sk="${i}" title="${x.name}">${skG(x)}</button>`}).join('')}</div></div>`).join('');
+ const kit=W.kit,rows=[['Chủ động',kit.filter(x=>x.hotkey).sort((a,b)=>'QFCVX'.indexOf(a.hotkey)-'QFCVX'.indexOf(b.hotkey))/* 30/11 chủ game: thứ tự Q F C V X ở màn tạo nhân vật */],['Tự động',kit.filter(x=>x.kind!=='passive'&&!x.hotkey)],['Nội tại',kit.filter(x=>x.kind==='passive'&&!x.legacy)]].filter(([,arr])=>arr.length);
+ $('#crSk').innerHTML=rows.map(([lab,arr])=>`<div class="cxskr"><span${lab==='Tự động'?' class="sl"':''}>${lab}</span><div>${arr.map(x=>{const i=kit.indexOf(x);return `<button class="cxs ${x.kind}${cr.sk===i?' on':''}" data-sk="${i}" title="${x.name}">${skG(x)}</button>`}).join('')}</div></div>`).join('');
  const X=kit[cr.sk]||kit[0],KN=X.hotkey?'Chủ động · '+X.hotkey:{basic:'Đánh thường tự động',active:'Chiêu tự kích hoạt',auto:'Bị động tự kích hoạt',ult:'Tuyệt kỹ tự kích hoạt',passive:'Nội tại'}[X.kind]||'';
  $('#crSkD').innerHTML=`<b>${X.ic?skG(X).replace('class="skic"','class="skic sm"'):X.g} ${X.name}</b><small>${KN}${X.cd&&X.kind!=='basic'?' · hồi '+String(X.cd).replace('.',',')+' giây':''}${X.mp?' · '+X.mp+' nội lực':''}</small><p>${X.desc}</p>`;
  $('#crSkD').scrollTop=0;}
