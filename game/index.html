@@ -3399,15 +3399,20 @@ const skG=d=>d&&d.ic?`<img class="skic" src="${QC_IC(d.ic)}" alt="" draggable="f
 function eTopY(e){if(e.ai==='dummy'&&DUMMY.naturalWidth)return e.y-DUMMY.height*1.4+4;const m=ESPR[e.type],h=m&&CH[m[0]];if(h&&h.ok)return e.y-h.meta.ay*espScale(m)-(h.meta.proc==='hover'?12:0);return e.y-Math.max(60,e.r*3)}
 function qcFireDraw(c,z){/* lửa cháy trên mặt trận F: 1 cụm giữa + 5 cụm quanh, lệch pha khung, hiện 0,2 s, tắt dần 0,5 s cuối */if(!vok('wk_aura_fire'))return;const A=AURAF,im=VFX.wk_aura_fire;if(!z.p){z.p=[{dx:0,dy:4,s:1.35,ph:0}];for(let i=0;i<5;i++){const an=i*TAU/5+rnd(-0.3,0.3),rr=z.R*rnd(0.5,0.68);z.p.push({dx:Math.cos(an)*rr,dy:Math.sin(an)*rr*0.45,s:rnd(0.85,1.05),ph:(Math.random()*A.n)|0})}z.p.sort((a,b)=>a.dy-b.dy)}
  const t=z.t,al=Math.min(1,t/0.2)*Math.min(1,Math.max(0,(z.T-t)/0.5));if(al<=0)return;c.save();c.imageSmoothingEnabled=false;c.globalAlpha=0.88*al;for(const q of z.p){const i=(Math.floor(t*A.fps)+q.ph)%A.n;c.drawImage(im,(i%A.c)*A.w,Math.floor(i/A.c)*A.h,A.w,A.h,Math.round(z.x+q.dx-A.ax*q.s),Math.round(z.y+q.dy-A.ay*q.s),A.w*q.s,A.h*q.s)}c.restore()}
+/* 30/11 Thiên Cương: P2 Thất Tinh Liên Hoàn (4 đòn trúng: +18% tốc đánh 3 s, +8 NL), P3 Phá Ma Cương (F và C trúng: Phá Giáp 25% 4 s), P4 Bạch Hổ Sát (đánh mục tiêu Choáng/Phá Giáp: nhát cào +30%) */
+function tcPassHit(e,d,o){if(!P.kit||P.kit.w!=='quyen'||o.src!=='h'||o.tcx)return;
+ if(P.pf.tc_pas2_thattinh&&!o.detn){P.ttN=(P.ttN||0)+1;if(P.ttN>=4){P.ttN=0;P.ttSpdT=G.t+3;P.mp=Math.min(S.mp,P.mp+8);if(vok('tc_p2_burst')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'tc_p2_burst',x:P.x,y:P.y-64,h:84,s0:0.7,s1:1.1,T:0.32,fo:0.2,al:1,px:1})}}
+ if(P.pf.tc_pas3_phamacuong&&P._kick>G.t&&!(e.brkT>0)){e.brk=Math.max(e.brk||0,(e.armor||0)*0.25);e.brkT=4;if(vok('tc_p3_break')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'tc_p3_break',x:e.x,y:e.y-e.r*1.2,h:70,s0:0.6,s1:1.1,T:0.3,fo:0.2,al:1,px:1})}
+ if(P.pf.tc_pas4_bachho&&(e.stun>0||e.brkT>0)&&!(e._bhT>G.t)){e._bhT=G.t+0.35;if(vok('tc_p4_claws')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'tc_p4_claws',x:e.x,y:e.y-e.r*1.2,h:90,s0:0.7,s1:1.1,T:0.3,fo:0.2,al:1,px:1});rawDmg(e,d*0.3)}}
 function chuSaOf(e){return e&&e.chuSaT>G.t?(e.chuSa||0):0}
 function chuSaAdd(e,n){if(!e||e.dead||e.isBrk)return;e.chuSa=Math.min(3,chuSaOf(e)+n);e.chuSaT=G.t+6}
 /* kích nổ Ấn Chu Sa: +35% ATK mỗi tầng, trả về số Nội lực được hồi (4/tầng; chỗ gọi kẹp tối đa 12), +2 Liên kích mỗi tầng, đủ 3 tầng thì Tán Hồn 4 giây (nhận thêm 18% sát thương) */
-function detonateChuSa(e){const n=chuSaOf(e);if(!n||e.dead)return 0;e.chuSa=0;e.chuSaT=0;
- if(msOn()){/* 30/11 P1 Tam Thanh Linh Phù: nổ ms_burst ~95px, lan 95, +30% Công Phép/tầng, hồi 3 Nội lực/tầng (chỗ gọi kẹp 12); đếm cho P3 */if(vok('ms_burst')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'ms_burst',x:e.x,y:e.y-e.r*1.3,h:95,s0:0.5,s1:1.08,T:0.45,fo:0.25,al:1});const ex=e.x,ey=e.y,dd=qcP(30*n)*pw();for(const q of enemiesIn(ex,ey,95))hit(q,dd,H({nofx:1,noflash:1}),ex,ey);msNL();return 3*n}
- if(cuOn()){/* 30/11 Cửu U: Nhiếp Hồn Ấn nổ +30% ATK/tầng, hồi 4 Nội lực/tầng (chỗ gọi kẹp 12), hút 2% Máu/tầng */const ex=e.x,ey=e.y;if(vok('cu_mark')&&G.fx.length<(MOBILE?60:150))fx({k:'ring',x:ex,y:ey,r0:12,r1:58,c:'#3ce0a0',T:0.3,sy:0.5,lw:2});hit(e,qcP(30*n)*pw(),H({nofx:1,noflash:1}),ex,ey);heal(S.hp*0.02*n,true);return 4*n}
+function detonateChuSa(e){const n=chuSaOf(e);if(!n||e.dead)return 0;e.chuSa=0;e.chuSaT=0;G.hs2=Math.max(G.hs2||0,0.035);/* 30/11 chủ game duyệt hit-stop mini 0,035 s khi nổ ấn */
+ if(msOn()){/* 30/11 P1 Tam Thanh Linh Phù: nổ ms_burst ~95px, lan 95, +30% Công Phép/tầng, hồi 3 Nội lực/tầng (chỗ gọi kẹp 12); đếm cho P3 */if(vok('ms_burst')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'ms_burst',x:e.x,y:e.y-e.r*1.3,h:95,s0:0.5,s1:1.08,T:0.45,fo:0.25,al:1});const ex=e.x,ey=e.y,dd=qcP(30*n)*pw();for(const q of enemiesIn(ex,ey,95))hit(q,dd,H({nofx:1,noflash:1,detn:1}),ex,ey);msNL();return 3*n}
+ if(cuOn()){/* 30/11 Cửu U: Nhiếp Hồn Ấn nổ +30% ATK/tầng, hồi 4 Nội lực/tầng (chỗ gọi kẹp 12), hút 2% Máu/tầng */const ex=e.x,ey=e.y;if(vok('cu_mark')&&G.fx.length<(MOBILE?60:150))fx({k:'ring',x:ex,y:ey,r0:12,r1:58,c:'#3ce0a0',T:0.3,sy:0.5,lw:2});hit(e,qcP(30*n)*pw(),H({nofx:1,noflash:1,detn:1}),ex,ey);heal(S.hp*0.02*n,true);return 4*n}
  if(n>=3)e.tanHon=G.t+4;
  if(vok('tc_hit_burst')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'tc_hit_burst',x:e.x,y:e.y-e.r*1.4,h:70+18*n,s0:0.55,s1:1.1,T:0.45,al:1});
- hit(e,qcP(35*n)*pw()*(P.bhDetT>G.t?1.25:1),H({nofx:1}),e.x,e.y);for(let i=0;i<2*n;i++)addCombo();if(n>=3)wardCdCut(1);if(P.pf.tc_pas3_phamacuong){P.ckN=Math.min(5,(P.ckT>G.t?P.ckN||0:0)+n);P.ckT=G.t+8}return 4*n}
+ e.burnT=Math.max(e.burnT||0,2.5);e.burnD=Math.max(e.burnD||0,qcP(6)*pw());hit(e,qcP(35*n)*pw(),H({nofx:1,detn:1}),e.x,e.y);for(let i=0;i<2*n;i++)addCombo();if(n>=3)wardCdCut(1);return 4*n}
 function qcMpBack(v){if(v>0)P.mp=Math.min(S.mp,P.mp+Math.min(12,v))}
 
 /* 29/11 Mao Sơn Q/C mới (gói goi-cap-nhat-skill-q-va-c-mao-son, nguon/master_amgioi/mao_son_q_c_29-11/) */
@@ -3536,8 +3541,8 @@ function drawMsTran(c,d){/* F Bát Quái Tỏa Ma Trận: vành hố đá đứn
 function spawnGhostMist(x,y,o){o=o||{};let n=o.n||1;if(LOWFX)n=Math.ceil(n/2);for(let i=0;i<n;i++){if(G.fx.length>(MOBILE?60:150))return;const sp=o.sp||0;fx({k:'mist',x:x+rnd(-sp,sp),y:y+rnd(-sp,sp)*0.45,T:o.T||rnd(1.1,1.6),ma:Math.min(o.ma||0.45,0.6),vx:rnd(-1,1)*(o.drift||26),vy:o.vy!=null?o.vy:rnd(-14,-4),r0:rnd(-0.21,0.21),dr:rnd(-0.12,0.12),sz:(o.sz||90)*rnd(0.85,1.15),brown:o.brown})}}
 function startFist(target,basic){/* 29/11 (4) gói "nâng cấp đánh thường A-B-C" của chủ game: vũ khí < +6 lặp A (đấm trái 0,19 s) -> B (đấm phải 0,18 s); >= +6 mở C Tảo Tinh Cước (quét chân 0,34 s). Giữ animation hero_*_qy, tái dùng P.swordCut để lướt/choáng/Thần Giáng hủy đòn như Kiếm */
  const angle=angTo(target),plus6=weaponForge()>=6,L=plus6?3:2;if(P.t-(basic.lastT||-9)>1.2)basic.step=0;basic.lastT=P.t;
- const tt=P.pf.tc_pas2_thattinh&&P.ttT>G.t;if(tt){P.ttT=0;if(vok('tc_p2_burst'))fx({k:'qimg',n:'tc_p2_burst',x:P.x,y:P.y-64,h:84,s0:0.7,s1:1.1,T:0.32,fo:0.2,al:1,px:1});P.ttSpdT=G.t+2.5;const dd=Math.hypot(target.x-P.x,target.y-P.y)-(target.r||16)-30;if(dd>0){const m=Math.min(90,dd);P.x+=Math.cos(angle)*m;P.y+=Math.sin(angle)*m;spawnGhostMist(P.x,P.y-14,{n:1,sz:56,ma:0.35,T:0.5})}}/* 29/11 Thất Tinh Bộ Cương */
- const step=tt?2:(basic.step||0)%L,dir=step===1?-1:1,DUR=[0.19,0.18,0.34][step]/(P.ttSpdT>G.t?1.15:1),LG=[6,10,14][step];swing(angle,dir);P.avAlt=step===1;P.runSwing=step!==2;P.avAnim=['attack','attack2','attack3'][step];
+ const tt=false;if(tt){P.ttT=0;if(vok('tc_p2_burst'))fx({k:'qimg',n:'tc_p2_burst',x:P.x,y:P.y-64,h:84,s0:0.7,s1:1.1,T:0.32,fo:0.2,al:1,px:1});P.ttSpdT=G.t+2.5;const dd=Math.hypot(target.x-P.x,target.y-P.y)-(target.r||16)-30;if(dd>0){const m=Math.min(90,dd);P.x+=Math.cos(angle)*m;P.y+=Math.sin(angle)*m;spawnGhostMist(P.x,P.y-14,{n:1,sz:56,ma:0.35,T:0.5})}}/* 29/11 Thất Tinh Bộ Cương */
+ const step=tt?2:(basic.step||0)%L,dir=step===1?-1:1,DUR=[0.19,0.18,0.34][step]/(P.ttSpdT>G.t?1.18:1),LG=[6,10,14][step];swing(angle,dir);P.avAlt=step===1;P.runSwing=step!==2;P.avAnim=['attack','attack2','attack3'][step];
  const Aw=HERO.meta.anims[P.avAnim]||HERO.meta.anims.attack;P.av=P.avTotal=DUR;
  if(Math.abs(Math.cos(angle))>0.15)P.facing=Math.cos(angle)>=0?1:-1;
  /* bám mục tiêu (micro-lunge) 6/10/14 px nếu quái còn cách và người chơi không kéo ngược hướng */
@@ -3751,7 +3756,7 @@ const WEAPONS={
    cast(tg,l){const a=angTo(tg),dmg=this.power*lv(l)*pw(),fd=Math.cos(a)>=0?1:-1;P.avAnim='attack3';swing(a,1);P.facing=fd;P.inv=Math.max(P.inv,0.3);sfx('rulai_impact',0.5,0.1);
     /* 30/11 gói Thiên Cương QC: nảy lên -26 px trong 0,12 s rồi giáng 0,06 s (chỉ tịnh tiến, KHÔNG co giãn khung: luật 5); chạm đất 0,18 s: gót bổ tc_f_axe + hố nứt tc_f_crater (bung 0,6->1 trong 0,14 s, mờ 0,55 s), rung, choáng 0,8 s. Không còn Tinh Luân/đốt 3 s */
     for(let i=1;i<=6;i++)later(0.02*i,()=>{P._xLift=-26*i/6},'h');for(let i=1;i<=3;i++)later(0.12+0.02*i,()=>{P._xLift=-26*(1-i/3)},'h');
-    later(0.18,()=>{P._xLift=0;const cx=P.x+fd*72,cy=P.y,R=150*Ar();circ(cx,cy,R,dmg,H({stun:0.8,kb:140,cb:{n:3},nofx:1}),null);
+    later(0.18,()=>{P._xLift=0;const cx=P.x+fd*72,cy=P.y,R=150*Ar();circ(cx,cy,R,dmg,H({stun:0.8,kb:140,cb:{n:3},nofx:1}),null);{let dm=0;for(const q of enemiesIn(cx,cy,R))dm+=detonateChuSa(q);qcMpBack(dm)}
      if(vok('tc_f_crater')&&G.decals.length<40)G.decals.push({img:'tc_f_crater',px:1,x:cx,y:cy,w:300,h:308,t:0,T:0.7,g0:0.6,gT:0.14,fo:0.55});
      if(vok('tc_f_wave'))fx({k:'qimg',n:'tc_f_wave',x:cx,y:cy-4,h:300,s0:0.45,s1:1.15,T:0.20,fo:0.06,al:1,px:1,sy:0.6,gr:1});
      {const rk=[];for(let i=0;i<10;i++){const an=rnd(0,TAU),v=rnd(90,190);rk.push({x:cx+Math.cos(an)*30,y:cy+Math.sin(an)*14,vx:Math.cos(an)*v,vy:rnd(-150,-70),fl:cy+Math.sin(an)*rnd(30,70),b:0,s:rnd(4,7),r:rnd(0,TAU),vr:rnd(-9,9),n:3+(i%3)})}fx({k:'fdeb',rk,T:0.9,c:'#4A3C33',o:'#1C1512'})}
@@ -3769,10 +3774,10 @@ const WEAPONS={
   {id:'y_bell',ic:'tc_ic_bell2',hotkey:'V',low:1,cc:1,name:'Thiên Cương Tinh Chung',g:'鐘',kind:'active',cd:14,mp:15,range:0,tl:'Hộ thể · bấm được cả khi bị khống chế · tự bật khi Máu dưới 35%',desc:'Xóa sạch khống chế, chụp Đại Hồng Chung Bắc Đẩu quanh người 3 giây: Giáp Chuông 22% Máu tối đa, giảm 40% sát thương nhận, 1,2 giây đầu Bá Thể. Mỗi khi bị đánh (tối đa 3 nhịp, cách nhau 0,45 giây) chuông ngân sóng đồng bán kính 155 gây 85% ATK và khắc 1 Ấn Chu Sa; hết giờ hoặc vỡ chuông thì chấn choáng 0,6 giây.',up:'-6% hồi chiêu',
    qi(l){return ['Quanh người, 3 giây','Khiên '+hudNumber(S.hp*0.22)+' Máu · mỗi nhịp ngân '+hudNumber(qcP(85)*pw()),'Xóa khống chế, giảm 40% sát thương nhận, Bá Thể 1,2 giây, nhịp ngân khắc Ấn Chu Sa, kết thúc chấn choáng 0,6 giây. Tự bật khi Máu dưới 35% nếu đã hồi xong.']},
    cast(){tcBell()}},
-  {id:'chusa',ic:'tc_pas1',start:1,name:'Chưởng Ấn Chu Sa',g:'印',kind:'passive',desc:'Đánh thường, Lướt, Q, F khắc Ấn Chu Sa (tối đa 3 tầng, 6 giây). C và X kích nổ ấn: +35% ATK mỗi tầng, hồi 4 Nội lực mỗi tầng (tối đa 12), +2 Liên kích mỗi tầng; nổ đủ 3 tầng gây Tán Hồn 4 giây (nhận thêm 18% sát thương) và giảm ngay 1 giây hồi chiêu Thiên Cương Tinh Chung.'},
-  {id:'tc_pas2_thattinh',ic:'tc_pas2',name:'Thất Tinh Bộ Cương',g:'步',kind:'passive',desc:'Sau khi Lướt hoặc bật Tinh Chung, trong 3 giây nhát đánh thường kế tiếp lao áp sát 90 tới mục tiêu, tung thẳng cú quét C Tảo Tinh Cước (kể cả khi vũ khí chưa +6) và tăng 15% tốc đánh trong 2,5 giây.'},
-  {id:'tc_pas3_phamacuong',ic:'tc_pas3',name:'Phá Ma Cương Quyền',g:'罡',kind:'passive',desc:'Mỗi tầng Ấn Chu Sa kích nổ tích 1 tầng Cương Khí (tối đa 5, giữ 8 giây): mỗi tầng +4% xuyên giáp và giảm 3% sát thương nhận. Đủ 5 tầng, chiêu Q/F/C kế tiếp nổ Chấn Tinh Mang phá 50% giáp quái quanh người và hồi 4% Máu tối đa.'},
-  {id:'tc_pas4_bachho',ic:'tc_pas4',name:'Bạch Hổ Bất Khuất',g:'虎',kind:'passive',desc:'Có từ 3 quái hoặc một trùm trong bán kính 140: giảm 18% sát thương nhận. Khi Máu xuống dưới 30%: làm mới ngay hồi chiêu Thiên Cương Tinh Chung và tăng 25% sát thương nổ Ấn Chu Sa trong 5 giây (hồi 35 giây).'},
+  {id:'chusa',ic:'tc_pas1',start:1,name:'Chưởng Ấn Chu Sa',g:'印',kind:'passive',desc:'Q và đòn C đánh thường (húc gối hổ) khắc Ấn Chu Sa (tối đa 3 tầng, 6 giây), quái mang ấn hiện vòng báo nổ dưới chân. F, C và X kích nổ ấn: +35% ATK mỗi tầng, hồi 4 Nội lực mỗi tầng (tối đa 12), +2 Liên kích mỗi tầng, Thiêu Đốt 2,5 giây; nổ đủ 3 tầng gây Tán Hồn 4 giây (nhận thêm 18% sát thương) và giảm 1 giây hồi Thiên Cương Tinh Chung.'},
+  {id:'tc_pas2_thattinh',ic:'tc_pas2',name:'Thất Tinh Bộ Cương',g:'步',kind:'passive',desc:'Mỗi 4 đòn trúng liên tiếp, tăng 18% tốc đánh trong 3 giây và hồi 8 Nội lực.'},
+  {id:'tc_pas3_phamacuong',ic:'tc_pas3',name:'Phá Ma Cương Quyền',g:'罡',kind:'passive',desc:'Các đòn Cước (F và C) trúng mục tiêu gây Phá Giáp: giảm 25% giáp trong 4 giây.'},
+  {id:'tc_pas4_bachho',ic:'tc_pas4',name:'Bạch Hổ Bất Khuất',g:'虎',kind:'passive',desc:'Đánh vào mục tiêu đang Choáng hoặc Phá Giáp tung thêm nhát cào Bạch Hổ, gây thêm 30% sát thương.'},
   {id:'y6',ic:'r',hotkey:'X',power:96,name:'Quỷ Môn Trấn Ngục Ấn',g:'滅',kind:'ult',cd:24,mp:35,range:300,tl:'Đại chiêu · bấm để dùng',desc:'Mở khe Quỷ Môn hút gom tà ma vào tâm rồi giáng cự chưởng xích đỏ trấn sập, gây sát thương cực đại.',up:'+25% sát thương',
    qi(l){return ['Hút quái trong bán kính '+hudNumber(220*Ar())+' quanh chỗ đông quái nhất',hudNumber(this.power*lv(l)*pw())+' / mục tiêu (+30% nếu dưới 30% máu)','0–0,55 giây hút gom và làm chậm 70%; 0,72 giây cự chưởng giáng xuống và trấn tại chỗ, choáng 0,5 giây, kích nổ Ấn Chu Sa. +6 Liên kích.']},
    cast(tg,l){const dmg=this.power*lv(l)*pw(),R=220*Ar(),c=(tg&&tg.aimed?{x:tg.x,y:tg.y}:null)/* 30/11 người chơi đã kéo-thả chọn điểm thì giáng đúng điểm đó */||densest(P.x,P.y,360)||{x:P.x+Math.cos(angTo(tg))*170,y:P.y+Math.sin(angTo(tg))*170},a3=Math.atan2(c.y-P.y,c.x-P.x);
@@ -4380,8 +4385,14 @@ function hit(e,dmg,o,sx,sy){
  if(o.stun&&!e.boss)e.stun=Math.max(e.stun,o.stun*(ct?1.6:1)*(e.elite?0.5:1));
  if(o.slow){e.slowT=Math.max(e.slowT,o.slowT||2);e.slowF=Math.max(e.slowF,o.slow)}
  if(o.brk){e.brk=o.brk;e.brkT=5;e.vuln=5}
- if(o.burn){e.burnT=2;e.burnD=Math.max(e.burnD,o.burn)}
- num(e.x,e.y-e.r*1.6-14,Math.round(d),crit?'c':o.t==='m'?'m':'w',o.swordBasic?1+Math.min(0.45,(P.combo||0)/120)+(o.numUp||0):1,!!o.big||d>=qcP(240)*pw());
+ if(o.burn){e.burnT=Math.max(e.burnT||0,o.burnT||2);e.burnD=Math.max(e.burnD,o.burn)}
+ if(o.root&&!e.boss)e.rootT=Math.max(e.rootT||0,o.root*(e.elite?0.5:1));
+ if(o.frz&&!e.boss){const ft=o.frz*(e.elite?0.5:1);e.frzT=Math.max(e.frzT||0,ft);e.stun=Math.max(e.stun,ft)}
+ if(o.poison){e.poisT=Math.max(e.poisT||0,o.poisT||4);e.poisD=Math.max(e.poisD||0,o.poison)}
+ if(o.bleed){e.bleedT=Math.max(e.bleedT||0,o.bleedT||4);e.bleedD=Math.max(e.bleedD||0,o.bleed)}
+ if(P.kit&&P.kit.w==='liem'&&o.src==='h'&&!o.phb)e.bleedT=Math.max(e.bleedT||0,3),e.bleedD=Math.max(e.bleedD||0,qcP(6)*pw());/* 30/11 Song Liềm Xích rạch: Chảy Máu 3 s */
+ tcPassHit(e,d,o);
+ num(e.x,e.y-e.r*1.6-14,Math.round(d),crit||o.detn?'c':o.t==='m'?'m':'w',o.swordBasic?1+Math.min(0.45,(P.combo||0)/120)+(o.numUp||0):1,!!o.big||d>=qcP(240)*pw());
  if(o.swordBasic&&!LOWFX&&o.cutFx&&o.cutFx.n<1&&vok('wx_slash')){o.cutFx.n++}
  else if(o.swordBasic&&!LOWFX&&o.cutFx&&o.cutFx.n++<3){fx({k:'ccut',x:e.x,y:e.y-e.r*1.5,ang:o.cutFx.ang+rnd(-0.35,0.35),T:0.13,wh:1});
   for(let i=0;i<4;i++){const a=o.cutFx.ang+rnd(-0.9,0.9),v=rnd(90,200);part(e.x,e.y-e.r*1.5,Math.cos(a)*v,Math.sin(a)*v-40,rnd(0.15,0.3),rnd(2,4),i%2?'#fff6d8':'#ffd27a',1)}}
@@ -4430,7 +4441,7 @@ function hurtPlayer(d,src){
  if(Math.random()*100<S.dodge+(P.ward&&P.ward.k==='ms'?20:0)){num(P.x,P.y-60,'Né','d');P.inv=0.2;return}P.lastHurtT=G.t;
  const d0=d;
  d*=15/(15+S.armor*(P.psBuffT>G.t?1.35:1));if(psOn()&&P.psParry&&G.t<P.psParry.until)d*=0.3;d=Math.max(1,d);if(psOn()&&P.pf.ps_pas4&&(P.psD||0)>=50)d*=0.85;if(dhOn()){if(dhP4())d*=0.75;if(P._dhQ||P.dhSAt>G.t)d*=0.7}
- if(P.kit&&P.kit.w==='quyen'){if(P.pf.tc_pas3_phamacuong&&P.ckT>G.t)d*=1-0.03*(P.ckN||0);if(P.pf.tc_pas4_bachho){const ne=enemiesIn(P.x,P.y,140);if(ne.length>=3||ne.some(q=>q.boss))d*=0.82}}
+ if(P.kit&&P.kit.w==='quyen'){if(P.pf.tc_pas3_phamacuong&&P.ckT>G.t)d*=1-0.03*(P.ckN||0);}
  if(psOn()&&P.psParry&&!P.psParry.done&&G.t<P.psParry.until){psPerfect();num(P.x,P.y-60,'Chặn','d');P.inv=0.4;return}
  if(cuOn()&&P.cuVT>G.t)d=cuShare(d);
  if(P.ward){const w=P.ward;if(w.k==='bell'){d*=0.6;bellPulse()}const t=Math.min(d,w.hp);w.hp-=t;w.abs=(w.abs||0)+t;d-=t;if(w.hp<=0)wardEnd(true);if(d<=0){num(P.x,P.y-60,'Chặn','d');P.inv=0.3;return}}
@@ -4438,7 +4449,7 @@ function hurtPlayer(d,src){
  P.hp-=d;P.inv=0.45;P.hurt=0.2;G.noHit=0;if(G.ev&&G.ev.on)evHurt();G.wT+=d;G.shake=Math.max(G.shake,5);num(P.x,P.y-60,Math.round(d),'p');
  addRage(2+d*0.15);
  if(src&&S.thorns&&!src.dead)rawDmg(src,S.thorns*(1+S.dmgW/100));
- if(P.hp>0&&P.pf.tc_pas4_bachho&&P.hp<S.hp*0.3&&!(P.bhNext>G.t)){P.bhNext=G.t+35;P.bhDetT=G.t+5;if(vok('tc_p4_claws'))fx({k:'qimg',n:'tc_p4_claws',x:P.x,y:P.y-60,h:130,s0:0.7,s1:1.1,T:0.35,fo:0.22,al:1,px:1});const ws=wardSk();if(ws)ws.cd=0}
+ 
  wardAuto();
  if(P.hp<=0){P.hp=0;endRun(false)}
 }
@@ -4660,7 +4671,7 @@ function queueHumanSkill(key,target){
 }
 function applyHumanSkill(s,target){
  if(P.kit.w==='quyen'&&P.pf.tc_pas3_phamacuong&&P.ckT>G.t&&(P.ckN||0)>=5&&'QFC'.includes(s.def.hotkey||'-')){P.ckN=0;const R=170*Ar();if(vok('tc_p3_break'))fx({k:'qimg',n:'tc_p3_break',x:P.x,y:P.y-56,h:120,s0:0.6,s1:1.1,T:0.35,fo:0.22,al:1,px:1});if(s.def.hotkey!=='F')/* 30/11: F không vẽ vòng elip vàng dưới chân (chỉ crater + wave) */fx({k:'ring',x:P.x,y:P.y,r0:20,r1:R,c:'#ffe08a',T:0.35,sy:0.45,lw:3});for(const e of enemiesIn(P.x,P.y,R)){e.brk=Math.max(e.brk||0,(e.armor||0)*0.5);e.brkT=Math.max(e.brkT||0,4)}P.hp=Math.min(S.hp,P.hp+S.hp*0.04);num(P.x,P.y-70,'+'+Math.round(S.hp*0.04),'h')}
- P._hdCast=G.t;s.def.cast(target,s.lvl,s);
+ P._hdCast=G.t;if(P.kit.w==='quyen'){const hk=s.def.hotkey;if(hk==='F')P._kick=G.t+0.5;else if(hk==='C')P._kick=G.t+1.6}s.def.cast(target,s.lvl,s);
  P.mp-=(s.def.mp||0)*(msOn()&&P.pf.ms_pas4_nguphong&&msBlades3()?0.85:1);
  s.cd=s.cdMax=humanSkillCooldown(s);
  s.fl=0.3;
@@ -4739,12 +4750,15 @@ function updEnemy(e,dt){
  if(e.shMax&&e.shield<e.shMax&&!e.dead){e.shT+=dt;if(e.shT>6){e.shield=e.shMax;e.shT=0}}
  if(e.flash>0)e.flash-=dt;if(e.contact>0)e.contact-=dt;if(e.slowT>0)e.slowT-=dt;else e.slowF=0;if(e.brkT>0)e.brkT-=dt;if(e.vuln>0)e.vuln-=dt;if(e.tanHon>G.t&&!LOWFX&&Math.random()<dt*7)part(e.x+rnd(-e.r,e.r),e.y-2,rnd(-8,8),rnd(-34,-14),rnd(0.5,0.85),rnd(4,7),'rgba(176,190,204,.42)',0);
  if(e.ai==='dummy'){e.kx=e.ky=0;e.stun=0;e.burnT=0;if(e.hp<e.mhp*0.5)e.hp=e.mhp;return}
+ if(e.poisT>0){e.poisT-=dt;e.poisAcc=(e.poisAcc||0)+dt;if(e.poisAcc>=0.5){e.poisAcc=0;rawDmg(e,e.poisD||1);if(!LOWFX&&Math.random()<.5)part(e.x+rnd(-8,8),e.y-e.r*1.2,0,-40,0.5,4,'#7dff6a',1)}if(e.dead)return}
+ if(e.bleedT>0){e.bleedT-=dt;e.bleedAcc=(e.bleedAcc||0)+dt;if(e.bleedAcc>=0.5){e.bleedAcc=0;rawDmg(e,e.bleedD||1);if(!LOWFX&&Math.random()<.5)part(e.x+rnd(-6,6),e.y-e.r,rnd(-30,30),-20,0.5,3,'#c01818',0)}if(e.dead)return}
+ if(e.rootT>0)e.rootT-=dt;if(e.frzT>0)e.frzT-=dt;
  if(e.burnT>0){e.burnT-=dt;e.burnAcc+=dt;if(e.burnAcc>=0.5){e.burnAcc=0;rawDmg(e,e.burnD);if(Math.random()<.5)part(e.x+rnd(-8,8),e.y-e.r,0,-60,0.5,4,'#ff7a2a',1)}if(e.dead)return}
  const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
  let mx=0,my=0;
  if(e.stun>0)e.stun-=dt;
  else{
-  const sp=e.spd*(e.slowT>0?1-e.slowF:1)*(e.enr?1.3:1);e.cd-=dt;
+  const sp=e.spd*(e.slowT>0?1-e.slowF:1)*(e.enr?1.3:1)*((e.rootT>0||e._cg)?0:1);e.cd-=dt;
   switch(e.ai){
    case'chase':mx=ux;my=uy;break;
    case'bomber':
@@ -5040,7 +5054,8 @@ function drawSwordMarkTop(e){if(!vok('bua_vang')||!(e.swordMarkUntil>G.t))return
 function drawSwordMark(e){if(!(e.swordMarkUntil>G.t))return;const c=X,lf=Math.min(1,(e.swordMarkUntil-G.t)/0.5),pu=0.8+0.2*Math.sin(G.t*7+e.x*0.01);c.save();c.globalAlpha=0.55*lf*pu;c.strokeStyle='#ffd45a';c.lineWidth=1.5;c.setLineDash([5,5]);c.lineDashOffset=-G.t*18;c.beginPath();c.ellipse(e.x,e.y+2,e.r*1.15,e.r*0.45,0,0,TAU);c.stroke();c.restore()}
 /* 30/11 gói 9 hiệu ứng trạng thái (cache ?v=3011status9): sprite hiện trên đầu/chân quái; vòng báo ĐIỂM NỔ dưới chân quái mang Ấn */
 const STI={};function stImg(n){let i=STI[n];if(!i){i=STI[n]=new Image();i.decoding='async';i.src='assets/vfx/status/status_'+n+'.png?v=3011status9'}return i.complete&&i.naturalWidth?i:null}
-function drawStatusIcons(e){if(LOWFX&&!e.boss&&!e.elite&&G.enemies.length>40)return;const c=X,top=eTopY(e),L=[];if(e.stun>0)L.push(['stun',0]);if(e.brkT>0&&e.brk>0)L.push(['armor_break',1]);if(e.slowT>0)L.push(['slow',2]);if(e.burnT>0||e.cuBurn>G.t)L.push(['burn',3]);if(!L.length)return;const H0=26,gap=3;let tw=0;const ims=[];for(const [n,k] of L){const im=stImg(n);if(!im)continue;const sc=H0/Math.max(im.naturalHeight,1)*(n==='stun'?1.15:1),w=im.naturalWidth*sc;ims.push([im,n,k,w,im.naturalHeight*sc]);tw+=w+gap}if(!ims.length)return;tw-=gap;let x=e.x-tw/2;const mk=(chuSaOf(e)>0||e.swordMarkUntil>G.t)?-34:0;c.save();c.imageSmoothingEnabled=false;for(const [im,n,k,w,h] of ims){const t=G.t*5+k*1.7;let dy=0,rot=0;if(n==='stun')rot=Math.sin(G.t*4)*0.25;else if(n==='armor_break')dy=Math.abs(Math.sin(t))*-2.5;else dy=Math.sin(t)*1.5;c.save();c.translate(Math.round(x+w/2),Math.round(top-8+mk-h/2+dy));c.rotate(rot);c.globalAlpha=0.95;c.drawImage(im,-w/2,-h/2,w,h);c.restore();x+=w+gap}c.restore()}
+function drawStatusIcons(e){{const c=X;if(e.frzT>0){const im=stImg('freeze');if(im){const w=Math.max(60,e.r*3.4),h=w*im.naturalHeight/im.naturalWidth;c.save();c.globalAlpha=0.85;c.imageSmoothingEnabled=true;c.drawImage(im,e.x-w/2,e.y-h*0.78,w,h);c.restore()}}if(e.rootT>0||e._cg){const im=stImg('root');if(im){const w=Math.max(60,e.r*3.2),pu=1+0.03*Math.sin(G.t*6);c.save();c.translate(e.x,e.y+2);c.scale(1,0.5);c.globalAlpha=0.9;c.imageSmoothingEnabled=true;c.drawImage(im,-w*pu/2,-w*pu/2,w*pu,w*pu);c.restore()}}}
+ if(LOWFX&&!e.boss&&!e.elite&&G.enemies.length>40)return;const c=X,top=eTopY(e),L=[];if(e.stun>0)L.push(['stun',0]);if(e.brkT>0&&e.brk>0)L.push(['armor_break',1]);if(e.slowT>0)L.push(['slow',2]);if(e.burnT>0||e.cuBurn>G.t)L.push(['burn',3]);if(e.poisT>0)L.push(['poison',4]);if(e.bleedT>0)L.push(['bleed',5]);if(!L.length)return;const H0=26,gap=3;let tw=0;const ims=[];for(const [n,k] of L){const im=stImg(n);if(!im)continue;const sc=H0/Math.max(im.naturalHeight,1)*(n==='stun'?1.15:1),w=im.naturalWidth*sc;ims.push([im,n,k,w,im.naturalHeight*sc]);tw+=w+gap}if(!ims.length)return;tw-=gap;let x=e.x-tw/2;const mk=(chuSaOf(e)>0||e.swordMarkUntil>G.t)?-34:0;c.save();c.imageSmoothingEnabled=false;for(const [im,n,k,w,h] of ims){const t=G.t*5+k*1.7;let dy=0,rot=0;if(n==='stun')rot=Math.sin(G.t*4)*0.25;else if(n==='armor_break')dy=Math.abs(Math.sin(t))*-2.5;else dy=Math.sin(t)*1.5;c.save();c.translate(Math.round(x+w/2),Math.round(top-8+mk-h/2+dy));c.rotate(rot);c.globalAlpha=0.95;c.drawImage(im,-w/2,-h/2,w,h);c.restore();x+=w+gap}c.restore()}
 function drawDetonateRing(e){const im=stImg('detonate_ready');if(!im)return;const c=X,w=Math.max(70,e.r*3.4),pu=1+0.08*Math.sin(G.t*9);c.save();c.translate(e.x,e.y+2);c.scale(1,0.5);c.rotate(G.t*1.2);c.globalAlpha=0.9;c.imageSmoothingEnabled=true;c.drawImage(im,-w*pu/2,-w*pu/2,w*pu,w*pu);c.restore()}
 function drawEnemy(e){
  if(e.swordMarkUntil>G.t)drawSwordMark(e);
@@ -5742,7 +5757,7 @@ function cuDraw(c){if(!G||!G.cuMin)return;c.save();c.imageSmoothingEnabled=true;
  c.restore()}
 function cuStk(){return G.cuMin?Math.min(3,G.cuMin.filter(m=>!m.dead&&!m.gen).length):0}
 function cuSpd(){return 1+(P.cuVT>G.t?0.3:0)+(P.pf&&P.pf.cu_pas3?0.08*cuStk():0)}
-function cuIgnite(e){if(!P.pf.cu_pas2||!e||e.dead)return;e.cuBurn=G.t+4;e.brk=Math.max(e.brk||0,(e.armor||0)*0.18);e.brkT=Math.max(e.brkT||0,4);if(G.fx.length<(MOBILE?60:150))fx({k:'ring',x:e.x,y:e.y,r0:4,r1:20,c:'#7cf0b8',T:0.25,lw:2})}
+function cuIgnite(e){if(!P.pf.cu_pas2||!e||e.dead)return;e.poisT=Math.max(e.poisT||0,4);e.poisD=Math.max(e.poisD||0,qcP(5)*pw());e.cuBurn=G.t+4;e.brk=Math.max(e.brk||0,(e.armor||0)*0.18);e.brkT=Math.max(e.brkT||0,4);if(G.fx.length<(MOBILE?60:150))fx({k:'ring',x:e.x,y:e.y,r0:4,r1:20,c:'#7cf0b8',T:0.25,lw:2})}
 function cuLife(){P.cuLife=G.t+60;const x=P.x,y=P.y;for(const m of G.cuMin)m.dead=1;P.cuH=0;P.hp=Math.min(S.hp,P.hp+S.hp*0.3);P.inv=Math.max(P.inv,1);num(P.x,P.y-70,'+'+Math.round(S.hp*0.3),'h');notice('Quỷ Môn Thế Mệnh');fx({k:'ring',x,y,r0:20,r1:240,c:'#3ce0a0',T:0.45,sy:0.55,lw:4});G.shake=Math.max(G.shake||0,6);sfx('rulai_impact',0.5,0.1);for(const e of enemiesIn(x,y,240)){hit(e,qcP(120)*pw(),H({kb:300,nofx:1,noflash:1}),x,y)}}
 function cuInit(){if(!G.cuMin)G.cuMin=[];if(!G.cuOrbs)G.cuOrbs=[];if(P.cuH==null)P.cuH=0}
 function cuDropAt(x,y){cuInit();if(G.cuOrbs.length<24)G.cuOrbs.push({x:x+rnd(-14,14),y:y+rnd(-8,8),t0:G.t,until:G.t+8})}
@@ -5913,7 +5928,7 @@ function dhOn(){return !!(P&&P.kit&&P.kit.w==='dao'&&P.form!=='god')}
 function dhFace(a){if(Math.abs(Math.cos(a))>0.15)P.facing=Math.cos(a)>=0?1:-1}
 function dhP4(){return !!(P.pf.dh_pas4_huyetnguc&&(P.dhCage>G.t||(P.ward&&P.ward.k==='dh')))}
 function dhCdCut(){if(!dhP4()||G.t-(P._dhCdT||0)<0.2)return;P._dhCdT=G.t;for(const s of P.kit.act)if(s.def.hotkey==='Q'||s.def.hotkey==='C')s.cd=Math.max(0,s.cd-0.5)}
-function dhMark(e){if(!P.pf.dh_pas2_xichsat||!e||e.dead||e.isBrk)return;e.dhMark=G.t+5;e.slowT=Math.max(e.slowT||0,5);e.slowF=Math.max(e.slowF||0,0.3);e.brk=Math.max(e.brk||0,(e.armor||0)*0.15);e.brkT=Math.max(e.brkT||0,5)}
+function dhMark(e){if(!P.pf.dh_pas2_xichsat||!e||e.dead||e.isBrk)return;e.bleedT=Math.max(e.bleedT||0,5);e.bleedD=Math.max(e.bleedD||0,qcP(5)*pw());e.dhMark=G.t+5;e.slowT=Math.max(e.slowT||0,5);e.slowF=Math.max(e.slowF||0,0.3);e.brk=Math.max(e.brk||0,(e.armor||0)*0.15);e.brkT=Math.max(e.brkT||0,5)}
 function drawDhMark(e){if(!vok('dh_mark'))return;const c=X,y=eTopY(e)-24+Math.sin(G.t*4+e.x)*2;c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.globalAlpha=Math.min(1,(e.dhMark-G.t)/0.4);c.drawImage(VFX.dh_mark,e.x-18,y-18,36,36);c.restore()}
 function dhSlash(a,w,dist,T,al,dy){if(!vok('dh_arc'))return;fx({k:'qimg',n:'dh_arc',x:P.x+Math.cos(a)*dist,y:P.y-(dy==null?24:dy)+Math.sin(a)*dist*0.5,h:w,s0:0.8,s1:1.05,T,al:al||0.92,rot:a,fo:T*0.55})}
 function dhBasic(tg,basic){
