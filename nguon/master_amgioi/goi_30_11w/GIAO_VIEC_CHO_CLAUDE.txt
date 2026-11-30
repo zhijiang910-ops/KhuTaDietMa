@@ -1,0 +1,62 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE CODE — NÂNG CẤP TRỌN BỘ THIÊN CƯƠNG QUYỀN-CƯỚC (CARBON)
+Cache-bust bắt buộc: ?v=3011tcqc
+Bảng màu Thiên Cương: Cổ Đồng (#B88340) · Cam Hổ Phách (#FFB347) · Chu Sa (#C83E2B)
+================================================================================
+
+1. DANH SÁCH 18 ASSET CARBON 32-BIT RGBA TRONG GÓI NÀY
+A. 11 Icon HUD & Nội tại (256x256 full-bleed trên #0E1018, KHÔNG viền khung thừa):
+   - assets/icons/icon_tc_basic.png          -> Nút đánh thường ABC
+   - assets/icons/icon_tc_dash.png           -> Nút lướt (Dash)
+   - assets/icons/icon_tc_q.png              -> Skill Q (Chưởng Bàn Tay)
+   - assets/icons/icon_tc_f.png              -> Skill F (Toái Địa Thiên Cước)
+   - assets/icons/icon_tc_c.png              -> Skill C (Toàn Phong Bạch Hổ Cước)
+   - assets/icons/icon_tc_x_ult.png          -> Tuyệt kỹ X (Quỷ Môn Trấn Ngục Ấn)
+   - assets/icons/icon_tc_buff.png           -> Buff V (Kim Cang Hộ Thể)
+   - assets/icons/icon_tc_pas1_chusa.png     -> Nội tại 1 (Chu Sa Ấn)
+   - assets/icons/icon_tc_pas2_thattinh.png  -> Nội tại 2 (Thất Tinh)
+   - assets/icons/icon_tc_pas3_phamacuong.png-> Nội tại 3 (Phá Ma Cương)
+   - assets/icons/icon_tc_pas4_bachho.png    -> Nội tại 4 (Bạch Hổ Sát)
+
+B. 7 VFX Carbon (32-bit RGBA nền trong suốt):
+   - assets/vfx/vfx_passive_chu_sa_mark.png  -> Ấn Chu Sa trên đầu quái (72x72, vẽ 36-44px)
+   - assets/vfx/vfx_tc_basic_c_kickclaw.png  -> Đòn đánh thường C: Sóng đá xoáy + 3 vết cào hổ (240px)
+   - assets/vfx/vfx_tc_q_burst.png           -> Skill Q: Sóng đẩy khí lúc xuất chưởng & nổ nhỏ lúc trúng (220px)
+   - assets/vfx/vfx_tc_f_axekick.png         -> Skill F: Vệt bổ gót dọc hình lưỡi liềm cổ đồng (280px)
+   - assets/vfx/vfx_tc_f_crater.png          -> Skill F: Mặt đất nứt chu sa + sóng chấn động (300px, thay hẳn ms_burst cũ!)
+   - assets/vfx/vfx_tc_c_whirlwind.png       -> Skill C: Lốc đá xoáy 360° tâm rỗng quay quanh người (300px)
+   - assets/vfx/vfx_tc_x_giant_palm.png      -> Skill X: Bàn Tay Cổ Đồng Khổng Lồ mới (460px, 5 ngón chỉ XUỐNG DƯỚI, không còn lá bùa vàng Mao Sơn)
+
+2. CÁC THAY ĐỔI CODE & ANIMATION CẦN LÀM TRONG game/index.html (0 SPRITE NHÂN VẬT MỚI!)
+Kiểm tra đúng thư mục assets hiện có của Thiên Cương trong repo, chép đè toàn bộ 18 file trên, XÓA các file icon/vfx Thiên Cương cũ đã bị thay thế (và bỏ hoàn toàn việc mượn ms_burst của Mao Sơn cho Thiên Cương), đồng thời cập nhật query ?v=3011tcqc cho toàn bộ đường dẫn asset mới.
+
+[MỤC 1] ĐÒN ĐÁNH THƯỜNG ABC (THU NHỎ + ĐỔI VFX HIT C):
+- Thu nhỏ kích thước hiển thị VFX đòn A và B xuống còn 75-80% so với hiện tại (gọn, ôm sát tay).
+- Đòn C (hit 3): GIỮ NGUYÊN animation quét chân xoay vòng sẵn có của nhân vật; BỎ đầu hổ cũ; thay bằng sprite mới `vfx_tc_basic_c_kickclaw.png` kích thước gọn ~1.25x bề ngang nhân vật (70-75% cỡ cũ), xoay nhẹ theo chiều cú đá trong ~0.22s rồi mờ dần.
+
+[MỤC 2] SKILL Q — CHƯỞNG BÀN TAY:
+- Giữ nguyên đạn chưởng bàn tay bay ngang hiện tại.
+- Thêm nhịp thu thế ngắn ~0.08s trước khi phóng; ngay khoảnh khắc phóng chưởng vẽ thêm `vfx_tc_q_burst.png` (scale 0.45 -> 0.85 trong 0.16s, alpha giảm dần) ngay trước lòng bàn tay tạo lực đẩy khí.
+- Khi chưởng trúng mục tiêu, bật `vfx_tc_q_burst.png` cỡ gọn (~0.65x) tại điểm nổ.
+
+[MỤC 3] SKILL F -> TOÁI ĐỊA THIÊN CƯỚC (NHẢY BỔ GÓT CHẤN ĐẤT, 0 FRAME NHÂN VẬT MỚI):
+- Xóa hẳn việc dùng `ms_burst` cũ của Mao Sơn.
+- Dùng lại 1 frame dáng đá sẵn có của Thiên Cương + animation code:
+  * Pha 1 (0.00 - 0.12s): Nhân vật bật nhảy lên `offsetY: 0 -> -26px`, kéo nhẹ `scaleY = 1.12, scaleX = 0.90`, thu nhỏ bóng dưới đất còn 65%.
+  * Pha 2 (0.12 - 0.18s): Đập thẳng xuống đất `offsetY: -26px -> 0`, ép squash `scaleY = 0.82, scaleX = 1.18` rồi hồi về `1.0`.
+  * Ngay khi chạm đất: vẽ `vfx_tc_f_axekick.png` chém dọc từ trên xuống đúng chân (0.22s), đồng thời bung `vfx_tc_f_crater.png` dưới mặt đất (scale 0.6 -> 1.05 trong 0.14s, giữ mờ dần trong 0.55s), rung màn hình nhẹ 0.08s, gây sát thương AoE + đẩy lùi/choáng ngắn 0.8s cho quái xung quanh.
+
+[MỤC 4] SKILL C -> TOÀN PHONG BẠCH HỔ CƯỚC (ĐÁ LỐC 360° DI CHUYỂN, 0 FRAME NHÂN VẬT MỚI):
+- Thay vòng trận tĩnh & chớp `ms_burst` cũ bằng chiêu Đá Lốc 360° kéo dài ~1.4 giây (cho phép người chơi vẫn di chuyển theo joystick với tốc độ ~75% để càn quét đàn quái).
+- Lặp nhanh chính animation đá quét của đòn C sẵn có (lật hướng trái/phải mỗi 0.12s + vẽ 2 bóng mờ afterimage màu cổ đồng/cam hổ phách).
+- Phủ `vfx_tc_c_whirlwind.png` lấy nhân vật làm tâm (tâm đã làm rỗng sẵn nên không che người), xoay liên tục `rotation += 11 * dt`, gây sát thương nhiều nhịp (mỗi 0.20s/tick) lên quái trong bán kính và đẩy lùi nhẹ ở nhịp cuối.
+
+[MỤC 5] SKILL X — QUỶ MÔN TRẤN NGỤC ẤN (THAY BÀN TAY CỔ ĐỒNG + LẬT NGƯỢC HỐ CHƯỞNG 180°):
+- Thay sprite bàn tay giáng xuống cũ bằng `vfx_tc_x_giant_palm.png` (5 ngón chỉ XUỐNG DƯỚI, cổ tay xích sắt + dải lụa chu sa ở TRÊN).
+- SỬA LỖI NGƯỢC CHIỀU HỐ CHƯỞNG MẶT ĐẤT: Lật dọc (`ctx.scale(1, -1)`) layer vẽ sprite hố chưởng in trên mặt đất sao cho 5 ngón tay của hố chưởng cũng CHỈ XUỐNG DƯỚI, trùng khớp 100% với bàn tay vừa giáng xuống!
+- Ngay khoảnh khắc bàn tay chạm đất, thêm hitstop ~0.08s + chớp sáng trắng-vàng 1 frame (alpha 0.22) + screen-shake.
+
+[MỤC 6] KIỂM TRA CHẤT LƯỢNG BẮT BUỘC:
+- Đảm bảo `ctx.imageSmoothingEnabled = false` khi vẽ pixel/sprite.
+- Chạy `pack_check.sh` đảm bảo tổng dung lượng gói VFX+Weapon Thiên Cương <= 3.5 MB.
+- Test hiển thị trên đủ 8 khung hình ngang chuẩn (550x278, 811x260, 667x375, 852x393, 932x430, 956x440, 1100x620, 1280x720) — kiểm tra nút HUD full-bleed không bị viền kép, bàn tay X khớp chiều hố chưởng, F & C không còn dính `ms_burst` cũ.
