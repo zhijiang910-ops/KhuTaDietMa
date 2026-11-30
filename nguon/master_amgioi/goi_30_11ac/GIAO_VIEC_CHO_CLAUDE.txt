@@ -1,0 +1,46 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE CODE — 7 HUY HIỆU MÔN PHÁI CARBON + ĐỔI TÊN CHÍNH THỨC + NÂNG CẤP UI/HUD
+Cache-bust bắt buộc: ?v=3011phai7final
+================================================================================
+
+PHẦN 1 — CHÉP 7 HUY HIỆU MÔN PHÁI CARBON (32-BIT RGBA) & ĐỔI TÊN CHÍNH THỨC 7 PHÁI
+Chép toàn bộ thư mục `assets/ui/phai/` vào `game/assets/ui/phai/` (CHỈ giữ đúng 7 file chính thức + bản nét cao `hd256/` — XÓA HẲN 4 file huy hiệu tên phái cũ: `doanhon_c.png`, `phucma_c.png`, `huyenlinh_c.png`, `truyhon_c.png` khỏi repo!), gắn `?v=3011phai7final`.
+
+Cập nhật ĐÚNG tên hiển thị chính thức của 7 môn phái trong toàn bộ game (`game/index.html`, sảnh chọn phái, bảng thông tin, HUD) — giữ nguyên `normSectKey` tương thích ngược save cũ:
+1. `maoson`     -> **Mao Sơn Phái**
+2. `thiencuong` -> **Thiên Cương Môn**
+3. `tramyeu` (alias `doanhon`)    -> **Trảm Yêu Ty**
+4. `phasat` (alias `phucma`)      -> **Phá Sát Doanh**
+5. `cuuu` (alias `huyenlinh`)     -> **Cửu U Tông**
+6. `truynguyet` (alias `truyhon`) -> **Truy Nguyệt Các**
+7. `cauhon`     -> **Câu Hồn Điện**
+
+PHẦN 2 — NÂNG CẤP THẨM MỸ UI / HUD CHIẾN ĐẤU (ĐỒNG BỘ DARK-WUXIA CARBON)
+Sửa trực tiếp CSS & Canvas HUD trong `game/index.html` để bỏ hết các chi tiết lệch tông:
+
+1. **Font số "Hạ gục" & "Liên kích" (bên phải màn hình):**
+   - BỎ font pixel khối trắng thô hiện tại (bị lệch hoàn toàn với chữ cổ phong).
+   - Đổi sang font cổ phong có chân đậm (`'Noto Serif', Georgia, serif`, `font-weight: 800`), màu vàng cổ đồng sáng gradient (`#FFF3C4 -> #D4A14E`) có bóng tối mảnh (`text-shadow: 0 2px 4px rgba(0,0,0,0.9)`).
+   - Riêng số **Liên kích (Combo)** khi `>= 10` chuyển ánh cam-chu sa (`#FFB347 -> #E04832`) và phóng nhẹ scale mỗi khi tăng hit.
+   - Đặt cụm Hạ gục / Liên kích trên nền huy hiệu tối bán trong suốt mảnh gọn (`rgba(14,16,24,0.45)`, viền mảnh vàng đồng `rgba(212,161,78,0.35)`).
+
+2. **Thanh HP (Máu) & Nội Lực (Mana):**
+   - Đổi màu từ đỏ/xanh bạc chói sang tông trầm bóng sang hơn:
+     * HP: gradient đỏ chu sa đậm `linear-gradient(180deg, #D93829 0%, #9E1F1B 60%, #6E1412 100%)` + vệt bóng sáng mỏng ở mép trên.
+     * Mana / Nội Lực: gradient lam ngọc sâu `linear-gradient(180deg, #3898E8 0%, #1F62A8 60%, #133C6B 100%)`.
+   - Bọc khung đồng cổ tối (`#1A1612`, viền vàng cổ đồng `1.5px solid rgba(208,162,92,0.75)`).
+   - Chữ số `100 / 100`: bỏ font pixel trắng chói, dùng font sans/serif gọn sắc màu ngà `#F5E9CE` có bóng chữ tối dễ đọc.
+
+3. **Khung Thần Giáng (Tôn Ngộ Không):**
+   - BỎ viền màu hồng cánh sen (`#C84B89`) đang bị lạc quẻ khỏi tông Dark-Wuxia!
+   - Đổi sang viền **Vàng Kim Cổ Đồng (`#E8B84B`) + nền đỏ trầm hoàng kim (`#3B1614`)** khi sẵn sàng, có ánh phát sáng vàng nhẹ thay vì hồng neon.
+
+4. **Cụm nút Kỹ Năng (`Q, F, C, X, V`) & Nút Dash:**
+   - **XÓA HẲN nhãn chữ `"BẤM"`** ở góc trên tất cả các nút (6 chữ "BẤM" làm rối và che icon Carbon!).
+   - Giữ badge phím tắt (`Q, F, C, X, V`) nhỏ gọn màu vàng ngà trong chấm tròn tối góc dưới trái; nút `i` (xem thông tin) thu nhỏ còn `14-16px`, hạ `opacity: 0.55` (hover/nhấn mới sáng `1.0`) để không che mất góc icon.
+   - Nút Đại Chiêu `X`: nổi viền vàng kim đậm hơn Q/F/C/V một nấc để phân cấp rõ ràng.
+
+5. **Joystick ảo (Mobile):**
+   - Nâng cấp từ vòng trắng mờ/cục be trơn sang **La Bàn Cổ Đồng tối giản**: vòng ngoài nền tối `rgba(14,16,24,0.35)` + viền mảnh vàng đồng `rgba(212,161,78,0.45)` + 4 vạch chỉ hướng mảnh (Đông/Tây/Nam/Bắc); nút kéo giữa hình tròn đồng tối có viền sáng vàng ngà `#E8C47A`, sáng nhẹ lên khi ngón tay kéo.
+
+6. **Kiểm tra đủ 8 khung hình ngang chuẩn** (`550x278` -> `1280x720`) đảm bảo không vỡ layout, không đè chữ.

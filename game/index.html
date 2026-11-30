@@ -2637,6 +2637,43 @@ html body #skills .sk.sk.manual.ult b{font-size:27px!important}
  #skillInspect article{padding:6px 10px}#skillInspect h2{font-size:14px}#skillInspect p{font-size:10.5px}#skillInspect dl{font-size:9.5px;gap:2px 8px}}
 </style>
 <style id="msv2">.sk.q2on{box-shadow:0 0 0 2px #F2C95C,0 0 12px #F2C95Caa!important}.sk.q2on::after{content:"";position:absolute;left:3px;right:3px;bottom:2px;height:3px;border-radius:2px;background:linear-gradient(90deg,#F2C95C var(--q2,100%),#0008 0);z-index:3;pointer-events:none}</style>
+<style id="hudCarbon">/* 30/11 UI/HUD CHIẾN ĐẤU DARK-WUXIA CARBON (gói huy hiệu 7 phái): số Hạ gục/Liên kích, thanh HP/Nội lực, Thần Giáng vàng kim, bỏ chữ BẤM, nút i nhỏ, nút X nổi, joystick la bàn. Ghi đè bằng html body ... !important */
+html body #killbox{background:rgba(14,16,24,.45)!important;border:1px solid rgba(212,161,78,.35)!important;border-radius:8px!important;padding:6px 12px 5px!important;box-sizing:border-box}
+html body #killv,html body #combov #comboDigits{font-family:"Noto Serif",Georgia,serif!important;font-weight:800!important;font-style:normal!important;letter-spacing:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;background:linear-gradient(180deg,#FFF3C4 0%,#D4A14E 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.9))}
+html body #killv *,html body #combov #comboDigits *{font-family:"Noto Serif",Georgia,serif!important;font-weight:800!important;-webkit-text-fill-color:transparent!important;color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+html body #combov #comboDigits::after{display:none!important}
+html body #killv .old-digit,html body #comboDigits .old-digit{display:none!important}/* background-clip:text vẫn tô cả chữ opacity 0 của chữ số cũ */
+html body #combov b{font-family:"Noto Serif",Georgia,serif!important;font-weight:800!important;letter-spacing:0!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+html body #combov.hot #comboDigits{background:linear-gradient(180deg,#FFB347 0%,#E04832 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html body #combov.bump #comboDigits{animation:cbBump .22s ease-out}
+@keyframes cbBump{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+html body #killbox .kl,html body #combov small{font-family:"Noto Serif",Georgia,serif!important;font-style:normal!important;font-weight:700!important;color:#D9B878!important;-webkit-text-stroke:0!important;text-shadow:0 2px 4px rgba(0,0,0,.9)!important}
+/* HP / Nội lực */
+html body .vt{background:linear-gradient(180deg,rgba(214,168,98,.85),rgba(136,102,50,.8))!important;padding:2px 2px 2px 8px!important}
+html body .vt .tr{background:#1A1612!important}
+html body .vr.hp .vt .tr i{background:linear-gradient(180deg,#D93829 0%,#9E1F1B 60%,#6E1412 100%)!important}
+html body .vr.mp .vt .tr i{background:linear-gradient(180deg,#3898E8 0%,#1F62A8 60%,#133C6B 100%)!important}
+html body .vt .tr i:not(.gh):after{display:block;right:0;top:0;bottom:auto;width:auto;left:0;height:30%;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0))!important;filter:none!important;opacity:1!important}
+html body .vt span{font-family:"Noto Serif",Georgia,serif!important;font-weight:700!important;letter-spacing:0!important;color:#F5E9CE!important;text-shadow:0 1px 2px #000,0 0 3px rgba(0,0,0,.9)!important}
+/* Thần Giáng: vàng kim cổ đồng + nền đỏ trầm, không còn hồng */
+html body #godBtn{background:#3B1614!important;box-shadow:0 0 0 2px #7a5a24,0 6px 14px rgba(0,0,0,.6)!important}
+html body #godBtn.ready{box-shadow:0 0 0 2px #E8B84B,0 0 14px rgba(232,184,75,.5),0 6px 14px rgba(0,0,0,.6)!important}
+html body #godBtn .god-ring{--ring:#E8B84B}
+html body #godBtn.cd .god-ring{--ring:#8b7338}
+/* nút kỹ năng: bỏ BẤM, nút i nhỏ mờ, X nổi viền vàng */
+html body .hud-press,html body .sk.manual .sk-mode{display:none!important}
+html body #skills .sk-info,html body .hud-help{width:15px!important;height:15px!important;font-size:9px!important;line-height:15px!important;opacity:.55;transition:opacity .15s}
+html body #skills .sk-info:hover,html body #skills .sk-info:active,html body #skills .sk-info:focus-visible,html body .hud-help:hover,html body .hud-help:active,html body .hud-help:focus-visible{opacity:1}
+html body .sk{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px #7a5f34,0 0 0 2px rgba(0,0,0,.65)!important}
+html body .sk.manual .sk-key{color:#F5E6C0!important}
+html body .sk.ult5{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 2px #E8B84B,0 0 0 3px rgba(0,0,0,.7),0 0 10px rgba(232,184,75,.45)!important}
+@media (max-height:300px){html body .vt span{font-size:7px!important}html body .vr.mp .vt span{font-size:6px!important}html body #killbox{padding:3px 8px 3px!important;top:76px!important}html body #killv{font-size:24px!important}html body #combov #comboDigits{font-size:17px!important}html body #killbox .kl{font-size:9px!important;margin-top:1px!important}html body #combov small{font-size:8px!important;margin-top:0!important}html body #combov{margin-top:2px!important}html body #killbox:before{display:none!important}}
+/* joystick la bàn cổ đồng */
+#joy{border:1px solid rgba(212,161,78,.45)!important;background:rgba(14,16,24,.35)!important}
+#joy:before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(#E8C47A,#E8C47A) 50% 3px/1px 11px no-repeat,linear-gradient(#E8C47A,#E8C47A) 50% calc(100% - 3px)/1px 11px no-repeat,linear-gradient(#E8C47A,#E8C47A) 3px 50%/11px 1px no-repeat,linear-gradient(#E8C47A,#E8C47A) calc(100% - 3px) 50%/11px 1px no-repeat;opacity:.6}
+#joy i{width:44px!important;height:44px!important;margin:-22px!important;background:radial-gradient(circle at 40% 35%,#7a5f34,#3a2a14 70%)!important;border:2px solid #E8C47A!important;box-sizing:border-box;opacity:.75!important}
+#joy:not([hidden]) i{opacity:1!important;box-shadow:0 0 10px rgba(232,196,122,.55)}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -4031,10 +4068,12 @@ const AM_ZONES=[
 const AM_ENC={3:{tier:'boss',types:['nguudau','madien'],pair:1},4:{tier:'mini',types:['huyetsat']},5:{tier:'mini',types:['huyetsat']},6:{tier:'boss',types:['hacvo']},7:{tier:'mini',types:['nghiethoa']},8:{tier:'mini',types:['nghiethoa']},9:{tier:'boss',types:['bachvo']},10:{tier:'mini',types:['thietlao']},11:{tier:'mini',types:['thietlao']},12:{tier:'boss',types:['manhba']},13:{tier:'mini',types:['vongxuyenqt']},14:{tier:'mini',types:['vongxuyenqt']},15:{tier:'boss',types:['phanquan']},18:{tier:'boss',types:['diemvuong']}};
 /* ===== 6 MÔN PHÁI (chủ game chốt 24/11): chỉ là dữ liệu, CHƯA nối vào game (chưa có màn chọn phái, chưa có bộ chiêu ngoài Kiếm) =====
    avatar = chân dung đại diện nam/nữ (ảnh ChatGPT do chủ game đưa, cắt từ tấm tổng hợp). Chỉ Mao Sơn Phái (Kiếm) đã có trong game. */
+/* 30/11 huy hiệu Carbon: khóa code (doanhon, phucma, huyenlinh, truyhon) -> tên file chính thức mới */
+const SECT_CREST={maoson:'maoson',thiencuong:'thiencuong',doanhon:'tramyeu',phucma:'phasat',huyenlinh:'cuuu',truyhon:'truynguyet',cauhon:'cauhon'};
 const SECTS={
  maoson:{n:'Mao Sơn Phái',zh:'茅山派',weapon:'Kiếm & Phù chú',role:'Tầm xa, đạo thuật, phù chú, trấn tà',color:'Xanh đậm, vàng'},
- doanhon:{n:'Trảm Yêu Môn',zh:'斬妖門',weapon:'Trọng Đao',role:'Cận chiến, bạo kích, sát thương diện rộng',color:'Đỏ, đen, vàng đồng'},
- phucma:{n:'Phá Sát Môn',zh:'破煞門',weapon:'Trường Thương',role:'Cận chiến, xuyên phá, trấn sát',color:'Đỏ sẫm, đồng'},
+ doanhon:{n:'Trảm Yêu Ty',zh:'斬妖司',weapon:'Trọng Đao',role:'Cận chiến, bạo kích, sát thương diện rộng',color:'Đỏ, đen, vàng đồng'},
+ phucma:{n:'Phá Sát Doanh',zh:'破煞營',weapon:'Trường Thương',role:'Cận chiến, xuyên phá, trấn sát',color:'Đỏ sẫm, đồng'},
  thiencuong:{n:'Thiên Cương Môn',zh:'天罡門',weapon:'Quyền Cước',role:'Cận chiến, liên kích, cương khí',color:'Trắng, đỏ sẫm'},
  huyenlinh:{n:'Cửu U Tông',zh:'九幽宗',weapon:'Hồn Phiên',role:'Tầm xa, pháp thuật, khống chế',color:'Lục u, đen'},
  truyhon:{n:'Truy Nguyệt Các',zh:'追月閣',weapon:'Cung Tiễn',role:'Tầm xa, xuyên thấu, truy kích',color:'Bạc nguyệt, xanh lam'},
@@ -5526,7 +5565,7 @@ function trPanel(){let b=document.getElementById('trP');if(b)b.remove();b=docume
  <button data-t="mob">+ Quái thật</button>
  <button data-t="reset">Đặt lại cọc</button>
  <button data-t="ao">Áo: ${({hg:'Huyền Giáp',ms:'Bát Quái Bào'})[TR.outfit]||'Mặc định'}</button>
- <button data-t="wpn">Kiếm: ${({thanhphong:'Thanh Phong',thaia:'Thái A',tudien:'Tử Điện',hanthiet:'Hàn Thiết',tramyeu:'Trảm Yêu',thuong1:'Thương',mucanh:'Mực Ảnh',daoquy:'Quỷ Đầu Đao (Trảm Yêu Môn)',tichtruong:'Tích Trượng (Phục Ma Tự)',quyengang:'Găng Quyền (Thiên Cương Môn)',quatban:'Quạt Sắt (Huyền Linh Các)',cungluc:'Cung Truy Hồn (Truy Hồn Cốc)',none:'Tay không (Song Quyền)'})[TR.wpn||'thanhphong']}</button>
+ <button data-t="wpn">Kiếm: ${({thanhphong:'Thanh Phong',thaia:'Thái A',tudien:'Tử Điện',hanthiet:'Hàn Thiết',tramyeu:'Trảm Yêu',thuong1:'Thương',mucanh:'Mực Ảnh',daoquy:'Quỷ Đầu Đao (Trảm Yêu Ty)',tichtruong:'Tích Trượng (Phục Ma Tự)',quyengang:'Găng Quyền (Thiên Cương Môn)',quatban:'Quạt Sắt (Huyền Linh Các)',cungluc:'Cung Truy Hồn (Truy Hồn Cốc)',none:'Tay không (Song Quyền)'})[TR.wpn||'thanhphong']}</button>
  <button data-t="vktest" class="on">TEST Vạn Kiếm</button>
  <span id="trDps">ST/giây: 0</span>
  <button data-t="exit">Ra sảnh</button>`;
@@ -5546,7 +5585,7 @@ function trPanel(){let b=document.getElementById('trP');if(b)b.remove();b=docume
   else if(k==='mob'){for(let i=0;i<4;i++){const a=rnd(0,TAU);spawnEnemy(i===3?'can':'tieu',clamp(P.x+Math.cos(a)*260,40,AW-40),clamp(P.y+Math.sin(a)*200,40,AH-40))}}
   else if(k==='reset'){trPlaceDummies()}
   else if(k==='ao'){TR.outfit=({'':'hg',hg:'ms',ms:''})[TR.outfit||'']||'hg';const g=HERO.wg||'nam';useHero(g,'kiem');t.textContent='Áo: '+(({hg:'Huyền Giáp',ms:'Bát Quái Bào'})[TR.outfit]||'Mặc định')}
-  else if(k==='wpn'){const L=['thanhphong','thaia','tudien','hanthiet','tramyeu','mucanh','thuong1','daoquy','tichtruong','quyengang','quatban','cungluc','kiem01','kiem02','kiem03','kiem04b','kiem04d','kiem05','none'],N={kiem01:'Kiếm 01 Hành Giả',kiem02:'Kiếm 02 Huyền Giáp',kiem03:'Kiếm 03 Tiền Đồng',kiem04b:'Kiếm 04 (B)',kiem04d:'Kiếm 04 (D)',kiem05:'Kiếm 05 Xích Tím',mucanh:'Mực Ảnh',thanhphong:'Thanh Phong',thaia:'Thái A',tudien:'Tử Điện',hanthiet:'Hàn Thiết',tramyeu:'Trảm Yêu',thuong1:'Thương',daoquy:'Quỷ Đầu Đao (Trảm Yêu Môn)',tichtruong:'Tích Trượng (Phục Ma Tự)',quyengang:'Găng Quyền (Thiên Cương Môn)',quatban:'Quạt Sắt (Huyền Linh Các)',cungluc:'Cung Truy Hồn (Truy Hồn Cốc)',none:'Tay không (Song Quyền)'};TR.wpn=L[(L.indexOf(TR.wpn||'thanhphong')+1)%L.length];t.textContent='Kiếm: '+N[TR.wpn]}
+  else if(k==='wpn'){const L=['thanhphong','thaia','tudien','hanthiet','tramyeu','mucanh','thuong1','daoquy','tichtruong','quyengang','quatban','cungluc','kiem01','kiem02','kiem03','kiem04b','kiem04d','kiem05','none'],N={kiem01:'Kiếm 01 Hành Giả',kiem02:'Kiếm 02 Huyền Giáp',kiem03:'Kiếm 03 Tiền Đồng',kiem04b:'Kiếm 04 (B)',kiem04d:'Kiếm 04 (D)',kiem05:'Kiếm 05 Xích Tím',mucanh:'Mực Ảnh',thanhphong:'Thanh Phong',thaia:'Thái A',tudien:'Tử Điện',hanthiet:'Hàn Thiết',tramyeu:'Trảm Yêu',thuong1:'Thương',daoquy:'Quỷ Đầu Đao (Trảm Yêu Ty)',tichtruong:'Tích Trượng (Phục Ma Tự)',quyengang:'Găng Quyền (Thiên Cương Môn)',quatban:'Quạt Sắt (Huyền Linh Các)',cungluc:'Cung Truy Hồn (Truy Hồn Cốc)',none:'Tay không (Song Quyền)'};TR.wpn=L[(L.indexOf(TR.wpn||'thanhphong')+1)%L.length];t.textContent='Kiếm: '+N[TR.wpn]}
   else if(k==='exit'){b.remove();showLobby();return}
   trSave()})}
 const _showLobby=showLobby;showLobby=function(){const b=document.getElementById('trP');if(b)b.remove();return _showLobby.apply(this,arguments)};
@@ -5903,7 +5942,7 @@ function hudSkills(){if(P&&P.kit&&P.kit.w==='dao')for(const n of DH_VFX.concat(D
  const cell=(cls,key,def,level,on)=>{
   if(def.hotkey){
    const label=def.name+' · Chủ động'+(on?'':' · Chưa lĩnh ngộ');
-   return `<div class="sk-slot"><button class="sk manual ${cls}${on?'':' off'}" type="button" data-cast="${key}" data-i="${key}" aria-label="${label}" aria-disabled="${!on}"><span class="sk-mode" aria-hidden="true">BẤM</span><b>${skG(def)}</b>${on?skillRing+'<span class="sk-remaining" hidden></span>':''}<small class="sk-key">${def.hotkey}</small></button><button class="sk-info" type="button" data-info="${key}" aria-label="Xem chi tiết ${def.name}">i</button></div>`;
+   return `<div class="sk-slot"><button class="sk manual ${cls}${def.hotkey==='X'?' ult5':''}${on?'':' off'}" type="button" data-cast="${key}" data-i="${key}" aria-label="${label}" aria-disabled="${!on}"><span class="sk-mode" aria-hidden="true">BẤM</span><b>${skG(def)}</b>${on?skillRing+'<span class="sk-remaining" hidden></span>':''}<small class="sk-key">${def.hotkey}</small></button><button class="sk-info" type="button" data-info="${key}" aria-label="Xem chi tiết ${def.name}">i</button></div>`;
   }
   const auto=def.kind!=='passive';
   const label=auto?'Tự kích hoạt':'Nội tại';
@@ -6678,7 +6717,7 @@ function crHero(t){const cn=$('#crPic');if(!cn)return;const g=cn.getContext('2d'
  }}
 function renderCreate(){const SC=SECTS[cr.sect]||SECTS.maoson,open=sectOpen(cr.sect),W=open?WEAPONS[SECT_WEAPON[cr.sect]]:null,H0=HAIR[cr.gender][cr.hairI];
  $('#crGender').innerHTML=[['nam','Nam'],['nu','Nữ']].map(([k,n])=>`<button class="cxb${cr.gender===k?' on':''}" data-cg="${k}">${n}</button>`).join('');
- $('#crSect').innerHTML=SECT_KEYS.map(k=>{const S0=SECTS[k],on=cr.sect===k;return `<button type="button" class="cxwb cxsb${on?' on':''}${sectOpen(k)?'':' lock'}" data-sect="${k}" aria-pressed="${on}" title="${S0.n} · ${S0.weapon}${sectOpen(k)?'':' · chưa mở khóa'}"><span class="sic big" role="img" aria-label="${S0.weapon}"><img src="assets/ui/phai/crest2_${k}.webp?v=2911phai" width="34" height="34" alt=""></span><b>${S0.n}</b>${sectOpen(k)?'':LOCK_IMG}</button>`}).join('');
+ $('#crSect').innerHTML=SECT_KEYS.map(k=>{const S0=SECTS[k],on=cr.sect===k;return `<button type="button" class="cxwb cxsb${on?' on':''}${sectOpen(k)?'':' lock'}" data-sect="${k}" aria-pressed="${on}" title="${S0.n} · ${S0.weapon}${sectOpen(k)?'':' · chưa mở khóa'}"><span class="sic big" role="img" aria-label="${S0.weapon}"><img src="assets/ui/phai/${SECT_CREST[k]||k}_c.png?v=3011phai7final" width="34" height="34" alt=""></span><b>${S0.n}</b>${sectOpen(k)?'':LOCK_IMG}</button>`}).join('');
  $('#crWInfo').innerHTML=`<span><b>${SC.n}</b> ${SC.zh}</span>${open?'':'<em>Phái này chưa mở khóa, chưa chơi được</em>'}`;
  {const oc=OUTC.find(o=>o.k===(cr.outC||'goc'))||OUTC[0];$('#crHairN').textContent='Nhuộm sắc y phục\n'+outName(oc,cr.gender)}$('#crLock').hidden=!!H0.on;$('#crPic').classList.toggle('dim',!H0.on);
  $('#crOutC').innerHTML=OUTC.filter(o=>!o.g||o.g===cr.gender).map(o=>`<button class="cxc${(cr.outC||'goc')===o.k?' on':''}" data-oc="${o.k}" title="${outName(o,cr.gender)}" aria-label="${outName(o,cr.gender)}"><i style="background:${outSw(o,cr.gender)}"></i></button>`).join('');
@@ -7121,7 +7160,7 @@ function hud(dt){
  if(last.cbv!==P.combo){
   const shown=P.combo>=2||(P.combo===1&&last.cbv>=2);
   if(shown)rollCounter(el.comboDigits,last.cbv>=2?last.cbv:null,P.combo);
-  el.combov.classList.toggle('has-combo',shown);
+  el.combov.classList.toggle('has-combo',shown);el.combov.classList.toggle('hot',shown&&P.combo>=10);if(shown&&last.cbB!==P.combo){if(last.cbB!=null&&P.combo>last.cbB){el.combov.classList.remove('bump');void el.combov.offsetWidth;el.combov.classList.add('bump')}last.cbB=P.combo}
   const reward=comboReward(P.combo),tier=reward.dmg?'dmg':reward.crit?'crit':reward.rage?'rage':'';if(last.cbTier!==tier){if(tier&&(last.cbTier===undefined||['','rage','crit','dmg'].indexOf(tier)>['','rage','crit','dmg'].indexOf(last.cbTier||''))){el.combov.classList.remove('tierup');void el.combov.offsetWidth;el.combov.classList.add('tierup')}el.combov.classList.remove('t-rage','t-crit','t-dmg');if(tier)el.combov.classList.add('t-'+tier);last.cbTier=tier}
   setT('comboBonus',el.comboBonus,reward.label);
   el.comboBonus.title=reward.detail;
