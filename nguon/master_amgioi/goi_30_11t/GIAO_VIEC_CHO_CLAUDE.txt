@@ -1,0 +1,13 @@
+================================================================================
+GÓI ĐỒNG BỘ MAO SƠN PHÁI — BỘ 3 MÀU THANH ĐỒNG · CHU SA · PHÙ CHÚ VÀNG (?v=3011mstc)
+0 PixelLab | Chuẩn Carbon Ultra-Sharp RGBA | 4 VFX (380 KB) + 11 Icon (7 Skill + 4 Passive)
+================================================================================
+
+1. XÓA SẠCH TOÀN BỘ FILE KIẾM & NỔ BÙA CŨ của Mao Sơn trong `game/assets/vfx/` và `game/assets/vfx_mao_son/` để tránh sót ảnh cũ ở ABC / X.
+2. Copy toàn bộ thư mục `assets/` trong gói này vào `game/assets/` (gắn `?v=3011mstc`, giữ `ctx.imageSmoothingEnabled = false` và Alpha 65/35):
+   - `assets/vfx/vfx_ms_flying_sword.png` (& bản sao `ms_sword.png`, `112×32px` — không tua thòng dài, vẽ cỡ ~80–96px giữ đúng aspectRatio để nét căng 1:1 không vỡ pixel!) -> dùng đồng bộ cho **ABC, Q, C (Linh Kiếm Hộ Pháp) và loạt kiếm nhỏ của X**.
+   - `assets/vfx/vfx_ms_colossal_sword.png` (& bản sao `ms_colossal.png`, `560px`) -> nhát **Đại Kiếm cuối Chiêu X**.
+   - `assets/vfx/vfx_ms_tal_burst.png` (& bản sao `ms_burst.png`, `300px`) -> nổ bùa / nổ Hình Nhân Dash / nổ Q.
+   - `assets/vfx/vfx_ms_dash_effigy.png` -> Hình Nhân Thế Mạng đặt tại vị trí cũ khi Lướt (Dash), rung lóe 0.35s rồi nổ bằng `vfx_ms_tal_burst.png`.
+   - Đủ 7 icon HUD (`icon_ms_basic`, `icon_ms_dash`, `icon_ms_q_new`/`icon_ms_q`, `icon_ms_f`, `icon_ms_c`, `icon_ms_x_ult`, `icon_ms_buff`) và đủ 4 icon Nội tại (`icon_ms_pas1_linhphu`, `icon_ms_pas2_linhkiem`, `icon_ms_pas3_nguloi`, `icon_ms_pas4_nguphong`) trong `assets/ui/maoson/`.
+3. Chạy `pack_check.sh` và kiểm thử đủ 8 viewport landscape.
