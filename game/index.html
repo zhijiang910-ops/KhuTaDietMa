@@ -2684,9 +2684,10 @@ html body #hud #skills .sk-remaining{position:absolute!important;left:50%!import
 html body #hud #skills .sk.manual .sk-key{display:grid!important;place-items:center;position:absolute;left:-2px!important;right:auto!important;bottom:-2px!important;top:auto;z-index:8;width:15px;height:15px;border-radius:50%;background:#14100a;box-shadow:0 0 0 1px #c9a45e;font:800 9px/1 "Noto Serif",serif;color:#F5E6C0!important;padding:0;text-shadow:none}
 html body #hud #skills .sk-slot{position:relative}
 html body #hud #skills .sk-info{top:-3px!important;right:-3px!important;z-index:9;opacity:.5}
-html body .vt{container-type:size;background:none!important;clip-path:none!important;filter:none!important;padding:0!important;position:relative}
-html body .vt .tr{position:absolute!important;left:42cqh;right:42cqh;top:17cqh;bottom:19cqh;height:auto!important;clip-path:none!important;border-radius:1px;background:#14100c!important}
-html body .vt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;border-style:solid;border-width:0 51cqh;border-image:url(assets/ui/hud/ui_bar_frame.png?v=3011uihud) 0 44 fill/0 51cqh stretch}
+html body .vt{background:none!important;clip-path:none!important;filter:none!important;padding:0!important;position:relative}
+html body .vt .tr{position:absolute!important;left:10px;right:10px;top:18%;bottom:19%;height:auto!important;clip-path:none!important;border-radius:1px;background:#14100c!important}
+html body .vt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;border-style:solid;border-width:0 12px;border-image:url(assets/ui/hud/ui_bar_frame.png?v=3011uihud) 0 44 fill/0 12px stretch;background:url(assets/ui/hud/ui_bar_frame.png?v=3011uihud) center/100% 100% no-repeat}
+html body .vr.hp .vt{height:24px!important}html body .vr.mp .vt{height:22px!important}
 html body .vt span{z-index:4}
 html body .ve{margin-right:3px!important}
 html body .vr.hp .vt .tr i{background:linear-gradient(180deg,#D93829,#8A1916)!important}
@@ -2703,29 +2704,27 @@ html body #joy.base[hidden]{opacity:.72!important}
 html body #joy:before{display:none!important}
 html body #joy i{width:46px!important;height:46px!important;margin:-23px!important;background:url(assets/ui/hud/ui_joystick_knob.png?v=3011uihud) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;opacity:1!important}
 @media (pointer:coarse),(max-height:520px){
- html body #hud{--s:1;--AR:calc(51px + env(safe-area-inset-right,0px));--AB:calc(42px + env(safe-area-inset-bottom,0px))}
  html body #hud #skills,html body #hud #acts{position:absolute!important;inset:0!important;max-width:none!important;display:block!important;pointer-events:none!important;gap:0!important;transform:none!important}
  html body #hud #skills .skr,html body #hud #skills .skr.s2{display:contents!important}
  html body #hud #skills .sk.emp:not(.ph){display:none!important}
  html body #hud #godBtn #godTxt{display:none!important}
- html body #hud #skills .sk.emp:not(.ph){display:none!important}
- html body #hud #skills .sk-slot,html body #hud #skills .skr.s2>.sk,html body #hud #skills .sk.emp.ph,html body #hud #dashBtn,html body #hud #godBtn{position:absolute!important;pointer-events:auto;margin:0!important;box-sizing:border-box;left:auto!important;top:auto!important;width:calc(var(--d)*var(--s)*1px)!important;height:calc(var(--d)*var(--s)*1px)!important;right:calc(var(--AR) + (var(--x) - var(--d)/2)*var(--s)*1px)!important;bottom:calc(var(--AB) + (var(--y) - var(--d)/2)*var(--s)*1px)!important}
+ html body #hud #skills .sk-slot,html body #hud #skills .skr.s2>.sk,html body #hud #skills .sk.emp.ph,html body #hud #dashBtn,html body #hud #godBtn{position:absolute!important;pointer-events:auto;margin:0!important;box-sizing:border-box;left:auto!important;top:auto!important;width:calc(var(--d)*1px)!important;height:calc(var(--d)*1px)!important;right:calc(var(--r)*1px + env(safe-area-inset-right,0px))!important;bottom:calc(var(--b)*1px + env(safe-area-inset-bottom,0px))!important}
  html body #hud #skills .sk-slot>.sk{width:100%!important;height:100%!important;position:absolute!important;inset:0!important}
- html body #hud #skills .skr:first-child>:nth-child(1){--d:48;--x:78;--y:44}
- html body #hud #skills .skr:first-child>:nth-child(2){--d:48;--x:42;--y:78}
- html body #hud #skills .skr:first-child>:nth-child(3){--d:48;--x:-4;--y:92}
- html body #hud #skills .skr:first-child>:nth-child(4){--d:56;--x:34;--y:6}
- html body #hud #skills .skr:first-child>:nth-child(5){--d:44;--x:130;--y:20}
- html body #hud #dashBtn{--d:46;--x:84;--y:-6}
- html body #hud #godBtn{--d:56;--x:116;--y:104}
- html body #hud #skills .skr.s2>.sk:nth-child(1){--d:30;--x:-22;--y:28}
- html body #hud #skills .skr.s2>.sk:nth-child(2){--d:30;--x:-22;--y:-10}
- html body #hud #skills .sk-slot .sk-remaining{font-size:calc(14px*var(--s))}
- html body #hud #vbars{left:150px!important;right:calc(var(--AR) + 160px*var(--s))!important;width:auto!important;transform:none!important;bottom:max(6px,env(safe-area-inset-bottom))!important}
+ html body #hud #skills .skr:first-child>:nth-child(1){--d:46;--r:98;--b:72}
+ html body #hud #skills .skr:first-child>:nth-child(2){--d:46;--r:60;--b:112}
+ html body #hud #skills .skr:first-child>:nth-child(3){--d:46;--r:10;--b:118}
+ html body #hud #skills .skr:first-child>:nth-child(4){--d:56;--r:24;--b:18}
+ html body #hud #skills .skr:first-child>:nth-child(5){--d:42;--r:158;--b:56}
+ html body #hud #dashBtn{--d:46;--r:106;--b:16}
+ html body #hud #godBtn{--d:52;--r:130;--b:124}
+ html body #hud #skills .skr.s2>.sk:nth-child(1){--d:30;--r:164;--b:14}
+ html body #hud #skills .skr.s2>.sk:nth-child(2){--d:30;--r:206;--b:14}
+ html body #hud #skills .sk-slot .sk-remaining{font-size:14px}
+ html body #hud #skills .sk-info{width:14px!important;height:14px!important;font-size:9px!important;line-height:14px!important;top:0!important;right:0!important}
+ html body #hud #vbars{left:150px!important;right:auto!important;width:min(360px,42vw,calc(100vw - 150px - 250px - env(safe-area-inset-right,0px)))!important;transform:none!important;bottom:max(6px,env(safe-area-inset-bottom))!important}
+ html body #hud #killbox{top:64px!important;right:16px!important;padding:2px 8px!important;transform:scale(.72);transform-origin:top right}
 }
-@media (max-height:380px){html body #hud{--s:.92}}
-@media (max-height:350px){html body #hud{--s:.85}}
-@media (max-height:300px){html body #hud{--s:.78}}
+@media (max-height:300px){html body #hud #killbox .kl,html body #hud #combov small{display:none!important}html body #hud #killbox{transform:scale(.5);top:60px!important}}
 </style>
 </head>
 <body>
