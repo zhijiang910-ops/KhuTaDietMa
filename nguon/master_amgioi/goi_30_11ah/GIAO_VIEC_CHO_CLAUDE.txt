@@ -1,0 +1,34 @@
+================================================================================
+GIAO VIỆC CHO CLAUDE CODE — HOÀN THIỆN CHI TIẾT UI/HUD V2 (CARBON)
+Cache-bust bắt buộc: ?v=3011uiv2
+================================================================================
+
+1. CHÉP 3 SPRITE UI CARBON VÀO `game/assets/ui/hud/` (?v=3011uiv2)
+- assets/ui/hud/ui_icon_hp.png      (64x64   -> Thay icon trái tim pixel cũ bên trái thanh HP!)
+- assets/ui/hud/ui_icon_mana.png    (64x64   -> Thay icon giọt nước pixel cũ bên trái thanh Mana!)
+- assets/ui/hud/ui_btn_ring_ult.png (128x128 -> Bản vành MỎNG NHẸ mới cho Đại Chiêu X, thay bản dày cũ!)
+
+2. SỬA DỨT ĐIỂM 5 CHI TIẾT UI/HUD TRONG `game/index.html`:
+
+[1] Thanh HP & Mana (BỎ SỌC CHÉO + THAY ICON PIXEL):
+- Thay icon trái tim & giọt nước pixel cũ bằng `ui_icon_hp.png` và `ui_icon_mana.png` (`26-28px`).
+- XÓA HẲN sọc chéo (`repeating-linear-gradient(45deg, ...)`) trên ruột thanh HP & Mana!
+- Đổi sang chất lỏng bóng mượt:
+  * HP: `background: linear-gradient(180deg, #E84738 0%, #B8221D 52%, #7D1310 100%); box-shadow: inset 0 2px 2px rgba(255,220,200,0.35);`
+  * Mana: `background: linear-gradient(180deg, #4BA8F8 0%, #1F68B5 52%, #113C70 100%); box-shadow: inset 0 2px 2px rgba(200,235,255,0.35);`
+
+[2] Cắt tròn khít icon trong các ô kỹ năng (HẾT DƯ NÉT LÒI RA NGOÀI):
+- Trên thẻ `<img>` icon kỹ năng bên trong mỗi nút tròn (Dash, Q, F, C, X, V), áp dụng `clip-path: circle(44% at 50% 50%); border-radius: 50%; overflow: hidden;` để 100% nét ảnh nằm gọn bên trong vòng viền, tuyệt đối không lòi góc ra ngoài.
+- Với nút Đại Chiêu `X`: thay `ui_btn_ring_ult.png` vành mỏng mới để icon bên trong to thoáng ngang bằng Q/F/C/V.
+
+[3] Chỉnh đẹp Ô Thần Giáng:
+- Đổi nền sau chân dung Tôn Ngộ Không từ nền trắng sang **nền đen than sâu `#0E1018`** (cắt tròn/bát giác khít bên trong `ui_thangiang_frame.png`, không để lộ viền trắng!).
+- Đổi nhãn chữ `"Thần Giáng - Sẵn sàng"` từ **nền tím hồng cũ** sang **nền đen-đồng (`rgba(16,14,12,0.88)`) viền mảnh vàng kim (`1px solid #E8B84B`), chữ vàng ngà `#F5E4B8`**.
+
+[4] Bật ánh sáng màu nhận biết 7 môn phái sau viền nút (`--sect-glow-rgb`):
+- Tự đổi biến CSS `--sect-glow-rgb` theo môn phái đang chơi:
+  `maoson: 72,142,127` | `thiencuong: 255,179,71` | `tramyeu: 217,30,42` | `phasat: 232,238,245` | `cuuu: 60,224,160` | `truynguyet: 63,169,255` | `cauhon: 168,85,247`
+- Gắn lên container tròn mỗi nút skill:
+  * Bình thường: `box-shadow: 0 0 8px rgba(var(--sect-glow-rgb), 0.32);`
+  * Khi nhấn (`:active`): `box-shadow: 0 0 18px rgba(var(--sect-glow-rgb), 0.82);`
+  * Khi Đại Chiêu `X` đầy Nộ: nhịp thở sáng đều `10px <-> 22px` theo đúng `--sect-glow-rgb` của phái!

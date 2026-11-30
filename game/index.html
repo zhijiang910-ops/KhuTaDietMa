@@ -2665,7 +2665,7 @@ html body .sk.ult5{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 2px #E8B84B,
 #joy:not([hidden]) i{opacity:1!important;box-shadow:0 0 10px rgba(232,196,122,.55)}
 </style>
 <style id="arcHud">/* 30/11 cụm nút VÒNG CUNG + sprite HUD Carbon (gói cum-nut-vong-cung-tru-ta + ui-hud-carbon-hd). Vòng viền đè lên icon tròn; cảm ứng hoặc màn thấp xếp vòng cung góc dưới phải quanh tâm (ô Đánh thường ảo, game tự đánh nên không có nút ABC). */
-:root{--rb:url(assets/ui/hud/ui_btn_ring_basic.png?v=3011arcui);--rs:url(assets/ui/hud/ui_btn_ring_skill.png?v=3011arcui);--ru:url(assets/ui/hud/ui_btn_ring_ult.png?v=3011arcui)}
+:root{--rb:url(assets/ui/hud/ui_btn_ring_basic.png?v=3011arcui);--rs:url(assets/ui/hud/ui_btn_ring_skill.png?v=3011arcui);--ru:url(assets/ui/hud/ui_btn_ring_ult.png?v=3011uiv2)}
 html body #hud #skills .sk:not(.emp),html body #hud #dashBtn{border-radius:50%!important;clip-path:none!important;overflow:visible!important;background-color:#0b0907!important;box-shadow:none!important;border:0!important;filter:none;transition:transform .08s}
 html body #hud #skills .sk.emp{border-radius:50%!important;clip-path:none!important;box-shadow:none!important}
 html body #hud #skills .sk:not(.emp)>b:has(>.skic){inset:9%;border-radius:50%}
@@ -2725,6 +2725,24 @@ html body #joy i{width:46px!important;height:46px!important;margin:-23px!importa
  html body #hud #killbox{top:64px!important;right:16px!important;padding:2px 8px!important;transform:scale(.72);transform-origin:top right}
 }
 @media (max-height:300px){html body #hud #killbox .kl,html body #hud #combov small{display:none!important}html body #hud #killbox{transform:scale(.5);top:60px!important}}
+
+/* ===== UI V2 (gói hoan-thien-ui-hud-v2, ?v=3011uiv2) ===== */
+html body .vt .tr i:not(.gh):before{display:none!important}
+html body .vt .tr i:not(.gh):after{display:none!important}
+html body .vr.hp .vt .tr i:not(.gh){background:linear-gradient(180deg,#E84738 0%,#B8221D 52%,#7D1310 100%)!important;box-shadow:inset 0 2px 2px rgba(255,220,200,.35)}
+html body .vr.mp .vt .tr i:not(.gh){background:linear-gradient(180deg,#4BA8F8 0%,#1F68B5 52%,#113C70 100%)!important;box-shadow:inset 0 2px 2px rgba(200,235,255,.35)}
+html body .vr.hp .ve{width:28px!important;height:28px!important;background:url(assets/ui/hud/ui_icon_hp.png?v=3011uiv2) center/100% 100% no-repeat!important;box-shadow:none!important}
+html body .vr.mp .ve{width:26px!important;height:26px!important;background:url(assets/ui/hud/ui_icon_mana.png?v=3011uiv2) center/100% 100% no-repeat!important;box-shadow:none!important}
+html body .vr .ve svg{display:none!important}
+html body #skills .skic{clip-path:circle(44% at 50% 50%);border-radius:50%;overflow:hidden}
+html body #godBtn:after{background:#0E1018!important}
+html body #godBtn canvas{background:#0E1018!important}
+html body #godBtn #godTxt{background:rgba(16,14,12,.88)!important;border:1px solid #E8B84B!important;color:#F5E4B8!important}
+html body #hud{--sect-glow-rgb:72,142,127}
+html body #hud #skills .sk:not(.emp):not(.off),html body #hud #dashBtn{box-shadow:0 0 8px rgba(var(--sect-glow-rgb),.32)!important}
+html body #hud #skills .sk:not(.emp):not(.off):active,html body #hud #dashBtn:active{box-shadow:0 0 18px rgba(var(--sect-glow-rgb),.82)!important}
+@keyframes arcBreath{0%,100%{box-shadow:0 0 10px rgba(var(--sect-glow-rgb),.5)}50%{box-shadow:0 0 22px rgba(var(--sect-glow-rgb),.9)}}
+html body #hud #skills .sk.ult5:not(.off){filter:none;animation:arcBreath 2.2s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -6012,7 +6030,7 @@ document.addEventListener('click',e=>{if(window.__dhSkip&&performance.now()-wind
  for(const w in SI){const W=WEAPONS[w];if(!W)continue;for(const d of W.kit)if(SI[w][d.id]&&!d.ic)d.ic=SI[w][d.id]}}
 const HVN={'劍':'Kiếm','氣':'Khí','掃':'Quét','影':'Ảnh','萬':'Vạn','刀':'Đao','裂':'Liệt','風':'Phong','破':'Phá','天':'Thiên','槍':'Thương','穿':'Xuyên','龍':'Long','回':'Hồi','雨':'Vũ','棍':'Côn','旋':'Toàn','震':'Chấn','翻':'Phiên','陣':'Trận','符':'Phù','炎':'Viêm','雷':'Lôi','鎮':'Trấn'};const skl=d=>HVN[d.g]||d.name.split(' ').pop();
 const skillRing='<svg class="sk-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle cx="18" cy="18" r="16" pathLength="100" transform="rotate(-90 18 18)"/></svg>';
-function hudSkills(){if(P&&P.kit&&P.kit.w==='dao')for(const n of DH_VFX.concat(DHC_VFX))VFX[n];if(P&&P.kit&&P.kit.w==='quat')for(const n of CU_VFX)VFX[n];if(P&&P.kit&&P.kit.w==='liem')for(const n of CH_VFX)VFX[n];if(P&&P.kit&&(P.kit.w==='truong'||P.kit.w==='cung'))for(const n of PS_VFX.concat(TN_VFX))VFX[n];paintAva();closeSkillInspect();
+function hudSkills(){{const SG={kiem:'72,142,127',quyen:'255,179,71',dao:'217,30,42',truong:'232,238,245',quat:'60,224,160',cung:'63,169,255',liem:'168,85,247'};const hd=document.getElementById('hud');if(hd)hd.style.setProperty('--sect-glow-rgb',SG[P&&P.kit&&P.kit.w]||SG.kiem)}if(P&&P.kit&&P.kit.w==='dao')for(const n of DH_VFX.concat(DHC_VFX))VFX[n];if(P&&P.kit&&P.kit.w==='quat')for(const n of CU_VFX)VFX[n];if(P&&P.kit&&P.kit.w==='liem')for(const n of CH_VFX)VFX[n];if(P&&P.kit&&(P.kit.w==='truong'||P.kit.w==='cung'))for(const n of PS_VFX.concat(TN_VFX))VFX[n];paintAva();closeSkillInspect();
  const cell=(cls,key,def,level,on)=>{
   if(def.hotkey){
    const label=def.name+' · Chủ động'+(on?'':' · Chưa lĩnh ngộ');
