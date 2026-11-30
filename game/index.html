@@ -2755,6 +2755,31 @@ html body .vt .tr i:not(.gh){border-right:2px solid rgba(255,245,220,.85)}
 @keyframes barSheen{from{transform:translateX(-120%)}to{transform:translateX(280%)}}
 </style>
 <style id="cpIcon">html body #hud .acp .cpi{background:url(assets/ui/lobby/ic_lucchien.webp?v=2911sanh) center/contain no-repeat!important;image-rendering:auto!important;filter:brightness(1.4) contrast(1.1) drop-shadow(0 0 3px rgba(255,190,80,.7))!important;width:26px!important;height:26px!important;margin-left:-3px!important}@media (max-height:460px){html body #hud .acp .cpi{width:20px!important;height:20px!important}}</style>
+<style id="hudV2">
+/* 30/11 gói HUD tiến độ + avatar + rơi Linh Hồn/Đồng Tệ (?v=3011huddrops2) */
+html body #top #tbar{background:rgba(14,10,10,.55)!important;border:1px solid #5a432a!important}
+html body #top #wbar{position:relative;height:22px;margin:0 8px;border:0!important;border-radius:2px;background:none!important;box-shadow:none!important;overflow:visible}
+html body #top #wbar::after{content:"";position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:url(assets/ui/hud/ui_wave_bar_frame.png?v=3011huddrops2) center/100% 100% no-repeat;z-index:3}
+html body #top #wbar #wfill{position:absolute;left:11%;right:auto;top:27%;bottom:27%;height:auto;max-width:78%;border-radius:2px;background:linear-gradient(180deg,#FFD27A 0%,#D96B27 50%,#8C2318 100%)!important;-webkit-mask:none!important;mask:none!important;overflow:hidden}
+html body #top #wbar #wfill::before{content:"";position:absolute;left:0;right:0;top:0;height:45%;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0))}
+#tWave,#tPct{color:#F5DFB0;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+#tutSkip{background:rgba(20,16,14,.85)!important;border:1px solid #8C6A3A!important;color:#F5DFB0!important}
+html body #wtime{margin-top:4px;padding:2px 10px;background:rgba(16,13,12,.86);border:1px solid #9A7642;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,220,150,.22);outline:0;color:#F5DFB0;font:800 14px "Noto Serif",serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000}
+html body #wtime #wtimeT{color:#F5DFB0}html body #wtime svg path{stroke:#F5DFB0;fill:none}html body #wtime svg path:last-child{fill:#F5DFB0}
+html body #wtime.warn,html body #wtime.warn #wtimeT{color:#E04632;animation:wtp .8s infinite alternate}html body #wtime.warn svg path{stroke:#E04632}html body #wtime.warn svg path:last-child{fill:#E04632}
+@keyframes wtp{from{opacity:.75}to{opacity:1}}
+html body #avaC{border:2px solid #8C6A3A!important;box-shadow:inset 0 0 4px rgba(0,0,0,.85),0 0 0 1px rgba(24,18,14,.9)!important}
+html body #xpfill{background:linear-gradient(90deg,#3A8C78,#78E2C2)!important;position:relative}
+html body #xpfill::after{content:"";position:absolute;left:0;right:0;top:0;height:45%;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0))}
+html body .axb{border:1px solid #7A5C32!important}
+html body #coins canvas{display:none}html body #coins::before{content:"";width:20px;height:20px;flex:none;background:url(assets/drops/drop_coin_copper.png?v=3011huddrops2) center/contain no-repeat}
+html body #coins.pop::before{animation:cpop .25s}@keyframes cpop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+html body #killv,html body #combov{overflow:visible;line-height:1.15!important;color:#FFF2C6;-webkit-text-stroke:0;text-shadow:-2px 0 #1a0f0a,2px 0 #1a0f0a,0 -2px #1a0f0a,0 2px #1a0f0a,2px 2px #1a0f0a,-2px -2px #1a0f0a}
+html body #killv{font-size:clamp(28px,calc(4*var(--vw)),32px)!important}html body #combov{font-size:28px!important;min-height:34px}html body #combov.hot{color:#FFB347}
+html body #killbox{overflow:visible}
+html body #hud .sk .info,html body #hud .sk .i,html body #hud .sk>i{top:-2px;right:-2px}
+@media (min-width:900px){html body #hud{--liftHud:10px}html body .vt,html body #godBtn{margin-bottom:10px}}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -3171,7 +3196,7 @@ const W2SECT={kiem:'maoson',quyen:'thiencuong',dao:'tramyeu',truong:'phasat',qua
 const sectIdOf=k=>SECT_ALIAS[k]||k;
 const SHARED_ASSETS={
  crests:SECT_IDS.map(k=>'assets/ui/phai/'+k+'_c.png?v=3011phai7final'),/* 7 huy hiệu phái (màn tạo nhân vật) */
- hud:[['ui_bar_frame','3011uihud'],['ui_btn_ring_basic','3011arcui'],['ui_btn_ring_skill','3011arcui'],['ui_btn_ring_ult','3011uiv2'],['ui_icon_hp','3011uiv2'],['ui_icon_mana','3011uiv2'],['ui_joystick_base','3011uihud'],['ui_joystick_knob','3011uihud'],['ui_thangiang_frame','3011uihud']].map(([n,v])=>'assets/ui/hud/'+n+'.png?v='+v),/* sprite HUD Carbon */
+ hud:[['ui_bar_frame','3011uihud'],['ui_btn_ring_basic','3011arcui'],['ui_btn_ring_skill','3011arcui'],['ui_btn_ring_ult','3011uiv2'],['ui_icon_hp','3011uiv2'],['ui_icon_mana','3011uiv2'],['ui_joystick_base','3011uihud'],['ui_joystick_knob','3011uihud'],['ui_thangiang_frame','3011uihud'],['ui_wave_bar_frame','3011huddrops2']].map(([n,v])=>'assets/ui/hud/'+n+'.png?v='+v).concat(['drop_soul_orb','drop_coin_copper'].map(n=>'assets/drops/'+n+'.png?v=3011huddrops2')),/* sprite HUD Carbon */
  target:['line','cone','circle','lock'],/* khung ngắm kỹ năng: TGT[n] */
  status:['armor_break','bleed','burn','detonate_ready','freeze','poison','root','slow','stun'],/* icon trạng thái + vòng điểm nổ: stImg(n) */
  mapEnemy:{vfx:['qc_puff'],ver:{default:'3011tcfinal'}}/* VFX nhỏ dùng chung (khói mềm của mọi phái). Nền map và sheet quái vẫn tải theo map/tầng (prefetchMap, needMons, chEnsure) vì nặng */
@@ -4503,8 +4528,11 @@ function kill(e){
 const SOUL={elite:1,boss:3,reroll:[[50,1],[100,2],[150,3]]};
 /* 30/11 Đồng Tệ rơi (SỐ TẠM, chờ cân bằng): thường 15% x1, Tinh Anh 3, trùm 10; không rơi ở Luyện Công */
 const COIN={norm:[0.15,1],elite:3,boss:10};
-function coinDrop(e){if(!G||G.training)return;const n=e.boss?COIN.boss:e.elite?COIN.elite:(Math.random()<COIN.norm[0]?COIN.norm[1]:0);if(!n)return;save.ngoc=(save.ngoc||0)+n;persist();num(e.x,e.y-(e.r||20)-12,'+'+n+' Đồng Tệ','mpn')}
-function soulDrop(e){if(!G||G.training||!(e.elite||e.boss))return;const n=e.boss?SOUL.boss:SOUL.elite;save.linhhon=(save.linhhon||0)+n;persist();num(e.x,e.y-(e.r||20)-30,'+'+n+' Linh Hồn','mpn')}
+function vdrop(e,k,n){if(!G)return;G.vd=G.vd||[];const m=k==='soul'?Math.min(3,n):Math.min(3,Math.max(1,n));for(let i=0;i<m;i++){if(G.vd.length>=(LOWFX?8:20))G.vd.shift();G.vd.push({k,x:e.x,y:e.y,vx:rnd(-60,60),vy:rnd(-40,40),t:0,lt:G.t,hop:0,ph:rnd(0,6.28),mag:0})}}
+const _vdI={};function imgFor(n){let i=_vdI[n];if(!i){i=_vdI[n]=new Image();i.src='assets/drops/'+n+'.png?v=3011huddrops2'}return i}
+function drawVDrops(c){{const w=el.wtime;if(w)w.classList.toggle('warn',G.wave>=10||(G.am&&false))}const L=G.vd;if(!L||!L.length)return;const si=imgFor('drop_soul_orb'),ci=imgFor('drop_coin_copper');const keep=[];for(const d of L){const dt=Math.min(0.1,Math.max(0,G.t-d.lt));d.lt=G.t;d.t+=dt;const hop=d.t<0.32?Math.sin(Math.PI*d.t/0.32)*14:0;if(d.t<0.32){d.x+=d.vx*dt;d.y+=d.vy*dt}else{const dx=P.x-d.x,dy=P.y-14-d.y,dist=Math.hypot(dx,dy);if(d.t>0.55&&(d.mag||dist<130)){d.mag=Math.min(1,(d.mag||0)+dt*3);const sp=(120+520*d.mag)*dt;d.x+=dx/Math.max(1,dist)*Math.min(sp,dist);d.y+=dy/Math.max(1,dist)*Math.min(sp,dist)}if(dist<16){if(!LOWFX)for(let i=0;i<5;i++)part(d.x,d.y-6,rnd(-60,60),rnd(-70,-10),rnd(0.25,0.4),rnd(2,3.5),d.k==='soul'?'#78E2C2':'#F5DFB0',1);if(d.k==='coin'){const cc=document.getElementById('coins');if(cc){cc.classList.remove('pop');void cc.offsetWidth;cc.classList.add('pop')}}continue}}keep.push(d);const bob=Math.sin(G.t*4.5+d.ph)*3,y=d.y-hop-8+(d.t>=0.32?bob:0);c.save();c.imageSmoothingEnabled=true;if(d.k==='soul'){c.globalCompositeOperation='lighter';c.globalAlpha=0.35;const g=hdSpr('#78E2C2');c.drawImage(g,d.x-22,y-22,44,44);c.globalCompositeOperation='source-over';c.globalAlpha=1;if(imgOk(si))c.drawImage(si,d.x-13,y-13,26,26)}else{const sx=0.72+0.28*Math.abs(Math.cos(G.t*5+d.ph));if(imgOk(ci))c.drawImage(ci,d.x-11*sx,y-11,22*sx,22)}c.restore()}G.vd=keep}
+function coinDrop(e){if(!G||G.training)return;const n=e.boss?COIN.boss:e.elite?COIN.elite:(Math.random()<COIN.norm[0]?COIN.norm[1]:0);if(!n)return;save.ngoc=(save.ngoc||0)+n;persist();vdrop(e,'coin',n);num(e.x,e.y-(e.r||20)-12,'+'+n+' Đồng Tệ','mpn')}
+function soulDrop(e){if(!G||G.training||!(e.elite||e.boss))return;const n=e.boss?SOUL.boss:SOUL.elite;save.linhhon=(save.linhhon||0)+n;persist();vdrop(e,'soul',n);num(e.x,e.y-(e.r||20)-30,'+'+n+' Linh Hồn','mpn')}
 function dropOrb(x,y,k,v){if(G.orbs.length>320){const o=G.orbs.find(o=>o.k===k);if(o){o.v+=v;return}}G.orbs.push({x,y,k,v,vx:rnd(-60,60),vy:rnd(-60,60),mag:0,t:0})}
 function collect(o){
  if(o.k==='xp'){G.xp+=o.v*(1+S.xp/100);G.xpGain=(G.xpGain||0)+o.v*(1+S.xp/100);let need=xpNeed();while(G.xp>=need){G.xp-=need;G.level++;G.lvWave++;qHook('lvl',G.level);P.mods.hp=(P.mods.hp||0)+2;recalc();P.hp=Math.min(S.hp,P.hp+2);if(G.state==='play'){notice('Thăng cấp','+1 lượt tu luyện sau đợt');fx({k:'ring',x:P.x,y:P.y,r0:10,r1:120,c:'#7df0c8',T:0.6})}need=xpNeed()}}
@@ -5796,7 +5824,7 @@ function render(){
   for(const z of G.zones)if(z.kind==='mud'||z.kind==='array'||z.kind==='seal'||z.kind==='fire')drawZone(z);for(const z of G.zones){if(z.kind==='msc')mscDraw(ctx,z,0);else if(z.kind==='dhx')dhxDraw(ctx,z,0);else if(z.kind==='ward'&&P.ward&&P.ward.k==='bell'&&!P.deadAt)tcBellBack(ctx,z);else if(z.kind==='txk')txkGround(ctx,z);else if(z.kind==='msx'&&z.t<2.15&&vok('ms_bagua_outer')){const al=Math.min(1,z.t/0.2)*Math.min(1,(2.15-z.t)/0.3);ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.globalAlpha=0.7*al;ctx.translate(z.x,z.y);ctx.scale(1,0.68);if(vok('ms_bagua_outer')){ctx.save();ctx.rotate(-z.t*0.45);imgOk(VFX.ms_bagua_outer)&&ctx.drawImage(VFX.ms_bagua_outer,-150,-150,300,300);ctx.restore()}if(vok('ms_bagua_inner')){ctx.rotate(z.t*0.75);imgOk(VFX.ms_bagua_inner)&&ctx.drawImage(VFX.ms_bagua_inner,-102,-102,204,204)}ctx.restore();msxWheel(ctx,z)}else if(z.kind==='qcfire')qcFireDraw(ctx,z);
   else if(z.kind==='qcult'){const t=z.t;const al=0.35*(t<0.2?t/0.2:t<1.15?1:Math.max(0,(1.55-t)/0.4));ctx.save();ctx.globalAlpha=al;ctx.fillStyle='rgb(10,4,8)';const hw=VW/ZOOM/2+420,hh=VH/ZOOM/2+420;ctx.fillRect(P.x-hw,P.y-hh,hw*2,hh*2);ctx.restore()}
   else if(z.kind==='vkx2'){/* đại chiêu: nền tối đi để kiếm và quái nổi lên */const t=z.t,al=0.32*(t<0.25?t/0.25:t<z.T-0.5?1:Math.max(0,(z.T-t)/0.5));ctx.save();ctx.globalAlpha=al;ctx.fillStyle='#04050c';ctx.fillRect(z.x-1600,z.y-1200,3200,2400);ctx.restore();if(z.m===3&&t>2.8)vkCrater(ctx,z)}}
-  drawHeal(c);drawPhase2(c);drawChest(c);drawAmPortal(c);drawSkillAim(c);
+  drawHeal(c);drawPhase2(c);drawChest(c);drawVDrops(c);drawAmPortal(c);drawSkillAim(c);
   for(const k of G.corpses){const m=ESPR[k.type],h=CH[m[0]];if(!h.ok)continue;const A=h.meta.anims.death;if(!A)continue;const fi=Math.min(A.f.length-1,Math.floor(k.t*A.fps));if(h.meta.proc){const hv=h.meta.proc==='hover',u=Math.min(1,k.t/0.55);c.save();c.translate(k.x,k.y);if(!hv)c.rotate(u*1.35*k.f);const al=Math.max(0,1-Math.max(0,k.t-0.35)/1.1);c.translate(0,hv?-12-u*18:0);drawSpr(c,h,'death',0,0,0,k.f,espScale(m),false,al);c.restore()}else drawSpr(c,h,'death',fi,k.x,k.y,k.f,espScale(m),false,k.t>1.1?Math.max(0,(1.8-k.t)/0.7):1)}
   for(const o of G.orbs)drawOrb(o);
  }pm('vùng/rương/xác');
