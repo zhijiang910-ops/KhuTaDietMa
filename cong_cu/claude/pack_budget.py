@@ -4,7 +4,7 @@ Thoát mã 1 nếu có gói vượt ngưỡng. Ngưỡng nằm ở BUD (MB): dis
 import json,os,sys
 from PIL import Image
 G=os.path.join(os.path.dirname(__file__),'..','..','game')
-BUD={'boot':(3.5,None),'sanh':(6.5,None),'map':(3.0,45),'vfx':(3.5,80),'mons_floor':(2.5,40),'mons_route':(3.5,55),'sheet':(1.5,40),'god':(1.0,25)}
+BUD={'boot':(3.5,None),'sanh':(6.5,None),'map':(3.0,45),'vfx':(3.5,80),'mons_floor':(2.5,40),'mons_route':(3.5,55),'sheet':(1.5,40),'god':(1.0,25),'sect':(3.5,80),'shared':(1.2,20)}
 cache={}
 def info(src):
     if src in cache:return cache[src]
@@ -33,6 +33,8 @@ for k,v in P['vfx'].items():add('vfx',k,v)
 for k,v in P['mons']['floors'].items():add('mons_floor','tầng '+k,v)
 for k,v in P['mons']['route'].items():add('mons_route','Vượt Ải '+k,v)
 for k,v in P['gods'].items():add('god',k,v)
+for k,v in P.get('sects',{}).items():add('sect',k,v)
+if P.get('shared'):add('shared','dùng chung (mọi phái)',P['shared'])
 for k,v in P['sheets'].items():
     if k.startswith('hero_'):add('sheet',k,v)
 print(f'{"gói":<12}{"tên":<24}{"file":>5}{"tải MB":>9}{"giải nén MB":>13}  ngưỡng       kết quả')
