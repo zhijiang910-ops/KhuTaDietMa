@@ -1,0 +1,4 @@
+REPLACE THIEN CUONG PASSIVE P3 ICON (PHA MA BAT HOAI — TANK SHIELD) (?v=3011tcp3tank)
+
+1. Overwrite Thien Cuong Mon's existing P3 passive icon (`assets/icons/icon_tc_pas3_phamacuong.png` — or the exact filename currently mapped to P3 in `SECT_ASSETS.thiencuong`) with `assets/icons/icon_tc_pas3_phamacuong.png` (256x256 Carbon Full-Bleed).
+2. Bump its cache-bust query string to `?v=3011tcp3tank` so browsers immediately display the new Ancient Bronze Vajra Shield icon for *Pha Ma Bat Hoai* (+15% Max HP, +15% Armor, Max-HP damage scaling).
