@@ -5908,7 +5908,7 @@ function render(){
   c.textAlign='center';c.lineJoin='round';
   for(const n of G.nums){const k=n.t/0.85,crit=n.k==='c';const pop=crit?1+Math.max(0,0.35-n.t)*2.2:1+Math.max(0,0.12-n.t)*3;const zs=1/ZOOM;
    const small=!crit&&!n.big&&(n.k==='w'||n.k==='m'||n.k==='b');const base=(crit?24:n.k==='p'?19:n.k==='w'||n.k==='m'?16:15)*zs*pop*(n.sc||1)*(small?0.8:n.big&&!crit?1.15:1);c.globalAlpha=(k>0.65?(1-k)/0.35:1)*(small?0.7:1);const y=n.y-(crit?n.t*30:n.t*42)*zs;const x=n.x+(n.dx||0)*n.t;if(P&&n.k!=='p'&&n.k!=='h'&&n.k!=='d'&&n.k!=='mpn'&&Math.abs(x-P.x)<46&&y>P.y-90&&y<P.y+10)c.globalAlpha*=0.4;
-   c.font=`400 ${base}px Silkscreen,"Be Vietnam Pro",sans-serif`;c.lineWidth=(crit||n.big?5.5:4)*zs;c.strokeStyle='#1a0904';if(LOWFX){c.fillStyle='#1a0904';c.fillText(n.v,x+zs*1.5,y+zs*1.5)}else c.strokeText(n.v,x,y);
+   c.font=/[^0-9+\-.,%×x ]/i.test(String(n.v))?`800 ${base*0.92}px "Noto Serif","Be Vietnam Pro",serif`/* chữ có dấu tiếng Việt (+1 Đồng Tệ...) không dùng font pixel: Silkscreen thiếu glyph nên lẫn font */:`400 ${base}px Silkscreen,"Be Vietnam Pro",sans-serif`;c.lineWidth=(crit||n.big?5.5:4)*zs;c.strokeStyle='#1a0904';if(LOWFX){c.fillStyle='#1a0904';c.fillText(n.v,x+zs*1.5,y+zs*1.5)}else c.strokeText(n.v,x,y);
    let fill;if(LOWFX)fill=crit?'#ffb83a':n.k==='w'?'#ff8a4a':({m:'#9ad4ff',p:'#ff4a3a',h:'#7dff9a',d:'#cfe9ff',b:'#ffb36a',mpn:'#6fb8ff'}[n.k]||'#fff');else if(crit){const g=c.createLinearGradient(0,y-base,0,y);g.addColorStop(0,'#fff3a0');g.addColorStop(.5,'#ff9a1c');g.addColorStop(1,'#e2380e');fill=g}
    else if(n.k==='w'){const g=c.createLinearGradient(0,y-base,0,y);g.addColorStop(0,'#ffd0a0');g.addColorStop(1,'#ff5a2a');fill=g}
    else fill={m:'#9ad4ff',p:'#ff4a3a',h:'#7dff9a',d:'#cfe9ff',b:'#ffb36a',mpn:'#6fb8ff'}[n.k]||'#fff';
