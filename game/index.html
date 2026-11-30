@@ -2638,16 +2638,6 @@ html body #skills .sk.sk.manual.ult b{font-size:27px!important}
 </style>
 <style id="msv2">.sk.q2on{box-shadow:0 0 0 2px #F2C95C,0 0 12px #F2C95Caa!important}.sk.q2on::after{content:"";position:absolute;left:3px;right:3px;bottom:2px;height:3px;border-radius:2px;background:linear-gradient(90deg,#F2C95C var(--q2,100%),#0008 0);z-index:3;pointer-events:none}</style>
 <style id="hudCarbon">/* 30/11 UI/HUD CHIẾN ĐẤU DARK-WUXIA CARBON (gói huy hiệu 7 phái): số Hạ gục/Liên kích, thanh HP/Nội lực, Thần Giáng vàng kim, bỏ chữ BẤM, nút i nhỏ, nút X nổi, joystick la bàn. Ghi đè bằng html body ... !important */
-html body #killbox{background:rgba(14,16,24,.45)!important;border:1px solid rgba(212,161,78,.35)!important;border-radius:8px!important;padding:6px 12px 5px!important;box-sizing:border-box}
-html body #killv,html body #combov #comboDigits{font-family:"Noto Serif",Georgia,serif!important;font-weight:800!important;font-style:normal!important;letter-spacing:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;background:linear-gradient(180deg,#FFF3C4 0%,#D4A14E 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.9))}
-html body #killv *,html body #combov #comboDigits *{font-family:"Noto Serif",Georgia,serif!important;font-weight:800!important;-webkit-text-fill-color:transparent!important;color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important}
-html body #combov #comboDigits::after{display:none!important}
-html body #killv .old-digit,html body #comboDigits .old-digit{display:none!important}/* background-clip:text vẫn tô cả chữ opacity 0 của chữ số cũ */
-html body #combov b{font-family:"Noto Serif",Georgia,serif!important;font-weight:800!important;letter-spacing:0!important;-webkit-text-stroke:0!important;text-shadow:none!important}
-html body #combov.hot #comboDigits{background:linear-gradient(180deg,#FFB347 0%,#E04832 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
-html body #combov.bump #comboDigits{animation:cbBump .22s ease-out}
-@keyframes cbBump{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
-html body #killbox .kl,html body #combov small{font-family:"Noto Serif",Georgia,serif!important;font-style:normal!important;font-weight:700!important;color:#D9B878!important;-webkit-text-stroke:0!important;text-shadow:0 2px 4px rgba(0,0,0,.9)!important}
 /* HP / Nội lực */
 html body .vt{background:linear-gradient(180deg,rgba(214,168,98,.85),rgba(136,102,50,.8))!important;padding:2px 2px 2px 8px!important}
 html body .vt .tr{background:#1A1612!important}
@@ -2667,7 +2657,7 @@ html body #skills .sk-info:hover,html body #skills .sk-info:active,html body #sk
 html body .sk{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px #7a5f34,0 0 0 2px rgba(0,0,0,.65)!important}
 html body .sk.manual .sk-key{color:#F5E6C0!important}
 html body .sk.ult5{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 2px #E8B84B,0 0 0 3px rgba(0,0,0,.7),0 0 10px rgba(232,184,75,.45)!important}
-@media (max-height:300px){html body .vt span{font-size:7px!important}html body .vr.mp .vt span{font-size:6px!important}html body #killbox{padding:3px 8px 3px!important;top:76px!important}html body #killv{font-size:24px!important}html body #combov #comboDigits{font-size:17px!important}html body #killbox .kl{font-size:9px!important;margin-top:1px!important}html body #combov small{font-size:8px!important;margin-top:0!important}html body #combov{margin-top:2px!important}html body #killbox:before{display:none!important}}
+@media (max-height:300px){html body .vt span{font-size:7px!important}html body .vr.mp .vt span{font-size:6px!important}html body #combov{margin-top:2px!important}html body #killbox:before{display:none!important}}
 /* joystick la bàn cổ đồng */
 #joy{border:1px solid rgba(212,161,78,.45)!important;background:rgba(14,16,24,.35)!important}
 #joy:before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(#E8C47A,#E8C47A) 50% 3px/1px 11px no-repeat,linear-gradient(#E8C47A,#E8C47A) 50% calc(100% - 3px)/1px 11px no-repeat,linear-gradient(#E8C47A,#E8C47A) 3px 50%/11px 1px no-repeat,linear-gradient(#E8C47A,#E8C47A) calc(100% - 3px) 50%/11px 1px no-repeat;opacity:.6}
@@ -2735,7 +2725,7 @@ html body #joy i{width:46px!important;height:46px!important;margin:-23px!importa
 }
 @media (max-height:380px){html body #hud{--s:.92}}
 @media (max-height:350px){html body #hud{--s:.85}}
-@media (max-height:300px){html body #hud{--s:.78}html body #hud #killbox{top:68px!important;transform:scale(.78);transform-origin:top right}}
+@media (max-height:300px){html body #hud{--s:.78}}
 </style>
 </head>
 <body>
