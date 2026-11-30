@@ -2754,6 +2754,7 @@ html body .vt .tr i:not(.gh):after{display:block!important;content:"";position:a
 html body .vt .tr i:not(.gh){border-right:2px solid rgba(255,245,220,.85)}
 @keyframes barSheen{from{transform:translateX(-120%)}to{transform:translateX(280%)}}
 </style>
+<style id="cpIcon">html body #hud .acp .cpi{background:url(assets/ui/lobby/ic_lucchien.webp?v=2911sanh) center/contain no-repeat!important;image-rendering:auto!important;filter:brightness(1.4) contrast(1.1) drop-shadow(0 0 3px rgba(255,190,80,.7))!important;width:26px!important;height:26px!important;margin-left:-3px!important}@media (max-height:460px){html body #hud .acp .cpi{width:20px!important;height:20px!important}}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -4441,7 +4442,7 @@ function hit(e,dmg,o,sx,sy){
 }
 function rawDmg(e,d){if(e.dead)return;e.hp-=d;G.dmgDealt+=d;G.wD+=d;num(e.x,e.y-e.r*1.6-10,Math.round(d),'b');if(e.hp<=0)kill(e)}
 function kill(e){
- if(e.dead)return;e.dead=true;G.kills++;soulDrop(e);cuDrop(e);if(e.elite&&!e.boss&&G.route&&Math.random()<(G.path==='trai'&&G.sw>=3&&G.sw<5?0.4:0.12)+(S.luck||0)*0.004)G.orbs.push({x:e.x,y:e.y,k:'mat',v:1,it:'duoc',vx:rnd(-50,50),vy:rnd(-50,50),mag:0,t:0});if(e.boss&&G.route&&G.keo){G.keoDone=G.keoN>=2;notice(G.keoDone?'Kèo săn trùm thành công':'Kèo săn trùm thất bại',G.keoDone?'Rương trùm thêm 1 lượt roll dược liệu':'Chưa phá đủ cột băng trước khi trùm ngã')}if(!G.arena)G.wK++;if(G.arena&&e.nm){const x=e.x,y=e.y;later(0.9,()=>arenaChest(x,y))}qHook('kill',1);if(e.elite)qHook('elite',1);if(G.ev&&G.ev.on&&!G.ev.fail)evKill(e);if(ESPR[e.type]&&G.corpses.length<60)G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f||1,t:0});if(e.elite){sfx('moying_impact',0.5,0.1);fx({k:'ink',x:e.x,y:e.y-30,T:0.45})}if(e.boss)sfx('rulai_fall',0.7,0);
+ if(e.dead)return;e.dead=true;G.kills++;soulDrop(e);coinDrop(e);cuDrop(e);if(e.elite&&!e.boss&&G.route&&Math.random()<(G.path==='trai'&&G.sw>=3&&G.sw<5?0.4:0.12)+(S.luck||0)*0.004)G.orbs.push({x:e.x,y:e.y,k:'mat',v:1,it:'duoc',vx:rnd(-50,50),vy:rnd(-50,50),mag:0,t:0});if(e.boss&&G.route&&G.keo){G.keoDone=G.keoN>=2;notice(G.keoDone?'Kèo săn trùm thành công':'Kèo săn trùm thất bại',G.keoDone?'Rương trùm thêm 1 lượt roll dược liệu':'Chưa phá đủ cột băng trước khi trùm ngã')}if(!G.arena)G.wK++;if(G.arena&&e.nm){const x=e.x,y=e.y;later(0.9,()=>arenaChest(x,y))}qHook('kill',1);if(e.elite)qHook('elite',1);if(G.ev&&G.ev.on&&!G.ev.fail)evKill(e);if(ESPR[e.type]&&G.corpses.length<60)G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f||1,t:0});if(e.elite){sfx('moying_impact',0.5,0.1);fx({k:'ink',x:e.x,y:e.y-30,T:0.45})}if(e.boss)sfx('rulai_fall',0.7,0);
  if(G.am&&e.amG){amGuardKill(e);return}
  if(e.boss){if(G.route)recordBossVictory();G.boss=null;notice('Ngưu Ma Vương bại trận!');G.slow=1.6;burst(e.x,e.y-40,'#ffcf4a',60);G.shake=20;const bx=e.x,by=e.y;later(1.2,()=>{for(const o of G.enemies)if(!o.dead){burst(o.x,o.y-10,'#553322',4);o.dead=true}G.spawnQ=[];G.eproj=[];G.haz=[];dropChest(bx,by)});return}
  const L=S.luck;
@@ -4456,6 +4457,9 @@ function kill(e){
 }
 /* 28/11 Linh Hồn (chủ game duyệt SỐ TẠM, chỉnh ở SOUL): rơi khi hạ tinh anh/trùm trong ải và Âm Giới, cộng thẳng vào save.linhhon (giữ cả khi gục ngã); dùng cho lượt đổi thẻ 4–6 */
 const SOUL={elite:1,boss:3,reroll:[[50,1],[100,2],[150,3]]};
+/* 30/11 Đồng Tệ rơi (SỐ TẠM, chờ cân bằng): thường 15% x1, Tinh Anh 3, trùm 10; không rơi ở Luyện Công */
+const COIN={norm:[0.15,1],elite:3,boss:10};
+function coinDrop(e){if(!G||G.training)return;const n=e.boss?COIN.boss:e.elite?COIN.elite:(Math.random()<COIN.norm[0]?COIN.norm[1]:0);if(!n)return;save.ngoc=(save.ngoc||0)+n;persist();num(e.x,e.y-(e.r||20)-12,'+'+n+' Đồng Tệ','mpn')}
 function soulDrop(e){if(!G||G.training||!(e.elite||e.boss))return;const n=e.boss?SOUL.boss:SOUL.elite;save.linhhon=(save.linhhon||0)+n;persist();num(e.x,e.y-(e.r||20)-30,'+'+n+' Linh Hồn','mpn')}
 function dropOrb(x,y,k,v){if(G.orbs.length>320){const o=G.orbs.find(o=>o.k===k);if(o){o.v+=v;return}}G.orbs.push({x,y,k,v,vx:rnd(-60,60),vy:rnd(-60,60),mag:0,t:0})}
 function collect(o){
