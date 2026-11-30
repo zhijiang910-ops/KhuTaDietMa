@@ -4,7 +4,7 @@ Thoát mã 1 nếu có gói vượt ngưỡng. Ngưỡng nằm ở BUD (MB): dis
 import json,os,sys
 from PIL import Image
 G=os.path.join(os.path.dirname(__file__),'..','..','game')
-BUD={'boot':(8.5,None),'map':(3.0,45),'vfx':(3.5,80),'mons_floor':(2.5,40),'mons_route':(3.5,55),'sheet':(1.5,40),'god':(1.0,25)}
+BUD={'boot':(3.5,None),'sanh':(6.5,None),'map':(3.0,45),'vfx':(3.5,80),'mons_floor':(2.5,40),'mons_route':(3.5,55),'sheet':(1.5,40),'god':(1.0,25)}
 cache={}
 def info(src):
     if src in cache:return cache[src]
@@ -25,6 +25,9 @@ def add(kind,name,srcs):
 boot=[x[0] for x in P.get('boot',[])];bd=sum(x[1] for x in P.get('boot',[]))/1048576
 rows.append(('boot','mở game (đo mạng)',len(boot),bd,sum(info(x)[1] for x in set(boot))/1048576,BUD['boot'][0],None,bd<=BUD['boot'][0]))
 if bd>BUD['boot'][0]:bad.append('boot')
+sd=sum(x[1] for x in P.get('sanh',[]))/1048576
+rows.append(('sanh','tải sẵn ở sảnh',len(P.get('sanh',[])),sd,0,BUD['sanh'][0],None,sd<=BUD['sanh'][0]))
+if sd>BUD['sanh'][0]:bad.append('sanh')
 for k,v in P['maps'].items():add('map',k,v)
 for k,v in P['vfx'].items():add('vfx',k,v)
 for k,v in P['mons']['floors'].items():add('mons_floor','tầng '+k,v)
