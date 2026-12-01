@@ -1,0 +1,32 @@
+TRAM YEU TY — ALL-IN-ONE FULL 24-ASSET BONE-RED-BLACK CARBON PACK (11 ICONS + 13 VFX) (?v=0112ty100)
+
+Copy all 11 icons into `assets/icons/` and all 13 VFX into `assets/vfx/`, replacing any older Tram Yeu Ty files.
+Register ALL 24 assets strictly inside `SECT_ASSETS.tramyeu` (per-sect lazy loader in `game/index.html`, cache-bust `?v=0112ty100`, NEVER preload into `SHARED_ASSETS`).
+
+0. [CLEANUP]: Ensure obsolete legacy `dh_*` / `dhc_*` VFX and `dh_*.webp` icons are removed (keep weapon `dhcotdao.png` and crest `tramyeu_c.png`). Palette: Bleached Ivory Bone (`#EFE7D6`), Crimson Blood-Red (`#D91E2A`), Ink Black (`#0A0A0D`), `--sect-glow-rgb: 217, 30, 42`.
+
+1. [Icons & `SKILL_TARGET_CONFIG.tramyeu`]:
+   - Basic ABC (`icon_ty_basic.png`, `instant`), Dash (`icon_ty_dash.png`, `instant`, CD `3.5s`), Q (`icon_ty_q.png`, `cone`, CD `5.5s`), F (`icon_ty_f.png`, `instant`, CD `12s`, `4.5s`), C (`icon_ty_c.png`, `line`, CD `8.5s`), Buff V (`icon_ty_buff.png`, `instant`, CD `16s`, `6s`), Ultimate X (`icon_ty_x_ult.png`, `circle_ground`, CD `26s`, `5s`), Passives P1-P4 (`icon_ty_pas1_huyetnhan.png`, `icon_ty_pas2_laonguc.png`, `icon_ty_pas3_thihuyet.png`, `icon_ty_pas4_cuquy.png`).
+
+2. [Basic ABC, Dash, Q & C (Zero Off-Palette Orange Bursts)]:
+   - Basic A & B: draw `vfx_ty_basic_slash.png` (apex already faces RIGHT `+X` — rotate strictly by `aimAngle`, NO `+Math.PI` flip!) at `~120px`, `+22px` ahead, flip Hit B vertically (`scaleY = -1`); apply 1 Bleed stack (`status_bleed.png` + `vfx_ty_bleed_mark.png`, max 5). Hit C: wider `vfx_ty_basic_c_xslash.png` (`hitstop 0.04s`).
+   - Dash: cutting dash leaving `vfx_ty_dash_cut.png` (`0.22s`, NO character afterimages), refreshes Bleed duration.
+   - Q (*Huyet Dao Khai Cot*): forward crescent `vfx_ty_q_crescent.png` (already faces RIGHT `+X`), applies 2 Bleed stacks + Slow 20% for `1.8s` (`status_slow.png`).
+   - C (*Huyet Vuc Nhi Tram*): short forward dash snapping 2 crisscrossing `vfx_ty_c_spatial_slash.png` beams (`+28°`, `-32°`, `lighter`), applies 2 Bleed stacks.
+   - All Tram Yeu Ty impact/detonation bursts MUST use `vfx_ty_f_blood_burst.png` (never Thien Cuong's orange burst).
+
+3. [Skill F (*Cu Quy Thu*) — Colossal 180px Onikiri Shoulder-Stand Autonomous Arm (4.5s)]:
+   - Hover `vfx_ty_f_cu_quy_arm.png` at **`180px` tall** behind/above the player's back shoulder using smooth spring follow (`lerp 0.15` toward `(player.x - facingDir * 32, player.y - 48)`) + sinusoidal breathing (`±4px`), mirrored via `scale(facingDir, 1)` around its **top-shoulder pivot (`dw * 0.50, dh * 0.15`)**.
+   - Every `1.0s` (4 strikes total), autonomously lock the nearest enemy (prioritizing 5-stack Bleeding targets) even while the player moves: wind up `-0.85 rad` (`0.08s`, crimson `lighter` flash) -> **reach forward `+36px` and swing `-0.85 rad -> +1.10 rad` (`0.14s`)** unleashing `vfx_ty_f_great_cleave.png` (`190px`, `lighter`) right along the extended blade arc -> smoothly retract to shoulder (`0.18s`). On 5-stack Bleed targets, detonate `vfx_ty_f_blood_burst.png` (and P4 refunds `1.5s` F cooldown).
+
+4. [Buff V (*Thi Huyet Cuong Y* — CC Cleanse + Dedicated Frenzy Aura, 6s)]:
+   - Castable while CC'd: cleanse ALL active CC + grant `0.8s` CC immunity with `vfx_ty_f_blood_burst.png` (`scale 0.5 -> 1.1`, `lighter`).
+   - Grant `+15% Attack Speed` & `8% Lifesteal` for `6s`, visibly rendering the dedicated **`vfx_ty_v_frenzy_aura.png`** under the player's feet (`88px` diameter, `scaleY = 0.66`, `alpha 0.86`, rotating `+2.0 rad/s`) + 5 rising crimson sparks + boosted crimson rim-light (`alpha 0.85`).
+
+5. [Ultimate X (*Huyet Cot Lao Nguc* — 6 Bone-Ribbed Obsidian Pillars + Floating Runes, 5s)]:
+   - Dim battlefield `42%` (`rgba(6, 2, 4, 0.42)`).
+   - Match `vfx_ty_x_domain_ring.png` (`scaleY = 0.76`) to the EXACT radius of the 6 erupting `vfx_ty_x_rune_pillar.png` pillars (`1.35x` scale, Y-sorted back-3 behind / front-3 in front, pulsing `lighter` glow pass `alpha 0.35 + 0.14 * Math.sin(t * 6)` + `hitstop 0.08s` + vertical shake `5px`).
+   - Render 2 counter-rotating `lighter` layers of `vfx_ty_x_floating_runes.png` (`y - 26px` at `+0.65 rad/s` and `y - 54px` at `-0.45 rad/s`). Trapped enemies cannot exit for `5s` (wall contact bounces them inward `+24px` + `vfx_ty_f_blood_burst.png` scale `0.45` + 1 Bleed stack + P2 `+10%` DMG taken for `2s`); inside prison Tram Yeu Ty gains `+20% Damage & +15% Crit Rate`.
+
+6. [Verification]:
+   - Run `sect_smoke.js` and visually verify live screenshots of Basic A/B, Skill F (180px Onikiri arm), Buff V (`vfx_ty_v_frenzy_aura.png`), and Ultimate X (6 bone-ribbed pillars + floating runes) before reporting done.
