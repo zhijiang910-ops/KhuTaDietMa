@@ -2834,6 +2834,7 @@ html body #create .cxR #crSect .cxwb{justify-content:flex-start!important}
 html body #create .cxbar #crGo{font-size:calc(var(--nd)*.56)!important}
 html body #create .cxR #crSk .cxskr:not(:first-child){display:none!important}
 </style>
+<style id="noInfoBadge">.sk-info,.hud-help,#dashHelp,#godHelp,#danHelp{display:none!important}</style>
 <style id="hudCur">
 /* 01/12 hàng tiền tệ góc trái (Đồng xu + Linh Hồn) và khối Hạ gục/Liên kích không cắt mép phải */
 html body #hud #curRow{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(max(10px,env(safe-area-inset-top)) + 2px + 65px + 14px);display:flex;align-items:center;gap:8px;z-index:6;pointer-events:none}
@@ -6240,7 +6241,7 @@ function hudSkills(){{const SG={kiem:'72,142,127',quyen:'255,179,71',dao:'217,30
  const cell=(cls,key,def,level,on)=>{
   if(def.hotkey){
    const label=def.name+' · Chủ động'+(on?'':' · Chưa lĩnh ngộ');
-   return `<div class="sk-slot"><button class="sk manual ${cls}${def.hotkey==='X'?' ult5':''}${on?'':' off'}" type="button" data-cast="${key}" data-i="${key}" aria-label="${label}" aria-disabled="${!on}"><span class="sk-mode" aria-hidden="true">BẤM</span><b>${skG(def)}</b>${on?skillRing+'<span class="sk-remaining" hidden></span>':''}<small class="sk-key">${def.hotkey}</small></button><button class="sk-info" type="button" data-info="${key}" aria-label="Xem chi tiết ${def.name}">i</button></div>`;
+   return `<div class="sk-slot"><button class="sk manual ${cls}${def.hotkey==='X'?' ult5':''}${on?'':' off'}" type="button" data-cast="${key}" data-i="${key}" aria-label="${label}" aria-disabled="${!on}"><span class="sk-mode" aria-hidden="true">BẤM</span><b>${skG(def)}</b>${on?skillRing+'<span class="sk-remaining" hidden></span>':''}<small class="sk-key">${def.hotkey}</small></button></div>`;
   }
   const auto=def.kind!=='passive';
   const label=auto?'Tự kích hoạt':'Nội tại';
@@ -6429,6 +6430,20 @@ $('#hud').addEventListener('click',e=>{
  const trigger=e.target.closest('[data-info]');
  if(trigger)openSkillInspect(trigger.dataset.info,trigger);
 });
+
+/* 01/12 nhấn giữ đứng yên 1,5 s trên nút kỹ năng = xem chi tiết (thay nút i); chuột phải cũng mở */
+(()=>{const LP=1500,MV=10;let tm=null,st=null,done=false;
+ const keyOf=b=>b.dataset.cast||b.dataset.info||(b.id==='dashBtn'?'dash':b.id==='godBtn'?'god':b.id==='danBtn'?'dan':null);
+ const find=t=>t&&t.closest&&t.closest('#hud [data-cast],#hud [data-info],#hud #dashBtn,#hud #godBtn,#hud #danBtn');
+ const clr=()=>{if(tm){clearTimeout(tm);tm=null}st=null};
+ document.addEventListener('pointerdown',e=>{done=false;clr();const b=find(e.target);if(!b)return;const k=keyOf(b);if(!k)return;st={x:e.clientX,y:e.clientY,id:e.pointerId};
+  tm=setTimeout(()=>{tm=null;if(!st)return;done=true;st=null;window.__aimBlk=performance.now();cancelSkillAim();AIMH.key=null;openSkillInspect(k,b)},LP)},true);
+ addEventListener('pointermove',e=>{if(st&&e.pointerId===st.id&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>MV)clr()},true);
+ addEventListener('pointerup',e=>{if(st&&e.pointerId===st.id)clr();if(done)window.__aimBlk=performance.now()},true);
+ addEventListener('pointercancel',clr,true);
+ document.addEventListener('click',e=>{if(done&&find(e.target)){done=false;e.stopImmediatePropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{const b=find(e.target);if(!b)return;const k=keyOf(b);if(!k)return;e.preventDefault();clr();done=true;cancelSkillAim();AIMH.key=null;openSkillInspect(k,b)},true);
+})();
 $('#skillInspectClose').addEventListener('click',()=>closeSkillInspect(true));
 $('#skillInspect').addEventListener('click',e=>{if(e.target===$('#skillInspect'))closeSkillInspect(true)});
 $('#skillInspectUse').addEventListener('click',()=>{
