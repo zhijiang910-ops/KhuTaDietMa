@@ -4362,14 +4362,14 @@ const AM_ENC={3:{tier:'boss',types:['nguudau','madien'],pair:1},4:{tier:'mini',t
 /* 30/11 huy hiệu Carbon: khóa code (doanhon, phucma, huyenlinh, truyhon) -> tên file chính thức mới */
 const SECT_CREST={maoson:'maoson',thiencuong:'thiencuong',doanhon:'tramyeu',phucma:'phasat',huyenlinh:'cuuu',truyhon:'truynguyet',cauhon:'cauhon',bachcot:'bachcot'};
 const SECTS={
- maoson:{n:'Mao Sơn Phái',zh:'茅山派',weapon:'Kiếm & Phù chú',role:'Tầm xa, đạo thuật, phù chú, trấn tà',color:'Xanh đậm, vàng'},
- doanhon:{n:'Trảm Yêu Ty',zh:'斬妖司',weapon:'Trọng Đao',role:'Cận chiến, bạo kích, sát thương diện rộng',color:'Đỏ, đen, vàng đồng'},
- phucma:{n:'Phá Sát Doanh',zh:'破煞營',weapon:'Trường Thương',role:'Cận chiến, xuyên phá, trấn sát',color:'Đỏ sẫm, đồng'},
- thiencuong:{n:'Thiên Cương Môn',zh:'天罡門',weapon:'Quyền Cước',role:'Đỡ Đòn / Khống Chế',color:'Trắng, đỏ sẫm'},
- huyenlinh:{n:'Cửu U Tông',zh:'九幽宗',weapon:'Hồn Phiên',role:'Tầm xa, pháp thuật, khống chế',color:'Lục u, đen'},
- truyhon:{n:'Truy Nguyệt Các',zh:'追月閣',weapon:'Cung Tiễn',role:'Tầm xa, xuyên thấu, truy kích',color:'Bạc nguyệt, xanh lam'},
- cauhon:{n:'Câu Hồn Điện',zh:'勾魂殿',weapon:'Song Liềm Xích',role:'Hai thế: cận chiến song liềm và tầm xa quăng xích',color:'Đen huyền, tím điện'},
- bachcot:{n:'Bạch Cốt Uyên',zh:'白骨淵',weapon:'Cốt Liêm',role:'Cận chiến, phá giáp, cộng dồn Toái Cốt',color:'Đen tuyền, xương ngà'}
+ maoson:{n:'Mao Sơn Phái',zh:'茅山派',weapon:'Kiếm & Phù chú',role:'Tầm xa, phù chú',color:'Xanh đậm, vàng'},
+ doanhon:{n:'Trảm Yêu Ty',zh:'斬妖司',weapon:'Trọng Đao',role:'Cận chiến, bạo kích',color:'Đỏ, đen, vàng đồng'},
+ phucma:{n:'Phá Sát Doanh',zh:'破煞營',weapon:'Trường Thương',role:'Cận chiến, xuyên phá',color:'Đỏ sẫm, đồng'},
+ thiencuong:{n:'Thiên Cương Môn',zh:'天罡門',weapon:'Quyền Cước',role:'Cận chiến, tank',color:'Trắng, đỏ sẫm'},
+ huyenlinh:{n:'Cửu U Tông',zh:'九幽宗',weapon:'Hồn Phiên',role:'Tầm xa, triệu hồi',color:'Lục u, đen'},
+ truyhon:{n:'Truy Nguyệt Các',zh:'追月閣',weapon:'Cung Tiễn',role:'Tầm xa, xạ thủ',color:'Bạc nguyệt, xanh lam'},
+ cauhon:{n:'Câu Hồn Điện',zh:'勾魂殿',weapon:'Song Liềm Xích',role:'Cận chiến, tầm xa',color:'Đen huyền, tím điện'},
+ bachcot:{n:'Bạch Cốt Uyên',zh:'白骨淵',weapon:'Cốt Liêm',role:'Cận chiến, phá giáp',color:'Đen tuyền, xương ngà'}
 };
 for(const k in SECTS)SECTS[k].avatar={nam:'assets/portraits/phai-'+k+'-nam.webp',nu:'assets/portraits/phai-'+k+'-nu.webp'};
 function amFloor(n){const z=AM_ZONES.find(z=>n>=z.f[0]&&n<=z.f[1]);if(!z)return null;const e=AM_ENC[n]||null;return{n,zone:z.id,map:z.map,pool:z.pool.slice(),elites:z.elite[n-z.f[0]],boss:e&&{tier:e.tier,types:e.types.slice(),pair:!!e.pair}}}
