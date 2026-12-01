@@ -2833,6 +2833,35 @@ html body #create .cxR #crSect .cxwb{justify-content:flex-start!important}
 html body #create .cxbar #crGo{font-size:calc(var(--nd)*.56)!important}
 html body #create .cxR #crSk .cxskr:not(:first-child){display:none!important}
 </style>
+<style id="hudCur">
+/* 01/12 hàng tiền tệ góc trái (Đồng xu + Linh Hồn) và khối Hạ gục/Liên kích không cắt mép phải */
+html body #hud #curRow{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(max(10px,env(safe-area-inset-top)) + 2px + 65px + 14px);display:flex;align-items:center;gap:8px;z-index:6;pointer-events:none}
+@media (max-height:520px){html body #hud #curRow{top:calc(max(10px,env(safe-area-inset-top)) + 2px + 57px + 14px)}}
+html body #hud #curRow #coins,html body #hud #curRow #souls{position:static!important;top:auto!important;left:auto!important;margin:0!important;transform:none!important;display:inline-flex!important;align-items:center!important;gap:6px!important;min-width:0!important;height:28px;box-sizing:border-box;padding:3px 12px 3px 6px!important;border:1px solid #8C6A3A!important;border-radius:999px!important;background:linear-gradient(180deg,#17120d,#0b0806)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.55)!important}
+html body #hud #curRow #souls::before{content:"";width:20px;height:20px;flex:none;background:url(assets/drops/drop_soul_orb.png?v=3011huddrops2) center/contain no-repeat}
+html body #hud #curRow #coins::before{width:20px!important;height:20px!important}
+html body #hud #curRow #coinv,html body #hud #curRow #soulv{font:800 14px/1 "Be Vietnam Pro",sans-serif!important;color:#F5E3BD!important;min-width:14px;text-align:left}
+html body #hud #curRow #soulv{transition:text-shadow .25s,color .25s}
+html body #hud #curRow #souls.pop #soulv{color:#D8FFF0!important;text-shadow:0 0 8px #78E2C2,0 0 2px #78E2C2}
+html body #hud #curRow #souls::before,html body #hud #curRow #coins::before{transform-origin:50% 50%}
+html body #hud #curRow .frm::after{display:none!important}
+html body #hud #curRow #souls.pop::before{animation:cpop .25s}
+html body #hud #killbox{top:66px!important;right:max(18px,env(safe-area-inset-right,18px))!important;left:auto!important;bottom:auto!important;text-align:right!important;overflow:visible!important;padding-right:4px;transform:none!important;display:flex;flex-direction:column;align-items:flex-end;line-height:1.05}
+html body #hud #killbox:before{display:none!important}
+html body #hud #killv{font-size:36px!important;line-height:1.05!important;font-weight:800;color:#FFF2C6!important;overflow:visible;text-shadow:-2px 0 #1a0f0a,2px 0 #1a0f0a,0 -2px #1a0f0a,0 2px #1a0f0a,2px 2px #1a0f0a,-2px -2px #1a0f0a,2px -2px #1a0f0a,-2px 2px #1a0f0a!important}
+html body #hud #killbox>.kl{font:700 13px/1.25 "Noto Serif",serif!important;color:#efe4cc;margin:1px 0 0;overflow:visible;text-shadow:0 1px 2px #000,0 0 3px #000}
+html body #hud #combov{font-size:32px!important;line-height:1.05!important;min-height:0;margin-top:8px!important;text-align:right!important;overflow:visible;font-weight:800;color:#FFF2C6!important;text-shadow:-2px 0 #1a0f0a,2px 0 #1a0f0a,0 -2px #1a0f0a,0 2px #1a0f0a,2px 2px #1a0f0a,-2px -2px #1a0f0a,2px -2px #1a0f0a,-2px 2px #1a0f0a!important}
+html body #hud #combov.hot{color:#FFB347!important}
+html body #hud #combov small{font:700 13px/1.25 "Noto Serif",serif!important;color:#efe4cc;overflow:visible;text-shadow:0 1px 2px #000,0 0 3px #000;margin-top:1px}
+@media (max-height:300px){html body #hud #killbox{top:54px!important;display:grid!important;grid-template-columns:auto auto;justify-content:end;align-items:baseline;column-gap:6px;row-gap:0;transform:none!important}
+html body #hud #killv{font-size:26px!important;grid-column:1;grid-row:1}
+html body #hud #killbox>.kl{display:block!important;font-size:11px!important;grid-column:2;grid-row:1;margin:0}
+html body #hud #combov{grid-column:1/3;grid-row:2;margin:0!important}
+html body #hud #combov.has-combo{display:contents!important}
+html body #hud #combov.has-combo #comboDigits{grid-column:1;grid-row:2;font-size:22px!important;line-height:1.05;text-align:right}
+html body #hud #combov small{display:block!important;grid-column:2;grid-row:2;font-size:11px!important;margin:0;align-self:baseline}
+html body #hud #combov #comboBonus{display:none}}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -2843,7 +2872,7 @@ html body #create .cxR #crSk .cxskr:not(:first-child){display:none!important}
 <div id="hud" hidden>
  <div id="lowVig" aria-hidden="true"></div>
  <div id="ava"><button id="avaBtn" tabindex="-1" aria-hidden="true"><canvas id="avaC" width="64" height="64"></canvas><b id="avaLv">1</b><em class="avtag">Thần Giáng!</em></button><div class="avn"><span id="avaName">Người phàm</span><div class="axp"><b id="lvlv">Cấp 1</b><div class="axb"><i id="xpfill"></i></div><em id="xptxt"></em></div><div class="acp" title="Lực chiến"><i class="cpi" aria-hidden="true"></i><small>Lực chiến</small><b id="cpv">0</b></div><small id="avaSt" hidden></small><div id="avaFx"></div></div></div>
- <div id="coins" class="frm"><canvas id="coinIco" width="13" height="13"></canvas><b id="coinv">0</b></div>
+ <div id="curRow"><div id="coins" class="frm"><canvas id="coinIco" width="13" height="13"></canvas><b id="coinv">0</b></div><div id="souls" class="frm" title="Linh Hồn"><b id="soulv">0</b></div></div>
  <div id="top"><div id="tbar"><b id="tStage">Màn 1</b><i class="tsep"></i><span id="tWave">Đợt 1/5</span><div id="wbar"><i id="wfill"></i></div><em id="tPct">0%</em><span id="wl2" hidden></span><span id="wr2" hidden></span></div><div id="wtime"><svg viewBox="0 0 12 16" class="hgs"><path d="M1 1h10M1 15h10M2 1c0 4 4 5 4 7s-4 3-4 7M10 1c0 4-4 5-4 7s4 3 4 7" fill="none" stroke="#f5e3bd" stroke-width="1.6"/><path d="M4 13h4l-2-3z" fill="#f5e3bd"/></svg><span id="wtimeT">00:20</span></div></div>
  <div id="bossbar" hidden><div class="bn">Ngưu Ma Vương</div><div class="bb"><i id="bossfill"></i></div></div>
  <button id="pauseBtn" aria-label="Tạm dừng"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg><i class="tas"></i></button>
@@ -4591,9 +4620,9 @@ function kill(e){
 const SOUL={elite:1,boss:3,reroll:[[50,1],[100,2],[150,3]]};
 /* 30/11 Đồng Tệ rơi (SỐ TẠM, chờ cân bằng): thường 15% x1, Tinh Anh 3, trùm 10; không rơi ở Luyện Công */
 const COIN={norm:[0.15,1],elite:3,boss:10};
-function vdrop(e,k,n){if(!G)return;G.vd=G.vd||[];const m=k==='soul'?Math.min(3,n):Math.min(3,Math.max(1,n));for(let i=0;i<m;i++){if(G.vd.length>=(LOWFX?8:20))G.vd.shift();G.vd.push({k,x:e.x,y:e.y,vx:rnd(-60,60),vy:rnd(-40,40),t:0,lt:G.t,hop:0,ph:rnd(0,6.28),mag:0})}}
+function vdrop(e,k,n){if(!G)return;G.vd=G.vd||[];const m=k==='soul'?Math.min(3,n):Math.min(3,Math.max(1,n));for(let i=0;i<m;i++){if(G.vd.length>=(LOWFX?8:20))G.vd.shift();G.vd.push({k,v:k==='soul'?n/m:0,x:e.x,y:e.y,vx:rnd(-60,60),vy:rnd(-40,40),t:0,lt:G.t,hop:0,ph:rnd(0,6.28),mag:0})}}
 const _vdI={};function imgFor(n){let i=_vdI[n];if(!i){i=_vdI[n]=new Image();i.src='assets/drops/'+n+'.png?v=3011huddrops2'}return i}
-function drawVDrops(c){{const w=el.wtime;if(w)w.classList.toggle('warn',G.wave>=10||(G.am&&false))}const L=G.vd;if(!L||!L.length)return;const si=imgFor('drop_soul_orb'),ci=imgFor('drop_coin_copper');const keep=[];for(const d of L){const dt=Math.min(0.1,Math.max(0,G.t-d.lt));d.lt=G.t;d.t+=dt;const hop=d.t<0.32?Math.sin(Math.PI*d.t/0.32)*14:0;if(d.t<0.32){d.x+=d.vx*dt;d.y+=d.vy*dt}else{const dx=P.x-d.x,dy=P.y-14-d.y,dist=Math.hypot(dx,dy);if(d.t>0.55&&(d.mag||dist<130)){d.mag=Math.min(1,(d.mag||0)+dt*3);const sp=(120+520*d.mag)*dt;d.x+=dx/Math.max(1,dist)*Math.min(sp,dist);d.y+=dy/Math.max(1,dist)*Math.min(sp,dist)}if(dist<16){if(!LOWFX)for(let i=0;i<5;i++)part(d.x,d.y-6,rnd(-60,60),rnd(-70,-10),rnd(0.25,0.4),rnd(2,3.5),d.k==='soul'?'#78E2C2':'#F5DFB0',1);if(d.k==='coin'){const cc=document.getElementById('coins');if(cc){cc.classList.remove('pop');void cc.offsetWidth;cc.classList.add('pop')}}continue}}keep.push(d);const bob=Math.sin(G.t*4.5+d.ph)*3,y=d.y-hop-8+(d.t>=0.32?bob:0);c.save();c.imageSmoothingEnabled=true;if(d.k==='soul'){c.globalCompositeOperation='lighter';c.globalAlpha=0.35;const g=hdSpr('#78E2C2');c.drawImage(g,d.x-22,y-22,44,44);c.globalCompositeOperation='source-over';c.globalAlpha=1;if(imgOk(si))c.drawImage(si,d.x-13,y-13,26,26)}else{const sx=0.72+0.28*Math.abs(Math.cos(G.t*5+d.ph));if(imgOk(ci))c.drawImage(ci,d.x-11*sx,y-11,22*sx,22)}c.restore()}G.vd=keep}
+function drawVDrops(c){{const w=el.wtime;if(w)w.classList.toggle('warn',G.wave>=10||(G.am&&false))}const L=G.vd;if(!L||!L.length)return;const si=imgFor('drop_soul_orb'),ci=imgFor('drop_coin_copper');const keep=[];for(const d of L){const dt=Math.min(0.1,Math.max(0,G.t-d.lt));d.lt=G.t;d.t+=dt;const hop=d.t<0.32?Math.sin(Math.PI*d.t/0.32)*14:0;if(d.t<0.32){d.x+=d.vx*dt;d.y+=d.vy*dt}else{const dx=P.x-d.x,dy=P.y-14-d.y,dist=Math.hypot(dx,dy);if(d.t>0.55&&(d.mag||dist<130)){d.mag=Math.min(1,(d.mag||0)+dt*3);const sp=(120+520*d.mag)*dt;d.x+=dx/Math.max(1,dist)*Math.min(sp,dist);d.y+=dy/Math.max(1,dist)*Math.min(sp,dist)}if(dist<16){if(!LOWFX)for(let i=0;i<5;i++)part(d.x,d.y-6,rnd(-60,60),rnd(-70,-10),rnd(0.25,0.4),rnd(2,3.5),d.k==='soul'?'#78E2C2':'#F5DFB0',1);{const cc=document.getElementById(d.k==='coin'?'coins':d.k==='soul'?'souls':'');if(cc){cc.classList.remove('pop');void cc.offsetWidth;cc.classList.add('pop')}}continue}}keep.push(d);const bob=Math.sin(G.t*4.5+d.ph)*3,y=d.y-hop-8+(d.t>=0.32?bob:0);c.save();c.imageSmoothingEnabled=true;if(d.k==='soul'){c.globalCompositeOperation='lighter';c.globalAlpha=0.35;const g=hdSpr('#78E2C2');c.drawImage(g,d.x-22,y-22,44,44);c.globalCompositeOperation='source-over';c.globalAlpha=1;if(imgOk(si))c.drawImage(si,d.x-13,y-13,26,26)}else{const sx=0.72+0.28*Math.abs(Math.cos(G.t*5+d.ph));if(imgOk(ci))c.drawImage(ci,d.x-11*sx,y-11,22*sx,22)}c.restore()}G.vd=keep}
 function coinDrop(e){if(!G||G.training)return;const n=e.boss?COIN.boss:e.elite?COIN.elite:(Math.random()<COIN.norm[0]?COIN.norm[1]:0);if(!n)return;save.ngoc=(save.ngoc||0)+n;persist();vdrop(e,'coin',n);num(e.x,e.y-(e.r||20)-12,'+'+n+' Đồng Tệ','mpn')}
 function soulDrop(e){if(!G||G.training||!(e.elite||e.boss))return;const n=e.boss?SOUL.boss:SOUL.elite;save.linhhon=(save.linhhon||0)+n;persist();vdrop(e,'soul',n);num(e.x,e.y-(e.r||20)-30,'+'+n+' Linh Hồn','mpn')}
 function dropOrb(x,y,k,v){if(G.orbs.length>320){const o=G.orbs.find(o=>o.k===k);if(o){o.v+=v;return}}G.orbs.push({x,y,k,v,vx:rnd(-60,60),vy:rnd(-60,60),mag:0,t:0})}
@@ -5935,7 +5964,7 @@ function render(){
 }
 
 /* ================= HUD ================= */
-const el={};for(const id of['coinv','wlabel','wfill','wtime','bossfill','killv','combov','comboDigits','comboBonus','lvlv','xpfill','mpfill','mptxt','hpfill','hptxt','skills','godBtn','godTxt','godMeter','notice','dashBtn','bossbar'])el[id]=document.getElementById(id);
+const el={};for(const id of['coinv','soulv','wlabel','wfill','wtime','bossfill','killv','combov','comboDigits','comboBonus','lvlv','xpfill','mpfill','mptxt','hpfill','hptxt','skills','godBtn','godTxt','godMeter','notice','dashBtn','bossbar'])el[id]=document.getElementById(id);
 const last={};function setT(k,el_,v){if(last[k]!==v){last[k]=v;el_.textContent=v}}function setW(k,el_,v){v=Math.round(v*1000)/10;if(last[k]!==v){last[k]=v;el_.style.width=v+'%'}}
 let noticeT=0;
 function notice(t,s,ink){el.notice.innerHTML=(ink?'<i class="nk"></i>':'')+'<span>'+t+'</span>'+(s?'<small>'+s+'</small>':'');el.notice.classList.toggle('ink',!!ink);el.notice.classList.remove('on');void el.notice.offsetWidth;el.notice.classList.add('on');noticeT=ink?2.2:1.8}
@@ -7415,7 +7444,7 @@ function rollCounter(element,oldValue,value){
 function hud(dt){
  if(!G)return;
  if(noticeT>0){noticeT-=dt;if(noticeT<=0)el.notice.classList.remove('on')}
- setT('c',el.coinv,G.coins);updPots();{const cdv=Math.max(0,potCd/POT_CD);if(last.pcd!==cdv){last.pcd=cdv;for(const b of document.querySelectorAll('#skills .potc i'))b.style.setProperty('--cd',cdv)}} 
+ setT('c',el.coinv,G.coins);{let fly=0;if(G.vd)for(const d of G.vd)if(d.k==='soul')fly+=d.v||1;setT('sl',el.soulv,Math.max(0,Math.round((save.linhhon||0)-fly)))}updPots();{const cdv=Math.max(0,potCd/POT_CD);if(last.pcd!==cdv){last.pcd=cdv;for(const b of document.querySelectorAll('#skills .potc i'))b.style.setProperty('--cd',cdv)}} 
  if(last.kk!==G.kills){
   rollCounter(el.killv,last.kk,G.kills);
   last.kk=G.kills;
