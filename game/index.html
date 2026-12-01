@@ -6357,10 +6357,11 @@ function dhC(tg,l){const k=lv(l)*pw(),a=tg?angTo(tg):(P.facing===-1?Math.PI:0),c
   for(const e of hs){if(e.dead)continue;const ch=stSet.has(e);hit(e,qcP(110)*k,H({kb:20,nofx:1,noflash:1,ty:1,stun:ch?1:0,tyx:1}),x0,y0);if(!e.dead&&ch){e.stun=Math.max(e.stun||0,e.boss?0:1.0);e._choT=G.t+1.0}}
   for(let i=0;i<4;i++){const u=(i+0.5)/4;tyBlack(x0+(ex-x0)*u,y0+(ey-y0)*u-40,1,{d:12,up:-14,T:0.36,h:50,an:-1.57,mix:1})}
   G.shake=Math.max(G.shake||0,2);sfx('sword_hit',0.4,0.1)},'h');
- /* Nhịp 2 (+0,2 s, tự động): nhát cắt chéo không gian trễ, nổ chữ thập choáng trên từng mục tiêu */
- later(0.5,()=>{if(P.deadAt||!dhOn())return;const hh=hs.filter(e=>!e.dead);G.hs2=Math.max(G.hs2||0,0.045);G.shake=Math.max(G.shake||0,3);
+ /* Nhịp 2 (bùa hiện từ 0,5 s, chém ở 0,9 s): nhát cắt chéo không gian trễ, nổ chữ thập choáng trên từng mục tiêu */
+ later(0.5,()=>{if(P.deadAt||!dhOn())return;for(const e of hs.filter(e=>!e.dead))tyBlack(e.x,e.y-40,3,{d:34,T:1.0,h:56,mix:1})},'h');
+ later(0.9,()=>{if(P.deadAt||!dhOn())return;const hh=hs.filter(e=>!e.dead);G.hs2=Math.max(G.hs2||0,0.045);G.shake=Math.max(G.shake||0,3);
   for(const u of [0.125,0.375,0.625,0.875])fx({k:'ring',x:x0+(ex-x0)*u,y:y0+(ey-y0)*u-30,r0:6,r1:34,c:'#D91E2A',T:0.22,sy:0.7,lw:2});
-  for(const e of hh){hit(e,qcP(110)*k,H({kb:80,nofx:1,noflash:1,ty:1,tyx:1}),x0,y0);if(vok('ty_c_spatial_slash'))fx({k:'qimg',n:'ty_c_spatial_slash',x:e.x,y:e.y-34,h:70,s0:0.9,s1:1.05,T:0.3,al:1,rot:a-0.9,fo:0.5});if(hs._st&&hs._st.has(e)&&vok('ty_c_stun_cross'))fx({k:'qimg',n:'ty_c_stun_cross',x:e.x,y:e.y-38,h:96,s0:0.6,s1:1.1,T:0.4,al:1,fo:0.3});if(vok('ty_execute_seal'))fx({k:'qimg',n:'ty_execute_seal',x:e.x,y:e.y-e.r*1.6-18,h:70,s0:0.7,s1:1.1,T:0.6,al:1,fo:0.35});tyBlack(e.x,e.y-34,2,{d:46,T:0.5,h:50,mix:1})}
+  for(const e of hh){hit(e,qcP(110)*k,H({kb:80,nofx:1,noflash:1,ty:1,tyx:1}),x0,y0);if(vok('ty_c_spatial_slash'))fx({k:'qimg',n:'ty_c_spatial_slash',x:e.x,y:e.y-34,h:70,s0:0.9,s1:1.05,T:0.3,al:1,rot:a-0.9,fo:0.5});if(hs._st&&hs._st.has(e)&&vok('ty_c_stun_cross'))fx({k:'qimg',n:'ty_c_stun_cross',x:e.x,y:e.y-38,h:96,s0:0.6,s1:1.1,T:0.4,al:1,fo:0.3});if(vok('ty_execute_seal'))fx({k:'qimg',n:'ty_execute_seal',x:e.x,y:e.y-e.r*1.6-18,h:70,s0:0.7,s1:1.1,T:0.6,al:1,fo:0.35});tyBlack(e.x,e.y-34,2,{d:46,T:0.7,h:52,mix:1})}
   sfx('sword_hit',0.5,0.1)},'h')}
 /* V Thị Huyết Cuồng Y: buff thuần + gỡ khống chế, miễn khống chế 0,8 giây, +15% tốc đánh, 8% hút máu trong 6 giây */
 function dhBuff(){clearCC();P.dhImm=G.t+0.8;P.dhV={t0:G.t,until:G.t+6};G.zones=G.zones.filter(z=>z.kind!=='dhaura');addZone({kind:'dhaura',T:6.1,src:'h',follow:1});notice('Thị Huyết Cuồng Y');sfx('rulai_impact',0.45,0.1);G.shake=Math.max(G.shake||0,2);
