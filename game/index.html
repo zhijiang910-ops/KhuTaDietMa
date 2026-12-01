@@ -2870,6 +2870,13 @@ html body #hud #combov.hot #comboDigits{color:#ffb347!important}
 html body #hud #killv{font-size:40px!important}
 html body #hud #combov.has-combo #comboDigits{font-size:32px!important}
 </style>
+<style id="crInfoShow">/* 01/12 luôn hiện Vũ khí + Sở trường ở cột Môn phái (bỏ dòng Màu chủ đạo) */
+html body #create .cxR #crInfo{display:block!important;margin:2px 0 0;padding:0;order:4}
+html body #create .cxR #crInfo>div{display:flex!important;width:100%;max-width:100%;box-sizing:border-box;white-space:normal!important;gap:6px;align-items:baseline;margin:0 0 2px;font-size:clamp(9px,1.7vh,12px);line-height:1.25}
+html body #create .cxR #crInfo>div:nth-child(3){display:none!important}
+html body #create .cxR #crInfo>div span{flex:none;color:#b8955a}
+html body #create .cxR #crInfo>div b{color:#ecdcb6;font-weight:700;min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;text-align:right;margin-left:auto;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
