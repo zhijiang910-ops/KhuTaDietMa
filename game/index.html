@@ -2870,6 +2870,18 @@ html body #hud #combov.hot #comboDigits{color:#ffb347!important}
 html body #hud #killv{font-size:40px!important}
 html body #hud #combov.has-combo #comboDigits{font-size:32px!important}
 </style>
+<style id="comboTier">/* 01/12 Liên kích đổi màu/viền/cỡ theo 6 mốc (không shadowBlur; scale neo mép phải nên không lẹm safe-area) */
+html body #hud #combov #comboDigits{transform-origin:100% 50%;transform:scale(1);display:inline-block}
+html body #hud #combov[data-cm="0"] #comboDigits{color:#F4EFE6!important;-webkit-text-stroke:2px #1A1614!important;text-shadow:2px 2px 0 #1A1614!important}
+html body #hud #combov[data-cm="1"] #comboDigits{color:#3CE0A0!important;-webkit-text-stroke:2px #07261A!important;text-shadow:2px 2px 0 #07261A!important;transform:scale(1.03)}
+html body #hud #combov[data-cm="2"] #comboDigits{color:#3FA9FF!important;-webkit-text-stroke:2px #0B1E3B!important;text-shadow:2px 2px 0 #0B1E3B!important;transform:scale(1.06)}
+html body #hud #combov[data-cm="3"] #comboDigits{color:#FFB347!important;-webkit-text-stroke:2px #3B1F06!important;text-shadow:2px 2px 0 #3B1F06!important;transform:scale(1.10)}
+html body #hud #combov[data-cm="4"] #comboDigits{color:#FF3B47!important;-webkit-text-stroke:2px #3D060B!important;text-shadow:2px 2px 0 #3D060B!important;transform:scale(1.14)}
+html body #hud #combov[data-cm="5"] #comboDigits{color:#C084FC!important;-webkit-text-stroke:2px #F59E0B!important;text-shadow:2px 2px 0 #F59E0B!important;transform:scale(1.18)}
+html body #hud #combov[data-cm="5"].bump #comboDigits{animation:cmPop .16s steps(4,end)}
+@keyframes cmPop{0%{transform:scale(1.36)}100%{transform:scale(1.18)}}
+html body #hud #killbox{padding-right:max(8px,env(safe-area-inset-right,0px)*0)}
+</style>
 <style id="crInfoShow">/* 01/12 luôn hiện Vũ khí + Sở trường ở cột Môn phái (bỏ dòng Màu chủ đạo) */
 html body #create .cxR #crInfo{display:block!important;margin:2px 0 0;padding:0;order:4}
 html body #create .cxR #crInfo>div{display:flex!important;width:100%;max-width:100%;box-sizing:border-box;white-space:normal!important;gap:6px;align-items:baseline;margin:0 0 2px;font-size:clamp(9px,1.7vh,12px);line-height:1.25}
@@ -7635,7 +7647,7 @@ function hud(dt){
  if(last.cbv!==P.combo){
   const shown=P.combo>=2||(P.combo===1&&last.cbv>=2);
   if(shown)rollCounter(el.comboDigits,last.cbv>=2?last.cbv:null,P.combo);
-  el.combov.classList.toggle('has-combo',shown);el.combov.classList.toggle('hot',shown&&P.combo>=10);if(shown&&last.cbB!==P.combo){if(last.cbB!=null&&P.combo>last.cbB){el.combov.classList.remove('bump');void el.combov.offsetWidth;el.combov.classList.add('bump')}last.cbB=P.combo}
+  el.combov.classList.toggle('has-combo',shown);el.combov.classList.toggle('hot',shown&&P.combo>=10);el.combov.dataset.cm=P.combo>=400?5:P.combo>=250?4:P.combo>=150?3:P.combo>=100?2:P.combo>=50?1:0;if(shown&&last.cbB!==P.combo){if(last.cbB!=null&&P.combo>last.cbB){el.combov.classList.remove('bump');void el.combov.offsetWidth;el.combov.classList.add('bump')}last.cbB=P.combo}
   const reward=comboReward(P.combo),tier=reward.dmg?'dmg':reward.crit?'crit':reward.rage?'rage':'';if(last.cbTier!==tier){if(tier&&(last.cbTier===undefined||['','rage','crit','dmg'].indexOf(tier)>['','rage','crit','dmg'].indexOf(last.cbTier||''))){el.combov.classList.remove('tierup');void el.combov.offsetWidth;el.combov.classList.add('tierup')}el.combov.classList.remove('t-rage','t-crit','t-dmg');if(tier)el.combov.classList.add('t-'+tier);last.cbTier=tier}
   setT('comboBonus',el.comboBonus,reward.label);
   el.comboBonus.title=reward.detail;
