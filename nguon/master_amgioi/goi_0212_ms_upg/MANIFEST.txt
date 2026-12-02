@@ -1,0 +1,37 @@
+phai: maoson
+trang thai: FINAL_LOCKED
+version: 2026.12.02
+33 file (CRC32, byte, duong dan)
+1a4827f9    26660  assets/ui/maoson/ms_basic.webp
+e0e0752c    29828  assets/ui/maoson/ms_c.webp
+f354b380    34284  assets/ui/maoson/ms_dash.webp
+7891accb    36750  assets/ui/maoson/ms_f.webp
+0d2e4c44    26982  assets/ui/maoson/ms_ic_q.webp
+8b4a412b    31364  assets/ui/maoson/ms_ic_q2.webp
+ae1f8eac    24574  assets/ui/maoson/ms_ic_ward2.webp
+1b171064    28986  assets/ui/maoson/ms_pas1.webp
+b619aa12    34120  assets/ui/maoson/ms_pas2.webp
+d16c08f9    24786  assets/ui/maoson/ms_pas3.webp
+73ddaeec    26064  assets/ui/maoson/ms_pas4.webp
+0980b762    29972  assets/ui/maoson/ms_x.webp
+4522dfdc    19429  assets/ui/phai/maoson_c.png
+cc7e1cf0    43126  assets/vfx/ms_bagua_inner.webp
+5ebc6915    44434  assets/vfx/ms_bagua_outer.webp
+f768ce54    51656  assets/vfx/ms_burst.webp
+b35c04ec    87590  assets/vfx/ms_colossal.webp
+0dd65d01    27216  assets/vfx/ms_effigy.webp
+3516f915    10420  assets/vfx/ms_f_arc.webp
+3f665db2     8472  assets/vfx/ms_f_shock.webp
+912aa35d     4312  assets/vfx/ms_fly.webp
+f2833a87     8498  assets/vfx/ms_mark.webp
+54e29072     5072  assets/vfx/ms_mist.webp
+b8f2bb14    81424  assets/vfx/ms_pas3.webp
+7fb173c3    64988  assets/vfx/ms_pas4.webp
+3ffb1225    22458  assets/vfx/ms_q2_bolt.webp
+9921c82a    36882  assets/vfx/ms_q2_ring.webp
+7c43c5ba    48594  assets/vfx/ms_q_vortex.webp
+912aa35d     4312  assets/vfx/ms_sword.webp
+4e1954c9     7496  assets/vfx/ms_tal.webp
+8a6384c7     2322  assets/vfx/ms_talisman.webp
+d2e46ad8    41848  assets/vfx/ms_ward2.webp
+fd94b8c2    23204  assets/vfx/ms_x_tail.webp
