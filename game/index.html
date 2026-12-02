@@ -2581,7 +2581,7 @@ html body #lobby .lbgrid.lbgrid.g7>.lbt.off>.lbofft{position:absolute;top:5%;rig
 .secr>i:has(>.skic),.cxs:has(>.skic){padding:0;overflow:hidden}
 .secr>i>.skic,.cxs>.skic{width:100%;height:100%}
 .skic.sm{display:inline-block;width:1.35em;height:1.35em;vertical-align:-0.3em;margin-right:2px;border-radius:2px}
-html body #dashBtn.qc{background:url(assets/ui/quyen/qc_dash.webp?v=0212tcup) center/116% 116% no-repeat,#120818!important;overflow:hidden}
+html body #dashBtn.qc{background:url(assets/ui/quyen/qc_dash.webp?v=0212tcup2) center/116% 116% no-repeat,#120818!important;overflow:hidden}
 html body #dashBtn.qc svg,html body #dashBtn.qc>span{display:none!important}
 html body #dashBtn.sx-dh{background:url(assets/ui/skill/ty_dash.webp?v=0112ty100) center/116% 116% no-repeat,#0b0b10!important;overflow:hidden}html body #dashBtn.sx-dh svg,html body #dashBtn.sx-dh>span{display:none!important}
 html body #dashBtn.sx-ps{background:url(assets/ui/skill/ps_dash.webp?v=3011master3phai) center/116% 116% no-repeat,#0b0b10!important;overflow:hidden}html body #dashBtn.sx-ps svg,html body #dashBtn.sx-ps>span{display:none!important}
@@ -2589,7 +2589,7 @@ html body #dashBtn.sx-cu{background:url(assets/ui/skill/cu2_dash.webp?v=0212cu2g
 html body #dashBtn.sx-ch{background:url(assets/ui/skill/ch_dash.webp?v=3011cauhon) center/116% 116% no-repeat,#0b0a10!important;overflow:hidden}html body #dashBtn.sx-ch svg,html body #dashBtn.sx-ch>span{display:none!important}
 html body #dashBtn.sx-tn{background:url(assets/ui/skill/tn_dash.webp?v=3011master3phai) center/116% 116% no-repeat,#0b0b10!important;overflow:hidden}html body #dashBtn.sx-tn svg,html body #dashBtn.sx-tn>span{display:none!important}
 html body #dashBtn.sx-bc{background:url(assets/ui/skill/bc_dash.webp?v=0112bc) center/116% 116% no-repeat,#0b0b10!important;overflow:hidden}html body #dashBtn.sx-bc svg,html body #dashBtn.sx-bc>span{display:none!important}
-html body #dashBtn.ms{background:url(assets/ui/maoson/ms_dash.webp?v=0212msup) center/116% 116% no-repeat,#071613!important;overflow:hidden}
+html body #dashBtn.ms{background:url(assets/ui/maoson/ms_dash.webp?v=0212msup2) center/116% 116% no-repeat,#071613!important;overflow:hidden}
 html body #dashBtn.ms svg,html body #dashBtn.ms>span{display:none!important}
 
 /* 29/11 Hành Nang: 7 ô vuông + thẻ Tổng cộng thêm (bảng trái), tờ giấy chi tiết có so sánh chỉ số */
@@ -3309,15 +3309,15 @@ const SHARED_ASSETS={
  hud:[['ui_bar_frame','3011uihud'],['ui_btn_ring_basic','3011arcui'],['ui_btn_ring_skill','3011arcui'],['ui_btn_ring_ult','3011uiv2'],['ui_icon_hp','3011uiv2'],['ui_icon_mana','3011uiv2'],['ui_joystick_base','3011uihud'],['ui_joystick_knob','3011uihud'],['ui_thangiang_frame','3011uihud'],['ui_wave_bar_frame','3011huddrops2']].map(([n,v])=>'assets/ui/hud/'+n+'.png?v='+v).concat(['drop_soul_orb','drop_coin_copper'].map(n=>'assets/drops/'+n+'.png?v=3011huddrops2')),/* sprite HUD Carbon */
  target:['line','cone','circle','lock'],/* khung ngắm kỹ năng: TGT[n] */
  status:['armor_break','bleed','burn','detonate_ready','freeze','poison','root','slow','stun'],/* icon trạng thái + vòng điểm nổ: stImg(n) */
- mapEnemy:{vfx:['qc_puff'],ver:{default:'0212tcup'}}/* VFX nhỏ dùng chung (khói mềm của mọi phái). Nền map và sheet quái vẫn tải theo map/tầng (prefetchMap, needMons, chEnsure) vì nặng */
+ mapEnemy:{vfx:['qc_puff'],ver:{default:'0212tcup2'}}/* VFX nhỏ dùng chung (khói mềm của mọi phái). Nền map và sheet quái vẫn tải theo map/tầng (prefetchMap, needMons, chEnsure) vì nặng */
 };
 const SECT_ASSETS={
- maoson:{icons:['ms_basic','ms_c','ms_f','ms_ic_q','ms_ic_q2','ms_ic_ward2','ms_pas1','ms_pas2','ms_pas3','ms_pas4','ms_x','assets/ui/maoson/ms_dash.webp?v=0212msup'],
+ maoson:{icons:['ms_basic','ms_c','ms_f','ms_ic_q','ms_ic_q2','ms_ic_ward2','ms_pas1','ms_pas2','ms_pas3','ms_pas4','ms_x','assets/ui/maoson/ms_dash.webp?v=0212msup2'],
   vfx:['ms_dash_trail','ms_q_vortex','ms_ward2','ms_sword','ms_fly','ms_tal','ms_burst','ms_effigy','ms_pas3','ms_pas4','ms_colossal','ms_mist','ms_mark','ms_bagua_outer','ms_bagua_inner','ms_talisman','ms_x_tail','ms_q2_bolt','ms_q2_ring','ms_f_arc','ms_f_shock'],
-  sheets:['vk_'],ver:{default:'0212msup'}},
- thiencuong:{icons:['basic','q','f','r','tc_c','tc_c2','tc_ic_bell2','tc_pas1','tc_pas2','tc_pas3','tc_pas4','assets/ui/quyen/qc_dash.webp?v=0212tcup'],
+  sheets:['vk_'],ver:{default:'0212msup2'}},
+ thiencuong:{icons:['basic','q','f','r','tc_c','tc_c2','tc_ic_bell2','tc_pas1','tc_pas2','tc_pas3','tc_pas4','assets/ui/quyen/qc_dash.webp?v=0212tcup2'],
   vfx:['qc_mark','tc_q_burst','tc_q_wave','tc_hit_burst','tc_f_crater','tc_f_wave','tc_c_lunge_trail','tc_x_palm','tc_x_wake','tc_x_pillar','tc_p2_burst','tc_p4_claws','tc_c2_rising_kick','tc_hpk_a_shock','tc_hpk_b_arc','tc_hpk_c_sweep','tc_x_arr','tc_x_ring','tc_x_crater','tc_dome','tc_hit_spark','tc_c_kick','tc_dash_star_trail'],
-  sheets:['qy_'],ver:{default:'0212tcup',tc_c2_rising_kick:'0212tcup',tc_hpk_a_shock:'3011hpk',tc_hpk_b_arc:'3011hpk',tc_hpk_c_sweep:'3011hpk',tc_x_crater:'0212tcup',tc_dome:'0212tcup',tc_hit_spark:'0212tcup'}},
+  sheets:['qy_'],ver:{default:'0212tcup2',tc_c2_rising_kick:'0212tcup2',tc_hpk_a_shock:'3011hpk',tc_hpk_b_arc:'3011hpk',tc_hpk_c_sweep:'3011hpk',tc_x_crater:'0212tcup2',tc_dome:'0212tcup2',tc_hit_spark:'0212tcup2'}},
  /* 5 phái còn lại: khung rỗng cho gói mới. Ảnh hiện có của chúng vẫn tải lười theo phái qua SECT_LEGACY (cũng chỉ khi chọn/vào trận bằng phái đó); chuyển dần vào mảng khi sửa gói. */
  tramyeu:{icons:['ty_basic','ty_dash','ty_q','ty_f','ty_c','ty_buff','ty_x','ty_pas1','ty_pas2','ty_pas3','ty_pas4'],vfx:['ty_basic_slash','ty_basic_c_xslash','ty_bleed_mark','ty_c_spatial_slash','ty_c_stun_cross','ty_execute_seal','ty_lenh_bai','ty_talisman_strip','ty_x2_crater_burst','ty_x2_pillar_shards','ty_dash_cut','ty_f_blood_burst','ty_f_cu_quy_arm','ty_f_great_cleave','ty_q_crescent','ty_x_domain_ring','ty_x_floating_runes','ty_floating_runes_sheet','ty_q_demon_sweep','ty_black_talisman','ty_x2_colossal_guillotine','ty_x_rune_pillar','ty_v_frenzy_aura'],sheets:[],ver:{default:'0212tycarbon'}},phasat:{icons:[],vfx:[],sheets:[],ver:{}},cuuu:{icons:[],vfx:['cu2_abc_wave','cu2_c_poison_burst','cu2_debuff_curse','cu2_q_curse_hands','cu2_q_curse_hands_purple','cu2_q_single_hand','cu2_c_curse_burst_purple','cu2_thrall_t1_atk','cu2_thrall_t1_idle','cu2_thrall_t3_purple_atk','cu2_thrall_t3_purple_idle','cu2_u_hon_orb','cu2_v_array','cu2_x_giant_banner','cu2_x_soul_tether_ring'],sheets:[],ver:{}},truynguyet:{icons:[],vfx:[],sheets:[],ver:{}},cauhon:{icons:[],vfx:[],sheets:[],ver:{}},
  cuuu:{icons:['cu2_abc','cu2_dash','cu2_q','cu2_f','cu2_c','cu2_v','cu2_x','cu2_q_purple','cu2_f_purple','cu2_c_purple','cu2_pas1','cu2_pas2','cu2_pas3','cu2_pas4'],vfx:['cu2_abc_wave','cu2_c_poison_burst','cu2_debuff_curse','cu2_q_curse_hands','cu2_q_curse_hands_purple','cu2_q_single_hand','cu2_c_curse_burst_purple','cu2_thrall_t1_atk','cu2_thrall_t1_idle','cu2_thrall_t3_purple_atk','cu2_thrall_t3_purple_idle','cu2_u_hon_orb','cu2_v_array','cu2_x_giant_banner','cu2_x_soul_tether_ring'],sheets:[],ver:{default:'0212cu2g'}},
@@ -3974,7 +3974,7 @@ const WEAPONS={
     /* 30/11 gói Thiên Cương QC: nảy lên -26 px trong 0,12 s rồi giáng 0,06 s (chỉ tịnh tiến, KHÔNG co giãn khung: luật 5); chạm đất 0,18 s: gót bổ tc_f_axe + hố nứt tc_f_crater (bung 0,6->1 trong 0,14 s, mờ 0,55 s), rung, choáng 0,8 s. Không còn Tinh Luân/đốt 3 s */
     for(let i=1;i<=6;i++)later(0.02*i,()=>{P._xLift=-26*i/6},'h');for(let i=1;i<=3;i++)later(0.12+0.02*i,()=>{P._xLift=-26*(1-i/3)},'h');
     later(0.18,()=>{P._xLift=0;const cx=P.x+fd*72,cy=P.y,R=150*Ar();circ(cx,cy,R,dmg+S.hp*0.06,H({stun:0.8,kb:140,cb:{n:3},nofx:1}),null);{let dm=0,dn=0;for(const q of enemiesIn(cx,cy,R)){if(q.dead)continue;if(!q.boss)q.tauntT=G.t+2.5;q.slowT=Math.max(q.slowT||0,2);q.slowF=Math.max(q.slowF||0,0.3);const v=detonateChuSa(q);if(v>0){dn++;q.brk=Math.max(q.brk||0,(q.armor||0)*0.25);q.brkT=Math.max(q.brkT||0,4)}dm+=v}qcMpBack(dm);if(dn){tcHeal(0.05);tcShieldRefresh()}}
-     if(vok('tc_f_crater')&&G.decals.length<40)G.decals.push({img:'tc_f_crater',px:1,x:cx,y:cy,w:375,h:385,t:0,T:0.7,g0:0.6,gT:0.14,fo:0.55});
+     if(vok('tc_f_crater')&&G.decals.length<40)G.decals.push({img:'tc_f_crater',px:1,x:cx,y:cy,w:375,h:375*VFX.tc_f_crater.naturalHeight/VFX.tc_f_crater.naturalWidth,t:0,T:0.7,g0:0.6,gT:0.14,fo:0.55});
      if(vok('tc_f_wave'))fx({k:'qimg',n:'tc_f_wave',x:cx,y:cy-4,h:300,s0:0.35,s1:1.45,T:0.32,fo:0.12,al:1,px:1,sy:0.6,gr:1});{/* 02/12 vòng khói xoáy qc_puff quanh điểm dậm: 8 đám tỏa ra theo vòng, xoay chiều kim đồng hồ */for(let i=0;i<8;i++){const an=i*TAU/8+0.3;spawnGhostMist(cx+Math.cos(an)*34,cy+Math.sin(an)*17-6,{n:1,sz:rnd(96,128),ma:0.5,T:rnd(0.55,0.75),vy:-8,drift:0});const m=G.fx[G.fx.length-1];if(m&&m.k==='mist'){m.vx=Math.cos(an+1.2)*70;m.vy=Math.sin(an+1.2)*34-10}}}
      {const rk=[];for(let i=0;i<10;i++){const an=rnd(0,TAU),v=rnd(90,190);rk.push({x:cx+Math.cos(an)*30,y:cy+Math.sin(an)*14,vx:Math.cos(an)*v,vy:rnd(-150,-70),fl:cy+Math.sin(an)*rnd(30,70),b:0,s:rnd(4,7),r:rnd(0,TAU),vr:rnd(-9,9),n:3+(i%3)})}fx({k:'fdeb',rk,T:0.9,c:'#4A3C33',o:'#1C1512'})}
      G.shake=Math.max(G.shake||0,6);G.hs2=Math.max(G.hs2||0,0.033)},'h')}},
