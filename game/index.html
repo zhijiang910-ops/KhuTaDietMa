@@ -3320,8 +3320,8 @@ const SHARED_ASSETS={
 };
 const SECT_ASSETS={
  maoson:{icons:['ms_basic','ms_c','ms_f','ms_ic_q','ms_ic_q2','ms_ic_ward2','ms_pas1','ms_pas2','ms_pas3','ms_pas4','ms_x','assets/ui/maoson/ms_dash.webp?v=0212msup11'],
-  vfx:['ms_dash_trail','ms_q_vortex','ms_ward2','ms_sword','ms_fly','ms_tal','ms_burst','ms_effigy','ms_pas3','ms_pas4','ms_colossal','ms_mist','ms_mark','ms_bagua_outer','ms_bagua_inner','ms_talisman','ms_x_tail','ms_x_portal_ring','ms_x_portal_talismans','ms_x_portal_vortex','ms_q2_bolt','ms_q2_ring','ms_f_arc','ms_f_shock'],
-  sheets:['vk_'],ver:{default:'0212msup11'}},
+  vfx:['ms_dash_trail','ms_q_vortex','ms_ward2','ms_sword','ms_fly','ms_tal','ms_burst','ms_effigy','ms_pas3','ms_pas4','ms_colossal','ms_mist','ms_mark','ms_bagua_outer','ms_bagua_inner','ms_talisman','ms_x_tail','ms_x_portal_flame','ms_x_portal_ring','ms_x_portal_talismans','ms_x_portal_vortex','ms_q2_bolt','ms_q2_ring','ms_f_arc','ms_f_shock'],
+  sheets:['vk_'],ver:{default:'0212msup12'}},
  thiencuong:{icons:['basic','q','f','r','tc_c','tc_c2','tc_ic_bell2','tc_pas1','tc_pas2','tc_pas3','tc_pas4','assets/ui/quyen/qc_dash.webp?v=0212tcup5'],
   vfx:['qc_mark','tc_q_burst','tc_q_wave','tc_hit_burst','tc_f_crater','tc_f_wave','tc_c_lunge_trail','tc_x_palm','tc_p2_burst','tc_p4_claws','tc_c2_rising_kick','tc_hpk_a_shock','tc_hpk_b_arc','tc_hpk_c_sweep','tc_x_arr','tc_x_crater','tc_dome','tc_hit_spark','tc_c_kick','tc_dash_star_trail'],
   sheets:['qy_'],ver:{default:'0212tcup6',tc_c2_rising_kick:'0212tcup6',tc_hpk_a_shock:'3011hpk',tc_hpk_b_arc:'3011hpk',tc_hpk_c_sweep:'3011hpk',tc_x_crater:'0212tcup5',tc_dome:'0212tcup5',tc_hit_spark:'0212tcup5'}},
@@ -3679,6 +3679,8 @@ function msxWheel(c,z,front){const t=z.t;if(t>=2.2||!vok('ms_x_portal_ring')||!v
  const al=Math.min(1,t/0.08),dir=z.f<0?-1:1,PS=290*sc,px=z.x-z.f*46,py=z.y-70+Math.sin(t*6)*3;
  c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
  if(!front){
+  /* 02/12 VÒNG LỬA ĐỎ tách khỏi ảnh bùa (ms_x_portal_flame): vẽ ĐẦU TIÊN, sau vòng Bát Quái đồng; x1,06 để vài sợi lửa chỉ ló ra ngoài rìa đồng, độ đục 0,46; cùng phép biến đổi (dời +10·dir, ép 0,68, quay t·1,85, thở) như lớp bùa cũ nên chuyển động không đổi */
+  if(vok('ms_x_portal_flame')){c.save();c.translate(px+10*dir,py);c.scale(0.68,1);c.rotate(t*1.85);const brf=(1+0.03*Math.sin(t*5))*1.06;c.scale(brf,brf);c.globalAlpha=al*0.46;const TF=1.15*PS;c.drawImage(VFX.ms_x_portal_flame,-TF/2,-TF/2,TF,TF);c.restore()}
   c.save();c.translate(px-5*dir,py);c.scale(0.66,1);c.globalAlpha=al*0.9;c.fillStyle='#041012';c.beginPath();c.arc(0,0,0.27*PS,0,TAU);c.fill();c.globalAlpha=al;c.rotate(t*3.4);{const S=0.58*PS;c.drawImage(VFX.ms_x_portal_vortex,-S/2,-S/2,S,S)}c.restore();
   c.save();c.translate(px,py);c.scale(0.66,1);c.rotate(-t*1.15);c.globalAlpha=al;c.drawImage(VFX.ms_x_portal_ring,-PS/2,-PS/2,PS,PS);c.restore()}
  else{c.save();c.translate(px+10*dir,py);c.scale(0.68,1);c.rotate(t*1.85);const br=1+0.03*Math.sin(t*5);c.scale(br,br);c.globalAlpha=al;const T=1.15*PS;c.drawImage(VFX.ms_x_portal_talismans,-T/2,-T/2,T,T);c.restore()}
