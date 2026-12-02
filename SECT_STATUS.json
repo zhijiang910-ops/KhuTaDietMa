@@ -1,7 +1,7 @@
 {
   "maoson": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.02",
+    "version": "0212msup",
     "last_updated": "2026-12-02",
     "notes": "Mao Son (Kiem, tam xa). Q Du Long + Q2, F Bat Quai, C Linh Kiem, X Van Kiem, V, 4 noi tai.",
     "active_assets": [
@@ -22,6 +22,7 @@
       "assets/vfx/ms_bagua_outer.webp",
       "assets/vfx/ms_burst.webp",
       "assets/vfx/ms_colossal.webp",
+      "assets/vfx/ms_dash_trail.webp",
       "assets/vfx/ms_effigy.webp",
       "assets/vfx/ms_f_arc.webp",
       "assets/vfx/ms_f_shock.webp",
