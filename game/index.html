@@ -3248,7 +3248,7 @@ function monPending(t){const m=ESPR[t];if(!m)return false;const h=CH[m[0]];if(!h
 function monsForFloor(f){const F=amFloor(f);if(!F)return[];const z=AM_ZONES.find(z=>f>=z.f[0]&&f<=z.f[1]),t=[...F.pool,'elite',...((z&&z.eliteT)||[])];if(F.boss)t.push(...F.boss.types);return t}
 function monsForRoute(mapId){const M=MAPS[mapId||curMap()];return [...new Set(WAVE_TYPES.flat()),...((M&&M.xt)||[]),'boss','elite','tac','tacdao','tacxa','tacvuong','soi','langvuong']}
 let HERO=CH.hero_nam;
-const useHero=(gender,weapon)=>{const ok_=outfitKey(),ho=ok_&&CH['hero_'+gender+'_'+ok_],qy=(weapon==='quyen'||(()=>{try{return !!(G&&G.training&&TR.wpn==='none')}catch(e){return false}})())&&CH['hero_'+gender+'_qy'],h=(chEnsure(CH['hero_'+gender]),chEnsure(qy),chEnsure(ho),qy&&qy.ok?qy:ho&&ho.ok?ho:CH['hero_'+gender]);if((weapon==='kiem'||weapon==='thuong'||weapon==='quyen'||weapon==='dao'||weapon==='quat'||weapon==='truong'||weapon==='cung'||weapon==='liem'||weapon==='cotliem')&&h&&h.ok){HERO=h;if(!h._pf){h._pf=1;setTimeout(()=>{try{h.dark;h.flash}catch(e){}},400)}return true}/* 24/11: Đao dùng nhân vật pixel master + lớp đao (trước đó rơi về nhân vật vector cũ, lệch phong cách) */return false};
+const useHero=(gender,weapon)=>{const ok_=outfitKey(),ho=ok_&&CH['hero_'+gender+'_'+ok_],qy=(weapon==='quyen'||(()=>{try{return !!(G&&G.training&&TR.wpn==='none')}catch(e){return false}})())&&CH['hero_'+gender+'_qy'],h=(chEnsure(CH['hero_'+gender]),chEnsure(qy),chEnsure(ho),qy&&qy.ok?qy:ho&&ho.ok?ho:CH['hero_'+gender]);if((weapon==='kiem'||weapon==='thuong'||weapon==='quyen'||weapon==='dao'||weapon==='quat'||weapon==='truong'||weapon==='cung'||weapon==='liem'||weapon==='cotliem')&&h&&h.ok){HERO=h;if(!h._pf){h._pf=1;setTimeout(()=>{try{if(!window.__LOADING){h.dark;h.flash}}catch(e){}},400)}return true}/* 24/11: Đao dùng nhân vật pixel master + lớp đao (trước đó rơi về nhân vật vector cũ, lệch phong cách) */return false};
 function hqSheet(h,flash){const k=flash&&h.flash?'hqf':'hq';let Q=h[k];if(Q)return Q;const src=flash&&h.flash?h.flash:h.img,K=h.meta.hq,w=src.naturalWidth||src.width,hh=src.naturalHeight||src.height;if(!w||!hh)return null;/* 02/12 canvas phụ <=2048: hạ hệ số phóng K cho vừa, <2 thì bỏ (vẽ thẳng sheet gốc) */const K2=Math.min(K,Math.floor(2048/Math.max(w,hh)));if(K2<2){h[k]=null;_hqOff2.add(h);return null}Q=document.createElement('canvas');Q.width=w*K2;Q.height=hh*K2;Q._K=K2;const g=Q.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(src,0,0,Q.width,Q.height);h[k]=Q;return Q}const _hqOff2=new Set();
 function drawSpr(c,h,an,fi,x,y,f,sc,flash,alpha){const M=h.meta,A=M.anims[an]||M.anims.idle||M.anims.run,fr=A.f[Math.max(0,Math.min(fi,A.f.length-1))];c.save();c.imageSmoothingEnabled=false;c.translate(Math.round(x),Math.round(y));c.scale(f*sc,sc);if(alpha!=null)c.globalAlpha*=alpha;
  const Q=M.hq&&!_hqOff&&!_hqOff2.has(h)?hqSheet(h,flash):null;
@@ -8509,17 +8509,35 @@ window.__packs=function(){const mm=n=>MM[n]&&MM[n].src,u=a=>[...new Set(a.filter
  for(const k of ROUTE_MAPS)out.mons.route[k]=srcsOf(monsForRoute(k));
  for(const id in CH){const h=CH[id];out.sheets[id]=u([h._src,h._hsrc])}
  out.gods={};for(const g in GOD_SPR)out.gods[g]=u([CH[GOD_SPR[g]]&&CH[GOD_SPR[g]]._src]);/* gói riêng từng phái (SECT_ASSETS + SECT_LEGACY): ngân sách theo phái */out.sects={};const noq=x=>x.replace(/\?.*$/,'');for(const id in SECT_ASSETS){const r=SECT_ASSETS[id],L=SECT_LEGACY[id]?SECT_LEGACY[id]():[];out.sects[id]=u(r.vfx.concat(L).map(n=>'assets/vfx/'+n+'.webp').concat(r.icons.map(k=>noq(k.startsWith('assets/')?k:QC_IC(k)))).concat(r.sheets.flatMap(pf=>Object.keys(SPX).filter(n=>n.startsWith(pf)&&n!=='vk_e').map(n=>'assets/vfx/'+n+'.png'))))}out.shared=u(SHARED_ASSETS.crests.concat(SHARED_ASSETS.hud).map(noq).concat(SHARED_ASSETS.target.map(n=>'assets/ui/target/ui_target_'+n+'.webp'),SHARED_ASSETS.status.map(n=>'assets/vfx/status/status_'+n+'.png'),SHARED_ASSETS.mapEnemy.vfx.map(n=>'assets/vfx/'+n+'.webp')));return out}
-function loadGate(label,kind){/* gọi sau khi dựng map + chọn vũ khí: chờ mọi ảnh cần cho trận. kind: 'route' | 'am' | 'none' (quái cần tải) */
+/* 02/12 "LÀM NÓNG" TRƯỚC KHI VÀO TRẬN (chủ game: 5-10 giây đầu FPS tụt 10-20): ảnh tải xong chưa phải là sẵn sàng, trình duyệt chỉ GIẢI MÃ và ĐẨY LÊN GPU ở lần vẽ đầu, và các canvas phụ (nhuộm áo, chớp trắng, viền tối) cũng dựng lúc đó. Nay màn chờ còn đợi bước làm nóng: giải mã song song mọi ảnh của trận rồi vẽ thử từng ảnh một (chia khung, không giật), dựng sẵn bản nhuộm + canvas phụ của nhân vật và quái. Mỗi ảnh chỉ làm nóng một lần (WARMED). */
+const WARMED=new WeakSet();
+function warmQueue(kind){const q=[],img=i=>{if(i&&!WARMED.has(i)&&(i.naturalWidth||i.width))q.push(i)},tk=[];
+ try{const wp=sel.weapon,sid=sectIdOf(W2SECT[wp]||wp),reg=SECT_ASSETS[sid];
+  if(HERO){img(HERO.img);img(HERO.hand);tk.push(()=>{if(!HERO._wm){HERO._wm=1;try{HERO.dark;HERO.flash;hairSheet(HERO)}catch(e){}}})}
+  if(reg){for(const n of reg.vfx)try{img(VFX[n])}catch(e){}for(const pf of reg.sheets)for(const n in SPX)if(n.startsWith(pf)&&n!=='vk_e')try{img(VFX[n])}catch(e){}}
+  for(const n of SHARED_ASSETS.mapEnemy.vfx)try{img(VFX[n])}catch(e){}for(const n of SHARED_ASSETS.status)try{img(STI[n])}catch(e){}
+  const types=kind==='am'&&G&&G.am?monsForFloor(G.am.floor):monsForRoute();const seen=new Set();
+  for(const t of types){const m=ESPR[t];if(!m||seen.has(m[0]))continue;seen.add(m[0]);const h=CH[m[0]];if(h&&h.ok){img(h.img);tk.push(()=>{if(!h._wm){h._wm=1;try{h.flash}catch(e){}}})}}
+  for(const n of packMapNames(curMap()))try{img(MIMG[n])}catch(e){}
+ }catch(e){}
+ return {imgs:[...new Set(q)],tk}}
+async function warmRun(Q,prog){const c=ctx,n=Q.imgs.length+Q.tk.length;let k=0;const raf=()=>new Promise(r=>requestAnimationFrame(()=>r()));
+ const dec=Q.imgs.map(i=>{try{return i.decode?i.decode().catch(()=>0):0}catch(e){return 0}});
+ for(let i=0;i<Q.imgs.length;i++){await dec[i];const im=Q.imgs[i];try{c.save();c.globalAlpha=0.003;c.drawImage(im,0,0,4,4);c.restore()}catch(e){}WARMED.add(im);prog(++k/n);if(i%3===2)await raf()}
+ for(const f of Q.tk){await raf();try{f()}catch(e){}prog(++k/n)}}
+function loadGate(label,kind){/* gọi sau khi dựng map + chọn vũ khí: chờ mọi ảnh cần cho trận, rồi làm nóng (giải mã + đẩy GPU) trước khi chơi. kind: 'route' | 'am' | 'none' (quái cần tải) */
  try{useHero(sel.gender,sel.weapon)}catch(e){}
  try{if(kind==='route')needMons(monsForRoute());else if(kind==='am'&&G&&G.am)needMons(monsForFloor(G.am.floor))}catch(e){}
- if(!assetsBusy())return;
- window.__LOADING=true;const t0=performance.now(),n0=Math.max(1,PENDING.size);let shown=false,poll=0;
- const finish=()=>{clearInterval(poll);window.__LOADING=false;window.__gate={ms:Math.round(performance.now()-t0),shown,n0};if(shown)ldgClose()};
+ const wk=kind==='am'||kind==='route'?kind:'none';
+ if(!assetsBusy()){const Q=warmQueue(wk);if(!Q.imgs.length&&!Q.tk.length)return}
+ window.__LOADING=true;const t0=performance.now(),n0=Math.max(1,PENDING.size);let shown=false,poll=0,phase=0,wp=0;
+ const finish=()=>{clearInterval(poll);window.__LOADING=false;window.__gate={ms:Math.round(performance.now()-t0),shown,n0,warm:wp>0};if(shown)ldgClose()};
  poll=setInterval(()=>{const el=performance.now()-t0;
   if(!shown&&el>250){shown=true;ldgOpen(label)}
-  if(shown){const done=1-PENDING.size/Math.max(n0,PENDING.size);LDG.tgt=Math.min(0.98,Math.max(LDG.tgt,done*0.97+(HERO&&HERO.ok?0.03:0)))}
+  if(phase===0&&!assetsBusy()){phase=1;const Q=warmQueue(wk);warmRun(Q,v=>{wp=v}).catch(()=>{}).then(()=>{phase=2})}
+  if(shown){const done=phase===0?(1-PENDING.size/Math.max(n0,PENDING.size))*0.6:0.6+0.38*wp;LDG.tgt=Math.min(0.98,Math.max(LDG.tgt,done))}
   if(shown&&el>8000&&!LDG.slow){LDG.slow=1;LDG.sub.textContent=label.replace('…','')+' · mạng chậm, xin đợi thêm…'}
-  if(!assetsBusy()||el>60000)finish()},80)}
+  if(phase===2||el>60000)finish()},40)}
 /* mở game: màn chờ tới khi nhân vật sẵn sàng */
 (function(){const t0=performance.now(),g=(save.prof&&save.prof.gender)||'nam',ready=()=>{const h=CH['hero_'+g];return !h||h.ok};chEnsure(CH['hero_'+g]);
  LDG.tip.textContent=LDG_TIPS[LDG.tipI++%LDG_TIPS.length];LDG.tipT=setInterval(ldgTipNext,4200);LDG.anim=setInterval(()=>{const el=performance.now()-t0;LDG.tgt=Math.max(LDG.tgt,Math.min(0.92,1-Math.exp(-el/1600)));ldgDraw()},60);
