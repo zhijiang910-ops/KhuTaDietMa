@@ -1,7 +1,7 @@
 {
   "maoson": {
     "status": "FINAL_LOCKED",
-    "version": "0212msup5",
+    "version": "0212msup6",
     "last_updated": "2026-12-02",
     "notes": "Mao Son (Kiem, tam xa). Q Du Long + Q2, F Bat Quai, C Linh Kiem, X Van Kiem, V, 4 noi tai.",
     "active_assets": [
@@ -43,7 +43,7 @@
   },
   "thiencuong": {
     "status": "FINAL_LOCKED",
-    "version": "0212tcup3",
+    "version": "0212tcup4",
     "last_updated": "2026-12-02",
     "notes": "Thien Cuong (Quyen, do don/khong che). 02/12: da kiem P2 (tc_p2_burst) va P4 (tc_p4_claws) deu kich hoat dung khi noi tai duoc bat; Luyen Cong nay tu bat noi tai Thien Cuong de thu.",
     "active_assets": [
