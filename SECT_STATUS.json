@@ -44,7 +44,7 @@
     "status": "FINAL_LOCKED",
     "version": "2026.12.02",
     "last_updated": "2026-12-02",
-    "notes": "Thien Cuong (Quyen, do don/khong che). tc_p2_burst, tc_p4_claws la VFX noi tai dang ghi nhan nhung CHUA thay kich hoat khi thu (xem CLAUDE.md).",
+    "notes": "Thien Cuong (Quyen, do don/khong che). 02/12: da kiem P2 (tc_p2_burst) va P4 (tc_p4_claws) deu kich hoat dung khi noi tai duoc bat; Luyen Cong nay tu bat noi tai Thien Cuong de thu.",
     "active_assets": [
       "assets/ui/phai/thiencuong_c.png",
       "assets/ui/quyen/qc_basic.webp",

@@ -4459,7 +4459,7 @@ function lobbyStats(eqOv){const s={...BASE};const eb=equipBonus(eqOv);for(const 
 function lobbyPower(){return powerOf(lobbyStats(),heroLv())}
 function recalc(){
  const s={...BASE};for(const k in P.mods)s[k]+=P.mods[k];{const eb=equipBonus();for(const k in eb)if(k in s)s[k]+=eb[k]}{const bb=bookBonus();for(const k in bb)if(k in s)s[k]+=bb[k]}s.hp+=(save.trucco||0)*TRUCCO.hp;
- P.pf={};for(const p of P.kit.pas)if(p.on)P.pf[p.def.id]=1;if(G&&G.training&&P.kit.w==='kiem'&&P.form!=='god')for(const id of['linhphu','ms_pas2_chusaphu','ms_pas3_nguloi','ms_pas4_nguphong'])P.pf[id]=1;/* Luyện Công: tự bật thử cả 4 nội tại Mao Sơn */
+ P.pf={};for(const p of P.kit.pas)if(p.on)P.pf[p.def.id]=1;if(G&&G.training&&P.kit.w==='kiem'&&P.form!=='god')for(const id of['linhphu','ms_pas2_chusaphu','ms_pas3_nguloi','ms_pas4_nguphong'])P.pf[id]=1;if(G&&G.training&&P.kit.w==='quyen'&&P.form!=='god')for(const id of['chusa','tc_pas2_thattinh','tc_pas3_phamacuong','tc_pas4_bachho'])P.pf[id]=1;/* Luyện Công: tự bật thử cả 4 nội tại Mao Sơn */
  if(P.pf.kiemtam)s.crit+=12;if(P.pf.thietcot){s.armor+=8;s.hp*=1.2}if(P.pf.phulinh)s.dmgM+=25;if(P.pf.linhkhi)s.mpR*=1.6;
  if(P.kit.w==='quyen'&&P.form!=='god'&&P.pf.tc_pas3_phamacuong){s.hp*=1.15;s.armor*=1.15}/* 30/11 P3 Phá Ma Bất Hoại */
  if(P.form==='god')s.armor+=P.god.def.armor;
