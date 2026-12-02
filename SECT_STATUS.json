@@ -87,7 +87,7 @@
   },
   "tramyeu": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.02",
+    "version": "0212tyup",
     "last_updated": "2026-12-02",
     "notes": "Tram Yeu Ty (Dao). Goi ty100 do-xuong, Chay Mau cong don, X 2 nhip.",
     "active_assets": [
@@ -124,7 +124,6 @@
       "assets/vfx/ty_x2_crater_burst.webp",
       "assets/vfx/ty_x2_pillar_shards.webp",
       "assets/vfx/ty_x_domain_ring.webp",
-      "assets/vfx/ty_x_floating_runes.webp",
       "assets/vfx/ty_x_rune_pillar.webp"
     ]
   },
