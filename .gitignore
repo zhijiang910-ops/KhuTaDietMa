@@ -8,3 +8,4 @@ demo/**/*.jpg
 __pycache__/
 *.pyc
 nguon/pack_wuxia/
+dist/
