@@ -2,7 +2,7 @@
 // NODE_PATH=$(npm root -g) node sect_smoke.js <WxH>
 const path=require('path');const ROOT=path.resolve(__dirname,'../../../game');const L=require('../rec_lib');const [W,H]=(process.argv[2]||'852x393').split('x').map(Number);
 (async()=>{let bad=0;
-const ONLY=process.argv[3];for(const [sect,wp] of [['maoson','kiem'],['thiencuong','quyen'],['doanhon','dao'],['phucma','truong'],['huyenlinh','quat'],['truyhon','cung'],['cauhon','liem']].filter(x=>!ONLY||x[0]===ONLY)){
+const ONLY=process.argv[3];for(const [sect,wp] of [['maoson','kiem'],['thiencuong','quyen'],['tramyeu','dao'],['phucma','truong'],['huyenlinh','quat'],['truyhon','cung'],['cauhon','liem']].filter(x=>!ONLY||x[0]===ONLY)){
  const {b,pg,errs}=await L.open(ROOT,{gender:'nam',w:W,h:H,dsf:2,mobile:true,forge:6});
  await pg.addInitScript(([a,c])=>{try{performance.setResourceTimingBufferSize(4000);const s=JSON.parse(localStorage.getItem('tdst'));s.prof.sect=a;s.prof.weapon=c;localStorage.setItem('tdst',JSON.stringify(s))}catch(e){}},[sect,wp]);
  await pg.reload();await pg.waitForTimeout(3500);

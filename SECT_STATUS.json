@@ -1,9 +1,9 @@
 {
   "maoson": {
     "status": "FINAL_LOCKED",
-    "version": "0212msup14",
-    "last_updated": "2026-12-02",
-    "notes": "Mao Son (Kiem, tam xa). Q Du Long + Q2, F Bat Quai, C Linh Kiem, X Van Kiem, V, 4 noi tai.",
+    "version": "0312msx3d",
+    "last_updated": "2026-12-03",
+    "notes": "Mao Son (Kiem, tam xa). Q Du Long + Q2, F Bat Quai, C Linh Kiem, X Van Kiem, V, 4 noi tai. | 03/12: X cổng 3D trồi từ trận đất (3 lớp, vòng đồng Bát Quái đứng xoay scale .58), bỏ ms_x_portal_frame.",
     "active_assets": [
       "assets/ui/maoson/ms_basic.webp",
       "assets/ui/maoson/ms_c.webp",
@@ -38,7 +38,6 @@
       "assets/vfx/ms_tal.webp",
       "assets/vfx/ms_talisman.webp",
       "assets/vfx/ms_ward2.webp",
-      "assets/vfx/ms_x_portal_frame.webp",
       "assets/vfx/ms_x_portal_vortex.webp",
       "assets/vfx/ms_x_tail.webp"
     ]
@@ -87,9 +86,9 @@
   },
   "tramyeu": {
     "status": "FINAL_LOCKED",
-    "version": "0212ty23",
-    "last_updated": "2026-12-02",
-    "notes": "Tram Yeu Ty (Dao). Goi ty100 do-xuong, Chay Mau cong don, X 2 nhip.",
+    "version": "0312ty34",
+    "last_updated": "2026-12-03",
+    "notes": "Tram Yeu Ty (Dao). Goi ty100 do-xuong, Chay Mau cong don, X 2 nhip. | 03/12: gói 34 WebP lossless; khóa phái chính thức tramyeu (doanhon tự chuyển); X Lục Ấn Luân Hồi 6 ấn.",
     "active_assets": [
       "assets/ui/phai/tramyeu_c.png",
       "assets/ui/skill/ty_basic.webp",
@@ -124,6 +123,7 @@
       "assets/vfx/ty_x2_crater_burst.webp",
       "assets/vfx/ty_x2_pillar_shards.webp",
       "assets/vfx/ty_x_domain_ring.webp",
+      "assets/vfx/ty_x_floating_runes.webp",
       "assets/vfx/ty_x_rune_pillar.webp"
     ]
   },
