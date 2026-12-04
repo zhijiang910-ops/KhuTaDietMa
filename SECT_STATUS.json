@@ -45,9 +45,9 @@
   },
   "thiencuong": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.04-tank1",
+    "version": "2026.12.04-tank2",
     "last_updated": "2026-12-04",
-    "notes": "Thien Cuong (Quyen, do don/khong che). 02/12: da kiem P2 (tc_p2_burst) va P4 (tc_p4_claws) deu kich hoat dung khi noi tai duoc bat; Luyen Cong nay tu bat noi tai Thien Cuong de thu. | 04/12 xfix1: neo khóa pixel mọi chiêu (P.y=chân, ngực=P.y-52), X 4 pha mới (trận+cột lửa, bàn tay giáng dọc, chạm 0,48s, hố 337x283), Lướt/C1 vệt đầu bên phải, C2 chỉ mở khi C1 trúng (2,8s). | 04/12 tank1: X rơi 0,25 s (giữ đỉnh 0,05 s), chạm 0,57 s, choáng 0,8 s, nổ Ấn Chu Sa 205 px, luồng khí đọng 0,24 s; C1 luôn mở C2 2 giây, C2 lệch trước 42 px; Q 450 px/s tối đa 350 px xuyên quái thường, dừng ở Tinh Anh/Trùm; ABC giữ rồi mờ.",
+    "notes": "Thien Cuong (Quyen, do don/khong che). 02/12: da kiem P2 (tc_p2_burst) va P4 (tc_p4_claws) deu kich hoat dung khi noi tai duoc bat; Luyen Cong nay tu bat noi tai Thien Cuong de thu. | 04/12 xfix1: neo khóa pixel mọi chiêu (P.y=chân, ngực=P.y-52), X 4 pha mới (trận+cột lửa, bàn tay giáng dọc, chạm 0,48s, hố 337x283), Lướt/C1 vệt đầu bên phải, C2 chỉ mở khi C1 trúng (2,8s). | 04/12 tank1: X rơi 0,25 s (giữ đỉnh 0,05 s), chạm 0,57 s, choáng 0,8 s, nổ Ấn Chu Sa 205 px, luồng khí đọng 0,24 s; C1 luôn mở C2 2 giây, C2 lệch trước 42 px; Q 450 px/s tối đa 350 px xuyên quái thường, dừng ở Tinh Anh/Trùm; ABC giữ rồi mờ. | tank2: ABC thu nhỏ h105/120/145, Q to 250 px + phồng 0,85→1 trong 0,06 s.",
     "active_assets": [
       "assets/ui/phai/thiencuong_c.png",
       "assets/ui/quyen/qc_basic.webp",
