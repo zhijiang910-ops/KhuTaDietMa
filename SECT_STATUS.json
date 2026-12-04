@@ -1,10 +1,11 @@
 {
   "maoson": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.04-polish4",
+    "version": "2026.12.05-maoson-3d-pbr-v2-final-locked",
     "last_updated": "2026-12-04",
-    "notes": "04/12 polish 4 mục (lệnh chủ game): ABC kiếm 112x48 / C 134x58 + 2 bùa sườn, 640/670 px/s, chớp nòng + đuôi; Linh Kiếm 96 px, bán kính 80, 2,6 rad/s, vòng dẫn; cự kiếm X 316 px không còn co nhỏ, dừng thì phồng 1,06 và tan bằng độ đục. Mao Son (Kiem, tam xa). Q Du Long + Q2, F Bat Quai, C Linh Kiem, X Van Kiem, V, 4 noi tai. | 03/12: X cổng 3D trồi từ trận đất (3 lớp, vòng đồng Bát Quái đứng xoay scale .58), bỏ ms_x_portal_frame. | 04/12: X vành cổng 3D ms_x_portal_rim (không xoay, thở nhẹ) + lõi xoáy ms_x_portal_core; bỏ ms_x_portal_vortex. | 04/12 X: gói MaoSon_FINAL_Upgraded_Lossless (7 ảnh mới), cổng 3D sau lưng theo hướng ngắm, bão phi kiếm+bùa, cự kiếm trồi khỏi cổng lăn trục, Kiếm Nova cuối tầm (sát thương TẠM 90%), cổng sụp. | 04/12 msx3: cổng X 190px, Cự Kiếm tầm 390 + dừng ở Tinh Anh/Trùm đầu tiên (M1), Nova 100% bán kính 155, đẩy lùi nhỏ phi kiếm (6-7px, trần 25/12/0), F choáng 0,5s lúc khai trận. | 04/12 final: thay 16 ảnh (icon Lướt/F/V/X, Bát Quái trong/ngoài, nổ bùa, hình nhân, sóng F, dấu ấn, gió P4, vòng Q2, xoáy Q, bùa, vòng V, đuôi X).",
+    "notes": "05/12 gói MaoSon_FINAL_Upgraded_Lossless 40 file (cache 0512ms): F mới Tam Thanh Định Thân Phù, C = Bát Quái Tỏa Ma Trận (icon ms_auto_guard), Linh Kiếm Hộ Thân thành Tự kích hoạt (ms_c), nội tại Ngũ Lôi Chưởng Tâm (ms_pas_palm); X cự kiếm tan 0,28 s, vành cổng đè mép lúc trồi.",
     "active_assets": [
+      "assets/ui/maoson/ms_auto_guard.webp",
       "assets/ui/maoson/ms_basic.webp",
       "assets/ui/maoson/ms_c.webp",
       "assets/ui/maoson/ms_dash.webp",
@@ -16,6 +17,7 @@
       "assets/ui/maoson/ms_pas2.webp",
       "assets/ui/maoson/ms_pas3.webp",
       "assets/ui/maoson/ms_pas4.webp",
+      "assets/ui/maoson/ms_pas_palm.webp",
       "assets/ui/maoson/ms_x.webp",
       "assets/ui/phai/maoson_c.png",
       "assets/vfx/ms_bagua_inner.webp",
@@ -25,6 +27,8 @@
       "assets/vfx/ms_dash_trail.webp",
       "assets/vfx/ms_effigy.webp",
       "assets/vfx/ms_f_arc.webp",
+      "assets/vfx/ms_f_bind_chain_burst.webp",
+      "assets/vfx/ms_f_bind_talisman.webp",
       "assets/vfx/ms_f_shock.webp",
       "assets/vfx/ms_fly.webp",
       "assets/vfx/ms_mark.webp",
