@@ -1,0 +1,29 @@
+phai: phasat
+trang thai: FINAL_LOCKED
+version: 2026.12.04-phasat-3d-carbon-restored
+25 file (CRC32, byte, duong dan)
+50f2fcd0    20122  assets/ui/phai/phasat_c.png
+96de1140    62716  assets/ui/phasat/ps_icon_abc.webp
+2d38468a    79168  assets/ui/phasat/ps_icon_c.webp
+63f5a330    84546  assets/ui/phasat/ps_icon_c2.webp
+94b72212    72404  assets/ui/phasat/ps_icon_dash.webp
+614ccde0    87784  assets/ui/phasat/ps_icon_f.webp
+c3b1c1a2    69720  assets/ui/phasat/ps_icon_passive.webp
+7f258e2e    71580  assets/ui/phasat/ps_icon_q.webp
+fdfadfaa    83872  assets/ui/phasat/ps_icon_v.webp
+dc7a4847    68132  assets/ui/phasat/ps_icon_x.webp
+88cdf473    96176  assets/vfx/ps_abc_1_thrust.webp
+530d9379   168852  assets/vfx/ps_abc_2_sweep.webp
+e5ad74a5   108564  assets/vfx/ps_abc_3_drill.webp
+1b1567dd    94394  assets/vfx/ps_c1_charge_cone.webp
+475acbfb    56034  assets/vfx/ps_c2_backthrust.webp
+2991112b    36112  assets/vfx/ps_dash_spear_wake.webp
+1856035a    77018  assets/vfx/ps_f_shock_ring.webp
+c7ac3b05   102100  assets/vfx/ps_f_spear_eruption.webp
+c27d6f3d    20002  assets/vfx/ps_mark_pierce.webp
+eb1d0083    81600  assets/vfx/ps_q_lance_wave.webp
+8464cfc0   107286  assets/vfx/ps_v_lance_guard.webp
+6d743408    30614  assets/vfx/ps_v_war_banner.webp
+da72a0b4    86674  assets/vfx/ps_x_colossal_spear.webp
+ecfdd1ba   138644  assets/vfx/ps_x_spear_graveyard.webp
+c969ff5a   112434  assets/vfx/ps_x_war_array.webp

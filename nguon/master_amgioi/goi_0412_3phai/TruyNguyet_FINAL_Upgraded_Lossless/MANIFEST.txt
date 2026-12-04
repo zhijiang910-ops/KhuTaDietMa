@@ -1,0 +1,29 @@
+phai: truynguyet
+trang thai: FINAL_LOCKED
+version: 2026.12.04-truynguyet-3d-pbr-carbon-final
+25 file (CRC32, byte, duong dan)
+781ed5ef    27804  assets/ui/phai/truynguyet_c.png
+cf5a8581    74020  assets/ui/truynguyet/tn_icon_abc.webp
+f8886f4c    75402  assets/ui/truynguyet/tn_icon_c.webp
+818a8290    80854  assets/ui/truynguyet/tn_icon_c2.webp
+e8098297    86368  assets/ui/truynguyet/tn_icon_dash.webp
+5ad1aa32    89526  assets/ui/truynguyet/tn_icon_f.webp
+f042e181    68110  assets/ui/truynguyet/tn_icon_passive.webp
+ebd13d9c    84398  assets/ui/truynguyet/tn_icon_q.webp
+d474a998    78184  assets/ui/truynguyet/tn_icon_v.webp
+0dd17f20    84712  assets/ui/truynguyet/tn_icon_x.webp
+b48231f5    35308  assets/vfx/tn_abc_1_arrow.webp
+aefc8279   118810  assets/vfx/tn_bow_flash.webp
+974df550    98574  assets/vfx/tn_c1_moon_prism.webp
+e65f8c06    87024  assets/vfx/tn_c2_pierce_beam.webp
+2faa224a    65184  assets/vfx/tn_dash_mirage.webp
+135e1c6a    71330  assets/vfx/tn_dash_moon_wake.webp
+cc765583   146054  assets/vfx/tn_f_arrow_rain.webp
+43071baf    69914  assets/vfx/tn_prism_giant_arrow.webp
+c9c51fd3    45984  assets/vfx/tn_q_homing_bolt.webp
+db4bf060    53624  assets/vfx/tn_star_burst.webp
+9d51e972   118920  assets/vfx/tn_v_moon_halo.webp
+54bb3951   106038  assets/vfx/tn_x_colossal_arrow.webp
+c70fb554   121406  assets/vfx/tn_x_eclipse_array.webp
+c6a8ba06   145414  assets/vfx/tn_x_full_moon.webp
+5f36d65a   236316  assets/vfx/tn_x_moon_shatter.webp

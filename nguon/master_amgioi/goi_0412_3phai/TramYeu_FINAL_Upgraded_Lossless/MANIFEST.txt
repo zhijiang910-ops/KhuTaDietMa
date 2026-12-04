@@ -1,0 +1,31 @@
+phai: tramyeu
+trang thai: FINAL_LOCKED
+version: 2026.12.04-tramyeu-3d-carbon-restored
+27 file (CRC32, byte, duong dan)
+f11fc5dc    26452  assets/ui/phai/tramyeu_c.png
+da1f40cc    94490  assets/ui/tramyeu/ty_icon_abc.webp
+acb1a164    80154  assets/ui/tramyeu/ty_icon_c.webp
+2f777f9a    85254  assets/ui/tramyeu/ty_icon_c2.webp
+21898b93    83440  assets/ui/tramyeu/ty_icon_dash.webp
+561540fe    79074  assets/ui/tramyeu/ty_icon_f.webp
+44b3f974    88796  assets/ui/tramyeu/ty_icon_passive.webp
+f119c9cb    76378  assets/ui/tramyeu/ty_icon_q.webp
+223126e4    88788  assets/ui/tramyeu/ty_icon_v.webp
+eaba50d3   100008  assets/ui/tramyeu/ty_icon_x.webp
+a5e812a3   132940  assets/vfx/ty_abc_1_slash.webp
+1bc19868   108012  assets/vfx/ty_abc_2_backslash.webp
+dea29b41   202392  assets/vfx/ty_abc_3_rend.webp
+c65f78a7    43320  assets/vfx/ty_c1_hook_head.webp
+640d9967   211524  assets/vfx/ty_c_guillotine_cross.webp
+b03dc4f2   151336  assets/vfx/ty_f_blade_arc.webp
+8173124d   136800  assets/vfx/ty_f_cu_quy_arm.webp
+acd854d9   166152  assets/vfx/ty_f_fire_sheet.webp
+8b6e78c6   105128  assets/vfx/ty_f_rift_gate.webp
+92265d21   123790  assets/vfx/ty_q_beacon_base.webp
+c5d16cb5   154368  assets/vfx/ty_q_decree_token.webp
+a7c0b380   249360  assets/vfx/ty_q_pickup_sweep.webp
+2fa8f91d   215622  assets/vfx/ty_six_seal_runes_sheet.webp
+141d2130    21306  assets/vfx/ty_v_black_talisman.webp
+05fca3da   194186  assets/vfx/ty_x_blood_array.webp
+1ae6798e   289720  assets/vfx/ty_x_blood_vortex.webp
+75a1a881   139906  assets/vfx/ty_x_seal_pillar.webp
