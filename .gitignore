@@ -9,3 +9,4 @@ __pycache__/
 *.pyc
 nguon/pack_wuxia/
 dist/
+latest_game_index_for_gemini.zip
