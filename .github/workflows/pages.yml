@@ -22,6 +22,11 @@ jobs:
         with:
           sparse-checkout: game
           persist-credentials: false
+      - name: Gắn số phiên bản
+        run: |
+          V="${GITHUB_SHA::7}-${GITHUB_RUN_NUMBER}"
+          sed -i "s/__BUILD__/$V/" game/index.html
+          echo "{\"v\":\"$V\"}" > game/version.json
       - uses: actions/configure-pages@v5
         with:
           enablement: true

@@ -2,6 +2,12 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<script>/* Ép tải bản mới: workflow Pages thay __BUILD__ bằng mã commit và ghi version.json. */
+(function(){var B='__BUILD__';window.__BUILD=B;if(B.indexOf('__')===0)return;
+try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+if(!j||!j.v||j.v===B)return;var k='tdst_rl_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
+var u=new URL(location.href);u.searchParams.set('b',j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Khử Tà Diệt Ma"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/ui/icon_180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>
@@ -3185,7 +3191,7 @@ html body #inv .ipTabs button{padding-left:calc(var(--u)*4)!important;padding-ri
   </div>
   <div id="lbm" class="lbm" hidden><div class="lbmp"><div class="lbmh"><b id="lbmT"></b><button id="lbmX" class="btn">Trở lại</button></div><div id="lbmB" class="lbmb"></div></div></div>
   <span id="lbRes" class="lbcurs"><span class="lbcur" data-c="dong" role="img" tabindex="0" title="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp" aria-label="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp" data-tip="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp"><i></i><b>0</b></span><span class="lbcur" data-c="hon" role="img" tabindex="0" title="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi" aria-label="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi" data-tip="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi"><i></i><b>0</b></span><span class="lbcur" data-c="nap" role="img" tabindex="0" title="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận" aria-label="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận" data-tip="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận"><i></i><b>0</b></span></span><button id="lbGear" class="lbgear" type="button" aria-label="Cài đặt" title="Cài đặt">⚙</button>
-  <footer class="lbfoot"><button id="lbSwap" class="lbswap" type="button" title="Đổi giới tính, tên, kiểu tóc">⇄ Đổi nhân vật</button><span class="seglb">Tầm nhìn</span><div class="seg" data-seg="view"><button data-v="gan">Gần</button><button data-v="vua">Vừa</button><button data-v="xa">Xa</button></div><span class="seglb lbrow">Độ nét</span><div class="seg" data-seg="res"><button data-v="cao">Cao</button><button data-v="vua">Vừa</button><button data-v="thap">Thấp</button></div><label class="toggle"><input type="checkbox" id="lowfx3"> Giảm hiệu ứng</label><label class="toggle"><input type="checkbox" id="perf3"> Đo hiệu năng</label><small class="credit">Nhân vật NPC: HOANTDZ · Đồ họa, âm thanh: Wuxia Pixel Assets (DQYYY) · VFX: KanaWorks_AI (@KanaWorks_AI)</small></footer>
+  <footer class="lbfoot"><button id="lbSwap" class="lbswap" type="button" title="Đổi giới tính, tên, kiểu tóc">⇄ Đổi nhân vật</button><span class="seglb">Tầm nhìn</span><div class="seg" data-seg="view"><button data-v="gan">Gần</button><button data-v="vua">Vừa</button><button data-v="xa">Xa</button></div><span class="seglb lbrow">Độ nét</span><div class="seg" data-seg="res"><button data-v="cao">Cao</button><button data-v="vua">Vừa</button><button data-v="thap">Thấp</button></div><label class="toggle"><input type="checkbox" id="lowfx3"> Giảm hiệu ứng</label><label class="toggle"><input type="checkbox" id="perf3"> Đo hiệu năng</label><small class="credit" id="buildv"></small><small class="credit">Nhân vật NPC: HOANTDZ · Đồ họa, âm thanh: Wuxia Pixel Assets (DQYYY) · VFX: KanaWorks_AI (@KanaWorks_AI)</small></footer>
  </div>
 </section>
 <section id="menu" class="screen vaf" hidden>
@@ -8877,5 +8883,6 @@ window.TDST={msBolt,SHARED_ASSETS,SECT_ASSETS,loadedSects,loadSectAssets,loadSha
   fitCreateScreen();
 })();
 </script>
+<script>(function(){var e=document.getElementById("buildv");if(e)e.textContent="Phiên bản: "+(window.__BUILD.indexOf("__")===0?"bản thử cục bộ":window.__BUILD);})();</script>
 </body>
 </html>
