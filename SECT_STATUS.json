@@ -45,9 +45,9 @@
   },
   "thiencuong": {
     "status": "FINAL_LOCKED",
-    "version": "0212tcup6",
-    "last_updated": "2026-12-02",
-    "notes": "Thien Cuong (Quyen, do don/khong che). 02/12: da kiem P2 (tc_p2_burst) va P4 (tc_p4_claws) deu kich hoat dung khi noi tai duoc bat; Luyen Cong nay tu bat noi tai Thien Cuong de thu.",
+    "version": "2026.12.04-xfix1",
+    "last_updated": "2026-12-04",
+    "notes": "Thien Cuong (Quyen, do don/khong che). 02/12: da kiem P2 (tc_p2_burst) va P4 (tc_p4_claws) deu kich hoat dung khi noi tai duoc bat; Luyen Cong nay tu bat noi tai Thien Cuong de thu. | 04/12 xfix1: neo khóa pixel mọi chiêu (P.y=chân, ngực=P.y-52), X 4 pha mới (trận+cột lửa, bàn tay giáng dọc, chạm 0,48s, hố 337x283), Lướt/C1 vệt đầu bên phải, C2 chỉ mở khi C1 trúng (2,8s).",
     "active_assets": [
       "assets/ui/phai/thiencuong_c.png",
       "assets/ui/quyen/qc_basic.webp",
@@ -65,7 +65,6 @@
       "assets/vfx/qc_mark.webp",
       "assets/vfx/qc_puff.webp",
       "assets/vfx/tc_c2_rising_kick.webp",
-      "assets/vfx/tc_c_kick.webp",
       "assets/vfx/tc_c_lunge_trail.webp",
       "assets/vfx/tc_dash_star_trail.webp",
       "assets/vfx/tc_dome.webp",
@@ -82,7 +81,10 @@
       "assets/vfx/tc_q_wave.webp",
       "assets/vfx/tc_x_arr.webp",
       "assets/vfx/tc_x_crater.webp",
-      "assets/vfx/tc_x_palm.webp"
+      "assets/vfx/tc_x_palm.webp",
+      "assets/vfx/tc_x_pillar.webp",
+      "assets/vfx/tc_x_ring.webp",
+      "assets/vfx/tc_x_wake.webp"
     ]
   },
   "tramyeu": {

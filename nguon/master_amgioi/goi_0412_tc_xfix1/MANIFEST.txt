@@ -1,0 +1,40 @@
+phai: thiencuong
+trang thai: FINAL_LOCKED
+version: 2026.12.04-xfix1
+36 file (CRC32, byte, duong dan)
+5d3c8f53    26236  assets/ui/phai/thiencuong_c.png
+3e239bcf    34452  assets/ui/quyen/qc_basic.webp
+ccc5bb3e    35356  assets/ui/quyen/qc_dash.webp
+f52700be    35594  assets/ui/quyen/qc_f.webp
+0c83927b    31366  assets/ui/quyen/qc_q.webp
+c8aa7478    29776  assets/ui/quyen/qc_r.webp
+6331cc55    32262  assets/ui/quyen/tc_c.webp
+3e468206   107842  assets/ui/quyen/tc_c2.webp
+6e985409    28932  assets/ui/quyen/tc_ic_bell2.webp
+1c3e8d8c    28368  assets/ui/quyen/tc_pas1.webp
+d32c5d91    42242  assets/ui/quyen/tc_pas2.webp
+9786350f    91450  assets/ui/quyen/tc_pas3.webp
+dd8cd805    37440  assets/ui/quyen/tc_pas4.webp
+e24e8e7c    20256  assets/vfx/qc_mark.webp
+227a39c6    36246  assets/vfx/qc_puff.webp
+caa143ed    54544  assets/vfx/tc_c2_rising_kick.webp
+bec251a7    37116  assets/vfx/tc_c_lunge_trail.webp
+f15f82df    76804  assets/vfx/tc_dash_star_trail.webp
+36f70ce1   136578  assets/vfx/tc_dome.webp
+c3773a40   137516  assets/vfx/tc_f_crater.webp
+ce626b1b   111932  assets/vfx/tc_f_wave.webp
+0705fd44    79950  assets/vfx/tc_hit_burst.webp
+1d6763d0    20754  assets/vfx/tc_hit_spark.webp
+41410385   114966  assets/vfx/tc_hpk_a_shock.webp
+8e667273   116786  assets/vfx/tc_hpk_b_arc.webp
+2b99d2eb   158250  assets/vfx/tc_hpk_c_sweep.webp
+a0455ffd    31288  assets/vfx/tc_p2_burst.webp
+6cc25cbd    58354  assets/vfx/tc_p4_claws.webp
+0705fd44    79950  assets/vfx/tc_q_burst.webp
+15ae2d88    41708  assets/vfx/tc_q_wave.webp
+89a29d28   157036  assets/vfx/tc_x_arr.webp
+4f97b7a0   137356  assets/vfx/tc_x_crater.webp
+ea8fc8c0   239604  assets/vfx/tc_x_palm.webp
+747a4418   141692  assets/vfx/tc_x_pillar.webp
+18538c78   183508  assets/vfx/tc_x_ring.webp
+a5a48b3d    98280  assets/vfx/tc_x_wake.webp
