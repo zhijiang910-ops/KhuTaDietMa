@@ -1,9 +1,9 @@
 {
   "maoson": {
     "status": "FINAL_LOCKED",
-    "version": "0312msx3d",
-    "last_updated": "2026-12-03",
-    "notes": "Mao Son (Kiem, tam xa). Q Du Long + Q2, F Bat Quai, C Linh Kiem, X Van Kiem, V, 4 noi tai. | 03/12: X cổng 3D trồi từ trận đất (3 lớp, vòng đồng Bát Quái đứng xoay scale .58), bỏ ms_x_portal_frame.",
+    "version": "0412msp3d",
+    "last_updated": "2026-12-04",
+    "notes": "Mao Son (Kiem, tam xa). Q Du Long + Q2, F Bat Quai, C Linh Kiem, X Van Kiem, V, 4 noi tai. | 03/12: X cổng 3D trồi từ trận đất (3 lớp, vòng đồng Bát Quái đứng xoay scale .58), bỏ ms_x_portal_frame. | 04/12: X vành cổng 3D ms_x_portal_rim (không xoay, thở nhẹ) + lõi xoáy ms_x_portal_core; bỏ ms_x_portal_vortex.",
     "active_assets": [
       "assets/ui/maoson/ms_basic.webp",
       "assets/ui/maoson/ms_c.webp",
@@ -38,7 +38,8 @@
       "assets/vfx/ms_tal.webp",
       "assets/vfx/ms_talisman.webp",
       "assets/vfx/ms_ward2.webp",
-      "assets/vfx/ms_x_portal_vortex.webp",
+      "assets/vfx/ms_x_portal_core.webp",
+      "assets/vfx/ms_x_portal_rim.webp",
       "assets/vfx/ms_x_tail.webp"
     ]
   },

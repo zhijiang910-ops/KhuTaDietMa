@@ -1,0 +1,6 @@
+phai: maoson (3D Portal X Upgrade)
+trang thai: FINAL_LOCKED (temporary unlock during integration)
+version: 2026.12.04
+2 file WebP Lossless RGBA (1px outer border alpha = 0 verified)
+5d9ff377   302698  512x512  assets/vfx/ms_x_portal_rim.webp
+28fc241e    70118  384x384  assets/vfx/ms_x_portal_core.webp

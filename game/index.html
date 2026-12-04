@@ -3499,8 +3499,8 @@ const SHARED_ASSETS={
 };
 const SECT_ASSETS={
  maoson:{icons:['ms_basic','ms_c','ms_f','ms_ic_q','ms_ic_q2','ms_ic_ward2','ms_pas1','ms_pas2','ms_pas3','ms_pas4','ms_x','assets/ui/maoson/ms_dash.webp?v=0212msup11'],
-  vfx:['ms_dash_trail','ms_q_vortex','ms_ward2','ms_sword','ms_fly','ms_tal','ms_burst','ms_effigy','ms_pas3','ms_pas4','ms_colossal','ms_mist','ms_mark','ms_bagua_outer','ms_bagua_inner','ms_talisman','ms_x_tail','ms_x_portal_vortex','ms_q2_bolt','ms_q2_ring','ms_f_arc','ms_f_shock'],
-  sheets:['vk_'],ver:{default:'0212msup14'}},
+  vfx:['ms_dash_trail','ms_q_vortex','ms_ward2','ms_sword','ms_fly','ms_tal','ms_burst','ms_effigy','ms_pas3','ms_pas4','ms_colossal','ms_mist','ms_mark','ms_bagua_outer','ms_bagua_inner','ms_talisman','ms_x_tail','ms_x_portal_rim','ms_x_portal_core','ms_q2_bolt','ms_q2_ring','ms_f_arc','ms_f_shock'],
+  sheets:['vk_'],ver:{default:'0412msp3d'}},
  thiencuong:{icons:['basic','q','f','r','tc_c','tc_c2','tc_ic_bell2','tc_pas1','tc_pas2','tc_pas3','tc_pas4','assets/ui/quyen/qc_dash.webp?v=0212tcup5'],
   vfx:['qc_mark','tc_q_burst','tc_q_wave','tc_hit_burst','tc_f_crater','tc_f_wave','tc_c_lunge_trail','tc_x_palm','tc_p2_burst','tc_p4_claws','tc_c2_rising_kick','tc_hpk_a_shock','tc_hpk_b_arc','tc_hpk_c_sweep','tc_x_arr','tc_x_crater','tc_dome','tc_hit_spark','tc_c_kick','tc_dash_star_trail'],
   sheets:['qy_'],ver:{default:'0212tcup6',tc_c2_rising_kick:'0212tcup6',tc_hpk_a_shock:'3011hpk',tc_hpk_b_arc:'3011hpk',tc_hpk_c_sweep:'3011hpk',tc_x_crater:'0212tcup5',tc_dome:'0212tcup5',tc_hit_spark:'0212tcup5'}},
@@ -3855,18 +3855,18 @@ function msCCast(tg,l,def){const t0=densest(P.x,P.y,340)||tg,gx=clamp(t0.x,80,AW
  later(0.95,()=>{let mp=0;const cb={n:3};for(const e of inT()){const mk=e.swordMarkUntil>G.t;hit(e,def.power*k,H({cb,nofx:1,noflash:1}),gx,gy);if(mk&&!e.dead){e.swordMarkUntil=0;msBuaNo(e)}mp+=detonateChuSa(e)}qcMpBack(mp);G.hs2=Math.max(G.hs2||0,0.033);G.shake=Math.max(G.shake||0,6);G.flash=Math.max(G.flash||0,0.08);sfx('rulai_impact',0.6,0.1)},'h')}
 /* 03/12 X Mao Sơn cổng 3D trồi khỏi trận đất (lệnh chủ game): lớp 1 trận Bát Quái phẳng (ép 0,48) neo tại chân cổng (bx,by) sau lưng người thi triển; lớp 2 xoáy kiếm khí trong lòng cổng (+ thân sau của Đại Kiếm vẽ ở msxRear); lớp 3 vòng đồng Bát Quái đứng xoay: translate → nghiêng nhẹ theo hướng ngắm → scale(0,58,1) → xoay (cuối cùng). Tâm cổng = by - ryPortal*0,85 nên mép dưới vòng chìm vào giữa trận đất. Không shadowBlur. */
 function msxGeo(z){const t=z.t;let sc=t<0.18?(()=>{const p=t/0.18;return p<0.7?0.2+0.85*(p/0.7):1.05-0.05*((p-0.7)/0.3)})():t<1.85?1:Math.max(0,1-(t-1.85)/0.3);const pu=t>=1.71&&t<1.95?Math.sin((t-1.71)/0.24*Math.PI):0;sc+=0.06*pu;
- const R=90*sc,bx=z.x-z.f*46,by=z.y+6;return{sc,R,hole:R*0.68,bx,by,cx:bx,cy:by-R*0.85+Math.sin(t*6)*2*sc,tilt:clamp((z.sa||0)*0.14,-0.14,0.14),al:Math.min(1,t/0.08)}}
+ const R=90*sc,bx=z.x-z.f*46,by=z.y+6,Wr=R*2.41;return{sc,R,Wr,hole:Wr*0.228,ar:0.728,bx,by,cx:bx,cy:by-R*0.85+Math.sin(t*6)*2*sc,tilt:clamp((z.sa||0)*0.14,-0.14,0.14),al:Math.min(1,t/0.08)}}
 function msxWheel(c,z){const t=z.t;if(t>=2.2||!vok('ms_bagua_outer'))return;const g=msxGeo(z);if(g.sc<=0.01)return;const O=VFX.ms_bagua_outer,I=VFX.ms_bagua_inner,al=g.al;
  c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
  /* lớp 1: trận đất phẳng tại chân cổng */{const W2=g.R*2.7;c.save();c.globalAlpha=al*0.78;c.translate(g.bx,g.by);c.scale(1,0.48);c.rotate(t*0.45);c.drawImage(O,-W2/2,-W2/2*O.naturalHeight/O.naturalWidth,W2,W2*O.naturalHeight/O.naturalWidth);c.restore();if(imgOk(I)){c.save();c.globalAlpha=al*0.72;c.translate(g.bx,g.by);c.scale(1,0.48);c.rotate(-t*0.75);const w3=W2*0.68;c.drawImage(I,-w3/2,-w3/2*I.naturalHeight/I.naturalWidth,w3,w3*I.naturalHeight/I.naturalWidth);c.restore()}}
- /* lớp 2: lòng cổng tối + xoáy */c.save();c.globalAlpha=al;c.translate(g.cx,g.cy);c.rotate(g.tilt);c.scale(0.58,1);c.fillStyle='#041012';c.globalAlpha=al*0.9;c.beginPath();c.arc(0,0,g.hole*1.04,0,TAU);c.fill();c.globalAlpha=al;
- if(vok('ms_x_portal_vortex')){const V=VFX.ms_x_portal_vortex,S=g.hole*2.25;c.save();c.beginPath();c.arc(0,0,g.hole*1.02,0,TAU);c.clip();c.save();c.rotate(t*3.2);c.drawImage(V,-S/2,-S/2*V.naturalHeight/V.naturalWidth,S,S*V.naturalHeight/V.naturalWidth);c.restore();if(!LOWFX){c.save();c.rotate(-t*4.5);c.globalAlpha=al*0.55;const S2=S*0.65;c.drawImage(V,-S2/2,-S2/2,S2,S2);c.restore()}c.restore()}
+ /* lớp 2: lòng cổng tối + lõi xoáy ms_x_portal_core (xoay, cắt theo elip lòng cổng) */c.save();c.globalAlpha=al;c.translate(g.cx,g.cy);c.rotate(g.tilt);c.scale(g.ar,1);c.fillStyle='#041012';c.globalAlpha=al*0.9;c.beginPath();c.arc(0,0,g.hole*1.04,0,TAU);c.fill();c.globalAlpha=al;
+ if(vok('ms_x_portal_core')){const V=VFX.ms_x_portal_core,S=g.hole*3.95;c.save();c.beginPath();c.arc(0,0,g.hole*1.03,0,TAU);c.clip();c.save();c.rotate(t*3.2);c.drawImage(V,-S/2,-S/2,S,S);c.restore();if(!LOWFX){c.save();c.rotate(-t*4.5);c.globalAlpha=al*0.5;const S2=S*0.62;c.drawImage(V,-S2/2,-S2/2,S2,S2);c.restore()}c.restore()}
  c.restore();
  msxRear(c,z,g);
- /* lớp 3: vòng đồng Bát Quái đứng xoay quanh miệng xoáy */c.save();c.globalAlpha=al;c.translate(g.cx,g.cy);c.rotate(g.tilt);c.scale(0.58,1);c.rotate(t*1.6);const D=g.R*2;c.drawImage(O,-D/2,-D/2*O.naturalHeight/O.naturalWidth,D,D*O.naturalHeight/O.naturalWidth);c.restore();
+ /* lớp 3: vành cổng 3D ms_x_portal_rim (phối cảnh vẽ sẵn nên KHÔNG xoay; chỉ thở nhẹ; lật theo hướng; tâm lỗ ảnh (.542,.511) trùng tâm lòng cổng) */if(vok('ms_x_portal_rim')){const Rm=VFX.ms_x_portal_rim,W=g.Wr*(1+0.015*Math.sin(t*4)),fd=z.f<0?-1:1;c.save();c.globalAlpha=al;c.translate(g.cx,g.cy);c.rotate(g.tilt);c.scale(fd,1);c.drawImage(Rm,-0.542*W,-0.511*W,W,W);c.restore()}
  c.restore()}
 /* phần cự kiếm còn nằm TRONG lòng cổng (chuôi/thân sau) vẽ ở lớp 2; phần ngoài cổng do drawZone vẽ trước vòng đồng (lớp trên) */
-function msxHole(c,g){c.translate(g.cx,g.cy);c.rotate(g.tilt);c.scale(0.58,1);c.moveTo(g.hole,0);c.arc(0,0,g.hole,0,TAU);c.scale(1/0.58,1);c.rotate(-g.tilt);c.translate(-g.cx,-g.cy)}
+function msxHole(c,g){c.translate(g.cx,g.cy);c.rotate(g.tilt);c.scale(g.ar,1);c.moveTo(g.hole,0);c.arc(0,0,g.hole,0,TAU);c.scale(1/g.ar,1);c.rotate(-g.tilt);c.translate(-g.cx,-g.cy)}
 function msxRear(c,z,g){const t=z.t,T2=1.71;if(!vok('ms_colossal')||t<1.25||t>=T2+0.12)return;const W=350,k2=Math.min(1,(t-1.25)/0.3),eo=(1-(1-(1-k2)*(1-k2)))*(W*0.97+90),hx=z.x+z.ca*(W*0.97+36-eo+58),hy=z.y-70+z.sa*(W*0.97+36-eo+58)*0.5,w=W*(0.8+0.2*Math.min(1,(t-1.25)/0.3));
  let jx=0,hx2=hx,hy2=hy;if(t>=T2){const u=Math.min(1,(t-T2)/0.60),d=u*u*z.LEN;hx2=hx+z.ca*d;hy2=hy+z.sa*d}else if(t>=1.55)jx=Math.sin(t*90)*1.2;
  c.save();c.beginPath();msxHole(c,g);c.clip();msImgD(c,VFX.ms_colossal,hx2+jx,hy2,w,z.a,0.97,Math.min(1,k2*3)*0.92);c.restore()}
