@@ -1,9 +1,9 @@
 {
   "maoson": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.05-maoson-3d-pbr-v2-final-locked",
-    "last_updated": "2026-12-04",
-    "notes": "05/12 gói MaoSon_FINAL_Upgraded_Lossless 40 file (cache 0512ms): F mới Tam Thanh Định Thân Phù, C = Bát Quái Tỏa Ma Trận (icon ms_auto_guard), Linh Kiếm Hộ Thân thành Tự kích hoạt (ms_c), nội tại Ngũ Lôi Chưởng Tâm (ms_pas_palm); X cự kiếm tan 0,28 s, vành cổng đè mép lúc trồi.",
+    "version": "2026.12.05-master3phai-maoson",
+    "last_updated": "2026-12-05",
+    "notes": "05/12 gói MASTER_3Phai: icon mới (C=ms_c, Linh Kiếm Hộ Thân=ms_auto_guard), trận đất ép 0,64.",
     "active_assets": [
       "assets/ui/maoson/ms_auto_guard.webp",
       "assets/ui/maoson/ms_basic.webp",
@@ -49,9 +49,9 @@
   },
   "thiencuong": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.04-xfix1r2",
-    "last_updated": "2026-12-04",
-    "notes": "Chuông V trả về bản Upgraded 02/12 (tc_dome từ 43512ec, cách vẽ 216 px tại P.y-84, cache 0412tcdome). Trả về bản xfix1 theo lệnh chủ game (bỏ code tank1+tank2); giữ 3 icon gói FINAL (cache 0412tcfin). Thien Cuong (Quyen, do don/khong che). 02/12: da kiem P2 (tc_p2_burst) va P4 (tc_p4_claws) deu kich hoat dung khi noi tai duoc bat; Luyen Cong nay tu bat noi tai Thien Cuong de thu. | 04/12 xfix1: neo khóa pixel mọi chiêu (P.y=chân, ngực=P.y-52), X 4 pha mới (trận+cột lửa, bàn tay giáng dọc, chạm 0,48s, hố 337x283), Lướt/C1 vệt đầu bên phải, C2 chỉ mở khi C1 trúng (2,8s). | 04/12 tank1: X rơi 0,25 s (giữ đỉnh 0,05 s), chạm 0,57 s, choáng 0,8 s, nổ Ấn Chu Sa 205 px, luồng khí đọng 0,24 s; C1 luôn mở C2 2 giây, C2 lệch trước 42 px; Q 450 px/s tối đa 350 px xuyên quái thường, dừng ở Tinh Anh/Trùm; ABC giữ rồi mờ. | tank2: ABC thu nhỏ h105/120/145, Q to 250 px + phồng 0,85→1 trong 0,06 s. | 04/12 final: thay 3 icon (Q, Lướt, Kim Cang).",
+    "version": "2026.12.05-master3phai-thiencuong-tank",
+    "last_updated": "2026-12-05",
+    "notes": "05/12 gói MASTER_3Phai: X dùng icon tc_pas2, P2=tc_pas3, P3=tc_pas_iron_body, Auto 2 tc_auto_tiger_roar (chỉ icon, gói không ghi cơ chế), Q ảnh 520x420, chuông V mờ trong, sàn ép 0,64. qc_r giữ nguyên, không dùng.",
     "active_assets": [
       "assets/ui/phai/thiencuong_c.png",
       "assets/ui/quyen/qc_basic.webp",
@@ -59,6 +59,7 @@
       "assets/ui/quyen/qc_f.webp",
       "assets/ui/quyen/qc_q.webp",
       "assets/ui/quyen/qc_r.webp",
+      "assets/ui/quyen/tc_auto_tiger_roar.webp",
       "assets/ui/quyen/tc_c.webp",
       "assets/ui/quyen/tc_c2.webp",
       "assets/ui/quyen/tc_ic_bell2.webp",
@@ -66,6 +67,7 @@
       "assets/ui/quyen/tc_pas2.webp",
       "assets/ui/quyen/tc_pas3.webp",
       "assets/ui/quyen/tc_pas4.webp",
+      "assets/ui/quyen/tc_pas_iron_body.webp",
       "assets/vfx/qc_mark.webp",
       "assets/vfx/qc_puff.webp",
       "assets/vfx/tc_c2_rising_kick.webp",
@@ -93,16 +95,21 @@
   },
   "tramyeu": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.04-tramyeu-3d-carbon-restored",
-    "last_updated": "2026-12-04",
-    "notes": "04/12 đồng bộ gói TramYeu_FINAL_Upgraded_Lossless (27 file, icon ở assets/ui/tramyeu/): ABC 185/195/235 px, Lướt bùa lụa đen, V quỹ đạo 3D rx88 ry50, Q lệnh bài 3 lớp (bệ, lệnh bài, lốc 360° khi nhặt trong 78), F cổng nứt tĩnh + tay Cự Quỷ xoay quanh khớp vai, C móc 136×68 cửa sổ C2 2,4 s, X1 pháp trường 3,5 s + X2 gieo 1/6 ấn Lục Tự Ấn Phán Quyết. Số sát thương giữ như bản 0412ty19 (TẠM).",
+    "version": "2026.12.05-master3phai-tramyeu-berserker",
+    "last_updated": "2026-12-05",
+    "notes": "05/12 gói MASTER_3Phai: Berserker 0 dấu, Chảy Máu 5 tầng, F Cự Quỷ Thủ 7 s/hồi 20 s tay 228 px 4 pha, X Huyết Cốt Lao Ngục 6 cột nối xích + ấn PHONG + cột trấn x2,2, Auto 2 Đoạn Cốt Phi Luân, 5 nội tại. ty_f_rift_gate có trong gói nhưng KHÔNG dùng (theo gói).",
     "active_assets": [
       "assets/ui/phai/tramyeu_c.png",
       "assets/ui/tramyeu/ty_icon_abc.webp",
+      "assets/ui/tramyeu/ty_icon_auto.webp",
       "assets/ui/tramyeu/ty_icon_c.webp",
       "assets/ui/tramyeu/ty_icon_c2.webp",
       "assets/ui/tramyeu/ty_icon_dash.webp",
       "assets/ui/tramyeu/ty_icon_f.webp",
+      "assets/ui/tramyeu/ty_icon_pas2.webp",
+      "assets/ui/tramyeu/ty_icon_pas3.webp",
+      "assets/ui/tramyeu/ty_icon_pas4.webp",
+      "assets/ui/tramyeu/ty_icon_pas5.webp",
       "assets/ui/tramyeu/ty_icon_passive.webp",
       "assets/ui/tramyeu/ty_icon_q.webp",
       "assets/ui/tramyeu/ty_icon_v.webp",
@@ -110,12 +117,14 @@
       "assets/vfx/ty_abc_1_slash.webp",
       "assets/vfx/ty_abc_2_backslash.webp",
       "assets/vfx/ty_abc_3_rend.webp",
+      "assets/vfx/ty_auto_guillotine.webp",
+      "assets/vfx/ty_bleed_gush.webp",
       "assets/vfx/ty_c1_hook_head.webp",
       "assets/vfx/ty_c_guillotine_cross.webp",
+      "assets/vfx/ty_dash_trail.webp",
       "assets/vfx/ty_f_blade_arc.webp",
       "assets/vfx/ty_f_cu_quy_arm.webp",
       "assets/vfx/ty_f_fire_sheet.webp",
-      "assets/vfx/ty_f_rift_gate.webp",
       "assets/vfx/ty_q_beacon_base.webp",
       "assets/vfx/ty_q_decree_token.webp",
       "assets/vfx/ty_q_pickup_sweep.webp",
@@ -123,7 +132,9 @@
       "assets/vfx/ty_v_black_talisman.webp",
       "assets/vfx/ty_x_blood_array.webp",
       "assets/vfx/ty_x_blood_vortex.webp",
-      "assets/vfx/ty_x_seal_pillar.webp"
+      "assets/vfx/ty_x_pillar_chain.webp",
+      "assets/vfx/ty_x_seal_pillar.webp",
+      "assets/vfx/ty_x_shatter_burst.webp"
     ]
   },
   "cuuu": {
