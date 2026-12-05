@@ -1,7 +1,7 @@
 {
   "maoson": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.05-master3phai-maoson",
+    "version": "2026.12.05-final-auto2slots",
     "last_updated": "2026-12-05",
     "notes": "05/12 gói MASTER_3Phai: icon mới (C=ms_c, Linh Kiếm Hộ Thân=ms_auto_guard), trận đất ép 0,64.",
     "active_assets": [
@@ -49,16 +49,15 @@
   },
   "thiencuong": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.05-thiencuong-complete-14slots",
+    "version": "2026.12.05-final-tank-auto2-pas5",
     "last_updated": "2026-12-05",
-    "notes": "05/12 gói MASTER_3Phai: X dùng icon tc_pas2, P2=tc_pas3, P3=tc_pas_iron_body, Auto 2 tc_auto_tiger_roar (chỉ icon, gói không ghi cơ chế), Q ảnh 520x420, chuông V mờ trong, sàn ép 0,64. qc_r giữ nguyên, không dùng. Gói 14 ô (goi_0512_tc14): X icon tc_x (trùng tc_pas2), Auto 2 icon tc_auto; tc_pas5 và VFX tc_auto_roar đã chép nhưng CHƯA có cơ chế (chờ chủ game).",
+    "notes": "05/12 chốt: Auto 2 Bắc Đẩu Hổ Khiếu (tc_auto, cd 8,5, vòng tc_auto_roar 90→220, 120% ATK + 6% Máu, kéo 35 + choáng 0,6, Tinh Anh/Trùm -20% 2,5 s, Khiên 8% 3 s); Nội tại 5 Huyền Vũ (Khiên +20%, miễn đẩy lùi khi có Khiên, sóng phản chấn 65% ATK + 15% Khiên, hồi 1,2 s). X icon tc_x. Đã xóa qc_r, tc_pas2, tc_auto_tiger_roar.",
     "active_assets": [
       "assets/ui/phai/thiencuong_c.png",
       "assets/ui/quyen/qc_basic.webp",
       "assets/ui/quyen/qc_dash.webp",
       "assets/ui/quyen/qc_f.webp",
       "assets/ui/quyen/qc_q.webp",
-      "assets/ui/quyen/qc_r.webp",
       "assets/ui/quyen/tc_auto.webp",
       "assets/ui/quyen/tc_c.webp",
       "assets/ui/quyen/tc_c2.webp",
@@ -66,10 +65,12 @@
       "assets/ui/quyen/tc_pas1.webp",
       "assets/ui/quyen/tc_pas3.webp",
       "assets/ui/quyen/tc_pas4.webp",
+      "assets/ui/quyen/tc_pas5.webp",
       "assets/ui/quyen/tc_pas_iron_body.webp",
       "assets/ui/quyen/tc_x.webp",
       "assets/vfx/qc_mark.webp",
       "assets/vfx/qc_puff.webp",
+      "assets/vfx/tc_auto_roar.webp",
       "assets/vfx/tc_c2_rising_kick.webp",
       "assets/vfx/tc_c_lunge_trail.webp",
       "assets/vfx/tc_dash_star_trail.webp",
@@ -95,7 +96,7 @@
   },
   "tramyeu": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.05-master3phai-tramyeu-berserker",
+    "version": "2026.12.05-final-berserker-auto2slots",
     "last_updated": "2026-12-05",
     "notes": "05/12 gói MASTER_3Phai: Berserker 0 dấu, Chảy Máu 5 tầng, F Cự Quỷ Thủ 7 s/hồi 20 s tay 228 px 4 pha, X Huyết Cốt Lao Ngục 6 cột nối xích + ấn PHONG + cột trấn x2,2, Auto 2 Đoạn Cốt Phi Luân, 5 nội tại. ty_f_rift_gate có trong gói nhưng KHÔNG dùng (theo gói).",
     "active_assets": [
