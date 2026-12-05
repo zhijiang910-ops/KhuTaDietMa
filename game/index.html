@@ -3662,6 +3662,35 @@ html body #wtime,html body #wtime.warn{border:1px solid rgba(184,146,86,.55)!imp
 html body #wtime #wtimeT,html body #wtime.warn #wtimeT{color:#F5DFB0!important;font-variant-numeric:tabular-nums}
 html body #wtime.warn svg path{stroke:#F5DFB0!important}html body #wtime.warn svg path:last-child{fill:#F5DFB0!important}
 </style>
+<style id="knLayout">
+/* 05/12 Kỹ Năng · Bộ Chiêu Phái: 2 bảng 55/45, 3 hàng giãn đều, tên 2 dòng, bảng phải cuộn */
+#lbm.fr3 .knL,#lbm.fr3 .knD{display:flex!important;flex-direction:column!important;min-height:0}
+#lbm.fr3 .knL>.uxpad.knLp,#lbm.fr3 .knD>.uxpad.knDp{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#lbm.fr3 .knLp .kngrp{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:12px 16px;row-gap:clamp(10px,2vh,18px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#lbm.fr3 .knLp>.uxbtn{margin-top:auto;flex:none}
+#lbm.fr3 .knLp .knrow{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:10px;align-items:center;width:100%}
+#lbm.fr3 .knLp .knrl{width:auto;font-size:clamp(9px,.9vw,12px)}
+#lbm.fr3 .knLp .knrc{display:grid;gap:clamp(8px,1vw,14px);width:100%;min-width:0;align-items:stretch}
+#lbm.fr3 .knLp .kr1 .knrc{grid-template-columns:repeat(5,minmax(0,1fr))}
+#lbm.fr3 .knLp .kr2 .knrc{grid-template-columns:minmax(0,1fr) auto repeat(var(--na,2),minmax(0,1fr))}
+#lbm.fr3 .knLp .kr3 .knrc{grid-template-columns:repeat(var(--np,5),minmax(0,1fr));gap:clamp(6px,.85vw,12px)}
+#lbm.fr3 .knLp .kndiv{display:flex;align-items:center;gap:6px;align-self:stretch;padding-left:clamp(4px,.6vw,10px);border-left:1px solid rgba(184,146,86,.6);font-style:normal}
+#lbm.fr3 .knLp .kndiv b{font:800 clamp(9px,.9vw,12px)/1.15 "Noto Serif",serif;color:#f0c878;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-.05em}
+#lbm.fr3 .knLp .kncell.kc2{width:auto!important;min-width:0;padding:5px 2px;gap:3px}
+#lbm.fr3 .knLp .kncell.kc2 .knico{width:min(clamp(44px,4.8vw,60px),100%)!important;height:auto!important;aspect-ratio:1;min-width:0!important;min-height:0!important;margin:0 auto}
+#lbm.fr3 .knLp .kncell.kc2 span{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip;font-size:clamp(9.5px,.88vw,11.5px)!important;line-height:1.18;min-height:2.35em;text-align:center;width:100%;word-break:break-word}
+#lbm.fr3 .knDp .kndh{flex-shrink:0}
+#lbm.fr3 .knDp .knDs{flex:1;min-height:0;overflow-y:auto;padding-bottom:12px;padding-right:6px;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px}
+#lbm.fr3 .knDp>.uxbtn,#lbm.fr3 .knLp>.uxbtn{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(9px,1.25vw,16px)}
+#lbm.fr3 .knLp .kncell.kc2{position:relative}
+#lbm.fr3 .knLp .kncell.kc2 kbd{position:absolute;top:2px;left:50%;transform:translateX(-50%);margin:0;padding:0 3px;font-size:8.5px;line-height:12px;background:rgba(10,8,10,.82);border:1px solid rgba(184,146,86,.65);border-radius:3px;z-index:2;pointer-events:none}
+#lbm.fr3 .knLp .kncell.kc2 .knico{width:min(clamp(44px,4.8vw,60px),100%,9vh)!important}
+#lbm.fr3 .knLp .kndiv b{writing-mode:horizontal-tb;text-orientation:mixed;letter-spacing:0;width:2.6em;text-align:center;font-size:clamp(8.5px,.85vw,11px)}
+@media (max-height:520px){#lbm.fr3 .knLp .kngrp{padding:6px 10px;row-gap:6px}#lbm.fr3 .knLp .knrow{grid-template-columns:40px minmax(0,1fr);column-gap:6px}#lbm.fr3 .knLp .knrc{gap:6px!important}#lbm.fr3 .knLp .kncell.kc2{padding:3px 1px;gap:2px}#lbm.fr3 .knLp .kncell.kc2 span{font-size:9px!important;line-height:1.12;min-height:2.24em}}
+#lbm.fr3 .knLp .kncell.kc2 kbd{white-space:nowrap;font-size:8px;letter-spacing:-.02em}
+@media (max-height:460px){#lbm.fr3 .knLp .kngrp{padding:4px 8px;row-gap:4px}#lbm.fr3 .knLp .kncell.kc2 .knico{width:min(clamp(44px,4.8vw,60px),100%,8vh)!important}#lbm.fr3 .knLp .kncell.kc2{padding:2px 1px;gap:1px}#lbm.fr3 .knLp>.uxbtn{padding-top:3px;padding-bottom:3px}}
+@media (max-height:320px){#lbm.fr3 .knLp .kngrp{padding:4px 6px;row-gap:6px}#lbm.fr3 .knLp .knrow{grid-template-columns:34px minmax(0,1fr);column-gap:4px}#lbm.fr3 .knLp .knrc{gap:4px!important}#lbm.fr3 .knLp .kncell.kc2 kbd{display:none}#lbm.fr3 .knLp .kncell.kc2{padding:2px 1px}#lbm.fr3 .knLp .kncell.kc2 span{display:none!important}#lbm.fr3 .knLp .kncell.kc2 .knico{width:min(11vh,100%)!important}#lbm.fr3 .knLp .knrl{font-size:8.5px}#lbm.fr3 .knLp .kndiv b{font-size:8px}}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -7984,9 +8013,10 @@ function renderKN(){$('#lbmT').textContent='Kỹ Năng · Bí Tịch';
   const skLvOf=x=>{if(!x)return '';if(x.hotkey){const k='sk_'+x.hotkey.toLowerCase();return skBooks()[k]?`★${skBooks()[k]}/3`:''}if(x.low)return skBooks().sk_v?`★${skBooks().sk_v}/3`:'';return ''};
   const cell=(x,lb)=>{if(!x)return `<div class="kncell kc2 emp"><div class="knico"></div><kbd>[${lb}]</kbd><span>—</span></div>`;const st=skLvOf(x),pi=pas.indexOf(x),pl=pi>=0?pasBooks()['pas_'+pi]||0:0;return `<button type="button" class="kncell kc2${x.id===knSel?' on':''}" data-kns="${x.id}">${st?`<em class="kbst">${st}</em>`:pl?`<em class="kbst">◆${pl}/5</em>`:''}<div class="knico">${skG(x)}</div><kbd>[${lb}]</kbd><span>${x.name}</span></button>`};
   const du=dashIcUrl(w),dashCell=`<button type="button" class="kncell kc2${knSel==='__dash'?' on':''}" data-kns="__dash"><div class="knico">${du?`<img class="skic" src="${du}" alt="" draggable="false">`:''}</div><kbd>[L]</kbd><span>Lướt</span></button>`;
-  const grid6=`<div class="knrow"><b class="knrl">Chủ động</b><div class="knrc">${GR.act.map((y,i)=>cell(y,'QFCX'[i])).join('')}${dashCell}</div></div>
-   <div class="knrow"><b class="knrl">Hộ thể</b><div class="knrc">${cell(GR.buff,'V')}</div><b class="knrl">Tự động</b><div class="knrc">${cell(GR.auto[0],'Auto 1')}${cell(GR.auto[1],'Auto 2')}</div></div>`;
-  const row4=`<div class="knrow"><b class="knrl">Nội tại</b><div class="knrc">${[0,1,2,3,4].map(i=>cell(GR.pas[i],'NT '+(i+1))).join('')}</div></div>`;
+  const NA=Math.max(2,GR.auto.length),NP=Math.max(5,GR.pas.length);
+  const grid6=`<div class="knrow kr1"><b class="knrl">Chủ động</b><div class="knrc">${GR.act.map((y,i)=>cell(y,'QFCX'[i])).join('')}${dashCell}</div></div>
+   <div class="knrow kr2"><b class="knrl">Hộ thể</b><div class="knrc" style="--na:${NA}">${cell(GR.buff,'V')}<i class="kndiv"><b>Tự động</b></i>${Array.from({length:NA},(_,i)=>cell(GR.auto[i],i?'Auto '+(i+1):'Auto 1')).join('')}</div></div>`;
+  const row4=`<div class="knrow kr3"><b class="knrl">Nội tại</b><div class="knrc" style="--np:${NP}">${Array.from({length:NP},(_,i)=>cell(GR.pas[i],'NT '+(i+1))).join('')}</div></div>`;
   const x=knSel==='__dash'?{id:'__dash',name:'Lướt',icon:'L',kind:'dash',desc:'Lướt nhanh theo hướng di chuyển hoặc hướng kéo-thả (giữ nút Lướt để ngắm), bất tử trong lúc lướt. Mỗi phái có hiệu ứng lướt riêng.',cd:0}:kit.find(y=>y.id===knSel)||kit[0]||{};let q=null;try{if(x.qi)q=x.qi(1)}catch(er){}
   const KN=y=>y.kind==='basic'?'Đánh thường':y.hotkey?'Chủ động · Phím '+y.hotkey:{active:'Tự kích hoạt',auto:'Bị động',ult:'Tuyệt kỹ',passive:'Tâm pháp nội tại'}[y.kind]||'';
   const tg=[KN(x),cd(x)?'Hồi '+cd(x):'',x.mp?'Nội lực '+x.mp:''].filter(Boolean);
@@ -7994,17 +8024,16 @@ function renderKN(){$('#lbmT').textContent='Kỹ Năng · Bí Tịch';
   const jumpCat=(x.kind==='passive'||x.kind==='auto')?'pas':'sk';
   const sOn=sec().on&&SEC[sec().on]?SEC[sec().on].n:'Chưa trang bị';
   $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Kỹ Năng</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>${subNav}
-  <section class="fp fpaper nvp knL" style="left:14.2%;top:23%;width:40.5%;height:66%"><div class="frib">Võ Học ${W.name}</div>
-   <div class="uxpad" style="gap:calc(var(--u)*7)">
+  <section class="fp fpaper nvp knL" style="left:14.2%;top:23%;width:44.5%;height:66%"><div class="frib">Võ Học ${W.name}</div>
+   <div class="uxpad knLp">
     <div class="kngrp">${grid6}${row4}</div>
     <button type="button" class="uxbtn sec" data-kntab="sk" style="width:100%;margin-top:auto">📜 Thân pháp Lướt: ${sOn} · Xem Bí Tịch →</button>
    </div>
   </section>
-  <section class="fp fpaper nvp knD" style="left:55.8%;top:23%;width:40.8%;height:66%"><div class="frib">Tịch Quyển Chiêu Thức</div>
-   <div class="uxpad" style="justify-content:space-between">
-    <div style="display:flex;flex-direction:column;gap:calc(var(--u)*8)">
-     <div class="kndh"><i class="knbig">${x.id==='__dash'&&dashIcUrl(profWeapon())?`<img class="skic" src="${dashIcUrl(profWeapon())}" alt="">`:skG(x)}</i><div style="flex:1;min-width:0"><b>${x.name||''}</b><div class="kntg">${tg.map(t=>`<span>${t}</span>`).join('')}</div></div></div>
-     <div class="uxbox" style="line-height:1.45;color:#e6d8b8">${x.desc||''}</div>
+  <section class="fp fpaper nvp knD" style="left:59.5%;top:23%;width:37.1%;height:66%"><div class="frib">Tịch Quyển Chiêu Thức</div>
+   <div class="uxpad knDp">
+    <div class="kndh"><i class="knbig">${x.id==='__dash'&&dashIcUrl(profWeapon())?`<img class="skic" src="${dashIcUrl(profWeapon())}" alt="">`:skG(x)}</i><div style="flex:1;min-width:0"><b>${x.name||''}</b><div class="kntg">${tg.map(t=>`<span>${t}</span>`).join('')}</div></div></div>
+     <div class="knDs"><div class="uxbox" style="line-height:1.45;color:#e6d8b8">${x.desc||''}</div>
      ${st.length?`<div class="uxbox">${st.map(([k,v])=>`<div class="knst"><small>${k}</small><b>${v}</b></div>`).join('')}</div>`:''}
     </div>
     <button type="button" class="uxbtn" data-kntab="${jumpCat}" style="width:100%">✦ Mở Bí Tịch Cường Hóa ${jumpCat==='pas'?'Nội Tại (1/5)':'Chiêu Thức (1/3)'} →</button>
@@ -9968,11 +9997,11 @@ const PAS_ORD={quyen:['tc_pas3_phamacuong','chusa','tc_pas2_thattinh','tc_pas4_b
 function dashIcUrl(w){const k=DASH_IC[w];return !k?'':/^assets\//.test(k)?k:QC_IC(k)}
 function kitGroups(kit,w){const by=h=>kit.find(x=>x.hotkey===h&&x.kind!=='passive');const allPas=kit.filter(x=>x.kind==='passive'),po=PAS_ORD[w];
  const pas=po?po.map(id=>allPas.find(x=>x.id===id)).filter(Boolean).concat(allPas.filter(x=>!po.includes(x.id))):allPas;
- return {act:['Q','F','C','X'].map(by),buff:by('V')||kit.find(x=>x.low),auto:[kit.find(x=>x.kind==='basic'),kit.find(x=>x.kind==='auto')],pas:pas.slice(0,5),allPas}}
+ return {act:['Q','F','C','X'].map(by),buff:by('V')||kit.find(x=>x.low),auto:[kit.find(x=>x.kind==='basic')].concat(kit.filter(x=>x.kind==='auto')),pas,allPas}}
 function kitPauseHTML(){if(!P||!P.kit||P.form==='god')return '';const W=WEAPONS[P.kit.w];if(!W)return '';const g=kitGroups(W.kit.filter(x=>!x.legacy),P.kit.w);
  const ic=(x,lb)=>x?`<span class="pzkc" title="${x.name}">${skG(x)}<em>${lb}</em></span>`:`<span class="pzkc emp"><em>${lb}</em></span>`;
  const du=dashIcUrl(P.kit.w);
- return `<div class="pzkit"><div><b>Chủ động</b>${g.act.map((x,i)=>ic(x,'QFCX'[i])).join('')}<span class="pzkc">${du?`<img class="skic" src="${du}" alt="">`:''}<em>L</em></span></div><div><b>Hộ thể</b>${ic(g.buff,'V')}<b class="r2">Tự động</b>${ic(g.auto[0],'ABC')}${ic(g.auto[1],'A2')}</div><div><b>Nội tại</b>${[0,1,2,3,4].map(i=>ic(g.pas[i],String(i+1))).join('')}</div></div>`}
+ return `<div class="pzkit"><div><b>Chủ động</b>${g.act.map((x,i)=>ic(x,'QFCX'[i])).join('')}<span class="pzkc">${du?`<img class="skic" src="${du}" alt="">`:''}<em>L</em></span></div><div><b>Hộ thể</b>${ic(g.buff,'V')}<b class="r2">Tự động</b>${g.auto.map((x,i)=>ic(x,i?'A'+(i+1):'ABC')).join('')}</div><div><b>Nội tại</b>${Array.from({length:Math.max(5,g.pas.length)},(_,i)=>ic(g.pas[i],String(i+1))).join('')}</div></div>`}
 function pauseStats(){const t=Math.floor(G.t),mm=String(Math.floor(t/60)).padStart(2,'0'),ss=String(t%60).padStart(2,'0');
  const row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
  $('#pzStats').innerHTML=row('Màn',G.stage)+row('Đợt',G.wave>=10?'Trùm':G.sw+'/5')+row('Thời gian',mm+':'+ss)+row('Hạ gục',G.kills)+row('Cấp',G.level)+row('Tiền',G.coins)+row('Sát thương',G.dmgDealt>=1e6?(G.dmgDealt/1e6).toFixed(1)+'M':G.dmgDealt>=1e4?Math.round(G.dmgDealt/1e3)+'K':Math.round(G.dmgDealt))+row('Bản đồ',MAPS[G.cfg.map].name)+kitPauseHTML()}
