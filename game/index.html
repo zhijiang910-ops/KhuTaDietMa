@@ -3896,7 +3896,7 @@ const cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false})/* 0
 /* 02/12 tối ưu fillrate Safari: bakeSprite(img,w,h) vẽ MỘT lần ảnh lớn xuống canvas nhỏ (chất lượng cao) rồi dùng lại mỗi khung, nên WebKit không phải thu nhỏ texture lớn mỗi lần drawImage. bakeFor tự tính kích thước = cỡ vẽ trên màn x1,5, làm tròn 16 px; ảnh đã nhỏ thì trả nguyên ảnh. */
 const BAKE_C=new Map();
 function bakeSprite(img,tw,th){if(!img||!img.naturalWidth||tw>2048||th>2048)return img;const k=img.src+'|'+tw+'x'+th;let cv2=BAKE_C.get(k);if(cv2)return cv2;if(BAKE_C.size>160)BAKE_C.clear();cv2=document.createElement('canvas');cv2.width=tw;cv2.height=th;const g=cv2.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(img,0,0,tw,th);BAKE_C.set(k,cv2);return cv2}
-function bakeFor(img,w,h){if(!img||!img.naturalWidth||!(w>0)||!(h>0))return img;const sc=Math.max(0.2,ZOOM*DPR*1.5),tw=Math.max(16,Math.ceil(w*sc/16)*16),th=Math.max(16,Math.ceil(h*sc/16)*16);if(img.naturalWidth<=tw*1.15||img.naturalHeight<=th*1.15)return img;return bakeSprite(img,tw,th)}
+function bakeFor(img,w,h){if(window.__vrcOn)return img;if(!img||!img.naturalWidth||!(w>0)||!(h>0))return img;const sc=Math.max(0.2,ZOOM*DPR*1.5),tw=Math.max(16,Math.ceil(w*sc/16)*16),th=Math.max(16,Math.ceil(h*sc/16)*16);if(img.naturalWidth<=tw*1.15||img.naturalHeight<=th*1.15)return img;return bakeSprite(img,tw,th)}
 function vpOut(x,y,m){if(!G||!G.cam)return false;const cx=G.cam.dx??G.cam.x,cy=G.cam.dy??G.cam.y;return Math.abs(x-cx)>VW/ZOOM/2+m||Math.abs(y-cy)>VH/ZOOM/2+m}
 const FX_CAP18=new Set(['ms_talisman','ms_tal','tc_hit_spark','ty_v_black_talisman','ty_abc_1_slash','ty_abc_2_backslash']);
 const $=s=>document.querySelector(s);
@@ -4111,6 +4111,7 @@ function needVfxFor(w,only){const sid=W2SECT[w];if(sid){loadSectAssets(sid,only)
 var pmT=0;
 /* hiệu ứng gói Wuxia */
 const VFX={};['arc_sheet','wanjian_sword','petal','rulai_crater','taiji','ink_slash','ink_impact','ink_trail','bagua_vang','bua_vang','bagua_do','bua_do','qy_an','van_vang','qy_van','qy_hand','qy_crater','qy_dust','qy_rock'].forEach(n=>{const i=new Image();i.src='assets/vfx/'+n+'.png';preDecode(i);VFX[n]=i});
+/* 05/12 VFX Studio (Dev Mode): cửa cho dev/vfx_studio.js, chỉ dùng khi bật ?dev=1 */window.__vrcApi={get ctx(){return ctx},VFX};
 // VFX Tôn Ngộ Không (PixelLab pro): lưới đều, khung theo hàng; px,py = tâm (người/điểm nện/điểm trúng)
 const SPX={wk_arc:{w:187,h:302,c:3,n:9,px:66,py:246},wk_puff2:{w:35,h:24,c:3,n:7,px:20,py:17},wk_slash:{w:192,h:193,c:3,n:9,px:75,py:107},wk_thrust:{w:232,h:80,c:3,n:7,px:29,py:19},wk_hit:{w:85,h:84,c:3,n:9,px:40,py:43},
  wk_stomp:{w:159,h:176,c:8,n:8,px:80,py:112},wk_roar:{w:260,h:275,c:8,n:8,px:41,py:194},wk_whirl:{w:197,h:213,c:8,n:8,px:101,py:121},wk_cloud:{w:140,h:104,c:4,n:10,px:70,py:52},wk_puff:{w:97,h:92,c:3,n:9,px:52,py:44},
@@ -10148,5 +10149,6 @@ window.TDST={msBolt,SHARED_ASSETS,SECT_ASSETS,loadedSects,loadSectAssets,loadSha
 })();
 </script>
 <script>(function(){var e=document.getElementById("buildv");if(e)e.textContent="Phiên bản: "+(window.__BUILD.indexOf("__")===0?"bản thử cục bộ":window.__BUILD);})();</script>
+<script>/* 05/12 VFX Studio Dev Mode: ?dev=1 bật, ?dev=0 tắt; người chơi thường không tải gì thêm */(function(){var on=false;try{var q=new URLSearchParams(location.search);if(q.get('dev')==='1')localStorage.setItem('tdst_dev','1');if(q.get('dev')==='0')localStorage.removeItem('tdst_dev');on=localStorage.getItem('tdst_dev')==='1'}catch(e){}if(!on)return;var b=document.createElement('button');b.id='vrcBtn';b.textContent='VFX Studio';b.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:10000;font:600 11px/1 sans-serif;padding:5px 9px;border-radius:6px;border:1px solid #b8955a;background:#140f0c;color:#f2d79a;opacity:.85;pointer-events:auto';var ld=false;b.onclick=function(){if(window.VRCStudio){window.VRCStudio.toggle();return}if(ld)return;ld=true;var s1=document.createElement('script');s1.src='dev/vfx_render_controller.js?v=0512vrc';s1.onload=function(){var s2=document.createElement('script');s2.src='dev/vfx_studio.js?v=0512vrc';document.body.appendChild(s2)};document.body.appendChild(s1)};document.body.appendChild(b)})();</script>
 </body>
 </html>
