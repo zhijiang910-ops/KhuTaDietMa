@@ -3919,6 +3919,7 @@ html body #wtime.warn svg path{stroke:#F5DFB0!important}html body #wtime.warn sv
 </section>
 
 <script src="quai-thuong-atlas.js"></script>
+<script src="quai-cap-cao-atlas.js"></script>
 <script>
 {
 'use strict';
@@ -4036,7 +4037,7 @@ function chEnsure(h){if(!h||h._ld||!h.lazy)return;h._ld=1;const w=i=>{PENDING.ad
 /* 25/11: quái tải theo map/tầng (chủ game "làm quái tải theo map trước"): mỗi sheet quái tốn bộ nhớ gấp 4 nên chỉ tải loại sẽ xuất hiện */
 function needMons(types){for(const t of types){const m=ESPR[t];if(m)chEnsure(CH[m[0]])}}
 function monPending(t){const m=ESPR[t];if(!m)return false;const h=CH[m[0]];if(!h||h.failed)return false;if(!h.ok){chEnsure(h);return true}return false}
-function monsForFloor(f){const F=amFloor(f);if(!F)return[];const z=AM_ZONES.find(z=>f>=z.f[0]&&f<=z.f[1]),t=[...F.pool,'elite',...((z&&z.eliteT)||[])];if(F.boss)t.push(...F.boss.types);return t}
+function monsForFloor(f){const F=amFloor(f);if(!F)return[];const t=[...F.pool,'elite',...(F.eliteT||[])];if(F.boss)t.push(...F.boss.types);return t}
 function monsForRoute(mapId){const M=MAPS[mapId||curMap()];return [...new Set(WAVE_TYPES.flat()),...((M&&M.xt)||[]),'boss','elite','tac','tacdao','tacxa','tacvuong','soi','langvuong']}
 let HERO=CH.hero_nam;
 const useHero=(gender,weapon)=>{const ok_=outfitKey(),ho=ok_&&CH['hero_'+gender+'_'+ok_],qy=(weapon==='quyen'||(()=>{try{return !!(G&&G.training&&TR.wpn==='none')}catch(e){return false}})())&&CH['hero_'+gender+'_qy'],h=(chEnsure(CH['hero_'+gender]),chEnsure(qy),chEnsure(ho),qy&&qy.ok?qy:ho&&ho.ok?ho:CH['hero_'+gender]);if((weapon==='kiem'||weapon==='thuong'||weapon==='quyen'||weapon==='dao'||weapon==='quat'||weapon==='truong'||weapon==='cung'||weapon==='liem'||weapon==='cotliem')&&h&&h.ok){HERO=h;if(!h._pf){h._pf=1;setTimeout(()=>{try{if(!window.__LOADING){h.dark;h.flash}}catch(e){}},400)}return true}/* 24/11: Đao dùng nhân vật pixel master + lớp đao (trước đó rơi về nhân vật vector cũ, lệch phong cách) */return false};
@@ -4067,18 +4068,26 @@ function mobImpact(e){
  e.artStart=null;e.artImpact=G.t;
 }
 function drawMobArt(e,c,h,scale,flash){
- const A=h.meta.anims,cross=A.attack.impact;
+ const A=h.meta.anims,attack=e.artVariant&&A.attackAlt?"attackAlt":"attack",cross=A[attack].impact;
  let action='idle',age=0;
- if(e.artImpact!=null&&G.t-e.artImpact<(A.attack.total-cross)/1000){
-  action='attack';age=cross+Math.max(0,G.t-e.artImpact)*1000;
+ if(e.artImpact!=null&&G.t-e.artImpact<(A[attack].total-cross)/1000){
+  action=attack;age=cross+Math.max(0,G.t-e.artImpact)*1000;
  }else if(e.artStart!=null){
-  action='attack';age=Math.min(cross-1,Math.max(0,G.t-e.artStart)/e.artLead*cross);
+  action=attack;age=Math.min(cross-1,Math.max(0,G.t-e.artStart)/e.artLead*cross);
  }else if(e.artHit!=null&&G.t-e.artHit<A.hit.total/1000){
   action='hit';age=(G.t-e.artHit)*1000;
  }else if(e.artMoving&&e.stun<=0){action='run';age=(G.t+e.ph)*1000}
  const frame=mobFrame(A[action],age,action==='run');
- drawSpr(c,h,action,frame,0,0,1,scale,flash);
+ drawSpr(c,h,action,frame,0,0,1,scale,flash&&h.img.width*h.img.height<1500000);
  if(action==='attack'&&A.attackFx&&age>=cross)drawSpr(c,h,'attackFx',frame,0,0,1,scale,false);
+}
+function drawMobCorpse(c,body,h,scale){
+ const A=h.meta.anims,blast=body.blast?A.attack.total-A.attack.impact:0;
+ const age=body.t*1000,t=age-blast,attack=t<0,key=attack?'attack':'death';
+ const frame=mobFrame(A[key],attack?A.attack.impact+age:t,false);
+ const alpha=body.t>1.1?Math.max(0,(1.8-body.t)/0.7):1;
+ drawSpr(c,h,key,frame,body.x,body.y,body.f,scale,false,alpha);
+ if(A[key+'Fx'])drawSpr(c,h,key+'Fx',frame,body.x,body.y,body.f,scale,false,alpha);
 }
 function drawESpr(e,c,F,t,wind){const m=ESPR[e.type];if(!m)return false;const h=CH[m[0]];if(!h||!h.ok)return false;if(h.meta.pack){drawMobArt(e,c,h,espScale(m),F);return true}const A=h.meta.anims;let an='run',fi;
  if(e.stun>0&&A.hit){an='hit';fi=1}
@@ -5294,6 +5303,15 @@ function mapMobArt(mapping){
  for(const [type,id] of Object.entries(mapping)){if(CHM[id])ESPR[type]=[id,CHM[id].scale]}
 }
 mapMobArt(QUAI_THUONG);
+const QUAI_TINH_ANH={elite:'cap_quysai',quailiem:'cap_quailiem',tacvuong:'cap_quysai',langvuong:'cap_langvuong'};
+const QUAI_TRUM={boss:'cap_nguumavuong',nguudau:'cap_nguudau',madien:'cap_madien',huyetsat:'cap_huyetsat',hacvo:'cap_hacvo',
+ nghiethoa:'cap_nghiethoa',bachvo:'cap_bachvo',thietlao:'cap_thietlao',manhba:'cap_manhba',vongxuyenqt:'cap_vongxuyenqt',
+ phanquan:'cap_phanquan',diemvuong:'cap_diemvuong'};
+mapMobArt(QUAI_TINH_ANH);
+mapMobArt(QUAI_TRUM);
+/* Quỷ Tướng ở sự kiện là thủ lĩnh, dùng chung dáng Quỷ Sai với kích cỡ lớn hơn. */
+if(CHM.cap_quysai)ESPR.tacvuong=['cap_quysai',CHM.cap_quysai.scale*1.34];
+
 const AM_QUAI_MOI={
  giaynhan:['Trát Chỉ Hình Nhân','tieu'],huyetthi:['Huyết Trì Ác Quỷ','daxoa'],
  hoaquy:['Nghiệt Hỏa Quỷ','hoa'],hanquy:['Hàn Băng Oán Tù','nguctot'],
@@ -5330,7 +5348,7 @@ const SECTS={
  bachcot:{n:'Bạch Cốt Uyên',zh:'白骨淵',weapon:'Cốt Liêm',role:'Cận chiến, phá giáp',color:'Đen tuyền, xương ngà'}
 };
 for(const k in SECTS)SECTS[k].avatar={nam:'assets/portraits/phai-'+k+'-nam.webp',nu:'assets/portraits/phai-'+k+'-nu.webp'};
-function amFloor(n){const z=AM_ZONES.find(z=>n>=z.f[0]&&n<=z.f[1]);if(!z)return null;const e=AM_ENC[n]||null;return{n,zone:z.id,map:z.map,pool:z.pool.slice(),elites:z.elite[n-z.f[0]],boss:e&&{tier:e.tier,types:e.types.slice(),pair:!!e.pair}}}
+function amFloor(n){const z=AM_ZONES.find(z=>n>=z.f[0]&&n<=z.f[1]);if(!z)return null;const e=AM_ENC[n]||null;return{n,zone:z.id,map:z.map,pool:z.pool.slice(),elites:z.elite[n-z.f[0]],eliteT:z.eliteT||['elite'],boss:e&&{tier:e.tier,types:e.types.slice(),pair:!!e.pair}}}
 const WAVE_DUR=[22,26,30,32,35,38,40,42,45];
 const WAVE_TYPES=[['tieu','tieu','tieu','tieu','can'],['tieu','tieu','hoa','toc'],['tieu','hoa','can'],['tieu','hoa','can','xa'],['tieu','hoa','can','xa','toc'],['tieu','hoa','can','xa','toc'],['tieu','hoa','can','xa','toc','toc'],['tieu','hoa','can','can','xa','toc'],['tieu','hoa','can','xa','xa','toc'],['tieu','hoa','can','xa','toc']];
 const ELITES=[0,0,0,0,1,1,2,2,3,0];
@@ -5974,7 +5992,7 @@ function updEnemy(e,dt){
   switch(e.ai){
    case'chase':mx=ux;my=uy;break;
    case'bomber':
-    if(e.st==='fuse'){e.stT-=dt;if(e.stT<=0){e.dead=true;if(art&&G.corpses.length<60)G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f,t:0});if(Math.hypot(P.x-e.x,P.y-e.y)<82)hurtPlayer(e.dmg,null);fireBurst(e.x,e.y,70);fx({k:'ring',x:e.x,y:e.y,r0:10,r1:80,c:'#ff7a2a',T:0.3})}}
+    if(e.st==='fuse'){e.stT-=dt;if(e.stT<=0){e.dead=true;if(art&&G.corpses.length<60)G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f,t:0,blast:true});if(Math.hypot(P.x-e.x,P.y-e.y)<82)hurtPlayer(e.dmg,null);fireBurst(e.x,e.y,70);fx({k:'ring',x:e.x,y:e.y,r0:10,r1:80,c:'#ff7a2a',T:0.3})}}
     else{const a=Math.atan2(dy,dx)+Math.sin(G.t*4+e.ph)*0.6;mx=Math.cos(a);my=Math.sin(a);if(d<62){e.st='fuse';e.stT=0.75}}break;
    case'thrust':
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=1.8;e.kx+=Math.cos(e.aAng)*220;e.ky+=Math.sin(e.aAng)*220}}
@@ -6006,7 +6024,7 @@ function updEnemy(e,dt){
   e.artMoving=Math.abs(mx)+Math.abs(my)>0.15&&!(e.rootT>0||e._cg);
   if(oldState!==e.st&&(e.st==='wind'||e.st==='fuse')){
    e.artStart=G.t;e.artLead=e.stT;e.artImpact=null;if(Math.abs(dx)>1)e.f=dx<0?-1:1;
-  }else if((oldState==='wind'&&e.st==='move')||(oldState==='dash'&&e.st==='move'&&e.artStart!=null)){
+  }else if((oldState==='wind'&&e.st==='move')||((oldState==='dash'||oldState==='charge')&&e.st==='move'&&e.artStart!=null)){
    mobImpact(e);
   }else if(e.ai==='chase'){
    if(d<e.r+P.r+38&&e.contact<=0.18&&e.stun<=0&&e.artStart==null&&(e.artImpact==null||G.t-e.artImpact>=0.35)){
@@ -6017,7 +6035,7 @@ function updEnemy(e,dt){
  }
  if(!e.dead&&e.ai!=='bomber'&&e.contact<=0&&Math.hypot(P.x-e.x,P.y-e.y)<e.r+P.r){
   const big=(e.ai==='charger'&&e.st==='dash')||(e.boss&&e.st==='charge');
-  if(art&&(e.ai==='chase'||oldState==='dash'&&e.artStart!=null))mobImpact(e);
+  if(art&&(e.ai==='chase'||(e.st==='dash'||e.st==='charge')&&e.artStart!=null))mobImpact(e);
   hurtPlayer(e.dmg*(big?1.5:1),e);e.contact=0.9;if(big&&!(P.ward&&P.ward.kbi)&&!(psOn()&&psBanner())&&!(dhOn()&&P.pf.ty_pas4&&tyVOn())&&!tcFort()){P.kx+=ux*-400;P.ky+=uy*-400}
  }
 }
@@ -6030,9 +6048,10 @@ function bossAI(e,dt,d,ux,uy){
   const r=Math.random();let mv;
   if(d<175)mv=r<0.55?'swing':'stomp';else if(d<520)mv=r<0.45?'charge':r<0.8?'rain':'stomp';else mv=r<0.6?'charge':'rain';
   e.st='wind';e.next=null;e.aAng=Math.atan2(P.y-e.y,P.x-e.x);
+  e.artVariant=mv==='rain'||(mv==='stomp'&&['bachvo','manhba','phanquan','diemvuong'].includes(e.type));
   if(mv==='swing'){e.stT=0.65*k+0.1;G.haz.push({kind:'cone',x:e.x,y:e.y,r:200,ang:e.aAng,sp:2.1,T:e.stT,t:0,dmg:e.dmg*1.5,src:e})}
   if(mv==='stomp'){e.stT=1;G.haz.push({kind:'circle',x:e.x,y:e.y,r:230,T:1,t:0,dmg:e.dmg*1.3,src:e,slam:1});if(e.enr)G.haz.push({kind:'circle',x:e.x,y:e.y,r:360,T:1.6,t:0,dmg:e.dmg,src:e,slam:1,ring:230})}
-  if(mv==='charge'){e.stT=0.85*k+0.1;e.next='charge';G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:540,w:86,T:e.stT,t:0,dmg:0})}
+  if(mv==='charge'){e.stT=0.85*k+0.1;e.next='charge';G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:540,w:86,T:e.stT,t:0,dmg:0,src:e})}
   if(mv==='rain'){e.stT=0.6;const n=e.enr?8:5;for(let i=0;i<n;i++){const x=i?P.x+rnd(-180,180):P.x,y=i?P.y+rnd(-150,150):P.y;G.haz.push({kind:'circle',x,y,r:72,T:1.2+i*0.06,t:0,dmg:e.dmg,src:e,fire:1})}}
   return[0,0];
  }
@@ -6371,9 +6390,14 @@ function drawDecorTall(){if((MAPS[curMap()]||MAPS.amdia).ground)return;const c=X
   else if(d.k==='spire'){c.fillStyle='rgba(0,0,0,.35)';ell(d.x,d.y,18*s,6*s);c.fillStyle='#24130e';c.beginPath();c.moveTo(d.x-14*s,d.y);c.lineTo(d.x-3*s,d.y-70*s);c.lineTo(d.x+4*s,d.y-64*s);c.lineTo(d.x+14*s,d.y);c.fill();c.strokeStyle='rgba(255,110,40,.5)';c.lineWidth=1.5;c.beginPath();c.moveTo(d.x-3*s,d.y-70*s);c.lineTo(d.x-1*s,d.y-40*s);c.lineTo(d.x+3*s,d.y-20*s);c.stroke()}
   else if(d.k==='brazier'){c.fillStyle='rgba(0,0,0,.35)';ell(d.x,d.y,14,5);c.fillStyle='#3a2a20';c.fillRect(d.x-3,d.y-26,6,26);c.fillStyle='#5a4030';c.beginPath();c.moveTo(d.x-14,d.y-30);c.lineTo(d.x+14,d.y-30);c.lineTo(d.x+9,d.y-22);c.lineTo(d.x-9,d.y-22);c.fill();c.globalCompositeOperation='lighter';const fl=Math.sin(tt*14+d.ph)*3;c.fillStyle='rgba(255,100,20,.35)';circle(d.x,d.y-38,26+fl);c.fillStyle='#ff7a22';c.beginPath();c.moveTo(d.x-10,d.y-30);c.quadraticCurveTo(d.x,d.y-60-fl*2,d.x+10,d.y-30);c.fill();c.fillStyle='#ffe07a';c.beginPath();c.moveTo(d.x-5,d.y-30);c.quadraticCurveTo(d.x,d.y-46-fl,d.x+5,d.y-30);c.fill();c.globalCompositeOperation='source-over'}
  }}
+const QUAI_HAZARD_RGB={
+ quailiem:'207,156,226',nguudau:'247,131,60',madien:'250,99,67',huyetsat:'221,58,72',
+ hacvo:'177,133,226',nghiethoa:'141,172,248',bachvo:'220,203,168',thietlao:'117,170,161',
+ manhba:'124,201,155',vongxuyenqt:'180,169,144',phanquan:'214,110,177',diemvuong:'245,100,57'
+};
 function drawHaz(h){
- const c=X,k=Math.min(1,h.t/h.T);c.save();
- const fill=h.mine?'rgba(255,210,100,':'rgba(255,40,20,';
+ const c=X,k=Math.min(1,h.t/h.T),tint=h.src&&QUAI_HAZARD_RGB[h.src.type];c.save();
+ const fill='rgba('+(h.mine?'255,210,100':tint||'255,40,20')+',';
  if(h.kind==='circle'){c.fillStyle=fill+'.13)';circle(h.x,h.y,h.r);if(h.ring){c.fillStyle='rgba(0,0,0,.18)';circle(h.x,h.y,h.ring)}c.strokeStyle=fill+'.7)';c.lineWidth=2;c.beginPath();c.arc(h.x,h.y,h.r,0,TAU);c.stroke();c.fillStyle=fill+'.28)';circle(h.x,h.y,h.r*k)}
  else if(h.kind==='cone'){c.fillStyle=fill+'.14)';c.beginPath();c.moveTo(h.x,h.y);c.arc(h.x,h.y,h.r,h.ang-h.sp/2,h.ang+h.sp/2);c.fill();c.fillStyle=fill+'.3)';c.beginPath();c.moveTo(h.x,h.y);c.arc(h.x,h.y,h.r*k,h.ang-h.sp/2,h.ang+h.sp/2);c.fill()}
  else{c.translate(h.x,h.y);c.rotate(h.ang);c.fillStyle=fill+'.14)';c.fillRect(0,-h.w/2,h.len,h.w);c.fillStyle=fill+'.32)';c.fillRect(0,-h.w/2,h.len*k,h.w);c.strokeStyle=fill+'.6)';c.lineWidth=1.5;c.strokeRect(0,-h.w/2,h.len,h.w)}
@@ -7001,7 +7025,7 @@ function render(){
   else if(z.kind==='qcult'){tcXGround(ctx,z)}
   else if(z.kind==='vkx2'){/* đại chiêu: nền tối đi để kiếm và quái nổi lên */const t=z.t,al=0.32*(t<0.25?t/0.25:t<z.T-0.5?1:Math.max(0,(z.T-t)/0.5));ctx.save();ctx.globalAlpha=al;ctx.fillStyle='#04050c';ctx.fillRect(z.x-1600,z.y-1200,3200,2400);ctx.restore();if(z.m===3&&t>2.8)vkCrater(ctx,z)}}
   drawHeal(c);drawPhase2(c);drawVDrops(c);drawAmPortalBase(c);drawSkillAim(c);
-  for(const k of G.corpses){const m=ESPR[k.type],h=CH[m[0]];if(!h.ok)continue;const A=h.meta.anims.death;if(!A)continue;if(h.meta.pack){const frame=mobFrame(A,k.t*1000,false),sc=espScale(m),alpha=k.t>1.1?Math.max(0,(1.8-k.t)/0.7):1;drawSpr(c,h,'death',frame,k.x,k.y,k.f,sc,false,alpha);if(h.meta.anims.deathFx)drawSpr(c,h,'deathFx',frame,k.x,k.y,k.f,sc,false,alpha);continue}const fi=Math.min(A.f.length-1,Math.floor(k.t*A.fps));if(h.meta.proc){const hv=h.meta.proc==='hover',u=Math.min(1,k.t/0.55);c.save();c.translate(k.x,k.y);if(!hv)c.rotate(u*1.35*k.f);const al=Math.max(0,1-Math.max(0,k.t-0.35)/1.1);c.translate(0,hv?-12-u*18:0);drawSpr(c,h,'death',0,0,0,k.f,espScale(m),false,al);c.restore()}else drawSpr(c,h,'death',fi,k.x,k.y,k.f,espScale(m),false,k.t>1.1?Math.max(0,(1.8-k.t)/0.7):1)}
+  for(const k of G.corpses){const m=ESPR[k.type],h=CH[m[0]];if(!h.ok)continue;const A=h.meta.anims.death;if(!A)continue;if(h.meta.pack){drawMobCorpse(c,k,h,espScale(m));continue}const fi=Math.min(A.f.length-1,Math.floor(k.t*A.fps));if(h.meta.proc){const hv=h.meta.proc==='hover',u=Math.min(1,k.t/0.55);c.save();c.translate(k.x,k.y);if(!hv)c.rotate(u*1.35*k.f);const al=Math.max(0,1-Math.max(0,k.t-0.35)/1.1);c.translate(0,hv?-12-u*18:0);drawSpr(c,h,'death',0,0,0,k.f,espScale(m),false,al);c.restore()}else drawSpr(c,h,'death',fi,k.x,k.y,k.f,espScale(m),false,k.t>1.1?Math.max(0,(1.8-k.t)/0.7):1)}
   for(const o of G.orbs)drawOrb(o);
  }pm('vùng/rương/xác');
  if(G){for(const f of G.fx)if(f.gr)drawFx(f)}
@@ -7009,7 +7033,7 @@ function render(){
  if(G){
   const ents=[];for(const e of G.enemies)if(!e.dead&&Math.abs(e.x-cx)<VW/ZOOM&&Math.abs(e.y-cy)<VH/ZOOM)ents.push(e);
   if(G.ev&&!G.ev.on)ents.push({isNpc:1,y:G.ev.y});{const _ch=G.chest||(G.arena&&G.arena.chest)||(G.am&&G.am.chest);if(_ch)ents.push({isChest:1,y:_ch.y});if(G.am&&G.am.portal)ents.push({isPortal:1,y:G.am.portal.y+2})}ents.push(P);for(const a of G.allies)ents.push(a);if(G.brk)for(const b of G.brk)if(Math.abs(b.x-cx)<VW/ZOOM&&Math.abs(b.y-cy)<VH/ZOOM)ents.push(b);if(MAPS[G.cfg.map].ground)for(const d of decor)if(!d.flat&&Math.abs(d.x-cx)<VW/ZOOM/2+300&&d.y-cy<VH/ZOOM/2+460&&cy-d.y<VH/ZOOM/2+60)ents.push(d);ents.sort((a,b)=>a.y-b.y);
-  for(const e of ents){if(e.isNpc){drawNpc();continue}if(e.isChest){drawChest(c);continue}if(e.isPortal){drawAmPortalVortex(c);continue}if(e.k==='p'){drawProp(e);continue}if(e.isBrk){drawBrk(e);continue}if(e===P){if(P.form==='god'&&!godSprite())pixWrap(P.x,P.y,170,190,drawPlayer);else drawPlayer()}else if(e.k==='khi'){drawMonkey(e)}else if(e.T){if(!drawCloneSprite(e))pixWrap(e.x,e.y,150,170,()=>{drawChar(e.x,e.y,LOOK.wukong,{f:e.f,t:G.t+e.T,mv:e.mv,w:'bong',atk:e.atk>0?1-e.atk/0.22:-1,aa:e.aAng,sw:1,al:0.6+0.2*Math.sin(G.t*8)})})}else if(e.type==='hoa')pixWrap(e.x,e.y,90,90,()=>drawEnemy(e));else drawEnemy(e)}
+  for(const e of ents){if(e.isNpc){drawNpc();continue}if(e.isChest){drawChest(c);continue}if(e.isPortal){drawAmPortalVortex(c);continue}if(e.k==='p'){drawProp(e);continue}if(e.isBrk){drawBrk(e);continue}if(e===P){if(P.form==='god'&&!godSprite())pixWrap(P.x,P.y,170,190,drawPlayer);else drawPlayer()}else if(e.k==='khi'){drawMonkey(e)}else if(e.T){if(!drawCloneSprite(e))pixWrap(e.x,e.y,150,170,()=>{drawChar(e.x,e.y,LOOK.wukong,{f:e.f,t:G.t+e.T,mv:e.mv,w:'bong',atk:e.atk>0?1-e.atk/0.22:-1,aa:e.aAng,sw:1,al:0.6+0.2*Math.sin(G.t*8)})})}else if(e.type==='hoa'&&!mobArt(e))pixWrap(e.x,e.y,90,90,()=>drawEnemy(e));else drawEnemy(e)}
   pm('nhân vật + quái');  for(const e of G.enemies)if(e.swordMarkUntil>G.t&&!e.dead)drawSwordMarkTop(e);for(const e of G.enemies)if(e.chuSaT>G.t&&!e.dead)drawChuSa(e);if(cuOn())for(const e of G.enemies)if(e.coT>G.t&&e.coN&&!e.dead)drawCoDoc(e);tyTop(ctx);bcDraw(ctx);/* lá ấn bùa lớp trên cùng */
   if(G.ev&&G.ev.on&&G.ev.target&&!G.ev.target.dead&&G.ev.target.bounty){const t=G.ev.target,y=t.y-t.r*3.6-10+Math.sin(G.t*6)*2;c.fillStyle='#b3261e';c.beginPath();c.moveTo(t.x,y+10);c.lineTo(t.x-7,y);c.lineTo(t.x+7,y);c.fill();c.font='700 11px "Be Vietnam Pro"';c.textAlign='center';c.lineWidth=3;c.strokeStyle='#000';c.strokeText('Truy nã',t.x,y-4);c.fillStyle='#ff8a70';c.fillText('Truy nã',t.x,y-4)}
   drawChestArrow(c);drawAmPortalArrow(c);
@@ -9185,7 +9209,7 @@ function amEnterFloor(f){const F=amFloor(f),A=G.am;
   P.x=AW/2;P.y=AH/2;G.cam.x=P.x;G.cam.y=P.y;P.inv=1.5;P.hp=S.hp;P.mp=Math.max(P.mp,S.mp*0.6);
   const n=Math.min(64,14+3*f);A.total=n+F.elites;
   for(let i=0;i<n;i++){const a=rnd(0,TAU),d=rnd(330,560);G.spawnQ.push({x:clamp(P.x+Math.cos(a)*d,80,AW-80),y:clamp(P.y+Math.sin(a)*d*0.8,120,AH-80),type:pick(F.pool),t:0.8+i*0.12})}
-  for(let i=0;i<F.elites;i++){const a=rnd(0,TAU);G.spawnQ.push({x:clamp(P.x+Math.cos(a)*460,80,AW-80),y:clamp(P.y+Math.sin(a)*360,120,AH-80),type:'elite',t:1.4+i*0.5,big:1})}
+  for(let i=0;i<F.elites;i++){const a=rnd(0,TAU);G.spawnQ.push({x:clamp(P.x+Math.cos(a)*460,80,AW-80),y:clamp(P.y+Math.sin(a)*360,120,AH-80),type:F.eliteT[i%F.eliteT.length],t:1.4+i*0.5,big:1})}
   hudSkills();document.body.classList.add('playing');
   notice('Bí Cảnh · tầng '+f,MAPS[F.map].name+' · hạ '+amGuardName(f)+' để mở lối lên');renderQuests()})}
 function amSpawnGuards(){const A=G.am,F=amFloor(A.floor);const types=F.boss?F.boss.types:(A.floor>=16?['elite','elite']:['elite']);
