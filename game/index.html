@@ -3918,8 +3918,9 @@ html body #wtime.warn svg path{stroke:#F5DFB0!important}html body #wtime.warn sv
  </div>
 </section>
 
-<script src="quai-thuong-atlas.js"></script>
+<script src="quai-thuong-atlas.js?v=master-idle-3"></script>
 <script src="quai-cap-cao-atlas.js"></script>
+<script src="quai-thu-linh-atlas.js?v=master-idle-3"></script>
 <script>
 {
 'use strict';
@@ -4037,7 +4038,7 @@ function chEnsure(h){if(!h||h._ld||!h.lazy)return;h._ld=1;const w=i=>{PENDING.ad
 /* 25/11: quái tải theo map/tầng (chủ game "làm quái tải theo map trước"): mỗi sheet quái tốn bộ nhớ gấp 4 nên chỉ tải loại sẽ xuất hiện */
 function needMons(types){for(const t of types){const m=ESPR[t];if(m)chEnsure(CH[m[0]])}}
 function monPending(t){const m=ESPR[t];if(!m)return false;const h=CH[m[0]];if(!h||h.failed)return false;if(!h.ok){chEnsure(h);return true}return false}
-function monsForFloor(f){const F=amFloor(f);if(!F)return[];const t=[...F.pool,'elite',...(F.eliteT||[])];if(F.boss)t.push(...F.boss.types);return t}
+function monsForFloor(f){const F=amFloor(f);return F?[...new Set([...F.pool,'elite',...F.eliteT,...F.guards])]:[]}
 function monsForRoute(mapId){const M=MAPS[mapId||curMap()];return [...new Set(WAVE_TYPES.flat()),...((M&&M.xt)||[]),'boss','elite','tac','tacdao','tacxa','tacvuong','soi','langvuong']}
 let HERO=CH.hero_nam;
 const useHero=(gender,weapon)=>{const ok_=outfitKey(),ho=ok_&&CH['hero_'+gender+'_'+ok_],qy=(weapon==='quyen'||(()=>{try{return !!(G&&G.training&&TR.wpn==='none')}catch(e){return false}})())&&CH['hero_'+gender+'_qy'],h=(chEnsure(CH['hero_'+gender]),chEnsure(qy),chEnsure(ho),qy&&qy.ok?qy:ho&&ho.ok?ho:CH['hero_'+gender]);if((weapon==='kiem'||weapon==='thuong'||weapon==='quyen'||weapon==='dao'||weapon==='quat'||weapon==='truong'||weapon==='cung'||weapon==='liem'||weapon==='cotliem')&&h&&h.ok){HERO=h;if(!h._pf){h._pf=1;setTimeout(()=>{try{if(!window.__LOADING){h.dark;h.flash}}catch(e){}},400)}return true}/* 24/11: Đao dùng nhân vật pixel master + lớp đao (trước đó rơi về nhân vật vector cũ, lệch phong cách) */return false};
@@ -5321,6 +5322,25 @@ const AM_QUAI_MOI={
  huyettang:['Huyết Yêu Tăng','daxoa']
 };
 for(const [k,[name,base]] of Object.entries(AM_QUAI_MOI))ET[k]={...ET[base],name};
+const AM_THU_LINH={
+ linhambinh:['linh_01_am_binh','Âm Binh Thương','can'],
+ linhcuongthi:['linh_02_cuong_thi','Cương Thi Quan','cuongthi'],
+ linhtannuong:['linh_03_tan_nuong','Tân Nương','cuongthi2'],
+ linhdaxoa:['linh_09_da_xoa','Dạ Xoa Xích Quỷ','daxoa'],
+ linhquybun:['linh_12_quy_bun','Quỷ Bùn','quybun'],
+ linhcottinh:['linh_21_cot_tinh','Thực Nhân Cốt Yêu','cottinh'],
+ linhhacvu:['linh_23_dieu_yeu','Hắc Vũ','dieuyeu']
+};
+for(const [t,[atlas,name,common]] of Object.entries(AM_THU_LINH)){
+ ET[t]={...ET.elite,name:'Thủ Lĩnh '+name,ai:ET[common].ai};
+ if(CHM[atlas])ESPR[t]=[atlas,CHM[atlas].scale];
+}
+const AM_LINH_GUARDS={
+ 1:['linhambinh'],
+ 2:['linhcuongthi'],
+ 16:['linhdaxoa','linhtannuong'],
+ 17:['linhcottinh','linhhacvu']
+};
 const AM_ZONES=[
  {id:'z1',f:[1,2],map:'am_hoangtuyen',pool:['tieu','tieu','tieu','can','xa','giaynhan','cuongthi'],elite:[0,0]},
  {id:'z1b',f:[3,3],map:'am_quanmon',pool:['tieu','tieu','tieu','can','xa','tuanson','tacdao'],elite:[1]},
@@ -5348,7 +5368,14 @@ const SECTS={
  bachcot:{n:'Bạch Cốt Uyên',zh:'白骨淵',weapon:'Cốt Liêm',role:'Cận chiến, phá giáp',color:'Đen tuyền, xương ngà'}
 };
 for(const k in SECTS)SECTS[k].avatar={nam:'assets/portraits/phai-'+k+'-nam.webp',nu:'assets/portraits/phai-'+k+'-nu.webp'};
-function amFloor(n){const z=AM_ZONES.find(z=>n>=z.f[0]&&n<=z.f[1]);if(!z)return null;const e=AM_ENC[n]||null;return{n,zone:z.id,map:z.map,pool:z.pool.slice(),elites:z.elite[n-z.f[0]],eliteT:z.eliteT||['elite'],boss:e&&{tier:e.tier,types:e.types.slice(),pair:!!e.pair}}}
+function amFloor(n){
+ const z=AM_ZONES.find(z=>n>=z.f[0]&&n<=z.f[1]);if(!z)return null;
+ const e=AM_ENC[n]||null;
+ return {n,zone:z.id,map:z.map,pool:z.pool.slice(),elites:z.elite[n-z.f[0]],
+  eliteT:n===13?['linhquybun','elite']:z.eliteT||['elite'],
+  guards:(e?e.types:AM_LINH_GUARDS[n]||['elite']).slice(),
+  boss:e&&{tier:e.tier,types:e.types.slice(),pair:!!e.pair}};
+}
 const WAVE_DUR=[22,26,30,32,35,38,40,42,45];
 const WAVE_TYPES=[['tieu','tieu','tieu','tieu','can'],['tieu','tieu','hoa','toc'],['tieu','hoa','can'],['tieu','hoa','can','xa'],['tieu','hoa','can','xa','toc'],['tieu','hoa','can','xa','toc'],['tieu','hoa','can','xa','toc','toc'],['tieu','hoa','can','can','xa','toc'],['tieu','hoa','can','xa','xa','toc'],['tieu','hoa','can','xa','toc']];
 const ELITES=[0,0,0,0,1,1,2,2,3,0];
@@ -9169,7 +9196,11 @@ function amSave(){const a=save.am||(save.am={day:vnDay(),used:0,cp:1,best:0,runs
 const AM_TEST=!window.__amLimit;/* 25/11 (chủ game, nhánh bên kia): đang thử nghiệm => KHÔNG giới hạn lượt/ngày. Đặt `const AM_TEST=false` khi phát hành để trả 2 lượt/ngày. Test hết lượt: đặt window.__amLimit=1 trước khi tải trang. */
 const amLeft=()=>AM_TEST?99:Math.max(0,AM_RULES.dailyRuns-amSave().used);
 const amIsBoss=f=>{const e=AM_ENC[f];return !!e&&e.tier==='boss'};
-const amGuardName=f=>{const e=AM_ENC[f];return e?(e.pair?'Ngưu Đầu và Mã Diện':AM_BOSSES[e.types[0]][0]):'Quỷ Sai Gác Tầng'};
+const amGuardName=f=>{
+ const F=amFloor(f);if(!F)return '';
+ if(F.boss)return F.boss.pair?'Ngưu Đầu và Mã Diện':AM_BOSSES[F.guards[0]][0];
+ return F.guards.map(t=>AM_THU_LINH[t]?ET[t].name:'Quỷ Sai Gác Tầng').join(' và ');
+};
 function amStatus(){const a=amSave();return 'Mốc tầng '+a.cp+(AM_TEST?' · không giới hạn lượt':' · còn '+amLeft()+'/'+AM_RULES.dailyRuns+' lượt')}
 /* 29/11 danh sách hoạt động (raid): thêm raid mới = thêm một mục; thẻ mở màn chi tiết riêng (detail), tiến độ, lượt và vào trận của raid đó */
 const RAIDS=[{id:'dia',name:'18 Tầng Địa Ngục',zh:'十八層地獄',cover:'assets/map/bg_quanmon.png',floors:AM_RULES.floors,
@@ -9212,8 +9243,8 @@ function amEnterFloor(f){const F=amFloor(f),A=G.am;
   for(let i=0;i<F.elites;i++){const a=rnd(0,TAU);G.spawnQ.push({x:clamp(P.x+Math.cos(a)*460,80,AW-80),y:clamp(P.y+Math.sin(a)*360,120,AH-80),type:F.eliteT[i%F.eliteT.length],t:1.4+i*0.5,big:1})}
   hudSkills();document.body.classList.add('playing');
   notice('Bí Cảnh · tầng '+f,MAPS[F.map].name+' · hạ '+amGuardName(f)+' để mở lối lên');renderQuests()})}
-function amSpawnGuards(){const A=G.am,F=amFloor(A.floor);const types=F.boss?F.boss.types:(A.floor>=16?['elite','elite']:['elite']);
- types.forEach((t,i)=>{const a=rnd(0,TAU)+i*Math.PI;G.spawnQ.push({x:clamp(P.x+Math.cos(a)*360,120,AW-120),y:clamp(P.y+Math.sin(a)*280,160,AH-120),type:t,t:1.2+i*0.3,big:1,amG:1,amName:F.boss?null:'Quỷ Sai Gác Tầng'})});
+function amSpawnGuards(){const A=G.am,F=amFloor(A.floor);const types=F.guards;
+ types.forEach((t,i)=>{const a=rnd(0,TAU)+i*Math.PI;G.spawnQ.push({x:clamp(P.x+Math.cos(a)*360,120,AW-120),y:clamp(P.y+Math.sin(a)*280,160,AH-120),type:t,t:1.2+i*0.3,big:1,amG:1,amName:t==='elite'?'Quỷ Sai Gác Tầng':null})});
  notice(amGuardName(A.floor),'xuất hiện!');G.shake=12}
 function amTagGuard(e,s){e.amG=1;e.nm=s.amName||ET[s.type].name;if(!ET[s.type].amgioi){e.hp*=(G.am.floor>=16?1.5:2.6);e.mhp=e.hp;e.dmg*=1.15}else if(ET[s.type].mini){e.hp*=4;e.mhp=e.hp}}/* 25/11: mini-boss x4 máu (trước yếu hơn Quỷ Sai canh tầng); Quỷ Sai canh tầng 16-17 chỉ x1,5 và có 2 con. SỐ TẠM */
 function amGuardKill(e){const A=G.am;sfx('rulai_fall',0.7,0);G.slow=1.2;G.shake=18;burst(e.x,e.y-40,'#c88cff',50);dropOrb(e.x,e.y,'xp',e.xp);
