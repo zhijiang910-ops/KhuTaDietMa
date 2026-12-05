@@ -1,7 +1,7 @@
 {
   "maoson": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.05-x-pierce",
+    "version": "2026.12.05-mark-telegraph",
     "last_updated": "2026-12-05",
     "notes": "05/12: chống che nhân vật (Linh Kiếm r110, vòng Kim Quang dưới đất, ABC đẩy +72), 42 icon mới.",
     "active_assets": [
@@ -49,7 +49,7 @@
   },
   "thiencuong": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.05-occlusion",
+    "version": "2026.12.05-mark-telegraph",
     "last_updated": "2026-12-05",
     "notes": "05/12: chống che (Q spawn +58, chuông trước 0,28/sau 0,80, ABC thu cỡ), 42 icon mới.",
     "active_assets": [
