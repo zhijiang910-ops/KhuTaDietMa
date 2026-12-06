@@ -4419,21 +4419,45 @@ html body #wtime.warn svg path{stroke:#F5DFB0!important}html body #wtime.warn sv
 @media (max-height:300px){#lbm.fr3 .nvp16 .nvc p{display:none}#lbm.fr3 .nvp16 .nvtb{min-height:28px}}
 
 /* Tóm tắt chiêu và tu luyện */
-#lbm.fr3 .knD .knDs.kd2{display:flex;flex-direction:column;gap:7px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:10px}
-#lbm.fr3 .kd2 .kdtabs{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding-bottom:4px;background:linear-gradient(#0e1a1d 80%,rgba(14,26,29,0))}
+#lbm.fr3 .knD .knDs.kd2{display:flex;flex-direction:column;gap:7px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#8c6a3a transparent}
+#lbm.fr3 .kd2 .kdtabs{flex:none;position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding-bottom:4px;background:linear-gradient(#0e1a1d 80%,rgba(14,26,29,0))}
 #lbm.fr3 .kd2 .kdtb{min-height:36px;padding:4px 6px;border:1px solid #6b4c28;border-radius:6px;background:linear-gradient(#1b2328,#11171a);color:#cdbb92;font:700 clamp(12px,calc(var(--u)*25),14px)/1.15 "Noto Serif",serif;cursor:pointer}
 #lbm.fr3 .kd2 .kdtb.on{background:linear-gradient(#5a3a16,#2e1c0b);border-color:#e0b25e;color:#ffe9b8}
 #lbm.fr3 .kd2 .kdstep{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #lbm.fr3 .kd2 .kdstep b{font:800 16px/1 "Noto Serif",serif;color:#ffe9b8}
 #lbm.fr3 .kd2 .kdstep button{width:38px;height:32px;border:1px solid #8c6a3a;border-radius:6px;background:#1b2328;color:#ffe9b8;font:800 18px/1 serif;cursor:pointer}
 #lbm.fr3 .kd2 .kdstep button:disabled{opacity:.35}
-#lbm.fr3 .knFacts{margin:0;padding:3px 0;border-top:1px solid rgba(204,167,100,.4)}
-#lbm.fr3 .knFacts>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px;padding:clamp(2px,1vh,7px) 2px;border-bottom:1px solid rgba(204,167,100,.22)}
-#lbm.fr3 .knFacts dt,#lbm.fr3 .knFacts dd{margin:0;font:700 clamp(11px,calc(var(--u)*23),15px)/1.2 "Noto Serif",serif}
-#lbm.fr3 .knFacts dt{color:#d2be99}
-#lbm.fr3 .knFacts dd{color:#ffe7b1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#lbm.fr3 .kd2 .kdth{display:flex;gap:6px;grid-column:1/-1}#lbm.fr3 .kd2 .kdpill .sm{display:none}
+#lbm.fr3 .kd2 .kdpill{flex:1;min-height:30px;border:1px solid #7a5a8a;border-radius:15px;background:#1a1420;color:#d9c6e8;font:700 13px/1 "Noto Serif",serif;cursor:pointer}
+#lbm.fr3 .kd2 .kdpill.on{background:#4b2a5e;border-color:#c79ae0;color:#fff}
+#lbm.fr3 .kd2 .kdsum{margin:0;font:600 clamp(13px,calc(var(--u)*28),15px)/1.4 "Noto Serif",serif;color:#efe3c4}
+#lbm.fr3 .kd2 .kdc{padding:8px 10px;border-radius:7px;border:1px solid}
+#lbm.fr3 .kd2 .kdc>small,#lbm.fr3 .kd2 .kemh small{display:block;font:800 clamp(11px,calc(var(--u)*22),12.5px)/1.2 "Noto Serif",serif;letter-spacing:.04em;margin-bottom:3px}
+#lbm.fr3 .kd2 .kgold{border-color:rgba(232,184,75,.65);background:linear-gradient(#251c0c,#150f07)}
+#lbm.fr3 .kd2 .kgold>small{color:#e8b84b}
+#lbm.fr3 .kd2 .kbig{display:block;font:800 clamp(17px,calc(var(--u)*38),20px)/1.2 "Noto Serif",serif;color:#ffd979}
+#lbm.fr3 .kd2 .kf{margin:3px 0 0;font:600 clamp(13px,calc(var(--u)*26),14px)/1.35 "Noto Serif",serif;color:#f3e6c8}
+#lbm.fr3 .kd2 .knTargets{margin:0;color:#9fe7f0;font:600 clamp(11px,calc(var(--u)*25),14px)/1.3 "Noto Serif",serif}
+#lbm.fr3 .kd2 .kcoral{border-color:rgba(255,127,102,.6);background:linear-gradient(#26120e,#170a08)}
+#lbm.fr3 .kd2 .kcoral>small{color:#ff8f75}
+#lbm.fr3 .kd2 .kcoral ul{margin:0;padding-left:17px}
+#lbm.fr3 .kd2 .kcoral li{font:600 clamp(13px,calc(var(--u)*26),14px)/1.4 "Noto Serif",serif;color:#f6ddd4;margin:1px 0}
+#lbm.fr3 .knD .kdres{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 9px}
+#lbm.fr3 .kd2 .kprow{margin-top:0}
+#lbm.fr3 .kd2 .knShield{color:#f3e6c8;font:600 clamp(12px,calc(var(--u)*26),14px)/1.3 "Noto Serif",serif}
+#lbm.fr3 .kd2 .knShield b{color:#ffd979}
+#lbm.fr3 .kd2 .kdbody>*{flex-shrink:0}
 #lbm.fr3 .knTrainNote{margin:0;color:#e9d8af;font:700 clamp(11px,calc(var(--u)*22),14px)/1.3 "Noto Serif",serif}
-@media (max-height:300px){#lbm.fr3 .knD .knDs.kd2{gap:4px}#lbm.fr3 .knFacts>div{padding:1px 2px}#lbm.fr3 .knFacts dt,#lbm.fr3 .knFacts dd{font-size:10px}}
+@media (max-height:300px){
+ #lbm.fr3 .knD .knDs.kd2,#lbm.fr3 .kd2 .kdbody{gap:4px}
+ #lbm.fr3 .knD>.uxpad.knDp{gap:4px}
+ #lbm.fr3 .knD .kdres{font-size:9.5px;padding:2px 0}
+ #lbm.fr3 .knD .kdres .knCurrencyIcon{display:none}
+ #lbm.fr3 .kd2 .kp{padding:1px 4px;font-size:10px}
+ #lbm.fr3 .kd2 .kdc{padding:4px 6px}
+ #lbm.fr3 .kd2 .kdsum,#lbm.fr3 .kd2 .kcoral li,#lbm.fr3 .kd2 .kf{font-size:11px}
+ #lbm.fr3 .kd2 .kbig{font-size:14px}
+}
 /* thẻ trái: huy hiệu phím ở góc trên trái (không che icon), hàng 2 cùng bề rộng hàng 1/3, tên không cắt "…" */
 #lbm.fr3 .knLp .knrow .knrc{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 #lbm.fr3 .knLp .kr2 .kndiv{min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center}
@@ -4448,7 +4472,7 @@ html body #wtime.warn svg path{stroke:#F5DFB0!important}html body #wtime.warn sv
 #lbm.fr3 .knD .kndh b{font-size:clamp(15px,calc(var(--u)*33),18px)}
 #lbm.fr3 .knD .kntg{margin-top:2px;gap:3px}#lbm.fr3 .knD .kntg span{font-size:11.5px;padding:0 6px}
 #lbm.fr3 .kd2 .kdth .kdpill{min-height:26px;font-size:12.5px}
-#lbm.fr3 .kd2 .kdbody{display:flex;flex-direction:column;gap:7px}
+#lbm.fr3 .kd2 .kdbody{flex:none;display:flex;flex-direction:column;gap:7px}
 #lbm.fr3 .kd2 .kdbt{min-height:38px;border:1px solid #56E38A;border-radius:7px;background:linear-gradient(#11402a,#0a2416);color:#d9ffe6;font:800 clamp(13px,calc(var(--u)*26),14px)/1.2 "Noto Serif",serif;white-space:normal;cursor:pointer}
 #lbm.fr3 .knLp .kncell.kc2.kc2 span{font-size:clamp(9.5px,.9vw,11px)!important;line-height:1.15!important}
 #lbm.fr3 .kd2 .kdtb .sm{display:none}
@@ -9534,25 +9558,58 @@ const SKCT={k1:0.24,k_bind:0.12,k6:1.71,y1:0.22,y2:0.18,y3:0.16,y6:0.48,d1:0.18,
 function skmCast(x){if(SKCT[x.id]!=null)return [SKCT[x.id],true];const h=x.hotkey;return [x.kind==='basic'?0.45:h==='Q'?0.3:h==='F'?0.4:h==='C'?0.35:h==='X'?0.6:(h==='V'||x.low)?0.2:0.3,false]}
 function skmHits(E){return E&&E.d?E.d.reduce((a,b)=>a+(b[2]||1),0):0}
 function skmPoise(x,E,L){if(!E||!E.d||!E.d.length||!(x.hotkey&&x.hotkey!=='V'))return -1;const tx=(E.t||[]).concat(E.g||[],E.s||'').join(' ');let t=({Q:0,F:1,C:1,X:2})[x.hotkey]||0;if(/choáng|hất|khựng|đẩy/i.test(tx))t++;return Math.min(2,t+(L>=5?1:0))}
-let knDT=1,knLv=null;
+let knDT=1,knLv=null,knTh=1;
 function skdN(v,d){return Number(v).toLocaleString('vi-VN',{maximumFractionDigits:d==null?0:d})}
+function skdDamage(E,L,st){
+ const one=QC_ATK*((ATK_BASE+(st.dmgW||0)+(st.dmgM||0))/100+(st.wDmg||0)/100);
+ return (E?.d||[]).reduce((total,[,power,hits,hp,scales])=>total+(one*power/100*(scales?lv(L):1)+st.hp*(hp||0)/100)*(hits||1),0);
+}
+function skdPlayerText(line){
+ return line.replace(/\s*[·,]\s*hai vệt chém chéo cách [\d,.]+ ms/i,'')
+  .replace(/\s*[·,]?\s*(?:C )?khựng [\d,.]+ (?:ms|khung)(?:, rung mạnh)?/gi,'')
+  .replace(/^C quét trúng từ 2 quái:\s*$/i,'')
+  .replace(/\s*\(tối đa \d+ px mỗi lần\)/g,'')
+  .replace(/trong \d+ px/g,'ở gần')
+  .replace(/đi vào \d+ px quanh bệ/g,'đến gần bệ')
+  .replace(/\bKẻ ở gần đủ/g,'Kẻ ở gần có đủ')
+  .replace(/\s+\d+ px/g,'')
+  .replace(/^(Tự bật khi có quái ở gần) \(hồi [\d,.]+ giây\)$/,'$1')
+  .trim();
+}
 function knDetailHTML(x){
  const cult=skcOK(x),cur=cult?skcLv(x.id):1,st=lobbyStats();
+ const base=SKD[x.id==='__dash'?'__dash_'+profWeapon():x.id];
+ const E=knTh===2&&base?.t2?base.t2:base;
  const cooldown=x.id==='__dash'?dashBase(profWeapon())*(1-st.dashCdr/100)
   :x.kind==='basic'?Math.max(x.cd,BASIC_BASE_CD)/(1+(st.aspd+st.bSpd)/100)
   :x.kind==='passive'||!x.cd?0:humanSkillCooldown({def:x,lvl:cur},st.cdr);
- const facts=skillFacts(x,cooldown);
- const summary=`<dl class="knFacts">${facts.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
- if(!cult)return summary;
- const tabs=`<div class="kdtabs"><button type="button" class="kdtb${knDT===1?' on':''}" data-kdt="1">Thông tin</button><button type="button" class="kdtb${knDT===2?' on':''}" data-kdt="2">Tu luyện</button></div>`;
- if(knDT===1)return tabs+summary;
+ const [[,type],[,cd],[,mp],[,hp]]=skillFacts(x,cooldown);
+ const level=Math.min(cur,4);
+ const tabs=cult?`<div class="kdtabs"><button type="button" class="kdtb${knDT===1?' on':''}" data-kdt="1">1. Chi Tiết</button><button type="button" class="kdtb${knDT===2?' on':''}" data-kdt="2">${cur>=5?'2. Đại Thành':'2. Cấp '+level+'→'+(level+1)}</button></div>`:'';
+ if(!cult||knDT===1){
+  const forms=base?.t2?`<div class="kdth">${[1,2].map(n=>`<button type="button" class="kdpill${knTh===n?' on':''}" data-kth="${n}">Thức ${n}</button>`).join('')}</div>`:'';
+  const badges=[type,...(cooldown>0?['Hồi '+cd]:[]),'Nội lực '+mp,'Sinh lực '+hp];
+  const damage=skdDamage(E,cur,st);
+  const totals=(E?.sh||[]).map(([,pct,,kind])=>`<span class="knShield">${kind==='hl'?'Hồi Sinh lực':'Khiên'} <b>${skdN(st.hp*pct/100)}</b></span>`);
+  const bonuses=(E?.g||[]).map(skdPlayerText).filter(Boolean);
+  const details=(E?.t||[]).filter(line=>!(cooldown>0&&/^Hồi [\d,.]+ giây$/i.test(line))).map(skdPlayerText).filter(Boolean);
+  const targets=x.kind!=='passive'&&E?.n&&E.n!=='Không áp dụng'
+   ?E.n.replace(/\s*\(bùa dư dồn vào mục tiêu chính\)/,'').replace(/trong \d+ px/g,'trong vùng').replace(/\s+\d+ px/g,''):'';
+  const numbers=damage||totals.length||bonuses.length?`<div class="kdc kgold"><small>${damage?'SÁT THƯƠNG GÂY RA':'HIỆU QUẢ'}</small>
+   ${damage?`<b class="kbig">${skdN(damage)} ST${E.ch?' mỗi chuỗi':''}</b>`:''}
+   ${totals.join(' · ')}${bonuses.length?`<p class="kf">${bonuses.join(' · ')}</p>`:''}</div>`:'';
+  const effects=details.length?`<div class="kdc kcoral"><small>HIỆU ỨNG</small><ul>${details.map(line=>`<li>${line.replace(/(Choáng|Khiêu Khích|Chảy Máu|Phá Giáp|Bá Thể)/gi,'<span class="kgd">$1</span>')}</li>`).join('')}</ul></div>`:'';
+  return tabs+`<div class="kdbody">${forms}<div class="kprow">${badges.map(value=>`<span class="kp bz">${value}</span>`).join('')}</div>
+   ${E?.s||x.desc?`<p class="kdsum">${skdPlayerText(E?.s||x.desc)}</p>`:''}${numbers}${effects}${targets?'<p class="knTargets">Mục tiêu · '+targets+'</p>':''}</div>`;
+ }
  if(cur>=5)return tabs+`<p class="knTrainNote">Đã Đại Thành</p>`;
  const N=Math.max(1,Math.min(4,knLv||cur)),nx=N+1,cs=SKC_COST[nx],gate=SKC_GATE[nx],lvOK=heroLv()>=gate,ltOK=skcLT()>=cs.lt,tvOK=!cs.tv||skcTV()>=cs.tv,isCur=N===cur;
  const cA=humanSkillCooldown({def:x,lvl:N},st.cdr),cB=humanSkillCooldown({def:x,lvl:nx},st.cdr);
+ const dA=skdDamage(base,N,st),dB=skdDamage(base,nx,st);
  const stepper=`<div class="kdstep"><button type="button" aria-label="Xem cấp trước" data-klv="${Math.max(1,N-1)}"${N<=1?' disabled':''}>‹</button><b>Cấp ${N} → ${nx}</b><button type="button" aria-label="Xem cấp kế" data-klv="${Math.min(4,N+1)}"${N>=4?' disabled':''}>›</button></div>`;
  const cost=`<div class="costrow"><span class="cpill${lvOK?'':' lack'}">Cấp nhân vật ${heroLv()}/${gate}</span><span class="cpill${ltOK?'':' lack'}">Linh Thạch ${skdN(skcLT())}/${skdN(cs.lt)}</span>${cs.tv?`<span class="cpill${tvOK?'':' lack'}">Tín Vật ${skcTV()}/${cs.tv}</span>`:''}</div>`;
  const why=!isCur?`Đang xem trước · Cấp hiện tại ${cur}`:!lvOK?`Cần cấp nhân vật ${gate}`:!ltOK?'Thiếu Linh Thạch':!tvOK?'Thiếu Tín Vật':'Tu luyện lên cấp '+nx;
- return tabs+`<div class="kdbody">${stepper}${cA>0?`<p class="knTrainNote">Hồi chiêu ${skdN(cA,2)} → ${skdN(cB,2)} giây</p>`:''}${cost}
+ return tabs+`<div class="kdbody">${stepper}${dB>dA?`<p class="knTrainNote">Sát thương ${skdN(dA)} → ${skdN(dB)} ST</p>`: ''}${cA>0?`<p class="knTrainNote">Hồi chiêu ${skdN(cA,2)} → ${skdN(cB,2)} giây</p>`:''}${cost}
   ${knMsg?`<div class="uxmsg">${knMsg}</div>`:''}
   <button type="button" class="kdbt kdup" data-sku="${x.id}"${isCur&&lvOK&&ltOK&&tvOK?'':' disabled'}>${why}</button></div>`;
 }
@@ -9590,6 +9647,7 @@ function renderKN(){$('#lbmT').textContent='Kỹ Năng · Bí Tịch';
    <div class="uxpad knDp">
     <div class="kndh"><i class="knbig">${x.id==='__dash'&&dashIcUrl(profWeapon())?`<img class="skic" src="${dashIcUrl(profWeapon())}" alt="">`:skG(x)}</i><div style="flex:1;min-width:0"><b>${x.name||''}</b></div></div>
      <div class="knDs kd2">${knDetailHTML(x)}</div>
+    <div class="kdres"><span><span class="knCurrencyIcon" aria-hidden="true">💎 </span>Linh Thạch <b>${skdN(skcLT())}</b></span><span><span class="knCurrencyIcon" aria-hidden="true">🏅 </span>Tín Vật <b>${skcTV()}</b></span></div>
    </div>
   </section>`;
   popNav('fNav','inv',false,'nhanvat');return;
@@ -9644,9 +9702,10 @@ $('#lbmB').addEventListener('click',e=>{
  if(e.target.closest('#knGoFuse')||e.target.closest('#btFuseExcess')){lvkMode='fuse';fuseCat='book';openLbm('luyenvk','kynang');return}
  const tb=e.target.closest('[data-kntab]');if(tb){knTab=tb.dataset.kntab;knSel=null;knMsg='';renderKN();return}
  const kdt=e.target.closest('[data-kdt]');if(kdt){knDT=+kdt.dataset.kdt;knLv=null;renderKN();return}
+ const kth=e.target.closest('[data-kth]');if(kth){knTh=+kth.dataset.kth;renderKN();return}
  const sku=e.target.closest('[data-sku]');if(sku&&!sku.disabled){knMsg=skcUp(sku.dataset.sku);knLv=null;renderKN();return}
  const klv=e.target.closest('[data-klv]');if(klv){knLv=+klv.dataset.klv;renderKN();return}
- const ks0=e.target.closest('[data-kns]');if(ks0){if(knSel!==ks0.dataset.kns){knDT=1;knLv=null;knMsg=''}knSel=ks0.dataset.kns;renderKN();return}
+ const ks0=e.target.closest('[data-kns]');if(ks0){if(knSel!==ks0.dataset.kns){knDT=1;knLv=null;knTh=1;knMsg=''}knSel=ks0.dataset.kns;renderKN();return}
  const bs=e.target.closest('[data-btsel]');if(bs){knSel=bs.dataset.btsel;knMsg='';renderKN();return}
  const bu=e.target.closest('[data-btup]');if(bu&&!bu.disabled){knMsg=upgradeTome(bu.dataset.btup);renderKN();return}
  const o=e.target.closest('[data-secon]');if(o){const k=o.dataset.secon,s0=sec();s0.on=s0.on===k?null:k;persist();renderKN()}});
