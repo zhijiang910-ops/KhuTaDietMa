@@ -12668,6 +12668,140 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
 buildMenu();paintMap();if(prof()&&location.hash!=='#tao-nhan-vat')showLobby();else openCreate();
 if(document.fonts)document.fonts.ready.then(()=>{paintMap()});
 requestAnimationFrame(frame);
+/* ===== 07/12 S0 CHỈ SỐ NHÂN VẬT: CHUẨN BỊ, KHÔNG ĐỔI HÀNH VI (thiết kế: CHARACTER_STATS_DESIGN.md)
+   KHÔNG được gọi từ bất kỳ đường chạy nào của game (recalc, hit, hurtPlayer, resumeCP, invList...). Chỉ là hàm thuần để kiểm thử và để S1+ dùng.
+   Không ghi vào save thật: backup/restore nhận đối tượng lưu trữ do bên gọi đưa vào. Migration trang bị chỉ chạy trên BẢN SAO. */
+const STAT_S0=(()=>{
+ /* STAT_DEF: nguồn mô tả/giới hạn duy nhất. combat = trần chiến đấu HIỆN TẠI (không đổi); power = trần chỉ để tính lực chiến (baseline). legacy = khóa chạy hiện tại trong BASE/S */
+ const R=(k,label,group,unit,combat,power,scope,status,x)=>Object.assign({k,label,group,unit,cap:{combat,power},scope,status},x||{});
+ const L=[
+  R('hp','Sinh lực','co_ban','điểm',null,null,'HS+TR','giữ'),
+  R('regen','Hồi sinh lực (mỗi 5 giây)','co_ban','điểm/5s',null,null,'HS+TR','giữ, sửa nhãn'),
+  R('mp','Nội lực','co_ban','điểm',null,null,'HS+TR','giữ'),
+  R('mpR','Hồi nội lực','co_ban','điểm/s',null,null,'HS+TR','giữ'),
+  R('speed','Tốc chạy','co_ban','%',null,60,'HS+TR','giữ'),
+  R('atk','Công kích','tan_cong','điểm',null,null,'HS+TR','gộp dmgW+dmgM',{legacy:['dmgW','dmgM']}),
+  R('atkPct','Công kích %','tan_cong','%',null,null,'HS+TR','đổi khóa wDmg',{legacy:['wDmg']}),
+  R('crit','Tỷ lệ chí mạng','tan_cong','%',100,100,'HS+TR','giữ',{capWhere:'hit()'}),
+  R('critD','Sát thương chí mạng','tan_cong','% tổng',null,400,'HS+TR','giữ'),
+  R('aspd','Tốc đánh','tan_cong','%',null,100,'HS+TR','giữ, chờ Alpha'),
+  R('bSpd','Tốc đánh thường','tan_cong','%',null,100,'HS+TR','giữ, chờ Alpha'),
+  R('cdr','Giảm hồi chiêu','tan_cong','%',40,40,'HS','giữ'),
+  R('apen','Xuyên phòng thủ','tan_cong','%',100,60,'HS','giữ',{capWhere:'hit()'}),
+  R('lsteal','Hút sinh lực','tan_cong','%',null,20,'HS','giữ'),
+  R('area','Phạm vi chiêu','tan_cong','%',null,null,'HS+TR','giữ'),
+  R('armor','Phòng thủ','phong_thu','điểm',null,null,'HS+TR','giữ'),
+  R('dodge','Né tránh','phong_thu','%',50,50,'HS+TR','giữ',{legacyCap:60,note:'recalc kẹp 60 rồi CS/hurtPlayer kẹp 50; hiệu lực thực = 50 (đã gồm 5 gốc ẩn)'}),
+  R('ccRes','Kháng khống chế','phong_thu','%',65,65,'HS','giữ'),
+  R('cpRes','Kháng tà độc','phong_thu','%',65,65,'HS','giữ, sửa mô tả'),
+  R('luck','May mắn','bo_tro','điểm',null,null,'TR','giữ'),
+  R('xp','Kinh nghiệm','bo_tro','%',null,null,'TR','giữ'),
+  R('dashCdr','Giảm hồi Lướt','bo_tro','%',null,null,'HS+TR','giữ'),
+  R('godDmg','Uy lực Thần Giáng','than_giang','%',null,null,'HS+TR','giữ'),
+  R('godCdr','Giảm hồi Thần Giáng','than_giang','%',50,50,'TR','giữ, chờ Alpha'),
+  R('rage','Hiệu suất tích Nộ','than_giang','%',null,null,'TR','giữ'),
+  R('refund','Giới hạn hoàn Nộ','than_giang','điểm Nộ',null,null,'TR','giữ'),
+  /* dị năng trong trận (Q17): không vào pool trang bị thường, không tính lực chiến hồ sơ */
+  R('lifeKill','Hút sinh khi hạ quái','di_nang','điểm',null,null,'TR','giữ (dị năng)'),
+  R('thorns','Phản chấn','di_nang','điểm',null,null,'TR','giữ (dị năng)'),
+  R('boom','Bạo liệt','di_nang','bậc',null,null,'TR','giữ (dị năng)'),
+  R('pickup','Tầm hút','di_nang','%',null,null,'TR','giữ (dị năng)'),
+  /* ẩn / dự trữ */
+  R('acc','Chính xác','an','%',null,null,'-','ẩn, ngừng tạo (Q19)'),
+  R('crRes','Kháng bạo kích','an','%',null,null,'-','ẩn, ngừng tạo (Q19)'),
+  R('openBoost','openBoost','xoa','-',null,null,'-','xóa (không nguồn)'),
+  /* ĐỀ XUẤT CHƯA CÀI: chỉ tồn tại trong tài liệu/migration thử (Q11); recalc chưa đọc */
+  R('hpPct','Sinh lực %','co_ban','%',null,null,'HS','CHỜ CÀI (S2), cần công thức nhân nội tại',{planned:true})
+ ];
+ const DEF={};for(const d of L)DEF[d.k]=d;
+ /* khóa chạy hiện tại -> khóa chuẩn (chỉ 3 khóa đổi theo QĐ 1) */
+ const ALIAS={dmgW:'atk',dmgM:'atk',wDmg:'atkPct'};
+ const LEGACY_OF={atk:'dmgW',atkPct:'wDmg'};
+ const aliasKey=k=>ALIAS[k]||k;
+ const legacyKey=k=>LEGACY_OF[k]||k;
+ const fin=v=>typeof v==='number'&&isFinite(v);
+ /* chuẩn hóa một bảng mods/stacks (cp.mods): đổi khóa, cộng dồn, bỏ khóa lạ/giá trị hỏng; không ném lỗi */
+ function normMods(o,opt){const out={},log=[];const known=opt&&opt.known||(k=>k in DEF||k==='hp');
+  if(o==null||typeof o!=='object'||Array.isArray(o)){if(o!=null)log.push({t:'not-object'});return{out,log}}
+  for(const k of Object.keys(o)){const v=o[k];const nk=aliasKey(k);
+   if(!fin(v)){log.push({t:'bad-value',k,v:String(v)});continue}
+   if(!known(nk)){log.push({t:'unknown-key',k});continue}
+   out[nk]=(out[nk]||0)+v;if(nk!==k)log.push({t:'alias',k,to:nk})}
+  return{out,log}}
+ /* chiều ngược: về khóa chạy hiện tại (khi runtime vẫn dùng dmgW/wDmg). atk -> dmgW */
+ function denormMods(o){const out={};for(const k of Object.keys(o||{})){const lk=legacyKey(k);out[lk]=(out[lk]||0)+o[k]}return out}
+ /* quét giá trị không hữu hạn; trả về danh sách đường dẫn lỗi */
+ function auditNaN(o,pre){const bad=[];const w=(x,p)=>{if(typeof x==='number'){if(!isFinite(x))bad.push(p)}else if(x&&typeof x==='object'){for(const k of Object.keys(x))w(x[k],p?p+'.'+k:k)}};w(o,pre||'');return bad}
+ /* kiểm các khóa của S (chỉ số hiệu lực) đều hữu hạn */
+ function auditS(S){const bad=[];for(const k of Object.keys(S||{}))if(typeof S[k]==='number'&&!isFinite(S[k]))bad.push(k);return bad}
+
+ /* ---- BACKUP (Q21): 3 bản xoay vòng + 1 bản premig không bị xoay. st = đối tượng kiểu localStorage do bên gọi đưa vào (test dùng bản sao) ---- */
+ const BK={pfx:'tdst_bak_',pre:'tdst_bak_premig',keep:3,src:'tdst'};
+ const isQuota=e=>!!e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014);
+ function listBackups(st){const o=[];for(let i=1;i<=BK.keep;i++){const v=st.getItem(BK.pfx+i);if(v!=null)o.push({slot:i,len:v.length})}const p=st.getItem(BK.pre);if(p!=null)o.push({slot:'premig',len:p.length});return o}
+ function backup(st,tag){const raw=st.getItem(BK.src);if(raw==null)return{ok:false,why:'no-save'};
+  const put=(k,v)=>{try{st.setItem(k,v);return true}catch(e){return isQuota(e)?'quota':false}};
+  if(tag==='premig'){let r=put(BK.pre,raw);if(r===true)return{ok:true,slot:'premig',len:raw.length};
+   /* hết chỗ: nhường bằng cách xóa bản xoay vòng cũ nhất, KHÔNG xóa premig/save */
+   for(let i=BK.keep;i>=1&&r==='quota';i--){st.removeItem(BK.pfx+i);r=put(BK.pre,raw)}
+   return r===true?{ok:true,slot:'premig',len:raw.length}:{ok:false,why:r||'write-failed'}}
+  /* xoay vòng: 3<-2<-1<-mới */
+  const snap=[];for(let i=1;i<=BK.keep;i++)snap[i]=st.getItem(BK.pfx+i);
+  for(let i=BK.keep;i>=2;i--)if(snap[i-1]!=null){const r=put(BK.pfx+i,snap[i-1]);if(r!==true){for(let j=1;j<=BK.keep;j++){snap[j]==null?st.removeItem(BK.pfx+j):st.setItem(BK.pfx+j,snap[j])}return{ok:false,why:r||'write-failed'}}}
+  let r=put(BK.pfx+'1',raw);
+  if(r==='quota'){st.removeItem(BK.pfx+BK.keep);r=put(BK.pfx+'1',raw)}
+  return r===true?{ok:true,slot:1,len:raw.length}:{ok:false,why:r||'write-failed'}}
+ /* khôi phục: chỉ khi which hợp lệ; trả về false nếu bản không tồn tại hoặc không phải JSON hợp lệ. CHỈ test/dev gọi. */
+ function restore(st,which){const k=which==='premig'?BK.pre:BK.pfx+which;const v=st.getItem(k);if(v==null)return false;try{JSON.parse(v)}catch(e){return false}st.setItem(BK.src,v);return true}
+
+ /* ---- MIGRATION DÒNG PHỤ ĐỒ CŨ (Q11, Q19). THUẦN: nhận món, trả bản sao mới, không ghi gì ---- */
+ const DEAD=['critResist','accuracy'];
+ const NEWSTAT={hpPct:['Sinh Lực %','%',0,1]};/* chưa có trong GSTAT; percent, 1 số lẻ */
+ const meta=k=>GSTAT[k]||NEWSTAT[k];
+ const lvK=(k,lv)=>meta(k)[2]?1+0.05*(Math.max(1,lv)-1):1+0.012*(Math.max(1,lv)-1);
+ const rnd=(k,v)=>{const d=meta(k)[3];return d?Math.max(0.1,Math.round(v*10)/10):Math.max(1,Math.round(v))};
+ /* ô cần THÊM một dòng vào bể để Thiên Phẩm vẫn đủ 4 dòng phụ (Áo, Nón, Đai). Áo: hpRegen đã nằm trong bể Áo nên không dùng được */
+ const ADD={ao:'maxMp',non:'mpRegen',tay:'hpPct'};
+ /* thứ tự ưu tiên chọn dòng thay cho dòng chết, TRONG bể đề xuất của ô (khóa đầu tiên chưa có trên món) */
+ const ORDER={vk:['critRate','critDmg','lifesteal','armorPen','aspdPct'],nhan:['critRate','critDmg','lifesteal','armorPen','aspdPct'],
+  ao:['maxMp','hpRegen','ccResist','cursePoisonResist'],non:['mpRegen','hpRegen','ccResist','cursePoisonResist'],tay:['hpPct','ccResist','def','aspdPct'],
+  boi:['maxMp','cursePoisonResist','ccResist','cdr','lifesteal'],phu:['maxHp','maxMp','ccResist','cursePoisonResist','cdr'],hai:['evasion','cdr','ccResist','def','maxHp','aspdPct']};
+ function proposedPools(){const P={};for(const s of Object.keys(GSUB)){P[s]=GSUB[s].filter(k=>!DEAD.includes(k));if(ADD[s]&&!P[s].includes(ADD[s]))P[s].push(ADD[s])}return P}
+ function proposedCaps(){const C={...GSUBC};C.hpPct=3;/* baseline thử nghiệm, chưa cân bằng */return C}
+ const clone=o=>JSON.parse(JSON.stringify(o));
+ function migrateGearLines(it){
+  const res={item:it,changed:[],error:null};
+  if(!it||!Array.isArray(it.subStats)||!Array.isArray(it.mainStats)||!it.subStats.some(s=>s&&DEAD.includes(s.k)))return res;/* không có dòng chết: không làm gì */
+  const out=clone(it),pools=proposedPools(),caps=proposedCaps(),slot=out.slot,tier=out.tier|0,lv=out.lv||1,m=rarOf(tier).m;
+  const mains=new Set(out.mainStats.map(s=>s.k));
+  for(let i=0;i<out.subStats.length;i++){const s=out.subStats[i];if(!s||!DEAD.includes(s.k))continue;
+   const oc=GSUBC[s.k]*m*gLvK(s.k,lv);let U=s.v/oc;if(!isFinite(U)||U<=0){res.error='bad-roll:'+s.k;return{item:it,changed:[],error:res.error}}
+   const U0=U;U=Math.min(1,Math.max(0.8,U));
+   const have=new Set(out.subStats.map((x,j)=>j===i?null:x&&x.k).filter(Boolean));
+   const pool=pools[slot]||[];
+   let tgt=(ORDER[slot]||[]).find(k=>pool.includes(k)&&!mains.has(k)&&!have.has(k));
+   if(!tgt)tgt=pool.find(k=>!mains.has(k)&&!have.has(k));
+   if(!tgt){res.error='no-free-line';return{item:it,changed:[],error:res.error}}
+   const nc=caps[tgt]*m*lvK(tgt,lv);let nv=rnd(tgt,nc*U);
+   const lo=rnd(tgt,nc*0.8),hi=rnd(tgt,nc*1.0);nv=Math.min(hi,Math.max(lo,nv));
+   const ns={k:tgt,v:nv};out.subStats[i]=ns;res.changed.push({from:s.k,to:tgt,old:s.v,nv,U:+U0.toFixed(3)})}
+  if(typeof gearLegacy==='function')try{gearLegacy(out)}catch(e){}
+  res.item=out;return res}
+ /* bất biến bắt buộc của migration (Q11, Q19): trả về mảng lỗi, rỗng = đạt */
+ function verifyGearMigration(a,b){const e=[];if(!a||!b)return['missing'];
+  for(const f of['id','slot','tier','lv','forge','name','gv','mainType'])if(JSON.stringify(a[f])!==JSON.stringify(b[f]))e.push('field-changed:'+f);
+  if(JSON.stringify(a.mainStats)!==JSON.stringify(b.mainStats))e.push('main-changed');
+  if((a.subStats||[]).length!==(b.subStats||[]).length)e.push('sub-count');
+  const ks=(b.subStats||[]).map(s=>s.k);if(new Set(ks).size!==ks.length)e.push('dup-sub');
+  const mk=new Set((b.mainStats||[]).map(s=>s.k));for(const k of ks)if(mk.has(k))e.push('dup-main:'+k);
+  for(const k of ks)if(DEAD.includes(k))e.push('dead-left:'+k);
+  const pools=proposedPools(),caps=proposedCaps(),m=rarOf(b.tier|0).m,lv=b.lv||1;
+  for(const s of(b.subStats||[])){if(!isFinite(s.v)){e.push('nan');continue}if(!(pools[b.slot]||[]).includes(s.k))e.push('not-in-pool:'+s.k);
+   const base=caps[s.k]*m*lvK(s.k,lv);if(s.v<rnd(s.k,base*0.8)-1e-9||s.v>rnd(s.k,base)+1e-9)e.push('roll-out:'+s.k+':'+s.v)}
+  return e}
+ return{version:'S0',DEF,ALIAS,LEGACY_OF,aliasKey,legacyKey,normMods,denormMods,auditNaN,auditS,BK,backup,restore,listBackups,DEAD,ADD,ORDER,proposedPools,proposedCaps,migrateGearLines,verifyGearMigration,meta,lvK}
+})();
+window.STAT_S0=STAT_S0;
 window.TDST={WEAPONS,getComputedCharacterStats,makeItem,gearRoll,gearBonus,gearMigrateAll,equip,renderInv,addStatus,chuSaAdd,detonateChuSa,msBolt,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},SHARED_ASSETS,SECT_ASSETS,loadedSects,loadSectAssets,loadSharedAssets,setLowFx,CAPS,VFX,TGT,STI,part,fx,imgOk,lobbyStats,invList,eqMap,persist,heroLv,hit,tutHook,wardSk,hurtPlayer,get S(){return S},useDanNow,bossPhase2,huntList,forgeItem,weaponForge,claimChest,routeChest,addItems,dtInfo,openLbm,eatBite,chestRoll,gods,danBag,secOn,eqWeapon,saveCP,resumeCP,finishRoute,rprog,mats,needFork,openChest,dropChest,endRun,showLobby,openCreate,renderCreate,profGain,staTick,chestTier,addStatus,brkTier,openInv,makeItem,enterArena,exitArena,openShop,useDan,gainBook,brkTrap,BOOKS,openMarket,openEv,evTick,qHook,hudSkills,hitBrk,drinkPot,gotPot,pots,openBreak,gotGear,get G(){return G},get P(){return P},get S(){return S},keys,newRun,tryTransform,endWave,sel,startWave,kill,openInv,makeItem,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save}};
 }
 </script>
