@@ -854,3 +854,10 @@ Công kích % và Hồi sinh lực chưa có thẻ riêng (UI); màn chi tiết 
 
 ## 13. Không làm trong phạm vi này
 Không sửa source; không đổi hệ số kỹ năng, `pw`, `hit`, `hurtPlayer`, đường cong giáp; không đổi VFX/asset/kit; không đổi XP, rơi đồ, cường hóa; không triển khai Trấn Tà; không tách tốc đánh/hồi chiêu (chờ Alpha); không đặt trần mới ảnh hưởng sức mạnh.
+
+### 17b. Xử lý nghiệm thu có điều kiện S3 (Q36–Q38)
+- **Q36:** giữ bể dòng phụ đủ cho 5 phẩm đang mở; Thánh Phẩm/Hỗn Độn vẫn khóa. Mở rộng bể lên 5–6 dòng chuyển sang Prompt 02 (EQUIPMENT_DESIGN.md). Không thêm chỉ số mới.
+- **Q37:** hpPct có trần riêng mỗi dòng (`HPP_CAP`): Phàm 0,5 · Linh 1 · Huyền 1,5 · Địa 2 · Thiên 3 · Thánh 4 · Hỗn Độn 5 (hai phẩm cuối khóa). Tăng theo cấp, đạt trần ở Lv90, không vượt; không áp lên tổng hpPct nhân vật; migration giữ tỉ lệ roll tương đối. Đo 960 món: max Linh 1, Huyền 1,5, Địa 2, Thiên 3; lực chiến TB +17,8/món (289/960 món đổi); Sinh lực khi mặc Đai tối đa +2,9%.
+- **Q38:** `statMigAuto` chạy một lần khi vào game, không nút: backup premig (lỗi = không làm gì), cờ `statMigV`, kiểm toàn vẹn trên bản sao trước khi ghi (id/số món/ô đang mặc/không dòng chết/không NaN), đọc lại sau ghi, lỗi thì khôi phục backup; chạy lại không đổi. **Vẫn TẮT (`STAT_MIG_ON=false`)** cho tới khi chủ game duyệt bật trên save thật. Chấp nhận tăng sức mạnh do đổi dòng chết thành dòng có ích, không hạ chỉ số khác.
+- **Combat Lab cần kiểm:** tương tác hpPct, maxMp, mpRegen với sát thương, khiên, hồi phục và tần suất dùng skill.
+- Test: stat_s0, stat_s3 (gồm 5 ca statMigAuto), disu_engine, sect_smoke đạt; stat_s2 cần chạy lại sau thay đổi này.
