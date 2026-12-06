@@ -1,6 +1,6 @@
 # CHARACTER_STATS_DESIGN.md · Chuẩn hóa và tinh giản hệ thống chỉ số nhân vật
 
-Trạng thái: **BẢN THIẾT KẾ v2 (đã cập nhật theo phản hồi của chủ game 06/12). CHƯA SỬA SOURCE. Chờ duyệt bảng chỉ số cuối cùng.**
+Trạng thái: **BẢN THIẾT KẾ v3 (đã cập nhật theo quyết định bổ sung Q4, Q12–Q22 của chủ game). CHƯA SỬA SOURCE. Chờ duyệt lần cuối: bảng 4.1, Q11 và mục 12.2.**
 Source đối chiếu: `game/index.html` ở commit `f93ecc8` (HEAD `main`, 06/12). Số dòng `L…` là dòng trong file đó.
 Mọi số "đề xuất" là TẠM, chưa cân bằng. Tài liệu không đổi cơ chế kỹ năng; chỗ nào có thể chạm vào cơ chế đều được ghi riêng ở mục 12 để chủ game quyết.
 
@@ -27,6 +27,24 @@ Các con số lực chiến mẫu ở mục 9 được tính bằng một mô h�
 | 12 | Cập nhật tài liệu theo các quyết định trên | Tài liệu này |
 
 **Thay đổi lớn so với bản đầu:** (a) **giữ nguyên khóa chạy (runtime key)** của đa số chỉ số (`hp, armor, dodge, speed, regen, mp, mpR, crit, critD...`) thay vì đổi sang `maxHp`, `def`..., để giảm rủi ro NaN khi đọc bản lưu cũ. Chỉ 3 khóa đổi: `dmgW→atk`, `dmgM→atk` (gộp), `wDmg→atkPct`. (b) Số chỉ số tăng từ 24 lên **26** vì hai quyết định: giữ `bSpd` (quyết định 2) và giữ `atkPct` riêng khỏi `atk` (quyết định 1).
+
+**Quyết định bổ sung (v3):**
+
+| # | Quyết định | Cách áp dụng |
+|---|---|---|
+| Q4 | Giữ nguyên giới hạn chiến đấu hiện tại; chờ Alpha mới cân bằng Xuyên phòng thủ, Tốc đánh... | Không đặt trần mới (6.7 mục h). Chỉ `cap.power` (không đụng chiến đấu) |
+| Q12 | Giữ công thức Công kích hiện tại; tách **dữ liệu** phẳng/%; chưa chuyển sang nhân | Mục 5.2 (đã đúng hướng) |
+| Q13 | 4 phái đại diện Combat Lab: Mao Sơn (Dame xa), Trảm Yêu Ty (DPS cận), Thiên Cương (Tank cận), Cửu U Tông (Buff xa) | Mục 9.2 |
+| Q14 | 5 `enemyFamily`: Quỷ tộc, Linh thể, Yêu tộc, Thi quái, Tà vật; **tách khỏi `enemyRank`**. Trấn Tà Alpha có 6 thuộc tính | Mục 4.3 (đề xuất, **chưa triển khai**) |
+| Q15 | Trấn Tà là **dòng riêng** (không chiếm dòng chính/phụ), chỉ Vũ khí và Hộ phù, tối đa 1 dòng/món; tỉ lệ và phẩm yêu cầu chưa chốt | Mục 4.3.3 |
+| Q16 | Chưa tính Trấn Tà vào lực chiến chung | Mục 4.3.5, 9.1 |
+| Q17 | Giữ `lifeKill, thorns, boom, pickup` làm dị năng trong trận; không vào pool trang bị thường; có thể làm vũ khí Boss sau; không tính lực chiến hồ sơ | Mục 4.2, 9.1 |
+| Q18 | Giữ tên **Tốc đánh thường** (`bSpd`) và **Tốc đánh** (`aspd`); tooltip mô tả đúng hành vi; chưa gộp | Mục 4.1 (ghi chú tooltip) |
+| Q19 | Ngừng tạo Chính Xác và Kháng Bạo Kích trên **mọi trang bị, mọi cấp**; kiểm toàn bộ nguồn tạo và tẩy luyện; migration không trùng dòng, không mất vật phẩm | Mục 11.2 (đã kiểm nguồn, **phát hiện mới về kích thước pool**) |
+| Q20 | Neo lực chiến theo nhân vật **Lv1 không trang bị**; hệ số vẫn baseline thử nghiệm | Mục 9.1 |
+| Q21 | Giữ 3 bản backup gần nhất + 1 bản trước migration; kiểm giới hạn dung lượng | Mục 11.3 (đã đo) |
+| Q22 | Developer chỉnh tham số trong Combat Lab, **tách khỏi save chính** | Mục 9.2 |
+| — | Chưa triển khai Trấn Tà, chưa đổi công thức chiến đấu, chưa cân bằng. **S0 được phép chuẩn bị nhưng không đổi hành vi chiến đấu hoặc dữ liệu trang bị thực tế khi chưa duyệt** | Mục 11.5 |
 
 ---
 
@@ -116,7 +134,7 @@ Sinh Lực, Hồi Sinh Lực, Nội Lực, Hồi Nội Lực, Công Kích, Phòn
 | 3. Phòng thủ | đang chạy | Phòng thủ, Né tránh, Kháng khống chế, Kháng tà độc |
 | 4. Bổ trợ | đang chạy | May mắn, Kinh nghiệm, Giảm hồi Lướt (+ 4 dị năng, mục 4.2) |
 | 5. Thần Giáng | đang chạy | Uy lực Thần Giáng, Giảm hồi Thần Giáng, Hiệu suất tích Nộ, Giới hạn hoàn Nộ |
-| 6. **Trấn Tà** | **CHƯA TRIỂN KHAI, chỉ dự trữ** | Tru Tà, Trảm Quỷ, Trấn Hồn, Diệt Yêu, Phá Thi, Phá Tà + các thuộc tính bổ trợ sẽ thiết kế sau. **Tách khỏi Phòng thủ và khỏi dòng phụ thông thường.** Không nằm trong bảng 26 chỉ số, không có khóa, công thức, hay ô trang bị cho đến khi chủ game thiết kế |
+| 6. **Trấn Tà** | **CHƯA TRIỂN KHAI** (đã có đề xuất Alpha ở 4.3) | 6 thuộc tính Alpha: Tru Tà, Trảm Quỷ, Trấn Hồn, Diệt Yêu, Hộ Đạo, Nhiếp Hồn. **Dòng riêng** trên Vũ khí và Hộ phù. Tách khỏi Phòng thủ và khỏi dòng phụ thông thường. Không nằm trong bảng 26 chỉ số |
 
 Những gì tài liệu này **cam kết** với Trấn Tà: (1) không tái sử dụng tên `Kháng khống chế`, `Kháng tà độc` cho nhóm này; (2) khi bảng chỉ số có chỗ hiển thị, dành riêng một nhóm "Trấn Tà" trống (ẩn khi chưa có dữ liệu); (3) khóa dữ liệu tương lai dùng tiền tố riêng (đề xuất `tt_`) để không đụng 26 chỉ số; (4) không đưa vào pool dòng phụ, không tính lực chiến, không có migration. Các câu hỏi thiết kế còn thiếu ở mục 12.2.
 
@@ -197,7 +215,7 @@ Số cộng thẻ lấy từ `CARDS` (L6520), trần lấy từ code hiện tạ
 | 8 | Tỷ lệ chí mạng | `crit` | % | Xác suất bạo kích | `P = min(100, crit + thưởng Liên kích − kháng bạo kích quái)`; gốc 5 | T +3 · Đ · B · N | **100** (hiện chỉ kẹp trong `hit()`; đề xuất kẹp cả trong `S`, không đổi sức mạnh) | HS + TR | GIỮ |
 | 9 | Sát thương chí mạng | `critD` | % (tổng, gốc 150) | Hệ số khi bạo kích | `d ×= max(1,25 ; (critD − kháng bạo quái×0,5)/100)` | T +12 · Đ · B | không | HS + TR | GIỮ |
 | 10 | Tốc đánh | `aspd` | % cộng thêm | Nhịp đòn thường **và** tốc hồi chiêu skill (×1/3) và đòn Thần Giáng (×1/2) | đòn thường `max(cd,0,85)/(1+(aspd+bSpd)/100)`; tick hồi chiêu skill `×(1+aspd/300)`; đòn Thần Giáng `×(1+aspd/200)` | T +7 · Đ · B | không | HS + TR | GIỮ nguyên hành vi; **CHỜ CÂN BẰNG ALPHA** (tách chức năng, 6.6) |
-| 11 | Tốc đánh thường | `bSpd` | % | Chỉ nhịp đòn thường | `asp = 1 + aspd/100 + bSpd/100` (chỉ đòn thường) | T +10 · B · (Đ qua alias cũ `GS2K`) | không | HS + TR | GIỮ nguyên hành vi; **CHỜ CÂN BẰNG ALPHA** |
+| 11 | Tốc đánh thường | `bSpd` | % | Chỉ nhịp đòn thường (**tên giữ, Q18**) | `asp = 1 + aspd/100 + bSpd/100` (chỉ đòn thường) | T +10 · B · (Đ qua alias cũ `GS2K`) | không | HS + TR | GIỮ nguyên hành vi; **CHỜ CÂN BẰNG ALPHA** |
 | 12 | Giảm hồi chiêu | `cdr` | % | Giảm hồi chiêu skill chủ động (không áp cho đại chiêu X) | `cd × (1 − min(40,cdr)/100) × (1 − 0,06×(cấp tu luyện−1))` | Đ · B | **40** | HS | GIỮ |
 | 13 | Xuyên phòng thủ | `apen` | % | Bỏ qua một phần giáp, **chỉ với Tinh Anh/Trùm** | `giáp quái ×= (1 − min(100,apen)/100)`; rồi `d ×= 50/(50+giáp)` | Đ | 100 (trong `hit`) | HS | GIỮ |
 | 14 | Hút sinh lực | `lsteal` | % | Hồi máu theo sát thương gây ra bởi đòn của người chơi (`src==='h'`) | `heal(d × lsteal/100)` | Đ | không | HS | GIỮ (đổi nhãn từ "Hút huyết") |
@@ -217,11 +235,16 @@ Số cộng thẻ lấy từ `CARDS` (L6520), trần lấy từ code hiện tạ
 | 25 | Hiệu suất tích Nộ | `rage` | % | Tích Nộ nhanh hơn | `Nộ += v × (1 + (rage + thưởng Liên kích)/100)` | T +15 (≤8 lần) | không | TR | GIỮ |
 | 26 | Giới hạn hoàn Nộ | `refund` | điểm Nộ (gốc 40) | Trần Nộ hoàn lại khi hạ quái trong lúc Thần Giáng | `hoàn tối đa = refund` | T +10 (≤4 lần) | không | TR | GIỮ |
 
+**Tooltip bắt buộc cho hai chỉ số tốc đánh (Q18, chưa gộp):**
+- *Tốc đánh* (`aspd`): "Tăng tốc độ đòn thường. Đồng thời làm kỹ năng chủ động hồi chiêu nhanh hơn (hiệu lực bằng 1/3) và đòn thường của Thần Giáng nhanh hơn (hiệu lực bằng 1/2)."
+- *Tốc đánh thường* (`bSpd`): "Chỉ tăng tốc độ đòn thường. Không ảnh hưởng hồi chiêu kỹ năng hay Thần Giáng."
+Hai chỉ số cộng chung khi tính nhịp đòn thường: `nhịp = max(chu kỳ,0,85) / (1 + (Tốc đánh + Tốc đánh thường)/100)`.
+
 **Đã xóa/ẩn (không nằm trong 26):** `dmgM` (gộp vào #6), `openBoost` (xóa, đã xác nhận), `crRes` và `acc` (loại khỏi pool Lv90 và UI; khóa giữ ẩn để đọc bản lưu cũ, xóa hẳn khi chủ game duyệt sau migration ổn định).
 
 ### 4.2 Bốn dị năng (mô tả đầy đủ, **chưa loại bỏ**)
 
-Dị năng là các khóa trong `S` hiện lấy từ thẻ tu luyện (`CARDS` nhóm "Đặc biệt"). Chúng **không có trong trang bị, bí tịch hay nội tại**. Giữ như hiện tại cho tới khi chủ game quyết; hiển thị tách khỏi 26 chỉ số (đề xuất, chờ duyệt).
+**Quyết định Q17:** giữ `lifeKill`, `thorns`, `boom`, `pickup` làm **dị năng trong trận** (nguồn: thẻ tu luyện). **Không đưa vào pool trang bị thường.** Có thể dùng cho vũ khí Boss về sau (chưa thiết kế). **Không tính vào lực chiến hồ sơ** vì chỉ tồn tại trong trận. Hiển thị tách khỏi 26 chỉ số.
 
 | Dị năng | Khóa | Nguồn cấp | Tác dụng (đọc từ code) | Cộng dồn | Giới hạn | Phạm vi |
 |---|---|---|---|---|---|---|
@@ -230,11 +253,54 @@ Dị năng là các khóa trong `S` hiện lấy từ thẻ tu luyện (`CARDS` 
 | Bạo liệt | `boom` | Thẻ **Bạo Liệt** +1/lần, tối đa 3 lần | Khi hạ quái (L6918), xác suất `10%×boom` (10/20/30%) nổ vòng bán kính 62 gây `14×pw()` sát thương + lửa; **chỉ ở dạng nhân vật (không Thần Giáng)** | xác suất cộng tuyến tính | thẻ tối đa 3 (tối đa 30%) | TR |
 | Tầm hút | `pickup` | Thẻ **Linh Khí Thu Nạp** +30%/lần, tối đa 4 lần | Bán kính hút vật phẩm `75 × (1 + pickup/100)` px (75 → 165 px) | tuyến tính | thẻ tối đa 4 | TR |
 
-Tình trạng lực chiến hiện tại: `powerOf` tính `lifeKill×50` và không tính `thorns/boom/pickup`. Đề xuất baseline mục 9 **không tính cả bốn** (vì chỉ có trong lượt) nhưng việc này chờ quyết (Q7).
+Lực chiến: `powerOf` hiện tính `lifeKill×50` (sẽ bỏ khỏi baseline theo Q17); baseline mục 9 **không tính cả bốn**.
 
-### 4.3 Nhóm Trấn Tà (dự trữ, không có trong 26)
+### 4.3 Trấn Tà (Alpha): ĐỀ XUẤT, **CHƯA TRIỂN KHAI**
 
-Không có bảng khóa/công thức. Xem mục 2 và câu hỏi thiết kế 12.2.
+Mọi thứ dưới đây là thiết kế để chủ game duyệt. Không có dòng code nào được viết, không có migration, không đụng 26 chỉ số.
+
+#### 4.3.1 `enemyFamily` tách khỏi `enemyRank` (Q14)
+| Trục | Ý nghĩa | Giá trị | Hiện trạng |
+|---|---|---|---|
+| `enemyRank` | **Bậc** quái (độ mạnh, luật cỡ/UI/rơi) | Thường · Tinh Anh · Mini-boss · Trùm | **đã có**, nằm rải trong `ET` (`elite`, `boss`, `mini`...) |
+| `enemyFamily` | **Họ** quái (loại sinh vật, để Trấn Tà nhắm vào) | `quy` Quỷ tộc · `linh` Linh thể · `yeu` Yêu tộc · `thi` Thi quái · `ta` Tà vật | **chưa có**; thêm field `ET[k].family` (mặc định rỗng = không thuộc họ nào) |
+Hai trục độc lập: một Tinh Anh có thể thuộc bất kỳ họ nào; một họ có đủ bậc. Mỗi loại quái **thuộc đúng một họ** (đề xuất; cần quyết nếu muốn đa họ).
+
+**Phân họ đề xuất cho quái hiện có** (chờ chủ game duyệt từng dòng, các dòng ❓ là chỗ mơ hồ):
+| Họ | Quái (khóa) |
+|---|---|
+| **Quỷ tộc** (quỷ có hình, thuộc Âm phủ) | `elite` Quỷ Sai, `can` Âm Binh, `tac`, `tacdao` Âm binh, `tacvuong` Quỷ Tướng, `daxoa`, `linhdaxoa`, `nguctot`, `hanquy`, `minhlai`, `thuyquy`, `dieutu`, `huyetthi`, `quailiem`, `linhambinh`, mini-boss `huyetsat`, `nghiethoa`, `thietlao`, `vongxuyenqt`; trùm Âm phủ `nguudau`, `madien`, `hacvo`, `bachvo`, `manhba`, `phanquan`, `diemvuong` |
+| **Linh thể** (hồn không thân xác) | `tieu` Vong Hồn, `hoa` Ma Trơi, `xa` Oan Hồn Xạ, `tacxa` Oan hồn cung thủ, `hoaquy` Nghiệt Hỏa Quỷ ❓ |
+| **Yêu tộc** (thú, yêu vật) | `toc` Địa Ngục Khuyển ❓, `soi` Ma khuyển ❓, `langvuong` Ma Khuyển Vương ❓, `tuanson`, `huyenlang`, `cottinh`, `linhcottinh`, `mangiap`, `dieuyeu`, `huyettang`, `boss` Ngưu Ma Vương |
+| **Thi quái** | `cuongthi`, `cuongthi2` Cương Thi Hỉ Phục, `linhcuongthi`, `linhtannuong` ❓ (Tân Nương: thi hay quỷ) |
+| **Tà vật** (vật bị ám) | `giaynhan` Trát Chỉ Hình Nhân, `quybun` Quỷ Bùn Vong Xuyên ❓, `linhquybun` ❓ |
+`coc` (cọc gỗ Luyện Công): **không thuộc họ nào** (đề xuất thêm cờ cọc test để Lab chọn họ giả lập).
+Tên "Địa Ngục Khuyển", "Ma khuyển" gợi Yêu tộc nhưng thuộc Âm phủ (có thể Quỷ tộc). Quỷ Bùn có thể là Linh thể hoặc Tà vật. Cần chủ game chốt.
+
+#### 4.3.2 Sáu thuộc tính Trấn Tà Alpha (Q14)
+| Thuộc tính | Tác dụng (đề xuất của chủ game) | Nhắm vào | Ô dự kiến |
+|---|---|---|---|
+| **Tru Tà** | Tăng sát thương lên **mọi yêu ma** | cả 5 họ | Vũ khí |
+| **Trảm Quỷ** | Tăng sát thương lên **Quỷ tộc** | `quy` | Vũ khí |
+| **Trấn Hồn** | Tăng sát thương lên **Linh thể, Thi quái và Tà vật** | `linh`, `thi`, `ta` | Vũ khí |
+| **Diệt Yêu** | Tăng sát thương lên **Yêu tộc** | `yeu` | Vũ khí |
+| **Hộ Đạo** | **Giảm sát thương nhận** từ yêu ma | cả 5 họ | Hộ phù |
+| **Nhiếp Hồn** | Tăng **lượng Linh Hồn nhận được** | tiền tệ `linhhon` | Hộ phù |
+Còn chưa có: đơn vị (%), khoảng giá trị, trần, cách cộng dồn giữa các thuộc tính (xem 12.2, Q23–Q26).
+
+#### 4.3.3 Quy tắc ô và dữ liệu (Q15)
+- **Dòng riêng**, **không** chiếm dòng chính (`mainStats`) hay dòng phụ (`subStats`): lưu ở trường mới `item.tt = {k, v}` (một dòng duy nhất), không đi qua `GSUB`, không tính vào số dòng phụ theo phẩm.
+- Chỉ xuất hiện trên **Vũ khí** và **Hộ phù**, tối đa **một dòng mỗi món**.
+- **Vũ khí** chỉ rút thuộc tính tấn công (Tru Tà, Trảm Quỷ, Trấn Hồn, Diệt Yêu). **Hộ phù** chỉ rút Hộ Đạo hoặc Nhiếp Hồn.
+- **Chưa chốt:** tỉ lệ xuất hiện, phẩm chất yêu cầu, khoảng giá trị, có tẩy luyện/rèn được không.
+- Đồ hiện có **không bị đổi**: món không có `item.tt` = không có Trấn Tà; không migration; không đụng pool dòng phụ.
+- Tooltip trang bị hiển thị Trấn Tà ở **dòng riêng, màu riêng**, không lẫn với dòng phụ.
+
+#### 4.3.4 Lời cam kết kỹ thuật
+Tên `Kháng khống chế`, `Kháng tà độc` **không** thuộc Trấn Tà (nằm Phòng thủ). Khóa dữ liệu tương lai dùng tiền tố `tt_` (Alpha: `tt_truta`, `tt_trangquy`, `tt_tranhon`, `tt_dietyeu`, `tt_hodao`, `tt_nhiephon`) để không đụng 26 chỉ số. Sát thương của Trấn Tà là một hệ số **riêng**, đặt ở vị trí cố định trong `hit()` (Q23 chọn vị trí); khi chưa có `item.tt` hệ số = 1 nên không đổi sát thương hiện tại.
+
+#### 4.3.5 Lực chiến (Q16)
+**Không tính Trấn Tà vào lực chiến chung.** Về sau có thể có "độ phù hợp theo map" (so Trấn Tà đang mang với họ quái chiếm đa số của map/chặng đó, dùng `ROUTE_MOBS`/`AM_ZONES` + `family`), hiển thị ở màn chọn map, không cộng vào lực chiến.
 
 ### 4.4 Từ điển nhãn hiển thị (theo quyết định 5)
 Giữ đúng tên chủ game liệt kê: Sinh lực, Nội lực, Công kích, Phòng thủ, **Tỷ lệ chí mạng**, **Sát thương chí mạng**, May mắn, Kinh nghiệm, Tốc đánh, **Hút sinh lực**, Xuyên phòng thủ. Các tên còn lại giữ tên đang dùng: Hồi sinh lực, Hồi nội lực, Tốc chạy, Công kích %, Tốc đánh thường, Giảm hồi chiêu, Phạm vi chiêu, Né tránh, Kháng khống chế, Kháng tà độc, Giảm hồi Lướt, Uy lực Thần Giáng, Giảm hồi Thần Giáng, Hiệu suất tích Nộ, Giới hạn hoàn Nộ.
@@ -320,10 +386,12 @@ Sau khi tách, `bSpd` có thể gộp vào `aspd` mà không ảnh hưởng skil
 | e | Đổi nhãn/mô tả (Hồi sinh lực, Kháng tà độc, tên) | **Không** | Duyệt (QĐ 5, 7) |
 | f | Loại `crRes`, `acc` khỏi pool Lv90 (đồ **mới** không còn dòng vô dụng) | Không đổi sức mạnh đồ đang có; đồ mới bớt dòng chết | Duyệt (QĐ 3) |
 | g | **Migration đồ cũ**: đổi dòng `crRes`/`accuracy` sang dòng có tác dụng (11.2) | **CÓ: tăng sức mạnh** (dòng chết thành dòng sống) | ⚠ **CHỜ DUYỆT** (Q11) |
-| h | Đặt trần chiến đấu mới (Xuyên phòng thủ 60, Tốc đánh 100...) | **CÓ** | ⚠ **KHÔNG làm**, chờ Alpha |
+| h | Đặt trần chiến đấu mới (Xuyên phòng thủ 60, Tốc đánh 100...) | **CÓ** | ⚠ **KHÔNG làm** (Q4: giữ nguyên giới hạn hiện tại, chờ Alpha) |
 | i | Tách `aspd` khỏi hồi chiêu skill/Thần Giáng (6.6) | **CÓ** | ⚠ **sau Alpha** |
 | j | Gộp `bSpd` vào `aspd` | **CÓ** (tick hồi chiêu skill) | ⚠ **sau khi làm i** |
-| k | Đổi Công kích phẳng/% sang nhân | **CÓ** | ⚠ **KHÔNG làm**, chờ Alpha |
+| k | Đổi Công kích phẳng/% sang nhân | **CÓ** | ⚠ **KHÔNG làm** (Q12: giữ công thức hiện tại) |
+| n | Trấn Tà (hệ số mới trong `hit()`) | khi chưa có `item.tt` = ×1, **không đổi**; khi có là **CÓ** | ⚠ **CHƯA TRIỂN KHAI** |
+| o | Gỡ `accuracy`, `critResist` khỏi `GSUB` làm cạn bể dòng phụ Áo, Nón, Đai (Thiên Phẩm chỉ còn 3 dòng) | **CÓ** (giảm sức mạnh đồ mới) | ⚠ **CHỜ Q11** |
 | l | Công thức lực chiến mới | **Không** (chỉ hiển thị) nhưng đổi thứ hạng đồ hiển thị | Baseline thử nghiệm (QĐ 9) |
 | m | `thorns` dùng `ATK_BASE` thay `/100` cứng | **Không** (cùng giá trị) | Làm cùng gói |
 
@@ -353,20 +421,22 @@ D = (hp + regen×0,2×30) × (1 + armor/15)/(1 − min(evasion,50)/100) × (1 + 
     × (1 + 0,15×(min(ccRes,65)+min(cpRes,65))/100) × (1 + 0,2×min(speed,60)/100)
 U = 1 + 0,0004×(mp − 100) + 0,02×(mpR − 6)
 ```
-Không có `lv×25` (cấp không tự cho sức mạnh), không tính dị năng, không tính phần vượt `cap.power`. `cap.power` (đề xuất): `crit 100, critD 400, aspd 100, bSpd 100, cdr 40, apen 60, lsteal 20, evasion 50, ccRes 65, cpRes 65, speed 60`.
+**Neo (Q20):** hằng số `C` được định sao cho **nhân vật Lv1 không trang bị, không Trúc Cơ Đan** (chỉ `BASE`) có lực chiến = **570** (`C = 570/√(O₀·D₀·U₀) ≈ 55`). Mọi hệ số khác vẫn là baseline thử nghiệm. Không có `lv×25` (cấp không tự cho sức mạnh), không tính dị năng (Q17), không tính Trấn Tà (Q16), không tính phần vượt `cap.power`. `cap.power` (đề xuất): `crit 100, critD 400, aspd 100, bSpd 100, cdr 40, apen 60, lsteal 20, evasion 50, ccRes 65, cpRes 65, speed 60`.
 Mẫu so sánh cũ/mới (mô hình Python độc lập, chưa chạy trong game): Lv1 gốc 565→571; Lv30 4.835→2.638; Lv90 chạm trần 21.445→43.289; Lv90 vượt trần 28.620→43.289 (bằng chạm trần, đúng ý "không tính phần vượt"); nhồi giáp 14.790→3.005; nhồi tốc đánh 8.790→738.
 **Baseline chưa được coi là đúng.** Thang điểm và hệ số phải được kiểm chứng bằng Combat Lab trước khi thay lực chiến hiển thị.
 
 ### 9.2 Combat Lab (đặc tả, chưa code)
 Mục tiêu: đo **sức mạnh thật** của một bộ chỉ số và so với lực chiến baseline.
 
-**Bốn vai trò (đề xuất ánh xạ phái, cần chủ game xác nhận Q13):**
-| Vai trò | Phái đề xuất | Chỉ số trọng yếu |
-|---|---|---|
-| Tank | Thiên Cương (Final) | Sinh lực, Phòng thủ, Kháng khống chế, khiên |
-| Buff / hỗ trợ | Cửu U Tông hoặc Phá Sát (chưa Final: **cần chủ game chọn**) | Hồi chiêu, Nội lực, Tốc chạy |
-| DPS cận chiến | Trảm Yêu Ty (Final) | Công kích, Chí mạng, Tốc đánh, Hút sinh lực |
-| Dame tầm xa | Mao Sơn (Final) hoặc Truy Nguyệt | Công kích, Tốc đánh, Phạm vi |
+**Bốn vai trò (Q13, chủ game đã chốt):**
+| Vai trò | Phái | Trạng thái phái | Chỉ số trọng yếu |
+|---|---|---|---|
+| Dame tầm xa | Mao Sơn | Final | Công kích, Tỷ lệ chí mạng, Tốc đánh, Phạm vi chiêu |
+| DPS cận chiến | Trảm Yêu Ty | Final | Công kích, Sát thương chí mạng, Tốc đánh, Hút sinh lực |
+| Tank cận | Thiên Cương | Final | Sinh lực, Phòng thủ, Kháng khống chế, khiên |
+| Buff tầm xa | Cửu U Tông | **đang hoàn thiện** (kit có thể đổi, kết quả Lab của vai trò này chỉ mang tính tạm) | Giảm hồi chiêu, Nội lực, Tốc chạy |
+
+**Tham số do developer chỉnh, tách khỏi save chính (Q22):** Lab chạy ở chế độ riêng (`?lab=1`), dùng không gian lưu **`tdst_lab_*`** hoặc bộ nhớ RAM, **không bao giờ đọc/ghi `tdst`** (save chính), không đụng backup. Tham số baseline (hệ số mục 9.1, `cap.power`, neo 570, chỉ số của từng bộ mẫu) nằm trong một đối tượng cấu hình `LAB_PARAMS` nhập/xuất JSON; thay đổi chỉ có hiệu lực trong Lab. Nút xuất CSV. Không có đường nào từ Lab ghi ngược vào game thường.
 
 **Kịch bản cố định (mỗi vai trò, mỗi bộ chỉ số, seed cố định):**
 1. **Sát thương:** 60 giây đứng trước mộc nhân có máu vô hạn, chiêu thi triển theo vòng lặp ưu tiên cố định → **DPS đo được** (trung bình, p10, p90).
@@ -412,6 +482,31 @@ Giữ thiết kế bản đầu (mục 10.1–10.7) với các điều chỉnh s
 | `acc` | ẩn | ngưng pool | `GSUB` (2 ô), UI | không (đang vô dụng) | xem 11.2 |
 | mọi khóa còn lại | giữ | — | — | — | không cần |
 
+### 11.2.0 Kiểm toàn bộ nguồn tạo `accuracy` / `critResist` (Q19)
+
+**Kết luận: mọi đường đều đi qua MỘT cổng duy nhất: `gearRoll` → bể `GSUB`.**
+| Nguồn tạo dòng phụ | Hàm | Dùng `GSUB`? | Ghi chú |
+|---|---|---|---|
+| Rơi đồ (quái, rương, bình/thùng, Âm Giới), cửa hàng, Thương nhân, Chợ | `makeItem` → `gearRoll` | có | khóa 1 chỗ là đủ |
+| Nút TEST phát đồ, Hợp Nhất | `gearReroll` → `gearRoll` | có | |
+| **Tẩy luyện** (Luyện Khí) | `reforgeItem` → `gearRoll` (không `keep`) | có | tung lại toàn bộ dòng phụ từ bể mới |
+| Chuyển đồ kiểu cũ (`base/aff`) sang khung mới | `gearMigrate` → `gearRoll(..., {keep})` | có (`keep` chỉ giữ khóa còn trong pool) | alias `GS2K` còn ánh xạ `acc→accuracy`, `crRes→critResist`: sau khi gỡ khỏi `GSUB` thì dòng này bị bỏ chứ không tạo mới |
+| Tách ô 7/8 (`gearResplit`) | `gearResplit` → `gearRoll(..., {keep: dòng phụ cũ})` | có | idem |
+| Nơi khác ghi tay `subStats` | tìm bằng grep | **không có** | đã kiểm: không đường nào gán `accuracy`/`critResist` ngoài `gearRoll` |
+Hiển thị còn nhắc hai khóa này ở `getComputedCharacterStats` (L6636-6637), `GSTAT` (L11329) và thẻ Thuộc tính (L9483, L9496): giữ để đọc đồ cũ cho tới khi migration xong, ẩn khỏi UI.
+
+**⚠ PHÁT HIỆN MỚI: gỡ hai khóa khỏi `GSUB` làm cạn bể dòng phụ của 3 ô.** `gearRoll` rút `R.sub` dòng (Thiên Phẩm = 4) từ bể trừ dòng chính; khi bể ít hơn số dòng cần, **dòng bị bớt im lặng**:
+| Ô | Bể sau trừ dòng chính (hiện) | Sau khi gỡ | Thiên Phẩm cần 4 dòng |
+|---|---|---|---|
+| Vũ khí | 6 | 5 | đủ |
+| Nhẫn | 5–6 | 4–5 | đủ |
+| **Áo** | 4 (`hpRegen, critResist, ccResist, cursePoisonResist`) | **3** | **THIẾU 1 dòng** |
+| Ngọc bội | 5–6 | 4–5 | đủ |
+| Hộ phù | 5 | 4 | đủ |
+| **Nón** | 4 | **3** | **THIẾU 1 dòng** |
+| **Đai** | 4 | **3** | **THIẾU 1 dòng** |
+Hệ quả nếu **không có dòng thay thế**: đồ Thiên Phẩm mới ở Áo, Nón, Đai chỉ có 3 dòng phụ (yếu hơn đồ cũ), và đồ cũ đủ 4 dòng không thể được chuyển mà giữ nguyên số dòng. Vì vậy **Q11 (dòng thay thế) không thể bỏ**: hoặc thêm dòng thay thế cho các ô này, hoặc chấp nhận giảm số dòng phụ tối đa, hoặc hạ số dòng phụ yêu cầu. Đây là quyết định ảnh hưởng sức mạnh nên chờ chủ game.
+
 ### 11.2 Migration trang bị (bất biến bắt buộc)
 Hiện có dòng phụ `critResist` (ô Áo, Ngọc bội, Hộ phù, Nón, Đai) và `accuracy` (ô Vũ khí, Nhẫn). Bất biến cần giữ:
 1. **Không mất vật phẩm:** số món, `id`, ô, phẩm, cấp, `main`, tên **không đổi** sau migration; số dòng phụ mỗi món không đổi.
@@ -442,7 +537,7 @@ Kiểm bằng tự động: duyệt mọi món trong 3000 mẫu `gearRoll` mỗi
 
 ### 11.3 Giao thức migration an toàn (quyết định 11)
 1. **Phiên bản:** thêm `save.statV` (thiếu = 1). Migration chỉ chạy khi `statV < 2`.
-2. **Backup trước khi ghi:** sao toàn bộ `localStorage` `tdst*` vào khóa `tdst_bak_statV1_<ngày giờ>` (giữ 2 bản gần nhất); nếu ghi backup thất bại **không migrate** và chạy ở chế độ tương thích (chỉ alias khi đọc).
+2. **Backup (Q21):** giữ **3 bản backup gần nhất** (xoay vòng, khóa `tdst_bak_<n>`) **và 1 bản trước migration** (`tdst_bak_premig`, **không bị xoay vòng xóa**). Tổng tối đa 4 bản. **Giới hạn dung lượng đã đo:** save mẫu có 120 trang bị Lv60 = **29.448 ký tự** (≈238 ký tự/món; save rỗng 227 ký tự). Ước lượng save thực tế tối đa 80.000 ký tự thì 4 bản ≈ 320.000 ký tự, còn xa mức 5 triệu ký tự của `localStorage` (Chromium/Safari). Quy tắc an toàn: trước mỗi backup kiểm kích thước; nếu `QuotaExceededError`, xóa bản xoay vòng cũ nhất rồi thử lại; nếu vẫn lỗi **không migrate** (chế độ tương thích, chỉ alias khi đọc) và báo trong `save.statLog`. Bản `premig` được ưu tiên giữ. Backup chỉ chạm khóa `tdst*`, không đụng `tdst_lab_*`.
 3. **Alias khi đọc (`STAT_ALIAS`):** `dmgW→atk`, `dmgM→atk`, `wDmg→atkPct`; áp ở `resumeCP` cho `cp.mods`, `P.mods`, `cp.stacks`, và mọi nơi lặp khóa chỉ số. **Giữ alias đọc vĩnh viễn** (an toàn nếu có save cũ xuất hiện lại).
 4. **Chống NaN:** `recalc` chỉ cộng khi `k in s` và `Number.isFinite(v)`; khóa lạ bị bỏ kèm ghi log (`window.__statLog`); sau `recalc` kiểm toàn `S` hữu hạn, nếu không: rơi về `BASE + trang bị`, ghi `__statErr`.
 5. **Dữ liệu thiếu:** `cp.mods`, `cp.stacks`, `gv`, `subStats` thiếu hoặc kiểu sai → thay giá trị rỗng; không ném lỗi.
@@ -457,7 +552,7 @@ Kiểm bằng tự động: duyệt mọi món trong 3000 mẫu `gearRoll` mỗi
 ### 11.5 Kế hoạch triển khai (nếu được duyệt)
 | Bước | Nội dung | Ảnh hưởng sức mạnh |
 |---|---|---|
-| S0 | `STAT_DEF`, `STAT_ALIAS`, kiểm NaN, backup (chưa đổi hành vi) | không |
+| S0 | `STAT_DEF`, `STAT_ALIAS`, kiểm NaN, backup, **test hồi quy** (Q: được phép chuẩn bị). **Ràng buộc:** không thay đổi hành vi chiến đấu và không ghi vào dữ liệu trang bị thực tế; backup chỉ **đọc** save; migration KHÔNG được chạy cho tới khi duyệt | không |
 | S1 | Nhãn/mô tả (QĐ 5, 7), giao diện mới | không |
 | S2 | Gộp `dmgW/dmgM→atk`, `wDmg→atkPct`; xóa `openBoost`; trần Né 50, kẹp `crit` | **không** (hồi quy 5.4) |
 | S3 | Loại `crRes`/`acc` khỏi pool + migration đồ (11.2) | ⚠ **chờ Q11** |
@@ -483,22 +578,34 @@ Kiểm bằng tự động: duyệt mọi món trong 3000 mẫu `gearRoll` mỗi
 | Q9 | Hồi sinh lực: giữ "/5 giây" hay đổi "/giây"? | Sửa mô tả theo hành vi thực tế (giữ số, ghi "mỗi 5 giây") | **ĐÃ QUYẾT** |
 | Q10 | Hiện "Vận Số/May mắn" trong bảng chính? | Tên "May mắn" nằm trong danh sách giữ tên | **ĐÃ QUYẾT** (hiện; vị trí do UI) |
 
-### 12.2 Quyết định còn thiếu (mới, cần chủ game)
+### 12.2 Quyết định còn thiếu (nguyên văn bản gửi lần trước, thêm cột "Quyết định của chủ game")
+
+| # | Câu hỏi | Đề xuất của tao | Ghi chú | Quyết định của chủ game |
+|---|---|---|---|---|
+| Q11 | **Dòng thay thế khi migration** `critResist`/`accuracy` của đồ cũ (bảng REPL 11.2): chấp nhận dòng sống thay cho dòng chết (tăng sức mạnh nhẹ), hay phải **không tăng sức mạnh** (ví dụ chuyển thành dòng đã khóa không tác dụng, hoặc quy đổi sang chỉ số có giá trị tương đương đã định)? | Chấp nhận bảng REPL (chỉ số nền, giá trị nhỏ) | Ảnh hưởng sức mạnh: ⚠ | **CHƯA QUYẾT** (xem phát hiện mới ở 11.2.0) |
+| Q12 | Công kích % (`atkPct`) và Công kích phẳng (`atk`): **giữ cộng chung** (số y hệt, an toàn) hay chuyển sang **nhân** để "phẳng" và "%" khác nhau thật? | Giữ cộng chung ở giai đoạn này | Chuyển sang nhân là đổi sức mạnh ⚠ | **ĐÃ QUYẾT:** giữ công thức hiện tại; tách dữ liệu phẳng/%; chưa chuyển sang nhân |
+| Q13 | Ánh xạ 4 vai trò Combat Lab với phái nào (nhất là **Buff**)? | Tank=Thiên Cương, DPS cận=Trảm Yêu Ty, Dame xa=Mao Sơn, Buff=Cửu U hoặc Phá Sát (chủ game chọn) | Combat Lab cần sớm chốt | **ĐÃ QUYẾT:** Mao Sơn (Dame xa), Trảm Yêu Ty (DPS cận), Thiên Cương (Tank cận), Cửu U Tông (Buff xa) |
+| Q14 | **Trấn Tà**: mỗi thuộc tính (Tru Tà, Trảm Quỷ, Trấn Hồn, Diệt Yêu, Phá Thi, Phá Tà) tác dụng lên **họ quái** nào? Cần danh mục họ quái (quỷ, hồn, yêu, thi, tà...) gắn vào từng loại quái trong `ET` | chờ chủ game | Chưa làm | **ĐÃ QUYẾT hướng:** 5 `enemyFamily` (Quỷ tộc, Linh thể, Yêu tộc, Thi quái, Tà vật) tách khỏi `enemyRank`; 6 thuộc tính Trấn Tà Alpha. Còn cần duyệt bảng phân họ (4.3.1) |
+| Q15 | Trấn Tà nằm ở **ô trang bị nào** (ô riêng? một dòng đặc biệt cố định? giới hạn số dòng)? Nguồn lấy từ đâu (rơi, rèn, bộ)? | chờ chủ game | Chưa làm | **ĐÃ QUYẾT một phần:** dòng riêng; chỉ Vũ khí và Hộ phù; tối đa 1 dòng/món. **Chưa chốt** tỉ lệ xuất hiện và phẩm chất yêu cầu |
+| Q16 | Trấn Tà tính vào **lực chiến** thế nào, và có nằm trong 26 chỉ số hay là hệ riêng? | hệ riêng, tính lực chiến sau | Chưa làm | **ĐÃ QUYẾT:** chưa tính Trấn Tà vào lực chiến chung |
+| Q17 | **Dị năng** (4.2): tiếp tục chỉ có từ thẻ, hay cho lên trang bị/bí tịch? Có tính lực chiến không (hiện `lifeKill×50`)? | giữ nguồn thẻ; không tính lực chiến | Chưa tự loại bỏ | **ĐÃ QUYẾT:** giữ 4 dị năng trong trận; không vào pool trang bị thường; không tính lực chiến hồ sơ; có thể dùng cho vũ khí Boss sau |
+| Q18 | Tên hai chỉ số tốc đánh: "Tốc đánh" / "Tốc đánh thường" có đủ rõ cho người chơi (khi `aspd` còn rò sang skill) hay thêm chú thích? | thêm chú thích trong thẻ chi tiết | Chờ Alpha tách | **ĐÃ QUYẾT:** giữ tên Tốc đánh thường (`bSpd`) / Tốc đánh (`aspd`); tooltip mô tả đúng; chưa gộp |
+| Q19 | "Pool trang bị **Lv90**": áp từ khi mở Lv90 hay áp ngay bây giờ cho mọi đồ rơi? | áp ngay (đồ mới không còn dòng chết) | Cần xác nhận thời điểm | **ĐÃ QUYẾT:** ngừng tạo Chính Xác, Kháng Bạo Kích ở mọi cấp. Còn **Q11** để giải quyết bể dòng phụ cạn |
+| Q20 | Thang lực chiến mới: neo lực chiến Lv1 gốc ≈ 570 (như cũ) hay đổi thang? | giữ neo 570 | Tùy kết quả Lab | **ĐÃ QUYẾT:** neo theo Lv1 không trang bị; hệ số vẫn baseline |
+| Q21 | Backup save: giữ bao nhiêu bản, có nút xuất/nhập cho người chơi? | 2 bản tự động, không nút | | **ĐÃ QUYẾT:** 3 bản gần nhất + 1 bản trước migration; đã đo dung lượng (11.3) |
+| Q22 | Các giá trị tham số baseline lực chiến (0,5; 0,25; 1,5; 0,15; 0,2...) do tao đặt, cần **chủ game cho phép chỉnh sau Lab** | đồng ý | | **ĐÃ QUYẾT:** developer chỉnh tham số trong Combat Lab, tách khỏi save chính |
+
+### 12.3 Quyết định MỚI còn thiếu (phát sinh từ Q14–Q19)
 
 | # | Câu hỏi | Đề xuất của tao | Ghi chú |
 |---|---|---|---|
-| Q11 | **Dòng thay thế khi migration** `critResist`/`accuracy` của đồ cũ (bảng REPL 11.2): chấp nhận dòng sống thay cho dòng chết (tăng sức mạnh nhẹ), hay phải **không tăng sức mạnh** (ví dụ chuyển thành dòng đã khóa không tác dụng, hoặc quy đổi sang chỉ số có giá trị tương đương đã định)? | Chấp nhận bảng REPL (chỉ số nền, giá trị nhỏ) | Ảnh hưởng sức mạnh: ⚠ |
-| Q12 | Công kích % (`atkPct`) và Công kích phẳng (`atk`): **giữ cộng chung** (số y hệt, an toàn) hay chuyển sang **nhân** để "phẳng" và "%" khác nhau thật? | Giữ cộng chung ở giai đoạn này | Chuyển sang nhân là đổi sức mạnh ⚠ |
-| Q13 | Ánh xạ 4 vai trò Combat Lab với phái nào (nhất là **Buff**)? | Tank=Thiên Cương, DPS cận=Trảm Yêu Ty, Dame xa=Mao Sơn, Buff=Cửu U hoặc Phá Sát (chủ game chọn) | Combat Lab cần sớm chốt |
-| Q14 | **Trấn Tà**: mỗi thuộc tính (Tru Tà, Trảm Quỷ, Trấn Hồn, Diệt Yêu, Phá Thi, Phá Tà) tác dụng lên **họ quái** nào? Cần danh mục họ quái (quỷ, hồn, yêu, thi, tà...) gắn vào từng loại quái trong `ET` | chờ chủ game | Chưa làm |
-| Q15 | Trấn Tà nằm ở **ô trang bị nào** (ô riêng? một dòng đặc biệt cố định? giới hạn số dòng)? Nguồn lấy từ đâu (rơi, rèn, bộ)? | chờ chủ game | Chưa làm |
-| Q16 | Trấn Tà tính vào **lực chiến** thế nào, và có nằm trong 26 chỉ số hay là hệ riêng? | hệ riêng, tính lực chiến sau | Chưa làm |
-| Q17 | **Dị năng** (4.2): tiếp tục chỉ có từ thẻ, hay cho lên trang bị/bí tịch? Có tính lực chiến không (hiện `lifeKill×50`)? | giữ nguồn thẻ; không tính lực chiến | Chưa tự loại bỏ |
-| Q18 | Tên hai chỉ số tốc đánh: "Tốc đánh" / "Tốc đánh thường" có đủ rõ cho người chơi (khi `aspd` còn rò sang skill) hay thêm chú thích? | thêm chú thích trong thẻ chi tiết | Chờ Alpha tách |
-| Q19 | "Pool trang bị **Lv90**": áp từ khi mở Lv90 hay áp ngay bây giờ cho mọi đồ rơi? | áp ngay (đồ mới không còn dòng chết) | Cần xác nhận thời điểm |
-| Q20 | Thang lực chiến mới: neo lực chiến Lv1 gốc ≈ 570 (như cũ) hay đổi thang? | giữ neo 570 | Tùy kết quả Lab |
-| Q21 | Backup save: giữ bao nhiêu bản, có nút xuất/nhập cho người chơi? | 2 bản tự động, không nút | |
-| Q22 | Các giá trị tham số baseline lực chiến (0,5; 0,25; 1,5; 0,15; 0,2...) do tao đặt, cần **chủ game cho phép chỉnh sau Lab** | đồng ý | |
+| Q23 | **Cách Trấn Tà tác động lên sát thương:** các thuộc tính tấn công (Tru Tà, Trảm Quỷ, Trấn Hồn, Diệt Yêu) **cộng chung** trong một hệ số riêng `1 + Σ/100` rồi nhân với sát thương, hay nhân riêng từng cái? Vị trí trong `hit()`: sau Giáp hay trước? Nếu cùng lúc có Tru Tà và Trảm Quỷ trên Quỷ tộc thì cộng hay chỉ lấy cao nhất? (Vũ khí chỉ có 1 dòng nên một thanh chỉ có một thuộc tính; nhưng có thể Hộ phù + Vũ khí cho Hộ Đạo + tấn công) | Một hệ số riêng, cộng trong cùng họ, đặt sau bước Giáp | Chưa làm |
+| Q24 | **Bảng phân họ quái (4.3.1)** có đúng không? Đặc biệt các dòng ❓ (Địa Ngục Khuyển, Ma khuyển, Ma Khuyển Vương, Nghiệt Hỏa Quỷ, Thủ Lĩnh Tân Nương, Quỷ Bùn). Quái nhiều họ (ví dụ vừa Quỷ vừa Thi) có cho phép không? | Mỗi quái một họ | Chưa làm |
+| Q25 | **Hộ Đạo**: giảm sát thương nhận từ **tất cả quái** hay chỉ quái có họ? Có áp lên bẫy hiểm địa Âm Giới, hiệu ứng nền không? Cộng dồn với Phòng thủ thế nào (giáp trước hay sau)? Có trần? | Chỉ đòn quái/đạn quái (có `family`), không bẫy; áp sau Phòng thủ; trần cần định | Chưa làm |
+| Q26 | **Nhiếp Hồn**: tăng bao nhiêu % Linh Hồn nhận (`soulDrop`, thưởng thông quan)? Có làm tròn lên? Có trần? Áp cho cả Linh Hồn từ thưởng cố định hay chỉ rơi từ quái? | chờ chủ game | Chưa làm |
+| Q27 | **Tỉ lệ xuất hiện và phẩm chất yêu cầu** của dòng Trấn Tà (đã nói chưa chốt): nhắc lại để lên lịch quyết; khoảng giá trị, có tẩy luyện/rèn không, có giới hạn "mỗi nhân vật chỉ mang một Trấn Tà tấn công"? | chờ chủ game | Chưa làm |
+| Q28 | **Đồ cũ** (Vũ khí, Hộ phù đã có): giữ nguyên không Trấn Tà; có cần cách nhận Trấn Tà cho đồ cũ không (nâng cấp/khắc)? | giữ nguyên, chưa có đường nhận | Chưa làm |
+| Q29 | **Combat Lab**: có cho kịch bản vai trò Buff đo cả "sức mạnh nhóm" (buff cho đồng đội) hay chỉ tự thân (Cửu U Tông đang hoàn thiện, hồn ma triệu hồi)? | chỉ tự thân giai đoạn đầu | Cửu U đang hoàn thiện |
 
 ## 13. Không làm trong phạm vi này
 Không sửa source; không đổi hệ số kỹ năng, `pw`, `hit`, `hurtPlayer`, đường cong giáp; không đổi VFX/asset/kit; không đổi XP, rơi đồ, cường hóa; không triển khai Trấn Tà; không tách tốc đánh/hồi chiêu (chờ Alpha); không đặt trần mới ảnh hưởng sức mạnh.
