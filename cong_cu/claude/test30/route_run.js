@@ -9,7 +9,7 @@ const path=require('path');const ROOT=path.resolve(__dirname,'../../../game');co
  for(let i=0;i<2400;i++){
   await pg.evaluate(()=>{__step(1000/60);const P=TDST.P,G=TDST.G;if(P)P.hp=1e9;if(G&&G.state==='play'&&G.enemies&&(G.waveChest||G.wavePortals||G.chest)){}});
   if(i%300===0){
-   const s=await pg.evaluate(()=>{const G=TDST.G;if(!G)return null;for(const e of G.enemies.slice())if(!e.dead&&!e.boss&&Math.random()<.9)try{TDST.kill(e)}catch(x){};return {st:G.state,wave:G.wave,sw:G.sw,t:+G.t.toFixed(1),n:G.enemies.length,ch:!!G.waveChest,po:(G.wavePortals||[]).length,brk:!document.querySelector('#brk').hidden}});
+   const s=await pg.evaluate(()=>{const G=TDST.G;if(!G)return null;for(const e of G.enemies.slice())if(!e.dead&&!e.boss&&Math.random()<.9)try{TDST.kill(e)}catch(x){};return {st:G.state,wave:G.wave,sw:G.sw,t:+G.t.toFixed(1),n:G.enemies.length,ty:G.enemies.reduce((o,e)=>(o[e.type]=(o[e.type]||0)+1,o),{}),ch:!!G.waveChest,po:(G.wavePortals||[]).length,brk:!document.querySelector('#brk').hidden}});
    log.push(i+' '+JSON.stringify(s));
    if(s&&s.brk){await pg.evaluate(()=>{const G=TDST.G;G.picks=0;const c=document.querySelector('#contBtn');if(c){c.disabled=false;c.click()}})}
    if(s&&s.ch){await pg.screenshot({path:`${OUT}/rr_chest_${W}.png`})}

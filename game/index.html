@@ -4863,7 +4863,7 @@ function monPending(t){const m=ESPR[t];if(!m)return false;const h=CH[m[0]];if(!h
 function monsForFloor(f){const F=amFloor(f);return F?[...new Set([...F.pool,'elite',...F.eliteT,...F.guards])]:[]}
 function monsForRoute(mapId){
  const pools=ROUTE_MOBS[mapId||curMap()]||WAVE_TYPES;
- return [...new Set([...pools.flat(),'boss','elite','tac','tacdao','tacxa','tacvuong','soi','langvuong'])];
+ return [...new Set([...pools.flat().map(rmFix).filter(Boolean),'boss','elite','tac','tacdao','tacxa','tacvuong','soi','langvuong'])];
 }
 let HERO=CH.hero_nam;
 const useHero=(gender,weapon)=>{const ok_=outfitKey(),ho=ok_&&CH['hero_'+gender+'_'+ok_],qy=(weapon==='quyen'||(()=>{try{return !!(G&&G.training&&TR.wpn==='none')}catch(e){return false}})())&&CH['hero_'+gender+'_qy'],h=(chEnsure(CH['hero_'+gender]),chEnsure(qy),chEnsure(ho),qy&&qy.ok?qy:ho&&ho.ok?ho:CH['hero_'+gender]);if((weapon==='kiem'||weapon==='thuong'||weapon==='quyen'||weapon==='dao'||weapon==='quat'||weapon==='truong'||weapon==='cung'||weapon==='liem'||weapon==='cotliem')&&h&&h.ok){HERO=h;if(!h._pf){h._pf=1;setTimeout(()=>{try{if(!window.__LOADING){h.dark;h.flash}}catch(e){}},400)}return true}/* 24/11: Đao dùng nhân vật pixel master + lớp đao (trước đó rơi về nhân vật vector cũ, lệch phong cách) */return false};
@@ -6441,27 +6441,75 @@ function amFloor(n){
 const WAVE_DUR=[22,26,30,32,35,38,40,42,45];
 const WAVE_TYPES=[['tieu','tieu','tieu','tieu','can'],['tieu','tieu','hoa','toc'],['tieu','hoa','can'],['tieu','hoa','can','xa'],['tieu','hoa','can','xa','toc'],['tieu','hoa','can','xa','toc'],['tieu','hoa','can','xa','toc','toc'],['tieu','hoa','can','can','xa','toc'],['tieu','hoa','can','xa','xa','toc'],['tieu','hoa','can','xa','toc']];
 /* Lịch Luyện: mỗi hàng là nhóm có trọng số của một ải. Đàn và phục kích dùng nhóm ải đầu. */
+/* 06/12 PHÂN BỐ QUÁI LỊCH LUYỆN (chủ game): mỗi map 5 hàng theo ải; hàng càng lặp khóa thì trọng số càng cao. Khóa CHƯA có sprite/ET (quái mới chờ chủ game tạo) vẫn khai báo ở đây: `rmFix` thay bằng ROUTE_SUB hoặc bỏ nếu chưa có, nên vào game không lỗi. Khi thêm quái mới chỉ cần đăng ký ET + ESPR cùng khóa, bảng tự dùng.
+   Khóa mới dự kiến: tuyetmothi (Tuyết Mộ Thi), bangtiquychu (Băng Ti Quỷ Chu), danglung (Đăng Lung Oán Linh), thachtuong (Thạch Tượng Hộ Miếu), tacno (Sơn Tặc Nỏ Thi), phongky (Phong Kỳ Quỷ), sadu (Huyết Sa Du Kỵ), sadon (Sa Cốt Độn Quỷ), chuthiet (Chú Thiết Thi), lohoa (Lô Hỏa Đồng Tử), chailuoi (Thủy Thi Chài Lưới), quydo (Quỷ Đò Mù), trinhsat (Hắc Linh Trinh Sát), cotduc (Cốt Dực Sơn Quỷ).
+   Tuần Sơn Tiểu Yêu (tuanson) dành cho Sơn Đà Lĩnh, KHÔNG đưa vào các map này. Giai đoạn 1 = 8 map; map 4-8 chưa có MAPS nên chưa vào ROUTE_MAPS (chỉ khai báo quái). */
+const ROUTE_SUB={tuyetmothi:'tieu'};/* quái thay tạm khi khóa chưa có ET; khóa không có ở đây thì bị bỏ */
+const rmFix=t=>ET[t]?t:(ROUTE_SUB[t]&&ET[ROUTE_SUB[t]]?ROUTE_SUB[t]:null);
 const ROUTE_MOBS={
+ /* 1 · Lv1-10 · Hoang Thôn Nghĩa Địa: Vong Hồn, Tiểu Cương Thi, Trát Chỉ, Ma Trơi; Đăng Lung từ ải 3 trọng số thấp; Âm Binh Thương + Địa Ngục Khuyển ở cuối tuyến */
  amdia:[
   ['tieu','tieu','tieu','cuongthi','cuongthi','giaynhan'],
   ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa'],
-  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can'],
-  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can','toc'],
-  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can','toc']
+  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can','danglung'],
+  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can','toc','danglung'],
+  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can','toc','danglung']
  ],
+ /* 2 · Lv8-20 · Cổ Miếu Hoang: Thạch Tượng lẻ ở ải 4-5 */
  mieu:[
   ['tieu','tieu','tieu','giaynhan','giaynhan','cuongthi2'],
   ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa'],
   ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa','xa','can'],
-  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa','xa','can','dieutu'],
-  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa','xa','can','dieutu']
+  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa','xa','can','dieutu','thachtuong'],
+  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa','xa','can','dieutu','thachtuong']
  ],
+ /* 3 · Lv18-32 · Tuyết Sơn Cổ Đạo: Tuyết Mộ Thi đông nhất (tạm dùng Vong Hồn thay đến khi có sprite), Băng Ti Quỷ Chu lẻ từ ải 3, Hàn Băng Oán Tù thưa ở ải 4-5 */
  tuyetson:[
-  ['tieu','tieu','giaynhan','giaynhan','xa'],
-  ['tieu','tieu','giaynhan','giaynhan','xa','xa'],
-  ['tieu','giaynhan','giaynhan','xa','xa','toc'],
-  ['tieu','giaynhan','giaynhan','xa','xa','toc','hanquy'],
-  ['tieu','giaynhan','giaynhan','xa','xa','toc','hanquy']
+  ['tuyetmothi','tuyetmothi','tuyetmothi','tuyetmothi','tieu','tieu','giaynhan'],
+  ['tuyetmothi','tuyetmothi','tuyetmothi','tuyetmothi','giaynhan','giaynhan','xa'],
+  ['tuyetmothi','tuyetmothi','tuyetmothi','tuyetmothi','xa','xa','toc','bangtiquychu'],
+  ['tuyetmothi','tuyetmothi','tuyetmothi','tuyetmothi','xa','xa','toc','toc','bangtiquychu','hanquy'],
+  ['tuyetmothi','tuyetmothi','tuyetmothi','tuyetmothi','xa','xa','toc','toc','bangtiquychu','hanquy']
+ ],
+ /* 4 · Lv28-44 · Hắc Phong Sơn Trại (chưa có map) */
+ hacphong:[
+  ['tacdao','tacdao','tacdao','huyenlang'],
+  ['tacdao','tacdao','can','huyenlang','tacno'],
+  ['tacdao','tacdao','can','huyenlang','tacno','phongky'],
+  ['tacdao','tacdao','can','can','huyenlang','tacno','phongky'],
+  ['tacdao','tacdao','can','can','huyenlang','tacno','phongky']
+ ],
+ /* 5 · Lv40-56 · Huyết Sa Quan Đạo (chưa có map) */
+ huyetsa:[
+  ['can','can','xa','sadu'],
+  ['can','xa','xa','huyetthi','sadu'],
+  ['can','xa','huyetthi','sadu','sadon'],
+  ['can','xa','huyetthi','huyetthi','sadu','sadon'],
+  ['can','xa','huyetthi','huyetthi','sadu','sadon']
+ ],
+ /* 6 · Lv52-68 · Tàn Lô Thiết Phường (chưa có map) */
+ tanlo:[
+  ['hoaquy','hoaquy','nguctot','chuthiet'],
+  ['hoaquy','nguctot','mangiap','chuthiet','lohoa'],
+  ['hoaquy','nguctot','mangiap','chuthiet','lohoa'],
+  ['hoaquy','hoaquy','nguctot','mangiap','chuthiet','lohoa'],
+  ['hoaquy','hoaquy','nguctot','mangiap','chuthiet','lohoa']
+ ],
+ /* 7 · Lv64-80 · Hàn Khê Cổ Độ (chưa có map) */
+ hankhe:[
+  ['thuyquy','thuyquy','tieu','chailuoi'],
+  ['thuyquy','quybun','tieu','chailuoi'],
+  ['thuyquy','quybun','tieu','chailuoi','quydo'],
+  ['thuyquy','quybun','quybun','chailuoi','quydo'],
+  ['thuyquy','quybun','quybun','chailuoi','quydo']
+ ],
+ /* 8 · Lv76-90 · Hắc Vũ Cổ Uyển (chưa có map); Hắc Vũ Điểu Yêu là quái thường */
+ hacvu:[
+  ['dieuyeu','dieuyeu','daxoa','trinhsat'],
+  ['dieuyeu','daxoa','cottinh','trinhsat'],
+  ['dieuyeu','daxoa','cottinh','trinhsat','cotduc'],
+  ['dieuyeu','daxoa','daxoa','cottinh','trinhsat','cotduc'],
+  ['dieuyeu','daxoa','daxoa','cottinh','trinhsat','cotduc']
  ]
 };
 const ELITES=[0,0,0,0,1,1,2,2,3,0];
@@ -6620,7 +6668,7 @@ function startWave(sw){
  G.state='play';tutRender();tutPractice();hudSkills();document.body.classList.add('playing');if(!G.qs.length)initQuests();else renderQuests();evWave(n);
 }
 function routePool(map,sw,n){
- return ROUTE_MOBS[map]?.[sw-1]||WAVE_TYPES[Math.max(0,Math.min(WAVE_TYPES.length-1,n-1))];
+ {const r=ROUTE_MOBS[map]?.[sw-1];if(r){const f=r.map(rmFix).filter(Boolean);if(f.length)return f}return WAVE_TYPES[Math.max(0,Math.min(WAVE_TYPES.length-1,n-1))]}
 }
 function director(dt){
  if(G.training)return;
