@@ -1,15 +1,65 @@
 # RANDOM_HORROR_EVENTS.md · Dị Sự ngẫu nhiên (Prompt 14)
 
-Trạng thái: **KIỂM TOÁN + THIẾT KẾ. CHƯA SỬA SOURCE. Chờ chủ game duyệt.**
-Kiểm toán trên commit `14cafc5` (nhánh `claude/youthful-fermat-6hovsq`), file `game/index.html` (2,2 MB, một file).
-Tài liệu này kế thừa và cập nhật `DI_SU_DESIGN.md` (bản thiết kế trước, commit `f93ecc8`). Khi hai file lệch nhau, **file này là bản mới hơn**.
-Mọi số trong tài liệu là **TẠM**, gom về một bảng `DISU_CFG`, chưa cân bằng (luật chủ game: không tự chỉnh số cân bằng).
+Trạng thái: **GIAI ĐOẠN B ĐÃ LÀM (06/12): Event Engine chạy, Kỳ Ngộ cũ đã gỡ. 5 Dị Sự CHƯA có cơ chế (chờ duyệt mục 13 trước prototype Huyết Quan).**
+Kiểm toán ban đầu trên commit `14cafc5`; Giai đoạn B trên nhánh `claude/youthful-fermat-6hovsq`, file `game/index.html`.
+Tài liệu này kế thừa `DI_SU_DESIGN.md` (bản thiết kế trước, commit `f93ecc8`). Khi hai file lệch nhau, **file này là bản mới hơn**.
+Mọi số trong tài liệu là **TẠM**, gom về `DISU_CFG`, chưa cân bằng.
 
-> **Giả định cần chủ game xác nhận:** tin nhắn Prompt 14 tao nhận được chỉ có phần cuối (Giai đoạn F và mục 9). Phần đầu (tên 5 Dị Sự, định nghĩa "P0", các giai đoạn A–E) không có trong phiên. Tao dùng **5 Dị Sự đã đề xuất trong `DI_SU_DESIGN.md`** (Quỷ Tân Nương, Huyết Quan, Âm Binh Mượn Đường, Quỷ Đả Tường, Quỷ Thị) và hiểu **"P0" là các việc ưu tiên số 0 đang chờ triển khai** (chủ yếu chuẩn hóa chỉ số theo `CHARACTER_STATS_DESIGN.md` v3). Nếu Prompt 14 gốc ghi khác, gửi lại phần đầu để tao sửa.
+> Chủ game đã duyệt (06/12): 5 Dị Sự (Quỷ Tân Nương, Huyết Quan, Âm Binh Mượn Đường, Quỷ Đả Tường, Quỷ Thị); tỉ lệ 28% làm baseline; Dị Sự **thay hoàn toàn** Kỳ Ngộ cũ, không chạy song song; giai đoạn đầu không tạo asset mới; không đụng công thức chiến đấu, chỉ số, trang bị, kỹ năng (nhánh P0).
 
 ---
 
-## 1. Hiện trạng source
+## 0. Giai đoạn B (06/12): đã làm
+
+### 0.1 Tỉ lệ 28% tính trên cái gì
+**28% tính trên MỖI CƠ HỘI XUẤT HIỆN**, không phải mỗi lượt hay mỗi ải.
+- Một **cơ hội** = mỗi lần đồng hồ `G.evT` về 0. Lần đầu 40 giây sau khi vào trận (`DISU_CFG.first`), sau đó cứ 70–110 giây một lần (`DISU_CFG.gap`). Đồng hồ **chỉ chạy khi không có sự kiện nào đang hoạt động**, không ở ải trùm (`G.wave>=10`), không ở Âm Giới/Bí Cảnh, không trong đấu trường Sào Huyệt, không lúc đang dọn ải.
+- Mỗi cơ hội tung **một** lần (`DISU_CFG.roll`): **28% Dị Sự · 20% Thương Nhân · 18% Kẻ Cướp** (từ đợt 2) **· 34% không có gì**.
+- Nhánh Dị Sự lọc theo điều kiện từng Dị Sự (map, ải, cấp, đã gặp bao nhiêu lần) và giới hạn **tối đa 1 Dị Sự mỗi ải, 3 Dị Sự mỗi lượt Lịch Luyện**. Không có mục nào đủ điều kiện thì cơ hội đó **trôi qua**, không đổi sang loại khác.
+- Ước lượng: một ải ~3–5 phút ⇒ 2–3 cơ hội ⇒ khoảng 48–63% ải có ít nhất một Dị Sự (1 − 0,72² đến 1 − 0,72³) (trước giới hạn 1/ải, 3/lượt).
+- **Hiện tại chưa có Dị Sự nào được bật** (`impl:0`), nên 28% này tạm thời là "không có gì" (xem quyết định H1).
+- Đo bằng test (2000 cơ hội, đợt 3): Thương Nhân 19–21%, Kẻ Cướp 17–18%, Dị Sự 0%, không gì phần còn lại.
+
+### 0.2 Kiểm toán hệ Kỳ Ngộ cũ (đầy đủ)
+| Hạng mục | Nội dung cũ | Ghi chú |
+|---|---|---|
+| NPC (`NPCS`) | 13 mục: 9 NPC thử thách (Kiếm Tiên Thanh Vân, Tảo Địa Tăng, Cáp Mô Lão Quái, Lãng Khách Nón Lá, Lão Ăn Mày, và 4 NPC Tuyết Sơn: Ưng Khách, Bà Lão Nấu Trà, Thợ Rèn Phương Bắc, Thợ Săn Hươu Tuyết), Thổ Địa (ải trùm), Thương Nhân, 2 kẻ cướp (Quỷ Sai Gác Đường, Ma Khuyển Sứ) | 4 NPC Tuyết Sơn chưa bao giờ xuất hiện (code so `'tuyet'`) |
+| Ảnh NPC (`NPCIMG`) | `assets/npc/<k>_m.png`, `_p.png` cho 13 NPC + `dansu` | Thư mục đã xóa 06/12 ⇒ mọi NPC vẽ hình dự phòng, 26 lượt 404 |
+| Thử thách (`EVC`) | `slay` (hạ 25+6×ải trong 25 s), `nohit` (không trúng đòn 15 s), `bounty` (hạ Tinh Anh truy nã 40 s) | Thưởng tiền trận, 1 bình thuốc, 25% trang bị |
+| Thổ Địa | Ải trùm: hạ trùm mà máu không dưới 30% ⇒ 100+40×màn tiền + 1 trang bị chắc chắn | |
+| Xuất hiện (`evTick`) | Mỗi 70–110 s: 20% Thương Nhân, 18% Kẻ Cướp, **62% thử thách NPC** | Luôn có sự kiện mỗi cơ hội |
+| Giao diện | Hộp `#kyngo` 2 nút cố định `#evNo/#evYes` + `evLabels`; dòng tiến độ trong `#quests` | `#quests` bị ẩn từ 30/11 ⇒ tiến độ vô hình |
+| Thông báo | "Kỳ ngộ", "Kỳ ngộ thành công/thất bại", "Có người đang chờ ngươi (theo mũi tên vàng)", "Hữu duyên gặp lại" | |
+| Nhận thưởng | `evWin`: tiền trận, bình thuốc, `makeItem`, `gainBook` | |
+| Lưu dữ liệu | Không lưu gì: `G.ev` không vào checkpoint, không có khóa `save` riêng | Không cần migrate save |
+
+### 0.3 Giữ lại · Chuyển đổi · Loại bỏ
+| Tính năng | Quyết định | Hiện ở đâu |
+|---|---|---|
+| Thương Nhân Thần Bí (bán 5 món giảm giá) | **Chuyển** sang Engine (`EV_DEFS.shop`), hành vi giữ nguyên | `openShop/renderShop/buyShop/closeShop` giữ nguyên |
+| Kẻ Cướp (3 trường hợp: móc túi / truy sát / Sào Huyệt) | **Chuyển** sang Engine (`EV_DEFS.rob`): tiếp cận, hộp thoại chung, truy sát dùng dải trạng thái | `openRob/robChoice` viết lại trên `evDialog` |
+| Đấu trường Sào Huyệt (Quỷ Môn Trại, Ma Khuyển Huyệt) | **Giữ** nguyên | `enterArena/exitArena/openTacLoot` |
+| Cơ chế "hạ mục tiêu trong thời gian" (bounty) | **Chuyển** thành phần chung của Engine (`e.target`, `e.T`, hook `kill`), kẻ cướp đang dùng | Đánh dấu ▼ đỏ trên đầu mục tiêu giữ |
+| Hộp `#kyngo` | **Chuyển** thành hộp chung `evDialog` (nút động, thẻ lựa chọn `#evOpts`) | Thẻ `.rcard` của kẻ cướp giữ |
+| `evSpot`, mũi tên chỉ hướng, vẽ NPC trên map | **Chuyển** vào Engine, màu theo loại (Dị Sự đỏ thẫm, ký hiệu 異) | |
+| Phát thưởng | **Chuyển** thành `evGrant` (thêm Linh Hồn, phẩm tối thiểu) | |
+| Tiến độ sự kiện | **Mới**: dải `#diBar` (tên, mục tiêu, tiến độ, thời gian, điều kiện thắng/thua) | Không dùng `#quests` |
+| 9 NPC thử thách (kể cả 4 NPC Tuyết Sơn) | **Loại bỏ** | Không khôi phục |
+| Thổ Địa thử thách ải trùm | **Loại bỏ** (xem H2) | |
+| 3 thử thách `slay/nohit/bounty` (`EVC`) | **Loại bỏ** | `slay` sống lại dưới dạng cơ chế thử nội bộ `__test` (không bao giờ tự xuất hiện) |
+| `openEv/closeEv/evLabels/paintEvPortrait/paintNpcPic/NPCIMG/NPCS`, nút `#evNo/#evYes`, dòng tiến độ trong `renderQuests`, CSS `.kyp.rob` | **Loại bỏ** | Bản sao lưu: `nguon/backup_ky_ngo_0612/ky_ngo_cu.js` |
+| Tham chiếu ảnh `assets/npc/*` (26 file đã mất) | **Loại bỏ** | Chân dung vẽ hình dự phòng `evPortrait` |
+| Ảnh `assets/npc/dansu_p.png` ở màn Tạp Hóa | **Giữ** (ngoài Kỳ Ngộ, cửa hàng) | Vẫn 404, chưa sửa |
+| Nhiệm vụ trận (`QDEF`, `qHook`, Hạ yêu binh...), rương + cổng mỗi ải, rẽ nhánh Lịch Luyện, Tạp Hóa | **Giữ** nguyên, không đụng | |
+
+### 0.4 Mã mới (khối `06/12 EVENT ENGINE · DỊ SỰ` trong `game/index.html`)
+- `DISU_CFG` (mọi số), `EV_NPC` (3 NPC còn lại), `DISU_DEFS` (5 Dị Sự, dữ liệu + `impl:0`; `__test` chỉ để kiểm), `DISU_MECH` (cơ chế; hiện chỉ có `slay` thử), `EV_DEFS` (`shop`, `rob`, `disu`).
+- Vòng đời: `evTick` → `evRoll` → `evStart`/`diStart` (điềm báo, mũi tên) → tới gần 70 px `evOpen` → `evDialog` → `evBegin` (pha chơi) → `evWin`/`evFail` (2–2,5 s) → `evClose`. Sang đợt mới `evWave` hủy sự kiện đang chạy. Hook: `evKill` (trong `kill()`), `evHurt(d)` (trong `hurtPlayer`).
+- Lưu: `G.diRun={n,w,seen}` vào checkpoint (`cp.di`) để tải lại không gặp lại vượt giới hạn; `save.disu.seen` đếm Dị Sự đã gặp (không ghi Dị Sự thử).
+- **Sửa thêm một lỗi chặn ngoài phạm vi:** hàm chuyển cảnh `fade()` bị mất khi gộp gói `game_sync_ready` (commit `aecd625`) nên lối Sào Huyệt của kẻ cướp, và cả `amEnterFloor` của Âm Giới/Bí Cảnh, gọi hàm không tồn tại. Đã khôi phục đúng 1 dòng cũ.
+- Test: `cong_cu/claude/test30/disu_engine.js <ra> [WxH]` (18 bước: tỉ lệ, vòng đời Dị Sự thắng/thua/bỏ qua, Thương Nhân, 3 trường hợp Kẻ Cướp, sang đợt, checkpoint, vào Sào Huyệt).
+
+## 1. Hiện trạng source (kiểm toán ban đầu)
 
 ### 1.1 Hệ thống sự kiện trong trận (đã đọc code)
 
@@ -127,7 +177,7 @@ Chung: chỉ ở **Lịch Luyện** (`G.route`, map `amdia`, `mieu`, `tuyetson`)
   1. **Mở quan:** tung kết quả theo bậc cược hiện tại.
   2. **Hiến máu:** mất 20% Máu hiện tại (không xuống dưới 30% Máu tối đa) để nâng bậc cược +1 (tối đa 3), rồi quay lại hộp lựa chọn.
   3. **Bỏ đi:** quan tài chìm xuống, không có gì.
-- **Bảng kết quả (trọng số theo bậc 0/1/2/3):** Quan rỗng 35/25/18/12 · Hồn quan (Quỷ Liềm Ác Đồ + 4 Vong Hồn) 30/28/25/22 · Thi biến (Huyết Thi Tinh Anh ×1,6 + độc 3 s) 20/22/25/28 · Châu báu 15/25/32/38.
+- **Bảng kết quả (trọng số theo bậc 0/1/2/3):** Quan rỗng 35/25/18/12 · Hồn quan (Quỷ Liềm Ác Đồ + 4 Vong Hồn) 30/28/25/22 · Thi biến (Huyết Trì Ác Quỷ Tinh Anh ×1,6 + độc 3 s) 20/22/25/28 · Châu báu 15/25/32/38.
 - **Chống tải lại để quay lại kết quả:** hạt giống `hash(seed lượt, ải, số lần gặp)`, lưu trong `cp.di`.
 - **Kết thúc:** nhận kết quả + hạ hết quái sinh ra / Bỏ đi / hết 90 s.
 
@@ -385,22 +435,37 @@ Ghi chú: trang bị đi qua `makeItem` hiện có (8 ô, 5 phẩm, không vư�
 
 Test mới (dự kiến): `cong_cu/claude/test30/disu_engine.js` (vòng đời, cờ tắt/bật, tỉ lệ), `disu_each.js <id> <lựa chọn> <WxH>` (ép sinh bằng `__diForce`, chọn bằng `__diPick`, chụp ảnh), `disu_ui.js` (8 cỡ). Mỗi giai đoạn: commit nhỏ, ghi CLAUDE.md, push nhánh và `main`.
 
-## 12. Những quyết định cần chủ game duyệt
+## 12. Những quyết định cần chủ game duyệt (danh sách gốc, cập nhật trạng thái)
 
 | # | Câu hỏi | Đề xuất của tao |
 |---|---|---|
-| D1 | Danh sách 5 Dị Sự này có đúng Prompt 14 không? (tao chỉ nhận phần cuối prompt) | Giữ 5 cái trong tài liệu |
-| D2 | "P0" là gì? | Hiểu là chuẩn hóa chỉ số; làm P0 trước |
-| D3 | Tỉ lệ Dị Sự trong xúc xắc kỳ ngộ | 28%, các loại cũ chia phần còn lại theo tỉ lệ cũ |
+| D1 | Danh sách 5 Dị Sự | **ĐÃ DUYỆT** |
+| D2 | "P0" | Nhánh chỉ số/trang bị/kỹ năng đang phát triển: **không đụng** |
+| D3 | Tỉ lệ 28% | **ĐÃ DUYỆT** baseline, tính trên mỗi cơ hội (mục 0.1) |
 | D4 | Tối đa mỗi lượt / mỗi ải | 3 / 1 |
 | D5 | Dị Khí *Oán Hỉ* +15% nhận sát thương có quá nặng? | Giữ, chỉ 45 s |
 | D6 | Huyết Quan cho hiến máu tới sàn 30% Máu tối đa? | Có |
-| D7 | Làm `#diBar` và **dùng chung** cho 3 kỳ ngộ cũ (đang vô hình vì `#quests` ẩn)? | Có (sửa luôn lỗi thiếu tiến độ) |
+| D7 | Dải trạng thái riêng | **ĐÃ LÀM** (`#diBar`) |
 | D8 | Quỷ Thị sạp 2 "đổi đồ lấy Linh Hồn" (giống Phân giải đang tạm tắt)? | Có, chỉ đồ chưa mặc, phẩm Phàm/Linh |
 | D9 | Bật Dị Sự ở Âm Giới? | Không, để sau |
 | D10 | Ghi Dị Sự đã gặp vào Tàng Bảo Các? | Có (chỉ tên, không thưởng) |
-| D11 | Asset mới (mục 8): đặt ChatGPT vẽ ngay, hay chơi bằng placeholder trước? | Placeholder trước, duyệt cơ chế rồi mới vẽ |
+| D11 | Asset mới | **ĐÃ DUYỆT**: không tạo asset giai đoạn đầu |
 | D12 | Âm thanh kèn/trống mới hay dùng tạm âm thanh có sẵn? | Tạm âm thanh có sẵn |
-| D13 | Sửa luôn lỗi 4 NPC Tuyết Sơn không xuất hiện (`'tuyet'` → `'tuyetson'`)? | Ngoài phạm vi Prompt 14; báo để chủ game quyết riêng |
+| D13 | 4 NPC Tuyết Sơn | **ĐÃ QUYẾT**: không khôi phục (đã gỡ cùng Kỳ Ngộ) |
 
 **Không làm trong Prompt 14:** đổi kỹ năng môn phái, công thức chiến đấu, bảng XP, tỉ lệ rơi nền, cường hóa, Âm Giới, Bí Cảnh, sảnh; không gọi PixelLab.
+
+## 13. Quyết định còn ảnh hưởng gameplay, cần duyệt TRƯỚC prototype Huyết Quan
+
+| # | Vấn đề | Hiện trạng sau Giai đoạn B | Đề xuất của tao |
+|---|---|---|---|
+| H1 | **Tần suất sự kiện giảm.** Trước: mỗi cơ hội đều ra sự kiện (62% là thử thách NPC). Nay 34% không có gì, cộng 28% Dị Sự (chưa có Dị Sự nào bật) ⇒ hiện chỉ 38% cơ hội ra sự kiện | Người chơi sẽ thấy ít sự kiện hơn cho tới khi có đủ 5 Dị Sự | Giữ 34% trống làm khoảng nghỉ; khi đủ 5 Dị Sự cân lại. Hoặc dồn 34% vào Dị Sự (62%) nếu mày muốn dày hơn |
+| H2 | **Thổ Địa ở ải trùm đã bị gỡ** (thưởng cũ: 100+40×màn tiền + 1 trang bị chắc chắn nếu giữ máu ≥30%) | Ải trùm không còn phần thưởng phụ này | Không thay (Dị Sự không xuất hiện ở ải trùm). Nếu muốn giữ phần thưởng, chuyển thành một Dị Sự riêng cho ải trùm ở giai đoạn sau |
+| H3 | **Hiến máu Huyết Quan:** mỗi bậc mất 20% Máu hiện tại, sàn 30% Máu tối đa, tối đa 3 bậc; máu không hoàn | Chưa làm | Như đề xuất. Có cho hiến khi đang có khiên/Kim Cang (khiên không bị trừ, chỉ trừ Máu)? Tao đề xuất có |
+| H4 | **Bảng kết quả Huyết Quan** (mục 3.2): bậc 3 vẫn có 12% quan rỗng và 28% Thi biến | Chưa làm | Giữ như bảng; Thi biến dùng **Huyết Trì Ác Quỷ** (`huyetthi`, sprite có sẵn) Tinh Anh ×1,6 máu thay cho Cương Thi Hỉ Phục (để dành Hỉ Phục cho Quỷ Tân Nương) |
+| H5 | **Quái do Dị Sự sinh ra** có tính vào tiến độ ải (thanh "x / y" diệt quái) và nhiệm vụ "Hạ yêu binh" không, có rơi đồ/xu/Linh Hồn thường không? | Chưa có quái Dị Sự | Tính tiến độ ải; **không** rơi đồ thường và **không** tính nhiệm vụ trận, thưởng chỉ qua bảng Dị Sự (tránh thưởng đôi) |
+| H6 | **Tải lại checkpoint giữa ải:** Dị Sự đang dở bị mất, nhưng bộ đếm giới hạn vẫn giữ (không gặp lại cùng Dị Sự đó trong lượt) | Đã làm (`cp.di`) | Giữ, chống tải lại để quay kết quả cược |
+| H7 | **Kết quả cược cố định theo hạt giống** (lượt + ải + số lần gặp) | Chưa làm | Có, cùng lý do H6 |
+| H8 | **Hình quan tài:** chưa có ảnh riêng | Chưa làm | Tạm dùng vật map `Dp_dl_ruong` (rương Diêm La) hoặc `Dp_bia` (bia đá) + quầng đỏ; chọn một |
+| H9 | **Thưởng tiền là tiền trận `G.coins`** (mất theo luật khi gục ngã), Linh Hồn cộng thẳng vào kho (giữ cả khi gục) | Đã làm trong `evGrant` | Giữ như kẻ cướp/rương hiện tại |
+| H10 | Huyết Quan có xuất hiện cả ở 3 map Lịch Luyện, ải 2–5, cấp ≥8, tối đa 2 lần/lượt | Dữ liệu đã có (`DISU_DEFS.huyetquan`) | Giữ |
