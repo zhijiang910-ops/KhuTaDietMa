@@ -1,5 +1,11 @@
 # Khử Tà Diệt Ma 驅邪滅魔: tóm tắt tiến độ (24/11)
 
+## Trạng thái hiện tại (06/12) · đọc phần này trước
+- Quy tắc chung: `AI_RULES.md`. Phân công: `TASK_QUEUE.md`. Quyết định đã duyệt: `DECISIONS.md`. Chi tiết kỹ thuật theo ngày: cuối `CLAUDE.md`.
+- DS-1 Dị Sự Huyết Quan: H1–H10 xong, tự xuất hiện trong Lịch Luyện; nghiệm thu tải lại đạt (`RANDOM_HORROR_EVENTS.md` mục 15). Bước tiếp: chủ game chơi thử, sau đó DS-2.
+- P0 chỉ số/trang bị: phiên P0 đang làm (S0–S3).
+- Các mục bên dưới là lịch sử 24–25/11, có thể đã cũ.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì

@@ -1,0 +1,25 @@
+# DECISIONS.md · quyết định gameplay ĐÃ DUYỆT (chỉ mục ngắn)
+Mỗi dòng: ngày · quyết định · nơi có chi tiết. Không hỏi lại các mục ở đây. Quyết định mới thêm vào cuối nhóm tương ứng.
+
+## Chung
+- 25/11 · Không tự chỉnh số cân bằng; số chưa cân bằng dùng baseline TẠM, cân bằng tập trung sau · `CLAUDE.md` luật 7
+- 26/11 · Chỉ hỗ trợ màn hình ngang · `CLAUDE.md` luật 9
+- 29/11 · Hit-stop ngoại lệ (Quyền và các mục ghi trong `CLAUDE.md`) · `CLAUDE.md` luật 5
+- 02/12 · Phái `FINAL_LOCKED` (Mao Sơn, Thiên Cương, Trảm Yêu, Phá Sát, Truy Nguyệt) không sửa asset/logic khi chưa có lệnh · `SECT_STATUS.json`
+- 05/12 · Ẩn tạm Câu Hồn Điện, Bạch Cốt Uyên (`SECT_HIDDEN`) · `CLAUDE.md`
+- 06/12 · Cấp mở Lv90 (trần 180), 8 ô trang bị (Nhẫn và Ngọc bội tách) · `CLAUDE.md`
+
+## Dị Sự (Event Engine) · chi tiết `RANDOM_HORROR_EVENTS.md` mục 13–15
+- 06/12 · Dị Sự thay HOÀN TOÀN Kỳ Ngộ cũ; 5 Dị Sự được duyệt (Quỷ Tân Nương, Huyết Quan, Âm Binh Mượn Đường, Quỷ Đả Tường, Quỷ Thị); không thêm asset mới giai đoạn đầu
+- H1 · Tỉ lệ mỗi cơ hội: 28% Dị Sự / 20% Thương Nhân / 18% Kẻ Cướp (từ đợt 2) / 34% không gì; tối đa 1 Dị Sự/ải, 3/lượt
+- H2 · Bỏ thưởng Thổ Địa cũ; Dị Sự ải Boss để backlog
+- H3 · Hiến tế Huyết Quan: mỗi bậc −20% Sinh lực tối đa trừ thẳng HP (bỏ qua khiên/giảm sát thương, không Nộ, không hiệu ứng nhận đòn), tối đa 3 bậc, HP còn ≥30%, thiếu thì khóa, xác nhận 1 lần
+- H4 · Thi Biến triệu Huyết Trì Ác Quỷ, có thưởng riêng khi hạ
+- H5 · Quái Dị Sự: bộ đếm riêng, không tiến độ ải/nhiệm vụ/rơi đồ thường; thưởng qua Engine. GIỮ Liên kích, Nộ, nội tại khi hạ quái của các phái (không sửa Final)
+- H6 · Bộ đếm + phiên Dị Sự (id, runId, seed, trạng thái) lưu ngay khi xuất hiện, không rollback theo checkpoint; tải lại giữa chừng: mất phiên, không hoàn lượt, không cược lại, không nhân đôi thưởng
+- H7 · Kết quả cố định theo seed (lượt + ải + số lần gặp), khóa khi xác nhận hiến tế, RNG Dị Sự tách khỏi RNG chiến đấu
+- H8 · Rương Diêm La làm placeholder quan tài (sẽ thay sprite riêng)
+- H9 · Tiền thưởng vào `G.coins`, Linh Hồn vào kho; giao dịch thưởng chỉ một lần kể cả tải lại
+- H10 · Huyết Quan: 3 map Lịch Luyện, ải 2–5, cấp ≥8, tối đa 2/lượt (baseline thử nghiệm)
+- 06/12 · Hệ số thưởng ×(1 + 0,25 × bậc) chỉ cho tiền và Linh Hồn, không nhân tỉ lệ rơi đồ/Phôi
+- 06/12 · Chưa mở rộng 4 Dị Sự còn lại khi Huyết Quan chưa đạt; chưa cân bằng chính thức
