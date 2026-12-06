@@ -17,15 +17,15 @@ const oldCards=JSON.parse(JSON.parse(fs.readFileSync(path.join(__dirname,'golden
  ok(mn>=Math.max(...A.sub),'đủ bể cho phẩm cao nhất đang mở ('+mn+' ≥ '+Math.max(...A.sub)+')');
  console.log('   phẩm 6-7 (khóa): nếu mở với 5 và 6 dòng phụ thì bể nhỏ nhất '+mn+' → THIẾU (xem Q36), bộ tạo đồ tự giới hạn theo bể nên không lỗi, không trùng');
  console.log('2. Mọi nguồn tạo đồ');
- const B=await ev(pg,()=>{const o={n:0,dead:0,dup:0,cnt:0,hp:[],leak:0,mk:0,mkDead:0};const bad=r=>{const ks=r.subStats.map(s=>s.k);if(ks.some(k=>k==='accuracy'||k==='critResist'))o.dead++;if(new Set(ks).size!==ks.length||ks.some(k=>r.mainStats.some(m=>m.k===k)))o.dup++;};
+ const B=await ev(pg,()=>{const o={hmax:{},n:0,dead:0,dup:0,cnt:0,hp:[],leak:0,mk:0,mkDead:0};const bad=r=>{const ks=r.subStats.map(s=>s.k);if(ks.some(k=>k==='accuracy'||k==='critResist'))o.dead++;if(new Set(ks).size!==ks.length||ks.some(k=>r.mainStats.some(m=>m.k===k)))o.dup++;};
   const slots=Object.keys(GSUB);for(const slot of slots)for(let t=0;t<5;t++)for(const lv of [1,30,60,90])for(let i=0;i<150;i++){const g=gearRoll(slot,t,lv);o.n++;bad(g);if(g.subStats.length!==Math.min(GRAR[t].sub,GSUB[slot].filter(k=>!g.mainStats.some(m=>m.k===k)).length))o.cnt++;
-   for(const s of g.subStats){if(s.k==='hpPct'){if(slot!=='tay')o.leak++;const c=3*GRAR[t].m*gLvK('hpPct',lv);if(s.v<Math.round(c*0.8*10)/10-0.11||s.v>Math.round(c*10)/10+0.11)o.hp.push([t,lv,s.v,c])}}}
+   for(const s of g.subStats){if(s.k==='hpPct'){if(slot!=='tay')o.leak++;const c=HPP_CAP[t];if(s.v>c+1e-9||s.v<=0)o.hp.push([t,lv,s.v,c]);o.hmax[t]=Math.max(o.hmax[t]||0,s.v)}}}
   for(let i=0;i<3000;i++){const it=makeItem(1+(i%6),i%5,1+(i*7)%90);o.mk++;if((it.subStats||[]).some(s=>s.k==='accuracy'||s.k==='critResist'))o.mkDead++}
   const it=makeItem(3,3,60);gearReroll(it,4,60);o.rer=(it.subStats||[]).some(s=>s.k==='accuracy'||s.k==='critResist');
   const old={id:'x1',slot:'ao',tier:3,lv:50,name:'Bố Y',base:{hp:20},aff:[['acc',3],['crRes',2],['dodge',1]]};gearMigrate(old);o.old=old.subStats.map(s=>s.k);
   return o});
  ok(B.dead===0&&B.mkDead===0&&!B.rer,'gearRoll '+B.n+' món, makeItem '+B.mk+', gearReroll: 0 dòng accuracy/critResist');ok(B.dup===0,'không dòng phụ trùng nhau hoặc trùng dòng chính');ok(B.cnt===0,'đúng số dòng phụ theo phẩm');
- ok(B.leak===0&&B.hp.length===0,'hpPct chỉ ở Đai và trong khoảng roll 80–100% của baseline 3 ('+JSON.stringify(B.hp.slice(0,2))+')');ok(!B.old.includes('accuracy')&&!B.old.includes('critResist'),'đồ rất cũ (aff acc/crRes) chuyển qua gearMigrate không còn dòng chết: '+B.old);
+ ok(B.leak===0&&B.hp.length===0,'hpPct chỉ ở Đai và KHÔNG vượt trần mỗi dòng theo phẩm 0,5/1/1,5/2/3 (Q37); max thực đo theo phẩm '+JSON.stringify(B.hmax)+' '+JSON.stringify(B.hp.slice(0,2)));ok(!B.old.includes('accuracy')&&!B.old.includes('critResist'),'đồ rất cũ (aff acc/crRes) chuyển qua gearMigrate không còn dòng chết: '+B.old);
  const src=fs.readFileSync(path.join(ROOT,'game/index.html'),'utf8');const refs=[...src.matchAll(/'(accuracy|critResist)'/g)].length;console.log('   (tham chiếu chuỗi accuracy/critResist còn trong code: '+refs+', chỉ ở bảng nhãn/ánh xạ/DEAD)');
  console.log('3. Migration trên BẢN SAO save');
  const M=await ev(pg,(OC)=>{
@@ -88,6 +88,24 @@ const oldCards=JSON.parse(JSON.parse(fs.readFileSync(path.join(__dirname,'golden
  console.log('   đếm dòng: trước migration  Chính Xác',M.kc0.acc,' Kháng Bạo Kích',M.kc0.cr,' maxMp',M.kc0.mp,' mpRegen',M.kc0.mr,' hpPct',M.kc0.hp);console.log('              sau migration   Chính Xác',M.kc1.acc,' Kháng Bạo Kích',M.kc1.cr,' maxMp',M.kc1.mp,' mpRegen',M.kc1.mr,' hpPct',M.kc1.hp,' ccResist',M.kc1.cc,' cursePoisonResist',M.kc1.cp);
  console.log('   SỨC MẠNH (lực chiến khi mặc riêng từng món, sau−trước): trung bình',M.pow.avg,' lớn nhất',M.pow.max,' nhỏ nhất',M.pow.min,' món đổi',M.pow.changedItems+'/'+M.pow.items);console.log('     theo phẩm [TB, max]:',JSON.stringify(M.pow.byTier),'\n     theo ô [TB, max]:',JSON.stringify(M.pow.bySlot));
  console.log('   Sinh lực khi mặc Đai: tỉ lệ sau/trước trên',M.hpR.n,'món có thay đổi: TB',M.hpR.avg,' lớn nhất',M.hpR.max,'| bộ đang mặc: lực chiến',M.eqPow0,'→',M.eqPow);
+
+ console.log('3b. statMigAuto (Q38) trên bản sao localStorage giả');
+ const Z=await ev(pg,()=>{const mk=()=>{const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{if(m.__fail&&k==='tdst')throw new Error('disk');m[k]=String(v)},removeItem:k=>{delete m[k]},_m:m}};
+  const base=()=>{const sv={inv:[],pend:[],bossChest:null,cp:null,eq:{}};for(let i=0;i<60;i++){const it=makeItem(1+(i%6),i%5,1+(i*7)%90);it.id='m'+i;if(i%2)it.subStats.splice(it.subStats.length?0:0,0,{k:i%4?'accuracy':'critResist',v:3});sv.inv.push(it)}sv.eq={ao:sv.inv[2].id};return sv};
+  const o={};const hpCapOk=sv=>sv.inv.every(it=>it.subStats.every(s=>s.k!=='hpPct'||s.v<=HPP_CAP[it.tier|0]+1e-9));
+  /* 1. thành công */
+  let st=mk(),sv=base();st.setItem('tdst',JSON.stringify(sv));const n0=sv.inv.length,ids0=sv.inv.map(x=>x.id).join();
+  let r=statMigAuto(sv,st,()=>st.setItem('tdst',JSON.stringify(sv)));o.ok1=r.ok&&r.ran&&sv.statMigV===1;o.n=sv.inv.length===n0&&sv.inv.map(x=>x.id).join()===ids0;o.dead=sv.inv.some(it=>it.subStats.some(s=>s.k==='accuracy'||s.k==='critResist'));o.bk=!!st.getItem('tdst_bak_premig');o.hpcap=hpCapOk(sv);
+  /* 2. chạy lại không đổi */
+  const j=JSON.stringify(sv);r=statMigAuto(sv,st,()=>st.setItem('tdst',JSON.stringify(sv)));o.idem=r.why==='done'&&JSON.stringify(sv)===j;
+  /* 3. backup lỗi -> không làm gì */
+  st=mk();sv=base();const jb=JSON.stringify(sv);r=statMigAuto(sv,st,()=>{});o.noBk=!r.ok&&JSON.stringify(sv)===jb;
+  /* 4. ghi lỗi -> hoàn tác + khôi phục */
+  st=mk();sv=base();st.setItem('tdst',JSON.stringify(sv));const jc=JSON.stringify(sv);st._m.__fail=1;r=statMigAuto(sv,st,()=>st.setItem('tdst',JSON.stringify(sv)));delete st._m.__fail;o.failRest=!r.ok&&JSON.stringify(sv)===jc&&st.getItem('tdst')===jc&&sv.statMigV===undefined;
+  /* 5. toàn vẹn hỏng (món thiếu id trong clone khó giả) -> dữ liệu hỏng không crash */
+  st=mk();sv=base();sv.inv.push(null,5,{id:'z'});st.setItem('tdst',JSON.stringify(sv));try{r=statMigAuto(sv,st,()=>st.setItem('tdst',JSON.stringify(sv)));o.junk=true}catch(e){o.junk=false}
+  return o});
+ ok(Z.ok1&&Z.n&&!Z.dead&&Z.bk&&Z.hpcap,'chạy 1 lần: thành công, giữ nguyên số món/id, hết dòng chết, có backup premig, hpPct ≤ trần '+JSON.stringify(Z));ok(Z.idem,'chạy lại: không đổi (cờ statMigV)');ok(Z.noBk,'backup lỗi: không làm gì, save nguyên');ok(Z.failRest,'ghi lỗi: hoàn tác bộ nhớ và khôi phục backup');ok(Z.junk,'dữ liệu hỏng không ném lỗi');
  console.log('4. Checkpoint thẻ (Công kích gộp)');
  const C=await ev(pg,(OC)=>{const o={};const idx={};OC.forEach((k,i)=>idx[k]=i);
   /* thẻ cũ lưu chỉ số cũ -> khóa đúng */

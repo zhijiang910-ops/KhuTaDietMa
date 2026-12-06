@@ -11406,6 +11406,9 @@ const GMAIN={vk:[[['atk',8]]],ao:[[['maxHp',30],['def',3]]],hai:[[['mspeedPct',5
 const GSUB={vk:['critRate','critDmg','armorPen','aspdPct','lifesteal'],ao:['hpRegen','def','ccResist','cursePoisonResist','maxMp'],hai:['evasion','aspdPct','ccResist','cdr','maxHp','def'],nhan:['critRate','critDmg','armorPen','lifesteal','aspdPct'],boi:['cdr','maxMp','cursePoisonResist','ccResist','lifesteal'],phu:['cdr','mpRegen','maxMp','ccResist','cursePoisonResist','maxHp'],non:['def','maxHp','ccResist','cursePoisonResist','hpRegen','mpRegen'],tay:['hpRegen','def','maxHp','ccResist','aspdPct','hpPct']};
 const GSUBC={critRate:2.5,critDmg:10,armorPen:3,aspdPct:3,accuracy:3,lifesteal:1.5,hpRegen:0.6,maxHp:18,def:2,critResist:4,ccResist:4,cursePoisonResist:5,evasion:2,cdr:2.5,maxMp:12,mpRegen:0.5,hpPct:3};/* accuracy/critResist còn ở đây chỉ để đồ cũ đọc được; không còn trong GSUB. hpPct 3 = baseline thử nghiệm ở Cấp 1 Phàm Phẩm, nhân theo phẩm và cấp như dòng % khác */
 const GLEG=[{id:'critMp',t:'Đòn bạo kích hồi 3 Nội Lực [CD 2s]'},{id:'lowShield',t:'Sinh Lực dưới 30%: nhận khiên 15% Sinh Lực tối đa trong 5 giây [CD 20s]'},{id:'sealDmg',t:'+15% sát thương kích nổ ấn'}];
+/* Q37: hpPct có TRẦN RIÊNG MỖI DÒNG theo phẩm (không áp cho tổng của nhân vật): Phàm 0,5 · Linh 1 · Huyền 1,5 · Địa 2 · Thiên 3 · Thánh 4 (khóa) · Hỗn Độn 5 (khóa). Tăng theo cấp chuẩn hóa, Lv90 đạt trần; không vượt trần. */
+const HPP_CAP=[0.5,1,1.5,2,3,4,5];
+function lineCap(k,tier,lv){if(k==='hpPct'){const c=HPP_CAP[Math.max(0,Math.min(6,tier|0))],f=Math.min(1,gLvK('hpPct',lv)/gLvK('hpPct',90));return c*f}return GSUBC[k]*rarOf(tier).m*gLvK(k,lv)}
 const gLvK=(k,lv)=>GSTAT[k][2]?1+0.05*(Math.max(1,lv)-1):1+0.012*(Math.max(1,lv)-1);
 function gRound(k,v){const d=GSTAT[k][3];return d?Math.max(0.1,Math.round(v*10)/10):Math.max(1,Math.round(v))}
 function gSeed(s){let h=2166136261;for(const ch of String(s))h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
@@ -11414,7 +11417,7 @@ function gearRoll(slot,tier,lv,rng,o){rng=rng||Math.random;o=o||{};const R=rarOf
  const mainStats=main.map(([k,c])=>({k,v:gRound(k,c*R.m*gLvK(k,lv)*U())}));const used=new Set(mainStats.map(s=>s.k));
  let pool=(GSUB[slot]||[]).filter(k=>!used.has(k));const pickK=[];for(const k of(o.keep||[]))if(pool.includes(k)&&!pickK.includes(k)&&pickK.length<R.sub)pickK.push(k);pool=pool.filter(k=>!pickK.includes(k));
  while(pickK.length<R.sub&&pool.length)pickK.push(pool.splice((rng()*pool.length)|0,1)[0]);
- const subStats=pickK.map(k=>{const s={k,v:gRound(k,GSUBC[k]*R.m*gLvK(k,lv)*U())};if(k==='maxMp'&&(slot==='boi'||slot==='phu'))s.r=gRound('mpRegen',GSUBC.mpRegen*R.m*gLvK('mpRegen',lv)*U());return s});
+ const subStats=pickK.map(k=>{const s={k,v:gRound(k,lineCap(k,tier,lv)*U())};if(k==='hpPct')s.v=Math.min(s.v,HPP_CAP[Math.max(0,Math.min(6,tier|0))]);if(k==='maxMp'&&(slot==='boi'||slot==='phu'))s.r=gRound('mpRegen',GSUBC.mpRegen*R.m*gLvK('mpRegen',lv)*U());return s});
  return{mainStats,subStats,mainType:mi,specialEffect:tier>=4?{...GLEG[(rng()*GLEG.length)|0]}:null}}
 function gearApply(it,g){it.mainStats=g.mainStats;it.subStats=g.subStats;it.mainType=g.mainType;it.specialEffect=g.specialEffect;it.rarity=rarOf(it.tier).k;it.gv=2;gearLegacy(it);return it}
 /* khung tương thích: base/aff theo khóa trong trận để các chỗ cũ (Luyện Khí, so sánh) vẫn đọc được */
@@ -11444,7 +11447,7 @@ function gearTipHTML(it,worn){const R=rarOf(it.tier),fl=forgeLevel(it),fa=forgeB
  <div class="gts"><h5>DÒNG CHÍNH</h5>${main}</div><div class="gts gsub"><h5>DÒNG PHỤ <i>${(it.subStats||[]).length}/${R.sub}</i></h5>${sub||'<div class="gtr gnone"><span>Phàm Phẩm không có dòng phụ</span></div>'}</div>
  ${it.specialEffect?`<div class="gleg"><b>★ Đặc hiệu Thiên Phẩm</b><span>${it.specialEffect.t}</span></div>`:''}<div class="gtr gpw"><span>Lực chiến</span><b>+${Math.round(itemPower(it)).toLocaleString("vi-VN")}</b></div></div>`}
 
-function invList(){const L=save.inv||(save.inv=[]);if(!invList.mig){invList.mig=1;try{if(gearMigrateAll())setTimeout(()=>{try{persist()}catch(e){}},0)}catch(e){console.error(e)}if(STAT_MIG_ON&&!save.statMig)try{STAT_S0.backup(localStorage,'premig');const r=gearLinesMigrate(save);if(!r.errors.length)save.statMig=1;setTimeout(()=>{try{persist()}catch(e){}},0)}catch(e){console.error(e)}for(const it of L)if(it.plus&&!it.forge){it.forge=Math.min(9,it.plus);delete it.plus}}return L}
+function invList(){const L=save.inv||(save.inv=[]);if(!invList.mig){invList.mig=1;try{if(gearMigrateAll())setTimeout(()=>{try{persist()}catch(e){}},0)}catch(e){console.error(e)}if(STAT_MIG_ON)try{const r=statMigAuto(save,localStorage,persist);if(!r.ok)console.warn('statMig',r.why)}catch(e){console.error(e)}for(const it of L)if(it.plus&&!it.forge){it.forge=Math.min(9,it.plus);delete it.plus}}return L}
 function eqMap(){return save.eq||(save.eq={})}
 // Outcome columns: success, unchanged, down one, damaged.
 const FORGE_ODDS=[[100,0,0,0],[100,0,0,0],[80,20,0,0],[80,20,0,0],
@@ -12905,7 +12908,7 @@ const STAT_S0=(()=>{
    let tgt=(ORDER[slot]||[]).find(k=>pool.includes(k)&&!mains.has(k)&&!have.has(k));
    if(!tgt)tgt=pool.find(k=>!mains.has(k)&&!have.has(k));
    if(!tgt){res.error='no-free-line';return{item:it,changed:[],error:res.error}}
-   const nc=caps[tgt]*m*lvK(tgt,lv);let nv=rnd(tgt,nc*U);
+   const nc=lineCap(tgt,tier,lv);let nv=rnd(tgt,nc*U);
    const lo=rnd(tgt,nc*0.8),hi=rnd(tgt,nc*1.0);nv=Math.min(hi,Math.max(lo,nv));
    const ns={k:tgt,v:nv};out.subStats[i]=ns;res.changed.push({from:s.k,to:tgt,old:s.v,nv,U:+U0.toFixed(3)})}
   if(typeof gearLegacy==='function')try{gearLegacy(out)}catch(e){}
@@ -12920,7 +12923,7 @@ const STAT_S0=(()=>{
   for(const k of ks)if(DEAD.includes(k))e.push('dead-left:'+k);
   const pools=proposedPools(),caps=proposedCaps(),m=rarOf(b.tier|0).m,lv=b.lv||1;
   for(const s of(b.subStats||[])){if(!isFinite(s.v)){e.push('nan');continue}if(!(pools[b.slot]||[]).includes(s.k))e.push('not-in-pool:'+s.k);
-   const base=caps[s.k]*m*lvK(s.k,lv);if(s.v<rnd(s.k,base*0.8)-1e-9||s.v>rnd(s.k,base)+1e-9)e.push('roll-out:'+s.k+':'+s.v)}
+   const base=lineCap(s.k,b.tier|0,lv);if(s.v<rnd(s.k,base*0.8)-1e-9||s.v>rnd(s.k,base)+1e-9)e.push('roll-out:'+s.k+':'+s.v)}
   return e}
  return{version:'S0',DEF,ALIAS,LEGACY_OF,aliasKey,legacyKey,normMods,denormMods,auditNaN,auditS,BK,backup,restore,listBackups,DEAD,ADD,ORDER,proposedPools,proposedCaps,migrateGearLines,verifyGearMigration,meta,lvK}
 })();
@@ -12940,7 +12943,27 @@ function gearLinesMigrate(sv,opt){const dry=!!(opt&&opt.dry),rep={scanned:0,with
   for(const k in o)walk(o[k],where,d+1)};
  walk(sv&&sv.inv,'inv',0);walk(sv&&sv.pend,'pend',0);walk(sv&&sv.bossChest,'bossChest',0);walk(sv&&sv.cp,'cp',0);return rep}
 
-window.TDST={gearLinesMigrate,STAT_MIG_ON:()=>STAT_MIG_ON,diStart,evStart,evRoll,evWave,DISU_CFG,DISU_DEFS,EV_DEFS,WEAPONS,getComputedCharacterStats,makeItem,gearRoll,gearBonus,gearMigrateAll,equip,renderInv,addStatus,chuSaAdd,detonateChuSa,msBolt,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},SHARED_ASSETS,SECT_ASSETS,loadedSects,loadSectAssets,loadSharedAssets,setLowFx,CAPS,VFX,TGT,STI,part,fx,imgOk,lobbyStats,invList,eqMap,persist,heroLv,hit,tutHook,wardSk,hurtPlayer,get S(){return S},useDanNow,bossPhase2,huntList,forgeItem,weaponForge,claimChest,routeChest,addItems,dtInfo,openLbm,eatBite,chestRoll,gods,danBag,secOn,eqWeapon,saveCP,resumeCP,finishRoute,rprog,mats,needFork,openChest,dropChest,endRun,showLobby,openCreate,renderCreate,profGain,staTick,chestTier,addStatus,brkTier,openInv,makeItem,enterArena,exitArena,openShop,useDan,gainBook,brkTrap,BOOKS,openMarket,evOpen,evTick,qHook,hudSkills,hitBrk,drinkPot,gotPot,pots,openBreak,gotGear,get G(){return G},get P(){return P},get S(){return S},keys,newRun,tryTransform,endWave,sel,startWave,kill,openInv,makeItem,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save}};
+/* Q38: MIGRATION TỰ ĐỘNG MỘT LẦN khi vào game (không nút). TẮT cho tới khi chủ game duyệt (STAT_MIG_ON=false). An toàn: backup premig (lỗi backup = không làm gì), cờ phiên bản save.statMigV, làm trên BẢN SAO rồi kiểm toàn vẹn (số món/id không đổi, ô trang bị không đổi, không còn dòng chết, không NaN) TRƯỚC khi ghi, ghi xong đọc lại so khớp, lỗi thì khôi phục backup + hoàn tác bộ nhớ. Chạy lại không đổi gì. */
+const STAT_MIG_V=1;
+function statMigAuto(sv,st,persistFn){const out={ran:false,ok:true,why:'',changed:0};
+ if(!sv||sv.statMigV>=STAT_MIG_V){out.why='done';return out}
+ const ids=o=>{const L=[],seen=new Set(),w=(x,d)=>{if(!x||typeof x!=='object'||d>6||seen.has(x))return;seen.add(x);if(Array.isArray(x.subStats)&&Array.isArray(x.mainStats)&&x.id!=null)L.push(x);if(Array.isArray(x)){for(const y of x)w(y,d+1);return}for(const k in x)w(x[k],d+1)};for(const k of['inv','pend','bossChest','cp'])w(o[k],0);return L};
+ let work;try{work=JSON.parse(JSON.stringify(sv))}catch(e){out.ok=false;out.why='clone';return out}
+ const before=ids(sv).map(x=>x.id).sort().join('|');
+ const bk=STAT_S0.backup(st,'premig');if(!bk||bk.ok===false){out.ok=false;out.why='backup-fail:'+(bk&&bk.why);return out}
+ const r=gearLinesMigrate(work);out.ran=true;out.changed=r.changed;
+ if(r.errors.length){out.ok=false;out.why='migrate-errors:'+r.errors.length;return out}
+ const after=ids(work),aIds=after.map(x=>x.id).sort().join('|');
+ if(aIds!==before){out.ok=false;out.why='ids-changed';return out}
+ if(JSON.stringify(work.eq)!==JSON.stringify(sv.eq)){out.ok=false;out.why='eq-changed';return out}
+ for(const x of after)for(const sx of x.subStats)if(!sx||STAT_S0.DEAD.includes(sx.k)||!isFinite(sx.v)){out.ok=false;out.why='bad-line';return out}
+ const old={};for(const k of['inv','pend','bossChest','cp','statMigV'])old[k]=sv[k];
+ try{for(const k of['inv','pend','bossChest','cp'])if(work[k]!==undefined)sv[k]=work[k];sv.statMigV=STAT_MIG_V;persistFn();
+  const back=JSON.parse(st.getItem(STAT_S0.BK.src)||'null');if(!back||back.statMigV!==STAT_MIG_V||ids(back).map(x=>x.id).sort().join('|')!==before)throw new Error('verify-fail')}
+ catch(e){for(const k in old){if(old[k]===undefined)delete sv[k];else sv[k]=old[k]}try{STAT_S0.restore(st,'premig')}catch(_){}out.ok=false;out.why='write-fail:'+e.message}
+ return out}
+
+window.TDST={statMigAuto,lineCap,gearLinesMigrate,STAT_MIG_ON:()=>STAT_MIG_ON,diStart,evStart,evRoll,evWave,DISU_CFG,DISU_DEFS,EV_DEFS,WEAPONS,getComputedCharacterStats,makeItem,gearRoll,gearBonus,gearMigrateAll,equip,renderInv,addStatus,chuSaAdd,detonateChuSa,msBolt,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},SHARED_ASSETS,SECT_ASSETS,loadedSects,loadSectAssets,loadSharedAssets,setLowFx,CAPS,VFX,TGT,STI,part,fx,imgOk,lobbyStats,invList,eqMap,persist,heroLv,hit,tutHook,wardSk,hurtPlayer,get S(){return S},useDanNow,bossPhase2,huntList,forgeItem,weaponForge,claimChest,routeChest,addItems,dtInfo,openLbm,eatBite,chestRoll,gods,danBag,secOn,eqWeapon,saveCP,resumeCP,finishRoute,rprog,mats,needFork,openChest,dropChest,endRun,showLobby,openCreate,renderCreate,profGain,staTick,chestTier,addStatus,brkTier,openInv,makeItem,enterArena,exitArena,openShop,useDan,gainBook,brkTrap,BOOKS,openMarket,evOpen,evTick,qHook,hudSkills,hitBrk,drinkPot,gotPot,pots,openBreak,gotGear,get G(){return G},get P(){return P},get S(){return S},keys,newRun,tryTransform,endWave,sel,startWave,kill,openInv,makeItem,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save}};
 }
 </script>
 <script>
