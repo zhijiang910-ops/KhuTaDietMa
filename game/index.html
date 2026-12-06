@@ -4505,6 +4505,7 @@ html body #wtime.warn svg path{stroke:#F5DFB0!important}html body #wtime.warn sv
 #inv #ipStat .gtr.gpw{border:0;margin-top:calc(var(--u)*6)}#inv #ipStat .gtr.gpw span{color:#c9b892}
 </style>
 <style id="s1stats">/* 07/12 S1 Thuộc tính: thẻ chi tiết chỉ số (chỉ hiển thị) */
+#lbm.fr3 .nvp16.nvio .nvtabs{display:none}
 #lbm.fr3 .nvp16 .nvc{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #lbm.fr3 .nvp16 .nvc:active{border-color:#e0b25e;filter:brightness(1.15)}
 #lbm.fr3 .nvp16 .nvhint{margin:8px 2px 0;font:500 clamp(11px,calc(var(--u)*22),12.5px)/1.3 "Noto Serif",serif;color:#9d8f74;text-align:center}
@@ -9512,7 +9513,7 @@ function nvInfoHTML(id){const I=NV_INFO[id],V=NVV[id];if(!I||!V)return'';const w
  <div class="nvr"><span>Tác dụng</span><p>${I.t}</p></div><div class="nvr"><span>Công thức</span><p>${I.f}</p></div><div class="nvr"><span>Giới hạn</span><p>${I.cap}</p></div>
  <div class="nvr"><span>Nguồn (hồ sơ)</span><p>${rows.length?rows.join(' · '):'Chưa có nguồn cộng thêm'}</p></div>
  <div class="nvr"><span>Lượt này</span><p>${I.tr||'Thẻ tu luyện trong trận cộng thêm tạm thời, chỉ hiện khi vào trận; không tính vào hồ sơ.'}</p></div></div>`}
-function nvStatsHTML(){const w=profWeapon(),full=lobbyStats(),b0={...BASE};b0.hp+=(save.trucco||0)*TRUCCO.hp;
+function nvStatsHTML(){{const sc=document.querySelector('.nvp16');if(sc)sc.classList.toggle('nvio',!!nvInfo)}const w=profWeapon(),full=lobbyStats(),b0={...BASE};b0.hp+=(save.trucco||0)*TRUCCO.hp;
  const C=getComputedCharacterStats(full,w),B=getComputedCharacterStats(b0,w),dl=k=>(C[k]-B[k])||0;
  const agile=w==='cung'||w==='truong',vang=w==='quyen'||w==='dao';NVV={};
  const card=(id,t,v,bk,u,dsc,dec)=>{NVV[id]={v,u:u||''};const dv=bk?dl(bk):0;return `<div class="nvc" data-st="${id}" role="button" tabindex="0"><small>${t}</small><b>${v}${u||''}</b>${Math.abs(dv)>0.001?`<em>(${dv>0?'+':''}${nvFmt(dv,dec)}${u||''})</em>`:''}<p>${dsc}</p></div>`};
@@ -9551,7 +9552,7 @@ function nvDetailHTML(){const s=lobbyStats(),eb=equipBonus(),bb=bookBonus(),tc=(
    rows.push(`<div class="fdr"><span>${sn(k)[0]}</span><b>${fStat(k,v)}</b>${src?`<em>${src}</em>`:''}</div>`)}
   if(rows.length)out.push(`<div class="fgh">${gn}</div>`+rows.join(''))}
  return out.join('')||'<p class="fno">Chưa có chỉ số phụ cộng thêm.</p>'}
-function renderNV(){$('#lbmT').textContent='Nhân Vật';const P0=prof()||{},S0=(typeof SECTS!=='undefined'&&SECTS[P0.sect])||{};
+function renderNV(){nvInfo=null;$('#lbmT').textContent='Nhân Vật';const P0=prof()||{},S0=(typeof SECTS!=='undefined'&&SECTS[P0.sect])||{};
  $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Nhân Vật</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
  <section class="fp nvl" style="left:14.2%;top:23%;width:40.5%;height:66%"><div class="fyard"><canvas id="nvHero" class="fhero" width="320" height="300" aria-label="Nhân vật đang dùng"></canvas></div><div class="fid"><b class="fnm">${P0.name||''}</b><span>Cấp ${P0.lv||1}${S0.n?' · '+S0.n:''}</span><span>Lực chiến <b id="nvCp">${lobbyPower().toLocaleString('vi-VN')}</b></span></div><div class="nvacts"><button class="fbt" data-nv="kynang" type="button"><i style="background-image:url(assets/ui/lobby/nv_kynang.webp)"></i><b>Kỹ Năng</b></button><button class="fbt alt" data-nv="ngoaihinh" type="button"><b>⇄ Ngoại Hình</b></button></div></section>
  <section class="fp fpaper nvp nvp16" style="left:56.4%;top:23%;width:40.2%;height:66%"><div class="frib">Thuộc tính</div>${nvTabsHTML()}<div class="fbody nvb16" id="nvBody">${nvStatsHTML()}</div></section>`;
