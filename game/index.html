@@ -4163,7 +4163,10 @@ function chEnsure(h){if(!h||h._ld||!h.lazy)return;h._ld=1;const w=i=>{PENDING.ad
 function needMons(types){for(const t of types){const m=ESPR[t];if(m)chEnsure(CH[m[0]])}}
 function monPending(t){const m=ESPR[t];if(!m)return false;const h=CH[m[0]];if(!h||h.failed)return false;if(!h.ok){chEnsure(h);return true}return false}
 function monsForFloor(f){const F=amFloor(f);return F?[...new Set([...F.pool,'elite',...F.eliteT,...F.guards])]:[]}
-function monsForRoute(mapId){const M=MAPS[mapId||curMap()];return [...new Set(WAVE_TYPES.flat()),...((M&&M.xt)||[]),'boss','elite','tac','tacdao','tacxa','tacvuong','soi','langvuong']}
+function monsForRoute(mapId){
+ const pools=ROUTE_MOBS[mapId||curMap()]||WAVE_TYPES;
+ return [...new Set([...pools.flat(),'boss','elite','tac','tacdao','tacxa','tacvuong','soi','langvuong'])];
+}
 let HERO=CH.hero_nam;
 const useHero=(gender,weapon)=>{const ok_=outfitKey(),ho=ok_&&CH['hero_'+gender+'_'+ok_],qy=(weapon==='quyen'||(()=>{try{return !!(G&&G.training&&TR.wpn==='none')}catch(e){return false}})())&&CH['hero_'+gender+'_qy'],h=(chEnsure(CH['hero_'+gender]),chEnsure(qy),chEnsure(ho),qy&&qy.ok?qy:ho&&ho.ok?ho:CH['hero_'+gender]);if((weapon==='kiem'||weapon==='thuong'||weapon==='quyen'||weapon==='dao'||weapon==='quat'||weapon==='truong'||weapon==='cung'||weapon==='liem'||weapon==='cotliem')&&h&&h.ok){HERO=h;if(!h._pf){h._pf=1;setTimeout(()=>{try{if(!window.__LOADING){h.dark;h.flash}}catch(e){}},400)}return true}/* 24/11: Đao dùng nhân vật pixel master + lớp đao (trước đó rơi về nhân vật vector cũ, lệch phong cách) */return false};
 function hqSheet(h,flash){const k=flash&&h.flash?'hqf':'hq';let Q=h[k];if(Q)return Q;const src=flash&&h.flash?h.flash:h.img,K=h.meta.hq,w=src.naturalWidth||src.width,hh=src.naturalHeight||src.height;if(!w||!hh)return null;/* 02/12 canvas phụ <=2048: hạ hệ số phóng K cho vừa, <2 thì bỏ (vẽ thẳng sheet gốc) */const K2=Math.min(K,Math.floor(2048/Math.max(w,hh)));if(K2<2){h[k]=null;_hqOff2.add(h);return null}Q=document.createElement('canvas');Q.width=w*K2;Q.height=hh*K2;Q._K=K2;const g=Q.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(src,0,0,Q.width,Q.height);h[k]=Q;return Q}const _hqOff2=new Set();
@@ -4337,7 +4340,7 @@ Object.assign(MM,{"Dp_vacdau":{"src":"assets/map/Dp_vacdau.png","w":105,"h":115,
 for(const k in MM){const i=new Image();i.onload=()=>{mapLoad++;if(!G){clearTimeout(pmT);pmT=setTimeout(()=>{try{paintMap()}catch(e){}},150)}};lazyImg(MIMG,k,i,MM[k].src)}
 const mok=k=>MIMG[k]&&MIMG[k].complete&&MIMG[k].naturalWidth>0;
 const MAPS={
- amdia:{xt:['cuongthi','cuongthi','hoa','tieu'],hoaOK:1,name:'Hoang Thôn Nghĩa Địa',zh:'荒村義地',desc:'Thôn trang bỏ hoang bên nghĩa địa: nhà đổ nát, bia mộ, quan tài đỏ và đèn lồng trắng leo lét. Âm khí nặng, quỷ hồn lảng vảng.',ground:'g_amdia',patch:'g_amdia_co',edge:'#12100f',dens:1.7,
+ amdia:{name:'Hoang Thôn Nghĩa Địa',zh:'荒村義地',desc:'Thôn trang bỏ hoang bên nghĩa địa: nhà đổ nát, bia mộ, quan tài đỏ và đèn lồng trắng leo lét. Âm khí nặng, quỷ hồn lảng vảng.',ground:'g_amdia',patch:'g_amdia_co',edge:'#12100f',dens:1.7,
   border:['Am_caykho1','Am_caykho2','Am_caykho1','Am_denlong2','Am_caykho2','Am_nha2'],inner:[['Am_caykho1',3],['Am_caykho2',3],['Forest_reeds',5],['Am_bia2',2]],
   /* bố cục 24/11: làng bỏ hoang ở phía tây, nghĩa địa ở phía đông, đường đèn lồng ở giữa */
   layout(add){
@@ -4349,7 +4352,7 @@ const MAPS={
    add('Am_quantai1',2220,1780);add('Am_quantai2',2480,1800);add('Am_quantai3',2740,1760);add('Am_quantai1',860,2000,1);
    add('Am_caykho1',2950,500,1.2);add('Am_caykho2',2950,1050);add('Am_caykho1',2950,1650,1.2);add('Am_caykho2',2200,400);add('Am_caykho1',1600,320,1.2);add('Am_caykho2',1600,1990);add('Am_caykho1',300,420,1.2);add('Am_caykho2',300,1960);
    add('Am_denlong2',2150,1150)}},
- mieu:{xt:['cuongthi2','cuongthi2','xa','tieu'],name:'Cổ Miếu Hoang',zh:'古廟荒',desc:'Ngôi cổ miếu bị bỏ hoang trên đồi, tượng Phật phủ rêu, lư hương nguội lạnh, phướn bùa vàng rách và cột đá quấn dải đỏ. Nơi tà khí tụ lại.',ground:'g_mieu',patch:null,edge:'#0e0f13',dens:1.7,
+ mieu:{name:'Cổ Miếu Hoang',zh:'古廟荒',desc:'Ngôi cổ miếu bị bỏ hoang trên đồi, tượng Phật phủ rêu, lư hương nguội lạnh, phướn bùa vàng rách và cột đá quấn dải đỏ. Nơi tà khí tụ lại.',ground:'g_mieu',patch:null,edge:'#0e0f13',dens:1.7,
   border:['Mi_cayphong','Mi_cotda','Mi_denda','Mi_cayphong','Mi_phuon','Mi_cotda'],inner:[['Forest_reeds',3],['Mi_phuon',2],['Mi_cayphong',2]],
   /* bố cục 24/11: một tượng Phật lớn ở chính điện phía bắc, lư hương + sư tử trước tượng, hai hàng đèn đá dọc lối đi */
   layout(add){
@@ -5552,6 +5555,23 @@ function amFloor(n){
 }
 const WAVE_DUR=[22,26,30,32,35,38,40,42,45];
 const WAVE_TYPES=[['tieu','tieu','tieu','tieu','can'],['tieu','tieu','hoa','toc'],['tieu','hoa','can'],['tieu','hoa','can','xa'],['tieu','hoa','can','xa','toc'],['tieu','hoa','can','xa','toc'],['tieu','hoa','can','xa','toc','toc'],['tieu','hoa','can','can','xa','toc'],['tieu','hoa','can','xa','xa','toc'],['tieu','hoa','can','xa','toc']];
+/* Lịch Luyện: mỗi hàng là nhóm có trọng số của một ải. Đàn và phục kích dùng nhóm ải đầu. */
+const ROUTE_MOBS={
+ amdia:[
+  ['tieu','tieu','tieu','cuongthi','cuongthi','giaynhan'],
+  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa'],
+  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can'],
+  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can','toc'],
+  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can','toc']
+ ],
+ mieu:[
+  ['tieu','tieu','tieu','giaynhan','giaynhan','cuongthi2'],
+  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa'],
+  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa','xa','can'],
+  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa','xa','can','dieutu'],
+  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa','xa','can','dieutu']
+ ]
+};
 const ELITES=[0,0,0,0,1,1,2,2,3,0];
 const BASE={hp:100,armor:0,dodge:0,speed:0,regen:0,dmgW:0,dmgM:0,area:0,aspd:0,crit:5,critD:150,mp:100,mpR:6,rage:0,xp:0,luck:0,cdr:0,wDmg:0,bSpd:0,godDmg:0,godCdr:0,refund:40,openBoost:0,lifeKill:0,thorns:0,dashCdr:0,boom:0,pickup:0,acc:0,apen:0,lsteal:0,crRes:0,ccRes:0,cpRes:0};
 const RAR=[{n:'Thường',c:'#d4cbbd',m:1},{n:'Hiếm',c:'#6fb2ff',m:1.6},{n:'Sử thi',c:'#c88cff',m:2.4},{n:'Truyền thuyết',c:'#ffb547',m:3.5}];
@@ -5670,8 +5690,9 @@ function startWave(sw){
  else notice(G.route?'Ải '+sw+'/5 · '+stars(G.star):'Màn '+G.stage+' · Đợt '+sw,G.heal?'Suối Ấm ven núi: đứng trong vòng để hồi khí huyết':G.route&&G.path==='trai'&&sw>=3?'Trại cướp: tinh anh mang theo Tuyết Sâm':ELITES[n-1]?'Tinh anh xuất hiện':'');
  G.state='play';tutRender();tutPractice();hudSkills();document.body.classList.add('playing');if(!G.qs.length)initQuests();else renderQuests();evWave(n);
 }
-/* Quái Vượt Ải theo map (25/11, chủ game: quái không hợp thì để ở map khác): M.xt = quái riêng của map; Ma Trơi chỉ ở map có hoaOK */
-function routeType(n){const b=pick(WAVE_TYPES[Math.max(0,Math.min(WAVE_TYPES.length-1,n-1))]),M=MAPS[curMap()];if(M&&M.xt){if(b==='hoa'&&!M.hoaOK)return pick(M.xt);if(Math.random()<0.32)return pick(M.xt)}return b}
+function routePool(map,sw,n){
+ return ROUTE_MOBS[map]?.[sw-1]||WAVE_TYPES[Math.max(0,Math.min(WAVE_TYPES.length-1,n-1))];
+}
 function director(dt){
  if(G.training)return;
  if(G.am){amTick(dt);return}
@@ -5679,17 +5700,19 @@ function director(dt){
  if(G.clearing){G.clearing-=G.slow>0?dt/0.35:dt;if(G.clearing<=0)finishWave();return}
  if(G.chest)return;
  const n=G.wave,alive=G.enemies.length+G.spawnQ.length;
+ const map=curMap(),sw=G.route?G.sw:0;
+ const field=routePool(map,sw,n),pack=routePool(map,sw?1:0,1);
  let rate=(0.9+n*0.5)*G.diff.spawn;if(n===10)rate*=0.45;if(G.path==='ven'&&G.sw>=3&&G.sw<5)rate*=0.8;
  if(G.heal){const h=G.heal;h.t+=dt;if(Math.hypot(P.x-h.x,P.y-h.y)<h.r&&P.hp<S.hp){P.hp=Math.min(S.hp,P.hp+S.hp*0.06*dt);if(Math.random()<dt*10)part(P.x+rnd(-14,14),P.y-rnd(0,30),0,rnd(-70,-30),rnd(.4,.7),rnd(2,4),'#9fffd0',1,0)}}
  const cap=Math.min(150,40+n*11);
  G.spawnAcc+=rate*dt;
- while(G.spawnAcc>=1){G.spawnAcc--;if(alive<cap){const p=edgePos();G.spawnQ.push({x:p.x,y:p.y,type:G.am?pick(G.am.F.pool):routeType(n),t:0.7})}}
- G.packT-=dt;if(G.packT<=0&&alive<cap){G.packT=rnd(8,11);const p=edgePos();const k=5+n;for(let i=0;i<k;i++)G.spawnQ.push({x:clamp(p.x+rnd(-60,60),30,AW-30),y:clamp(p.y+rnd(-60,60),30,AH-30),type:G.am?pick(G.am.F.pool):n>=6&&Math.random()<.3?'toc':routeType(1),t:0.7+i*0.04})}
+ while(G.spawnAcc>=1){G.spawnAcc--;if(alive<cap){const p=edgePos();G.spawnQ.push({x:p.x,y:p.y,type:pick(field),t:0.7})}}
+ G.packT-=dt;if(G.packT<=0&&alive<cap){G.packT=rnd(8,11);const p=edgePos();const k=5+n;for(let i=0;i<k;i++)G.spawnQ.push({x:clamp(p.x+rnd(-60,60),30,AW-30),y:clamp(p.y+rnd(-60,60),30,AH-30),type:!sw&&n>=6&&Math.random()<.3?'toc':pick(pack),t:0.7+i*0.04})}
  if(!G.ambush&&n<10&&G.wK>=G.wTarget*0.55){G.ambush=1;const a=rnd(0,TAU),R=Math.max(VW,VH)/ZOOM*0.5+40,k=Math.round(4+n*1.5);
   notice('Phục kích!','Yêu binh ập tới từ hai phía');G.shake=Math.max(G.shake||0,4);
   for(const s2 of[0,Math.PI]){const bx=clamp(P.x+Math.cos(a+s2)*R,40,AW-40),by=clamp(P.y+Math.sin(a+s2)*R,40,AH-40);
-   for(let i=0;i<k;i++)G.spawnQ.push({x:clamp(bx+rnd(-50,50),30,AW-30),y:clamp(by+rnd(-50,50),30,AH-30),type:G.am?pick(G.am.F.pool):n>=2&&i===0?'toc':n>=1&&i===1?'can':routeType(1),t:0.8+i*0.05})}}
- while(G.eliteT.length&&G.wK>=G.eliteT[0]){G.eliteT.shift();const p=edgePos();G.spawnQ.push({x:p.x,y:p.y,type:G.am&&G.am.F.eliteT?pick(G.am.F.eliteT):'elite',t:1.1,big:1})}
+   for(let i=0;i<k;i++)G.spawnQ.push({x:clamp(bx+rnd(-50,50),30,AW-30),y:clamp(by+rnd(-50,50),30,AH-30),type:!sw&&n>=2&&i===0?'toc':!sw&&n>=1&&i===1?'can':pick(pack),t:0.8+i*0.05})}}
+ while(G.eliteT.length&&G.wK>=G.eliteT[0]){G.eliteT.shift();const p=edgePos();G.spawnQ.push({x:p.x,y:p.y,type:'elite',t:1.1,big:1})}
  brkDirector(dt);
  if(G.wK>=G.wTarget)endWave();
 }
@@ -9925,12 +9948,12 @@ function openBreak(t){
   body.innerHTML=`<div class="panel"><div class="mkh"><img class="shopkeep" src="assets/npc/dansu_p.png" alt=""><div class="mkt"><h2>Tạp hóa</h2><small>Độc Thủ Đan Sư · mua thuốc ngay tại chỗ</small></div></div>${danCarryHTML()}<p class="dim sm">Bình thuốc mang theo qua mọi lượt chơi, tối đa ${POTMAX} bình mỗi loại. Trong trận bấm ô bình thuốc ở góc phải dưới cạnh cụm kỹ năng để uống.</p><div class="shopg">${['hp','mp'].map(k=>`<div class="shopc"><i class="pi ${k}"></i><div class="sinfo"><b>${POT[k].n}</b><span>${POT[k].desc}</span><small>Đang có ${p[k]}/${POTMAX}</small></div><button class="btn gold" data-buy="${k}" ${G.coins<POT[k].price||p[k]>=POTMAX?'disabled':''}>${p[k]>=POTMAX?'Đã đầy':POT[k].price+' đồng'}</button></div>`).join('')}</div></div>`;
  }else if(tab==='sum'&&G.am){body.innerHTML=amSumHTML()
  }else if(tab==='sum'){
-  const nsw=G.nextStage?1:G.sw+1,nst=G.nextStage?G.stage+1:G.stage,nx=nsw===5?10:Math.min(9,(nst-1)*2+nsw),types=[...new Set(WAVE_TYPES[nx-1]||[])].map(t=>ET[t].name).join(', ');
+  const nsw=G.nextStage?1:G.sw+1,nst=G.nextStage?G.stage+1:G.stage,nx=nsw===5?10:Math.min(9,(nst-1)*2+nsw),next=G.route?routePool(curMap(),nsw,nx):WAVE_TYPES[nx-1],types=[...new Set(next)].map(t=>ET[t].name).join(', ');
   body.innerHTML=forkHTML()+`<div class="panel"><h2>Kết toán ${G.route?'ải '+G.sw+'/5'+(G.path?' · '+(G.path==='ven'?'đường Ven núi':'đường Trại cướp'):''):'màn '+G.stage+' · đợt '+G.sw}</h2><div class="sumg">
    <div class="tile"><b>${G.wK}</b><span>Hạ gục trong đợt</span></div><div class="tile"><b>${G.kills}</b><span>Tổng hạ gục</span></div>
    <div class="tile"><b>+${G.wC}</b><span>Tiền đồng nhận</span></div><div class="tile"><b>${fmt(G.wD)}</b><span>Sát thương gây ra</span></div>
    <div class="tile"><b>${Math.round(G.wT)}</b><span>Sát thương nhận</span></div><div class="tile"><b>${G.level}</b><span>Cấp · +${G.lvWave} trong đợt</span></div>${G.route?`<div class="tile"><b>${G.matRun.duoc||0}</b><span>Tuyết Sâm nhặt được</span></div>`:''}</div>
-   <h3>Đợt tiếp theo</h3><p>${nx===10?'Ngưu Ma Vương cùng yêu binh hộ giá':types}${ELITES[nx-1]?' · '+ELITES[nx-1]+' Hỏa Tướng':''}</p></div>`;
+   <h3>Đợt tiếp theo</h3><p>${nx===10?'Ngưu Ma Vương cùng yêu binh hộ giá'+(G.route?' · '+types:''):types}${ELITES[nx-1]?' · '+ELITES[nx-1]+' Tinh Anh':''}</p></div>`;
  }else{
   const k=P.kit,W=WEAPONS[k.w],gd=P.god.def;
   const row=(g,n,tp,lvl,d)=>`<div class="srow${lvl===0?' off':''}"><div class="ico g">${g}</div><div><b>${n}</b><em>${tp}</em>${lvl>0?'<em>Cấp '+lvl+'</em>':lvl===0?'<em style="background:#4a3a2a;color:#cbb">Chưa lĩnh ngộ</em>':''}<small>${d}</small></div></div>`;
