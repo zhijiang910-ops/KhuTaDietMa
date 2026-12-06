@@ -612,8 +612,8 @@ Kiểm bằng tự động: duyệt mọi món trong 3000 mẫu `gearRoll` mỗi
 |---|---|---|---|
 | S0 | `STAT_DEF`, `STAT_ALIAS`, kiểm NaN, backup, test hồi quy (không đổi hành vi, không ghi dữ liệu trang bị thực, migration chưa chạy) | không | **XONG** (mục 14, 51/51) |
 | S1 | Nhãn/mô tả đúng hành vi (QĐ 5, 7), thẻ chi tiết chỉ số ở màn Nhân Vật | không | **XONG, đã nghiệm thu** (mục 15) |
-| S2 | Gộp `dmgW/dmgM→atk`, `wDmg→atkPct`; xóa `openBoost`; trần Né 50; kẹp `crit`; thêm `hpPct` (giá trị 0) | **không** (hồi quy 5.4) | **CHỜ Q30** |
-| S3 | Ngừng tạo Chính Xác/Kháng Bạo Kích; thêm dòng bể Áo/Nón/Đai; migration đồ cũ (11.2) | ⚠ có (dòng chết thành dòng sống, đã chấp nhận) | **CHỜ Q30, Q31, và duyệt riêng trước khi chạy migration thật** |
+| S2 | Gộp `dmgW/dmgM→atk`, `wDmg→atkPct`; xóa `openBoost`; trần Né 50; kẹp `crit`; thêm `hpPct` (giá trị 0) | **không** (hồi quy 5.4) | **XONG 07/12** (mục 16) |
+| S3 | Ngừng tạo Chính Xác/Kháng Bạo Kích; thêm dòng bể Áo (`maxMp`, Q31)/Nón (`mpRegen`)/Đai (`hpPct`, Q30); migration đồ cũ (11.2) | ⚠ có (dòng chết thành dòng sống, đã chấp nhận) | **Chuẩn bị + thử trên BẢN SAO save được phép; migration trên save thật chờ báo cáo + duyệt riêng** |
 | S4 | Lực chiến baseline (song song, chưa thay) + Combat Lab (`?lab=1`) | không | chờ S2 |
 | S6 (mới) | Trấn Tà: `enemyFamily`, dòng riêng `item.tt` (Vũ khí, Hộ phù), hệ số trong `hit()`, Hộ Đạo, Nhiếp Hồn | ⚠ có khi có đồ Trấn Tà; không có `item.tt` thì ×1 | chờ Q24, Q27, Q32, Q33 và kết quả Lab |
 | S5 | **Sau Alpha:** tách Tốc đánh / Giảm hồi chiêu / Giảm hồi Thần Giáng, gộp `bSpd` | ⚠ có | sau cân bằng Alpha |
@@ -673,8 +673,8 @@ Kiểm bằng tự động: duyệt mọi món trong 3000 mẫu `gearRoll` mỗi
 
 | # | Câu hỏi | Đề xuất của tao |
 |---|---|---|
-| Q30 | **`hpPct` (Sinh lực %)** là chỉ số mới: có đồng ý đưa vào bảng 4.1 làm chỉ số thứ 27, công thức `hp ×= 1+hpPct/100` ở tầng nhân nội tại, cap dòng phụ baseline 3%? Có hiển thị trong Thuộc tính không? | Đồng ý; cài ở S2 (chỉ khi bảng được duyệt); hiển thị ở tab Cơ bản; baseline 3% |
-| Q31 | **Áo**: `hpRegen` đã nằm trong bể Áo nên "thêm Hồi sinh lực" không khả thi. Chọn dòng thay thế: `maxMp` (đề xuất), `mpRegen` hay `evasion`? | `maxMp` |
+| Q30 ✅ ĐÃ DUYỆT 07/12 | **`hpPct` (Sinh lực %)** là chỉ số mới: có đồng ý đưa vào bảng 4.1 làm chỉ số thứ 27, công thức `hp ×= 1+hpPct/100` ở tầng nhân nội tại, cap dòng phụ baseline 3%? Có hiển thị trong Thuộc tính không? | Đồng ý; cài ở S2 (chỉ khi bảng được duyệt); hiển thị ở tab Cơ bản; baseline 3% |
+| Q31 ✅ ĐÃ DUYỆT 07/12 (`maxMp`) | **Áo**: `hpRegen` đã nằm trong bể Áo nên "thêm Hồi sinh lực" không khả thi. Chọn dòng thay thế: `maxMp` (đề xuất), `mpRegen` hay `evasion`? | `maxMp` |
 | Q32 | **Trấn Tà tấn công có áp cho `rawDmg`** (DoT Chảy máu/Độc/Thiêu do người chơi gây, phản chấn, phản đòn khiên chuông) hay chỉ `hit()`? Có áp trong **Thần Giáng** không? | Áp cho DoT và phản đòn do người chơi gây (thêm tham số `tt`); không áp bẫy; áp cả Thần Giáng |
 | Q33 | **Hộ Đạo**: (a) đồng ý thêm tham số nguồn cho `hurtPlayer` (bẫy `origin:'trap'`, mặc định là quái); (b) Độc (`P.hp-=…`) không áp Hộ Đạo vì đã có Kháng tà độc? | Đồng ý cả hai |
 | Q34 | **Lực chiến**: neo Lv1 không trang bị = 570 có giữ không? (chưa thay lực chiến đang hiện; chỉ baseline trong Lab) | Giữ |
@@ -755,6 +755,41 @@ Chủ game duyệt: bảng 4.1 (kể cả `hpPct`, Q30), Q31–Q36, và 6 dòng 
 - **Chụp và đo 8 cỡ màn** (550×278, 811×260, 667×375, 852×393, 932×430, 956×440, 1100×620, 1280×720): mỗi tab đủ 8 thẻ, 0 thẻ tràn ngang, 0 lỗi trang, chạm thẻ rồi Quay lại và đổi tab hoạt động. Đã mở ảnh để soi ở 550×278 và 852×393; sáu cỡ còn lại kiểm bằng số đo (chưa mở từng ảnh).
 - **Lỗi phát sinh:** (1) vùng đọc chi tiết ở màn thấp chỉ 91–116 px do tab chiếm chỗ: đã vá bằng cách ẩn tab khi mở chi tiết (nay 151–161 px ở 811×260 và 550×278). (2) Bảng gợi ý GPU của trình duyệt headless (`#gpuTip`) chặn chuột trong kiểm thử: lỗi của môi trường test, không phải của game; test đã ẩn nó. (3) Golden `CARDS` có chuỗi mô tả nên báo lỗi giả khi đổi chữ: đã chuyển sang so số.
 - **Hạn chế còn lại:** chi tiết ở 550×278 và 811×260 vẫn phải cuộn (chạm nội dung kéo xuống) vì chiều cao màn thấp; Công kích % và Hồi sinh lực hiển thị gộp trong mô tả thẻ chứ chưa là thẻ riêng; thẻ May mắn luôn 0 ở sảnh (chỉ tăng bằng thẻ trong trận).
+
+## 16. BÁO CÁO S2 (07/12)
+
+**Quyết định đã duyệt:** Q30 (hpPct chỉ số thứ 27, mặc định 0, nhân một lần ở tầng nội tại, baseline tối đa 3% mỗi dòng phụ — không phải trần tổng, hiển thị tab Cơ bản), Q31 (Áo dùng `maxMp`), thêm S6, thứ tự S0→S1→S2→S3→S4→S6→S5.
+
+### 16.1 Thay đổi (`game/index.html`)
+| Hạng mục | Nội dung |
+|---|---|
+| Khóa chuẩn | `BASE`: `dmgW`+`dmgM` → `atk`; `wDmg` → `atkPct`; thêm `hpPct:0`; xóa `openBoost`. Bảng `AKEY/AK/akObj` quy khóa cũ về khóa chuẩn |
+| Dữ liệu cũ | `P.mods` và `P.stacks` (checkpoint) đọc qua `akObj` khi tải; `recalc` cộng `P.mods` qua `AK`; bí tịch `b:{...}` đổi khóa; `GK2S`/`GS2K`/`STATN`/`GSTAT` có khóa mới (khóa cũ giữ để hiển thị đồ cũ) |
+| Công thức | `pw`, `gp`, gai phản đòn, `powerOf`, `getComputedCharacterStats`, `QC` ước tính: `S.atk`, `S.atkPct` (công thức giữ nguyên: `1 + atk/ATK_BASE + atkPct/100`) |
+| Thẻ tu luyện | hai thẻ Ngoại công/Pháp lực gộp thành một thẻ "Công Kích" (+8, không còn lọc theo hệ phép) |
+| `hpPct` | `recalc` và `lobbyStats`: `hp ×= 1 + hpPct/100` sau mọi cộng phẳng (cùng chỗ nhân nội tại), một lần; hiện trong mô tả thẻ Sinh Lực; chưa có nguồn nào cộng nên luôn 0 |
+| `openBoost` | xóa; chiêu Gầm của Thần Giáng dùng hệ số 1 (trước đây `1+0,5×0`) |
+| Trần | `dodge` kẹp 50 (trước 60; hiệu lực chiến đấu vốn đã là 50); `crit` kẹp 0..100 (trước kẹp ở `hit()`) |
+| Không đụng | kỹ năng/VFX các phái, `hit`, `hurtPlayer`, `BASE.hp`... , nguồn trang bị (`GSUB`, `GMAIN`: S3) |
+
+### 16.2 Kiểm tra tương tác Q30 (Sinh lực %)
+- Cộng phẳng (đồ, bí tịch, thẻ, Trúc Cơ Đan) vào trước, rồi nhân `1+hpPct/100`: đo hp=100+100 phẳng, hpPct 3 → ×1,03 đúng.
+- Nội tại Thiết Cốt (×1,2) và Phá Ma Bất Hoại của Thiên Cương (×1,15) là phép nhân độc lập: tích số cuối không đổi thứ tự (nhân giao hoán), không cộng dồn giữa chúng.
+- Buff tạm, hồi phục, khiên, kỹ năng theo %Máu tối đa (khiên Kim Cang, Trận Trấn Áp... đọc `S.hp`): đều lấy `S.hp` đã gồm hpPct, nên tăng tương ứng — **hiện không có nguồn hpPct nên số giữ nguyên**; sau S3 nguồn này mới xuất hiện, khi đó khiên theo %Máu tối đa của Thiên Cương sẽ tăng tỉ lệ với hpPct (đúng thiết kế, cần ghi vào Lab).
+- `P.hp = min(P.hp, S.hp)` giữ nguyên: Máu hiện tại không tăng theo hpPct khi vào trận (chỉ trần tăng).
+
+### 16.3 Hồi quy
+- `stat_s0.js`: 60/60 `ok`, KẾT QUẢ ĐẠT. Ảnh chụp công thức 3 phái Final (40 bộ chỉ số sinh bằng khóa CŨ rồi dịch, so với golden ghi từ bản gốc): S, CS, pw, gp, lực chiến, 160 món gearRoll, CARDS (đã gộp), GSUB/GSUBC trùng tuyệt đối. Khác biệt duy nhất được phép: `dodge` > 50 (kẹp 50 thay 60) làm lực chiến các mẫu đó khác nên bỏ so lực chiến mẫu đó; `crit` ≤ 35 trong mẫu nên không bị kẹp ảnh hưởng.
+- Float: `atk/atkPct` cùng nhóm lệch tối đa 2,2e-16 (ulp), không bit-identical nên `atkPct` giữ khóa riêng như thiết kế.
+- Sát thương mô phỏng 20 giây lệch 0,13%–2,12% (Mao Sơn chạy lại 0,95% và 2,12%: nhiễu mô phỏng, công thức đã chứng minh trùng).
+- `sect_smoke`: 7 phái, 0 lỗi trang (chỉ 404 ảnh đã xóa từ trước).
+
+### 16.4 Backlog (không chặn S2)
+1. Công kích % và Hồi sinh lực chưa có thẻ riêng ở Thuộc tính.
+2. Màn chi tiết ở 550×278, 811×260 vẫn phải cuộn.
+3. May mắn ở sảnh luôn 0 (chỉ tăng bằng thẻ trong trận).
+4. S4 phối hợp Combat Lab theo Prompt 07, không xây Lab trùng.
+5. Cần chủ game cho biết Prompt 07 / Combat Lab hiện ở đâu (trong repo chưa thấy).
 
 ## 13. Không làm trong phạm vi này
 Không sửa source; không đổi hệ số kỹ năng, `pw`, `hit`, `hurtPlayer`, đường cong giáp; không đổi VFX/asset/kit; không đổi XP, rơi đồ, cường hóa; không triển khai Trấn Tà; không tách tốc đánh/hồi chiêu (chờ Alpha); không đặt trần mới ảnh hưởng sức mạnh.

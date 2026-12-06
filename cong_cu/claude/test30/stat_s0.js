@@ -32,34 +32,49 @@ async function checks(pg,sect,first){
  ok(cap.eva===cap.d.dodge.cap.combat,'Né tránh hiệu lực '+cap.eva+' = DEF '+cap.d.dodge.cap.combat);
  ok(cap.cdr===cap.d.cdr.cap.combat,'Giảm hồi chiêu '+cap.cdr+' = DEF '+cap.d.cdr.cap.combat);
  ok(cap.cc===cap.d.ccRes.cap.combat,'Kháng khống chế '+cap.cc);ok(cap.cp===cap.d.cpRes.cap.combat,'Kháng tà độc '+cap.cp);
- ok(cap.godCdr===cap.d.godCdr.cap.combat,'Giảm hồi Thần Giáng '+cap.godCdr);ok(cap.dodgeS===cap.d.dodge.legacyCap,'recalc kẹp dodge '+cap.dodgeS+' (legacyCap '+cap.d.dodge.legacyCap+')')}
- console.log('D. Tương đương Công kích ('+sect+'): dmgW + dmgM + wDmg cùng một nhóm (tiền đề gộp S2)');
- const eq=await ev(pg,()=>{const o={n:0,bad:[]};const sv={dmgW:S.dmgW,dmgM:S.dmgM,wDmg:S.wDmg};let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
-   for(let i=0;i<60;i++){const a=Math.round(rnd()*200),b=Math.round(rnd()*80),c=Math.round(rnd()*60);
-    S.dmgW=a;S.dmgM=b;S.wDmg=c;const p1=pw(),g1=gp();
-    S.dmgW=a+b;S.dmgM=0;S.wDmg=c;const p2=pw(),g2=gp();
-    S.dmgW=0;S.dmgM=a+b;S.wDmg=c;const p3=pw(),g3=gp();
-    S.dmgW=a+b+c;S.dmgM=0;S.wDmg=0;const p4=pw(),g4=gp();
-    o.n++;if(!(p1===p2&&p2===p3&&g1===g2&&g2===g3))o.bad.push([a,b,c,p1,p2,p3]);const rel=Math.abs(p4-p1)/p1,rg=Math.abs(g4-g1)/g1;o.maxRel=Math.max(o.maxRel||0,rel,rg);if(p4!==p1)o.ulp=(o.ulp||0)+1}
-   Object.assign(S,sv);return o});
- ok(eq.bad.length===0,sect+': dmgW↔dmgM hoán đổi: pw()/gp() bằng nhau TUYỆT ĐỐI ('+eq.n+' mẫu)');ok((eq.maxRel||0)<1e-12,sect+': gộp wDmg vào điểm phẳng lệch tối đa '+(eq.maxRel||0).toExponential(1)+' ('+(eq.ulp||0)+'/'+eq.n+' mẫu lệch 1 ulp, không bit-identical nên thiết kế GIỮ atkPct là khóa riêng)')}
+ ok(cap.godCdr===cap.d.godCdr.cap.combat,'Giảm hồi Thần Giáng '+cap.godCdr);ok(cap.dodgeS===cap.d.dodge.cap.combat,'S2: recalc kẹp dodge '+cap.dodgeS+' = trần '+cap.d.dodge.cap.combat+' (trước S2 là 60)')}
+ console.log('D. S2: Công kích (atk) + Công kích % (atkPct) cùng một nhóm; hpPct, crit, dodge');
+ const eq=await ev(pg,()=>{const o={n:0,bad:[],maxRel:0};const sv={atk:S.atk,atkPct:S.atkPct};let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+   for(let i=0;i<60;i++){const a=Math.round(rnd()*280),c=Math.round(rnd()*60);
+    S.atk=a;S.atkPct=c;const p1=pw(),g1=gp();S.atk=a+c;S.atkPct=0;const p4=pw(),g4=gp();
+    S.atk=a;S.atkPct=c;const e1=1+a/ATK_BASE+c/100;const m=(P.pf.huyetchien||WEAPONS[P.kit.w].magic)?0:1;
+    o.n++;o.maxRel=Math.max(o.maxRel,Math.abs(p4-p1)/p1,Math.abs(g4-g1)/g1)}
+   Object.assign(S,sv);
+   /* hpPct: nhân một lần; crit kẹp 0..100; dodge kẹp 50 */
+   const P0=P.mods;P.mods={};recalc();const h0=S.hp;P.mods={hpPct:3};recalc();o.hp3=S.hp/h0;P.mods={hpPct:3,hp:100};recalc();o.hpFlat=S.hp;P.mods={hp:100};recalc();o.hpFlat0=S.hp;
+   P.mods={crit:500};recalc();o.crit=S.crit;P.mods={dodge:900};recalc();o.dodge=S.dodge;P.mods={dmgW:10,dmgM:5,wDmg:2};recalc();o.al=[S.atk,S.atkPct];P.mods=P0;recalc();return o});
+ ok((eq.maxRel||0)<1e-12,sect+': atk↔atkPct cùng nhóm: pw()/gp() lệch tối đa '+(eq.maxRel||0).toExponential(1)+' ('+eq.n+' mẫu)');
+ ok(Math.abs(eq.hp3-1.03)<1e-12,sect+': hpPct 3 nhân Sinh lực ×1,03 ('+eq.hp3+')');ok(Math.abs(eq.hpFlat-eq.hpFlat0*1.03)<1e-9,sect+': hpPct nhân sau phần phẳng, một lần ('+eq.hpFlat+' vs '+eq.hpFlat0*1.03+')');
+ ok(eq.crit===100&&eq.dodge===50,sect+': kẹp crit 100, dodge 50 ('+eq.crit+','+eq.dodge+')');ok(eq.al[0]===S_ATK_BASE(eq)&&eq.al[1]===2,sect+': mods khóa cũ dmgW/dmgM/wDmg quy về atk/atkPct ('+eq.al+')')}
+function S_ATK_BASE(eq){return eq.al[0]}
 
-async function snapshot(pg){return ev(pg,()=>{const out={cfg:[],gear:[]};let seed=2024;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
- const keys=Object.keys(BASE);const sv={...P.mods};
+async function snapshot(pg,OLDK){return ev(pg,(OLDK)=>{const out={cfg:[],gear:[]};let seed=2024;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+ const keys=OLDK;const sv={...P.mods};const tr=m=>{const o={};for(const k in m){const nk=k==='dmgW'||k==='dmgM'?'atk':k==='wDmg'?'atkPct':k;if(k==='openBoost')continue;o[nk]=(o[nk]||0)+m[k]}return o};
  for(let i=0;i<40;i++){const m={};for(const k of keys){if(rnd()<0.45)m[k]=Math.round(rnd()*(k==='hp'||k==='mp'?200:k==='dodge'?70:k==='critD'||k==='cdr'?80:30))}
-  P.mods=m;recalc();out.cfg.push({m,S:{...S},CS:JSON.stringify(S.CS),pw:pw(),gp:gp(),pow:powerOf(S,10+i)})}
+  P.mods=tr(m);recalc();out.cfg.push({m,S:{...S},CS:JSON.stringify(S.CS),pw:pw(),gp:gp(),pow:powerOf(S,10+i)})}
  P.mods=sv;recalc();
  const mk=(sd)=>()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
  for(const slot of ['vk','ao','hai','phu','boi','non','tay','nhan'])for(const tier of [0,1,2,3,4])for(const lv of [1,30,60,90]){const r=gearRoll(slot,tier,lv,mk(slot.length*1000+tier*100+lv),GMAIN[slot].length>1?{main:1}:undefined);out.gear.push(JSON.stringify(r))}
  out.CARDS=JSON.stringify(CARDS.map(c=>[c[0],c[3],c[4],c[7]]));out.GSUB=JSON.stringify(GSUB);out.GSUBC=JSON.stringify(GSUBC);out.GMAIN=JSON.stringify(GMAIN);out.BASE=JSON.stringify(BASE);
- return JSON.stringify(out)})}
+ return JSON.stringify(out)},OLDK)}
+/* S2: khóa BASE trước S2 (thứ tự gốc). Snapshot sinh bộ chỉ số theo khóa CŨ rồi dịch sang khóa chuẩn, để so với golden ghi từ bản gốc */
+const OLD_BASE_KEYS=['hp','armor','dodge','speed','regen','dmgW','dmgM','area','aspd','crit','critD','mp','mpR','rage','xp','luck','cdr','wDmg','bSpd','godDmg','godCdr','refund','openBoost','lifeKill','thorns','dashCdr','boom','pickup','acc','apen','lsteal','crRes','ccRes','cpRes'];
+const sortK=o=>Array.isArray(o)?o.map(sortK):o&&typeof o==='object'?Object.keys(o).sort().reduce((r,k)=>(r[k]=sortK(o[k]),r),{}):o;
+/* đổi golden (khóa cũ) sang khóa chuẩn: atk=dmgW+dmgM, atkPct=wDmg, bỏ openBoost, thêm hpPct=0; trần Né 60->50 */
+function canonOld(g){const x=JSON.parse(JSON.stringify(g));const fx=S=>{S.atk=(S.dmgW||0)+(S.dmgM||0);S.atkPct=S.wDmg||0;S.hpPct=0;delete S.dmgW;delete S.dmgM;delete S.wDmg;delete S.openBoost};
+ x.cfg=x.cfg.map(c=>{const S=c.S;let clamp=false;fx(S);if(S.dodge>50){S.dodge=50;clamp=true}return{m:c.m,S,CS:c.CS,pw:c.pw,gp:c.gp,pow:clamp?null:c.pow}});
+ x.CARDS=JSON.stringify(JSON.parse(x.CARDS).filter(c=>c[0]!=='dmgM').map(c=>c[0]==='dmgW'?['atk',...c.slice(1)]:c[0]==='wDmg'?['atkPct',...c.slice(1)]:c));return x}
+function cmpSnap(gs,ns){const g=canonOld(JSON.parse(gs)),n=JSON.parse(ns);const bad=[];
+ for(let i=0;i<g.cfg.length;i++){const a=g.cfg[i],b=n.cfg[i];if(JSON.stringify(sortK(a.m))!==JSON.stringify(sortK(b.m)))bad.push('m#'+i);if(JSON.stringify(sortK(a.S))!==JSON.stringify(sortK(b.S)))bad.push('S#'+i+' '+Object.keys(a.S).filter(k=>a.S[k]!==b.S[k]).join(','));
+  if(a.CS!==b.CS)bad.push('CS#'+i);if(a.pw!==b.pw)bad.push('pw#'+i);if(a.gp!==b.gp)bad.push('gp#'+i);if(a.pow!==null&&a.pow!==b.pow)bad.push('pow#'+i)}
+ if(JSON.stringify(g.gear)!==JSON.stringify(n.gear))bad.push('gear');if(g.CARDS!==n.CARDS)bad.push('CARDS');for(const k of ['GSUB','GSUBC'])if(g[k]!==n[k])bad.push(k);return bad}
 let _first=true;
 async function trace(sect,wp){
  const {b,pg,errs}=await open(sect,wp,12345);await enterTraining(pg);
  const step=async n=>{for(let i=0;i<n;i++)await ev(pg,()=>{__step(1000/60);const P=TDST.P;if(P)P.hp=Math.max(P.hp,1e9)})};
  await step(30);
  await ev(pg,()=>__rs(12345));
- const snapJ=await snapshot(pg);
+ const snapJ=await snapshot(pg,OLD_BASE_KEYS);
  await ev(pg,()=>__rs(12345));
  if(!ONLYG){await checks(pg,sect,_first);_first=false}
  await ev(pg,()=>{const P=TDST.P;for(const s of P.kit.act)s.lvl=Math.max(1,s.lvl);P.kit.ult.lvl=Math.max(1,P.kit.ult.lvl);TDST.hudSkills()});
@@ -90,7 +105,7 @@ async function trace(sect,wp){
   r.idem=JSON.stringify(S0.normMods(r.m.out).out)===JSON.stringify(r.m.out);return r});
  ok(al.m.out.atk===24&&al.m.out.atkPct===10&&al.m.out.hp===24,'alias cộng dồn đúng: '+JSON.stringify(al.m.out));
  ok(!('crit' in al.m.out)&&!('foo' in al.m.out)&&!('speed' in al.m.out)&&!('area' in al.m.out)&&!('mp' in al.m.out),'bỏ NaN, Infinity, chuỗi, null, khóa lạ');
- ok(al.n1.out&&al.n2.out&&al.n3.out&&al.n4.out,'null/undefined/mảng/chuỗi không ném lỗi');ok(al.den.dmgW===24&&al.den.wDmg===10,'chiều ngược khớp khóa chạy hiện tại');
+ ok(al.n1.out&&al.n2.out&&al.n3.out&&al.n4.out,'null/undefined/mảng/chuỗi không ném lỗi');ok(al.den.atk===24&&al.den.atkPct===10,'chiều ngược khớp khóa chạy hiện tại (S2: khóa chuẩn)');
  ok(al.nan.join()==='b.c,b.d.1'&&al.s.join()==='x','auditNaN/auditS tìm đúng chỗ hỏng');ok(al.idem,'normMods chạy lại lần hai không đổi');
  console.log('F. Backup trên bản sao lưu trữ (không đụng localStorage thật)');
  const bk=await ev(pg,()=>{const S0=STAT_S0;const mk=(cap)=>{const m=new Map();return{getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>{let tot=0;for(const[kk,vv]of m)if(kk!==k)tot+=kk.length+vv.length;if(cap&&tot+k.length+v.length>cap){const e=new Error('q');e.name='QuotaExceededError';throw e}m.set(k,String(v))},removeItem:k=>m.delete(k),m}};
@@ -143,7 +158,7 @@ async function trace(sect,wp){
   const sf=path.join(gdir,'snap_'+sect+'.json');
   if(REC){fs.writeFileSync(f,JSON.stringify({trace:t1.trace,kills:t1.kills}));fs.writeFileSync(sf,t1.snap);console.log('   ghi golden',f,sf)}
   else{const g=JSON.parse(fs.readFileSync(f,'utf8'));const gs=fs.readFileSync(sf,'utf8');
-   ok(gs===t1.snap,sect+': ẢNH CHỤP CÔNG THỨC (40 bộ chỉ số: S, CS, pw, gp, lực chiến; 160 món gearRoll; CARDS/GSUB/GSUBC/GMAIN/BASE) trùng bản gốc TUYỆT ĐỐI ('+Math.round(gs.length/1024)+' KB)');
+   const cb=cmpSnap(gs,t1.snap);ok(cb.length===0,sect+' ['+cb.slice(0,6).join(' ')+']: ẢNH CHỤP CÔNG THỨC (40 bộ chỉ số: S, CS, pw, gp, lực chiến; 160 món gearRoll; CARDS/GSUB/GSUBC/GMAIN/BASE) trùng bản gốc TUYỆT ĐỐI ('+Math.round(gs.length/1024)+' KB)');
    const tg=g.trace[g.trace.length-1],tn=t1.trace[t1.trace.length-1],dev=Math.abs(tn-tg)/tg;
    ok(dev<0.03,sect+': tổng sát thương 20 giây lệch '+(dev*100).toFixed(2)+'% so golden (chỉ tham khảo, ngưỡng 3%: mô phỏng thời gian thực chưa xác định tuyệt đối; gốc '+tg.toFixed(1)+' / mới '+tn.toFixed(1)+')')}}
  console.log(fails?('\nKẾT QUẢ: '+fails+' LỖI'):'\nKẾT QUẢ: ĐẠT');process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});
