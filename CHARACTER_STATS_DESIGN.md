@@ -607,17 +607,20 @@ Kiểm bằng tự động: duyệt mọi món trong 3000 mẫu `gearRoll` mỗi
 ### 11.4 Bộ kiểm thử migration (khi được duyệt)
 `test30/stat_migrate.js`: (1) save mẫu cũ có đủ dmgW/dmgM/wDmg/crRes/accuracy; (2) save trống; (3) save thiếu `gv`; (4) save có khóa lạ; (5) save có `NaN`, chuỗi, `null` trong `mods`; (6) chạy migration 3 lần; (7) 3000 món × 8 ô × 5 phẩm × cấp 1–90; (8) so `pw()` trước/sau 5.4; (9) lực chiến hiển thị không `NaN`; (10) tải `cp` cũ và tiếp tục chạy `sect_smoke.js` 8 phái.
 
-### 11.5 Kế hoạch triển khai (nếu được duyệt)
-| Bước | Nội dung | Ảnh hưởng sức mạnh |
-|---|---|---|
-| S0 **(ĐÃ LÀM, mục 14)** | `STAT_DEF`, `STAT_ALIAS`, kiểm NaN, backup, **test hồi quy**. **Ràng buộc:** không thay đổi hành vi chiến đấu và không ghi vào dữ liệu trang bị thực tế; backup chỉ **đọc** save; migration KHÔNG được chạy cho tới khi duyệt | không |
-| S1 | Nhãn/mô tả (QĐ 5, 7), giao diện mới | không |
-| S2 | Gộp `dmgW/dmgM→atk`, `wDmg→atkPct`; xóa `openBoost`; trần Né 50, kẹp `crit` | **không** (hồi quy 5.4) |
-| S3 | Loại `crRes`/`acc` khỏi pool + migration đồ (11.2) | ⚠ **chờ Q11** |
-| S4 | Lực chiến baseline (chạy song song, chưa thay) + Combat Lab | không (hiển thị thử) |
-| S5 | **Sau Alpha:** tách chức năng Tốc đánh / Giảm hồi chiêu / Giảm hồi Thần Giáng, gộp `bSpd` | ⚠ có |
+### 11.5 Kế hoạch triển khai (cập nhật 07/12)
+| Bước | Nội dung | Ảnh hưởng sức mạnh | Trạng thái |
+|---|---|---|---|
+| S0 | `STAT_DEF`, `STAT_ALIAS`, kiểm NaN, backup, test hồi quy (không đổi hành vi, không ghi dữ liệu trang bị thực, migration chưa chạy) | không | **XONG** (mục 14, 51/51) |
+| S1 | Nhãn/mô tả đúng hành vi (QĐ 5, 7), thẻ chi tiết chỉ số ở màn Nhân Vật | không | **XONG, đã nghiệm thu** (mục 15) |
+| S2 | Gộp `dmgW/dmgM→atk`, `wDmg→atkPct`; xóa `openBoost`; trần Né 50; kẹp `crit`; thêm `hpPct` (giá trị 0) | **không** (hồi quy 5.4) | **CHỜ Q30** |
+| S3 | Ngừng tạo Chính Xác/Kháng Bạo Kích; thêm dòng bể Áo/Nón/Đai; migration đồ cũ (11.2) | ⚠ có (dòng chết thành dòng sống, đã chấp nhận) | **CHỜ Q30, Q31, và duyệt riêng trước khi chạy migration thật** |
+| S4 | Lực chiến baseline (song song, chưa thay) + Combat Lab (`?lab=1`) | không | chờ S2 |
+| S6 (mới) | Trấn Tà: `enemyFamily`, dòng riêng `item.tt` (Vũ khí, Hộ phù), hệ số trong `hit()`, Hộ Đạo, Nhiếp Hồn | ⚠ có khi có đồ Trấn Tà; không có `item.tt` thì ×1 | chờ Q24, Q27, Q32, Q33 và kết quả Lab |
+| S5 | **Sau Alpha:** tách Tốc đánh / Giảm hồi chiêu / Giảm hồi Thần Giáng, gộp `bSpd` | ⚠ có | sau cân bằng Alpha |
 
----
+**Thứ tự đề xuất:** S0 ✓ → S1 ✓ → (duyệt Q30, Q31) → S2 → S3 (migration thật chỉ chạy sau duyệt riêng) → S4 → S6 → S5.
+**Phụ thuộc:** S3 cần S2 (khóa `atk`, `atkPct`, `hpPct`, bảng alias) và Q31. S4 cần S2 (đọc khóa mới). S6 cần S4 để hiệu chỉnh số, cần bảng phân họ quái (Q24) và quyết định Q32, Q33. S5 cần số liệu Lab và Alpha.
+**Lý do thêm S6:** Trấn Tà là cơ chế gameplay mới (đồ có dòng riêng, hệ số sát thương mới, giảm sát thương nhận, thưởng Linh Hồn). Tách riêng để S1–S3 chỉ là dọn dẹp/đồng bộ chỉ số, không trộn với cơ chế mới.
 
 ## 12. Câu hỏi: trạng thái Q1–Q10 và quyết định còn thiếu
 
@@ -722,6 +725,36 @@ Mô phỏng sát thương 20 giây trong thời gian thực **chưa xác định
 
 ### 14.5 Điều kiện để sang S1
 Chủ game duyệt: bảng 4.1 (kể cả `hpPct`, Q30), Q31–Q36, và 6 dòng phân họ (4.3.1b). S1 chỉ đổi nhãn/mô tả và giao diện, không đổi sức mạnh.
+
+## 15. BÁO CÁO S1 (nghiệm thu 07/12)
+
+**Phạm vi đã duyệt:** nhãn/mô tả (QĐ 5, 7) và giao diện chi tiết chỉ số. Không đổi công thức, số liệu, kỹ năng Final, dữ liệu trang bị; migration chưa chạy.
+
+### 15.1 File đã sửa
+| File | Nội dung |
+|---|---|
+| `game/index.html` | `STATN` và `GSTAT` (chỉ nhãn); mô tả thẻ Né tránh (`CARDS`, chỉ chữ); `nvStatsHTML` viết lại, thêm `NV_INFO`, `nvInfoHTML`, biến `nvInfo`/`NVV`; 3 chỗ trong handler click; một khối CSS `s1stats`; `renderNV` đặt lại `nvInfo`. **Không đụng** `recalc`, `pw`, `gp`, `hit`, `hurtPlayer`, `BASE`, `GSUB`, `GMAIN`, `powerOf` |
+| `cong_cu/claude/test30/stat_s0.js` | snapshot `CARDS` chỉ so số (khóa, giá trị, đơn vị, trần), không so chuỗi mô tả |
+| `cong_cu/claude/test30/golden/snap_*.json` (3 file) | trường `CARDS` rút còn số, suy ra từ chính dữ liệu bản gốc đã ghi |
+| `CHARACTER_STATS_DESIGN.md` | báo cáo này |
+
+### 15.2 So sánh hành vi trước/sau S1
+| Mục | Trước | Sau |
+|---|---|---|
+| Hồi sinh lực (nhãn) | "HP/giây" (sai đơn vị) | "mỗi 5 giây" (đúng `regen×0,2`) |
+| Kháng tà độc (mô tả) | "Độc, Nguyền, Chảy Máu, Thiêu" | chỉ Độc (đúng hành vi) |
+| Né tránh (thẻ) | "tối đa 60%" | "tối đa 50% kể cả 5% gốc" |
+| Tên | Cơ duyên, Tu vi nhận, Hút huyết, Tỉ lệ bạo kích, Sát thương bạo kích | May mắn, Kinh nghiệm, Hút sinh lực, Tỷ lệ chí mạng, Sát thương chí mạng |
+| Thẻ trong tab | Chính Xác, Kháng Bạo Kích (hai chỉ số vô dụng) | thay bằng May mắn và Tốc đánh thường; mỗi tab vẫn 8 thẻ |
+| Chạm thẻ chỉ số | không có phản ứng | mở màn chi tiết: Tác dụng, Công thức, Giới hạn, Nguồn, Lượt này; có nút Quay lại; tab ẩn khi đang mở chi tiết |
+| Tooltip Tốc đánh / Tốc đánh thường | không có | đúng nguyên văn Q18 |
+| Số liệu chỉ số, sát thương, lực chiến | | **giống hệt** (ảnh chụp công thức trùng tuyệt đối) |
+
+### 15.3 Kết quả kiểm thử
+- **Hồi quy `stat_s0.js` trên bản S1: 51/51 đạt.** Ảnh chụp công thức 3 phái Final trùng bản gốc tuyệt đối (40 bộ chỉ số, 160 món `gearRoll`, `BASE`, `GSUB`, `GSUBC`, `GMAIN`, số liệu thẻ). Sát thương mô phỏng 20 giây lệch Mao Sơn 0,64%, Thiên Cương 0,59%, Trảm Yêu 0,02% (mô phỏng chưa xác định tuyệt đối, bản gốc tự chạy lại cũng lệch cỡ đó). Save thật không đổi.
+- **Chụp và đo 8 cỡ màn** (550×278, 811×260, 667×375, 852×393, 932×430, 956×440, 1100×620, 1280×720): mỗi tab đủ 8 thẻ, 0 thẻ tràn ngang, 0 lỗi trang, chạm thẻ rồi Quay lại và đổi tab hoạt động. Đã mở ảnh để soi ở 550×278 và 852×393; sáu cỡ còn lại kiểm bằng số đo (chưa mở từng ảnh).
+- **Lỗi phát sinh:** (1) vùng đọc chi tiết ở màn thấp chỉ 91–116 px do tab chiếm chỗ: đã vá bằng cách ẩn tab khi mở chi tiết (nay 151–161 px ở 811×260 và 550×278). (2) Bảng gợi ý GPU của trình duyệt headless (`#gpuTip`) chặn chuột trong kiểm thử: lỗi của môi trường test, không phải của game; test đã ẩn nó. (3) Golden `CARDS` có chuỗi mô tả nên báo lỗi giả khi đổi chữ: đã chuyển sang so số.
+- **Hạn chế còn lại:** chi tiết ở 550×278 và 811×260 vẫn phải cuộn (chạm nội dung kéo xuống) vì chiều cao màn thấp; Công kích % và Hồi sinh lực hiển thị gộp trong mô tả thẻ chứ chưa là thẻ riêng; thẻ May mắn luôn 0 ở sảnh (chỉ tăng bằng thẻ trong trận).
 
 ## 13. Không làm trong phạm vi này
 Không sửa source; không đổi hệ số kỹ năng, `pw`, `hit`, `hurtPlayer`, đường cong giáp; không đổi VFX/asset/kit; không đổi XP, rơi đồ, cường hóa; không triển khai Trấn Tà; không tách tốc đánh/hồi chiêu (chờ Alpha); không đặt trần mới ảnh hưởng sức mạnh.
