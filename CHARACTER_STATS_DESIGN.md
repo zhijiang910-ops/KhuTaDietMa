@@ -214,7 +214,7 @@ Số cộng thẻ lấy từ `CARDS` (L6520), trần lấy từ code hiện tạ
 | 7 | Công kích % | `atkPct` (cũ `wDmg`) | % | +1% = +1% sát thương chiêu, **cùng nhóm cộng với Công kích** | như dòng 6 | T +10 · B | không | HS + TR | **GỘP tên**: `wDmg`→`atkPct`; hiện thành dòng riêng "Công kích %" |
 | 8 | Tỷ lệ chí mạng | `crit` | % | Xác suất bạo kích | `P = min(100, crit + thưởng Liên kích − kháng bạo kích quái)`; gốc 5 | T +3 · Đ · B · N | **100** (hiện chỉ kẹp trong `hit()`; đề xuất kẹp cả trong `S`, không đổi sức mạnh) | HS + TR | GIỮ |
 | 9 | Sát thương chí mạng | `critD` | % (tổng, gốc 150) | Hệ số khi bạo kích | `d ×= max(1,25 ; (critD − kháng bạo quái×0,5)/100)` | T +12 · Đ · B | không | HS + TR | GIỮ |
-| 10 | Tốc đánh | `aspd` | % cộng thêm | Nhịp đòn thường **và** tốc hồi chiêu skill (×1/3) và đòn Thần Giáng (×1/2) | đòn thường `max(cd,0,85)/(1+(aspd+bSpd)/100)`; tick hồi chiêu skill `×(1+aspd/300)`; đòn Thần Giáng `×(1+aspd/200)` | T +7 · Đ · B | không | HS + TR | GIỮ nguyên hành vi; **CHỜ CÂN BẰNG ALPHA** (tách chức năng, 6.6) |
+| 10 | Tốc đánh | `aspd` | % cộng thêm | Nhịp đòn thường **và** tốc hồi chiêu skill (×1/3) và đòn Thần Giáng (×1/2) | đòn thường `max(cd ; 0,85)/(1+(aspd+bSpd)/100)`; tick hồi chiêu skill `×(1+aspd/300)`; đòn Thần Giáng `×(1+aspd/200)` | T +7 · Đ · B | không | HS + TR | GIỮ nguyên hành vi; **CHỜ CÂN BẰNG ALPHA** (tách chức năng, 6.6) |
 | 11 | Tốc đánh thường | `bSpd` | % | Chỉ nhịp đòn thường (**tên giữ, Q18**) | `asp = 1 + aspd/100 + bSpd/100` (chỉ đòn thường) | T +10 · B · (Đ qua alias cũ `GS2K`) | không | HS + TR | GIỮ nguyên hành vi; **CHỜ CÂN BẰNG ALPHA** |
 | 12 | Giảm hồi chiêu | `cdr` | % | Giảm hồi chiêu skill chủ động (không áp cho đại chiêu X) | `cd × (1 − min(40,cdr)/100) × (1 − 0,06×(cấp tu luyện−1))` | Đ · B | **40** | HS | GIỮ |
 | 13 | Xuyên phòng thủ | `apen` | % | Bỏ qua một phần giáp, **chỉ với Tinh Anh/Trùm** | `giáp quái ×= (1 − min(100,apen)/100)`; rồi `d ×= 50/(50+giáp)` | Đ | 100 (trong `hit`) | HS | GIỮ |
@@ -238,9 +238,9 @@ Số cộng thẻ lấy từ `CARDS` (L6520), trần lấy từ code hiện tạ
 **Tooltip bắt buộc cho hai chỉ số tốc đánh (Q18, chưa gộp):**
 - *Tốc đánh* (`aspd`): "Tăng tốc độ đòn thường. Đồng thời làm kỹ năng chủ động hồi chiêu nhanh hơn (hiệu lực bằng 1/3) và đòn thường của Thần Giáng nhanh hơn (hiệu lực bằng 1/2)."
 - *Tốc đánh thường* (`bSpd`): "Chỉ tăng tốc độ đòn thường. Không ảnh hưởng hồi chiêu kỹ năng hay Thần Giáng."
-Hai chỉ số cộng chung khi tính nhịp đòn thường: `nhịp = max(chu kỳ,0,85) / (1 + (Tốc đánh + Tốc đánh thường)/100)`.
+Hai chỉ số cộng chung khi tính nhịp đòn thường: `nhịp = max(chu kỳ ; 0,85) / (1 + (Tốc đánh + Tốc đánh thường)/100)`.
 
-**Đã xóa/ẩn (không nằm trong 26):** `dmgM` (gộp vào #6), `openBoost` (xóa, đã xác nhận), `crRes` và `acc` (loại khỏi pool Lv90 và UI; khóa giữ ẩn để đọc bản lưu cũ, xóa hẳn khi chủ game duyệt sau migration ổn định).
+**Đã xóa/ẩn (không nằm trong 26):** `dmgM` (gộp vào #6), `openBoost` (xóa, đã xác nhận), `crRes` và `acc` (ngừng tạo trên mọi trang bị, mọi cấp (Q19), ẩn khỏi UI; khóa giữ ẩn để đọc bản lưu cũ, xóa hẳn khi chủ game duyệt sau migration ổn định).
 
 ### 4.2 Bốn dị năng (mô tả đầy đủ, **chưa loại bỏ**)
 
