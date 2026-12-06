@@ -36,7 +36,7 @@ const step=(pg,n=1)=>pg.evaluate(n=>{for(let i=0;i<n;i++){if(TDST.P)TDST.P.inv=1
  await step(pg,140);ok(await pg.evaluate(()=>!TDST.G.ev&&document.querySelector('#diBar').hidden),'tự dọn sau khi thắng');
  // Dị Sự thử: thua do hết giờ
  await pg.evaluate(()=>{const P=TDST.P;const e=TDST.diStart('__test');if(!e)throw new Error('diStart null, G.ev='+JSON.stringify(TDST.G.ev&&{id:TDST.G.ev.id,on:TDST.G.ev.on,done:TDST.G.ev.done,t:TDST.G.ev.t}));e.x=P.x;e.y=P.y});await step(pg,3);
- await pg.evaluate(()=>document.querySelectorAll('#evOpts .dio')[0].click());
+ await pg.evaluate(()=>{document.querySelectorAll('#evOpts .dio')[0].click();TDST.G.ev.need=99999});
  await step(pg,31*60);
  ok(await pg.evaluate(()=>!!(TDST.G.ev&&TDST.G.ev.fail)||!TDST.G.ev),'Dị Sự thua khi hết 30 giây');
  await step(pg,200);

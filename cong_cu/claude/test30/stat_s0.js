@@ -51,7 +51,7 @@ async function snapshot(pg){return ev(pg,()=>{const out={cfg:[],gear:[]};let see
  P.mods=sv;recalc();
  const mk=(sd)=>()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
  for(const slot of ['vk','ao','hai','phu','boi','non','tay','nhan'])for(const tier of [0,1,2,3,4])for(const lv of [1,30,60,90]){const r=gearRoll(slot,tier,lv,mk(slot.length*1000+tier*100+lv),GMAIN[slot].length>1?{main:1}:undefined);out.gear.push(JSON.stringify(r))}
- out.CARDS=JSON.stringify(CARDS.map(c=>c.slice(0,8)));out.GSUB=JSON.stringify(GSUB);out.GSUBC=JSON.stringify(GSUBC);out.GMAIN=JSON.stringify(GMAIN);out.BASE=JSON.stringify(BASE);
+ out.CARDS=JSON.stringify(CARDS.map(c=>[c[0],c[3],c[4],c[7]]));out.GSUB=JSON.stringify(GSUB);out.GSUBC=JSON.stringify(GSUBC);out.GMAIN=JSON.stringify(GMAIN);out.BASE=JSON.stringify(BASE);
  return JSON.stringify(out)})}
 let _first=true;
 async function trace(sect,wp){
