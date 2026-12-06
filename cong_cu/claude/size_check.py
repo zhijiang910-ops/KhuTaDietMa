@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Kiểm cỡ quái so với nhân vật chính (chủ game 25/11: QUÁI THƯỜNG VÀ TINH ANH PHẢI NHỎ HƠN MAIN).
+"""Kiểm cỡ Idle và dáng đi của quái thường/Tinh Anh so với nhân vật chính.
 Main cao 106 px sprite x 0,98 (HERO.SC gốc) = ~104 px thế giới. Mini-boss và trùm được to hơn.
+Khung vung vũ khí không dùng để tính chiều cao thường trực của quái.
 Chạy: python3 cong_cu/claude/size_check.py  (thoát mã 1 nếu có quái thường/Tinh Anh >= main)"""
 import json,re,sys
+from functools import lru_cache
 from pathlib import Path
 from PIL import Image
 S=open('game/index.html',encoding='utf-8').read()
@@ -24,6 +26,22 @@ atlas={}
 for file in Path('game').glob('quai-*-atlas.js'):
     text=file.read_text(encoding='utf-8').strip()
     atlas.update(json.loads(text.split('{}, ',1)[1].removesuffix(');')))
+
+@lru_cache(maxsize=None)
+def standing_height(sprite):
+    meta = atlas[sprite]
+    path = Path('game') / meta['src'].split('?', 1)[0]
+    with Image.open(path) as sheet:
+        alpha = sheet.getchannel('A')
+        w, h = meta['w'], meta['h']
+        heights = []
+        for state in ('idle', 'run'):
+            for x, y in meta['anims'][state]['f']:
+                bounds = alpha.crop((x, y, x + w, y + h)).getbbox()
+                if bounds:
+                    heights.append(bounds[3] - bounds[1])
+    return max(heights) * meta['scale']
+
 mapped={}
 for table in re.findall(r'const QUAI_(?:THUONG|TINH_ANH)=\{([^}]+)\}',S):
     mapped.update(re.findall(r"(\w+):'([^']+)'",table))
@@ -36,8 +54,7 @@ for k,body in sorted(et.items()):
     if 'boss:1' in body or 'mini:1' in body or k in THULINH:continue
     if k in mapped:
         sp=mapped[k]
-        meta=atlas[sp]
-        h=meta['bodyHeight']*meta['scale']
+        h=standing_height(sp)
     else:
         try:h=vh(sp)*sc
         except OSError:continue
@@ -47,8 +64,7 @@ for k,body in sorted(et.items()):
     print(f'{"OK " if ok else "LON"} {k:12s} {sp:12s} {h:5.0f} px  (giới hạn {HERO*lim:.0f})')
 for k,sp in sorted(mapped.items()):
     if k in et or k in THULINH: continue
-    meta=atlas[sp]
-    h=meta['bodyHeight']*meta['scale']
+    h=standing_height(sp)
     ok=h<=HERO*0.85
     bad+=not ok
     print(f'{"OK " if ok else "LON"} {k:12s} {sp:12s} {h:5.0f} px  (giới hạn {HERO*0.85:.0f})')

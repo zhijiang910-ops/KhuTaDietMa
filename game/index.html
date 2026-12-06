@@ -3559,6 +3559,7 @@ html body #lbm.fr3 .fpaper.nvp .frib,html body #menu.vaf .fpaper.nvp .frib{
 html body #menu.vaf .vasc{padding:calc(var(--u)*8) calc(var(--u)*13) calc(var(--u)*10)!important;gap:calc(var(--u)*7)!important;justify-content:space-between}
 html body #menu.vaf #mapArt{aspect-ratio:16/7.4!important;max-height:calc(var(--u)*168)!important;border:1.5px solid #9c7844!important;border-radius:calc(var(--u)*6)!important}
 html body #menu.vaf #maps{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:calc(var(--u)*6)!important}
+html body #menu.vaf #maps:has(> .opt:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
 html body #menu.vaf #maps .opt{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--u)*5) 3px!important;border:1px solid #735632!important;border-radius:calc(var(--u)*5)!important;background:linear-gradient(180deg,#241810,#120c08)!important;color:#dfd0b0!important}
 html body #menu.vaf #maps .opt.on{border-color:#f0be64!important;background:linear-gradient(180deg,#6e1c16,#320a08)!important;color:#fff2cc!important}
 html body #menu.vaf #maps .opt small{font-size:max(6.5px,calc(var(--u)*14.5))!important;color:#bfa982!important}
@@ -4042,9 +4043,9 @@ html body #wtime.warn svg path{stroke:#F5DFB0!important}html body #wtime.warn sv
  </div>
 </section>
 
-<script src="quai-thuong-atlas.js?v=idle-pair-fall-2"></script>
+<script src="quai-thuong-atlas.js?v=roster-final-native-1"></script>
 <script src="quai-cap-cao-atlas.js"></script>
-<script src="quai-thu-linh-atlas.js?v=master-idle-3"></script>
+<script src="quai-thu-linh-atlas.js?v=px-weapons-1"></script>
 <script>
 {
 'use strict';
@@ -4163,7 +4164,10 @@ function chEnsure(h){if(!h||h._ld||!h.lazy)return;h._ld=1;const w=i=>{PENDING.ad
 function needMons(types){for(const t of types){const m=ESPR[t];if(m)chEnsure(CH[m[0]])}}
 function monPending(t){const m=ESPR[t];if(!m)return false;const h=CH[m[0]];if(!h||h.failed)return false;if(!h.ok){chEnsure(h);return true}return false}
 function monsForFloor(f){const F=amFloor(f);return F?[...new Set([...F.pool,'elite',...F.eliteT,...F.guards])]:[]}
-function monsForRoute(mapId){const M=MAPS[mapId||curMap()];return [...new Set(WAVE_TYPES.flat()),...((M&&M.xt)||[]),'boss','elite','tac','tacdao','tacxa','tacvuong','soi','langvuong']}
+function monsForRoute(mapId){
+ const pools=ROUTE_MOBS[mapId||curMap()]||WAVE_TYPES;
+ return [...new Set([...pools.flat(),'boss','elite','tac','tacdao','tacxa','tacvuong','soi','langvuong'])];
+}
 let HERO=CH.hero_nam;
 const useHero=(gender,weapon)=>{const ok_=outfitKey(),ho=ok_&&CH['hero_'+gender+'_'+ok_],qy=(weapon==='quyen'||(()=>{try{return !!(G&&G.training&&TR.wpn==='none')}catch(e){return false}})())&&CH['hero_'+gender+'_qy'],h=(chEnsure(CH['hero_'+gender]),chEnsure(qy),chEnsure(ho),qy&&qy.ok?qy:ho&&ho.ok?ho:CH['hero_'+gender]);if((weapon==='kiem'||weapon==='thuong'||weapon==='quyen'||weapon==='dao'||weapon==='quat'||weapon==='truong'||weapon==='cung'||weapon==='liem'||weapon==='cotliem')&&h&&h.ok){HERO=h;if(!h._pf){h._pf=1;setTimeout(()=>{try{if(!window.__LOADING){h.dark;h.flash}}catch(e){}},400)}return true}/* 24/11: Đao dùng nhân vật pixel master + lớp đao (trước đó rơi về nhân vật vector cũ, lệch phong cách) */return false};
 function hqSheet(h,flash){const k=flash&&h.flash?'hqf':'hq';let Q=h[k];if(Q)return Q;const src=flash&&h.flash?h.flash:h.img,K=h.meta.hq,w=src.naturalWidth||src.width,hh=src.naturalHeight||src.height;if(!w||!hh)return null;/* 02/12 canvas phụ <=2048: hạ hệ số phóng K cho vừa, <2 thì bỏ (vẽ thẳng sheet gốc) */const K2=Math.min(K,Math.floor(2048/Math.max(w,hh)));if(K2<2){h[k]=null;_hqOff2.add(h);return null}Q=document.createElement('canvas');Q.width=w*K2;Q.height=hh*K2;Q._K=K2;const g=Q.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(src,0,0,Q.width,Q.height);h[k]=Q;return Q}const _hqOff2=new Set();
@@ -4337,7 +4341,7 @@ Object.assign(MM,{"Dp_vacdau":{"src":"assets/map/Dp_vacdau.png","w":105,"h":115,
 for(const k in MM){const i=new Image();i.onload=()=>{mapLoad++;if(!G){clearTimeout(pmT);pmT=setTimeout(()=>{try{paintMap()}catch(e){}},150)}};lazyImg(MIMG,k,i,MM[k].src)}
 const mok=k=>MIMG[k]&&MIMG[k].complete&&MIMG[k].naturalWidth>0;
 const MAPS={
- amdia:{xt:['cuongthi','cuongthi','hoa','tieu'],hoaOK:1,name:'Hoang Thôn Nghĩa Địa',zh:'荒村義地',desc:'Thôn trang bỏ hoang bên nghĩa địa: nhà đổ nát, bia mộ, quan tài đỏ và đèn lồng trắng leo lét. Âm khí nặng, quỷ hồn lảng vảng.',ground:'g_amdia',patch:'g_amdia_co',edge:'#12100f',dens:1.7,
+ amdia:{name:'Hoang Thôn Nghĩa Địa',zh:'荒村義地',desc:'Thôn trang bỏ hoang bên nghĩa địa: nhà đổ nát, bia mộ, quan tài đỏ và đèn lồng trắng leo lét. Âm khí nặng, quỷ hồn lảng vảng.',ground:'g_amdia',patch:'g_amdia_co',edge:'#12100f',dens:1.7,
   border:['Am_caykho1','Am_caykho2','Am_caykho1','Am_denlong2','Am_caykho2','Am_nha2'],inner:[['Am_caykho1',3],['Am_caykho2',3],['Forest_reeds',5],['Am_bia2',2]],
   /* bố cục 24/11: làng bỏ hoang ở phía tây, nghĩa địa ở phía đông, đường đèn lồng ở giữa */
   layout(add){
@@ -4349,7 +4353,7 @@ const MAPS={
    add('Am_quantai1',2220,1780);add('Am_quantai2',2480,1800);add('Am_quantai3',2740,1760);add('Am_quantai1',860,2000,1);
    add('Am_caykho1',2950,500,1.2);add('Am_caykho2',2950,1050);add('Am_caykho1',2950,1650,1.2);add('Am_caykho2',2200,400);add('Am_caykho1',1600,320,1.2);add('Am_caykho2',1600,1990);add('Am_caykho1',300,420,1.2);add('Am_caykho2',300,1960);
    add('Am_denlong2',2150,1150)}},
- mieu:{xt:['cuongthi2','cuongthi2','xa','tieu'],name:'Cổ Miếu Hoang',zh:'古廟荒',desc:'Ngôi cổ miếu bị bỏ hoang trên đồi, tượng Phật phủ rêu, lư hương nguội lạnh, phướn bùa vàng rách và cột đá quấn dải đỏ. Nơi tà khí tụ lại.',ground:'g_mieu',patch:null,edge:'#0e0f13',dens:1.7,
+ mieu:{name:'Cổ Miếu Hoang',zh:'古廟荒',desc:'Ngôi cổ miếu bị bỏ hoang trên đồi, tượng Phật phủ rêu, lư hương nguội lạnh, phướn bùa vàng rách và cột đá quấn dải đỏ. Nơi tà khí tụ lại.',ground:'g_mieu',patch:null,edge:'#0e0f13',dens:1.7,
   border:['Mi_cayphong','Mi_cotda','Mi_denda','Mi_cayphong','Mi_phuon','Mi_cotda'],inner:[['Forest_reeds',3],['Mi_phuon',2],['Mi_cayphong',2]],
   /* bố cục 24/11: một tượng Phật lớn ở chính điện phía bắc, lư hương + sư tử trước tượng, hai hàng đèn đá dọc lối đi */
   layout(add){
@@ -4361,6 +4365,29 @@ const MAPS={
    add('Forest_pavilion',560,1150,1.25);add('Forest_stone_shrine',2650,1150,1.7);
    add('City_stone_stele',900,640);add('City_stone_stele',2300,640);add('City_stone_stele',900,1750);add('City_stone_stele',2300,1750);
    add('Mi_cayphong',480,480,1.15);add('Mi_cayphong',2720,480,1.15);add('Mi_cayphong',480,1950,1.15);add('Mi_cayphong',2720,1950,1.15);add('Mi_cayphong',1000,2000);add('Mi_cayphong',2200,2000)}},
+ tuyetdao:{
+  name:'Tuyết Sơn Cổ Đạo',zh:'雪山古道',lvHint:'Lv18–32',
+  desc:'Đường núi phủ tuyết. Sân nghỉ rộng giữa đèo, hai lối hẹp men theo vách đá và mộ cổ.',
+  ground:'g_snow',patch:'g_snowgrass',edge:'#19242c',dark:.17,dens:.8,
+  border:['Snow_cliff','Snow_cliff','Snow_pine_a','Snow_pine_b','Snow_bare'],
+  inner:[['Snow_bare',4],['Snow_boulder',4],['Snow_pine_b',3]],
+  layout(add){
+   add('Snow_pavilion',1600,870,1.15);
+   add('Forest_stone_lantern',1475,915);
+   add('Forest_stone_lantern',1725,915);
+   for(const x of [770,2430]){
+    for(const y of [660,890,1510,1730])add('Snow_cliff',x,y,1.08);
+    add('Snow_boulder',x,1020,1.15);
+    add('Snow_boulder',x,1380,1.15);
+   }
+   for(const x of [350,2840]){
+    add('Snow_pine_a',x,835);
+    add('Am_bia1',x+80,1055);
+    add('Am_bia2',x-25,1140);
+    add('Snow_bare',x+80,1535);
+   }
+  }
+ },
 };
 const curMap=()=>G?G.cfg.map:sel.map;
 let groundPats={};
@@ -5362,7 +5389,7 @@ const GODS={
 };
 const TIERC={C:'#b9b0a2',B:'#7fd07a',A:'#6fb2ff',S:'#c88cff',SS:'#ff9a5a',SSS:'#ffd34a'};
 const ET={
- tieu:{name:'Vong Hồn',hp:16,spd:88,dmg:6,r:13,xp:1,ai:'chase'},
+ tieu:{name:'Vong Hồn Áo Trắng',hp:16,spd:88,dmg:6,r:13,xp:1,ai:'chase'},
  hoa:{name:'Ma Trơi',hp:14,spd:112,dmg:15,r:12,xp:1,ai:'bomber'},
  can:{name:'Âm Binh',hp:46,spd:72,dmg:13,r:16,xp:2,armor:10,ai:'thrust'},
  xa:{name:'Oan Hồn Xạ',hp:28,spd:76,dmg:9,r:14,xp:2,ai:'ranged'},
@@ -5375,7 +5402,7 @@ ET.nguctot={name:'Ngục Tốt Khiên Xích',hp:95,spd:56,dmg:14,r:17,xp:3,armor
 ET.quybun={name:'Quỷ Bùn Vong Xuyên',hp:70,spd:42,dmg:12,r:15,xp:3,ai:'chase'};/* TẠM: chưa có vệt bùn làm chậm */
 ET.thuyquy={name:'Thủy Quỷ',hp:30,spd:84,dmg:9,r:13,xp:2,ai:'chase'};
 ET.dieutu={name:'Điếu Tử Quỷ',hp:26,spd:98,dmg:8,r:12,xp:2,ai:'chase'};
-ET.cuongthi={name:'Cương Thi',hp:55,spd:70,dmg:12,r:15,xp:2,ai:'chase'};
+ET.cuongthi={name:'Tiểu Cương Thi',hp:55,spd:70,dmg:12,r:15,xp:2,ai:'chase'};
 ET.cuongthi2={name:'Cương Thi Hỉ Phục',hp:62,spd:72,dmg:13,r:15,xp:3,ai:'chase'};
 ET.quailiem={name:'Quỷ Liềm Ác Đồ',hp:300,spd:118,dmg:17,r:26,xp:14,armor:8,ai:'charger',elite:1};
 ET.tac={name:'Âm binh gác trại',hp:40,spd:92,dmg:12,r:14,xp:2,ai:'chase'};
@@ -5503,8 +5530,7 @@ const AM_THU_LINH={
  linhtannuong:['linh_03_tan_nuong','Tân Nương','cuongthi2'],
  linhdaxoa:['linh_09_da_xoa','Dạ Xoa Xích Quỷ','daxoa'],
  linhquybun:['linh_12_quy_bun','Quỷ Bùn','quybun'],
- linhcottinh:['linh_21_cot_tinh','Thực Nhân Cốt Yêu','cottinh'],
- linhhacvu:['linh_23_dieu_yeu','Hắc Vũ','dieuyeu']
+ linhcottinh:['linh_21_cot_tinh','Thực Nhân Cốt Yêu','cottinh']
 };
 for(const [t,[atlas,name,common]] of Object.entries(AM_THU_LINH)){
  ET[t]={...ET.elite,name:'Thủ Lĩnh '+name,ai:ET[common].ai};
@@ -5514,7 +5540,7 @@ const AM_LINH_GUARDS={
  1:['linhambinh'],
  2:['linhcuongthi'],
  16:['linhdaxoa','linhtannuong'],
- 17:['linhcottinh','linhhacvu']
+ 17:['linhcottinh']
 };
 const AM_ZONES=[
  {id:'z1',f:[1,2],map:'am_hoangtuyen',pool:['tieu','tieu','tieu','can','xa','giaynhan','cuongthi'],elite:[0,0]},
@@ -5553,6 +5579,30 @@ function amFloor(n){
 }
 const WAVE_DUR=[22,26,30,32,35,38,40,42,45];
 const WAVE_TYPES=[['tieu','tieu','tieu','tieu','can'],['tieu','tieu','hoa','toc'],['tieu','hoa','can'],['tieu','hoa','can','xa'],['tieu','hoa','can','xa','toc'],['tieu','hoa','can','xa','toc'],['tieu','hoa','can','xa','toc','toc'],['tieu','hoa','can','can','xa','toc'],['tieu','hoa','can','xa','xa','toc'],['tieu','hoa','can','xa','toc']];
+/* Lịch Luyện: mỗi hàng là nhóm có trọng số của một ải. Đàn và phục kích dùng nhóm ải đầu. */
+const ROUTE_MOBS={
+ amdia:[
+  ['tieu','tieu','tieu','cuongthi','cuongthi','giaynhan'],
+  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa'],
+  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can'],
+  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can','toc'],
+  ['tieu','tieu','cuongthi','cuongthi','giaynhan','hoa','can','toc']
+ ],
+ mieu:[
+  ['tieu','tieu','tieu','giaynhan','giaynhan','cuongthi2'],
+  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa'],
+  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa','xa','can'],
+  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa','xa','can','dieutu'],
+  ['tieu','tieu','giaynhan','cuongthi2','cuongthi2','xa','xa','can','dieutu']
+ ],
+ tuyetdao:[
+  ['tieu','tieu','giaynhan','giaynhan','xa'],
+  ['tieu','tieu','giaynhan','giaynhan','xa','xa'],
+  ['tieu','giaynhan','giaynhan','xa','xa','toc'],
+  ['tieu','giaynhan','giaynhan','xa','xa','toc','hanquy'],
+  ['tieu','giaynhan','giaynhan','xa','xa','toc','hanquy']
+ ]
+};
 const ELITES=[0,0,0,0,1,1,2,2,3,0];
 const BASE={hp:100,armor:0,dodge:0,speed:0,regen:0,dmgW:0,dmgM:0,area:0,aspd:0,crit:5,critD:150,mp:100,mpR:6,rage:0,xp:0,luck:0,cdr:0,wDmg:0,bSpd:0,godDmg:0,godCdr:0,refund:40,openBoost:0,lifeKill:0,thorns:0,dashCdr:0,boom:0,pickup:0,acc:0,apen:0,lsteal:0,crRes:0,ccRes:0,cpRes:0};
 const RAR=[{n:'Thường',c:'#d4cbbd',m:1},{n:'Hiếm',c:'#6fb2ff',m:1.6},{n:'Sử thi',c:'#c88cff',m:2.4},{n:'Truyền thuyết',c:'#ffb547',m:3.5}];
@@ -5593,7 +5643,7 @@ MAPS.sontrai={hidden:1,name:'Quỷ Môn Trại',zh:'鬼門寨',desc:'',ground:'g
  border:['Forest_oak_0','Forest_oak_1','Forest_oak_2','Forest_oak_3','Forest_cliff'],inner:[['City_wood_fence',8],['Forest_wood_fence',6],['City_crate_stack',5],['City_barrels_on_rack',3],['City_wood_barrel',5],['City_loaded_wagon',2],['Forest_wood_cart',2],['City_banner',4],['City_standing_lantern',3],['City_training_wood_dummy',2]]};
 MAPS.langhuyet={hidden:1,name:'Ma Khuyển Huyệt',zh:'魔犬穴',desc:'',ground:'g_dirt',patch:'g_snowgrass',edge:'#0c0a0a',dark:.3,
  border:['Forest_cliff','Snow_cliff','Snow_bare','Forest_boulder','Snow_boulder'],inner:[['Snow_bare',6],['Forest_boulder',7],['Snow_boulder',5],['Forest_stone_shrine',1],['Forest_stone_lantern',2],['Forest_reeds',5]]};
-const ROUTE={tuyet:{n:'Tuyết Sơn',ai:5,fork:2}};const ROUTE_MAPS=['amdia','mieu'];/* map chọn được khi Vượt Ải (24/11: thêm Hoang Thôn Nghĩa Địa; tiến độ sao dùng chung) */const RN=k=>MAPS[ROUTE_MAPS.includes(k)?k:'amdia'].name;
+const ROUTE={tuyet:{n:'Tuyết Sơn',ai:5,fork:2}};const ROUTE_MAPS=['amdia','mieu','tuyetdao'];const RN=k=>MAPS[ROUTE_MAPS.includes(k)?k:'amdia'].name;
 const STARS=[null,{n:'★1',hp:1,dmg:1,spawn:1},{n:'★2',hp:1.4,dmg:1.2,spawn:1.08},{n:'★3',hp:1.9,dmg:1.45,spawn:1.16},{n:'★4',hp:2.5,dmg:1.75,spawn:1.24},{n:'★5',hp:3.3,dmg:2.1,spawn:1.32}];
 const MATN={duoc:'Tuyết Sâm',hiem:'Băng Tâm Liên',thiet:'Huyền Thiết'};
 function rprog(){save.route=save.route||{};const r=save.route.tuyet||(save.route.tuyet={star:1,best:{},clear:{}});r.best=r.best||{};r.clear=r.clear||{};return r}
@@ -5671,8 +5721,9 @@ function startWave(sw){
  else notice(G.route?'Ải '+sw+'/5 · '+stars(G.star):'Màn '+G.stage+' · Đợt '+sw,G.heal?'Suối Ấm ven núi: đứng trong vòng để hồi khí huyết':G.route&&G.path==='trai'&&sw>=3?'Trại cướp: tinh anh mang theo Tuyết Sâm':ELITES[n-1]?'Tinh anh xuất hiện':'');
  G.state='play';tutRender();tutPractice();hudSkills();document.body.classList.add('playing');if(!G.qs.length)initQuests();else renderQuests();evWave(n);
 }
-/* Quái Vượt Ải theo map (25/11, chủ game: quái không hợp thì để ở map khác): M.xt = quái riêng của map; Ma Trơi chỉ ở map có hoaOK */
-function routeType(n){const b=pick(WAVE_TYPES[Math.max(0,Math.min(WAVE_TYPES.length-1,n-1))]),M=MAPS[curMap()];if(M&&M.xt){if(b==='hoa'&&!M.hoaOK)return pick(M.xt);if(Math.random()<0.32)return pick(M.xt)}return b}
+function routePool(map,sw,n){
+ return ROUTE_MOBS[map]?.[sw-1]||WAVE_TYPES[Math.max(0,Math.min(WAVE_TYPES.length-1,n-1))];
+}
 function director(dt){
  if(G.training)return;
  if(G.am){amTick(dt);return}
@@ -5680,17 +5731,19 @@ function director(dt){
  if(G.clearing){G.clearing-=G.slow>0?dt/0.35:dt;if(G.clearing<=0)finishWave();return}
  if(G.chest)return;
  const n=G.wave,alive=G.enemies.length+G.spawnQ.length;
+ const map=curMap(),sw=G.route?G.sw:0;
+ const field=routePool(map,sw,n),pack=routePool(map,sw?1:0,1);
  let rate=(0.9+n*0.5)*G.diff.spawn;if(n===10)rate*=0.45;if(G.path==='ven'&&G.sw>=3&&G.sw<5)rate*=0.8;
  if(G.heal){const h=G.heal;h.t+=dt;if(Math.hypot(P.x-h.x,P.y-h.y)<h.r&&P.hp<S.hp){P.hp=Math.min(S.hp,P.hp+S.hp*0.06*dt);if(Math.random()<dt*10)part(P.x+rnd(-14,14),P.y-rnd(0,30),0,rnd(-70,-30),rnd(.4,.7),rnd(2,4),'#9fffd0',1,0)}}
  const cap=Math.min(150,40+n*11);
  G.spawnAcc+=rate*dt;
- while(G.spawnAcc>=1){G.spawnAcc--;if(alive<cap){const p=edgePos();G.spawnQ.push({x:p.x,y:p.y,type:G.am?pick(G.am.F.pool):routeType(n),t:0.7})}}
- G.packT-=dt;if(G.packT<=0&&alive<cap){G.packT=rnd(8,11);const p=edgePos();const k=5+n;for(let i=0;i<k;i++)G.spawnQ.push({x:clamp(p.x+rnd(-60,60),30,AW-30),y:clamp(p.y+rnd(-60,60),30,AH-30),type:G.am?pick(G.am.F.pool):n>=6&&Math.random()<.3?'toc':routeType(1),t:0.7+i*0.04})}
+ while(G.spawnAcc>=1){G.spawnAcc--;if(alive<cap){const p=edgePos();G.spawnQ.push({x:p.x,y:p.y,type:pick(field),t:0.7})}}
+ G.packT-=dt;if(G.packT<=0&&alive<cap){G.packT=rnd(8,11);const p=edgePos();const k=5+n;for(let i=0;i<k;i++)G.spawnQ.push({x:clamp(p.x+rnd(-60,60),30,AW-30),y:clamp(p.y+rnd(-60,60),30,AH-30),type:!sw&&n>=6&&Math.random()<.3?'toc':pick(pack),t:0.7+i*0.04})}
  if(!G.ambush&&n<10&&G.wK>=G.wTarget*0.55){G.ambush=1;const a=rnd(0,TAU),R=Math.max(VW,VH)/ZOOM*0.5+40,k=Math.round(4+n*1.5);
   notice('Phục kích!','Yêu binh ập tới từ hai phía');G.shake=Math.max(G.shake||0,4);
   for(const s2 of[0,Math.PI]){const bx=clamp(P.x+Math.cos(a+s2)*R,40,AW-40),by=clamp(P.y+Math.sin(a+s2)*R,40,AH-40);
-   for(let i=0;i<k;i++)G.spawnQ.push({x:clamp(bx+rnd(-50,50),30,AW-30),y:clamp(by+rnd(-50,50),30,AH-30),type:G.am?pick(G.am.F.pool):n>=2&&i===0?'toc':n>=1&&i===1?'can':routeType(1),t:0.8+i*0.05})}}
- while(G.eliteT.length&&G.wK>=G.eliteT[0]){G.eliteT.shift();const p=edgePos();G.spawnQ.push({x:p.x,y:p.y,type:G.am&&G.am.F.eliteT?pick(G.am.F.eliteT):'elite',t:1.1,big:1})}
+   for(let i=0;i<k;i++)G.spawnQ.push({x:clamp(bx+rnd(-50,50),30,AW-30),y:clamp(by+rnd(-50,50),30,AH-30),type:!sw&&n>=2&&i===0?'toc':!sw&&n>=1&&i===1?'can':pick(pack),t:0.8+i*0.05})}}
+ while(G.eliteT.length&&G.wK>=G.eliteT[0]){G.eliteT.shift();const p=edgePos();G.spawnQ.push({x:p.x,y:p.y,type:'elite',t:1.1,big:1})}
  brkDirector(dt);
  if(G.wK>=G.wTarget)endWave();
 }
@@ -9926,12 +9979,12 @@ function openBreak(t){
   body.innerHTML=`<div class="panel"><div class="mkh"><img class="shopkeep" src="assets/npc/dansu_p.png" alt=""><div class="mkt"><h2>Tạp hóa</h2><small>Độc Thủ Đan Sư · mua thuốc ngay tại chỗ</small></div></div>${danCarryHTML()}<p class="dim sm">Bình thuốc mang theo qua mọi lượt chơi, tối đa ${POTMAX} bình mỗi loại. Trong trận bấm ô bình thuốc ở góc phải dưới cạnh cụm kỹ năng để uống.</p><div class="shopg">${['hp','mp'].map(k=>`<div class="shopc"><i class="pi ${k}"></i><div class="sinfo"><b>${POT[k].n}</b><span>${POT[k].desc}</span><small>Đang có ${p[k]}/${POTMAX}</small></div><button class="btn gold" data-buy="${k}" ${G.coins<POT[k].price||p[k]>=POTMAX?'disabled':''}>${p[k]>=POTMAX?'Đã đầy':POT[k].price+' đồng'}</button></div>`).join('')}</div></div>`;
  }else if(tab==='sum'&&G.am){body.innerHTML=amSumHTML()
  }else if(tab==='sum'){
-  const nsw=G.nextStage?1:G.sw+1,nst=G.nextStage?G.stage+1:G.stage,nx=nsw===5?10:Math.min(9,(nst-1)*2+nsw),types=[...new Set(WAVE_TYPES[nx-1]||[])].map(t=>ET[t].name).join(', ');
+  const nsw=G.nextStage?1:G.sw+1,nst=G.nextStage?G.stage+1:G.stage,nx=nsw===5?10:Math.min(9,(nst-1)*2+nsw),next=G.route?routePool(curMap(),nsw,nx):WAVE_TYPES[nx-1],types=[...new Set(next)].map(t=>ET[t].name).join(', ');
   body.innerHTML=forkHTML()+`<div class="panel"><h2>Kết toán ${G.route?'ải '+G.sw+'/5'+(G.path?' · '+(G.path==='ven'?'đường Ven núi':'đường Trại cướp'):''):'màn '+G.stage+' · đợt '+G.sw}</h2><div class="sumg">
    <div class="tile"><b>${G.wK}</b><span>Hạ gục trong đợt</span></div><div class="tile"><b>${G.kills}</b><span>Tổng hạ gục</span></div>
    <div class="tile"><b>+${G.wC}</b><span>Tiền đồng nhận</span></div><div class="tile"><b>${fmt(G.wD)}</b><span>Sát thương gây ra</span></div>
    <div class="tile"><b>${Math.round(G.wT)}</b><span>Sát thương nhận</span></div><div class="tile"><b>${G.level}</b><span>Cấp · +${G.lvWave} trong đợt</span></div>${G.route?`<div class="tile"><b>${G.matRun.duoc||0}</b><span>Tuyết Sâm nhặt được</span></div>`:''}</div>
-   <h3>Đợt tiếp theo</h3><p>${nx===10?'Ngưu Ma Vương cùng yêu binh hộ giá':types}${ELITES[nx-1]?' · '+ELITES[nx-1]+' Hỏa Tướng':''}</p></div>`;
+   <h3>Đợt tiếp theo</h3><p>${nx===10?'Ngưu Ma Vương cùng yêu binh hộ giá'+(G.route?' · '+types:''):types}${ELITES[nx-1]?' · '+ELITES[nx-1]+' Tinh Anh':''}</p></div>`;
  }else{
   const k=P.kit,W=WEAPONS[k.w],gd=P.god.def;
   const row=(g,n,tp,lvl,d)=>`<div class="srow${lvl===0?' off':''}"><div class="ico g">${g}</div><div><b>${n}</b><em>${tp}</em>${lvl>0?'<em>Cấp '+lvl+'</em>':lvl===0?'<em style="background:#4a3a2a;color:#cbb">Chưa lĩnh ngộ</em>':''}<small>${d}</small></div></div>`;
@@ -10514,7 +10567,7 @@ function buildMenu(){try{popNav('vNav','inv',false,'vuotai')}catch(er){}
  const b=save.best?`Kỷ lục: ${save.best>10?'đã hạ Ngưu Ma Vương':'đợt '+save.best}${save.wins?' · '+save.wins+' lần thắng':''} · Đồng Tệ: ${(save.ngoc||0).toLocaleString('vi-VN')}`:'';$('#best').textContent=b;
  {const vc=$('#vaContBtn'),cp0=save.cp;if(vc){vc.hidden=!cp0;if(cp0){vc.textContent=cp0.chestDone?'Kết toán Boss':'Tiếp tục ải '+(cp0.phase==='rest'?cp0.ai:cp0.next||1)+'/5';vc.onclick=()=>resumeCP()}}}
  $('#lowfx1').checked=LOWFX;
- $('#maps').innerHTML=Object.entries(MAPS).filter(([k,m])=>!m.hidden).map(([k,m])=>`<button class="opt${sel.map===k?' on':''}" data-m="${k}" ${ROUTE_MAPS.includes(k)?'':'disabled'}><b>${m.name}</b><small>${ROUTE_MAPS.includes(k)?m.zh:'Sắp mở'}</small></button>`).join('');$('#mapName').textContent=MAPS[sel.map].name;$('#mapDesc').textContent=MAPS[sel.map].desc;
+ $('#maps').innerHTML=Object.entries(MAPS).filter(([k,m])=>!m.hidden).map(([k,m])=>`<button class="opt${sel.map===k?' on':''}" data-m="${k}" ${ROUTE_MAPS.includes(k)?'':'disabled'}><b>${m.name}</b><small>${ROUTE_MAPS.includes(k)?(m.lvHint||m.zh):'Sắp mở'}</small></button>`).join('');$('#mapName').textContent=MAPS[sel.map].name;$('#mapDesc').textContent=MAPS[sel.map].desc;
 }
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;if(b.dataset.g)sel.gender=b.dataset.g;if(b.dataset.w)sel.weapon=b.dataset.w;if(b.dataset.o)sel.god=b.dataset.o;if(b.dataset.d)sel.diff=b.dataset.d;if(b.dataset.m)sel.map=b.dataset.m;if(b.dataset.star)sel.star=+b.dataset.star;Object.assign(save,sel);persist();buildMenu();paintMap()});
 function paintMap(){const cn=$('#mapArt'),g=cn.getContext('2d'),W=640,H_=400;const MP=MAPS[sel.map];if(MP&&MP.ground){paintMapPack(cn,g,W,H_,MP);return}
