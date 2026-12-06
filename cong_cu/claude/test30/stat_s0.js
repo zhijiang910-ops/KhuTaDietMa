@@ -67,7 +67,11 @@ function canonOld(g){const x=JSON.parse(JSON.stringify(g));const fx=S=>{S.atk=(S
 function cmpSnap(gs,ns){const g=canonOld(JSON.parse(gs)),n=JSON.parse(ns);const bad=[];
  for(let i=0;i<g.cfg.length;i++){const a=g.cfg[i],b=n.cfg[i];if(JSON.stringify(sortK(a.m))!==JSON.stringify(sortK(b.m)))bad.push('m#'+i);if(JSON.stringify(sortK(a.S))!==JSON.stringify(sortK(b.S)))bad.push('S#'+i+' '+Object.keys(a.S).filter(k=>a.S[k]!==b.S[k]).join(','));
   if(a.CS!==b.CS)bad.push('CS#'+i);if(a.pw!==b.pw)bad.push('pw#'+i);if(a.gp!==b.gp)bad.push('gp#'+i);if(a.pow!==null&&a.pow!==b.pow)bad.push('pow#'+i)}
- if(JSON.stringify(g.gear)!==JSON.stringify(n.gear))bad.push('gear');if(g.CARDS!==n.CARDS)bad.push('CARDS');for(const k of ['GSUB','GSUBC'])if(g[k]!==n[k])bad.push(k);return bad}
+ if(g.CARDS!==n.CARDS)bad.push('CARDS');
+ /* S3 (có chủ đích): bể dòng phụ đổi. Dòng chính, loại dòng chính, số dòng phụ, specialEffect của 160 món PHẢI giữ nguyên */
+ for(let i=0;i<g.gear.length;i++){const a=JSON.parse(g.gear[i]),b=JSON.parse(n.gear[i]);if(JSON.stringify(a.mainStats)!==JSON.stringify(b.mainStats)||a.mainType!==b.mainType||a.subStats.length!==b.subStats.length||!!a.specialEffect!==!!b.specialEffect)bad.push('gear#'+i)}
+ const og=JSON.parse(g.GSUB),ng=JSON.parse(n.GSUB);const exp={};for(const k in og){exp[k]=og[k].filter(x=>x!=='accuracy'&&x!=='critResist');if(k==='ao')exp[k].push('maxMp');if(k==='non')exp[k].push('mpRegen');if(k==='tay')exp[k].push('hpPct')}
+ if(JSON.stringify(sortK(exp))!==JSON.stringify(sortK(ng)))bad.push('GSUB');const oc=JSON.parse(g.GSUBC),nc=JSON.parse(n.GSUBC);nc.hpPct===3?delete nc.hpPct:bad.push('GSUBC.hpPct');if(JSON.stringify(sortK(oc))!==JSON.stringify(sortK(nc)))bad.push('GSUBC');return bad}
 let _first=true;
 async function trace(sect,wp){
  const {b,pg,errs}=await open(sect,wp,12345);await enterTraining(pg);
@@ -90,7 +94,7 @@ async function trace(sect,wp){
  const before=await ev(pg,()=>localStorage.getItem('tdst'));
  console.log('A. STAT_S0 có mặt và KHÔNG được game gọi');
  ok(await ev(pg,()=>typeof STAT_S0==='object'&&STAT_S0.version==='S0'),'STAT_S0 tồn tại');
- const src=fs.readFileSync(path.join(ROOT,'game/index.html'),'utf8');const uses=(src.match(/STAT_S0\b/g)||[]).length;ok(uses<=3,'STAT_S0 chỉ khai báo + gán window ('+uses+' lần xuất hiện)');
+ const src=fs.readFileSync(path.join(ROOT,'game/index.html'),'utf8');const uses=(src.match(/STAT_S0\b/g)||[]).length;ok(uses<=12&&/const STAT_MIG_ON=false/.test(src),'S3: STAT_S0 chỉ được gearLinesMigrate dùng và cờ STAT_MIG_ON=false ('+uses+' lần xuất hiện)');
  console.log('B. Phủ khóa BASE bởi STAT_DEF');
  const cov=await ev(pg,()=>{const miss=[];for(const k of Object.keys(BASE)){const nk=STAT_S0.aliasKey(k);if(!(nk in STAT_S0.DEF))miss.push(k)}return miss});ok(cov.length===0,'mọi khóa BASE có trong STAT_DEF (thiếu: '+cov.join(',')+')');
  const live=await ev(pg,()=>{const o=[];for(const k of Object.keys(STAT_S0.DEF)){const d=STAT_S0.DEF[k];if(d.status.startsWith('xóa')||d.planned||k==='atk'||k==='atkPct')continue;if(!(k in BASE))o.push(k)}return o});ok(live.length===0,'khóa trong STAT_DEF (đang chạy) đều có trong BASE (lạc: '+live.join(',')+')');
@@ -127,6 +131,8 @@ async function trace(sect,wp){
  const mg=await ev(pg,()=>{const S0=STAT_S0;const slots=['vk','ao','hai','phu','boi','non','tay','nhan'];const o={n:0,withDead:0,fails:{},byErr:{},perSlot:{},idemBad:0,rollU:0,throw:0,tier4ds:{}};
   let seed=99;const rng=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
   /* tạo đồ theo BỂ CŨ (chưa gỡ dòng chết) giống đồ người chơi đang có */
+  /* S3: bể đồ CŨ (trước khi gỡ Chính Xác/Kháng Bạo Kích) để tạo đồ cũ có dòng chết */
+  const OLDP={vk:['critRate','critDmg','armorPen','aspdPct','accuracy','lifesteal'],ao:['hpRegen','def','critResist','ccResist','cursePoisonResist'],hai:['evasion','aspdPct','ccResist','cdr','maxHp','def'],nhan:['critRate','critDmg','armorPen','accuracy','lifesteal','aspdPct'],boi:['cdr','maxMp','cursePoisonResist','ccResist','critResist','lifesteal'],phu:['cdr','mpRegen','maxMp','critResist','ccResist','cursePoisonResist','maxHp'],non:['def','maxHp','critResist','ccResist','cursePoisonResist','hpRegen'],tay:['hpRegen','def','maxHp','ccResist','critResist','aspdPct']};const NEWP={};for(const k in GSUB)NEWP[k]=GSUB[k].slice();for(const k in OLDP)GSUB[k]=OLDP[k];
   for(const slot of slots)for(const tier of [0,1,2,3,4])for(const lv of [1,30,60,90])for(let main=0;main<2;main++)for(let rep=0;rep<40;rep++){
    let g;try{g=gearRoll(slot,tier,lv,rng,GMAIN[slot].length>1?{main}:undefined)}catch(e){continue}
    const it={id:'t'+(o.n++),slot,tier,lv,name:'x',gv:2,forge:rep%7,mainType:g.mainType,mainStats:g.mainStats,subStats:g.subStats,specialEffect:g.specialEffect};
@@ -137,6 +143,7 @@ async function trace(sect,wp){
    const r2=S0.migrateGearLines(r.item);if(JSON.stringify(r2.item)!==JSON.stringify(r.item)||r2.changed.length)o.idemBad++;
    o.perSlot[slot]=(o.perSlot[slot]||0)+1;if(tier===4)o.tier4ds[slot]=(o.tier4ds[slot]||0)+1;
    for(const c of r.changed){if(c.U<0.7||c.U>1.05)o.rollU++}}
+  for(const k in NEWP)GSUB[k]=NEWP[k];
   /* dữ liệu thiếu / hỏng: không ném lỗi, không đổi */
   const junk=[null,undefined,{},{subStats:null},{subStats:[],mainStats:[]},{subStats:[null],mainStats:[]},{slot:'ao',tier:4,lv:1,mainStats:[],subStats:[{k:'critResist',v:NaN}]},{slot:'ao',tier:4,lv:1,mainStats:[],subStats:[{k:'critResist',v:'abc'}]},{slot:'zz',tier:4,lv:1,mainStats:[],subStats:[{k:'critResist',v:3}]}];
   o.junk=junk.map(j=>{try{const r=S0.migrateGearLines(j);return r&&(r.item===j||r.error)?'ok':'changed'}catch(e){return 'THROW'}});

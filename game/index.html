@@ -10334,8 +10334,8 @@ function drawHeal(c){const h=G&&G.heal;if(!h)return;const t=G.t;c.save();c.globa
  c.fillStyle='#2a4a5a';c.beginPath();c.ellipse(h.x,h.y,26,12,0,0,TAU);c.fill();c.fillStyle='#6fd8e8';c.beginPath();c.ellipse(h.x,h.y,22,9,0,0,TAU);c.fill();
  if(!LOWFX&&Math.random()<0.3)part(h.x+rnd(-18,18),h.y-4,rnd(-8,8),rnd(-40,-20),rnd(.8,1.3),rnd(3,6),'rgba(230,255,250,.6)',0,-10);
  c.font='700 12px "Be Vietnam Pro"';c.textAlign='center';c.lineWidth=3;c.strokeStyle='#000';c.strokeText('Suối Ấm',h.x,h.y-22);c.fillStyle='#9fffd0';c.fillText('Suối Ấm',h.x,h.y-22)}
-function snapCards(){return (G.cards||[]).map(c=>c.kind==='stat'?{kind:'stat',ci:CARDS.indexOf(c.c),rar:c.rar,val:c.val}:{kind:c.kind,si:c.s?(c.s===P.kit.ult?'u':P.kit.act.indexOf(c.s)):null,pi:c.p?P.kit.pas.indexOf(c.p):null,rar:c.rar})}
-function unsnapCards(a){return (a||[]).map(o=>o.kind==='stat'?{kind:'stat',c:CARDS[o.ci],rar:o.rar,val:o.val,wt:0}:{kind:o.kind,s:o.si==='u'?P.kit.ult:o.si!=null&&o.si>=0?P.kit.act[o.si]:undefined,p:o.pi!=null&&o.pi>=0?P.kit.pas[o.pi]:undefined,rar:o.rar}).filter(c=>c.kind==='stat'?!!c.c:(c.s||c.p))}
+function snapCards(){return (G.cards||[]).map(c=>c.kind==='stat'?{kind:'stat',ci:CARDS.indexOf(c.c),ck:c.c[0],rar:c.rar,val:c.val}:{kind:c.kind,si:c.s?(c.s===P.kit.ult?'u':P.kit.act.indexOf(c.s)):null,pi:c.p?P.kit.pas.indexOf(c.p):null,rar:c.rar})}
+function unsnapCards(a){return (a||[]).map(o=>o.kind==='stat'?{kind:'stat',c:o.ck?CARDS.find(x=>x[0]===AK(o.ck)):CARDS[o.ci===6?5:o.ci>6?o.ci-1:o.ci]/* S3: checkpoint cũ (trước khi gộp thẻ Ngoại công/Pháp lực) lưu chỉ số; dmgM=6 về atk=5, sau đó lùi 1 */,rar:o.rar,val:o.val,wt:0}:{kind:o.kind,s:o.si==='u'?P.kit.ult:o.si!=null&&o.si>=0?P.kit.act[o.si]:undefined,p:o.pi!=null&&o.pi>=0?P.kit.pas[o.pi]:undefined,rar:o.rar}).filter(c=>c.kind==='stat'?!!c.c:(c.s||c.p))}
 function saveCP(phase,next){if(!G||!G.route)return;const cp=save.cp||{};
  Object.assign(cp,{v:1,route:G.route,rmap:G.rmap,star:G.star,keo:G.keo,god:G.cfg.god,weapon:P.kit.w,sect:(prof()&&prof().sect)||'maoson',phase,ai:G.sw,next:next||cp.next||G.sw+1,path:G.path,coins:G.coins,kills:G.kills,level:G.level,xp:G.xp,dmg:G.dmgDealt,t:G.t,reroll:G.reroll,rrPaid:G.rrPaid|0,picks:phase==='rest'?G.picks:0,cards:phase==='rest'?snapCards():[],
   mods:{...P.mods},stacks:{...P.stacks},act:P.kit.act.map(x=>x.lvl),pas:P.kit.pas.map(x=>x.on),ult:P.kit.ult.lvl,qs:(G.qs||[]).filter(q=>!q.done).map(q=>({...q})),rage:Math.round(P.rage||0),hp:P.hp,mp:P.mp,matRun:{...G.matRun},danNext:G.danNext||null,di:G.diRun||null,saved:Date.now()});
@@ -11410,8 +11410,9 @@ const GSTAT={atk:['Công kích','',1,0],hpPct:['Sinh lực %','%',0,1],maxHp:['S
 /* dòng chính theo ô (trần ở Cấp 1, Phàm Phẩm); Nhẫn và Ngọc Bội 50/50 hai kiểu */
 const GMAIN={vk:[[['atk',8]]],ao:[[['maxHp',30],['def',3]]],hai:[[['mspeedPct',5]]],nhan:[[['atk',5]],[['critRate',3]]],phu:[[['cdr',2.5],['mpRegen',0.6]]],non:[[['maxHp',18],['def',2]]],tay:[[['maxHp',22],['hpRegen',0.4]]],boi:[[['maxMp',20],['mpRegen',1]],[['maxHp',24]]]};/* nhan: Nhẫn, boi: Ngọc bội */
 /* bể dòng phụ theo ô; maxMp ở Ngọc Bội kèm mpRegen */
-const GSUB={vk:['critRate','critDmg','armorPen','aspdPct','accuracy','lifesteal'],ao:['hpRegen','def','critResist','ccResist','cursePoisonResist'],hai:['evasion','aspdPct','ccResist','cdr','maxHp','def'],nhan:['critRate','critDmg','armorPen','accuracy','lifesteal','aspdPct'],boi:['cdr','maxMp','cursePoisonResist','ccResist','critResist','lifesteal'],phu:['cdr','mpRegen','maxMp','critResist','ccResist','cursePoisonResist','maxHp'],non:['def','maxHp','critResist','ccResist','cursePoisonResist','hpRegen'],tay:['hpRegen','def','maxHp','ccResist','critResist','aspdPct']};
-const GSUBC={critRate:2.5,critDmg:10,armorPen:3,aspdPct:3,accuracy:3,lifesteal:1.5,hpRegen:0.6,maxHp:18,def:2,critResist:4,ccResist:4,cursePoisonResist:5,evasion:2,cdr:2.5,maxMp:12,mpRegen:0.5};
+/* 07/12 S3 (Q11, Q19, Q30, Q31): bỏ accuracy và critResist khỏi mọi bể tạo đồ; Áo +maxMp, Nón +mpRegen, Đai +hpPct */
+const GSUB={vk:['critRate','critDmg','armorPen','aspdPct','lifesteal'],ao:['hpRegen','def','ccResist','cursePoisonResist','maxMp'],hai:['evasion','aspdPct','ccResist','cdr','maxHp','def'],nhan:['critRate','critDmg','armorPen','lifesteal','aspdPct'],boi:['cdr','maxMp','cursePoisonResist','ccResist','lifesteal'],phu:['cdr','mpRegen','maxMp','ccResist','cursePoisonResist','maxHp'],non:['def','maxHp','ccResist','cursePoisonResist','hpRegen','mpRegen'],tay:['hpRegen','def','maxHp','ccResist','aspdPct','hpPct']};
+const GSUBC={critRate:2.5,critDmg:10,armorPen:3,aspdPct:3,accuracy:3,lifesteal:1.5,hpRegen:0.6,maxHp:18,def:2,critResist:4,ccResist:4,cursePoisonResist:5,evasion:2,cdr:2.5,maxMp:12,mpRegen:0.5,hpPct:3};/* accuracy/critResist còn ở đây chỉ để đồ cũ đọc được; không còn trong GSUB. hpPct 3 = baseline thử nghiệm ở Cấp 1 Phàm Phẩm, nhân theo phẩm và cấp như dòng % khác */
 const GLEG=[{id:'critMp',t:'Đòn bạo kích hồi 3 Nội Lực [CD 2s]'},{id:'lowShield',t:'Sinh Lực dưới 30%: nhận khiên 15% Sinh Lực tối đa trong 5 giây [CD 20s]'},{id:'sealDmg',t:'+15% sát thương kích nổ ấn'}];
 const gLvK=(k,lv)=>GSTAT[k][2]?1+0.05*(Math.max(1,lv)-1):1+0.012*(Math.max(1,lv)-1);
 function gRound(k,v){const d=GSTAT[k][3];return d?Math.max(0.1,Math.round(v*10)/10):Math.max(1,Math.round(v))}
@@ -11451,7 +11452,7 @@ function gearTipHTML(it,worn){const R=rarOf(it.tier),fl=forgeLevel(it),fa=forgeB
  <div class="gts"><h5>DÒNG CHÍNH</h5>${main}</div><div class="gts gsub"><h5>DÒNG PHỤ <i>${(it.subStats||[]).length}/${R.sub}</i></h5>${sub||'<div class="gtr gnone"><span>Phàm Phẩm không có dòng phụ</span></div>'}</div>
  ${it.specialEffect?`<div class="gleg"><b>★ Đặc hiệu Thiên Phẩm</b><span>${it.specialEffect.t}</span></div>`:''}<div class="gtr gpw"><span>Lực chiến</span><b>+${Math.round(itemPower(it)).toLocaleString("vi-VN")}</b></div></div>`}
 
-function invList(){const L=save.inv||(save.inv=[]);if(!invList.mig){invList.mig=1;try{if(gearMigrateAll())setTimeout(()=>{try{persist()}catch(e){}},0)}catch(e){console.error(e)}for(const it of L)if(it.plus&&!it.forge){it.forge=Math.min(9,it.plus);delete it.plus}}return L}
+function invList(){const L=save.inv||(save.inv=[]);if(!invList.mig){invList.mig=1;try{if(gearMigrateAll())setTimeout(()=>{try{persist()}catch(e){}},0)}catch(e){console.error(e)}if(STAT_MIG_ON&&!save.statMig)try{STAT_S0.backup(localStorage,'premig');const r=gearLinesMigrate(save);if(!r.errors.length)save.statMig=1;setTimeout(()=>{try{persist()}catch(e){}},0)}catch(e){console.error(e)}for(const it of L)if(it.plus&&!it.forge){it.forge=Math.min(9,it.plus);delete it.plus}}return L}
 function eqMap(){return save.eq||(save.eq={})}
 // Outcome columns: success, unchanged, down one, damaged.
 const FORGE_ODDS=[[100,0,0,0],[100,0,0,0],[80,20,0,0],[80,20,0,0],
@@ -12984,7 +12985,22 @@ const STAT_S0=(()=>{
  return{version:'S0',DEF,ALIAS,LEGACY_OF,aliasKey,legacyKey,normMods,denormMods,auditNaN,auditS,BK,backup,restore,listBackups,DEAD,ADD,ORDER,proposedPools,proposedCaps,migrateGearLines,verifyGearMigration,meta,lvK}
 })();
 window.STAT_S0=STAT_S0;
-window.TDST={hqOpen,hqRoll,hqOdds,DISU_MECH,diSpawn,diStart,evStart,evRoll,evWave,DISU_CFG,DISU_DEFS,EV_DEFS,WEAPONS,getComputedCharacterStats,makeItem,gearRoll,gearBonus,gearMigrateAll,equip,renderInv,addStatus,chuSaAdd,detonateChuSa,msBolt,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},SHARED_ASSETS,SECT_ASSETS,loadedSects,loadSectAssets,loadSharedAssets,setLowFx,CAPS,VFX,TGT,STI,part,fx,imgOk,lobbyStats,invList,eqMap,persist,heroLv,hit,tutHook,wardSk,hurtPlayer,get S(){return S},useDanNow,bossPhase2,huntList,forgeItem,weaponForge,claimChest,routeChest,addItems,dtInfo,openLbm,eatBite,chestRoll,gods,danBag,secOn,eqWeapon,saveCP,resumeCP,finishRoute,rprog,mats,needFork,openChest,dropChest,endRun,showLobby,openCreate,renderCreate,profGain,staTick,chestTier,addStatus,brkTier,openInv,makeItem,enterArena,exitArena,openShop,useDan,gainBook,brkTrap,BOOKS,openMarket,evOpen,evTick,qHook,hudSkills,hitBrk,drinkPot,gotPot,pots,openBreak,gotGear,get G(){return G},get P(){return P},get S(){return S},keys,newRun,tryTransform,endWave,sel,startWave,kill,openInv,makeItem,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save}};
+/* 07/12 S3: MIGRATION DÒNG PHỤ ĐỒ CŨ (bỏ Chính Xác, Kháng Bạo Kích). TẮT mặc định: chỉ chạy trên BẢN SAO save (test) cho tới khi chủ game duyệt chạy thật.
+   Thuần theo từng món (không thêm/xóa món, không đổi id/ô/phẩm/cấp/cường hóa/dòng chính/số dòng phụ), chạy lại không đổi. */
+const STAT_MIG_ON=false;
+function gearLinesMigrate(sv,opt){const dry=!!(opt&&opt.dry),rep={scanned:0,withDead:0,changed:0,errors:[],byWhere:{},deltas:[]},seen=new Set();
+ const walk=(o,where,d)=>{if(!o||typeof o!=='object'||d>6||seen.has(o))return;seen.add(o);
+  if(Array.isArray(o.subStats)&&Array.isArray(o.mainStats)&&o.id!=null){rep.scanned++;const dead=o.subStats.some(x=>x&&STAT_S0.DEAD.includes(x.k));if(dead){rep.withDead++;rep.byWhere[where]=(rep.byWhere[where]||0)+1;
+    let r;try{r=STAT_S0.migrateGearLines(o)}catch(e){r={error:'throw:'+e.message}}
+    if(r.error){rep.errors.push({id:o.id,where,err:r.error});return}
+    const bad=STAT_S0.verifyGearMigration(o,r.item);if(bad.length){rep.errors.push({id:o.id,where,err:bad.join(',')});return}
+    rep.changed++;rep.deltas.push({id:o.id,slot:o.slot,tier:o.tier,lv:o.lv,changes:r.changed});
+    if(!dry){o.subStats=r.item.subStats;o.aff=r.item.aff;o.base=r.item.base}}return}
+  if(Array.isArray(o)){for(const x of o)walk(x,where,d+1);return}
+  for(const k in o)walk(o[k],where,d+1)};
+ walk(sv&&sv.inv,'inv',0);walk(sv&&sv.pend,'pend',0);walk(sv&&sv.bossChest,'bossChest',0);walk(sv&&sv.cp,'cp',0);return rep}
+
+window.TDST={hqOpen,hqRoll,hqOdds,DISU_MECH,diSpawn,gearLinesMigrate,STAT_MIG_ON:()=>STAT_MIG_ON,diStart,evStart,evRoll,evWave,DISU_CFG,DISU_DEFS,EV_DEFS,WEAPONS,getComputedCharacterStats,makeItem,gearRoll,gearBonus,gearMigrateAll,equip,renderInv,addStatus,chuSaAdd,detonateChuSa,msBolt,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},SHARED_ASSETS,SECT_ASSETS,loadedSects,loadSectAssets,loadSharedAssets,setLowFx,CAPS,VFX,TGT,STI,part,fx,imgOk,lobbyStats,invList,eqMap,persist,heroLv,hit,tutHook,wardSk,hurtPlayer,get S(){return S},useDanNow,bossPhase2,huntList,forgeItem,weaponForge,claimChest,routeChest,addItems,dtInfo,openLbm,eatBite,chestRoll,gods,danBag,secOn,eqWeapon,saveCP,resumeCP,finishRoute,rprog,mats,needFork,openChest,dropChest,endRun,showLobby,openCreate,renderCreate,profGain,staTick,chestTier,addStatus,brkTier,openInv,makeItem,enterArena,exitArena,openShop,useDan,gainBook,brkTrap,BOOKS,openMarket,evOpen,evTick,qHook,hudSkills,hitBrk,drinkPot,gotPot,pots,openBreak,gotGear,get G(){return G},get P(){return P},get S(){return S},keys,newRun,tryTransform,endWave,sel,startWave,kill,openInv,makeItem,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save}};
 }
 </script>
 <script>

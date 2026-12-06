@@ -613,7 +613,7 @@ Kiểm bằng tự động: duyệt mọi món trong 3000 mẫu `gearRoll` mỗi
 | S0 | `STAT_DEF`, `STAT_ALIAS`, kiểm NaN, backup, test hồi quy (không đổi hành vi, không ghi dữ liệu trang bị thực, migration chưa chạy) | không | **XONG** (mục 14, 51/51) |
 | S1 | Nhãn/mô tả đúng hành vi (QĐ 5, 7), thẻ chi tiết chỉ số ở màn Nhân Vật | không | **XONG, đã nghiệm thu** (mục 15) |
 | S2 | Gộp `dmgW/dmgM→atk`, `wDmg→atkPct`; xóa `openBoost`; trần Né 50; kẹp `crit`; thêm `hpPct` (giá trị 0) | **không** (hồi quy 5.4) | **XONG 07/12** (mục 16) |
-| S3 | Ngừng tạo Chính Xác/Kháng Bạo Kích; thêm dòng bể Áo (`maxMp`, Q31)/Nón (`mpRegen`)/Đai (`hpPct`, Q30); migration đồ cũ (11.2) | ⚠ có (dòng chết thành dòng sống, đã chấp nhận) | **Chuẩn bị + thử trên BẢN SAO save được phép; migration trên save thật chờ báo cáo + duyệt riêng** |
+| S3 | **[CODE XONG 07/12, migration thật TẮT, chờ nghiệm thu]** Ngừng tạo Chính Xác/Kháng Bạo Kích; thêm dòng bể Áo (`maxMp`, Q31)/Nón (`mpRegen`)/Đai (`hpPct`, Q30); migration đồ cũ (11.2) | ⚠ có (dòng chết thành dòng sống, đã chấp nhận) | **Chuẩn bị + thử trên BẢN SAO save được phép; migration trên save thật chờ báo cáo + duyệt riêng** |
 | S4 | Lực chiến baseline (song song, chưa thay) + Combat Lab (`?lab=1`) | không | chờ S2 |
 | S6 (mới) | Trấn Tà: `enemyFamily`, dòng riêng `item.tt` (Vũ khí, Hộ phù), hệ số trong `hit()`, Hộ Đạo, Nhiếp Hồn | ⚠ có khi có đồ Trấn Tà; không có `item.tt` thì ×1 | chờ Q24, Q27, Q32, Q33 và kết quả Lab |
 | S5 | **Sau Alpha:** tách Tốc đánh / Giảm hồi chiêu / Giảm hồi Thần Giáng, gộp `bSpd` | ⚠ có | sau cân bằng Alpha |
@@ -790,6 +790,67 @@ Chủ game duyệt: bảng 4.1 (kể cả `hpPct`, Q30), Q31–Q36, và 6 dòng 
 3. May mắn ở sảnh luôn 0 (chỉ tăng bằng thẻ trong trận).
 4. S4 phối hợp Combat Lab theo Prompt 07, không xây Lab trùng.
 5. Cần chủ game cho biết Prompt 07 / Combat Lab hiện ở đâu (trong repo chưa thấy).
+
+## 17. BÁO CÁO S3 (07/12)
+
+**Trạng thái:** mã nguồn xong và kiểm thử trên bản sao. **Migration trên save thật CHƯA chạy**: cờ `STAT_MIG_ON=false`. Chờ nghiệm thu rồi mới bật.
+
+### 17.1 Thay đổi
+| Hạng mục | Nội dung |
+|---|---|
+| Bể dòng phụ (`GSUB`) | gỡ `accuracy`, `critResist` khỏi mọi ô; Áo + `maxMp` (Q31); Nón + `mpRegen`; Đai + `hpPct` (Q30). `GSUBC.hpPct=3` (baseline ở Cấp 1 Phàm Phẩm, nhân theo phẩm và cấp như mọi dòng %; **không** phải trần cứng 3% cuối cùng, xem 17.5) |
+| Nguồn tạo đồ | chỉ có `gearRoll`; `makeItem`, `gearReroll`, tẩy luyện, `gearMigrate`/`gearResplit` đều đi qua nó nên không còn nơi nào tạo Chính Xác/Kháng Bạo Kích. `accuracy`, `critResist` còn trong `GSUBC/GSTAT/GS2K` chỉ để đọc đồ cũ |
+| Migration (`gearLinesMigrate(sv)`) | quét `inv` (gồm đồ đang mặc), `pend` (hàng chờ), `bossChest`, `cp` (checkpoint); mỗi món qua `STAT_S0.migrateGearLines` + `verifyGearMigration`, ghi tại chỗ (không thêm/xóa món); gọi từ `invList()` chỉ khi `STAT_MIG_ON` và `!save.statMig`, kèm `backup('premig')` |
+| Thẻ trong trận (checkpoint) | **lỗi phát hiện khi kiểm lại S2:** checkpoint lưu chỉ số thẻ (`CARDS.indexOf`), gộp thẻ Công kích làm lệch các thẻ sau nó 1 vị trí. Đã sửa: lưu thêm khóa `ck`; checkpoint cũ (không có `ck`) quy theo bảng chỉ số cũ (`dmgM`→`atk`, sau đó lùi 1). Đã thử đủ 26 chỉ số cũ |
+
+### 17.2 Kiểm tra theo yêu cầu (07/12)
+1. **Xác suất rút thẻ Công kích:** mỗi vũ khí trước/sau có đúng 31 thẻ, cùng trọng số (Công kích trọng số 8, giới hạn cộng dồn 99, +8). Rút 4000 lượt cùng seed cho cả Kiếm và vũ khí phép (Phù Chú): chuỗi thẻ trùng từng lần, số lần ra Công kích 376/376. Tốc độ tăng sức mạnh trong trận không đổi.
+2. **Sát thương cùng seed, không nhiễu:** bỏ mô phỏng thời gian thực. Cùng seed, gọi `hit()` 300 nhát trước mộc nhân, 3 phái Final × 3 cấu hình chỉ số (gốc; +80 Ngoại công; hỗn hợp Ngoại/Nội/Tinh luyện + chí mạng + tốc đánh), so bản gốc trước S0 với bản hiện tại: **9/9 chuỗi trùng từng nhát** (ví dụ tổng 28739,69 = 28739,69). Công cụ `cong_cu/claude/test30/stat_s2.js <thư mục game gốc>`.
+3. **Pool 7 phẩm:** 5 phẩm đang mở đủ (số dòng trống nhỏ nhất 4, phẩm cao nhất cần 4). **Với 7 phẩm chưa đủ:** nếu Phẩm 6 và 7 có 5 và 6 dòng phụ thì mọi ô chỉ còn 4–6 dòng trống (Áo, Nón, Đai, Hộ phù, Ngọc bội: 4–5). Bộ tạo đồ tự giới hạn theo bể nên không lỗi và không trùng, nhưng phẩm khóa sẽ thiếu dòng. Việc mở rộng bể thuộc **Q36**, cần chủ game quyết trước khi mở phẩm 6–7.
+4. **Dị Sự sau merge:** `disu_engine.js` 0 lỗi trang; dòng tải checkpoint đã gộp giữ `diRun` (`cp.di`) và `akObj` (bộ đếm lượt, lưu `cp.di`, thua, bỏ qua, truy sát đều đạt).
+
+### 17.3 Migration trên BẢN SAO save (`stat_s3.js`)
+Bản sao: 1.600 món tạo bằng **bể cũ** (có dòng chết), phân bố: túi 960, hàng chờ 320, rương Boss 40, checkpoint 40, 8 món đang mặc (mỗi ô một món Thiên Phẩm); 8 ô × 5 phẩm × 4 cấp (1, 30, 60, 90) × cường hóa 0–6.
+| Chỉ tiêu | Kết quả |
+|---|---|
+| Món có dòng chết / đã chuyển | 501 / 501 (túi 353, hàng chờ 112, rương Boss 20, checkpoint 16); còn dòng chết sau chuyển: 0 |
+| Lỗi | 0 món lỗi; dữ liệu hỏng/thiếu (null, số, thiếu trường, giá trị NaN) không ném lỗi |
+| Bảo toàn | id, ô, phẩm, cấp, cường hóa, tên, loại dòng chính, **số dòng phụ**, dòng chính, và các dòng phụ không chết: giữ nguyên 100%; 607 món không có dòng chết không đổi một byte |
+| Vật phẩm | danh sách id ở túi, hàng chờ, rương, checkpoint và đồ đang mặc: không đổi, không nhân đôi |
+| Lặp lại | chạy lần 2, lần 3: 0 món đổi, toàn bộ save giống hệt lần 1 |
+| Tỷ lệ roll | giữ tương đối (kẹp về 0,8–1,0 của khoảng roll mới) |
+| Save thật | không bị ghi (so sánh trước/sau), không `save.statMig` |
+
+### 17.4 Thống kê dòng phụ trước/sau (bản sao)
+| Dòng | Trước | Sau |
+|---|---|---|
+| Chính Xác | 113 | 0 |
+| Kháng Bạo Kích | 388 | 0 |
+| Nội lực tối đa (`maxMp`) | 92 | 229 |
+| Hồi nội lực (`mpRegen`) | 0 | 82 |
+| Sinh lực % (`hpPct`) | 0 | 76 |
+| Kháng khống chế | | 449 |
+| Kháng tà độc | | 326 |
+
+### 17.5 Mức thay đổi sức mạnh (⚠ có thật, đã được chấp nhận ở Q11)
+Đo lực chiến khi mặc riêng từng món (sau trừ trước), 960 món trong túi: **289/960 món đổi** (các món không có dòng chết không đổi).
+- Trung bình +19,0 lực chiến mỗi món (tính cả món không đổi); lớn nhất +266, nhỏ nhất 0.
+- Theo phẩm [trung bình, lớn nhất]: Phàm 0; Linh 8,3/196; Huyền 23,1/240; Địa 29,0/266; Thiên 34,6/234.
+- Theo ô: Vũ khí 37,3/234; Nhẫn 22,1/219; Hộ phù 26,4/266; Áo 28,2/107; Ngọc bội 9,2/150; Nón 16,3/66; Đai 12,4/59; Giày 0 (giày không có dòng chết).
+- Phần lớn tăng đến từ `maxMp`/`mpRegen` (lực chiến tính Nội lực ×1 và Hồi nội lực ×15), vì Chính Xác và Kháng Bạo Kích trước đó đóng góp 0 lực chiến.
+- Bộ 8 món đang mặc: 2.634 → 2.934 (+11,4%).
+- **`hpPct`:** Sinh lực khi mặc Đai có dòng này tăng trung bình 6%, tối đa 10,1% (57 món đổi). Lý do: baseline 3 nhân phẩm (đến ×1,65) và cấp (đến ×2,07 ở Lv90). **Nếu chủ game muốn "tối đa 3% mỗi dòng" là TRẦN CỨNG ở mọi phẩm và cấp, cần quyết định (Q37 bên dưới), vì khi đó phẩm/cấp cao sẽ không còn khác biệt ở dòng này.**
+- Chưa cân bằng: toàn bộ hệ số là baseline thử nghiệm.
+
+### 17.6 Quyết định mới cần chủ game
+| # | Câu hỏi | Đề xuất |
+|---|---|---|
+| Q37 | `hpPct` 3% là baseline nhân theo phẩm/cấp (đến ~10% ở Thiên Phẩm Lv90) hay trần cứng 3% cuối? | Nhân theo phẩm/cấp (như dòng % khác), cap tổng hiệu lực xét ở Lab |
+| Q38 | Bật migration thật khi nào, theo cách nào (tự chạy lần đầu vào game sau backup `premig`, hay nút bấm)? | Tự chạy một lần sau backup, có thông báo |
+| Q36 | Mở rộng bể dòng phụ cho Phẩm 6–7 | Quyết trước khi mở phẩm khóa |
+
+### 17.7 Backlog
+Công kích % và Hồi sinh lực chưa có thẻ riêng (UI); màn chi tiết 550×278 và 811×260 cuộn; May mắn ở sảnh luôn 0; Combat Lab (Prompt 07): chưa xác nhận tiến độ, chưa xây Lab thứ hai; ở S4 sẽ kiểm công cụ Luyện Công hiện có rồi phối hợp.
 
 ## 13. Không làm trong phạm vi này
 Không sửa source; không đổi hệ số kỹ năng, `pw`, `hit`, `hurtPlayer`, đường cong giáp; không đổi VFX/asset/kit; không đổi XP, rơi đồ, cường hóa; không triển khai Trấn Tà; không tách tốc đánh/hồi chiêu (chờ Alpha); không đặt trần mới ảnh hưởng sức mạnh.
