@@ -4042,9 +4042,9 @@ html body #wtime.warn svg path{stroke:#F5DFB0!important}html body #wtime.warn sv
  </div>
 </section>
 
-<script src="quai-thuong-atlas.js?v=idle-pair-fall-2"></script>
+<script src="quai-thuong-atlas.js?v=px-weapons-1"></script>
 <script src="quai-cap-cao-atlas.js"></script>
-<script src="quai-thu-linh-atlas.js?v=master-idle-3"></script>
+<script src="quai-thu-linh-atlas.js?v=px-weapons-1"></script>
 <script>
 {
 'use strict';
@@ -5503,8 +5503,7 @@ const AM_THU_LINH={
  linhtannuong:['linh_03_tan_nuong','Tân Nương','cuongthi2'],
  linhdaxoa:['linh_09_da_xoa','Dạ Xoa Xích Quỷ','daxoa'],
  linhquybun:['linh_12_quy_bun','Quỷ Bùn','quybun'],
- linhcottinh:['linh_21_cot_tinh','Thực Nhân Cốt Yêu','cottinh'],
- linhhacvu:['linh_23_dieu_yeu','Hắc Vũ','dieuyeu']
+ linhcottinh:['linh_21_cot_tinh','Thực Nhân Cốt Yêu','cottinh']
 };
 for(const [t,[atlas,name,common]] of Object.entries(AM_THU_LINH)){
  ET[t]={...ET.elite,name:'Thủ Lĩnh '+name,ai:ET[common].ai};
@@ -5514,7 +5513,7 @@ const AM_LINH_GUARDS={
  1:['linhambinh'],
  2:['linhcuongthi'],
  16:['linhdaxoa','linhtannuong'],
- 17:['linhcottinh','linhhacvu']
+ 17:['linhcottinh']
 };
 const AM_ZONES=[
  {id:'z1',f:[1,2],map:'am_hoangtuyen',pool:['tieu','tieu','tieu','can','xa','giaynhan','cuongthi'],elite:[0,0]},
