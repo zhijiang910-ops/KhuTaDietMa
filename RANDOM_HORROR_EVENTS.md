@@ -455,7 +455,7 @@ Test mới (dự kiến): `cong_cu/claude/test30/disu_engine.js` (vòng đời, 
 
 **Không làm trong Prompt 14:** đổi kỹ năng môn phái, công thức chiến đấu, bảng XP, tỉ lệ rơi nền, cường hóa, Âm Giới, Bí Cảnh, sảnh; không gọi PixelLab.
 
-## 13. Quyết định còn ảnh hưởng gameplay, cần duyệt TRƯỚC prototype Huyết Quan
+## 13. Quyết định gameplay Huyết Quan (H1–H10 ĐÃ DUYỆT toàn bộ 06/12; danh sách ngắn ở `DECISIONS.md`)
 
 | # | Vấn đề | Hiện trạng sau Giai đoạn B | Đề xuất của tao |
 |---|---|---|---|
@@ -464,11 +464,11 @@ Test mới (dự kiến): `cong_cu/claude/test30/disu_engine.js` (vòng đời, 
 | H3 | **[ĐÃ DUYỆT (sửa: 20% sinh lực TỐI ĐA)]** **Hiến máu Huyết Quan:** mỗi bậc mất 20% Máu hiện tại, sàn 30% Máu tối đa, tối đa 3 bậc; máu không hoàn | Chưa làm | Như đề xuất. Có cho hiến khi đang có khiên/Kim Cang (khiên không bị trừ, chỉ trừ Máu)? Tao đề xuất có |
 | H4 | **[ĐÃ DUYỆT]** **Bảng kết quả Huyết Quan** (mục 3.2): bậc 3 vẫn có 12% quan rỗng và 28% Thi biến | Chưa làm | Giữ như bảng; Thi biến dùng **Huyết Trì Ác Quỷ** (`huyetthi`, sprite có sẵn) Tinh Anh ×1,6 máu thay cho Cương Thi Hỉ Phục (để dành Hỉ Phục cho Quỷ Tân Nương) |
 | H5 | **[ĐÃ DUYỆT (bộ đếm riêng)]** **Quái do Dị Sự sinh ra** có tính vào tiến độ ải (thanh "x / y" diệt quái) và nhiệm vụ "Hạ yêu binh" không, có rơi đồ/xu/Linh Hồn thường không? | Chưa có quái Dị Sự | Tính tiến độ ải; **không** rơi đồ thường và **không** tính nhiệm vụ trận, thưởng chỉ qua bảng Dị Sự (tránh thưởng đôi) |
-| H6 | **[CHỜ DUYỆT]** **Tải lại checkpoint giữa ải:** Dị Sự đang dở bị mất, nhưng bộ đếm giới hạn vẫn giữ (không gặp lại cùng Dị Sự đó trong lượt) | Đã làm (`cp.di`) | Giữ, chống tải lại để quay kết quả cược |
-| H7 | **[CHỜ DUYỆT]** **Kết quả cược cố định theo hạt giống** (lượt + ải + số lần gặp) | Chưa làm | Có, cùng lý do H6 |
+| H6 | **[ĐÃ DUYỆT 06/12, ĐÃ LÀM: xem mục 15]** **Tải lại checkpoint giữa ải:** Dị Sự đang dở bị mất, nhưng bộ đếm giới hạn vẫn giữ (không gặp lại cùng Dị Sự đó trong lượt) | Đã làm (`cp.di`) | Giữ, chống tải lại để quay kết quả cược |
+| H7 | **[ĐÃ DUYỆT 06/12, ĐÃ LÀM: xem mục 15]** **Kết quả cược cố định theo hạt giống** (lượt + ải + số lần gặp) | Chưa làm | Có, cùng lý do H6 |
 | H8 | **[ĐÃ DUYỆT: rương Diêm La placeholder]** **Hình quan tài:** chưa có ảnh riêng | Chưa làm | Tạm dùng vật map `Dp_dl_ruong` (rương Diêm La) hoặc `Dp_bia` (bia đá) + quầng đỏ; chọn một |
-| H9 | **[CHỜ DUYỆT]** **Thưởng tiền là tiền trận `G.coins`** (mất theo luật khi gục ngã), Linh Hồn cộng thẳng vào kho (giữ cả khi gục) | Đã làm trong `evGrant` | Giữ như kẻ cướp/rương hiện tại |
-| H10 | **[CHỜ DUYỆT]** Huyết Quan có xuất hiện cả ở 3 map Lịch Luyện, ải 2–5, cấp ≥8, tối đa 2 lần/lượt | Dữ liệu đã có (`DISU_DEFS.huyetquan`) | Giữ |
+| H9 | **[ĐÃ DUYỆT 06/12, ĐÃ LÀM: xem mục 15]** **Thưởng tiền là tiền trận `G.coins`** (mất theo luật khi gục ngã), Linh Hồn cộng thẳng vào kho (giữ cả khi gục) | Đã làm trong `evGrant` | Giữ như kẻ cướp/rương hiện tại |
+| H10 | **[ĐÃ DUYỆT 06/12, ĐÃ LÀM: xem mục 15]** Huyết Quan có xuất hiện cả ở 3 map Lịch Luyện, ải 2–5, cấp ≥8, tối đa 2 lần/lượt | Dữ liệu đã có (`DISU_DEFS.huyetquan`) | Giữ |
 
 ## 14. Duyệt Huyết Quan (06/12) và prototype
 
@@ -519,3 +519,12 @@ Ba con số chủ game hỏi:
 - **H10** · Huyết Quan có xuất hiện cả ở 3 map Lịch Luyện, ải 2–5, cấp ≥8, tối đa 2 lần/lượt · Hiện trạng: Dữ liệu đã có (`DISU_DEFS.huyetquan`) · Đề xuất: Giữ
 
 **Đính chính H6 (tao ghi sai lần trước):** `cp.di` chỉ được ghi khi checkpoint được lưu, mà checkpoint chỉ lưu ở **đầu ải, lúc nghỉ giữa ải và trước Boss**. Một Dị Sự gặp **giữa ải** chưa nằm trong bản lưu gần nhất. Vì vậy hiện nay: tải lại giữa ải ⇒ bộ đếm quay về lúc đầu ải ⇒ cơ hội có thể tung ra Dị Sự đó lần nữa, và kết quả Huyết Quan có thể quay lại (vì chưa có hạt giống H7). Muốn đúng như mô tả H6 thì phải ghi bộ đếm ngay khi Dị Sự xuất hiện, ngoài checkpoint (ví dụ một khóa riêng trong `save` gắn với lượt hiện tại). Việc này cần duyệt cùng H6/H7.
+
+## 15. H6/H7/H9/H10 đã làm + nghiệm thu (06/12)
+- **H6** · `save.disu = {seen, run:{id,n,w,seen}, cur:{id,rid,dk,sw,n,seed,st,q,k,out}, paid:{}}` lưu NGAY khi Dị Sự xuất hiện (`diStart`), không theo checkpoint. Mã lượt `G.rid` tạo ở `newRun` (`diRunNew`), lưu `cp.rid`. `resumeCP` → `diResume`: lấy bộ đếm từ `save.disu.run`, phiên dở thành `lost` (không hoàn lượt, không cược lại), cộng lại tiền thưởng đã phát sau mốc checkpoint đúng một lần. Checkpoint cũ không có `rid`: tạo mã mới, lấy bộ đếm từ `cp.di`. Không lưu trạng thái chiến đấu.
+- **H7** · `diRand(e)` = `diRandAt(seed, q)`; `seed = diHash(mã lượt | ải | số lần gặp)`, chỉ số rút `q` lưu trong phiên; tách hoàn toàn khỏi `Math.random`. `hqOpen` rút kết quả và ghi phiên (`st`,`k`,`out`) + lưu TRƯỚC khi trừ HP; phiên không còn `omen` thì từ chối mở lại.
+- **H9** · `evGrant(rw,e)`: kiểm `paid[id]` → phát → ghi `paid[id]` + `st:'done'` → lưu một lần (Phôi gọi `gainBook(...,false)`). Rơi đồ/Phôi dùng RNG riêng của phiên.
+- **H10** · `huyetquan.impl:1`: 3 map Lịch Luyện, ải 2–5, cấp trận ≥8, tối đa 2/lượt (giữ qua tải lại).
+- Trạng thái phiên: `omen · bet · fight · done · fail · skip · gone · lost`.
+- **Nghiệm thu** `cong_cu/claude/test30/disu_reload.js` 18/18 (852×393): tải lại trước hiến tế, sau hiến tế, khi đánh Huyết Trì Ác Quỷ, ngay sau nhận thưởng (2 lần + qua checkpoint mới); không vượt 2 Huyết Quan/lượt; kết quả cố định theo seed; không nhân đôi tiền/Linh Hồn/đồ/Phôi; checkpoint cũ chạy được; điều kiện xuất hiện. Hồi quy: `disu_huyetquan.js`, `disu_engine.js` đạt, `stat_s0.js` (P0) ĐẠT; 0 lỗi trang.
+- **Lưu ý:** tải lại sau khi hiến tế thì HP trở về mức checkpoint (checkpoint vốn lưu HP), nhưng phiên đã mất nên không cược lại được.
