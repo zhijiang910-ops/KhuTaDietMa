@@ -1,6 +1,6 @@
 # RANDOM_HORROR_EVENTS.md · Dị Sự ngẫu nhiên (Prompt 14)
 
-Trạng thái: **GIAI ĐOẠN B ĐÃ LÀM (06/12): Event Engine chạy, Kỳ Ngộ cũ đã gỡ. 5 Dị Sự CHƯA có cơ chế (chờ duyệt mục 13 trước prototype Huyết Quan).**
+Trạng thái: **GIAI ĐOẠN B ĐÃ LÀM. PROTOTYPE HUYẾT QUAN ĐÃ LÀM (chỉ gọi bằng link thử `?disu=huyetquan`, chưa tự xuất hiện) theo H1–H5, H8 đã duyệt; H6, H7, H9, H10 chờ duyệt (mục 14).**
 Kiểm toán ban đầu trên commit `14cafc5`; Giai đoạn B trên nhánh `claude/youthful-fermat-6hovsq`, file `game/index.html`.
 Tài liệu này kế thừa `DI_SU_DESIGN.md` (bản thiết kế trước, commit `f93ecc8`). Khi hai file lệch nhau, **file này là bản mới hơn**.
 Mọi số trong tài liệu là **TẠM**, gom về `DISU_CFG`, chưa cân bằng.
@@ -459,13 +459,63 @@ Test mới (dự kiến): `cong_cu/claude/test30/disu_engine.js` (vòng đời, 
 
 | # | Vấn đề | Hiện trạng sau Giai đoạn B | Đề xuất của tao |
 |---|---|---|---|
-| H1 | **Tần suất sự kiện giảm.** Trước: mỗi cơ hội đều ra sự kiện (62% là thử thách NPC). Nay 34% không có gì, cộng 28% Dị Sự (chưa có Dị Sự nào bật) ⇒ hiện chỉ 38% cơ hội ra sự kiện | Người chơi sẽ thấy ít sự kiện hơn cho tới khi có đủ 5 Dị Sự | Giữ 34% trống làm khoảng nghỉ; khi đủ 5 Dị Sự cân lại. Hoặc dồn 34% vào Dị Sự (62%) nếu mày muốn dày hơn |
-| H2 | **Thổ Địa ở ải trùm đã bị gỡ** (thưởng cũ: 100+40×màn tiền + 1 trang bị chắc chắn nếu giữ máu ≥30%) | Ải trùm không còn phần thưởng phụ này | Không thay (Dị Sự không xuất hiện ở ải trùm). Nếu muốn giữ phần thưởng, chuyển thành một Dị Sự riêng cho ải trùm ở giai đoạn sau |
-| H3 | **Hiến máu Huyết Quan:** mỗi bậc mất 20% Máu hiện tại, sàn 30% Máu tối đa, tối đa 3 bậc; máu không hoàn | Chưa làm | Như đề xuất. Có cho hiến khi đang có khiên/Kim Cang (khiên không bị trừ, chỉ trừ Máu)? Tao đề xuất có |
-| H4 | **Bảng kết quả Huyết Quan** (mục 3.2): bậc 3 vẫn có 12% quan rỗng và 28% Thi biến | Chưa làm | Giữ như bảng; Thi biến dùng **Huyết Trì Ác Quỷ** (`huyetthi`, sprite có sẵn) Tinh Anh ×1,6 máu thay cho Cương Thi Hỉ Phục (để dành Hỉ Phục cho Quỷ Tân Nương) |
-| H5 | **Quái do Dị Sự sinh ra** có tính vào tiến độ ải (thanh "x / y" diệt quái) và nhiệm vụ "Hạ yêu binh" không, có rơi đồ/xu/Linh Hồn thường không? | Chưa có quái Dị Sự | Tính tiến độ ải; **không** rơi đồ thường và **không** tính nhiệm vụ trận, thưởng chỉ qua bảng Dị Sự (tránh thưởng đôi) |
-| H6 | **Tải lại checkpoint giữa ải:** Dị Sự đang dở bị mất, nhưng bộ đếm giới hạn vẫn giữ (không gặp lại cùng Dị Sự đó trong lượt) | Đã làm (`cp.di`) | Giữ, chống tải lại để quay kết quả cược |
-| H7 | **Kết quả cược cố định theo hạt giống** (lượt + ải + số lần gặp) | Chưa làm | Có, cùng lý do H6 |
-| H8 | **Hình quan tài:** chưa có ảnh riêng | Chưa làm | Tạm dùng vật map `Dp_dl_ruong` (rương Diêm La) hoặc `Dp_bia` (bia đá) + quầng đỏ; chọn một |
-| H9 | **Thưởng tiền là tiền trận `G.coins`** (mất theo luật khi gục ngã), Linh Hồn cộng thẳng vào kho (giữ cả khi gục) | Đã làm trong `evGrant` | Giữ như kẻ cướp/rương hiện tại |
-| H10 | Huyết Quan có xuất hiện cả ở 3 map Lịch Luyện, ải 2–5, cấp ≥8, tối đa 2 lần/lượt | Dữ liệu đã có (`DISU_DEFS.huyetquan`) | Giữ |
+| H1 | **[ĐÃ DUYỆT: giữ tỉ lệ]** **Tần suất sự kiện giảm.** Trước: mỗi cơ hội đều ra sự kiện (62% là thử thách NPC). Nay 34% không có gì, cộng 28% Dị Sự (chưa có Dị Sự nào bật) ⇒ hiện chỉ 38% cơ hội ra sự kiện | Người chơi sẽ thấy ít sự kiện hơn cho tới khi có đủ 5 Dị Sự | Giữ 34% trống làm khoảng nghỉ; khi đủ 5 Dị Sự cân lại. Hoặc dồn 34% vào Dị Sự (62%) nếu mày muốn dày hơn |
+| H2 | **[ĐÃ DUYỆT: gỡ thưởng Thổ Địa; Dị Sự ải Boss vào backlog]** **Thổ Địa ở ải trùm đã bị gỡ** (thưởng cũ: 100+40×màn tiền + 1 trang bị chắc chắn nếu giữ máu ≥30%) | Ải trùm không còn phần thưởng phụ này | Không thay (Dị Sự không xuất hiện ở ải trùm). Nếu muốn giữ phần thưởng, chuyển thành một Dị Sự riêng cho ải trùm ở giai đoạn sau |
+| H3 | **[ĐÃ DUYỆT (sửa: 20% sinh lực TỐI ĐA)]** **Hiến máu Huyết Quan:** mỗi bậc mất 20% Máu hiện tại, sàn 30% Máu tối đa, tối đa 3 bậc; máu không hoàn | Chưa làm | Như đề xuất. Có cho hiến khi đang có khiên/Kim Cang (khiên không bị trừ, chỉ trừ Máu)? Tao đề xuất có |
+| H4 | **[ĐÃ DUYỆT]** **Bảng kết quả Huyết Quan** (mục 3.2): bậc 3 vẫn có 12% quan rỗng và 28% Thi biến | Chưa làm | Giữ như bảng; Thi biến dùng **Huyết Trì Ác Quỷ** (`huyetthi`, sprite có sẵn) Tinh Anh ×1,6 máu thay cho Cương Thi Hỉ Phục (để dành Hỉ Phục cho Quỷ Tân Nương) |
+| H5 | **[ĐÃ DUYỆT (bộ đếm riêng)]** **Quái do Dị Sự sinh ra** có tính vào tiến độ ải (thanh "x / y" diệt quái) và nhiệm vụ "Hạ yêu binh" không, có rơi đồ/xu/Linh Hồn thường không? | Chưa có quái Dị Sự | Tính tiến độ ải; **không** rơi đồ thường và **không** tính nhiệm vụ trận, thưởng chỉ qua bảng Dị Sự (tránh thưởng đôi) |
+| H6 | **[CHỜ DUYỆT]** **Tải lại checkpoint giữa ải:** Dị Sự đang dở bị mất, nhưng bộ đếm giới hạn vẫn giữ (không gặp lại cùng Dị Sự đó trong lượt) | Đã làm (`cp.di`) | Giữ, chống tải lại để quay kết quả cược |
+| H7 | **[CHỜ DUYỆT]** **Kết quả cược cố định theo hạt giống** (lượt + ải + số lần gặp) | Chưa làm | Có, cùng lý do H6 |
+| H8 | **[ĐÃ DUYỆT: rương Diêm La placeholder]** **Hình quan tài:** chưa có ảnh riêng | Chưa làm | Tạm dùng vật map `Dp_dl_ruong` (rương Diêm La) hoặc `Dp_bia` (bia đá) + quầng đỏ; chọn một |
+| H9 | **[CHỜ DUYỆT]** **Thưởng tiền là tiền trận `G.coins`** (mất theo luật khi gục ngã), Linh Hồn cộng thẳng vào kho (giữ cả khi gục) | Đã làm trong `evGrant` | Giữ như kẻ cướp/rương hiện tại |
+| H10 | **[CHỜ DUYỆT]** Huyết Quan có xuất hiện cả ở 3 map Lịch Luyện, ải 2–5, cấp ≥8, tối đa 2 lần/lượt | Dữ liệu đã có (`DISU_DEFS.huyetquan`) | Giữ |
+
+## 14. Duyệt Huyết Quan (06/12) và prototype
+
+### 14.1 H1 · Bảng xác suất (giữ nguyên, không dồn phần trống)
+**Đơn vị tính: mỗi cơ hội xuất hiện**, không phải mỗi lượt hay mỗi ải.
+
+| Bước | Điều kiện | Kết quả |
+|---|---|---|
+| Đồng hồ cơ hội `G.evT` | Đếm lùi chỉ khi: đang chơi, không dọn ải, **không có sự kiện nào đang chạy**, không ở ải Boss (`G.wave>=10`), không ở Âm Giới/Bí Cảnh, không trong đấu trường Sào Huyệt | Lần đầu sau 40 giây trận, sau đó mỗi 70–110 giây (ngẫu nhiên đều) |
+| Tung một lần mỗi cơ hội | Số ngẫu nhiên r ∈ [0,1) | r < 0,28 → nhánh **Dị Sự (28%)** · 0,28 ≤ r < 0,48 → **Thương Nhân (20%)** · 0,48 ≤ r < 0,66 → **Kẻ Cướp (18%)**, chỉ khi đã tới đợt 2, nếu chưa thì thành "không có gì" · r ≥ 0,66 → **không có gì (34%)** |
+| Nhánh Dị Sự | Lọc Dị Sự đã bật (`impl`), đúng map, đúng ải, đủ cấp, chưa vượt số lần gặp trong lượt; **tối đa 1 Dị Sự mỗi ải, 3 Dị Sự mỗi lượt Lịch Luyện** | Bốc theo trọng số trong danh sách lọc. Danh sách rỗng ⇒ cơ hội trôi qua (**không** đổi sang Thương Nhân/Kẻ Cướp) |
+
+Ba con số chủ game hỏi:
+- **28%** = phần của nhánh Dị Sự trên mỗi cơ hội.
+- **34%** = phần "không có gì" (khoảng nghỉ) trên mỗi cơ hội, giữ nguyên theo duyệt.
+- **38%** = 20% Thương Nhân + 18% Kẻ Cướp = phần cơ hội ra sự kiện **khi chưa có Dị Sự nào được bật** (như hiện tại). Khi đủ Dị Sự đủ điều kiện, phần ra sự kiện lên tối đa 66% (38% + 28%); khi một ải đã có 1 Dị Sự, hoặc lượt đã đủ 3, nhánh 28% lại trở thành "không có gì".
+- Kẻ Cướp ở đợt 1 không xuất hiện: ở đợt 1, phần ra sự kiện khi chưa có Dị Sự chỉ là 20%.
+
+### 14.2 H2 · Ảnh hưởng kinh tế khi gỡ Kỳ Ngộ cũ (ghi nhận)
+- **Thổ Địa (ải Boss, mỗi lượt Lịch Luyện tối đa 1 lần):** mất 100 + 40 × màn tiền trận và **1 trang bị chắc chắn** (phẩm 1–4 theo `rollTier`) khi hạ trùm mà máu không xuống dưới 30%.
+- **Thử thách NPC (trước chiếm 62% mỗi cơ hội):** mỗi lần thắng cho `slay` 30 + 15 × màn tiền; `nohit` 20 + 10 × màn tiền + 1 bình thuốc; `bounty` 45 + 20 × màn tiền + 25% trang bị. Một lượt ~5 ải dài, khoảng 6–12 cơ hội ⇒ trước đây trung bình ~4–7 thử thách mỗi lượt (chưa trừ thua). Phần thu này nay mất cho tới khi 5 Dị Sự được bật (mỗi Dị Sự có bảng thưởng riêng, mục 6).
+- Thương Nhân, Kẻ Cướp, rương mỗi ải, rương trùm không đổi.
+- **Backlog:** Dị Sự riêng cho ải Boss (chưa thiết kế, chưa làm).
+
+### 14.3 Cách làm theo H3, H4, H5, H8 (prototype)
+| Quyết định | Cách làm trong code |
+|---|---|
+| H3 hiến tế | Hộp có 4 lựa chọn mở quan (0, 1, 2, 3 bậc) + Bỏ đi; **chọn bậc và mở là MỘT lần xác nhận**, hộp đóng ngay, không hiến lại được. Mỗi bậc trừ **20% sinh lực tối đa** thẳng vào `P.hp` (không qua `hurtPlayer`): bỏ qua khiên và giảm sát thương, không tích Nộ, không reset đếm "không trúng đòn", không chớp đỏ, không kích phản đòn/hộ thể. Bậc k chỉ mở khi HP hiện tại ≥ (30% + 20%×k) sinh lực tối đa, nếu không thì nút bị khóa và ghi rõ "Khóa: cần ≥ N% sinh lực" |
+| H4 Thi Biến | Triệu hồi **Huyết Trì Ác Quỷ** (`huyetthi`) gắn cờ Tinh Anh, máu ×1,6, người chơi trúng độc 3 giây; hạ được thì thưởng riêng (40 + 15 × ải tiền, 35% trang bị) × hệ số bậc |
+| H5 quái Dị Sự | Quái gắn `_di`, chết đi qua `diKill` thay cho phần thưởng thường của `kill()`: **không** cộng Hạ gục, tiến độ ải, nhiệm vụ trận (hạ yêu binh/tinh anh), EXP, xu, thuốc, Linh Hồn, Linh Thạch, dược liệu, Hồn Hỏa Cửu U, Nộ khi hạ, hồi máu khi hạ (`lifeKill`), nổ khi hạ (`boom`). Bộ đếm riêng hiện trên dải trạng thái (k/n). Thưởng duy nhất qua Event Engine |
+| H8 | Quan tài vẽ bằng ảnh `Dp_dl_ruong` (rương Diêm La) ×0,62, quầng đỏ, rung nhẹ; ký hiệu 異 và tên "Huyết Quan" |
+| Kết thúc | Thắng: hạ hết quái (Hồn Quan 5 con, Thi Biến 1 con) hoặc Châu Báu nhận ngay. Quan Rỗng: kết thúc ngay. Thua: hết 90 giây, quái biến mất, không thưởng. Sang đợt: hủy + dọn quái. Gục ngã: theo luật lượt |
+| Thưởng × bậc | Tiền và Linh Hồn × (1 + 0,25 × bậc), làm tròn; **tỉ lệ rơi trang bị/Phôi không nhân** |
+
+**Kiểm tra khai thác (H5) còn lại, chưa chặn vì là logic chiến đấu/kỹ năng Final:**
+- Liên kích tăng khi đánh trúng quái Dị Sự (trong `hit()`), mỗi 20 liên kích +1,5 Nộ. Đánh 6 quái trong ≤ 90 giây nên lượng Nộ rất nhỏ.
+- Nội tại kỹ năng khi hạ quái vẫn chạy: Trảm Yêu P1 (hồi 3% + tốc đánh), Bạch Cốt P4 (nổ xương). Không sửa vì là kỹ năng Final.
+- Đòn đánh trúng quái vẫn kích hiệu ứng trên đòn (hút máu, ấn, đặc hiệu trang bị) như mọi quái.
+
+**Thử:** mở game bằng link có `?disu=huyetquan` (ví dụ `https://zhijiang910-ops.github.io/KhuTaDietMa/?disu=huyetquan`), vào Lịch Luyện; sau 5 giây trận Huyết Quan xuất hiện một lần, theo mũi tên đỏ. Ngoài link này **Huyết Quan không tự xuất hiện** (`impl:0`) cho tới khi duyệt H10.
+
+**Test:** `cong_cu/claude/test30/disu_huyetquan.js <ra> [WxH]` (18 bước): khóa theo HP (100%, 60%), bấm nút khóa không có tác dụng, Bỏ đi, hiến 2 bậc khi có khiên (−40% HP, khiên 500 và Nộ 37 giữ nguyên), Quan Rỗng, Hồn Quan (5 quái `_di`, H5 so trước/sau), Thi Biến (×1,6, Tinh Anh, độc, +55 tiền), Châu Báu bậc 3 (+172 tiền, +4 Linh Hồn, HP còn 40%), hết 90 giây, sang đợt, không tự xuất hiện trong 2000 lần tung. Đạt 18/18 ở 8 cỡ màn, 0 lỗi trang. Hộp 5 lựa chọn xếp lưới 2 cột, vừa khung ở 550×278 và 811×260 (đã mở ảnh).
+
+### 14.4 Nguyên văn H6, H7, H9, H10 (chờ duyệt) + đính chính
+- **H6** · Tải lại checkpoint giữa ải: Dị Sự đang dở bị mất, nhưng bộ đếm giới hạn vẫn giữ (không gặp lại cùng Dị Sự đó trong lượt) · Hiện trạng: Đã làm (`cp.di`) · Đề xuất: Giữ, chống tải lại để quay kết quả cược
+- **H7** · Kết quả cược cố định theo hạt giống (lượt + ải + số lần gặp) · Hiện trạng: Chưa làm · Đề xuất: Có, cùng lý do H6
+- **H9** · Thưởng tiền là tiền trận `G.coins` (mất theo luật khi gục ngã), Linh Hồn cộng thẳng vào kho (giữ cả khi gục) · Hiện trạng: Đã làm trong `evGrant` · Đề xuất: Giữ như kẻ cướp/rương hiện tại
+- **H10** · Huyết Quan có xuất hiện cả ở 3 map Lịch Luyện, ải 2–5, cấp ≥8, tối đa 2 lần/lượt · Hiện trạng: Dữ liệu đã có (`DISU_DEFS.huyetquan`) · Đề xuất: Giữ
+
+**Đính chính H6 (tao ghi sai lần trước):** `cp.di` chỉ được ghi khi checkpoint được lưu, mà checkpoint chỉ lưu ở **đầu ải, lúc nghỉ giữa ải và trước Boss**. Một Dị Sự gặp **giữa ải** chưa nằm trong bản lưu gần nhất. Vì vậy hiện nay: tải lại giữa ải ⇒ bộ đếm quay về lúc đầu ải ⇒ cơ hội có thể tung ra Dị Sự đó lần nữa, và kết quả Huyết Quan có thể quay lại (vì chưa có hạt giống H7). Muốn đúng như mô tả H6 thì phải ghi bộ đếm ngay khi Dị Sự xuất hiện, ngoài checkpoint (ví dụ một khóa riêng trong `save` gắn với lượt hiện tại). Việc này cần duyệt cùng H6/H7.
