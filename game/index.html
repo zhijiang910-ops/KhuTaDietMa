@@ -4534,9 +4534,59 @@ const VK_SHEETS={hero_nam_ms:2,hero_nam:0,hero_nam_hg:0},VKP={};
 function vkSheet(id){if(!(id in VK_SHEETS))return null;let v=VKP[id];if(!v){const img=new Image();img.src='assets/'+id+'_vk.png';v=VKP[id]={img,dy:VK_SHEETS[id],h:{id,wg:id.split('_')[1],img,ok:false,_hc:{}}};img.onload=()=>{v.h.ok=true}}return v.img.complete&&v.img.naturalWidth>0?v:null}
 function vkPoseFi(){const p=P&&P._vkp2;if(!p||!G)return -1;const dt=G.t-p.t0;if(dt<2.15||dt>=3.45)return -1;return dt<2.45?0:dt<2.75?1:dt<3.2?2:3}
 window.__vkPose=()=>({fi:vkPoseFi(),on:vkPoseOn(),hero:HERO&&HERO.id});function vkPoseOn(){return HERO&&vkSheet(HERO.id)&&P&&!P.moving&&!P.deadAt&&vkPoseFi()>=0}
+/* ===== 06/12 CON RỐI DÙNG CHUNG 5 TỌA ĐỘ (chủ game, gói 12 bộ giáp 104 px): mỗi bộ là MỘT ảnh 128×128, cắt 1 lần thành đầu/thân/chân sau/chân trước rồi dựng chuyển động bằng pixel NGUYÊN (thở, bước ±3 px + ngả người, lao tới, tàn ảnh Lướt). Vũ khí gắn HAND_PIVOT.
+   Số liệu ngoại hình: bộ Chí Tôn/Môn phái khác/Giáp theo cấp mở khóa theo Cấp nhân vật (TẠM, chủ game chưa chốt điều kiện). */
+const PUPPET_SPEC=Object.freeze({CANVAS_SIZE:128,TOP_Y:14,NECK_Y:48,HIP_Y:94,FEET_Y:118,SPINE_X:66,HAND_PIVOT:Object.freeze({x:83,y:82})});
+const PUP_SKINS=[
+ {k:'main_base',n:'Hành Giả',g:0,lv:0},{k:'main_maoson',n:'Mao Sơn Đạo Bào',g:0,sect:'maoson',lv:0},{k:'main_thiencuong',n:'Thiên Cương Võ Phục',g:0,sect:'thiencuong',lv:0},{k:'main_tramyeu',n:'Trảm Yêu Chiến Bào',g:0,sect:'tramyeu',lv:0},{k:'main_phasat',n:'Phá Sát Chiến Giáp',g:0,sect:'phasat',lv:0},{k:'main_cuuu',n:'Cửu U Hắc Y',g:0,sect:'cuuu',lv:0},{k:'main_truynguyet',n:'Truy Nguyệt Thanh Y',g:0,sect:'truynguyet',lv:0},{k:'main_chiton',n:'Chí Tôn (Danh Vọng)',g:0,lv:70,pre:1},
+ {k:'set_lv10_dahanh',n:'Đả Hành',g:1,lv:10},{k:'set_lv30_sonvan',n:'Sơn Vân',g:1,lv:30},{k:'set_lv50_thienma',n:'Thiên Ma',g:1,lv:50},{k:'set_lv70_cuulong',n:'Cửu Long',g:1,lv:70}];
+const PUP_BY={};PUP_SKINS.forEach(s=>PUP_BY[s.k]=s);
+const PUP={};
+const pupMk=(w,h)=>typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):Object.assign(document.createElement('canvas'),{width:w,height:h});
+function pupCut(img,sx,sy,w,h){const o=pupMk(w,h),g=o.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(img,sx,sy,w,h,0,0,w,h);return o}
+function pupWhite(s){const o=pupMk(s.width,s.height),g=o.getContext('2d');g.drawImage(s,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,s.width,s.height);return o}
+function pupGet(k){let p=PUP[k];if(p)return p.ok?p:null;p=PUP[k]={ok:false};const img=new Image();p.img=img;img.onload=()=>{try{const S=PUPPET_SPEC,C=S.CANVAS_SIZE;p.head=pupCut(img,0,0,C,S.NECK_Y);p.torso=pupCut(img,0,S.NECK_Y,C,S.HIP_Y-S.NECK_Y);p.back=pupCut(img,0,S.HIP_Y,S.SPINE_X,C-S.HIP_Y);p.front=pupCut(img,S.SPINE_X,S.HIP_Y,C-S.SPINE_X,C-S.HIP_Y);p.ok=true}catch(e){p.err=1}};img.src='assets/sprites/player/'+k+'.webp?v=0612pup';return null}
+function pupSects(){const w=(typeof G!=='undefined'&&G&&G.cfg&&G.cfg.weapon)||window.__lbW||(()=>{try{return profWeapon()}catch(e){return 'kiem'}})();const s=W2SECT[w];return PUP_BY['main_'+s]?s:null}
+function pupUnlocked(k){const s=PUP_BY[k];if(!s)return false;const lv=heroLv();if(s.sect){const ps=prof()&&prof().sect||'maoson',own=(SECT_ALIAS[ps]||ps)===s.sect;return own||lv>=20}return lv>=s.lv}
+function pupSkinKey(){const sel=(save&&save.skin)||'auto';if(sel!=='auto'&&PUP_BY[sel])return sel;
+ try{const it=invList().find(x=>x.id===eqMap().ao);if(it&&!it.damaged){const il=it.lv||0,t=it.tier|0;if(il>=70)return 'set_lv70_cuulong';if(t>=4||il>=50)return 'set_lv50_thienma';if(t>=2||il>=30)return 'set_lv30_sonvan';if(il>=10&&save.gearLook)return 'set_lv10_dahanh'}}catch(e){}
+ const s=pupSects();return s?'main_'+s:'main_base'}
+window.__pupSkin=pupSkinKey;window.__pupSet=k=>{save.skin=k;persist()};
+/* vẽ một bộ (4 lát) với độ lệch nguyên; src = 'main'|'white' */
+function pupBody(c,p,pose,al,white){const S=PUPPET_SPEC,ox=-S.SPINE_X,oy=-S.FEET_Y,ga=c.globalAlpha;c.globalAlpha=ga*al;
+ const sl=white?(p.w||(p.w={head:pupWhite(p.head),torso:pupWhite(p.torso),back:pupWhite(p.back),front:pupWhite(p.front)})):p;
+ c.drawImage(sl.back,ox+pose.bx,oy+S.HIP_Y+pose.by);c.drawImage(sl.front,ox+S.SPINE_X+pose.fx,oy+S.HIP_Y+pose.fy);
+ c.drawImage(sl.torso,ox+pose.tx,oy+S.NECK_Y+pose.ty);c.drawImage(sl.head,ox+pose.hx,oy+pose.hy);c.globalAlpha=ga}
+function pupPose(an,fi,isP){const z={bx:0,by:0,fx:0,fy:0,tx:0,ty:0,hx:0,hy:0,wang:-35,wx:0,wy:0,lunge:0,atk:-1};const t=isP?P.t:performance.now()/1000;
+ if(an==='run'||an==='dash'){const ph=isP?Math.floor((P.runPh||0)/6):(fi|0),s=(ph&1)?1:-1;z.bx=-3*s;z.fx=3*s;z.by=s>0?0:-1;z.fy=s>0?-1:0;z.ty=(ph&1)?-1:0;z.hy=z.ty;z.tx=2;z.hx=2;z.wang=-30+s*3;if(an==='dash'){z.tx=3;z.hx=4}}
+ else if(an.indexOf('attack')===0){const A=HERO&&HERO.meta.anims[an],p=isP?(P.av>0?swingProgress():1):(A?Math.min(1,(fi|0)/Math.max(1,A.f.length-1)):0);z.atk=p;const L=Math.round(Math.sin(Math.min(1,p)*Math.PI)*5);z.lunge=L;z.tx=L+1;z.hx=L+2;z.bx=-Math.round(L*0.4);z.fx=Math.round(L*0.4);z.wx=L;z.wang=-110+Math.round(p*180)}
+ else if(an==='hit'){z.tx=-2;z.hx=-3;z.wang=-10}
+ else{const b=Math.round((Math.sin(t*3.2)+1)/2);z.ty=-b;z.hy=-b;z.wy=-b}
+ return z}
+function pupDraw(c,an,fi,x,y,f,sc,alpha,hurt){const k=pupSkinKey(),p=pupGet(k);if(!p)return false;const S=PUPPET_SPEC,isP=c===X&&typeof P!=='undefined'&&P&&typeof G!=='undefined'&&G&&G.cfg;
+ const s=Math.abs(sc-0.98)<0.03?1:sc,pose=pupPose(an,fi,isP),lift=isP?(P._xLift||0)+(P._vkp!=null?vkLift():0):0;
+ c.save();c.imageSmoothingEnabled=false;c.translate(Math.round(x),Math.round(y)+lift);c.scale(f*s,s);if(alpha!=null)c.globalAlpha=alpha;
+ /* tàn ảnh Lướt: 3 bản pixel nguyên lùi theo hướng lướt */
+ if(an==='dash'||(isP&&P.dashT>0)){const fl={bx:0,by:0,fx:0,fy:0,tx:0,ty:0,hx:0,hy:0};const dx=isP?Math.cos(P.dashAng||0):-f,dy=isP?Math.sin(P.dashAng||0):0;for(let i=3;i>=1;i--){c.save();const w=f<0?-1:1;c.translate(Math.round(-dx*9*i*w),Math.round(-dy*9*i));pupBody(c,p,fl,[0,.42,.26,.14][i]);c.restore()}}
+ pupBody(c,p,pose,1);
+ if(hurt)pupBody(c,p,pose,.28,true);
+ /* vũ khí gắn HAND_PIVOT (83,82), theo thân khi lao tới */
+ try{const art=heroWeaponArt(HERO.wg);if(art&&WPN[art]){c.save();c.translate(S.HAND_PIVOT.x-S.SPINE_X+pose.wx+(pose.tx>0?0:0),S.HAND_PIVOT.y-S.FEET_Y+pose.wy+pose.ty*0);c.rotate((art==='truynguyet_cung'?0:pose.wang)*Math.PI/180);drawWeaponArt(c,art,auraLv(),(typeof G!=='undefined'&&G)?G.t:performance.now()/1000);c.restore()}}catch(e){}
+ c.restore();return true}
+/* tủ đồ Ngoại Hình */
+function pupToast(t){try{notice(t)}catch(e){}}
+function openWardrobe(){let d=document.getElementById('wdrb');if(d)d.remove();d=document.createElement('div');d.id='wdrb';
+ if(!document.getElementById('wdrbCss')){const st=document.createElement('style');st.id='wdrbCss';st.textContent='#wdrb{position:fixed;inset:0;z-index:9000;background:rgba(5,4,8,.84);display:flex;align-items:center;justify-content:center}#wdrb .wbx{width:min(94vw,980px);max-height:94dvh;display:flex;flex-direction:column;background:linear-gradient(#0f1318,#0a0d11);border:1px solid #8a6a3a;box-shadow:0 0 0 3px #1a1410,0 0 0 4px #4a3a22;padding:10px 14px 12px;color:#e8dcc0;font-family:"Noto Serif",serif}#wdrb h3{margin:0 0 6px;font-size:clamp(14px,3.4vh,20px);color:#e8c878;text-align:center;letter-spacing:.04em}#wdrb .wsc{overflow:auto;flex:1;min-height:0}#wdrb h4{margin:8px 0 4px;font-size:clamp(11px,2.6vh,14px);color:#b8955a;border-bottom:1px solid #3a2d1c;padding-bottom:2px}#wdrb .wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(74px,13vh,112px),1fr));gap:6px}#wdrb .wc{position:relative;background:#14181e;border:1px solid #3a2d1c;border-radius:4px;padding:4px 2px 3px;text-align:center;cursor:pointer;font-size:clamp(9px,2.2vh,12px);color:#d8ccb0;font-family:inherit}#wdrb .wc img{display:block;margin:0 auto;width:clamp(34px,8.5vh,80px);height:clamp(34px,8.5vh,80px);image-rendering:pixelated}#wdrb .wc.on{border-color:#e8c878;box-shadow:0 0 0 1px #e8c878 inset;background:#1d1a12}#wdrb .wc.lk img{filter:brightness(.38) saturate(.4)}#wdrb .wc.lk{color:#8a8070}#wdrb .wc small{display:block;color:#b8955a;font-size:.86em}#wdrb .wf{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap}#wdrb button.wb{background:#2a1214;border:1px solid #8a6a3a;color:#f0d890;padding:5px 12px;font-size:clamp(10px,2.4vh,13px);cursor:pointer;font-family:inherit}#wdrb label{font-size:clamp(10px,2.4vh,12px);color:#cdbf9c}';document.head.appendChild(st)}
+ const sel=save.skin||'auto',cur=pupSkinKey();
+ const card=s=>{const un=pupUnlocked(s.k),on=sel===s.k;return `<button type="button" class="wc${on?' on':''}${un?'':' lk'}" data-sk="${s.k}"><img src="assets/sprites/player/${s.k}.webp?v=0612pup" alt=""><b>${s.n}</b><small>${un?(on?'Đang khóa':'Mở khóa'):'Cần Cấp '+(s.sect?20:s.lv)}</small></button>`};
+ d.innerHTML=`<div class="wbx"><h3>⇄ Ngoại Hình</h3><div class="wsc"><h4>Y Phục Môn Phái</h4><div class="wg"><button type="button" class="wc${sel==='auto'?' on':''}" data-sk="auto"><img src="assets/sprites/player/${cur}.webp?v=0612pup" alt=""><b>Tự động</b><small>Theo giáp đang mặc</small></button>${PUP_SKINS.filter(s=>!s.g).map(card).join('')}</div><h4>Chiến Giáp Theo Cấp</h4><div class="wg">${PUP_SKINS.filter(s=>s.g).map(card).join('')}</div></div><div class="wf"><label><input type="checkbox" id="wdGL"${save.gearLook?' checked':''}> Hiện bộ Đả Hành khi mặc giáp Cấp 10+ (chế độ Tự động)</label><span><button class="wb" id="wdCr" type="button">Tạo hình / nhuộm màu</button> <button class="wb" id="wdX" type="button">Đóng</button></span></div></div>`;
+ document.body.appendChild(d);
+ d.addEventListener('click',e=>{if(e.target===d||e.target.id==='wdX'){d.remove();return}if(e.target.id==='wdCr'){d.remove();clearInterval(window.__nvT);$('#lbm').hidden=true;$('#lbm').classList.remove('fr3');openCreate();return}const b=e.target.closest('[data-sk]');if(!b)return;const k=b.dataset.sk;if(k!=='auto'&&!pupUnlocked(k)){pupToast('Chưa mở khóa bộ này');return}save.skin=k;persist();openWardrobe()});
+ d.querySelector('#wdGL').onchange=e=>{save.gearLook=e.target.checked;persist();openWardrobe()}}
 function drawHeroFrame(c,an,fi,x,y,f,sc,flash,alpha,tf){
  const hurtFl=flash;flash=false;/* 29/11 (8) chủ game: chớp trắng toàn thân của nhân vật khi bị đánh quá chói; nay vẽ sprite bình thường rồi phủ lớp trắng mờ 28% */
  if(c===X&&!flash&&vkPoseOn()){const M=HERO.meta,i=vkPoseFi();c.save();c.imageSmoothingEnabled=false;c.translate(Math.round(x),Math.round(y));c.scale(P._vkp2.f*sc,sc);if(alpha!=null)c.globalAlpha=alpha;const V=vkSheet(HERO.id);c.drawImage(hairSheet(V.h)||V.img,i*160,0,160,128,-M.ax,-M.ay-V.dy,160,128);c.restore();return}
+ if(!tf&&!window.__noPup&&an!=='death'&&an!=='cutC'&&HERO&&pupDraw(c,an,fi,x,y,f,sc,alpha,hurtFl&&!flash))return;/* 06/12 con rối 12 bộ */
  const M=HERO.meta,A=M.anims[an],fr=A.f[fi];if(fr[2])f=-f;c.save();c.imageSmoothingEnabled=false;
  /* chạy = động tác đi bộ của gói + ngả người, nhún theo bước (không vẽ lại pixel) */
  let k=0,bob=0;if(c===X){if(an==='run'&&M.realRun){bob=-Math.round(Math.abs(Math.sin(fi/A.f.length*TAU))*2)}else if(an==='run'&&!M.realRun){k=0.08;bob=-Math.round(Math.abs(Math.sin(fi/A.f.length*TAU))*2)}else if(an==='dash')k=0.12;else if(an==='brake')k=-0.06}
@@ -8618,7 +8668,7 @@ function renderKN(){$('#lbmT').textContent='Kỹ Năng · Bí Tịch';
  popNav('fNav','inv',false,'nhanvat')}
 $('#lbmB').addEventListener('click',e=>{
  const nt=e.target.closest('[data-nvt]');if(nt){nvTab=+nt.dataset.nvt;for(const x of document.querySelectorAll('.nvtb'))x.classList.toggle('on',x===nt);const bd=$('#nvBody');if(bd){bd.innerHTML=nvStatsHTML();bd.scrollTop=0}return}
- const a=e.target.closest('[data-nv]');if(a){if(a.dataset.nv==='ngoaihinh'){clearInterval(window.__nvT);$('#lbm').hidden=true;$('#lbm').classList.remove('fr3');openCreate();return}knTab='kit';knMsg='';openLbm(a.dataset.nv,'nhanvat');return}
+ const a=e.target.closest('[data-nv]');if(a){if(a.dataset.nv==='ngoaihinh'){openWardrobe();return}knTab='kit';knMsg='';openLbm(a.dataset.nv,'nhanvat');return}
  const b=e.target.closest('[data-skev]');if(b){openLbm(b.dataset.skev,'sukien');return}
  if(lbmK!=='kynang')return;
  if(e.target.closest('#knGoFuse')||e.target.closest('#btFuseExcess')){lvkMode='fuse';fuseCat='book';openLbm('luyenvk','kynang');return}
