@@ -3662,6 +3662,25 @@ html body #wtime,html body #wtime.warn{border:1px solid rgba(184,146,86,.55)!imp
 html body #wtime #wtimeT,html body #wtime.warn #wtimeT{color:#F5DFB0!important;font-variant-numeric:tabular-nums}
 html body #wtime.warn svg path{stroke:#F5DFB0!important}html body #wtime.warn svg path:last-child{fill:#F5DFB0!important}
 </style>
+<style id="skc">
+.kprow{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.kp{font:700 11.5px/1.25 "Noto Serif",serif;padding:1px 7px;border-radius:9px;border:1px solid;white-space:nowrap}
+.kp.bz{color:#e8d8b4;background:#2a1d10;border-color:rgba(201,168,112,.55)}
+.kp.am{color:#ffd670;background:#33240a;border-color:rgba(255,198,92,.6)}
+.kp.cy{color:#8ae8f6;background:#0c2a30;border-color:rgba(106,216,255,.55)}
+.kp.vi{color:#E2B6FF;background:#2a1a38;border-color:rgba(226,182,255,.55)}
+.kp.cr{color:#FFA2A2;background:#3a1414;border-color:rgba(255,162,162,.55)}
+.kp.em{color:#8AF6AE;background:#0f2c1c;border-color:rgba(138,246,174,.55)}
+.klv{color:#68EE90;font-weight:800}.kgd{color:#FFD670;font-weight:700}
+.kmil{display:flex;flex-direction:column;gap:3px}.kms{margin:0;font:600 12.5px/1.45 "Noto Serif",serif}.kms b{font-weight:800}
+.kms.mw{color:#f1e6cc}.kms.mc{color:#6AD8FF}.kms.mg{color:#8E8880}.kms.mc .klv,.kms.mg .klv{color:inherit}
+.kgl p{margin:2px 0;font:500 12px/1.4 "Noto Serif",serif;color:#d9ccb0}
+.kdup{width:100%;margin-top:4px;position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 8px #0e1a1d}.kdup[disabled]{opacity:.55}.kdres{white-space:nowrap;font:700 12px "Noto Serif",serif;color:#e8d8b4;text-align:center;padding:4px 0}.kdres b{color:#68EE90}
+.subtab .sm,.subgo .sm{display:none}
+@media (max-width:780px){.subtab .lg,.subgo .lg{display:none}.subtab .sm,.subgo .sm{display:inline}#lbm.fr3 .subtab,#lbm.fr3 .subgo{padding-left:3px;padding-right:3px;font-size:9px;letter-spacing:-.03em;white-space:nowrap}#lbm.fr3 .subtabs{gap:2px;min-width:0}.kdres{font-size:9.5px}}
+@media (max-height:320px){.kdup{position:static;box-shadow:none;font-size:11px;padding:3px 0}}
+@media (max-height:470px){.kp{font-size:10px;padding:0 5px}.kprow{gap:2px;margin-top:2px}.kms{font-size:11px}.kgl p{font-size:10.5px}}
+</style>
 <style id="knLayout">
 /* 05/12 Kỹ Năng · Bộ Chiêu Phái: 2 bảng 55/45, 3 hàng giãn đều, tên 2 dòng, bảng phải cuộn */
 #lbm.fr3 .knL,#lbm.fr3 .knD{display:flex!important;flex-direction:column!important;min-height:0}
@@ -5723,9 +5742,14 @@ function hpPassive(){let z=G.zones.find(q=>q.kind==='blades'&&q.passive);if(!z){
 function hpSummon(){if(!P||!P.kit||P.form==='god'||!G||G.over)return;const k3=P.kit.act.find(q=>q.def.id==='k3');if(!k3||!k3.lvl)return;const z=hpPassive(),L=7+k3.lvl;z.dmg=k3.def.power*lv(k3.lvl)*pw();
  let s=z.sw.find(q=>!q.on);if(!s){s=z.sw.reduce((a,b)=>a.life<=b.life?a:b);s.life=L;/* 27/11: vòng làm mới phi kiếm mảnh, vàng nhạt, tối đa 1 lần/0,6 s (trước: vòng trắng dày bật mỗi đòn chí mạng, cự kiếm Vạn Kiếm chí mạng hàng loạt thành cả chục vòng) */if(!(z._rf>G.t)){z._rf=G.t+0.6;fx({k:'ring',x:s.x,y:s.y,r0:6,r1:22,c:'#c9a860',T:0.2,sy:0.6,lw:2})}return}
  s.on=1;s.st=0;s.life=L;s.x=P.x;s.y=P.y-30;s.tr=[];s.nx=z.t+0.35;fx({k:'ring',x:P.x,y:P.y-30,r0:8,r1:34,c:'#c9a860',T:0.25,sy:0.6,lw:3});sfx('wanjian_launch',0.35,0.2)}
+function cultCast(s){try{const d=s.def;if(!P||!skcOK(d))return;const L=skcLv(d.id),E=SKD[d.id],act=!!(d.hotkey||d.low),T=skmCast(d)[0];
+ if(act&&L>=3){const t=T+(L>=5?0.55:0.2);P.saUntil=Math.max(P.saUntil||0,G.t+t);if(L>=5)P.saDR=Math.max(P.saDR||0,G.t+t)}
+ const pz=skmPoise(d,E,L);if(pz>=0)P._pz={v:POISE_V[pz]*(1+0.15*(L-1)),n:Math.max(1,skmHits(E)),until:G.t+2.6+(d.hotkey==='X'?0.8:0)}}catch(er){}}
+function poiseAdd(e){const z=P._pz,mx=e.boss?POISE_MAX.boss:POISE_MAX.elite;if(G.t<(e.poiseCD||0))return;if(G.t-(e.poiseT||0)>4)e.poise=Math.max(0,(e.poise||0)-4*(G.t-(e.poiseT||0)-4));e.poiseT=G.t;e.poise=(e.poise||0)+z.v/z.n;
+ if(e.poise>=mx){e.poise=0;e.poiseCD=G.t+10;e.stun=Math.max(e.stun||0,e.boss?0.9:0.6);num(e.x,e.y-(e.r||20)*1.6-26,'PHÁ ĐỊNH LỰC!','ne');G.shake=Math.max(G.shake,3)}}
 function hit(e,dmg,o,sx,sy){
  if(e.isBrk){hitBrk(e);return}
- if(e.dead)return;let d=dmg;
+ if(e.dead)return;let d=dmg;if(o&&o.src==='h'&&(e.boss||e.elite)&&P._pz&&P._pz.until>G.t)poiseAdd(e);
  if(e.eva>0&&o.src==='h'&&Math.random()>csHitChance(S.CS||getComputedCharacterStats(S),getComputedCharacterStats(e))){num(e.x,e.y-e.r*1.6-14,'NÉ!','ne');return}/* 05/12 chính xác vs né (quái hiện chưa có né, e.eva=0) */
  if(o.far&&Math.hypot(e.x-P.x,e.y-P.y)>140)d*=1.3;
  if(o.detn&&P.gfx&&P.gfx.sealDmg)d*=1.15;/* 05/12 đặc hiệu Thiên Phẩm: +15% sát thương kích nổ ấn */
@@ -5767,7 +5791,7 @@ function hit(e,dmg,o,sx,sy){
 }
 function rawDmg(e,d){if(e.dead)return;e.hp-=d;G.dmgDealt+=d;G.wD+=d;num(e.x,e.y-e.r*1.6-10,Math.round(d),'b');if(e.hp<=0)kill(e)}
 function kill(e){
- if(e.dead)return;e.dead=true;if(dhOn()&&!e.boss)tyP1();if(bcOn()&&P.pf.bc_pas4&&e.toaiN>=3&&e.toaiT>G.t)bcNova(e);G.kills++;soulDrop(e);coinDrop(e);cuDrop(e);if(e.elite&&!e.boss&&G.route&&Math.random()<(G.path==='trai'&&G.sw>=3&&G.sw<5?0.4:0.12)+(S.luck||0)*0.004)G.orbs.push({x:e.x,y:e.y,k:'mat',v:1,it:'duoc',vx:rnd(-50,50),vy:rnd(-50,50),mag:0,t:0});if(e.boss&&G.route&&G.keo){G.keoDone=G.keoN>=2;notice(G.keoDone?'Kèo săn trùm thành công':'Kèo săn trùm thất bại',G.keoDone?'Rương trùm thêm 1 lượt roll dược liệu':'Chưa phá đủ cột băng trước khi trùm ngã')}if(!G.arena)G.wK++;if(G.arena&&e.nm){const x=e.x,y=e.y;later(0.9,()=>arenaChest(x,y))}qHook('kill',1);if(e.elite)qHook('elite',1);if(G.ev&&G.ev.on&&!G.ev.fail)evKill(e);if(ESPR[e.type]&&G.corpses.length<60)G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f||1,t:0});if(e.elite){sfx('moying_impact',0.5,0.1);fx({k:'ink',x:e.x,y:e.y-30,T:0.45})}if(e.boss)sfx('rulai_fall',0.7,0);
+ if(e.dead)return;e.dead=true;if(dhOn()&&!e.boss)tyP1();if(bcOn()&&P.pf.bc_pas4&&e.toaiN>=3&&e.toaiT>G.t)bcNova(e);G.kills++;soulDrop(e);coinDrop(e);ltDrop(e);cuDrop(e);if(e.elite&&!e.boss&&G.route&&Math.random()<(G.path==='trai'&&G.sw>=3&&G.sw<5?0.4:0.12)+(S.luck||0)*0.004)G.orbs.push({x:e.x,y:e.y,k:'mat',v:1,it:'duoc',vx:rnd(-50,50),vy:rnd(-50,50),mag:0,t:0});if(e.boss&&G.route&&G.keo){G.keoDone=G.keoN>=2;notice(G.keoDone?'Kèo săn trùm thành công':'Kèo săn trùm thất bại',G.keoDone?'Rương trùm thêm 1 lượt roll dược liệu':'Chưa phá đủ cột băng trước khi trùm ngã')}if(!G.arena)G.wK++;if(G.arena&&e.nm){const x=e.x,y=e.y;later(0.9,()=>arenaChest(x,y))}qHook('kill',1);if(e.elite)qHook('elite',1);if(G.ev&&G.ev.on&&!G.ev.fail)evKill(e);if(ESPR[e.type]&&G.corpses.length<60)G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f||1,t:0});if(e.elite){sfx('moying_impact',0.5,0.1);fx({k:'ink',x:e.x,y:e.y-30,T:0.45})}if(e.boss)sfx('rulai_fall',0.7,0);
  if(G.am&&e.amG){amGuardKill(e);return}
  if(e.boss){if(G.route)recordBossVictory();G.boss=null;notice('Ngưu Ma Vương bại trận!');G.slow=1.6;burst(e.x,e.y-40,'#ffcf4a',60);G.shake=20;const bx=e.x,by=e.y;later(1.2,()=>{for(const o of G.enemies)if(!o.dead){burst(o.x,o.y-10,'#553322',4);o.dead=true}G.spawnQ=[];G.eproj=[];G.haz=[];dropChest(bx,by)});return}
  const L=S.luck;
@@ -5788,6 +5812,7 @@ function vdrop(e,k,n){if(!G)return;G.vd=G.vd||[];const m=k==='soul'?Math.min(3,n
 const _vdI={};function imgFor(n){let i=_vdI[n];if(!i){i=_vdI[n]=new Image();i.src='assets/drops/'+n+'.png?v=3011huddrops2'}return i}
 function drawVDrops(c){/* 04/12 đồng hồ trận: bỏ nhấp nháy đỏ (không bật lớp warn nữa) */const L=G.vd;if(!L||!L.length)return;const si=imgFor('drop_soul_orb'),ci=imgFor('drop_coin_copper');const keep=[];for(const d of L){const dt=Math.min(0.1,Math.max(0,G.t-d.lt));d.lt=G.t;d.t+=dt;const hop=d.t<0.32?Math.sin(Math.PI*d.t/0.32)*14:0;if(d.t<0.32){d.x+=d.vx*dt;d.y+=d.vy*dt}else{const dx=P.x-d.x,dy=P.y-14-d.y,dist=Math.hypot(dx,dy);if(d.t>0.55&&(d.mag||dist<130)){d.mag=Math.min(1,(d.mag||0)+dt*3);const sp=(120+520*d.mag)*dt;d.x+=dx/Math.max(1,dist)*Math.min(sp,dist);d.y+=dy/Math.max(1,dist)*Math.min(sp,dist)}if(dist<16){if(!LOWFX)for(let i=0;i<5;i++)part(d.x,d.y-6,rnd(-60,60),rnd(-70,-10),rnd(0.25,0.4),rnd(2,3.5),d.k==='soul'?'#78E2C2':'#F5DFB0',1);{const cc=document.getElementById(d.k==='coin'?'coins':d.k==='soul'?'souls':'');if(cc){cc.classList.remove('pop');void cc.offsetWidth;cc.classList.add('pop')}}continue}}keep.push(d);const bob=Math.sin(G.t*4.5+d.ph)*3,y=d.y-hop-8+(d.t>=0.32?bob:0);c.save();c.imageSmoothingEnabled=true;if(d.k==='soul'){c.globalCompositeOperation='lighter';c.globalAlpha=0.35;const g=hdSpr('#78E2C2');c.drawImage(g,d.x-22,y-22,44,44);c.globalCompositeOperation='source-over';c.globalAlpha=1;if(imgOk(si))c.drawImage(si,d.x-13,y-13,26,26)}else{const sx=0.72+0.28*Math.abs(Math.cos(G.t*5+d.ph));if(imgOk(ci))c.drawImage(ci,d.x-11*sx,y-11,22*sx,22)}c.restore()}G.vd=keep}
 function coinDrop(e){if(!G||G.training)return;const n=e.boss?COIN.boss:e.elite?COIN.elite:(Math.random()<COIN.norm[0]?COIN.norm[1]:0);if(!n)return;save.ngoc=(save.ngoc||0)+n;persist();vdrop(e,'coin',n);num(e.x,e.y-(e.r||20)-12,'+'+n+' Đồng Tệ','mpn')}
+function ltDrop(e){if(!G||G.training)return;skcMap();let n=e.boss?6:e.elite?2:(Math.random()<0.08?1:0);if(n){save.linhthach=(save.linhthach||0)+n;num(e.x,e.y-(e.r||20)-46,'+'+n+' Linh Thạch','mpn')}if(e.boss){const t=save.tv||(save.tv={}),k=skcSectK();t[k]=(t[k]||0)+1;num(e.x,e.y-(e.r||20)-62,'+1 Tín Vật Môn Phái','mpn')}if(n||e.boss)persist()}
 function soulDrop(e){if(!G||G.training||!(e.elite||e.boss))return;const n=e.boss?SOUL.boss:SOUL.elite;save.linhhon=(save.linhhon||0)+n;persist();vdrop(e,'soul',n);num(e.x,e.y-(e.r||20)-30,'+'+n+' Linh Hồn','mpn')}
 function dropOrb(x,y,k,v){if(G.orbs.length>320){const o=G.orbs.find(o=>o.k===k);if(o){o.v+=v;return}}G.orbs.push({x,y,k,v,vx:rnd(-60,60),vy:rnd(-60,60),mag:0,t:0})}
 function collect(o){
@@ -5808,7 +5833,7 @@ function hurtPlayer(d,src){
  if(G.training&&G.trGod)return;
  {const pc=S.CS||getComputedCharacterStats(S),ev={evasion:Math.min(CS_CAP.eva,pc.evasion+(P.ward&&P.ward.k==='ms'?20:0))},ac=getComputedCharacterStats(src&&src.mhp!=null?src:{mhp:1,acc:100});if(Math.random()>csHitChance(ac,ev)){num(P.x,P.y-60,'NÉ!','ne');P.inv=0.2;return}}P.lastHurtT=G.t;
  const d0=d;
- d*=15/(15+S.armor);d=Math.max(1,d);if(psOn()&&psBanner())d*=0.7;if(bcOn()&&P.pf.bc_pas3&&P.hp<S.hp*0.4)d*=0.85;if(bcOn()&&P.bcV&&P.bcV.until>G.t)d*=0.8;
+ d*=15/(15+S.armor);d=Math.max(1,d);if(P.saDR>G.t)d*=0.8;/* 05/12 Cấp 5: −20% khi thi triển */if(psOn()&&psBanner())d*=0.7;if(bcOn()&&P.pf.bc_pas3&&P.hp<S.hp*0.4)d*=0.85;if(bcOn()&&P.bcV&&P.bcV.until>G.t)d*=0.8;
  if(src&&dhOn()&&src.x!=null&&Math.hypot(src.x-P.x,src.y-P.y)<(src.r||16)+70)tyWardShot(); if(src&&src.weakT>G.t)d*=0.8;if(src&&src.coT>G.t&&src.coN&&cuOn()&&P.pf.cu_pas1)d*=1-0.04*src.coN;
  if(P.kit&&P.kit.w==='quyen'){if(P.pf.tc_pas3_phamacuong&&P.ckT>G.t)d*=1-0.03*(P.ckN||0);if(P.tcDashT>G.t)d*=0.75;if(P.pf.tc_pas2_thattinh){P.tcHitN=(P.tcHitN||0)+1;if(P.tcHitN>=5){P.tcHitN=0;tcP2()}}tcCounter(src);tcP5Hit()}
  if(cuOn()&&P.cuV&&P.cuV.until>G.t)d*=0.85;
@@ -6047,7 +6072,7 @@ function queueHumanSkill(key,target){
 }
 function applyHumanSkill(s,target){
  if(P.kit.w==='quyen'&&P.pf.tc_pas3_phamacuong&&P.ckT>G.t&&(P.ckN||0)>=5&&'QFC'.includes(s.def.hotkey||'-')){P.ckN=0;const R=170*Ar();if(s.def.hotkey!=='F')/* 30/11: F không vẽ vòng elip vàng dưới chân (chỉ crater + wave) */fx({k:'ring',x:P.x,y:P.y,r0:20,r1:R,c:'#ffe08a',T:0.35,sy:0.45,lw:3});for(const e of enemiesIn(P.x,P.y,R)){e.brk=Math.max(e.brk||0,(e.armor||0)*0.5);e.brkT=Math.max(e.brkT||0,4)}P.hp=Math.min(S.hp,P.hp+S.hp*0.04);num(P.x,P.y-70,'+'+Math.round(S.hp*0.04),'h')}
- P._hdCast=G.t;if(P.kit.w==='quyen'){const hk=s.def.hotkey;if(hk==='F')P._kick=G.t+0.5;else if(hk==='C')P._kick=G.t+1.6}s.def.cast(target,s.lvl,s);if(msOn()&&s.def.kind==='active')msDL();
+ P._hdCast=G.t;if(P.kit.w==='quyen'){const hk=s.def.hotkey;if(hk==='F')P._kick=G.t+0.5;else if(hk==='C')P._kick=G.t+1.6}cultSync();s.def.cast(target,s.lvl,s);cultCast(s);if(msOn()&&s.def.kind==='active')msDL();
  P.mp-=(s.def.mp||0)*(msOn()&&P.pf.ms_pas4_nguphong&&msBlades3()?0.85:1);
  s.cd=s.cdMax=humanSkillCooldown(s);
  s.fl=0.3;
@@ -6071,7 +6096,7 @@ function castQueuedHumanSkill(){
 /* 30/11 (chủ game): tốc đánh thường NỀN thấp nhất cho mọi phái, để sau tăng dần bằng trang bị (aspd/bSpd). Chỉnh một số này để đổi nhịp nền. */
 const BASIC_BASE_CD=0.85;
 function castHuman(dt){
- const k=P.kit,asp=1+S.aspd/100+S.bSpd/100+(tyVOn()?0.25:0)+(psOn()&&psBanner()?0.25:0)+(dhOn()&&P.tyAsT>G.t?0.04*(P.tyAsN||0):0)+(tnOn()&&P.tnVT>G.t?0.3:0)+(tnOn()&&P.pf.tn_pas4&&P.tnP4T>G.t?0.2:0)+(msOn()&&P.pf.ms_pas5_palm&&P.dlT>G.t?0.04*(P.dlN||0):0);
+ cultSync();const k=P.kit,asp=1+S.aspd/100+S.bSpd/100+(tyVOn()?0.25:0)+(psOn()&&psBanner()?0.25:0)+(dhOn()&&P.tyAsT>G.t?0.04*(P.tyAsN||0):0)+(tnOn()&&P.tnVT>G.t?0.3:0)+(tnOn()&&P.pf.tn_pas4&&P.tnP4T>G.t?0.2:0)+(msOn()&&P.pf.ms_pas5_palm&&P.dlT>G.t?0.04*(P.dlN||0):0);
  if(msOn())msGuard();
  k.basic.cd-=dt;
  for(const s of k.act)if(s.lvl){if(s._hold){const qz=G.zones.find(q=>q.kind==='msq'&&q.sk===s);if(qz){if(!qz.tp&&qz.t<1.84)continue;s._hold=false;s.cd=Math.max(0,s.cd-(qz.bn||0))}else{if(P._c2&&P._c2.until>G.t&&P._c2.sk===s)continue;if(P.psC2&&P.psC2.until>G.t&&P.psC2.sk===s)continue;if(P.tnC2&&P.tnC2.until>G.t&&P.tnC2.sk===s)continue;if(P.tyHook&&P.tyHook.sk===s&&s._hold)continue;s._hold=false;s.cd=Math.max(0,s.cd-((P._c2&&P._c2.sk===s&&P._c2.bonus)||0))}}s.cd-=dt*(1+S.aspd/300)}
@@ -8416,49 +8441,109 @@ const SKD={
  tn_pas5:{s:'Tên nảy hoặc khúc xạ đủ số lần thì cộng minh.',g:['3 đòn thường kế: +30% tốc tên, +25% sát thương','+1 lần nảy'],a:'Bản thân',n:'Không áp dụng',t:['Mỗi 6 lần tên nảy hoặc khúc xạ','Hồi 8 giây']},
  __dash_cung:{s:'Lướt đi và tự bắn một mũi truy dấu.',d:[['Mũi truy dấu',60,1]],a:'Bắn kẻ gần nhất trong 420 px',n:'1 mục tiêu',t:['Nội tại 2: đòn thường kế nảy 2 lần','Nội tại 4: +20% tốc đánh 2 giây']}
 };
+/* 05/12 TU LUYỆN CHIÊU PHÁI (Cấp 1→5, Linh Thạch) TÁCH KHỎI BÍ TỊCH: save.skc[id]=cấp; Cấp 2/3/4/5 mở ở Lv nhân vật 5/15/25/40; Cấp 3 và 5 cần Tín Vật Môn Phái.
+   Cấp chiêu vào chiến đấu: cultSync() nâng s.lvl (hệ số lv(L), hồi chiêu −6%/cấp); Cấp 3+: Bá Thể khi thi triển; Cấp 5: thêm −20% sát thương nhận + Phá Định Lực nâng 1 bậc. KHÔNG tiêu Bí Tịch. Số TẠM, chưa cân bằng. */
+const SKC_GATE=[0,1,5,15,25,40],SKC_NAME=['','Cấp 1','Cấp 2','Cấp 3 (Tiểu Thành)','Cấp 4','Cấp 5 — Đại Thành'];
+const SKC_COST={2:{lt:80,tv:0},3:{lt:200,tv:1},4:{lt:420,tv:0},5:{lt:800,tv:3}};
+const POISE_T=['Nhẹ','Vừa','Mạnh'],POISE_V=[8,16,30],POISE_MAX={boss:100,elite:40};
+function skcMap(){if(!save.skcInit){save.skcInit=1;save.linhthach=(save.linhthach||0)+300;persist()}return save.skc||(save.skc={})}
+function skcLv(id){return Math.max(1,Math.min(5,skcMap()[id]||1))}
+function skcOK(x){return !!x&&x.id!=='__dash'&&x.kind!=='passive'&&x.kind!=='basic'}
+function skcSectK(){const q=prof();return (q&&q.sect)||'maoson'}
+function skcTV(){const t=save.tv||(save.tv={});return t[skcSectK()]||0}
+function skcLT(){skcMap();return save.linhthach||0}
+function skcUp(id){const x=(WEAPONS[profWeapon()]||WEAPONS.kiem).kit.find(y=>y.id===id);if(!skcOK(x))return 'Chiêu này không tu luyện theo cấp.';const L=skcLv(id);if(L>=5)return 'Đã Đại Thành.';const n=L+1,c=SKC_COST[n];
+ if(heroLv()<SKC_GATE[n])return 'Cần Cấp nhân vật '+SKC_GATE[n]+' để lên '+SKC_NAME[n]+'.';if(skcLT()<c.lt)return 'Thiếu Linh Thạch.';if(c.tv&&skcTV()<c.tv)return 'Thiếu Tín Vật Môn Phái.';
+ save.linhthach-=c.lt;if(c.tv)save.tv[skcSectK()]-=c.tv;skcMap()[id]=n;persist();return '✓ '+x.name+' đã lên '+SKC_NAME[n]+'.'}
+function cultSync(){const k=P&&P.kit;if(!k||!k.act)return;for(const s of k.act.concat(k.ult?[k.ult]:[])){if(!s||!s.def||!s.lvl||!skcOK(s.def))continue;const c=skcLv(s.def.id);if(c>s.lvl)s.lvl=c}}
+const SKCT={k1:0.24,k_bind:0.12,k6:1.71,y1:0.22,y2:0.18,y3:0.16,y6:0.48,d1:0.18,d2:0.17,d3:0.12,p1:0.17,p2:0.12};
+function skmCast(x){if(SKCT[x.id]!=null)return [SKCT[x.id],true];const h=x.hotkey;return [x.kind==='basic'?0.45:h==='Q'?0.3:h==='F'?0.4:h==='C'?0.35:h==='X'?0.6:(h==='V'||x.low)?0.2:0.3,false]}
+function skmSlot(x){if(x.id==='__dash')return 'Thân pháp · Phím Lướt';if(x.kind==='basic')return 'Tự động · Đánh thường';if(x.hotkey==='V'||x.low)return 'Hộ thể · Phím V';if(x.hotkey)return 'Chủ động · Phím '+x.hotkey;if(x.kind==='passive')return 'Tâm pháp nội tại';return 'Tự động'}
+function skmTarget(x,E){const n=(E&&E.n)||'';if(!E||!n||/không áp dụng/i.test(n)||x.hotkey==='V'||x.low)return 'Bản thân / Hộ thể';
+ if(/mọi|không giới hạn|toàn|nhiều/i.test(n))return 'Đa mục tiêu (Toàn vùng)';const m=n.match(/tối đa (\d+)/i)||n.match(/xuyên (\d+)/i)||n.match(/(\d+) (?:mục tiêu|quái|kẻ)/i);
+ if(m&&+m[1]>1)return 'Đa mục tiêu (Tối đa '+m[1]+' địch)';return 'Đơn mục tiêu'}
+function skmRange(x,E){const a=(E&&E.a)||'',nums=(a.match(/\d{2,4}(?=\s*px)/g)||[]).map(Number),first=nums[0]||0,mx=nums.length?Math.max(...nums):0;
+ if(/lướt|lao/i.test(a))return 'Lướt xung kích · Cự ly '+(mx||first)+' px';
+ if(/quạt|nón|cận chiến/i.test(a))return 'Hình nón cận chiến · Xa '+(mx||first||140)+' px';
+ if(/tròn|elip|vùng|điểm|tại chỗ|lãnh địa/i.test(a)&&!/^quanh/i.test(a)){const m=a.match(/(?:tròn|elip|bán kính)\s*~?(\d{2,4})/i);return 'Vùng tròn tầm trung · Bán kính '+(m?m[1]:first||120)+' px'}
+ if(/quanh|bản thân|vòng|xung quanh/i.test(a)||!a)return 'Xung quanh bản thân'+(first?' · Bán kính '+first+' px':'');
+ return 'Đường thẳng trước mặt · Dài '+(mx||first||300)+' px'}
+function skmHits(E){return E&&E.d?E.d.reduce((a,b)=>a+(b[2]||1),0):0}
+function skmPoise(x,E,L){if(!E||!E.d||!E.d.length||!(x.hotkey&&x.hotkey!=='V'))return -1;const tx=(E.t||[]).concat(E.g||[],E.s||'').join(' ');let t=({Q:0,F:1,C:1,X:2})[x.hotkey]||0;if(/choáng|hất|khựng|đẩy/i.test(tx))t++;return Math.min(2,t+(L>=5?1:0))}
+function skmProt(x,E,L){const tx=((E&&E.t)||[]).concat((E&&E.g)||[],(E&&E.s)||'').join(' ');let m=tx.match(/bất tử (\d+[,.]?\d*) giây/i);if(m)return '✦ Vô Địch '+m[1]+'s';if(/bất tử/i.test(tx))return '✦ Vô Địch khi thi triển';
+ if(/miễn đẩy lùi|siêu giáp|bá thể/i.test(tx)||(L>=3&&x.hotkey&&skcOK(x)))return '✦ Bá Thể khi thi triển';if(skmCast(x)[0]<=0.2&&x.hotkey)return '⚡ Xuất chiêu tức thì';return ''}
+function skmRole(x,E){if(!E)return '';const tx=((E.t||[]).concat(E.g||[],E.s||'')).join(' ');if(x.hotkey==='V'||x.low||(!(E.d||[]).length&&(E.sh||[]).length))return 'Hộ Thể / Phản Đòn';
+ if(/kích nổ|nổ ấn/i.test(tx)&&(x.hotkey||x.kind==='passive'))return 'Kích Nổ Ấn';if(/khắc[^.]*ấn|dán[^.]*ấn|chảy máu|nguyền|cổ độc|toái cốt|đánh dấu/i.test(tx))return 'Khắc Ấn';
+ if(/hút|kéo|choáng|trói|chậm|khiêu khích|nhốt|định thân|giữ/i.test(tx))return 'Tụ Quái / Khống Chế';return ''}
+const KN_GLOSS=[['Bá Thể','Không bị đẩy lùi, choáng hay chậm khi đang thi triển.'],['Vô Địch','Không nhận sát thương trong khoảnh khắc ngắn.'],['Phá Định Lực','Mỗi đòn làm đầy thanh định lực Tinh Anh/Trùm; đầy thì khựng 0,9 giây.'],['Ấn','Dấu đếm tầng trên kẻ địch; chiêu kích nổ tiêu tầng để nổ lan, hồi Nội lực.'],['Chảy Máu','Mất máu theo nhịp, cộng dồn tối đa 5 tầng.'],['Choáng','Đứng yên không hành động; Trùm miễn, Tinh Anh nửa thời gian.'],['Khiêu Khích','Quái bị kéo sự chú ý về phía bạn.']];
+function skdLive(h,st,x){/* [≈ ST thực]: tính từ Công Kích và Máu tối đa hiện tại */const one=QC_ATK*(st.atk/100+st.wDmg/100);
+ h=h.replace(/(\d+(?:[.,]\d+)?)%\s*(Công(?: Kích)?|Máu tối đa|Sinh Lực tối đa)/g,(m,v,w,off,str)=>{const p=parseFloat(String(v).replace(',','.'));const isHp=/Máu|Sinh/.test(w);const val=isHp?st.hp*p/100:one*p/100;const ctx=str.slice(Math.max(0,off-24),off+m.length+22);return m+' <b class="klv">[≈ '+skdN(val)+(isHp&&/hồi|khiên|giáp/i.test(ctx)?' HP':' ST thực')+']</b>'});
+ return h.replace(/(Bá Thể|Choáng|Khiêu Khích|Chảy Máu|Linh Phù Ấn|Ấn Chu Sa|Ấn Trảm|Ấn Bùa)/g,'<span class="kgd">$1</span>')}
 let knDT=1,knTh=1,knLv=null;
 function skdStats(){const inRun=P&&P.kit&&G&&G.state==='play'&&P.kit.w===profWeapon()&&S;const s=inRun?S:lobbyStats();return{atk:ATK_BASE+(s.dmgW||0)+(s.dmgM||0),wDmg:s.wDmg||0,hp:s.hp||0,cdr:s.cdr||0,run:!!inRun}}
-function skdLvOf(x){try{if(P&&P.kit&&P.kit.w===profWeapon()){const all=[...(P.kit.act||[]),P.kit.ult,P.kit.basic].filter(Boolean);const k=all.find(s=>s.def===x||s.def&&s.def.id===x.id);if(k&&k.lvl)return Math.max(1,Math.min(5,k.lvl))}}catch(e){}return 1}
+function skdLvOf(x){return skcLv(x.id)}
 function skdEntry(x){if(!x)return null;const e=x.id==='__dash'?SKD['__dash_'+profWeapon()]:SKD[x.id];if(!e)return null;return knTh===2&&e.t2?e.t2:e}
 function skdCalc(E,L,st){const one=QC_ATK*(st.atk/100+st.wDmg/100),lvM=1+0.25*(L-1),parts=(E.d||[]).map(([n,p,h,hp,sc])=>{h=h||1;const m=sc?lvM:1,v=(p/100*one*m+(hp||0)/100*st.hp)*h;return{n,p,h,hp:hp||0,sc:!!sc,v}});return{one,lvM,parts,tot:parts.reduce((a,b)=>a+b.v,0)}}
 function skdCd(x,L,st){if(!x||!x.cd||!x.hotkey&&!x.low)return 0;const b=x.kind==='ult'?1:1-Math.min(CS_CAP.cdr,st.cdr)/100;return x.cd*b*(1-0.06*(Math.max(1,L)-1))}
 function skdN(v,d){return Number(v).toLocaleString('vi-VN',{maximumFractionDigits:d==null?0:d})}
 function skdTomeKey(x,kit){if(!x)return null;if(x.hotkey)return 'sk_'+x.hotkey.toLowerCase();if(x.low)return 'sk_v';if(x.kind==='passive'||x.kind==='auto'){const i=kit.filter(y=>y.kind==='passive'||y.kind==='auto').indexOf(x);return i>=0&&PAS_TOMES['pas_'+i]?'pas_'+i:null}return null}
-function knDetailHTML(x,kit){const E=skdEntry(x),E0=x.id==='__dash'?SKD['__dash_'+profWeapon()]:SKD[x.id],st=skdStats(),cur=skdLvOf(x),hasT2=!!(E0&&E0.t2);
- const tabs=`<div class="kdtabs"><button type="button" class="kdtb${knDT===1?' on':''}" data-kdt="1"><span class="lg">1. Chi Tiết & Sát Thương</span><span class="sm">1. Chi Tiết</span></button><button type="button" class="kdtb${knDT===2?' on':''}" data-kdt="2"><span class="lg">2. Đột Phá Lv.${Math.min(cur,4)} → Lv.${Math.min(cur,4)+1}</span><span class="sm">2. Lv.${Math.min(cur,4)}→${Math.min(cur,4)+1}</span></button>${hasT2?`<div class="kdth"><button type="button" class="kdpill${knTh===1?' on':''}" data-kth="1"><span class="lg">Thức 1</span><span class="sm">T1</span></button><button type="button" class="kdpill${knTh===2?' on':''}" data-kth="2"><span class="lg">Thức 2</span><span class="sm">T2</span></button></div>`:''}</div>`;
+function knHeadHTML(x,kit){const E=skdEntry(x),st=skdStats(),L=skcLv(x.id),cult=skcOK(x),cdv=!x.cd||x.kind==='basic'?0:((x.hotkey||x.low)?skdCd(x,L,st):x.cd*(1-0.06*(L-1))),[ct,exact]=skmCast(x),hits=skmHits(E),pz=skmPoise(x,E,cult?L:1),prot=skmProt(x,E,cult?L:1),role=skmRole(x,E);
+ const P1=[`<span class="kp bz">${skmSlot(x)}</span>`];if(cdv>0)P1.push(`<span class="kp bz">Hồi ${skdN(cdv,1)}s</span>`);if(x.mp)P1.push(`<span class="kp bz">Nội lực ${x.mp}</span>`);
+ if(x.id!=='__dash'&&x.kind!=='passive')P1.push(`<span class="kp bz">Ra đòn ${exact?'':'≈'}${skdN(ct,2)}s${hits?` · ${hits} Đòn`:''}</span>`);
+ const P2=E?[`<span class="kp am">${skmTarget(x,E)}</span>`,`<span class="kp cy">${skmRange(x,E)}</span>`]:[];
+ const P3=[];if(prot)P3.push(`<span class="kp vi">${prot}</span>`);if(pz>=0)P3.push(`<span class="kp cr">⚡ Phá Định Lực Boss: ${POISE_T[pz]}</span>`);if(role)P3.push(`<span class="kp em">◈ Vai trò: ${role}</span>`);
+ return `<div class="kprow">${P1.join('')}</div>${P2.length?`<div class="kprow">${P2.join('')}</div>`:''}${P3.length?`<div class="kprow">${P3.join('')}</div>`:''}`}
+function knMilesHTML(x,E,cur,st){if(!skcOK(x)||!E)return '';const sc=skdCalc(E,1,st).parts.some(p=>p.sc),act=!!(x.hotkey||x.low),pz0=skmPoise(x,E,1),rows=[];
+ for(let L=2;L<=5;L++){const o=[];if(sc)o.push(`Sát thương gốc ×${skdN(1+0.25*(L-1),2)} <b class="klv">[≈ ${skdN(skdCalc(E,L,st).tot)} ST thực]</b>`);
+  if(x.cd&&(x.hotkey||x.low||x.kind==='auto'))o.push(`Hồi chiêu −${6*(L-1)}% (${skdN(x.kind==='ult'?x.cd*(1-0.06*(L-1)):skdCd(x,L,st)||x.cd*(1-0.06*(L-1)),1)}s)`);
+  if(pz0>=0&&L<5)o.push(`Phá Định Lực +${15*(L-1)}%`);if(pz0>=0&&L===5)o.push(`Phá Định Lực nâng bậc (${POISE_T[Math.min(2,pz0+1)]})`);
+  if(act&&L===3)o.push('Bá Thể khi thi triển (không bị choáng, đẩy lùi)');if(act&&L===5)o.push('Bá Thể kéo dài · −20% sát thương nhận khi thi triển');
+  if(L===3)o.push('Đột phá: cần Tín Vật Môn Phái ×1');if(L===5)o.push('Đột phá Đại Thành: cần Tín Vật Môn Phái ×3');
+  const cls=L<cur?'mw':L===cur?'mc':'mg';rows.push(`<p class="kms ${cls}"><b>${SKC_NAME[L]}:</b> ${o.join(' · ')}</p>`)}
+ return `<div class="kdc kmil"><small>CẤP TU LUYỆN · HIỆN TẠI ${SKC_NAME[cur].toUpperCase()}</small>${rows.join('')}</div>`}
+function knGlossHTML(x,E,hd){const tx=((E&&E.t)||[]).concat((E&&E.g)||[],(E&&E.s)||'',[hd]).join(' '),hit=KN_GLOSS.filter(([k])=>tx.includes(k)).slice(0,2);if(!hit.length)return '';
+ return `<div class="kdc kgl"><small>Giải thích thuật ngữ thực chiến</small>${hit.map(([k,v])=>`<p><span class="kgd">${k}</span>: ${v}</p>`).join('')}</div>`}
+function knDetailHTML(x,kit){const E=skdEntry(x),E0=x.id==='__dash'?SKD['__dash_'+profWeapon()]:SKD[x.id],st=skdStats(),cur=skcLv(x.id),hasT2=!!(E0&&E0.t2),cult=skcOK(x),Nn=Math.min(cur,4);
+ const tabs=`<div class="kdtabs"><button type="button" class="kdtb${knDT===1?' on':''}" data-kdt="1"><span class="lg">1. Chi Tiết & Sát Thương</span><span class="sm">1. Chi Tiết</span></button><button type="button" class="kdtb${knDT===2?' on':''}" data-kdt="2"><span class="lg">2. Tu Luyện Cấp ${Nn} → ${Nn+1}</span><span class="sm">2. Cấp ${Nn}→${Nn+1}</span></button>${hasT2?`<div class="kdth"><button type="button" class="kdpill${knTh===1?' on':''}" data-kth="1"><span class="lg">Thức 1</span><span class="sm">T1</span></button><button type="button" class="kdpill${knTh===2?' on':''}" data-kth="2"><span class="lg">Thức 2</span><span class="sm">T2</span></button></div>`:''}</div>`;
  if(!E)return tabs+`<div class="kdbody"><p class="kdsum">${x.desc||''}</p></div>`;
- if(knDT===1){const c=skdCalc(E,cur,st),hasD=c.parts.length>0,sh=(E.sh||[]);
-  const gold=hasD?`<div class="kdc kgold"><small>SÁT THƯƠNG GÂY RA${E.ch?' · MỘT CHUỖI ĐÁNH':''}</small><b class="kbig">Tổng sát thương: ${skdN(c.tot)} ST</b><p class="kf">= ${c.parts.map(p=>{const m=p.sc?c.lvM:1,a1=p.p/100*c.one*m*p.h,a2=p.hp/100*st.hp*p.h;return `${p.p}% Công${p.h>1?' × '+p.h:''} (${skdN(a1)})${p.hp?` + ${p.hp}% Máu tối đa${p.h>1?' × '+p.h:''} (${skdN(a2)})`:''}`}).join(' + ')}</p>
+ if(knDT===1){const c=skdCalc(E,cur,st),hasD=c.parts.length>0,sh=(E.sh||[]);const LV=h=>skdLive(h,st,x);
+  const gold=hasD?`<div class="kdc kgold"><small>SÁT THƯƠNG GÂY RA${E.ch?' · MỘT CHUỖI ĐÁNH':''}</small><b class="kbig">Tổng sát thương: ${skdN(c.tot)} ST</b><p class="kf">= ${c.parts.map(p=>{const m=p.sc?c.lvM:1,a1=p.p/100*c.one*m*p.h,a2=p.hp/100*st.hp*p.h;return `${p.p}% Công${p.h>1?' × '+p.h:''} <b class="klv">[≈ ${skdN(a1)} ST thực]</b>${p.hp?` + ${p.hp}% Máu tối đa${p.h>1?' × '+p.h:''} <b class="klv">[≈ ${skdN(a2)} ST thực]</b>`:''}`}).join(' + ')}</p>
    ${c.parts.length>1?`<ul class="kpl">${c.parts.map(p=>`<li><span>${p.n}</span><b>${skdN(p.v)}</b></li>`).join('')}</ul>`:''}
-   <p class="knote">100% Công = ${skdN(c.one,1)} ST (Công Kích ${skdN(st.atk)})${c.parts.some(p=>p.sc)?` · Lv.${cur}: ×${skdN(c.lvM,2)}`:''}${c.parts.some(p=>p.hp)?` · Máu tối đa ${skdN(st.hp)}`:''}. Chưa tính bạo kích, giáp địch.</p>${sh.map(([n,v,_,kd])=>`<p class="ksh">${kd==='hl'?'Hồi':'Khiên'}: <b>${skdN(st.hp*v/100)}</b> <span>(${n}: ${v}% Máu tối đa)</span></p>`).join('')}</div>`
-   :sh.length?`<div class="kdc kgold"><small>${sh[0][3]==='hl'?'LƯỢNG HỒI':'KHIÊN TẠO RA'}</small><b class="kbig">${sh[0][3]==='hl'?'Hồi':'Khiên'}: ${skdN(st.hp*sh[0][1]/100)} Máu</b><p class="kf">= ${sh[0][1]}% Máu tối đa (${skdN(st.hp)}) · ${sh[0][0]}</p>${E.g?`<p class="kf">${E.g.join(' · ')}</p>`:''}</div>`
-   :E.g?`<div class="kdc kgold"><small>HIỆU QUẢ</small><b class="kbig">${E.g[0]}</b><p class="kf">${E.g[1]||''}</p></div>`:'';
-  const g2=hasD&&E.g?`<div class="kdc kgold kg2"><small>HIỆU QUẢ THÊM</small><p class="kf">${E.g.join(' · ')}</p></div>`:'';
-  return tabs+`<div class="kdbody"><p class="kdsum">${E.s}</p>${gold}${g2}
+   <p class="knote">100% Công = ${skdN(c.one,1)} ST (Công Kích ${skdN(st.atk)})${c.parts.some(p=>p.sc)?` · ${SKC_NAME[cur]}: ×${skdN(c.lvM,2)}`:''}${c.parts.some(p=>p.hp)?` · Máu tối đa ${skdN(st.hp)}`:''}. Chưa tính bạo kích, giáp địch.</p>${sh.map(([n,v,_,kd])=>`<p class="ksh">${kd==='hl'?'Hồi':'Khiên'}: <b>${skdN(st.hp*v/100)}</b> <b class="klv">[≈ ${skdN(st.hp*v/100)} HP]</b> <span>(${n}: ${v}% Máu tối đa)</span></p>`).join('')}</div>`
+   :sh.length?`<div class="kdc kgold"><small>${sh[0][3]==='hl'?'LƯỢNG HỒI':'KHIÊN TẠO RA'}</small><b class="kbig">${sh[0][3]==='hl'?'Hồi':'Khiên'}: ${skdN(st.hp*sh[0][1]/100)} Máu <b class="klv">[≈ ${skdN(st.hp*sh[0][1]/100)} HP]</b></b><p class="kf">= ${sh[0][1]}% Máu tối đa (${skdN(st.hp)}) · ${sh[0][0]}</p>${E.g?`<p class="kf">${LV(E.g.join(' · '))}</p>`:''}</div>`
+   :E.g?`<div class="kdc kgold"><small>HIỆU QUẢ</small><b class="kbig">${LV(E.g[0])}</b><p class="kf">${LV(E.g[1]||'')}</p></div>`:'';
+  const g2=hasD&&E.g?`<div class="kdc kgold kg2"><small>HIỆU QUẢ THÊM</small><p class="kf">${LV(E.g.join(' · '))}</p></div>`:'';
+  const hd=[skmProt(x,E,cult?cur:1),skmRole(x,E),skmPoise(x,E,cur)>=0?'Phá Định Lực':''].join(' ');
+  return tabs+`<div class="kdbody">${knHeadHTML(x,kit)}<p class="kdsum">${LV(E.s)}</p>${gold}${g2}
    <div class="kdc kcyan"><small>PHẠM VI KHU VỰC & SỐ QUÁI TRÚNG TỐI ĐA</small><p class="kl1">${E.a}</p><p class="kl2">Tối đa mục tiêu: ${E.n}</p></div>
-   <div class="kdc kcoral"><small>CƠ CHẾ KÍCH HOẠT HIỆU ỨNG</small><ul>${(E.t||[]).slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>
-   <button type="button" class="kdcta" data-kdt="2">Xem & Nâng Cấp Lên Cấp tiếp theo →</button></div>`}
- /* Tab 2: so sánh Lv.N → Lv.N+1 (N mặc định = cấp hiện tại; ở sảnh = 1) */
+   <div class="kdc kcoral"><small>CƠ CHẾ KÍCH HOẠT HIỆU ỨNG</small><ul>${(E.t||[]).slice(0,4).map(t=>`<li>${LV(t)}</li>`).join('')}</ul></div>
+   ${knMilesHTML(x,E,cur,st)}${knGlossHTML(x,E,hd)}
+   ${cult?`<button type="button" class="kdcta" data-kdt="2">Tu luyện lên cấp tiếp theo →</button>`:''}</div>`}
+ /* Tab 2: Tu luyện Cấp N → N+1 bằng Linh Thạch (KHÔNG tiêu Bí Tịch) */
  const N=Math.max(1,Math.min(4,knLv||Math.min(cur,4))),a=skdCalc(E,N,st),b=skdCalc(E,N+1,st),cA=skdCd(x,N,st),cB=skdCd(x,N+1,st),cards=[];
- const card=(t,dl,l0,l1)=>`<div class="kdc kemer"><div class="kemh"><small>${t}</small><em>${dl}</em></div><p class="kold">Lv.${N}: ${l0}</p><p class="knew">→ Lv.${N+1}: ${l1}</p></div>`;
- if(a.parts.some(p=>p.sc)){cards.push(card('Tổng sát thương (ST)','+'+skdN(b.tot-a.tot),skdN(a.tot)+' ST',skdN(b.tot)+' ST'));
+ const card=(t,dl,l0,l1)=>`<div class="kdc kemer"><div class="kemh"><small>${t}</small><em>${dl}</em></div><p class="kold">Cấp ${N}: ${l0}</p><p class="knew">→ Cấp ${N+1}: ${l1}</p></div>`;
+ if(cult&&a.parts.some(p=>p.sc)){cards.push(card('Tổng sát thương (ST)','+'+skdN(b.tot-a.tot),skdN(a.tot)+' ST',skdN(b.tot)+' ST'));
   for(const p of a.parts.filter(p=>p.sc)){const q=b.parts.find(z=>z.n===p.n);cards.push(card(p.n,'+'+skdN(q.v-p.v),`${skdN(p.p*a.lvM,1)}% Công → ${skdN(p.v)}`,`${skdN(p.p*b.lvM,1)}% Công → ${skdN(q.v)}`))}}
- if(cA>0)cards.push(card('Hồi chiêu','−'+skdN(cA-cB,2)+' giây',skdN(cA,2)+' giây',skdN(cB,2)+' giây'));
- const tk=skdTomeKey(x,kit),tm=tk?tomeMeta(tk):null;
- if(tm){const lvT=tm.lv,atMax=lvT>=tm.max;cards.push(`<div class="kdc kemer"><div class="kemh"><small>Bí Tịch · ${tm.n}</small><em>${atMax?'Tối đa':'+1 tầng'}</em></div><p class="kold">Hiện tại: ${lvT}/${tm.max} tầng</p><p class="knew">${atMax?'Đã đạt tối đa':'→ Tầng '+(lvT+1)+': '+tm.d}</p></div>`)}
- const none=!cards.length||!a.parts.some(p=>p.sc)&&!cA;
- const stepper=`<div class="kdstep"><button type="button" data-klv="${Math.max(1,N-1)}"${N<=1?' disabled':''}>‹</button><b>Lv.${N} → Lv.${N+1}</b><button type="button" data-klv="${Math.min(4,N+1)}"${N>=4?' disabled':''}>›</button></div>`;
- return tabs+`<div class="kdbody">${stepper}${none?`<div class="kdc kemer"><div class="kemh"><small>Không tăng theo cấp chiêu</small><em>Lv cố định</em></div><p class="kold">${x.kind==='basic'?'Đòn thường mạnh lên theo Công Kích và vũ khí (Luyện Khí +6 mở đòn C).':x.id==='__dash'?'Lướt mạnh lên theo Công Kích; Bí Tịch Thân pháp giảm hồi Lướt.':'Hiệu quả cố định; sát thương tăng theo Công Kích và Bí Tịch Nội Tại.'}</p></div>`:''}${cards.join('')}<p class="knote">Cấp chiêu tăng khi chọn thẻ Lĩnh Ngộ trong trận (tối đa Lv.5): mỗi cấp +25% sát thương gốc, −6% hồi chiêu.${st.run?'':' Ở sảnh tính từ Lv.1.'}</p><button type="button" class="kdbt" data-kntab="${(x.kind==='passive'||x.kind==='auto')?'pas':'sk'}">✦ Mở Bí Tịch cường hóa ${(x.kind==='passive'||x.kind==='auto')?'Nội Tại':'Chiêu Thức'} →</button></div>`}
+ if(cult&&cA>0)cards.push(card('Hồi chiêu','−'+skdN(cA-cB,2)+' giây',skdN(cA,2)+' giây',skdN(cB,2)+' giây'));
+ if(cult&&(x.hotkey||x.low)&&(N+1===3||N+1===5))cards.push(card('Bá Thể khi thi triển',N+1===3?'Mở':'Đại Thành',N>=3?'Có (ngắn)':'Chưa có',N+1===3?'Bá Thể khi thi triển':'Bá Thể dài · −20% sát thương nhận'));
+ const pz=skmPoise(x,E,1);if(cult&&pz>=0)cards.push(card('Phá Định Lực Boss','+15%',POISE_T[pz]+' ×'+skdN(1+0.15*(N-1),2),(N+1===5?POISE_T[Math.min(2,pz+1)]:POISE_T[pz])+' ×'+skdN(1+0.15*N,2)));
+ const nx=N+1,cs=SKC_COST[nx],gate=SKC_GATE[nx],lvOK=heroLv()>=gate,ltOK=skcLT()>=cs.lt,tvOK=!cs.tv||skcTV()>=cs.tv,isCur=N===cur&&cur<5;
+ const pills=cult?`<div class="costrow"><span class="cpill${lvOK?'':' lack'}">Cấp nhân vật: ${heroLv()}/${gate}</span><span class="cpill${ltOK?'':' lack'}">💎 Linh Thạch: ${skdN(skcLT())}/${skdN(cs.lt)}</span>${cs.tv?`<span class="cpill${tvOK?'':' lack'}">🏅 Tín Vật Môn Phái: ${skcTV()}/${cs.tv}</span>`:''}</div>`:'';
+ const stepper=`<div class="kdstep"><button type="button" data-klv="${Math.max(1,N-1)}"${N<=1?' disabled':''}>‹</button><b>Cấp ${N} → Cấp ${N+1}${nx===3?' (Tiểu Thành)':nx===5?' (Đại Thành)':''}</b><button type="button" data-klv="${Math.min(4,N+1)}"${N>=4?' disabled':''}>›</button></div>`;
+ const why=cur>=5?'Đã Đại Thành':!isCur?`Đang xem trước · cấp hiện tại ${SKC_NAME[cur]}`:!lvOK?`Cần Cấp nhân vật ${gate}`:!ltOK?'Thiếu Linh Thạch':!tvOK?'Thiếu Tín Vật Môn Phái':'Nâng lên '+SKC_NAME[nx];
+ const msg=knMsg?`<div class="uxmsg">${knMsg}</div>`:'';
+ return tabs+`<div class="kdbody">${knHeadHTML(x,kit)}${cult?stepper:''}${cult?'':`<div class="kdc kemer"><div class="kemh"><small>Không tu luyện theo cấp</small><em>Cố định</em></div><p class="kold">${x.kind==='basic'?'Đòn thường mạnh lên theo Công Kích, vũ khí (Luyện Khí +6 mở đòn C) và Bí Tịch.':x.id==='__dash'?'Lướt mạnh lên theo Bí Tịch Thân Pháp Lướt (hệ Bí Tịch riêng, dùng chung mọi phái).':'Nội tại không lên cấp chiêu: tăng bằng Bí Tịch Nội Tại (hệ riêng, dùng chung mọi phái).'}</p></div>`}${cards.join('')}${pills}${msg}${cult?`<button type="button" class="kdbt kdup" data-sku="${x.id}"${isCur&&lvOK&&ltOK&&tvOK?'':' disabled'}>${isCur&&lvOK&&ltOK&&tvOK?'✦ ':''}${why} →</button>`:''}<p class="knote">Cấp chiêu tăng bằng Linh Thạch (rơi từ quái, Tinh Anh, Trùm) và Tín Vật Môn Phái (Trùm rơi, mở Cấp 3 và Cấp 5), chặn theo Cấp nhân vật 5/15/25/40. Hệ này KHÔNG dùng Bí Tịch: Bí Tịch là hệ riêng, trang bị chung cho cả 6 phái.${st.run?'':''}</p></div>`}
 let knTab='kit',knSel=null,knMsg='';
 function renderKN(){$('#lbmT').textContent='Kỹ Năng · Bí Tịch';
  const W=WEAPONS[profWeapon()]||WEAPONS.kiem,kit=(W.kit||[]).filter(x=>!x.legacy),M=mats(),f=v=>Number(v||0).toLocaleString('vi-VN');
- const bagCnt=cat=>allTomeKeys(cat).reduce((s,k)=>s+(bookBag()[k]||0),0);
+ const bagCnt=cat=>tomeTabKeys(cat).reduce((s,k)=>s+(bookBag()[k]||0),0);
  const subNav=`<div class="subbar"><div class="subtabs">
-  <button type="button" class="subtab${knTab==='kit'?' on':''}" data-kntab="kit">Bộ Chiêu Phái</button>
-  <button type="button" class="subtab${knTab==='base'?' on':''}" data-kntab="base">Cơ Bản (1/10)${bagCnt('base')?`<em>+${bagCnt('base')}</em>`:''}</button>
-  <button type="button" class="subtab${knTab==='pas'?' on':''}" data-kntab="pas">Nội Tại (1/5)${bagCnt('pas')?`<em>+${bagCnt('pas')}</em>`:''}</button>
-  <button type="button" class="subtab${knTab==='sk'?' on':''}" data-kntab="sk">Chiêu Thức (1/3)${bagCnt('sk')?`<em>+${bagCnt('sk')}</em>`:''}</button>
- </div><button type="button" class="subgo" id="knGoFuse">☯ Hợp Nhất Bí Tịch →</button></div>`;
+  <button type="button" class="subtab${knTab==='kit'?' on':''}" data-kntab="kit"><span class="lg">Bộ Chiêu Phái</span><span class="sm">Chiêu Phái</span></button>
+  <button type="button" class="subtab${knTab==='base'?' on':''}" data-kntab="base"><span class="lg">Cơ Bản (1/10)</span><span class="sm">Cơ Bản</span>${bagCnt('base')?`<em>+${bagCnt('base')}</em>`:''}</button>
+  <button type="button" class="subtab${knTab==='pas'?' on':''}" data-kntab="pas"><span class="lg">Nội Tại (1/5)</span><span class="sm">Nội Tại</span>${bagCnt('pas')?`<em>+${bagCnt('pas')}</em>`:''}</button>
+  <button type="button" class="subtab${knTab==='sk'?' on':''}" data-kntab="sk"><span class="lg">Tuyệt Kỹ / Chiêu Thức (1/3)</span><span class="sm">Tuyệt Kỹ</span>${bagCnt('sk')?`<em>+${bagCnt('sk')}</em>`:''}</button>
+  <button type="button" class="subtab${knTab==='sec'?' on':''}" data-kntab="sec"><span class="lg">Thân Pháp Lướt (1/3)</span><span class="sm">Thân Pháp</span>${bagCnt('sec')?`<em>+${bagCnt('sec')}</em>`:''}</button>
+ </div><button type="button" class="subgo" id="knGoFuse"><span class="lg">☯ Hợp Nhất Bí Tịch →</span><span class="sm">☯ Hợp Nhất</span></button></div>`;
  if(knTab==='kit'){
   const w=profWeapon(),GR=kitGroups(kit,w),act=kit.filter(x=>x.kind!=='passive'&&x.kind!=='auto'),pas=GR.allPas;
   if(!knSel||(knSel!=='__dash'&&!kit.some(x=>x.id===knSel)))knSel=(GR.act[0]||act[0]||kit[0]||{}).id;
@@ -8471,31 +8556,28 @@ function renderKN(){$('#lbmT').textContent='Kỹ Năng · Bí Tịch';
    <div class="knrow kr2"><b class="knrl">Hộ thể</b><div class="knrc" style="--na:${NA}">${cell(GR.buff,'V')}<i class="kndiv"><b>Tự động</b></i>${Array.from({length:NA},(_,i)=>cell(GR.auto[i],'A'+(i+1))).join('')}</div></div>`;
   const row4=`<div class="knrow kr3"><b class="knrl">Nội tại</b><div class="knrc" style="--np:${NP}">${Array.from({length:NP},(_,i)=>cell(GR.pas[i],'N'+(i+1))).join('')}</div></div>`;
   const x=knSel==='__dash'?{id:'__dash',name:'Lướt',icon:'L',kind:'dash',desc:'Lướt nhanh theo hướng di chuyển hoặc hướng kéo-thả (giữ nút Lướt để ngắm), bất tử trong lúc lướt. Mỗi phái có hiệu ứng lướt riêng.',cd:0}:kit.find(y=>y.id===knSel)||kit[0]||{};let q=null;try{if(x.qi)q=x.qi(1)}catch(er){}
-  const KN=y=>y.kind==='basic'?'Đánh thường':y.hotkey?'Chủ động · Phím '+y.hotkey:{active:'Tự kích hoạt',auto:'Bị động',ult:'Tuyệt kỹ',passive:'Tâm pháp nội tại'}[y.kind]||'';
-  const tg=[KN(x),cd(x)?'Hồi '+cd(x):'',x.mp?'Nội lực '+x.mp:''].filter(Boolean);
-  const st=q?[['Phạm vi',q[0]],['Sát thương gốc',q[1]],['Hiệu ứng',q[2]]]:[];
-  const jumpCat=(x.kind==='passive'||x.kind==='auto')?'pas':'sk';
-  const sOn=sec().on&&SEC[sec().on]?SEC[sec().on].n:'Chưa trang bị';
+    const st=q?[['Phạm vi',q[0]],['Sát thương gốc',q[1]],['Hiệu ứng',q[2]]]:[];
+    const sOn=sec().on&&SEC[sec().on]?SEC[sec().on].n:'Chưa trang bị';
   $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Kỹ Năng</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>${subNav}
   <section class="fp fpaper nvp knL" style="left:14.2%;top:23%;width:44.5%;height:66%"><div class="frib">Võ Học ${W.name}</div>
    <div class="uxpad knLp">
     <div class="kngrp">${grid6}${row4}</div>
-    <button type="button" class="uxbtn sec" data-kntab="sk" style="width:100%;margin-top:auto">📜 Thân pháp Lướt: ${sOn} · Xem Bí Tịch →</button>
+    <button type="button" class="uxbtn sec" data-kntab="sec" style="width:100%;margin-top:auto">📜 Thân pháp Lướt: ${sOn} · Xem Bí Tịch →</button>
    </div>
   </section>
   <section class="fp fpaper nvp knD" style="left:59.5%;top:23%;width:37.1%;height:66%"><div class="frib">Tịch Quyển Chiêu Thức</div>
    <div class="uxpad knDp">
-    <div class="kndh"><i class="knbig">${x.id==='__dash'&&dashIcUrl(profWeapon())?`<img class="skic" src="${dashIcUrl(profWeapon())}" alt="">`:skG(x)}</i><div style="flex:1;min-width:0"><b>${x.name||''}</b><div class="kntg">${tg.map(t=>`<span>${t}</span>`).join('')}</div></div></div>
+    <div class="kndh"><i class="knbig">${x.id==='__dash'&&dashIcUrl(profWeapon())?`<img class="skic" src="${dashIcUrl(profWeapon())}" alt="">`:skG(x)}</i><div style="flex:1;min-width:0"><b>${x.name||''}</b></div></div>
      <div class="knDs kd2">${knDetailHTML(x,kit)}</div>
-    <button type="button" class="uxbtn" data-kntab="${jumpCat}" style="width:100%">✦ Mở Bí Tịch Cường Hóa ${jumpCat==='pas'?'Nội Tại (1/5)':'Chiêu Thức (1/3)'} →</button>
+    <div class="kdres">💎 Linh Thạch <b>${skdN(skcLT())}</b> · 🏅 Tín Vật <b>${skcTV()}</b></div>
    </div>
   </section>`;
   popNav('fNav','inv',false,'nhanvat');return;
  }
- const keys=allTomeKeys(knTab);
+ const keys=tomeTabKeys(knTab);
  if(!knSel||!keys.includes(knSel))knSel=keys[0];
  const curM=tomeMeta(knSel)||tomeMeta(keys[0]),pipCls=knTab==='base'?'c10':knTab==='pas'?'c5':'c3';
- const catTitle={base:'Bí Tịch Chỉ Số Cơ Bản (Tối đa 10 điểm)',pas:'Bí Tịch Nội Tại Môn Phái (Tối đa 5 tầng)',sk:'Bí Tịch Chiêu Thức & Thân Pháp (Tối đa 3 cảnh giới)'}[knTab];
+ const catTitle={base:'Bí Tịch Chỉ Số Cơ Bản (Tối đa 10 điểm)',pas:'Bí Tịch Nội Tại Môn Phái (Tối đa 5 tầng)',sk:'Bí Tịch Tuyệt Kỹ & Chiêu Thức (Tối đa 3 cảnh giới)',sec:'Bí Tịch Thân Pháp Lướt (Tối đa 3 cảnh giới)'}[knTab];
  const cards=keys.map(k=>{const m=tomeMeta(k);return `<button type="button" class="btcard${k===curM.k?' on':''}" data-btsel="${k}">${m.bag>0?`<em class="btbag">Phôi ×${m.bag}</em>`:''}<div class="bthd"><i class="btic">${m.ic||m.g}</i><div class="btnm"><b>${m.n}</b><small>${m.d}</small></div></div><div class="btpips ${pipCls}">${Array.from({length:m.max},(_,i)=>`<i class="${i<m.lv?'on':''}"></i>`).join('')}<span>${m.lv}/${m.max}</span></div></button>`}).join('');
  const c=tomeUpgradeCost(curM),atMax=curM.lv>=curM.max;
  const fmtB=(mult)=>Object.entries(curM.b).map(([sk,v])=>`${sn(sk)[0]} +${Math.round(v*mult*10)/10}${sn(sk)[1]||''}`).join(' · ');
@@ -8543,6 +8625,7 @@ $('#lbmB').addEventListener('click',e=>{
  const tb=e.target.closest('[data-kntab]');if(tb){knTab=tb.dataset.kntab;knSel=null;knMsg='';renderKN();return}
  const kdt=e.target.closest('[data-kdt]');if(kdt){knDT=+kdt.dataset.kdt;knLv=null;renderKN();return}
  const kth=e.target.closest('[data-kth]');if(kth){knTh=+kth.dataset.kth;renderKN();return}
+ const sku=e.target.closest('[data-sku]');if(sku&&!sku.disabled){knMsg=skcUp(sku.dataset.sku);knLv=null;renderKN();return}
  const klv=e.target.closest('[data-klv]');if(klv){knLv=+klv.dataset.klv;renderKN();return}
  const ks0=e.target.closest('[data-kns]');if(ks0){if(knSel!==ks0.dataset.kns){knTh=1;knLv=null}knSel=ks0.dataset.kns;renderKN();return}
  const bs=e.target.closest('[data-btsel]');if(bs){knSel=bs.dataset.btsel;knMsg='';renderKN();return}
@@ -9407,6 +9490,7 @@ function tomeMeta(k){
   const sk=kit.find(x=>x.hotkey===s0.hk)||(s0.hk==='V'?kit.find(x=>x.low):null);
   return {k,cat:'sk',max:s0.max,lv:skBooks()[k]||0,bag:bookBag()[k]||0,n:sk?('Bí Quyển · '+sk.name):s0.fb,g:s0.g,ic:sk?skG(sk):null,d:s0.d,b:s0.b,hk:s0.hk}}
  return null}
+function tomeTabKeys(tab){const sk=Object.keys(SK_TOMES);if(tab==='sk')return sk.filter(k=>!SK_TOMES[k].sec);if(tab==='sec')return sk.filter(k=>SK_TOMES[k].sec);return allTomeKeys(tab)}
 function allTomeKeys(cat){if(cat==='base')return Object.keys(BOOKS);if(cat==='pas')return Object.keys(PAS_TOMES);if(cat==='sk')return Object.keys(SK_TOMES);return [...Object.keys(BOOKS),...Object.keys(PAS_TOMES),...Object.keys(SK_TOMES)]}
 function tomeUpgradeCost(m){const L=m.lv;if(m.cat==='base')return {bag:1,ngoc:20+L*15,duoc:L>=5?1:0,hiem:0,hon:0};if(m.cat==='pas')return {bag:1,ngoc:45+L*30,duoc:1+(L>=2?1:0),hiem:0,hon:L>=3?(L-2):0};return {bag:1,ngoc:[80,150,240][L]||240,duoc:0,hiem:L>=2?1:0,hon:[1,2,4][L]||2}}
 function canUpgradeAnyTome(){const M=mats(),ng=save.ngoc||0,hn=save.linhhon||0;return allTomeKeys().some(k=>{const m=tomeMeta(k);if(!m||m.lv>=m.max||m.bag<1)return false;const c=tomeUpgradeCost(m);return ng>=c.ngoc&&hn>=c.hon&&(M.duoc||0)>=c.duoc&&(M.hiem||0)>=c.hiem})}
@@ -9649,7 +9733,7 @@ const STX={
  cuong:{g:'狂',n:'Cuồng Huyết Đan: +25% sát thương',b:1,c:'#ff8a3a'}
 };
 /* addStatus('doc',4,8) = 8 máu/giây trong 4s · ('cham',3,0.4) = chậm 40% · ('choang',1) */
-function addStatus(k,T,v){if(!P||!STX[k]||STX[k].b)return;if(k!=='doc'&&P.ward&&P.ward.ba>G.t)return;if(k!=='doc'&&P.dhImm>G.t)return;if(k!=='doc'&&P.pf&&P.pf.ty_pas4&&tyVOn())return;if(k!=='doc'&&P.psBuffT>G.t)return;if(bfOn('hothe'))return;P.st=P.st||{};const o=P.st[k];
+function addStatus(k,T,v){if(!P||!STX[k]||STX[k].b)return;if(k!=='doc'&&P.saUntil>G.t)return;/* 05/12 Bá Thể Cấp 3+ */if(k!=='doc'&&P.ward&&P.ward.ba>G.t)return;if(k!=='doc'&&P.dhImm>G.t)return;if(k!=='doc'&&P.pf&&P.pf.ty_pas4&&tyVOn())return;if(k!=='doc'&&P.psBuffT>G.t)return;if(bfOn('hothe'))return;P.st=P.st||{};const o=P.st[k];
  if(k==='choang'&&(P.form==='god'||P.hidden>0))return;
  {const pc=S&&(S.CS||getComputedCharacterStats(S));if(pc){if(k==='choang'||k==='cham')T*=1-Math.min(0.65,pc.ccResist/100);else if(k==='doc'){const r=1-Math.min(0.65,pc.cursePoisonResist/100);T*=r;v=(v||0)*r}}}
  if(o){o.t=Math.max(o.t,T);o.T=Math.max(o.T,o.t);o.v=Math.max(o.v||0,v||0)}else P.st[k]={t:T,T,v:v||0}}
