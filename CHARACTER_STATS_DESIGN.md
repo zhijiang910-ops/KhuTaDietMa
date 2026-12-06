@@ -1,11 +1,32 @@
 # CHARACTER_STATS_DESIGN.md · Chuẩn hóa và tinh giản hệ thống chỉ số nhân vật
 
-Trạng thái: **BẢN THIẾT KẾ. CHƯA SỬA SOURCE. Chờ chủ game duyệt.**
+Trạng thái: **BẢN THIẾT KẾ v2 (đã cập nhật theo phản hồi của chủ game 06/12). CHƯA SỬA SOURCE. Chờ duyệt bảng chỉ số cuối cùng.**
 Source đối chiếu: `game/index.html` ở commit `f93ecc8` (HEAD `main`, 06/12). Số dòng `L…` là dòng trong file đó.
 Mọi số "đề xuất" là TẠM, chưa cân bằng. Tài liệu không đổi cơ chế kỹ năng; chỗ nào có thể chạm vào cơ chế đều được ghi riêng ở mục 12 để chủ game quyết.
 
 **Lưu ý về nguồn đọc:** `GAME_AUDIT_MASTER.md` **không tồn tại** trong repo (đã kiểm `main` và cả 3 nhánh còn lại). Tao dùng `GAME_SYSTEM_MASTER.md` (đã đọc, mục 1, 3, 6, 7.2) và đối chiếu thẳng với code. Nếu có file audit ở nơi khác, đưa lại để đối chiếu thêm.
 Các con số lực chiến mẫu ở mục 9 được tính bằng một mô hình Python riêng (không chạy trong game). Việc đếm nơi sử dụng chỉ số làm bằng grep/regex trên source, chưa chạy kiểm thử trong trận.
+
+---
+
+## 0. Nhật ký quyết định của chủ game (v2) và cách đã áp dụng
+
+| # | Quyết định | Cách áp dụng trong tài liệu |
+|---|---|---|
+| 1 | Gộp Ngoại Công, Pháp Lực, Uy lực vũ khí thành nhóm Công kích; **bắt buộc hồi quy sát thương phái Final**; phân biệt Công kích phẳng và Công kích % | Mục 5. Hai khóa dữ liệu `atk` (phẳng) và `atkPct` (%); công thức cộng chung **giữ nguyên** nên số y hệt. Quy trình hồi quy ở mục 5.4 |
+| 2 | Không gộp `bSpd` vào `aspd`; giữ hành vi hiện tại; sau Alpha tách Tốc đánh / Giảm hồi chiêu kỹ năng / Giảm hồi Thần Giáng độc lập | `aspd` và `bSpd` giữ nguyên 2 khóa và hành vi. Lộ trình tách ở mục 6.6 (**chờ cân bằng Alpha**) |
+| 3 | Loại Chính Xác và Kháng Bạo Kích khỏi pool trang bị Lv90; migration không trùng dòng, không vượt roll, không mất vật phẩm | Mục 11.2: thuật toán migration đồ có chứng minh bất biến |
+| 4 | Bỏ `openBoost` nếu xác nhận không có nguồn/cơ chế phụ thuộc | **Đã xác nhận** (mục 3.1): chỉ có 2 lần xuất hiện trong toàn file (khai báo `BASE` và 1 chỗ đọc L6975); không thẻ, đồ, bí tịch, nội tại nào cộng. Bỏ được, hiệu lực giữ nguyên (hệ số `ob=1`) |
+| 5 | Tên dễ hiểu, không Việt hóa quá mức | Mục 4: dùng đúng tên chủ game liệt kê. Bỏ các tên đề xuất cũ (Dương Khí, Hội Tâm, Vận Số...) |
+| 6 | **Trấn Tà không phải nhóm kháng**. Là nhóm thuộc tính chuyên biệt trên trang bị (Tru Tà, Trảm Quỷ, Trấn Hồn, Diệt Yêu, Phá Thi, Phá Tà + bổ trợ thiết kế sau), tách khỏi Phòng thủ và dòng phụ thường; **chưa triển khai** | Mục 2 và 4.3: Trấn Tà chỉ được ghi là nhóm dự trữ, **không có khóa, không có công thức, không có ô** trong bảng 26 chỉ số. Kháng khống chế và Kháng tà độc **trở về nhóm Phòng thủ** |
+| 7 | Sửa mô tả sai đơn vị Hồi sinh lực và Kháng Tà Độc theo hành vi thực tế, không đổi sức mạnh | Mục 3.3 (mục 5, 6) và bảng 4.1: chỉ đổi chữ |
+| 8 | Một nguồn giới hạn chỉ số; thay đổi ảnh hưởng sức mạnh phải đánh dấu và chờ duyệt | Mục 6.3 (`STAT_DEF` là nguồn duy nhất của trần) và **mục 6.7: bảng dấu ⚠ mọi thay đổi có thể ảnh hưởng sức mạnh thật** |
+| 9 | Công thức lực chiến chỉ là baseline thử nghiệm; kiểm chứng bằng Combat Lab với 4 vai trò (Tank, Buff, DPS cận chiến, Dame tầm xa) | Mục 9: đánh dấu BASELINE, đặc tả Combat Lab, tiêu chí chấp nhận |
+| 10 | Bốn dị năng cần mô tả rõ nguồn, tác dụng, cộng dồn; **chưa tự loại bỏ** | Mục 4.2: bảng mô tả đầy đủ (đọc từ code). Không loại bỏ, không tách khỏi lực chiến cho tới khi duyệt |
+| 11 | Migration bắt buộc có alias cho `cp.mods` và khóa cũ, backup save, kiểm NaN, dữ liệu thiếu, chạy nhiều lần, bảo toàn trang bị | Mục 11: giao thức migration + bộ kiểm thử |
+| 12 | Cập nhật tài liệu theo các quyết định trên | Tài liệu này |
+
+**Thay đổi lớn so với bản đầu:** (a) **giữ nguyên khóa chạy (runtime key)** của đa số chỉ số (`hp, armor, dodge, speed, regen, mp, mpR, crit, critD...`) thay vì đổi sang `maxHp`, `def`..., để giảm rủi ro NaN khi đọc bản lưu cũ. Chỉ 3 khóa đổi: `dmgW→atk`, `dmgM→atk` (gộp), `wDmg→atkPct`. (b) Số chỉ số tăng từ 24 lên **26** vì hai quyết định: giữ `bSpd` (quyết định 2) và giữ `atkPct` riêng khỏi `atk` (quyết định 1).
 
 ---
 
@@ -84,22 +105,36 @@ Sinh Lực, Hồi Sinh Lực, Nội Lực, Hồi Nội Lực, Công Kích, Phòn
 
 ---
 
-## 2. Phân loại (6 nhóm)
+## 2. Phân loại
 
-Định nghĩa "Trấn Tà" (tao ngầm hiểu, cần chủ game xác nhận): nhóm chỉ số **kháng hiệu ứng xấu** do quái/bẫy/âm khí gây ra, đối ứng với tên game "Khử Tà".
+6 nhóm theo yêu cầu. **Trấn Tà đã định nghĩa lại theo chủ game:** nhóm thuộc tính chuyên biệt trên trang bị, chưa triển khai.
 
-| Nhóm | Chỉ số (khóa hiện tại) |
-|---|---|
-| **1. Cơ bản** | `hp`, `regen`, `mp`, `mpR`, `speed` |
-| **2. Tấn công** | `dmgW`+`dmgM`+`wDmg` (Công Kích), `crit`, `critD`, `aspd`+`bSpd`, `cdr`, `apen`, `lsteal`, `area`, `acc` |
-| **3. Phòng thủ** | `armor`, `dodge` |
-| **4. Bổ trợ** | `luck`, `xp`, `dashCdr`, `pickup`, `lifeKill`, `thorns`, `boom` |
-| **5. Thần Giáng** | `godDmg`, `godCdr`, `rage`, `refund`, `openBoost` |
-| **6. Trấn Tà** | `ccRes`, `cpRes`, `crRes` |
+| Nhóm | Trạng thái | Nội dung |
+|---|---|---|
+| 1. Cơ bản | đang chạy | Sinh lực, Hồi sinh lực, Nội lực, Hồi nội lực, Tốc chạy |
+| 2. Tấn công | đang chạy | Công kích, Công kích %, Tỷ lệ chí mạng, Sát thương chí mạng, Tốc đánh, Tốc đánh thường, Giảm hồi chiêu, Xuyên phòng thủ, Hút sinh lực, Phạm vi chiêu |
+| 3. Phòng thủ | đang chạy | Phòng thủ, Né tránh, Kháng khống chế, Kháng tà độc |
+| 4. Bổ trợ | đang chạy | May mắn, Kinh nghiệm, Giảm hồi Lướt (+ 4 dị năng, mục 4.2) |
+| 5. Thần Giáng | đang chạy | Uy lực Thần Giáng, Giảm hồi Thần Giáng, Hiệu suất tích Nộ, Giới hạn hoàn Nộ |
+| 6. **Trấn Tà** | **CHƯA TRIỂN KHAI, chỉ dự trữ** | Tru Tà, Trảm Quỷ, Trấn Hồn, Diệt Yêu, Phá Thi, Phá Tà + các thuộc tính bổ trợ sẽ thiết kế sau. **Tách khỏi Phòng thủ và khỏi dòng phụ thông thường.** Không nằm trong bảng 26 chỉ số, không có khóa, công thức, hay ô trang bị cho đến khi chủ game thiết kế |
+
+Những gì tài liệu này **cam kết** với Trấn Tà: (1) không tái sử dụng tên `Kháng khống chế`, `Kháng tà độc` cho nhóm này; (2) khi bảng chỉ số có chỗ hiển thị, dành riêng một nhóm "Trấn Tà" trống (ẩn khi chưa có dữ liệu); (3) khóa dữ liệu tương lai dùng tiền tố riêng (đề xuất `tt_`) để không đụng 26 chỉ số; (4) không đưa vào pool dòng phụ, không tính lực chiến, không có migration. Các câu hỏi thiết kế còn thiếu ở mục 12.2.
 
 ---
 
-## 3. Phát hiện
+## 3. Phát hiện (bản cập nhật)
+
+Mục 3.1–3.4 (bản đầu, giữ nguyên) nằm ngay bên dưới phần cập nhật này. Điểm cập nhật sau phản hồi:
+
+- **`openBoost` ĐÃ XÁC NHẬN bỏ được.** Kiểm lại toàn file: `grep -c openBoost` = 2 (một ở `BASE`, một ở L6975 `const ob=1+0.5*S.openBoost`). Không có thẻ (`CARDS`), trang bị (`GK2S`), bí tịch (`b:{}`), nội tại, thần tướng hay `P.mods` nào đặt khóa này. Bỏ khóa và sửa L6975 thành `ob=1` cho **cùng kết quả** hiện tại.
+- **`crRes` và `acc` chỉ bị loại khỏi pool trang bị Lv90 và khỏi UI.** Khóa dữ liệu `crRes`, `acc` tạm giữ ẩn để đọc bản lưu cũ (quyết định 3 chỉ yêu cầu loại khỏi pool).
+- **Mô tả sai cần sửa (chỉ đổi chữ, quyết định 7):**
+  1. Hồi sinh lực: nhãn hiện "/giây" nhưng thực tế `regen×0,2` mỗi giây, tức `regen` mỗi 5 giây. Nhãn đúng: **"Hồi sinh lực (mỗi 5 giây)"**; giá trị giữ nguyên.
+  2. Kháng Tà Độc: mô tả hiện "Giảm Độc, Nguyền, Chảy Máu, Thiêu" nhưng code chỉ áp lên trạng thái người chơi `doc`. Nhãn đúng: **"Kháng tà độc: giảm thời gian và sát thương của trạng thái Độc lên người chơi (tối đa 65%)"**.
+  3. Thẻ Né tránh ghi "tối đa 60%": thực tế hiệu lực tối đa 50% (đã gồm 5 gốc ẩn). Nhãn đúng: "tối đa 50%". (Không đổi sức mạnh vì trần 50 đã là trần thực.)
+
+
+### Chi tiết 3.1–3.4 (bản đầu)
 
 ### 3.1 Chỉ số CHẾT (không có tác dụng trong chiến đấu)
 | Chỉ số | Bằng chứng | Hậu quả với người chơi |
@@ -141,361 +176,329 @@ Sinh Lực, Hồi Sinh Lực, Nội Lực, Hồi Nội Lực, Công Kích, Phòn
 
 ---
 
-## 4. Đề xuất: giữ / gộp / đổi tên / loại bỏ
+## 4. BẢNG CHỈ SỐ ĐỀ XUẤT CUỐI CÙNG
 
-Quy ước tên mới: **tiếng Việt thuần, giọng linh dị phương Đông**, bỏ thuật ngữ tu tiên (tu vi, nội công, tiên, đan, linh khí…). Tên chỉ là đề xuất.
+### 4.1 Bảng đầy đủ 26 chỉ số
 
-### 4.1 Danh sách chuẩn 24 chỉ số + 4 dị năng + 1 dự phòng
+Cách đọc: **Phạm vi**: **HS** = hồ sơ (vĩnh viễn, tính ở sảnh), **TR** = trong lượt (thẻ tu luyện, mất khi hết lượt). **Nguồn**: **T** thẻ tu luyện lượt, **Đ** trang bị, **B** bí tịch, **N** nội tại/Trúc Cơ Đan. Khóa "cũ" chỉ khác khi có ghi chú. **Trạng thái**: GIỮ / GỘP / ĐỔI NHÃN / CHỜ CÂN BẰNG.
+Số cộng thẻ lấy từ `CARDS` (L6520), trần lấy từ code hiện tại (xem cột Giới hạn).
 
-| Nhóm | Khóa mới | Tên mới | Hành động | Từ khóa cũ |
-|---|---|---|---|---|
-| Cơ bản | `maxHp` | Khí Huyết | giữ, đổi tên | `hp` |
-| Cơ bản | `hpRegen` | Hồi Khí Huyết (/5 giây) | giữ, **sửa nhãn đơn vị** | `regen` |
-| Cơ bản | `maxMp` | Dương Khí | đổi tên ("Nội Lực" → "Dương Khí", khớp lời quái "mùi dương khí") | `mp` |
-| Cơ bản | `mpRegen` | Hồi Dương Khí (/giây) | đổi tên | `mpR` |
-| Cơ bản | `moveSpeed` | Thân Pháp | giữ | `speed` |
-| Tấn công | `atk` | **Công Kích** | **GỘP** `dmgW`+`dmgM`+`wDmg` | `dmgW, dmgM, wDmg` |
-| Tấn công | `critRate` | Tỉ Lệ Hội Tâm | đổi tên (đã dùng "Hội Tâm" ở thẻ) | `crit` |
-| Tấn công | `critDmg` | Sát Thương Hội Tâm | đổi tên | `critD` |
-| Tấn công | `aspd` | Tốc Ra Đòn | **GỘP** `bSpd` vào `aspd` | `aspd, bSpd` |
-| Tấn công | `cdr` | Giảm Hồi Chiêu | giữ | `cdr` |
-| Tấn công | `apen` | Phá Giáp | đổi tên (nhãn "Xuyên Phòng Thủ" dài) | `apen` |
-| Tấn công | `lsteal` | Hút Huyết | giữ | `lsteal` |
-| Tấn công | `area` | Tầm Chiêu | đổi tên | `area` |
-| Phòng thủ | `def` | Hộ Giáp | giữ (đã là tên thẻ) | `armor` |
-| Phòng thủ | `evasion` | Né Tránh | giữ, **xóa trần 60 thừa** | `dodge` |
-| Bổ trợ | `luck` | Vận Số | đổi tên ("Cơ duyên/Phúc Duyên") và **hiện trong bảng chính** | `luck` |
-| Bổ trợ | `expPct` | Kinh Nghiệm | đổi tên ("Tu vi nhận" là từ tu tiên) | `xp` |
-| Bổ trợ | `dashCdr` | Giảm Hồi Lướt | giữ | `dashCdr` |
-| Thần Giáng | `godDmg` | Uy Thần | đổi tên | `godDmg` |
-| Thần Giáng | `godCdr` | Giảm Hồi Thần Giáng | giữ | `godCdr` |
-| Thần Giáng | `rageGain` | Tích Nộ | đổi tên | `rage` |
-| Thần Giáng | `rageRefund` | Giữ Nộ | đổi tên ("hoàn Nộ") | `refund` |
-| Trấn Tà | `ccResist` | Chống Choáng Trói | đổi tên (gộp mô tả: choáng, chậm, trói) | `ccRes` |
-| Trấn Tà | `curseResist` | Chống Tà Độc | giữ | `cpRes` |
-| | | | | |
-| Dị năng (perk, không tính lực chiến) | `lifeOnKill` | Hút Sinh Khi Hạ Quái | giữ, **tách khỏi bảng chỉ số** | `lifeKill` |
-| | `thorns` | Phản Chấn | giữ, tách | `thorns` |
-| | `boom` | Bạo Liệt | giữ, tách | `boom` |
-| | `pickup` | Tầm Hút | giữ, tách (tiện ích) | `pickup` |
-| Dự phòng (ẩn) | `accuracy` | Chính Xác | **ẩn, không rơi nữa** (xem 4.2) | `acc` |
+| # | Tên hiển thị | Khóa (code) | Đơn vị | Tác dụng | Công thức (đang chạy) | Nguồn tăng | Giới hạn | Phạm vi | Trạng thái |
+|---|---|---|---|---|---|---|---|---|---|
+| **Cơ bản** | | | | | | | | | |
+| 1 | Sinh lực | `hp` | điểm | Máu tối đa | `100 + Σphẳng`, rồi nhân nội tại (Thiết Cốt ×1,2; Thiên Cương P3 ×1,15) | T +12 · Đ (main Áo/Ngọc bội/Nón/Đai, sub) · B · N (Trúc Cơ +20/viên; +2 mỗi cấp trong lượt) | không | HS + TR | GIỮ |
+| 2 | Hồi sinh lực | `regen` | điểm **mỗi 5 giây** | Hồi máu theo thời gian | `P.hp += regen×0,2×dt` | T +1,5 · Đ · B | không | HS + TR | GIỮ, **sửa nhãn đơn vị** |
+| 3 | Nội lực | `mp` | điểm | Nội lực tối đa (xài chiêu) | `100 + Σphẳng` | T +15 · Đ · N | không | HS + TR | GIỮ |
+| 4 | Hồi nội lực | `mpR` | điểm/giây | Hồi nội lực | `P.mp += mpR×dt`; Linh Khí (cũ) ×1,6 | gốc 6 · T +1,2 · Đ · B · N | không | HS + TR | GIỮ |
+| 5 | Tốc chạy | `speed` | % cộng thêm | Tốc di chuyển | `210 × (1 + speed/100)` px/s | T +5 (≤10 lần) · Đ · B | không | HS + TR | GIỮ |
+| **Tấn công** | | | | | | | | | |
+| 6 | Công kích | `atk` (cũ `dmgW`, `dmgM`) | điểm (**phẳng**) | +1 điểm = +1% sát thương chiêu (`ATK_BASE`=100) | Hệ số sát thương `pw() = 1 + (atk + atkPct)/100` (phẳng và % **cộng chung một nhóm**, xem 5.2) | T +8 · Đ (main Vũ khí/Nhẫn) · B · N | không | HS + TR | **GỘP** `dmgW`+`dmgM`; ⚠ không đổi số |
+| 7 | Công kích % | `atkPct` (cũ `wDmg`) | % | +1% = +1% sát thương chiêu, **cùng nhóm cộng với Công kích** | như dòng 6 | T +10 · B | không | HS + TR | **GỘP tên**: `wDmg`→`atkPct`; hiện thành dòng riêng "Công kích %" |
+| 8 | Tỷ lệ chí mạng | `crit` | % | Xác suất bạo kích | `P = min(100, crit + thưởng Liên kích − kháng bạo kích quái)`; gốc 5 | T +3 · Đ · B · N | **100** (hiện chỉ kẹp trong `hit()`; đề xuất kẹp cả trong `S`, không đổi sức mạnh) | HS + TR | GIỮ |
+| 9 | Sát thương chí mạng | `critD` | % (tổng, gốc 150) | Hệ số khi bạo kích | `d ×= max(1,25 ; (critD − kháng bạo quái×0,5)/100)` | T +12 · Đ · B | không | HS + TR | GIỮ |
+| 10 | Tốc đánh | `aspd` | % cộng thêm | Nhịp đòn thường **và** tốc hồi chiêu skill (×1/3) và đòn Thần Giáng (×1/2) | đòn thường `max(cd,0,85)/(1+(aspd+bSpd)/100)`; tick hồi chiêu skill `×(1+aspd/300)`; đòn Thần Giáng `×(1+aspd/200)` | T +7 · Đ · B | không | HS + TR | GIỮ nguyên hành vi; **CHỜ CÂN BẰNG ALPHA** (tách chức năng, 6.6) |
+| 11 | Tốc đánh thường | `bSpd` | % | Chỉ nhịp đòn thường | `asp = 1 + aspd/100 + bSpd/100` (chỉ đòn thường) | T +10 · B · (Đ qua alias cũ `GS2K`) | không | HS + TR | GIỮ nguyên hành vi; **CHỜ CÂN BẰNG ALPHA** |
+| 12 | Giảm hồi chiêu | `cdr` | % | Giảm hồi chiêu skill chủ động (không áp cho đại chiêu X) | `cd × (1 − min(40,cdr)/100) × (1 − 0,06×(cấp tu luyện−1))` | Đ · B | **40** | HS | GIỮ |
+| 13 | Xuyên phòng thủ | `apen` | % | Bỏ qua một phần giáp, **chỉ với Tinh Anh/Trùm** | `giáp quái ×= (1 − min(100,apen)/100)`; rồi `d ×= 50/(50+giáp)` | Đ | 100 (trong `hit`) | HS | GIỮ |
+| 14 | Hút sinh lực | `lsteal` | % | Hồi máu theo sát thương gây ra bởi đòn của người chơi (`src==='h'`) | `heal(d × lsteal/100)` | Đ | không | HS | GIỮ (đổi nhãn từ "Hút huyết") |
+| 15 | Phạm vi chiêu | `area` | % | Mở rộng vùng của chiêu có gọi `Ar()` | `Ar() = 1 + area/100 + (thương ý 0,2)` | T +6 (≤10 lần) · B | không | HS + TR | GIỮ (tác dụng không đồng đều giữa chiêu) |
+| **Phòng thủ** | | | | | | | | | |
+| 16 | Phòng thủ | `armor` | điểm | Giảm sát thương nhận | `d ×= 15/(15 + armor)` | T +2 · Đ · B · N (Thiết Cốt +8; Thiên Cương P3 ×1,15; Thần Giáng +giáp thần) | không | HS + TR | GIỮ |
+| 17 | Né tránh | `dodge` | % | Né đòn của quái | `evasion = min(50, 5 + dodge + (Cung/Trượng +3))`; `P(trúng) = clamp((100 − evasion)/100 ; 0,40 ; 1,00)` | T +3 (≤12 lần) · Đ · B | **50** (đề xuất bỏ trần 60 thừa trong `recalc`; sức mạnh không đổi) | HS + TR | GIỮ |
+| 18 | Kháng khống chế | `ccRes` | % | Rút ngắn **Choáng** và **Chậm** lên người chơi | `thời gian ×= 1 − min(65, ccRes + (Quyền/Đao +10))/100` | Đ | **65** | HS | GIỮ (đã **bỏ khỏi nhóm Trấn Tà**) |
+| 19 | Kháng tà độc | `cpRes` | % | Giảm thời gian và sát thương của trạng thái **Độc** lên người chơi | `thời gian, sát thương ×= 1 − min(65,cpRes)/100` | Đ | **65** | HS | GIỮ, **sửa mô tả** |
+| **Bổ trợ** | | | | | | | | | |
+| 20 | May mắn | `luck` | điểm | Tăng tỉ lệ rơi đồ/nguyên liệu/rương | cộng 0,003–0,004 vào xác suất mỗi điểm (từng nơi) | T +5 | không | TR | GIỮ (đổi nhãn "Cơ duyên"→"May mắn"; hiện trong bảng chính) |
+| 21 | Kinh nghiệm | `xp` | % | Tăng EXP nhận | `EXP ×= 1 + xp/100` | T +8 | không | TR | GIỮ (đổi nhãn từ "Tu vi nhận") |
+| 22 | Giảm hồi Lướt | `dashCdr` | % | Giảm hồi chiêu Lướt | `dashCd = base × (1 − dashCdr/100)` | T +12 (≤4 lần) · B | không | HS + TR | GIỮ |
+| **Thần Giáng** | | | | | | | | | |
+| 23 | Uy lực Thần Giáng | `godDmg` | % | Tăng sát thương khi biến thân | `gp = mult × (1 + 0,7×(h−1)) × (1 + godDmg/100)` (h = hệ số Công kích) | T +12 · B | không | HS + TR | GIỮ |
+| 24 | Giảm hồi Thần Giáng | `godCdr` | % | Rút hồi chiêu Thần Giáng | `cd × (1 − min(50,godCdr)/100)` | T +8 (≤6 lần) | **50** | TR | GIỮ; **CHỜ CÂN BẰNG ALPHA** (tách 3 chức năng) |
+| 25 | Hiệu suất tích Nộ | `rage` | % | Tích Nộ nhanh hơn | `Nộ += v × (1 + (rage + thưởng Liên kích)/100)` | T +15 (≤8 lần) | không | TR | GIỮ |
+| 26 | Giới hạn hoàn Nộ | `refund` | điểm Nộ (gốc 40) | Trần Nộ hoàn lại khi hạ quái trong lúc Thần Giáng | `hoàn tối đa = refund` | T +10 (≤4 lần) | không | TR | GIỮ |
 
-Tổng: **34 khóa → 24 chỉ số + 4 dị năng + 1 dự phòng ẩn = 29 khóa.** 5 khóa bị bỏ: `dmgM`, `wDmg`, `bSpd` (gộp), `openBoost` (chết), `crRes` (chết, chuyển sang `ccResist`). 
+**Đã xóa/ẩn (không nằm trong 26):** `dmgM` (gộp vào #6), `openBoost` (xóa, đã xác nhận), `crRes` và `acc` (loại khỏi pool Lv90 và UI; khóa giữ ẩn để đọc bản lưu cũ, xóa hẳn khi chủ game duyệt sau migration ổn định).
 
-### 4.2 Xử lý từng chỉ số "chết" hay "trùng"
-| Chỉ số | Phương án đề xuất | Phương án thay thế |
-|---|---|---|
-| `openBoost` | **Xóa** (không ai có) | — |
-| `crRes` | **Xóa** khỏi bể dòng phụ và UI; đồ cũ có dòng này đổi sang `ccResist` cùng giá trị (cùng hệ số `GSUBC` 4) | Nếu sau này quái có bạo kích vào người chơi thì mở lại |
-| `acc` | **Ngưng rơi** (bỏ khỏi `GSUB`), ẩn khỏi UI; dòng cũ đổi sang `critRate` (`giá trị × 2,5/3` theo `GSUBC`); giữ field `accuracy` trong `getComputedCharacterStats` để dành cho quái có né sau này | Giữ nguyên nếu chủ game dự định làm quái có né (Quỷ Ảnh…) |
-| `dmgM` | **Gộp** vào `atk` (đã là tổng trong mọi công thức) | — |
-| `wDmg` | **Gộp** vào `atk` với tỉ lệ 1% = 1 điểm (đúng như công thức hiện tại) | Giữ riêng nếu muốn "% nhân" thật sự (phải đổi `pw()` → thay đổi cân bằng, KHÔNG đề xuất) |
-| `bSpd` | **Gộp** vào `aspd`; ghi rõ sai khác nhỏ (mục 5.3) | Giữ riêng với tên "Tốc Đòn Thường" nếu chủ game không muốn đổi tick hồi chiêu skill |
+### 4.2 Bốn dị năng (mô tả đầy đủ, **chưa loại bỏ**)
+
+Dị năng là các khóa trong `S` hiện lấy từ thẻ tu luyện (`CARDS` nhóm "Đặc biệt"). Chúng **không có trong trang bị, bí tịch hay nội tại**. Giữ như hiện tại cho tới khi chủ game quyết; hiển thị tách khỏi 26 chỉ số (đề xuất, chờ duyệt).
+
+| Dị năng | Khóa | Nguồn cấp | Tác dụng (đọc từ code) | Cộng dồn | Giới hạn | Phạm vi |
+|---|---|---|---|---|---|---|
+| Hồi sinh khi hạ quái | `lifeKill` | Thẻ **Hấp Huyết** +1/lần, tối đa 5 lần | Mỗi quái bị hạ (`kill`, L6917): `heal(lifeKill)`, hồi **lượng phẳng** (không %), im lặng (không hiện số) | tuyến tính theo số lần rút thẻ (1–5 máu mỗi quái) | thẻ tối đa 5; **không có trần chỉ số** | TR |
+| Phản chấn | `thorns` | Thẻ **Phản Chấn** +12/lần, tối đa 5 lần | Khi bị đánh (`hurtPlayer`, L6958), phản lại kẻ chạm vào: `thorns × (1 + (atk+atkPct)/100)` (hiện đang dùng `/100` cứng, sẽ đổi sang `ATK_BASE`, cùng giá trị) | tuyến tính 12→60 | thẻ tối đa 5 | TR |
+| Bạo liệt | `boom` | Thẻ **Bạo Liệt** +1/lần, tối đa 3 lần | Khi hạ quái (L6918), xác suất `10%×boom` (10/20/30%) nổ vòng bán kính 62 gây `14×pw()` sát thương + lửa; **chỉ ở dạng nhân vật (không Thần Giáng)** | xác suất cộng tuyến tính | thẻ tối đa 3 (tối đa 30%) | TR |
+| Tầm hút | `pickup` | Thẻ **Linh Khí Thu Nạp** +30%/lần, tối đa 4 lần | Bán kính hút vật phẩm `75 × (1 + pickup/100)` px (75 → 165 px) | tuyến tính | thẻ tối đa 4 | TR |
+
+Tình trạng lực chiến hiện tại: `powerOf` tính `lifeKill×50` và không tính `thorns/boom/pickup`. Đề xuất baseline mục 9 **không tính cả bốn** (vì chỉ có trong lượt) nhưng việc này chờ quyết (Q7).
+
+### 4.3 Nhóm Trấn Tà (dự trữ, không có trong 26)
+
+Không có bảng khóa/công thức. Xem mục 2 và câu hỏi thiết kế 12.2.
+
+### 4.4 Từ điển nhãn hiển thị (theo quyết định 5)
+Giữ đúng tên chủ game liệt kê: Sinh lực, Nội lực, Công kích, Phòng thủ, **Tỷ lệ chí mạng**, **Sát thương chí mạng**, May mắn, Kinh nghiệm, Tốc đánh, **Hút sinh lực**, Xuyên phòng thủ. Các tên còn lại giữ tên đang dùng: Hồi sinh lực, Hồi nội lực, Tốc chạy, Công kích %, Tốc đánh thường, Giảm hồi chiêu, Phạm vi chiêu, Né tránh, Kháng khống chế, Kháng tà độc, Giảm hồi Lướt, Uy lực Thần Giáng, Giảm hồi Thần Giáng, Hiệu suất tích Nộ, Giới hạn hoàn Nộ.
+Khi sửa nhãn cần đồng bộ: `STATN`, `GSTAT` (L11329), `STAT_MAIN`, `STAT_GRP`, `CARDS`, `nvStatsHTML`, `nvDetailHTML`, mô tả `SKD`, mô tả bí tịch (`d:'+3 Công Kích'`...).
 
 ---
 
-## 5. Gộp Ngoại Công + Pháp Lực thành Công Kích chung
+## 5. Công kích: phẳng, %, và hồi quy bắt buộc
 
-### 5.1 Kết luận: **KHẢ THI, RỦI RO THẤP, KHÔNG PHÁ CƠ CHẾ KỸ NĂNG ĐÃ FINAL**
+### 5.1 Vì sao gộp an toàn (xác nhận lại bằng code)
+`pw()` L6651, `gp()` L6652, thorns L6958, tooltip kỹ năng L9630, `CS.atk` L6634, `powerOf` L6623 đều dùng **tổng** `(dmgW + dmgM)` và `wDmg` đứng chung nhóm cộng. Không kỹ năng nào đọc riêng từng chỉ số. `dmgM` không còn nguồn trên phái đang chơi (chỉ Phù Chú cũ có cờ `magic`).
 
-Lý do (kiểm bằng code):
-1. **Phép gộp đã tồn tại trong công thức từ 30/11 (`ATK_BASE`) và 05/12 (`CS.atk`).** Mọi nơi tính sát thương dùng `(S.dmgW+S.dmgM)`: `pw()` L6651, `gp()` L6652, thorns L6958, tooltip kỹ năng L9630, `powerOf` L6623, `getComputedCharacterStats` L6634.
-2. **Không có kỹ năng nào đọc `dmgW` hay `dmgM` riêng.** Mọi chiêu đi qua `pw()` (hoặc `qcP(%)×pw()`); 3 phái Final (Thiên Cương, Mao Sơn, Trảm Yêu Ty) không có đường tắt.
-3. **`dmgM` không còn nguồn trên phái đang chơi:** thẻ `dmgM` bị lọc bằng `WEAPONS[w].magic`, và chỉ bộ `phu` (Phù Chú, cũ) có cờ này. Vì vậy tất cả phái hiện tại chỉ rút thẻ `dmgW`.
-4. **Đồ trang bị chỉ có `atk`** (→ `dmgW` qua `GK2S`).
-5. **Bí tịch dùng `dmgW`** (3 chỗ trong `b:{…}`: `thaicuc`, `pas_1`, `sk_f`).
+### 5.2 Phân biệt Công kích phẳng và Công kích % (quyết định 1)
+- **Công kích (`atk`, phẳng, đơn vị điểm):** từ thẻ (+8), trang bị, bí tịch. Gộp `dmgW` và `dmgM`.
+- **Công kích % (`atkPct`, đơn vị %):** từ thẻ "Tinh Luyện Binh Khí" (+10%) và bí tịch. Đổi tên từ `wDmg`.
+- **Công thức (không đổi, để số y hệt):** `hệ số = 1 + atk/ATK_BASE + atkPct/100`. Hiện hai thành phần **cộng chung một nhóm**, nên 10 điểm phẳng ≡ 10% (vì `ATK_BASE=100`).
+- **Việc UI:** hiển thị hai dòng riêng ("Công kích 142", "Công kích % +10%"), mô tả nguồn riêng; trong chi tiết chỉ rõ "cùng nhóm cộng".
+- ⚠ **Nếu về sau muốn "phẳng" và "%" thật sự khác nhau** (ví dụ nhân `(1+atk/100)×(1+atkPct/100)`), đó là **thay đổi sức mạnh thực**, phải chờ cân bằng Alpha và duyệt riêng. Tài liệu này **không** làm việc đó.
 
-### 5.2 Việc cần làm khi gộp (không đổi số)
+### 5.3 Việc cần làm (không đổi số)
 | Chỗ | Việc |
 |---|---|
-| `CARDS` L6526–6527 | Bỏ thẻ `dmgM`. Đổi nhãn thẻ `dmgW` thành "Công Kích", bỏ bộ lọc `!WEAPONS[w].magic`. |
-| `BASE` | Bỏ `dmgM`; `dmgW` đổi tên `atk`. |
-| `recalc` L6643 | `if(P.pf.phulinh)s.dmgM+=25` → `s.atk+=25` (nội tại cũ `phu`). |
-| `pw()`, `gp()`, thorns, `CS.atk`, `powerOf`, tooltip | `(S.dmgW+S.dmgM)` → `S.atk`. Cùng giá trị. |
-| `STATN`, `STAT_MAIN`, `nvDetailHTML` | Chỉ còn 1 dòng Công Kích. |
-| `P.mods` (lưu checkpoint `cp.mods`) | **Cần bảng alias khi đọc** (xem mục 11): `resumeCP` gán `P.mods=cp.mods`, `recalc` làm `s[k]+=P.mods[k]`; khóa lạ sẽ ra `NaN`. |
-| `WEAPONS[k].magic` | Giữ cờ (không dùng nữa), hoặc xóa. |
+| `CARDS` L6526-6527 | gộp thành một thẻ "Công kích" (+8); bỏ bộ lọc `magic`; giữ thẻ "Tinh Luyện Binh Khí" nhưng khóa `atkPct` |
+| `BASE` | bỏ `dmgM`; `dmgW`→`atk`; `wDmg`→`atkPct` |
+| `recalc` L6643 | `phulinh`: `s.dmgM+=25` → `s.atk+=25` |
+| `pw`, `gp`, thorns, `CS`, `powerOf`, tooltip | `(S.dmgW+S.dmgM)` → `S.atk`; `S.wDmg` → `S.atkPct` |
+| bí tịch `b:{...}` | `dmgW`→`atk`, `wDmg`→`atkPct` (3+2 chỗ) |
+| `GK2S` / `GS2K` | `atk:'atk'`; thêm alias `dmgW,dmgM→atk`, `wDmg→atkPct` |
+| `STATN`, `STAT_MAIN`, `nvDetailHTML` | hai dòng |
 
-### 5.3 Điều cần chủ game biết về `wDmg` và `bSpd` (khác gộp `dmgM`)
-- **Gộp `wDmg` → `atk`: không đổi sức mạnh.** Cả hai đi vào cùng tổng `1+(atk)/100+wDmg/100`. Thẻ "Tinh Luyện Binh Khí" +10% sẽ thành "+10 Công Kích".
-- **Gộp `bSpd` → `aspd`: đổi nhỏ cho skill chủ động.** `aspd` còn làm nhanh hồi chiêu skill 1/3 và đòn Thần Giáng 1/2; `bSpd` thì không. Nếu gộp, mỗi thẻ "Khoái Kích" +10% làm skill hồi nhanh thêm khoảng +3,3% (và Thần Giáng +5% tốc đánh thường). Ảnh hưởng thật lên Kỹ năng Final: **nhỏ nhưng khác 0**, nên đặt thành **quyết định riêng ở mục 12 (Q2)**.
+### 5.4 Hồi quy bắt buộc cho phái Final (Thiên Cương, Mao Sơn, Trảm Yêu Ty)
+Yêu cầu: sát thương **bằng nhau tuyệt đối** trước và sau thay đổi.
+1. **Kiểm đơn vị hàm:** với 40 bộ chỉ số (ngẫu nhiên có seed + cực trị) gọi `pw()` và `gp()` trên bản cũ (khóa `dmgW/dmgM/wDmg`) và bản mới (`atk/atkPct`), yêu cầu `|Δ| = 0`.
+2. **Kiểm trận giả lập có seed:** đồng hồ ảo `__step` + `Math.random` thay bằng PRNG có seed; mỗi phái Final chạy kịch bản cố định 20 giây trước mộc nhân (A/B/C, Q, F, C, X, V đều thi triển theo thứ tự cố định), 3 cấu hình chỉ số: (a) gốc, (b) +80 `dmgW`, (c) +40 `dmgW` + 20 `dmgM` + 30 `wDmg`. Ghi nhật ký **từng nhát** (thời điểm, sát thương, bạo kích).
+3. **Tiêu chí:** nhật ký hai bản **trùng từng nhát**; tổng sát thương khác nhau 0. Bất kỳ khác biệt nào = lỗi, dừng.
+4. **Kiểm migration:** tải `cp.mods` cũ chứa `dmgW/dmgM/wDmg`, sát thương sau tải bằng sát thương trước.
+5. Công cụ: `cong_cu/claude/test30/stat_regress.js` (sẽ viết khi được duyệt); chạy kèm `sect_smoke.js` (0 lỗi trang).
 
 ---
 
-## 6. Chuẩn hóa đơn vị, cộng dồn, trần, thứ tự tính toán
+## 6. Chuẩn hóa đơn vị, cộng dồn, trần, thứ tự, và nguồn giới hạn duy nhất
 
 ### 6.1 Đơn vị
-| Loại | Quy ước | Ví dụ |
+Điểm phẳng không đơn vị; "mỗi 5 giây" ghi rõ (Hồi sinh lực); % cộng thêm hiển thị "+X%"; Sát thương chí mạng hiển thị tổng (150%); Công kích hiển thị điểm. Hồi nội lực "/giây".
+
+### 6.2 Công thức cộng dồn
+`Hiệu lực(k) = kẹpTrần( (Gốc + Σ cộng phẳng) × (1 + Σ nhân nội tại) )`; buff tạm (mục 7) nhân sau cùng, ngoài `S`. Hiện đã đúng thứ tự (L6640): giữ nguyên.
+
+### 6.3 **Nguồn giới hạn duy nhất (`STAT_DEF`)** (quyết định 8)
+Hiện giới hạn nằm rải rác: `CS_CAP` (L6629), `recalc` (`dodge≤60`, `godCdr≤50`), `hit()` (`crit≤100`, `apen≤100`), `addStatus`/`hurtPlayer` (`0,65`, `50`), nhãn thẻ ("tối đa 60%"), `GSTAT`. Đề xuất một bảng:
+```
+STAT_DEF[k] = { key, label, group, unit, desc, cap:{combat, power}, ui:{show, order}, sources:[...], inPower }
+```
+Mọi nơi (kẹp trong `recalc`, `getComputedCharacterStats`, `hit`, UI, tooltip thẻ, lực chiến) **đọc từ `STAT_DEF[k].cap`**. Phân biệt:
+- `cap.combat`: trần có tác dụng trong chiến đấu (hiện đã có: Né 50, Giảm hồi chiêu 40, Kháng khống chế 65, Kháng tà độc 65, Giảm hồi Thần Giáng 50, Tỷ lệ chí mạng 100, Xuyên phòng thủ 100). **Bắt đầu bằng giá trị đúng như hiện tại.**
+- `cap.power`: trần chỉ để tính lực chiến (mục 9), không đổi chiến đấu.
+
+Bước đầu **không đổi bất kỳ trần chiến đấu nào**: chỉ gom về một chỗ (thay trần Né 60 thừa bằng 50 vì 50 mới là trần thực). Mọi đề xuất đặt trần mới đều ở mục 6.7 với dấu ⚠.
+
+### 6.4 Thứ tự tính toán 5 tầng
+Gốc (hiện cả gốc ẩn: Né +5, theo vũ khí) → cộng phẳng → nhân nội tại → kẹp trần (`STAT_DEF`) → buff tạm (tại điểm dùng) → công thức chiến đấu (`pw`, `hit`, `hurtPlayer`: **không đổi**).
+
+### 6.5 Gốc ẩn theo vũ khí đưa thành dữ liệu hiển thị
+`WEAPON_STAT_BONUS = { cung:{dodge:3}, truong:{dodge:3}, quyen:{ccRes:10}, dao:{ccRes:10} }`; giá trị giữ nguyên, chỉ hiện trong cột "Nguồn: Phái/Vũ khí" của UI.
+
+### 6.6 Lộ trình tách Tốc đánh / Giảm hồi chiêu kỹ năng / Giảm hồi Thần Giáng (**sau cân bằng Alpha**, quyết định 2)
+Hiện trạng ba chức năng đang dính nhau qua `aspd`:
+| Chức năng đích | Hiện tại đang chịu ảnh hưởng của | Cần tách |
 |---|---|---|
-| Điểm phẳng | số nguyên hoặc 1 chữ số thập phân, không đơn vị | Khí Huyết 100, Hộ Giáp 12 |
-| Điểm theo thời gian | ghi rõ mẫu số | Hồi Khí Huyết "/5 giây", Hồi Dương Khí "/giây" |
-| Phần trăm cộng thêm | lưu số điểm phần trăm (5 = 5%), **hiện "+5%"** | Tốc Chạy +20%, Tốc Ra Đòn +15% |
-| Tổng phần trăm | chỉ dùng cho Sát Thương Hội Tâm (lưu 150, hiện "150%") | |
-| Công Kích | **điểm**, 1 điểm = +1% sát thương chiêu (`ATK_BASE=100`) | Công Kích 142 = +42% |
-| Kháng | % trên trần 65 | Chống Choáng Trói 30% |
+| Nhịp đòn thường | `aspd` (1×) và `bSpd` (1×) | giữ |
+| Tốc hồi chiêu **kỹ năng** | `cdr` (cộng thẳng vào thời gian hồi) **và** `aspd` (tick ×1/3, L7219) | bỏ rò từ `aspd`; chỉ còn `cdr` |
+| Tốc hồi chiêu **Thần Giáng** | `godCdr` (và đòn thường Thần Giáng chịu `aspd` ×1/2, L7242) | bỏ rò từ `aspd`; chỉ còn `godCdr` cho hồi chiêu, `aspd` cho đòn thường |
+Sau khi tách, `bSpd` có thể gộp vào `aspd` mà không ảnh hưởng skill (khi đó mới thực hiện gộp mà quyết định 2 đang chờ). **Tách này đổi tốc hồi chiêu thật của phái Final nên đánh dấu ⚠ và để sau Alpha.** Đến lúc đó phải cân lại giá trị `cdr` hoặc số thẻ để bù. Không làm trong đợt này.
 
-Đổi `Tốc Đánh 120%`/`Chính Xác 100%` (tổng) thành "+20%" để mọi chỉ số cộng thêm đồng dạng.
+### 6.7 ⚠ Bảng thay đổi có thể ảnh hưởng sức mạnh thực: chờ duyệt riêng
 
-### 6.2 Công thức cộng dồn (một công thức duy nhất)
-```
-Hiệu lực(k) = kẹpTrần_k( (Gốc_k + Σ Cộng phẳng_k) × (1 + Σ Nhân % nội tại_k) )
-```
-- **Cộng phẳng** (thẻ trong lượt, trang bị, bí tịch, Trúc Cơ Đan): **cộng với nhau**.
-- **Nhân % nội tại phái** (ví dụ `thietcot` ×1,2 Khí Huyết, Thiên Cương P3 ×1,15 Khí Huyết và Hộ Giáp): **cộng với nhau** rồi nhân một lần (hiện đang nhân tuần tự, kết quả khác khi có ≥2 nguồn; chỉ xảy ra khi người chơi có 2 nguồn nhân cùng chỉ số: hiện không có).
-- **Buff tạm** (mục 7) **nhân sau cùng**, không đi vào `S`, không đi vào lực chiến.
-
-### 6.3 Trần
-| Chỉ số | Trần đề xuất | Hiện tại | Ghi chú |
+| # | Thay đổi | Ảnh hưởng sức mạnh? | Trạng thái |
 |---|---|---|---|
-| Né Tránh | 50 | 60 (`recalc`) rồi 50 | bỏ 60; thẻ ghi "tối đa 50" |
-| Giảm Hồi Chiêu | 40 | 40 | giữ |
-| Chống Choáng Trói | 65 | 65 | giữ |
-| Chống Tà Độc | 65 | 65 | giữ |
-| Tỉ Lệ Hội Tâm | **100 (kẹp trong `S`)** | 100 chỉ trong `hit` | kẹp sớm để UI không hiện >100 |
-| Giảm Hồi Thần Giáng | 50 | 50 | giữ |
-| Phá Giáp | 100 **(đã có)**; đề xuất trần thiết kế 60 | 100 | chỉ áp trần mới nếu chủ game duyệt (Q4) |
-| Tốc Ra Đòn | chưa có trần chiến đấu | không | xem 6.4 |
-| Hút Huyết | chưa có trần chiến đấu | không | |
-| Còn lại | không trần | | |
-
-### 6.4 "Trần tính lực chiến" (khác trần chiến đấu)
-Để lực chiến không tính phần vượt trần mà **không đổi chiến đấu**, bảng riêng `POWER_CAP` (chỉ dùng trong công thức lực chiến):
-`critRate 100, critDmg 400, aspd 100, cdr 40, apen 60, lsteal 20, evasion 50, ccResist 65, curseResist 65, moveSpeed 60`.
-Phần vượt hiện thẻ "đã vượt trần X, phần dư không tăng sức mạnh" ở UI (mục 10).
-
-### 6.5 Thứ tự tính toán chuẩn (5 tầng)
-```
-Tầng 0  GỐC            BASE (Khí Huyết 100, Hội Tâm 5%, ...) + gốc ẩn nay phải hiện rõ (Né +5, Kháng khống chế theo phái)
-Tầng 1  CỘNG PHẲNG     + thẻ trong lượt + trang bị + bí tịch + Trúc Cơ Đan
-Tầng 2  NHÂN NỘI TẠI   × (1 + Σ% nội tại phái)  (chỉ Khí Huyết, Hộ Giáp, Dương Khí hồi...)
-Tầng 3  KẸP TRẦN       theo bảng 6.3 → đây là S (chỉ số HIỆU LỰC) và S.CS
-Tầng 4  BUFF TẠM       nhân/cộng tại điểm dùng (Cuồng Huyết Đan ×1,25, cờ Liên kích, buff phái)
-Tầng 5  CÔNG THỨC CHIẾN ĐẤU   pw(), hit(), hurtPlayer() ...  (KHÔNG ĐỔI)
-```
-So với hiện tại (`recalc` L6640): thứ tự đã gần đúng; sai lệch cần sửa là trần Né kẹp ở hai nơi và việc `S.crit` không kẹp.
+| a | Gộp `dmgM`, `wDmg` vào `atk`/`atkPct` (giữ cộng chung) | **Không** (đã chứng minh, hồi quy 5.4) | Duyệt (QĐ 1) |
+| b | Bỏ trần Né 60 trong `recalc` | **Không** (trần thực đã 50) | Làm cùng gói |
+| c | Kẹp `crit ≤ 100` trong `S` | **Không** (đã kẹp trong `hit`) | Làm cùng gói |
+| d | Xóa `openBoost` | **Không** (luôn 0) | Duyệt (QĐ 4) |
+| e | Đổi nhãn/mô tả (Hồi sinh lực, Kháng tà độc, tên) | **Không** | Duyệt (QĐ 5, 7) |
+| f | Loại `crRes`, `acc` khỏi pool Lv90 (đồ **mới** không còn dòng vô dụng) | Không đổi sức mạnh đồ đang có; đồ mới bớt dòng chết | Duyệt (QĐ 3) |
+| g | **Migration đồ cũ**: đổi dòng `crRes`/`accuracy` sang dòng có tác dụng (11.2) | **CÓ: tăng sức mạnh** (dòng chết thành dòng sống) | ⚠ **CHỜ DUYỆT** (Q11) |
+| h | Đặt trần chiến đấu mới (Xuyên phòng thủ 60, Tốc đánh 100...) | **CÓ** | ⚠ **KHÔNG làm**, chờ Alpha |
+| i | Tách `aspd` khỏi hồi chiêu skill/Thần Giáng (6.6) | **CÓ** | ⚠ **sau Alpha** |
+| j | Gộp `bSpd` vào `aspd` | **CÓ** (tick hồi chiêu skill) | ⚠ **sau khi làm i** |
+| k | Đổi Công kích phẳng/% sang nhân | **CÓ** | ⚠ **KHÔNG làm**, chờ Alpha |
+| l | Công thức lực chiến mới | **Không** (chỉ hiển thị) nhưng đổi thứ hạng đồ hiển thị | Baseline thử nghiệm (QĐ 9) |
+| m | `thorns` dùng `ATK_BASE` thay `/100` cứng | **Không** (cùng giá trị) | Làm cùng gói |
 
 ---
 
-## 7. Chỉ số vĩnh viễn và tạm thời
-
-| Loại | Gồm | Lưu ở | Tính vào lực chiến? | Hiện ở UI |
-|---|---|---|---|---|
-| **Vĩnh viễn (hồ sơ)** | `BASE`, trang bị đang mặc, bí tịch đã lĩnh ngộ, Trúc Cơ Đan (`save.trucco×20`), cấp chiêu tu luyện (`save.skc`, ảnh hưởng hệ số chiêu chứ không phải chỉ số) | `save` | **CÓ** | Màn Nhân Vật, Hành Nang (lobbyStats) |
-| **Theo lượt (run)** | thẻ tu luyện (`P.mods`), +2 Khí Huyết mỗi cấp trong lượt, nội tại phái đang mở trong lượt | `cp.mods`, `cp.stacks` (mất khi hết lượt) | **KHÔNG** (chỉ hiện trong trận) | HUD trận / màn Kỹ Năng trong trận |
-| **Tạm thời (buff có hạn)** | Cuồng Huyết Đan +25%, Liên kích (`comboReward`: +4% bạo, +5% sát thương), Lệnh bài/cờ/khiên của phái (`tyVOn` +25% tốc, `psBanner` +20%, `tnCloak` +30 bạo...), khiên (`P.shield`, `P.ward`), Bá Thể, trạng thái xấu | biến `P.*` | **KHÔNG** | Biểu tượng buff đầu thanh |
-
-**Quy tắc đề xuất:**
-1. Chỉ số **hồ sơ** (vĩnh viễn) và **trong lượt** phải hiện ở **hai cột tách nhau** trên màn chi tiết (mục 10), tổng hiệu lực = cột 1 + cột 2.
-2. Lực chiến **ngoài trận** chỉ tính vĩnh viễn; lực chiến **trong trận** hiển thị riêng "Lực chiến lượt này" (vĩnh viễn + thẻ lượt), không cộng buff tạm.
-3. Mọi buff tạm đi qua **một** bộ đọc (`tempMul(stat)`) thay vì rải `P.tyVOn()` ở từng nơi (việc tái cấu trúc, không làm trong đợt này).
+## 7. Chỉ số vĩnh viễn và tạm thời (không đổi so với bản đầu)
+Hồ sơ (vĩnh viễn): `BASE`, trang bị, bí tịch, Trúc Cơ Đan. Theo lượt: thẻ tu luyện (`P.mods`, `cp.mods`), +2 Sinh lực mỗi cấp trong lượt, nội tại phái. Tạm thời có hạn: Cuồng Huyết Đan ×1,25, thưởng Liên kích, cờ/bùa/khiên của phái. Chỉ **hồ sơ** vào lực chiến ngoài trận; buff tạm không vào lực chiến. UI tách hai cột "Hồ sơ" và "Lượt này".
 
 ---
 
 ## 8. Ảnh hưởng tới các phái
+Phái Final: không đổi sát thương (hồi quy 5.4). Cửu U Tông (đang hoàn thiện) và 4 phái chưa Final: không bị đụng kỹ năng. Không đổi VFX, kit, hệ số `%ATK`, `pw`/`hit`/`hurtPlayer`.
 
-| Phái | Trạng thái | Ảnh hưởng của đề xuất |
+---
+
+## 9. Lực chiến: BASELINE THỬ NGHIỆM + đặc tả Combat Lab (quyết định 9)
+
+### 9.1 Baseline (chỉ để thử nghiệm, chưa thay lực chiến đang hiện)
+```
+LỰC CHIẾN = round( 55 × sqrt( O × D × U ) )          // các hệ số bên dưới là THAM SỐ THỬ NGHIỆM
+O = (1 + (atk + atkPct)/100) × HộiTâm × TốcĐánh × HồiChiêu × PháGiáp
+  HộiTâm  = 1 + min(crit,100)/100 × (max(1,25; min(critD,400)/100) − 1)
+  TốcĐánh = 1 + (0,5×(aspd + bSpd) + 0,5×aspd/3)/100            (cap.power: aspd,bSpd ≤ 100)
+  HồiChiêu= 1/(1 − 0,5×min(cdr,40)/100)
+  PháGiáp = 1 + 0,25×min(apen,60)/100
+D = (hp + regen×0,2×30) × (1 + armor/15)/(1 − min(evasion,50)/100) × (1 + 1,5×min(lsteal,20)/100)
+    × (1 + 0,15×(min(ccRes,65)+min(cpRes,65))/100) × (1 + 0,2×min(speed,60)/100)
+U = 1 + 0,0004×(mp − 100) + 0,02×(mpR − 6)
+```
+Không có `lv×25` (cấp không tự cho sức mạnh), không tính dị năng, không tính phần vượt `cap.power`. `cap.power` (đề xuất): `crit 100, critD 400, aspd 100, bSpd 100, cdr 40, apen 60, lsteal 20, evasion 50, ccRes 65, cpRes 65, speed 60`.
+Mẫu so sánh cũ/mới (mô hình Python độc lập, chưa chạy trong game): Lv1 gốc 565→571; Lv30 4.835→2.638; Lv90 chạm trần 21.445→43.289; Lv90 vượt trần 28.620→43.289 (bằng chạm trần, đúng ý "không tính phần vượt"); nhồi giáp 14.790→3.005; nhồi tốc đánh 8.790→738.
+**Baseline chưa được coi là đúng.** Thang điểm và hệ số phải được kiểm chứng bằng Combat Lab trước khi thay lực chiến hiển thị.
+
+### 9.2 Combat Lab (đặc tả, chưa code)
+Mục tiêu: đo **sức mạnh thật** của một bộ chỉ số và so với lực chiến baseline.
+
+**Bốn vai trò (đề xuất ánh xạ phái, cần chủ game xác nhận Q13):**
+| Vai trò | Phái đề xuất | Chỉ số trọng yếu |
 |---|---|---|
-| Thiên Cương, Mao Sơn, Trảm Yêu Ty | **FINAL** | `pw()` và `hit()` cho kết quả **giống hệt** khi gộp `dmgM`/`wDmg` (cùng tổng). Chỉ `bSpd→aspd` có chênh nhỏ ở tick hồi chiêu (Q2). Không sửa kỹ năng, không sửa VFX. |
-| Cửu U Tông | đang hoàn thiện | Công thức Hồn Hỏa, Minh Tướng không đọc chỉ số đã gộp; không ảnh hưởng. |
-| Phá Sát, Truy Nguyệt, Câu Hồn, Bạch Cốt | chưa Final | Truy Nguyệt/Phá Sát dùng `+3 Né` (`agile`) và Quyền/Đao `+10 kháng khống chế` hiện ẩn trong code: sẽ **đưa vào bảng "nguồn theo vũ khí" hiển thị** (mục 10), số giữ nguyên. |
+| Tank | Thiên Cương (Final) | Sinh lực, Phòng thủ, Kháng khống chế, khiên |
+| Buff / hỗ trợ | Cửu U Tông hoặc Phá Sát (chưa Final: **cần chủ game chọn**) | Hồi chiêu, Nội lực, Tốc chạy |
+| DPS cận chiến | Trảm Yêu Ty (Final) | Công kích, Chí mạng, Tốc đánh, Hút sinh lực |
+| Dame tầm xa | Mao Sơn (Final) hoặc Truy Nguyệt | Công kích, Tốc đánh, Phạm vi |
 
-Các số "ẩn theo vũ khí" cần chuẩn hóa thành bảng dữ liệu để UI và code dùng chung:
-```
-WEAPON_STAT_BONUS = { cung:{evasion:3}, truong:{evasion:3}, quyen:{ccResist:10}, dao:{ccResist:10} }
-```
-(giá trị giữ nguyên hiện tại).
+**Kịch bản cố định (mỗi vai trò, mỗi bộ chỉ số, seed cố định):**
+1. **Sát thương:** 60 giây đứng trước mộc nhân có máu vô hạn, chiêu thi triển theo vòng lặp ưu tiên cố định → **DPS đo được** (trung bình, p10, p90).
+2. **Sức chịu đựng:** 60 giây trước 1 đợt quái chuẩn (bảng quái cố định theo ải Lịch Luyện 5 và Âm Giới tầng 6) → **thời gian sống** và **sát thương nhận/giây**.
+3. **Dọn đợt:** thời gian hạ hết một đợt 30 quái chuẩn.
+4. **Trùm:** DPS lên Trùm Tinh Anh có 40% kháng khống chế nền (kiểm `apen`).
+Lab dựa trên `rec_lib.js`, đồng hồ ảo `__step`, PRNG có seed; xuất bảng CSV: bộ chỉ số, vai trò, DPS, thời gian sống, thời gian dọn đợt, lực chiến baseline.
+
+**Bộ chỉ số mẫu:** 8 mức đồ cho mỗi vai trò (Lv1, 30, 60, 90 × thường/tối ưu theo vai trò), thêm 4 bộ "nhồi" (nhồi giáp, nhồi tốc đánh, nhồi chí mạng vượt trần, nhồi hút sinh lực) để thử khả năng chống gian lận lực chiến.
+
+**Tiêu chí chấp nhận baseline (đề xuất, chờ duyệt):**
+- Tương quan hạng (Spearman) giữa lực chiến và `sức mạnh đo = sqrt(DPS × thời gian sống)` ≥ 0,90 **trong từng vai trò**.
+- Hai bộ cùng "sức mạnh đo" ±15% thì lực chiến ±20%.
+- Bộ "nhồi" không được xếp trên bộ cân bằng cùng cấp.
+- Phần vượt trần không làm lực chiến tăng.
+Nếu không đạt: chỉnh hệ số/`cap.power`, hoặc dùng hệ số khác theo vai trò (Q9).
+Combat Lab **không sửa chiến đấu**, chỉ đo.
 
 ---
 
-## 9. Công thức lực chiến mới
+## 10. Giao diện chi tiết chỉ số (cập nhật)
+Giữ thiết kế bản đầu (mục 10.1–10.7) với các điều chỉnh sau:
+- **Tab:** *Tổng quan, Chiến đấu, Phòng thủ, Bổ trợ và Thần Giáng.* **Không có tab Trấn Tà** cho tới khi chủ game thiết kế (khi có sẽ thêm tab riêng, ẩn khi rỗng).
+- **Hai dòng Công kích** hiển thị tách ("Công kích", "Công kích %") với ghi chú "cùng nhóm cộng".
+- **Tốc đánh và Tốc đánh thường** hiển thị hai dòng, mỗi dòng ghi rõ phạm vi tác dụng (thẻ chi tiết).
+- **Dị năng** nằm một khối "Dị năng trong lượt" (4.2), không cộng lực chiến trong hiển thị cho tới khi duyệt Q7.
+- **Thẻ chi tiết mỗi chỉ số**: dòng Tác dụng, Công thức, Nguồn (Hồ sơ / Trang bị / Bí tịch / Trúc Cơ / Thẻ lượt / Phái / Tạm thời), Giới hạn, trạng thái "đã chạm trần" (thanh xám + "phần dư không tăng sức mạnh").
+- Ngôn ngữ: giữ tên mục 4.4; không dùng thuật ngữ tu tiên mới.
 
-### 9.1 Nguyên tắc
-1. Lực chiến phản ánh **sức mạnh tổng hợp thật**: Sát thương × Độ bền, không cộng tuyến tính từng chỉ số.
-2. **Không tính phần vượt trần** (`POWER_CAP`, mục 6.4).
-3. Chỉ dùng chỉ số hồ sơ (vĩnh viễn). Không có `lv×25`.
-4. Chỉ để hiển thị và so sánh đồ. **Không ảnh hưởng chiến đấu** (giữ nguyên nguyên tắc hiện tại).
+---
 
-### 9.2 Công thức
-```
-Công   O = ATKmul × HộiTâmMul × TốcMul × HồiChiêuMul × PháGiápMul
-  ATKmul     = (100 + atk)/100
-  HộiTâmMul  = 1 + min(critRate,100)/100 × (max(1,25 ; min(critDmg,400)/100) − 1)
-  TốcMul     = 1 + (0,5×min(aspd,100) + 0,5×min(aspd,100)/3)/100       // đòn thường 1×, skill 1/3: đúng công thức chiến đấu hiện tại
-  HồiChiêuMul= 1 / (1 − 0,5 × min(cdr,40)/100)                          // giả định 50% sát thương đến từ chiêu chủ động
-  PháGiápMul = 1 + 0,25 × min(apen,60)/100                              // chỉ tác dụng với Tinh Anh/Trùm
+## 11. Migration
 
-Thủ    D = KhíHuyếtHiệuDụng × GiápMul × NéMul × HútMul × KhángMul × ThânPhápMul
-  KhíHuyếtHiệuDụng = maxHp + hpRegen/5 × 30                              // cửa sổ 30 giây
-  GiápMul    = (15 + def)/15                                             // nghịch đảo đúng đường cong 15/(15+giáp) trong hurtPlayer
-  NéMul      = 1 / (1 − min(evasion,50)/100)
-  HútMul     = 1 + 1,5 × min(lsteal,20)/100
-  KhángMul   = 1 + 0,15 × (min(ccResist,65) + min(curseResist,65))/100
-  ThânPhápMul= 1 + 0,2 × min(moveSpeed,60)/100
+### 11.1 Bảng khóa cũ → mới (đã rút gọn: chỉ 3 khóa đổi)
 
-Tiện ích U = 1 + 0,0004×(maxMp−100) + 0,02×(mpRegen−6)
+| Khóa cũ | Khóa mới | Thao tác | Vị trí code | Ảnh hưởng chiến đấu | Migration |
+|---|---|---|---|---|---|
+| `dmgW` | `atk` | đổi khóa | `BASE`, `CARDS`, L6651/6652/6958, `CS`, `GK2S`, `b:{}` | không | alias |
+| `dmgM` | `atk` | gộp | `CARDS` L6527, `recalc` L6643 | không | alias, cộng dồn vào `atk` |
+| `wDmg` | `atkPct` | đổi khóa | `BASE`, `CARDS`, `pw`, `gp`, `b:{}`, L9630 | không | alias |
+| `openBoost` | — | xóa | `BASE`, L6975 | không | bỏ khóa, không có dữ liệu |
+| `crRes` | ẩn | ngưng pool | `GSUB` (5 ô), `STATN`, UI | không (đang vô dụng) | xem 11.2 |
+| `acc` | ẩn | ngưng pool | `GSUB` (2 ô), UI | không (đang vô dụng) | xem 11.2 |
+| mọi khóa còn lại | giữ | — | — | — | không cần |
 
-LỰC CHIẾN = round( 55 × sqrt( O × D × U ) )
-```
-Hệ số 55 chỉnh sao Lv1 gốc ≈ lực chiến hiện tại (565 → 571). Mọi hệ số (0,5; 0,25; 1,5; 0,15...) là **TẠM**, hiệu chỉnh khi duyệt.
-Không dùng lực chiến để tính chiến đấu; `itemPower` giữ phương pháp hiệu hai trạng thái.
+### 11.2 Migration trang bị (bất biến bắt buộc)
+Hiện có dòng phụ `critResist` (ô Áo, Ngọc bội, Hộ phù, Nón, Đai) và `accuracy` (ô Vũ khí, Nhẫn). Bất biến cần giữ:
+1. **Không mất vật phẩm:** số món, `id`, ô, phẩm, cấp, `main`, tên **không đổi** sau migration; số dòng phụ mỗi món không đổi.
+2. **Không trùng dòng phụ:** sau migration không có hai dòng cùng khóa trên một món, và không trùng khóa dòng chính.
+3. **Không vượt khoảng roll:** giá trị mới nằm trong `[0,80 ; 1,00] × trần × hệ số phẩm × hệ số cấp` của khóa mới.
 
-### 9.3 Mẫu so sánh (mô hình Python độc lập, chưa chạy trong game)
-| Mẫu | Lực chiến cũ | Lực chiến mới | Nhận xét |
+**Thuật toán** (cho mỗi món, mỗi dòng phụ có khóa `L ∈ {critResist, accuracy}`):
+1. Tính phần roll `r = v / (capL × m_phẩm × k_cấp)` (nằm trong 0,80–1,00 vì do `gearRoll` tạo).
+2. Khóa đích `R = REPL[ô]` (bảng thay thế cố định, bên dưới). **`R` được chọn nằm NGOÀI pool cũ của ô và khác dòng chính**, nên món không thể đã có `R` (vì mỗi món chỉ có tối đa một dòng `L`, và `R` không từng nằm trong pool) → **bảo đảm không trùng bằng cấu trúc**.
+3. Giá trị mới `v' = r × capR × m_phẩm × k_cấp`, làm tròn theo `gRound`; **kẹp vào `[0,80 ; 1,00]×…`** nếu làm tròn đẩy ra ngoài.
+4. Thay đúng dòng đó bằng `(R, v')`; thứ tự dòng giữ nguyên.
+5. Đưa `R` vào `GSUB[ô]` thay `L` (pool giữ nguyên kích thước) để đồ mới cũng không còn `L`.
+
+**Bảng thay thế đề xuất `REPL` (⚠ ảnh hưởng sức mạnh: dòng vô dụng thành dòng có tác dụng; chờ duyệt Q11):**
+| Ô | Dòng chết | Thay bằng | Trần `capR` |
 |---|---|---|---|
-| A. Lv1 gốc | 565 | 571 | hiệu chuẩn |
-| B. Lv30 (hp 400, giáp 20, công 60, hội tâm 12/175, tốc đánh 10, hồi chiêu 8, né 10...) | 4.835 | 2.638 | giảm: cũ cộng tuyến tính nên đồ rẻ lên điểm nhanh |
-| C. Lv90 đủ đồ, **chạm trần** mọi chỉ số | 21.445 | 43.289 | tăng: tính đúng tính nhân |
-| D. như C nhưng **vượt trần** (hội tâm 160, tốc đánh 250, hồi chiêu 90, phá giáp 200, né 90) | 28.620 | **43.289** | **bằng C** (phần vượt trần không tính); cũ lệch +33% |
-| E. Nhồi giáp (hp 100, giáp 400) | 14.790 | 3.005 | cũ coi nhồi giáp ngang đồ Lv90; mới phản ánh đúng: không có sát thương |
-| F. Nhồi tốc đánh 300 | 8.790 | 738 | cũ ×20 điểm/%; mới chặn ở trần 100 và vì không có công/độ bền |
+| Vũ khí | `accuracy` | `maxHp` | 18 |
+| Nhẫn | `accuracy` | `maxHp` | 18 |
+| Áo | `critResist` | `maxMp` | 12 |
+| Ngọc bội | `critResist` | `def` | 2 |
+| Hộ phù | `critResist` | `def` | 2 |
+| Nón | `critResist` | `maxMp` | 12 |
+| Đai | `critResist` | `maxMp` | 12 |
+Lựa chọn thiên về chỉ số phòng thủ/nền, ít đổi sức mạnh tấn công. Chủ game có thể thay bằng chỉ số khác; chỉ cần `R` nằm ngoài pool cũ của ô và không là dòng chính.
+Kiểm bằng tự động: duyệt mọi món trong 3000 mẫu `gearRoll` mỗi ô/phẩm/cấp, áp migration, kiểm 3 bất biến.
 
-Mẫu C và D lệch xa cũ vì mô hình mới có tính nhân. Mức tuyệt đối cần hiệu chỉnh C/B để thang điểm hợp lý với người chơi (đề xuất: sau khi duyệt, chạy 5–10 bộ đồ thật Lv30/60/90 và điều chỉnh hệ số 55).
+**Trường hợp dữ liệu thiếu:** món không có `gv` hoặc không có `subStats` giữ nguyên, qua đường `gearMigrateAll` hiện có trước, rồi mới áp bước này.
 
-### 9.4 Hiển thị
-- Màn Nhân Vật: "Lực chiến" và tách 2 chỉ số phụ **Công Lực** (√O×đơn vị) và **Thủ Lực** (√D×đơn vị) để người chơi biết mình lệch bên nào.
-- So sánh đồ ở Hành Nang: giữ "± lực chiến" (hiệu hai trạng thái) và thêm dòng "chỉ số vượt trần" nếu món đồ đẩy chỉ số qua trần.
+### 11.3 Giao thức migration an toàn (quyết định 11)
+1. **Phiên bản:** thêm `save.statV` (thiếu = 1). Migration chỉ chạy khi `statV < 2`.
+2. **Backup trước khi ghi:** sao toàn bộ `localStorage` `tdst*` vào khóa `tdst_bak_statV1_<ngày giờ>` (giữ 2 bản gần nhất); nếu ghi backup thất bại **không migrate** và chạy ở chế độ tương thích (chỉ alias khi đọc).
+3. **Alias khi đọc (`STAT_ALIAS`):** `dmgW→atk`, `dmgM→atk`, `wDmg→atkPct`; áp ở `resumeCP` cho `cp.mods`, `P.mods`, `cp.stacks`, và mọi nơi lặp khóa chỉ số. **Giữ alias đọc vĩnh viễn** (an toàn nếu có save cũ xuất hiện lại).
+4. **Chống NaN:** `recalc` chỉ cộng khi `k in s` và `Number.isFinite(v)`; khóa lạ bị bỏ kèm ghi log (`window.__statLog`); sau `recalc` kiểm toàn `S` hữu hạn, nếu không: rơi về `BASE + trang bị`, ghi `__statErr`.
+5. **Dữ liệu thiếu:** `cp.mods`, `cp.stacks`, `gv`, `subStats` thiếu hoặc kiểu sai → thay giá trị rỗng; không ném lỗi.
+6. **Chạy nhiều lần (idempotent):** migration lần 2 không đổi gì (bảo đảm bởi `statV` và vì dòng đã chuyển không còn `L`); có test chạy 3 lần liên tiếp so hash.
+7. **Bảo toàn trang bị:** so số món, tập `id`, ô đang mặc, `main`, phẩm, cấp trước/sau (3 bất biến 11.2); sai bất kỳ → **rollback** về backup, không đặt `statV`.
+8. **Ghi nhật ký** `save.statLog` (số dòng đã chuyển, số món chạm, thời điểm).
+9. **Rollback thủ công:** nút/lệnh `__statRestore()` để khôi phục backup khi chủ game báo lỗi.
 
----
+### 11.4 Bộ kiểm thử migration (khi được duyệt)
+`test30/stat_migrate.js`: (1) save mẫu cũ có đủ dmgW/dmgM/wDmg/crRes/accuracy; (2) save trống; (3) save thiếu `gv`; (4) save có khóa lạ; (5) save có `NaN`, chuỗi, `null` trong `mods`; (6) chạy migration 3 lần; (7) 3000 món × 8 ô × 5 phẩm × cấp 1–90; (8) so `pw()` trước/sau 5.4; (9) lực chiến hiển thị không `NaN`; (10) tải `cp` cũ và tiếp tục chạy `sect_smoke.js` 8 phái.
 
-## 10. Thiết kế giao diện Chi tiết chỉ số nhân vật
-
-### 10.1 Nguyên tắc
-- **Dữ liệu một nguồn:** bảng `STAT_DEF[k] = {nhóm, tên, đơn vị, mô tả, trần, cápLựcChiến, ẩn, trongLựcChiến}`. UI, tooltip, lực chiến, `GSTAT`, `STATN` đều đọc từ đây (thay 5 bảng song song hiện có: `STATN`, `GSTAT`, `STAT_MAIN`, `STAT_GRP`, `CARDS`).
-- Mỗi chỉ số có ba dòng: **Tác dụng**, **Nguồn** (theo cột), **Công thức**.
-- Khung giữ nguyên `khung3.webp` và bố cục 2 bảng của màn Nhân Vật (không thêm màn mới).
-
-### 10.2 Bố cục (màn Nhân Vật, bảng phải "Thuộc Tính")
-```
-┌ Thuộc Tính ──────────────────────────┐
-│ [Lực chiến 43.289]  Công Lực ▮▮▮▮▯  Thủ Lực ▮▮▮▯▯ │  ← mới
-│ ─ Tab: Tổng quan │ Chiến đấu │ Trấn Tà │ Thần Giáng │
-│ Cơ bản                               │
-│  Khí Huyết        1.620   ⓘ          │
-│  Hồi Khí Huyết    +0,6/5 giây ⓘ      │
-│  Dương Khí        300     ⓘ          │
-│  ...                                 │
-│ Tấn công                             │
-│  Công Kích        342  (+242 %)      │
-│  Tỉ Lệ Hội Tâm    45%    (trần 100)  │
-│  Tốc Ra Đòn       +40%   ▮▮▮▯▯ 40/100│
-│  ...                                 │
-└──────────────────────────────────────┘
-```
-- Hàng chỉ số: **tên – giá trị hiệu lực – thanh trần** (thanh ngắn "40/100" nếu có trần; **đổi màu xám + nhãn "Đã chạm trần"** khi hiệu lực = trần; phần dư hiển thị nhỏ "(+23 vượt trần)").
-- Nhấn một hàng (hoặc nhấn giữ như xem chiêu) mở **thẻ chi tiết** (không đổi màn).
-
-### 10.3 Thẻ chi tiết chỉ số (ví dụ Tốc Ra Đòn)
-```
-Tốc Ra Đòn                        +40%  (trần chiến đấu: không / trần lực chiến 100)
-Tác dụng:   Rút ngắn nhịp đòn thường (×1) và làm hồi chiêu chủ động nhanh hơn
-            (×1/3); đòn thường của Thần Giáng nhanh hơn ×1/2.
-Công thức:  nhịp đòn = chu kỳ gốc ÷ (1 + Tốc Ra Đòn/100)
-Nguồn:      Hồ sơ  +25   Trang bị +15 (Áo Hắc Vũ, Nhẫn Bạch Cốt)   Bí tịch +0
-            Lượt này +15  (Thẻ Khoái Thủ ×2)                      Tạm thời +0
-Tổng:       +40%   → nhịp đòn thường 0,61 s (gốc 0,85 s)
-```
-Hai cột **Hồ sơ** và **Lượt này** tách riêng (mục 7).
-
-### 10.4 Các tab
-| Tab | Nội dung |
-|---|---|
-| **Tổng quan** | Lực chiến, Công Lực/Thủ Lực, 8 chỉ số lõi (Khí Huyết, Dương Khí, Công Kích, Hộ Giáp, Hội Tâm, Tốc Ra Đòn, Thân Pháp, Né Tránh) |
-| **Chiến đấu** | Tấn công đầy đủ (Sát Thương Hội Tâm, Giảm Hồi Chiêu, Phá Giáp, Hút Huyết, Tầm Chiêu) + Phòng thủ + Bổ trợ |
-| **Trấn Tà** | Chống Choáng Trói, Chống Tà Độc; ghi rõ "quái hiện không bạo kích nên không có kháng bạo kích" |
-| **Thần Giáng** | Uy Thần, Giảm Hồi, Tích Nộ, Giữ Nộ, bảng thần tướng đang dùng (giáp + tốc chạy cộng khi biến thân) |
-
-Dị năng thẻ (`lifeOnKill, thorns, boom, pickup`) hiện ở một dòng **"Dị năng trong lượt"** dưới tab Chiến đấu (không cộng lực chiến).
-
-### 10.5 Nguồn tăng: phân cột và nhãn
-Mỗi nguồn có màu nhãn cố định: **Hồ sơ** (xám ngà), **Trang bị** (xanh phẩm), **Bí tịch** (vàng), **Trúc Cơ** (lam), **Thẻ lượt** (cam), **Phái** (màu phái), **Tạm thời** (tím, có đồng hồ đếm). Nguồn bằng 0 thì ẩn.
-Với trang bị, liệt kê tối đa 3 món đóng góp nhiều nhất và "+N nguồn khác".
-
-### 10.6 Cảnh báo chỉ số vô dụng
-- Dòng phụ trên **đồ cũ** có `crRes`/`acc` sau migration được chuyển (mục 11) nên không còn xuất hiện.
-- Nếu một chỉ số hiệu lực **vượt trần** khi trang bị đồ mới, Hành Nang hiện nhãn "vượt trần" cạnh dòng đó.
-
-### 10.7 Kiểm UI
-Khi code: soi 8 cỡ màn bắt buộc (550×278, 811×260, 667×375, 852×393, 932×430, 956×440, 1100×620, 1280×720) theo luật 10. Ở màn thấp: tab thành 2 hàng, thẻ chi tiết mở dạng lớp phủ cuộn được, không đè hàng chỉ số.
-
----
-
-## 11. Bảng đối chiếu chỉ số cũ → mới, vị trí code, ảnh hưởng, migration
-
-| Khóa cũ | Khóa mới | Hành động | Công thức đổi? | Vị trí code cần sửa | Ảnh hưởng chiến đấu | Migration dữ liệu lưu |
-|---|---|---|---|---|---|---|
-| `hp` | `maxHp` | đổi tên | không | `BASE` L6517, `CARDS`, `STATN`, 82 chỗ `S.hp` | không | alias `hp→maxHp` khi đọc `cp.mods` |
-| `armor` | `def` | đổi tên | không | `BASE`, L6950, `CS.def` | không | alias |
-| `dodge` | `evasion` | đổi tên, **xóa trần 60** | không (trần thực vốn 50) | L6646, `CARDS` ghi chú | **không** (trần thực đã là 50) | alias; thẻ `dodge` ghi "tối đa 50" |
-| `speed` | `moveSpeed` | đổi tên | không | L7016, L7019, L8475 | không | alias |
-| `regen` | `hpRegen` | đổi tên, **sửa nhãn "/5 giây"** | không | L6524, `GSTAT` L11329, L7027 | không | alias; **giá trị giữ nguyên** |
-| `dmgW` | `atk` | đổi tên | không | `pw` L6651, `gp` L6652, thorns L6958, `CS` L6634, `powerOf`, `GK2S` L11326 | không | alias |
-| `dmgM` | `atk` | **gộp** | không (đã cộng chung) | `CARDS` L6527 xóa, `recalc` L6643 | **không** | `cp.mods.dmgM` → cộng vào `atk` |
-| `wDmg` | `atk` | **gộp** | không (đã cộng chung, 1%=1 điểm) | `pw`, `gp`, tooltip L9630, `CARDS` | **không** | `cp.mods.wDmg` → `atk` ×1; bí tịch `b:{wDmg:n}` → `b:{atk:n}` |
-| `aspd` | `aspd` | giữ tên, đổi nhãn | không | L7216, L7219, L7242, L9059 | không | không |
-| `bSpd` | `aspd` | **gộp** | cộng thêm tick skill ⅓ | L7216, L9059 | **nhỏ** (Q2) | `cp.mods.bSpd`, bí tịch `b:{bSpd}` → `aspd` |
-| `crit` | `critRate` | đổi tên, **kẹp ≤100 trong S** | không | L6876, `STAT_MAIN` | không | alias |
-| `critD` | `critDmg` | đổi tên | không | L6876, `STATN` | không | alias |
-| `mp` | `maxMp` | đổi tên (hiển thị "Dương Khí") | không | 25 chỗ | không | alias |
-| `mpR` | `mpRegen` | đổi tên | không | L7027 | không | alias |
-| `area` | `area` | đổi nhãn "Tầm Chiêu" | không | `Ar()` L5489 | không | không |
-| `cdr` | `cdr` | giữ | không | L7042 | không | không |
-| `apen` | `apen` | đổi nhãn "Phá Giáp" | không | L6878 | không | không |
-| `lsteal` | `lsteal` | giữ | không | L6882 | không | không |
-| `acc` | `accuracy` | **ngưng rơi, ẩn UI** | không | `GSUB.vk`, `GSUB.nhan` | không (đang vô dụng) | dòng phụ cũ `accuracy` → `critRate` ×(2,5/3) khi `invList()` chuyển một lần (cờ `save.stat2`) |
-| `crRes` | — | **xóa** | không | `GSUB` 5 ô, `STATN`, `nvDetail`, `CS` | **không** (đang vô dụng) | dòng phụ cũ `critResist` → `ccResist` (cùng hệ số) |
-| `ccRes` | `ccResist` | đổi nhãn | không | L11001 | không | không |
-| `cpRes` | `curseResist` | đổi nhãn | không | L11001 | không | không |
-| `luck` | `luck` | đổi nhãn "Vận Số", hiện ở bảng chính | không | UI | không | không |
-| `xp` | `expPct` | đổi tên | không | L6933 | không | alias |
-| `dashCdr` | `dashCdr` | giữ | không | L7265… | không | không |
-| `rage` | `rageGain` | đổi tên | không | L6852 | không | alias |
-| `refund` | `rageRefund` | đổi tên | không | L6850 | không | alias |
-| `godDmg` | `godDmg` | đổi nhãn "Uy Thần" | không | `gp()` | không | không |
-| `godCdr` | `godCdr` | giữ | không | L6980… | không | không |
-| `openBoost` | — | **xóa** | không | L6975 (`1+0,5×openBoost` → `1`) | **không** (luôn 0) | không có dữ liệu để chuyển |
-| `lifeKill` | `lifeOnKill` | tách thành dị năng | không | L6917, `powerOf` bỏ | không | alias |
-| `thorns` | `thorns` | tách thành dị năng, dùng `ATK_BASE` | không | L6958 | không (cùng giá trị) | không |
-| `boom` | `boom` | tách thành dị năng | không | L6918 | không | không |
-| `pickup` | `pickup` | tách thành dị năng | không | L7438 | không | không |
-
-### 11.1 Các điểm migration cần cẩn thận (bắt buộc kiểm trước khi code)
-1. **`P.mods` / `cp.mods`** (L10260, L10265): lưu cùng khóa BASE. Đổi tên khóa → mọi bản lưu cũ phải qua bảng alias, không thì `recalc` làm `s[k]+=…` thành **`NaN`** (vì `k in s` không được kiểm với `mods`, L6641). Bảng alias đề xuất `STAT_ALIAS={hp:'maxHp',dmgW:'atk',dmgM:'atk',wDmg:'atk',bSpd:'aspd',…}` áp ở `resumeCP` và ở mọi chỗ lặp `P.mods`. Thêm kiểm `if(k in s)` ở `recalc` để dữ liệu lạ không gây NaN.
-2. **Đồ đã lưu (`gv:2`)**: dùng khóa chuẩn (`atk`, `critResist`, `accuracy`...) trong `mainStats/subStats`. Cần một bước chuyển **một lần** (cờ `save.stat2`, mẫu: `gearResplit`/`gearMigrateAll`) đổi `critResist`→`ccResist`, `accuracy`→`critRate`; gộp dòng phụ trùng (nếu món đã có `ccResist` thì cộng dồn, kẹp bằng `GSUBC`).
-3. **Bí tịch (`b:{…}`)**: dữ liệu tĩnh trong code (không lưu trong save, save chỉ lưu số lượng phôi), chỉ cần đổi trong code.
-4. **Màn tạo nhân vật / mô tả chiêu** (`SKD`, `qi(lv)`): các chuỗi mô tả viết "Ngoại công", "Nội công", "Công Kích": rà lại toàn file bằng grep trước khi sửa.
-5. **Bảng lực chiến lưu sẵn?** Lực chiến không lưu, tính lại mỗi lần (kiểm `lobbyPower`, `#lbCp`, `#cpv`): không có dữ liệu cần chuyển.
-6. **Test hồi quy bắt buộc sau khi code** (đã có sẵn công cụ): `test30/sect_smoke.js` (8 phái, 0 lỗi), `test25/hanhnang_so_sanh.js` (xem trước số), `test30/slots7.js`, kịch bản đo `pw()` trước/sau bằng một bộ chỉ số cố định cho 3 phái Final (phải ra **cùng số** khi chỉ gộp `dmgM`/`wDmg`).
-
-### 11.2 Kế hoạch triển khai (nếu được duyệt)
-| Bước | Nội dung | Rủi ro | Cách kiểm |
-|---|---|---|---|
-| **S0** | Thêm `STAT_DEF`, `STAT_ALIAS`, hàm `statKey(k)`; chưa đổi hành vi. Thêm kiểm `k in s` ở `recalc`. | thấp | `sect_smoke` |
-| **S1** | Đổi nhãn (tên mới, đơn vị, "/5 giây"), sửa mô tả kháng. Giao diện chi tiết mới. | thấp | 8 cỡ màn |
-| **S2** | Gộp `dmgM`, `wDmg` → `atk`; xóa `openBoost`; kẹp `critRate`; bỏ trần né 60. | thấp (cùng số) | so `pw()` trước/sau |
-| **S3** | Migration đồ (`critResist`, `accuracy`) + `P.mods` | trung bình | test tải save cũ |
-| **S4** | Công thức lực chiến mới + `POWER_CAP` | thấp (chỉ hiển thị) | so mẫu mục 9 |
-| **S5** (tuỳ duyệt Q2) | Gộp `bSpd` → `aspd` | nhỏ, đụng skill CD | đo CD trước/sau trên 3 phái Final |
-| **S6** | Tách dị năng khỏi bảng chỉ số | thấp | UI |
-
----
-
-## 12. Câu hỏi cần chủ game quyết
-
-| # | Câu hỏi | Đề xuất của tao |
+### 11.5 Kế hoạch triển khai (nếu được duyệt)
+| Bước | Nội dung | Ảnh hưởng sức mạnh |
 |---|---|---|
-| Q1 | Xóa `crRes` (kháng bạo kích) vì quái không bao giờ bạo kích, hay giữ vì sau này sẽ có quái bạo kích? | **Xóa**, chuyển đồ cũ sang Chống Choáng Trói |
-| Q2 | Gộp `bSpd` vào `aspd` làm skill chủ động hồi nhanh thêm ~3,3% mỗi thẻ "Khoái Kích". Chấp nhận khác biệt này (có đụng skill Final), hay giữ `bSpd` riêng ("Tốc Đòn Thường") để không động tới skill? | Giữ riêng nếu "Final" nghiêm ngặt; gộp nếu chấp nhận khác biệt nhỏ. Cần mày chọn |
-| Q3 | `acc` (Chính Xác): ngưng rơi, hay giữ vì sẽ làm quái có né? | **Ngưng rơi + ẩn**, giữ trường dữ liệu |
-| Q4 | Có đặt trần chiến đấu thật cho Phá Giáp (60) và Tốc Ra Đòn (100)? Hiện chỉ trần lực chiến, **không đổi chiến đấu** | Chưa đặt; ghi nhận số đo thực rồi quyết |
-| Q5 | Đồng ý đổi tên theo mục 4 (Dương Khí, Hội Tâm, Vận Số, Kinh Nghiệm...), hay giữ "Nội Lực"? | Đổi theo mục 4, tên cuối do mày quyết |
-| Q6 | "Trấn Tà" định nghĩa là nhóm kháng (Chống Choáng Trói, Chống Tà Độc) có đúng ý? | Xác nhận |
-| Q7 | Dị năng (`lifeOnKill, thorns, boom, pickup`) tách khỏi bảng chỉ số và **không tính lực chiến** có chấp nhận? | Đồng ý |
-| Q8 | Công thức lực chiến mục 9 (căn bậc hai của Công × Thủ): đồng ý hướng; hệ số chỉnh sau khi chạy với 5–10 bộ đồ thật | Đồng ý hướng |
-| Q9 | Hiển thị Hồi Khí Huyết "/5 giây" giữ số cũ, hay đổi sang "/giây" (nhân 0,2 mọi giá trị đồ/thẻ, đổi số hiển thị nhưng không đổi hiệu lực)? | Giữ "/5 giây" |
-| Q10 | Có cho hiện `Vận Số` (`luck`, ảnh hưởng tỉ lệ rơi) trong bảng chỉ số chính? | Có |
+| S0 | `STAT_DEF`, `STAT_ALIAS`, kiểm NaN, backup (chưa đổi hành vi) | không |
+| S1 | Nhãn/mô tả (QĐ 5, 7), giao diện mới | không |
+| S2 | Gộp `dmgW/dmgM→atk`, `wDmg→atkPct`; xóa `openBoost`; trần Né 50, kẹp `crit` | **không** (hồi quy 5.4) |
+| S3 | Loại `crRes`/`acc` khỏi pool + migration đồ (11.2) | ⚠ **chờ Q11** |
+| S4 | Lực chiến baseline (chạy song song, chưa thay) + Combat Lab | không (hiển thị thử) |
+| S5 | **Sau Alpha:** tách chức năng Tốc đánh / Giảm hồi chiêu / Giảm hồi Thần Giáng, gộp `bSpd` | ⚠ có |
+
+---
+
+## 12. Câu hỏi: trạng thái Q1–Q10 và quyết định còn thiếu
+
+### 12.1 Q1–Q10 (bản đầu) và trạng thái sau phản hồi
+
+| # | Câu hỏi bản đầu | Quyết định của chủ game | Trạng thái |
+|---|---|---|---|
+| Q1 | Xóa Kháng Bạo Kích? | Loại khỏi pool trang bị Lv90; migration đồ cũ an toàn (11.2) | **ĐÃ QUYẾT** (còn Q11 về dòng thay thế) |
+| Q2 | Gộp `bSpd` vào `aspd`? | **Không**, giữ hành vi; sau Alpha tách 3 chức năng độc lập | **ĐÃ QUYẾT** (thực hiện sau Alpha) |
+| Q3 | Chính Xác: ngưng rơi hay giữ? | Loại khỏi pool trang bị Lv90 | **ĐÃ QUYẾT** |
+| Q4 | Đặt trần chiến đấu mới (Xuyên phòng thủ 60, Tốc đánh 100)? | Chưa trả lời riêng; quyết định 8: mọi thay đổi ảnh hưởng sức mạnh chờ duyệt | **CHƯA ĐẶT, GIỮ NGUYÊN** (mục 6.7 h) |
+| Q5 | Đổi tên (Dương Khí...)? | Giữ tên dễ hiểu, không Việt hóa quá mức; đã liệt kê 11 tên | **ĐÃ QUYẾT** |
+| Q6 | Trấn Tà là nhóm kháng? | **Không.** Nhóm thuộc tính chuyên biệt trên trang bị, chưa triển khai | **ĐÃ QUYẾT** (còn câu hỏi thiết kế 12.2) |
+| Q7 | Tách dị năng khỏi bảng chỉ số và lực chiến? | "Chưa tự loại bỏ"; cần mô tả rõ (4.2) | **CHƯA QUYẾT** (tách UI/lực chiến) |
+| Q8 | Công thức lực chiến √(Công×Thủ)? | Chỉ là baseline thử nghiệm; kiểm bằng Combat Lab 4 vai trò | **ĐÃ QUYẾT hướng** (chờ kết quả Lab) |
+| Q9 | Hồi sinh lực: giữ "/5 giây" hay đổi "/giây"? | Sửa mô tả theo hành vi thực tế (giữ số, ghi "mỗi 5 giây") | **ĐÃ QUYẾT** |
+| Q10 | Hiện "Vận Số/May mắn" trong bảng chính? | Tên "May mắn" nằm trong danh sách giữ tên | **ĐÃ QUYẾT** (hiện; vị trí do UI) |
+
+### 12.2 Quyết định còn thiếu (mới, cần chủ game)
+
+| # | Câu hỏi | Đề xuất của tao | Ghi chú |
+|---|---|---|---|
+| Q11 | **Dòng thay thế khi migration** `critResist`/`accuracy` của đồ cũ (bảng REPL 11.2): chấp nhận dòng sống thay cho dòng chết (tăng sức mạnh nhẹ), hay phải **không tăng sức mạnh** (ví dụ chuyển thành dòng đã khóa không tác dụng, hoặc quy đổi sang chỉ số có giá trị tương đương đã định)? | Chấp nhận bảng REPL (chỉ số nền, giá trị nhỏ) | Ảnh hưởng sức mạnh: ⚠ |
+| Q12 | Công kích % (`atkPct`) và Công kích phẳng (`atk`): **giữ cộng chung** (số y hệt, an toàn) hay chuyển sang **nhân** để "phẳng" và "%" khác nhau thật? | Giữ cộng chung ở giai đoạn này | Chuyển sang nhân là đổi sức mạnh ⚠ |
+| Q13 | Ánh xạ 4 vai trò Combat Lab với phái nào (nhất là **Buff**)? | Tank=Thiên Cương, DPS cận=Trảm Yêu Ty, Dame xa=Mao Sơn, Buff=Cửu U hoặc Phá Sát (chủ game chọn) | Combat Lab cần sớm chốt |
+| Q14 | **Trấn Tà**: mỗi thuộc tính (Tru Tà, Trảm Quỷ, Trấn Hồn, Diệt Yêu, Phá Thi, Phá Tà) tác dụng lên **họ quái** nào? Cần danh mục họ quái (quỷ, hồn, yêu, thi, tà...) gắn vào từng loại quái trong `ET` | chờ chủ game | Chưa làm |
+| Q15 | Trấn Tà nằm ở **ô trang bị nào** (ô riêng? một dòng đặc biệt cố định? giới hạn số dòng)? Nguồn lấy từ đâu (rơi, rèn, bộ)? | chờ chủ game | Chưa làm |
+| Q16 | Trấn Tà tính vào **lực chiến** thế nào, và có nằm trong 26 chỉ số hay là hệ riêng? | hệ riêng, tính lực chiến sau | Chưa làm |
+| Q17 | **Dị năng** (4.2): tiếp tục chỉ có từ thẻ, hay cho lên trang bị/bí tịch? Có tính lực chiến không (hiện `lifeKill×50`)? | giữ nguồn thẻ; không tính lực chiến | Chưa tự loại bỏ |
+| Q18 | Tên hai chỉ số tốc đánh: "Tốc đánh" / "Tốc đánh thường" có đủ rõ cho người chơi (khi `aspd` còn rò sang skill) hay thêm chú thích? | thêm chú thích trong thẻ chi tiết | Chờ Alpha tách |
+| Q19 | "Pool trang bị **Lv90**": áp từ khi mở Lv90 hay áp ngay bây giờ cho mọi đồ rơi? | áp ngay (đồ mới không còn dòng chết) | Cần xác nhận thời điểm |
+| Q20 | Thang lực chiến mới: neo lực chiến Lv1 gốc ≈ 570 (như cũ) hay đổi thang? | giữ neo 570 | Tùy kết quả Lab |
+| Q21 | Backup save: giữ bao nhiêu bản, có nút xuất/nhập cho người chơi? | 2 bản tự động, không nút | |
+| Q22 | Các giá trị tham số baseline lực chiến (0,5; 0,25; 1,5; 0,15; 0,2...) do tao đặt, cần **chủ game cho phép chỉnh sau Lab** | đồng ý | |
 
 ## 13. Không làm trong phạm vi này
-- Không đổi hệ số kỹ năng (% Công Kích), công thức `pw()`, `hit()`, `hurtPlayer()`, đường cong giáp.
-- Không đổi VFX, asset, kit của 8 phái.
-- Không đổi bảng XP, tỉ lệ rơi, cường hóa, bộ trang bị.
-- Không sửa source cho tới khi mày duyệt thiết kế và trả lời Q1–Q10.
+Không sửa source; không đổi hệ số kỹ năng, `pw`, `hit`, `hurtPlayer`, đường cong giáp; không đổi VFX/asset/kit; không đổi XP, rơi đồ, cường hóa; không triển khai Trấn Tà; không tách tốc đánh/hồi chiêu (chờ Alpha); không đặt trần mới ảnh hưởng sức mạnh.
