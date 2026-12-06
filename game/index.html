@@ -4504,6 +4504,18 @@ html body #wtime.warn svg path{stroke:#F5DFB0!important}html body #wtime.warn sv
 #inv #ipStat .gleg b{display:block;color:#FFA848;font-weight:800;margin-bottom:2px}
 #inv #ipStat .gtr.gpw{border:0;margin-top:calc(var(--u)*6)}#inv #ipStat .gtr.gpw span{color:#c9b892}
 </style>
+<style id="s1stats">/* 07/12 S1 Thuộc tính: thẻ chi tiết chỉ số (chỉ hiển thị) */
+#lbm.fr3 .nvp16 .nvc{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#lbm.fr3 .nvp16 .nvc:active{border-color:#e0b25e;filter:brightness(1.15)}
+#lbm.fr3 .nvp16 .nvhint{margin:8px 2px 0;font:500 clamp(11px,calc(var(--u)*22),12.5px)/1.3 "Noto Serif",serif;color:#9d8f74;text-align:center}
+#lbm.fr3 .nvp16 .nvinf{display:flex;flex-direction:column;gap:6px}
+#lbm.fr3 .nvp16 .nvback{align-self:flex-start;min-height:30px;padding:3px 10px;border:1px solid #6b4c28;border-radius:6px;background:linear-gradient(#1b2328,#11171a);color:#e7c27a;font:700 clamp(12px,calc(var(--u)*26),14px)/1.2 "Noto Serif",serif;cursor:pointer}
+#lbm.fr3 .nvp16 .nvinf h3{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:800 clamp(15px,calc(var(--u)*34),18px)/1.2 "Noto Serif",serif;color:#ffe9b8}
+#lbm.fr3 .nvp16 .nvinf h3 b{font-variant-numeric:tabular-nums;color:#fff}
+#lbm.fr3 .nvp16 .nvr{padding:5px 8px;border:1px solid rgba(201,160,90,.4);border-radius:6px;background:linear-gradient(#1d1910,#120f09)}
+#lbm.fr3 .nvp16 .nvr span{display:block;font:700 clamp(11px,calc(var(--u)*22),12.5px)/1.2 "Noto Serif",serif;color:#e7c27a;margin-bottom:2px}
+#lbm.fr3 .nvp16 .nvr p{margin:0;font:500 clamp(12px,calc(var(--u)*24),13.5px)/1.4 "Noto Serif",serif;color:#d9cdb2}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -6520,7 +6532,7 @@ const RAR=[{n:'Thường',c:'#d4cbbd',m:1},{n:'Hiếm',c:'#6fb2ff',m:1.6},{n:'S�
 const CARDS=[
  ['hp','Khí Huyết Tu Luyện','血',12,'','Khí huyết tối đa','Chỉ số',99],
  ['armor','Thiết Bố Sam','甲',2,'','Giáp, giảm sát thương nhận vào','Chỉ số',99],
- ['dodge','Thân Pháp Né Tránh','閃',3,'%','Tỷ lệ né đòn (tối đa 60%)','Chỉ số',12],
+ ['dodge','Thân Pháp Né Tránh','閃',3,'%','Tỷ lệ né đòn (tối đa 50% kể cả 5% gốc)','Chỉ số',12],
  ['speed','Khinh Công','輕',5,'%','Tốc độ di chuyển','Chỉ số',10],
  ['regen','Căn Cốt','骨',1.5,'','Hồi khí huyết mỗi 5 giây','Chỉ số',99],
  ['dmgW','Ngoại Công','武',8,'','Sát thương vũ khí','Chỉ số',99,w=>!WEAPONS[w].magic],
@@ -9470,33 +9482,65 @@ let nvTab=1;
 function nvSrc(){const eb=equipBonus(),bb=bookBonus(),fg={};try{const w=eqWeapon&&eqWeapon();if(w&&!w.damaged){const f=forgeBaseFactor(w);for(const k in w.base){if(baseDupM(w,k))continue;fg[k]=(fg[k]||0)+w.base[k]*(f-1)}}}catch(e){}
  const gear={};for(const k in eb)gear[k]=(eb[k]||0)-(fg[k]||0);return{gear,book:bb,forge:fg,fl:(()=>{try{const w=eqWeapon();return w?forgeLevel(w):0}catch(e){return 0}})()}}
 function nvFmt(v,d){const a=Math.abs(v),t=(d&&a%1?a.toFixed(d):Math.round(a).toString()).replace('.',',');return (v<0?'−':'')+t}
+/* 07/12 S1 THUỘC TÍNH: nhãn đúng, mô tả đúng hành vi, thẻ chi tiết (Tác dụng · Công thức · Giới hạn · Nguồn). Chỉ hiển thị, KHÔNG đổi số hay công thức chiến đấu */
+let nvInfo=null,NVV={};
+const NV_INFO={
+ hp:{n:'Sinh Lực',ks:['hp'],t:'Máu tối đa. Hết máu là gục ngã.',f:'Sinh lực = 100 + cộng thêm (trang bị, bí tịch, Trúc Cơ Đan), rồi nhân nội tại của phái nếu có.',cap:'Không có trần.'},
+ mp:{n:'Nội Lực',ks:['mp'],t:'Nội lực để thi triển chiêu.',f:'Nội lực = 100 + cộng thêm. Hồi theo Hồi nội lực mỗi giây.',cap:'Không có trần.'},
+ atk:{n:'Công Kích',ks:['dmgW','dmgM'],t:'Tăng sát thương của mọi chiêu.',f:'Hệ số sát thương = 1 + Công kích/100 + Công kích %/100 (cộng chung một nhóm). Công kích 142 nghĩa là +42% sát thương.',cap:'Không có trần.'},
+ def:{n:'Phòng Thủ',ks:['armor'],t:'Giảm sát thương nhận vào.',f:'Sát thương nhận ×= 15 / (15 + Phòng thủ). Càng nhiều giáp, mỗi điểm giáp càng ít giá trị.',cap:'Không có trần.'},
+ eva:{n:'Né Tránh',ks:['dodge'],base:5,baseN:'Gốc ẩn',t:'Xác suất né đòn của quái.',f:'Né = 5 gốc + Né tránh (+3 nếu dùng Cung hoặc Trượng). Xác suất bị trúng = (100 − Né)/100, không thấp hơn 40%.',cap:'Tối đa 50%.',wpn:w=>w==='cung'||w==='truong'?3:0},
+ aspd:{n:'Tốc Đánh',ks:['aspd'],t:'Tăng tốc độ đòn thường. Đồng thời làm kỹ năng chủ động hồi chiêu nhanh hơn (hiệu lực bằng 1/3) và đòn thường của Thần Giáng nhanh hơn (hiệu lực bằng 1/2).',f:'Nhịp đòn thường = chu kỳ ÷ (1 + (Tốc đánh + Tốc đánh thường)/100), tối thiểu 0,85 giây.',cap:'Không có trần.'},
+ spd:{n:'Tốc Chạy',ks:['speed'],t:'Tốc độ di chuyển.',f:'Tốc chạy = 210 × (1 + Tốc chạy/100) điểm ảnh mỗi giây.',cap:'Không có trần.'},
+ luck:{n:'May Mắn',ks:['luck'],t:'Tăng tỉ lệ rơi đồ, nguyên liệu và rương.',f:'Mỗi điểm cộng khoảng 0,3–0,4% vào xác suất rơi (tùy nơi rơi).',cap:'Không có trần.',tr:'Chỉ tăng bằng thẻ tu luyện trong trận.'},
+ crit:{n:'Tỷ Lệ Chí Mạng',ks:['crit'],t:'Xác suất đòn đánh thành chí mạng.',f:'Xác suất = Tỷ lệ chí mạng + thưởng Liên kích, tối đa 100%.',cap:'Tối đa 100% (áp trong lúc tính sát thương).'},
+ critD:{n:'Sát Thương Chí Mạng',ks:['critD'],t:'Hệ số sát thương khi chí mạng.',f:'Khi chí mạng, sát thương ×= Sát thương chí mạng/100, tối thiểu ×1,25.',cap:'Không có trần.'},
+ apen:{n:'Xuyên Phòng Thủ',ks:['apen'],t:'Bỏ qua một phần Phòng thủ của Tinh Anh và Trùm (quái thường không bị ảnh hưởng).',f:'Giáp quái ×= 1 − Xuyên phòng thủ/100, rồi sát thương ×= 50 / (50 + giáp quái).',cap:'Tối đa 100% (áp trong lúc tính sát thương).'},
+ cdr:{n:'Giảm Hồi Chiêu',ks:['cdr'],t:'Rút hồi chiêu của kỹ năng chủ động (không áp cho đại chiêu X).',f:'Hồi chiêu = gốc × (1 − Giảm hồi chiêu/100) × (1 − 0,06 × (cấp tu luyện − 1)).',cap:'Tối đa 40%.'},
+ lsteal:{n:'Hút Sinh Lực',ks:['lsteal'],t:'Hồi máu theo sát thương mình gây ra bằng đòn của người chơi.',f:'Hồi = sát thương gây ra × Hút sinh lực/100.',cap:'Không có trần.'},
+ bSpd:{n:'Tốc Đánh Thường',ks:['bSpd'],t:'Chỉ tăng tốc độ đòn thường. Không ảnh hưởng hồi chiêu kỹ năng hay Thần Giáng.',f:'Cộng chung với Tốc đánh khi tính nhịp đòn thường: chu kỳ ÷ (1 + (Tốc đánh + Tốc đánh thường)/100).',cap:'Không có trần.'},
+ cc:{n:'Kháng Khống Chế',ks:['ccRes'],t:'Rút ngắn thời gian Choáng và Chậm lên người chơi.',f:'Thời gian bị khống chế ×= 1 − Kháng khống chế/100.',cap:'Tối đa 65%.',wpn:w=>w==='quyen'||w==='dao'?10:0},
+ cp:{n:'Kháng Tà Độc',ks:['cpRes'],t:'Giảm thời gian và sát thương của trạng thái Độc lên người chơi.',f:'Thời gian và sát thương Độc ×= 1 − Kháng tà độc/100.',cap:'Tối đa 65%.'}
+};
+function nvInfoHTML(id){const I=NV_INFO[id],V=NVV[id];if(!I||!V)return'';const w=profWeapon(),S0=nvSrc(),su=o=>I.ks.reduce((a,k)=>a+(o[k]||0),0),u=V.u||'';
+ const f=x=>(x>0?'+':'')+nvFmt(x,1)+u,rows=[];
+ const base=I.ks.reduce((a,k)=>a+(BASE[k]||0),0)+(I.base||0);if(base)rows.push('Gốc '+f(base).replace(/^\+/,''));
+ const wb=I.wpn?I.wpn(w):0;if(wb)rows.push('Vũ khí đang dùng '+f(wb));
+ const g=su(S0.gear),fg=su(S0.forge),bk=su(S0.book),tc=I.ks[0]==='hp'?(save.trucco||0)*TRUCCO.hp:0;
+ if(g)rows.push('Trang bị '+f(g));if(fg)rows.push('Luyện khí '+f(fg));if(bk)rows.push('Bí tịch '+f(bk));if(tc)rows.push('Trúc Cơ Đan '+f(tc));
+ return `<div class="nvinf"><button class="nvback" data-nvback type="button">← Quay lại</button><h3>${I.n}<b>${V.v}${u}</b></h3>
+ <div class="nvr"><span>Tác dụng</span><p>${I.t}</p></div><div class="nvr"><span>Công thức</span><p>${I.f}</p></div><div class="nvr"><span>Giới hạn</span><p>${I.cap}</p></div>
+ <div class="nvr"><span>Nguồn (hồ sơ)</span><p>${rows.length?rows.join(' · '):'Chưa có nguồn cộng thêm'}</p></div>
+ <div class="nvr"><span>Lượt này</span><p>${I.tr||'Thẻ tu luyện trong trận cộng thêm tạm thời, chỉ hiện khi vào trận; không tính vào hồ sơ.'}</p></div></div>`}
 function nvStatsHTML(){const w=profWeapon(),full=lobbyStats(),b0={...BASE};b0.hp+=(save.trucco||0)*TRUCCO.hp;
- const C=getComputedCharacterStats(full,w),B=getComputedCharacterStats(b0,w),dl=k=>C[k]-B[k];
- const agile=w==='cung'||w==='truong',vang=w==='quyen'||w==='dao';
- const card=(t,v,bk,u,dsc,dec)=>{const dv=dl(bk);return `<div class="nvc"><small>${t}</small><b>${v}${u||''}</b>${Math.abs(dv)>0.001?`<em>(${dv>0?'+':''}${nvFmt(dv,dec)}${u||''})</em>`:''}<p>${dsc}</p></div>`};
+ const C=getComputedCharacterStats(full,w),B=getComputedCharacterStats(b0,w),dl=k=>(C[k]-B[k])||0;
+ const agile=w==='cung'||w==='truong',vang=w==='quyen'||w==='dao';NVV={};
+ const card=(id,t,v,bk,u,dsc,dec)=>{NVV[id]={v,u:u||''};const dv=bk?dl(bk):0;return `<div class="nvc" data-st="${id}" role="button" tabindex="0"><small>${t}</small><b>${v}${u||''}</b>${Math.abs(dv)>0.001?`<em>(${dv>0?'+':''}${nvFmt(dv,dec)}${u||''})</em>`:''}<p>${dsc}</p></div>`};
+ const pct=full.wDmg?` Công kích % +${nvFmt(full.wDmg,1)}%.`:'';
+ const g1=[
+  card('hp','Sinh Lực',nvFmt(C.maxHp),'maxHp','',`Hồi ${nvFmt(C.hpRegen,1)} mỗi 5 giây`),
+  card('mp','Nội Lực',nvFmt(C.maxMp),'maxMp','',`Hồi ${nvFmt(C.mpRegen,1)} mỗi giây`),
+  card('atk','Công Kích',nvFmt(C.atk),'atk','','Mỗi điểm trên 100: +1% sát thương.'+pct),
+  card('def','Phòng Thủ',nvFmt(C.def,1),'def','',`Giảm ${nvFmt(C.defPct,1)}% sát thương nhận.`,1),
+  card('eva','Né Tránh',nvFmt(C.evasion,1),'evasion','%',`Gốc 5%${agile?' +3% phái':''}, tối đa 50%.`,1),
+  card('aspd','Tốc Đánh',nvFmt(C.aspdPct),'aspdPct','%','Nhịp đòn thường; còn ảnh hưởng hồi chiêu kỹ năng (xem chi tiết).'),
+  card('spd','Tốc Chạy',nvFmt(C.mspeedPct),'mspeedPct','%','Tốc độ di chuyển.'),
+  card('luck','May Mắn',nvFmt(full.luck||0),null,'','Tăng rơi đồ; chỉ tăng bằng thẻ trong trận.')].join('');
+ const g2=[
+  card('crit','Tỷ Lệ Chí Mạng',nvFmt(C.critRate,1),'critRate','%','Gốc 5%, tối đa 100%.',1),
+  card('critD','Sát Thương Chí Mạng',nvFmt(C.critDmg),'critDmg','%','Gốc 150%, tối thiểu ×1,25.'),
+  card('apen','Xuyên Phòng Thủ',nvFmt(C.armorPen,1),'armorPen','%','Bỏ qua Phòng thủ Tinh Anh, Trùm.',1),
+  card('cdr','Giảm Hồi Chiêu',nvFmt(C.cdr,1),'cdr','%','Tối đa 40%, trừ chiêu X.',1),
+  card('lsteal','Hút Sinh Lực',nvFmt(C.lifesteal,1),'lifesteal','%','Hồi máu theo sát thương gây ra.',1),
+  card('bSpd','Tốc Đánh Thường',nvFmt(C.bSpd),'bSpd','%','Chỉ tăng nhịp đòn thường.'),
+  card('cc','Kháng Khống Chế',nvFmt(C.ccResist,1),'ccResist','%',`Rút ngắn Choáng, Chậm. Tối đa 65%${vang?' (+10% phái)':''}.`,1),
+  card('cp','Kháng Tà Độc',nvFmt(C.cursePoisonResist,1),'cursePoisonResist','%','Giảm thời gian và sát thương Độc. Tối đa 65%.',1)].join('');
+ if(nvInfo&&NV_INFO[nvInfo])return nvInfoHTML(nvInfo);
  if(nvTab===1){
-  const g=[
-   card('Sinh Lực',nvFmt(C.maxHp),'maxHp','',`Hồi ${nvFmt(C.hpRegen,1)} HP/giây`),
-   card('Nội Lực',nvFmt(C.maxMp),'maxMp','',`Hồi ${nvFmt(C.mpRegen,1)} MP/giây`),
-   card('Công Kích',nvFmt(C.atk),'atk','','Mỗi điểm trên 100: +1% sát thương.'),
-   card('Phòng Thủ',nvFmt(C.def,1),'def','',`Giảm ${nvFmt(C.defPct,1)}% sát thương nhận.`,1),
-   card('Chính Xác',nvFmt(C.accuracy),'accuracy','%','Khắc chế Né Tránh của quái.'),
-   card('Né Tránh',nvFmt(C.evasion,1),'evasion','%',`Gốc 5%${agile?' +3% phái':''}, tối đa 50%.`,1),
-   card('Tốc Đánh',nvFmt(C.aspdPct),'aspdPct','%',C.bSpd?`Đòn thường +${nvFmt(C.bSpd)}%.`:'Tốc độ ra đòn.'),
-   card('Tốc Chạy',nvFmt(C.mspeedPct),'mspeedPct','%','Tốc độ di chuyển.')].join('');
   const S0=nvSrc(),line=o=>{const ks=Object.keys(o).filter(k=>Math.abs(o[k])>0.01);const m={};for(const k of ks){const kk=k==='dmgM'?'dmgW':k;m[kk]=(m[kk]||0)+o[k]}return Object.keys(m).map(k=>`${sn(k)[0]} ${m[k]>0?'+':''}${nvFmt(m[k],1)}${sn(k)[1]||''}`).join(' · ')||'Chưa có'};
   const src=`<div class="nvsrc"><b class="nvsh">CHỈ GHI NGUỒN CỘNG ĐANG MẶC</b><div><span>Trang Bị</span><p>${line(S0.gear)}</p></div><div><span>Bí Tịch</span><p>${line(S0.book)}</p></div><div><span>Luyện Khí</span><p>${S0.fl?`Vũ khí +${S0.fl}: `+line(S0.forge):'Vũ khí +0 (chưa luyện)'}</p></div></div>`;
-  return `<div class="nvgrid">${g}</div>${src}`}
- const g=[
-  card('Tỉ Lệ Bạo Kích',nvFmt(C.critRate,1),'critRate','%','Gốc 5%.',1),
-  card('Sát Thương Bạo Kích',nvFmt(C.critDmg),'critDmg','%','Gốc 150%, tối thiểu 125%.'),
-  card('Xuyên Phòng Thủ',nvFmt(C.armorPen,1),'armorPen','%','Bỏ qua Phòng Thủ Tinh Anh, Trùm.',1),
-  card('Giảm Hồi Chiêu',nvFmt(C.cdr,1),'cdr','%','Tối đa 40%, trừ chiêu X.',1),
-  card('Hút Huyết',nvFmt(C.lifesteal,1),'lifesteal','%','Hồi Máu theo sát thương gây ra.',1),
-  card('Kháng Bạo Kích',nvFmt(C.critResist,1),'critResist','%','Giảm bạo kích của Tinh Anh, Trùm.',1),
-  card('Kháng Khống Chế',nvFmt(C.ccResist,1),'ccResist','%',`Rút ngắn Choáng, Trói, Chậm. Tối đa 65%${vang?' (+10% phái)':''}.`,1),
-  card('Kháng Tà Độc',nvFmt(C.cursePoisonResist,1),'cursePoisonResist','%','Giảm Độc, Nguyền, Chảy Máu, Thiêu Đốt. Tối đa 65%.',1)].join('');
- return `<div class="nvgrid">${g}</div>`}
+  return `<div class="nvgrid">${g1}</div>${src}<p class="nvhint">Chạm một chỉ số để xem tác dụng, công thức và nguồn.</p>`}
+ return `<div class="nvgrid">${g2}</div><p class="nvhint">Chạm một chỉ số để xem tác dụng, công thức và nguồn.</p>`}
 function nvTabsHTML(){return `<div class="nvtabs"><button type="button" class="nvtb${nvTab===1?' on':''}" data-nvt="1"><span class="lg">1. Chỉ Số Cơ Bản (8)</span><span class="sm">1. Cơ Bản (8)</span></button><button type="button" class="nvtb${nvTab===2?' on':''}" data-nvt="2"><span class="lg">2. Chiến Đấu & Kháng (8)</span><span class="sm">2. Đấu & Kháng (8)</span></button></div>`}
 const STAT_GRP=[['Nội lực & Hồi phục',['mp','mpR','regen','lifeKill']],['Tốc độ & Phạm vi',['aspd','area','speed','dodge','dashCdr','pickup']],['Vận khí & Thần Giáng',['luck','godDmg','xp']]];
 function nvDetailHTML(){const s=lobbyStats(),eb=equipBonus(),bb=bookBonus(),tc=(save.trucco||0)*TRUCCO.hp,out=[];
@@ -9761,7 +9805,7 @@ function renderKN(){$('#lbmT').textContent='Kỹ Năng · Bí Tịch';
  </section>`;
  popNav('fNav','inv',false,'nhanvat')}
 $('#lbmB').addEventListener('click',e=>{
- const nt=e.target.closest('[data-nvt]');if(nt){nvTab=+nt.dataset.nvt;for(const x of document.querySelectorAll('.nvtb'))x.classList.toggle('on',x===nt);const bd=$('#nvBody');if(bd){bd.innerHTML=nvStatsHTML();bd.scrollTop=0}return}
+ const ni=e.target.closest('#nvBody [data-st]');if(ni){nvInfo=ni.dataset.st;const bd0=$('#nvBody');if(bd0){bd0.innerHTML=nvStatsHTML();bd0.scrollTop=0}return}const nbk=e.target.closest('[data-nvback]');if(nbk){nvInfo=null;const bd1=$('#nvBody');if(bd1){bd1.innerHTML=nvStatsHTML();bd1.scrollTop=0}return}const nt=e.target.closest('[data-nvt]');if(nt){nvInfo=null;nvTab=+nt.dataset.nvt;for(const x of document.querySelectorAll('.nvtb'))x.classList.toggle('on',x===nt);const bd=$('#nvBody');if(bd){bd.innerHTML=nvStatsHTML();bd.scrollTop=0}return}
  const a=e.target.closest('[data-nv]');if(a){if(a.dataset.nv==='ngoaihinh'){openWardrobe();return}knTab='kit';knMsg='';openLbm(a.dataset.nv,'nhanvat');return}
  const b=e.target.closest('[data-skev]');if(b){openLbm(b.dataset.skev,'sukien');return}
  if(lbmK!=='kynang')return;
@@ -11304,7 +11348,7 @@ function gearSetOf(lv){let a=0;GSETS.forEach((g,i)=>{if(lv>=g[2])a=i});const r=M
 const GATL={};function gearAtlas(col){let a=GATL[col];if(!a){a=GATL[col]=new Image();a.onload=()=>{try{paintIcons(document)}catch(e){}};a.src='assets/gear/'+col+'.png'}return a}
 const AFF={hp:10,armor:2,dodge:1.2,speed:3,regen:.3,dmgW:4,dmgM:4,area:4,aspd:3,crit:1.5,critD:8,mpR:.8,luck:3,cdr:2,pickup:8,lifeKill:.3,godDmg:4};
 const SPEC=['Khí linh hộ chủ','Nhận chủ','Biến hóa kích thước','Pháp tắc thiên địa','Uy áp Cổ thần','Nguyên khí khai thiên'];
-const STATN={hp:['Khí huyết',''],armor:['Hộ giáp',''],dodge:['Né tránh','%'],speed:['Thân pháp','%'],regen:['Hồi huyết/giây',''],dmgW:['Công kích',''],dmgM:['Công kích',''],area:['Phạm vi chiêu','%'],aspd:['Tốc độ ra chiêu','%'],crit:['Bạo kích','%'],critD:['Bạo thương','%'],mp:['Nội lực',''],mpR:['Hồi nội lực/giây',''],luck:['Cơ duyên',''],cdr:['Giảm hồi chiêu','%'],pickup:['Tầm hút vật phẩm','%'],lifeKill:['Hồi huyết khi hạ',''],dashCdr:['Giảm hồi Dash','%'],bSpd:['Tốc độ đòn thường','%'],godDmg:['Uy lực thần giáng','%'],xp:['Tu vi nhận','%'],acc:['Chính xác','%'],apen:['Xuyên phòng thủ','%'],lsteal:['Hút huyết','%'],crRes:['Kháng bạo kích','%'],ccRes:['Kháng khống chế','%'],cpRes:['Kháng tà độc','%']};
+const STATN={hp:['Sinh lực',''],armor:['Phòng thủ',''],dodge:['Né tránh','%'],speed:['Tốc chạy','%'],regen:['Hồi sinh lực (mỗi 5 giây)',''],dmgW:['Công kích',''],dmgM:['Công kích',''],wDmg:['Công kích %','%'],area:['Phạm vi chiêu','%'],aspd:['Tốc đánh','%'],crit:['Tỷ lệ chí mạng','%'],critD:['Sát thương chí mạng','%'],mp:['Nội lực',''],mpR:['Hồi nội lực/giây',''],luck:['May mắn',''],cdr:['Giảm hồi chiêu','%'],pickup:['Tầm hút vật phẩm','%'],lifeKill:['Hút sinh khi hạ quái',''],dashCdr:['Giảm hồi Lướt','%'],bSpd:['Tốc đánh thường','%'],godDmg:['Uy lực Thần Giáng','%'],xp:['Kinh nghiệm','%'],acc:['Chính xác','%'],apen:['Xuyên phòng thủ','%'],lsteal:['Hút sinh lực','%'],crRes:['Kháng bạo kích','%'],ccRes:['Kháng khống chế','%'],cpRes:['Kháng tà độc','%']};
 const sn=k=>STATN[k]||[k,''];
 const fmtv=(k,v)=>{const u=sn(k)[1],a=Math.abs(v);return (v<0?'\u2212':'+')+(a<10&&a%1?a.toFixed(1):Math.round(a))+(u||'')};
 function rollTier(st,boss){const w=[60,28,9,2.5,.4,.08,.02].map((b,i)=>b*Math.pow(1+0.55*(st-1),i));if(boss&&st>=2)w[0]=0;let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<7;i++){if((r-=w[i])<=0)return Math.min(i,4)}return 0}
@@ -11326,7 +11370,7 @@ const rarOf=t=>GRAR[Math.max(0,Math.min(4,t|0))];
 const GK2S={atk:'dmgW',maxHp:'hp',def:'armor',hpRegen:'regen',maxMp:'mp',mpRegen:'mpR',mspeedPct:'speed',evasion:'dodge',aspdPct:'aspd',critRate:'crit',critDmg:'critD',armorPen:'apen',accuracy:'acc',lifesteal:'lsteal',critResist:'crRes',ccResist:'ccRes',cursePoisonResist:'cpRes',cdr:'cdr'};
 const GS2K={dmgW:'atk',dmgM:'atk',ngoaiCong:'atk',noiCong:'atk',hp:'maxHp',armor:'def',regen:'hpRegen',mp:'maxMp',mpR:'mpRegen',speed:'mspeedPct',dodge:'evasion',aspd:'aspdPct',bSpd:'aspdPct',crit:'critRate',critD:'critDmg',apen:'armorPen',acc:'accuracy',lsteal:'lifesteal',crRes:'critResist',ccRes:'ccResist',cpRes:'cursePoisonResist',cdr:'cdr',khangKhong:'ccResist',khangDoc:'cursePoisonResist',khangTa:'cursePoisonResist'};
 /* GSTAT[k]=[nhãn, đơn vị, phẳng(1)/phần trăm(0), số lẻ] */
-const GSTAT={atk:['Công Kích','',1,0],maxHp:['Sinh Lực','',1,0],def:['Phòng Thủ','',1,0],hpRegen:['Hồi Sinh Lực/giây','',1,1],maxMp:['Nội Lực','',1,0],mpRegen:['Hồi Nội Lực/giây','',1,1],mspeedPct:['Tốc Chạy','%',0,1],evasion:['Né Tránh','%',0,1],aspdPct:['Tốc Đánh','%',0,1],critRate:['Tỉ Lệ Bạo Kích','%',0,1],critDmg:['Sát Thương Bạo','%',0,1],armorPen:['Xuyên Phòng Thủ','%',0,1],accuracy:['Chính Xác','%',0,1],lifesteal:['Hút Huyết','%',0,1],critResist:['Kháng Bạo Kích','%',0,1],ccResist:['Kháng Khống Chế','%',0,1],cursePoisonResist:['Kháng Tà Độc','%',0,1],cdr:['Giảm Hồi Chiêu','%',0,1]};
+const GSTAT={atk:['Công kích','',1,0],maxHp:['Sinh lực','',1,0],def:['Phòng thủ','',1,0],hpRegen:['Hồi sinh lực (mỗi 5 giây)','',1,1],maxMp:['Nội lực','',1,0],mpRegen:['Hồi nội lực/giây','',1,1],mspeedPct:['Tốc chạy','%',0,1],evasion:['Né tránh','%',0,1],aspdPct:['Tốc đánh','%',0,1],critRate:['Tỷ lệ chí mạng','%',0,1],critDmg:['Sát thương chí mạng','%',0,1],armorPen:['Xuyên phòng thủ','%',0,1],accuracy:['Chính Xác','%',0,1],lifesteal:['Hút sinh lực','%',0,1],critResist:['Kháng Bạo Kích','%',0,1],ccResist:['Kháng khống chế','%',0,1],cursePoisonResist:['Kháng tà độc','%',0,1],cdr:['Giảm hồi chiêu','%',0,1]};
 /* dòng chính theo ô (trần ở Cấp 1, Phàm Phẩm); Nhẫn và Ngọc Bội 50/50 hai kiểu */
 const GMAIN={vk:[[['atk',8]]],ao:[[['maxHp',30],['def',3]]],hai:[[['mspeedPct',5]]],nhan:[[['atk',5]],[['critRate',3]]],phu:[[['cdr',2.5],['mpRegen',0.6]]],non:[[['maxHp',18],['def',2]]],tay:[[['maxHp',22],['hpRegen',0.4]]],boi:[[['maxMp',20],['mpRegen',1]],[['maxHp',24]]]};/* nhan: Nhẫn, boi: Ngọc bội */
 /* bể dòng phụ theo ô; maxMp ở Ngọc Bội kèm mpRegen */
