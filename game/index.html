@@ -8186,7 +8186,7 @@ function addItems(items,saveNow=true){try{tbcNote(items)}catch(e){}
 const inv=invList(),pend=save.pend||(save.pend=[]);let over=0;for(const it of items){if(inv.length<INV_MAX)inv.push(it);else{pend.push(it);over++}}if(saveNow)persist();if(over){try{notice('Kho đồ đầy',over+' món mới đang chờ xử lý trong Kho Đồ')}catch(e){}}return over}
 function renderPend(){const box=$('#pendBox');if(!box)return;const pend=save.pend||[];if(!pend.length){box.innerHTML='';return}const full=invList().length>=INV_MAX;
  box.innerHTML=`<div class="pend"><h3>Đồ mới chờ xử lý (${pend.length})</h3><p class="dim sm">Kho đồ ${invList().length}/${INV_MAX}${full?' đã đầy. Phân giải bớt đồ cũ hoặc phân giải món mới.':''}</p>${pend.map((it,i)=>`<div class="pr">${itemEl(it,0)}<div><b class="tname t${it.tier}">${it.name}</b><small>${ilv(it)}${TIERS[it.tier].n} · ${SLOTS[it.slot].n}</small></div><button class="btn" data-pin="${i}" ${full?'disabled':''}>Cất vào kho</button><button class="btn" data-pds="${i}">Phân giải +${TIERS[it.tier].v}</button></div>`).join('')}</div>`;box.querySelectorAll('.pr .item').forEach((d,i)=>{const cn=d.querySelector('canvas');if(cn&&pend[i])drawItemIcon(cn,pend[i])})}
-const SORT_SLOT=['vk','ao','hai','nhan','boi'];
+const SORT_SLOT=['vk','ao','hai','tay','phu','boi','non'];
 function sortInv(){const L=invList(),E=eqMap(),w=it=>Object.values(E).includes(it.id)?0:1;L.sort((a,b)=>w(a)-w(b)||SORT_SLOT.indexOf(a.slot)-SORT_SLOT.indexOf(b.slot)||b.tier-a.tier||(b.lv||0)-(a.lv||0)||String(a.name).localeCompare(b.name,'vi'));persist()}
 $('#inv').addEventListener('click',e=>{if(e.target.closest('#ipFuse')){lvkMode='fuse';$('#inv').hidden=true;if($('#lobby').hidden)showLobby();openLbm('luyenvk','inv');return}if(e.target.closest('#ipSort')){sortInv();invPg=0;renderInv();return}if(e.target.closest('#ipDis')){invSel=(invSel==='__dis'?(eqMap().vk||invList()[0]?.id||null):'__dis');renderInv();return}const a=e.target.closest('[data-pin]'),d=e.target.closest('[data-pds]');const pend=save.pend||[];
  if(a&&!a.disabled){const i=+a.dataset.pin;if(pend[i]&&invList().length<INV_MAX){invList().push(pend[i]);pend.splice(i,1);persist();renderInv()}}
@@ -9988,17 +9988,17 @@ const tierOfLv=lv=>{let t=0;for(let i=0;i<TIER_LV.length;i++)if(lv>=TIER_LV[i])t
 const heroLv=()=>(prof()&&prof().lv)||1;
 const SLOTS={vk:{n:'Vũ Khí',base:[['dmgW',6],['dmgM',6]],names:['Thanh Phong Kiếm','Hàn Thiết Kiếm','Long Tuyền Kiếm','Tử Điện Kiếm','Trảm Yêu Kiếm','Thái A Kiếm']},
  ao:{n:'Áo',base:[['hp',16],['armor',2]],names:['Bố Y','Thanh Sam','Huyền Giáp','Vân Cẩm Bào','Kim Lũ Y','Bát Quái Bào']},
- phu:{n:'Hộ phù (cũ)',legacy:1,base:[['cdr',3],['mpR',1]],names:['Bình An Phù','Trấn Tà Phù','Ngũ Lôi Phù','Thái Thượng Phù','Hộ Tâm Phù']},
+ phu:{n:'Hộ phù',base:[['cdr',3],['mpR',1]],names:['Bình An Phù','Trấn Tà Phù','Ngũ Lôi Phù','Thái Thượng Phù','Hộ Tâm Phù']},
  hai:{n:'Giày',base:[['speed',4],['dodge',1.5]],names:['Thảo Hài','Truy Phong Hài','Đạp Vân Hài','Lưu Tinh Ngoa','Thần Hành Hài']},
- nhan:{n:'Nhẫn',base:[['dmgW',5]],names:[]},
- boi:{n:'Ngọc Bội',base:[['critD',12],['mpR',0.8]],names:['Thanh Ngọc Bội','Hàn Thiết Nhẫn','Huyết Ngọc','Long Văn Bội','Hàm Quang Ngọc','Thái Cực Bội']},
- non:{n:'Nón (cũ)',legacy:1,base:[['hp',6],['armor',1.5]],names:[]},
- tay:{n:'Đai lưng (cũ)',legacy:1,base:[['hp',8],['armor',1]],names:['Hộ Tâm Đai','Huyền Thiết Đai','Truy Phong Thủ Sáo','Liệt Phong Thủ Sáo']}};
+ nhan:{n:'Nhẫn',legacy:1,base:[['dmgW',5]],names:[]},
+ boi:{n:'Nhẫn / Ngọc bội',base:[['critD',12],['mpR',0.8]],names:['Thanh Ngọc Bội','Hàn Thiết Nhẫn','Huyết Ngọc','Long Văn Bội','Hàm Quang Ngọc','Thái Cực Bội']},
+ non:{n:'Nón',base:[['hp',6],['armor',1.5]],names:[]},
+ tay:{n:'Đai lưng',base:[['hp',8],['armor',1]],names:['Hộ Tâm Đai','Huyền Thiết Đai','Truy Phong Thủ Sáo','Liệt Phong Thủ Sáo']}};
 /* 25/11 BỘ TRANG BỊ ÂM GIỚI (zip chủ game): 7 bộ theo cấp x 7 món; màu phẩm = 5 atlas `assets/gear/<màu>.png` (cột = ô, hàng = bộ). Phẩm 5 và 6 (Hồng, Hắc) tạm dùng màu Tử. Bộ từ Hắc Vũ (Lv90) trở đi chưa rơi vì LV_OPEN=70. Số liệu TẠM. */
 const GSETS=[['hanh-gia','Hành Giả',1],['huyet-sa','Huyết Sa',30],['han-thiet','Hàn Thiết',60],['hac-vu','Hắc Vũ',90],['vong-xuyen','Vong Xuyên',120],['bach-cot','Bạch Cốt',150],['diem-la','Diêm La',180]];
-const GSLOT=[['y-phuc','ao','Bào'],['hai','hai','Ngoa'],['dai-lung','tay','Yêu Đai'],['ho-phu','phu','Hộ Phù'],['nhan','nhan','Giới'],['ngoc-boi','boi','Ngọc Bội'],['non','non','Quan']];
+const GSLOT=[['y-phuc','ao','Bào'],['hai','hai','Ngoa'],['dai-lung','tay','Yêu Đai'],['ho-phu','phu','Hộ Phù'],['nhan','boi','Giới'],['ngoc-boi','boi','Ngọc Bội'],['non','non','Quan']];
 const GCOL=['bach','luc','lam','tu','hoang','hoang','hoang'],GNAME={};/* GNAME[tên món] = [chỉ số bộ, chỉ số ô] */
-['ao','hai','phu','boi','tay','nhan','non'].forEach(k=>{SLOTS[k].names=[]});/* tên cũ (Bố Y, Thảo Hài...) không còn rơi; đồ cũ trong túi vẫn dùng được */
+['ao','hai','phu','boi','tay','non'].forEach(k=>{SLOTS[k].names=[]});/* tên cũ (Bố Y, Thảo Hài...) không còn rơi; đồ cũ trong túi vẫn dùng được */
 GSETS.forEach((g,si)=>GSLOT.forEach((sl,ci)=>{let nm=g[1]+' '+sl[2];if(sl[0]==='y-phuc'&&g[0]==='huyet-sa')nm='Huyền Giáp';if(sl[0]==='y-phuc'&&g[0]==='han-thiet')nm='Bát Quái Bào';GNAME[nm]=[si,ci];SLOTS[sl[1]].names.push(nm)}));
 function gearSetOf(lv){let a=0;GSETS.forEach((g,i)=>{if(lv>=g[2])a=i});const r=Math.random();return r<0.5?a:r<0.8?Math.max(0,a-1):Math.max(0,a-2)}
 const GATL={};function gearAtlas(col){let a=GATL[col];if(!a){a=GATL[col]=new Image();a.onload=()=>{try{paintIcons(document)}catch(e){}};a.src='assets/gear/'+col+'.png'}return a}
@@ -10014,13 +10014,13 @@ function makeItem(st,tier,lv,o){tier=Math.max(0,Math.min(tier,tierOfLv(heroLv())
  let name=(o&&o.name);if(!name&&GSLOT.some(g=>g[1]===sk)){const si=gearSetOf(heroLv()),cis=GSLOT.map((g,i)=>g[1]===sk?i:-1).filter(i=>i>=0),ci=pick(cis);for(const nm in GNAME)if(GNAME[nm][0]===si&&GNAME[nm][1]===ci)name=nm}
  if(!name)name=nameForTier(S0.names.filter(n=>!GNAME[n]).length?S0.names.filter(n=>!GNAME[n]):S0.names,tier);
  const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),slot:sk,tier,st,name,lv};
- return gearApply(it,gearRoll(sk,tier,lv,Math.random))}
+ return gearApply(it,gearRoll(sk,tier,lv,Math.random,sk==='boi'?{main:(/ Giới$/.test(name)?0:2)+(Math.random()<.5?1:0)}:null))}
 /* đổi phẩm/cấp của món đã có (nút TEST, hợp nhất): tung lại toàn bộ chỉ số */
 function gearReroll(it,tier,lv){it.tier=Math.max(0,Math.min(4,tier|0));if(lv)it.lv=lv;return gearApply(it,gearRoll(it.slot,it.tier,it.lv||1,Math.random))}
 /* ===== 05/12 TRANG BỊ 16 CHỈ SỐ (chủ game): 5 ô cốt lõi Vũ Khí · Áo · Giày · Nhẫn · Ngọc Bội. Mỗi món: mainStats (dòng chính cố định theo ô) + subStats (dòng phụ lấy KHÔNG LẶP từ bể riêng của ô, bỏ khóa trùng dòng chính) + specialEffect (chỉ Thiên Phẩm).
    Khóa chuẩn (canonical) đổi sang khóa chỉ số trong trận qua GK2S. Mỗi giá trị = trần × hệ số phẩm × hệ số cấp × [0,80..1,00]. Số TẠM, chưa cân bằng.
    Ô cũ phu/non/tay (Hộ phù, Nón, Đai) tự chuyển: phu→boi, non→ao, tay→ao (ô đích đã có đồ thì món cũ về túi). */
-const GEAR_SLOTS=['vk','ao','hai','nhan','boi'],LEGACY_SLOT={phu:'boi',non:'ao',tay:'ao'};
+const GEAR_SLOTS=['vk','ao','hai','phu','boi','non','tay'],LEGACY_SLOT={nhan:'boi'};/* 06/12 chủ game: khôi phục 7 ô (Vũ khí, Y phục, Hộ phù, Hài, Nhẫn/Ngọc bội, Nón, Đai lưng), giữ hệ 16 chỉ số */
 const GRAR=[{k:'common',n:'Phàm Phẩm',c:'#D0D0D0',sub:0,m:1.00},{k:'uncommon',n:'Linh Phẩm',c:'#62E28A',sub:1,m:1.12},{k:'rare',n:'Huyền Phẩm',c:'#60BCFC',sub:2,m:1.25},{k:'epic',n:'Địa Phẩm',c:'#C684FF',sub:3,m:1.42},{k:'legendary',n:'Thiên Phẩm',c:'#FFA848',sub:4,m:1.65}];
 const rarOf=t=>GRAR[Math.max(0,Math.min(4,t|0))];
 const GK2S={atk:'dmgW',maxHp:'hp',def:'armor',hpRegen:'regen',maxMp:'mp',mpRegen:'mpR',mspeedPct:'speed',evasion:'dodge',aspdPct:'aspd',critRate:'crit',critDmg:'critD',armorPen:'apen',accuracy:'acc',lifesteal:'lsteal',critResist:'crRes',ccResist:'ccRes',cursePoisonResist:'cpRes',cdr:'cdr'};
@@ -10028,9 +10028,9 @@ const GS2K={dmgW:'atk',dmgM:'atk',ngoaiCong:'atk',noiCong:'atk',hp:'maxHp',armor
 /* GSTAT[k]=[nhãn, đơn vị, phẳng(1)/phần trăm(0), số lẻ] */
 const GSTAT={atk:['Công Kích','',1,0],maxHp:['Sinh Lực','',1,0],def:['Phòng Thủ','',1,0],hpRegen:['Hồi Sinh Lực/giây','',1,1],maxMp:['Nội Lực','',1,0],mpRegen:['Hồi Nội Lực/giây','',1,1],mspeedPct:['Tốc Chạy','%',0,1],evasion:['Né Tránh','%',0,1],aspdPct:['Tốc Đánh','%',0,1],critRate:['Tỉ Lệ Bạo Kích','%',0,1],critDmg:['Sát Thương Bạo','%',0,1],armorPen:['Xuyên Phòng Thủ','%',0,1],accuracy:['Chính Xác','%',0,1],lifesteal:['Hút Huyết','%',0,1],critResist:['Kháng Bạo Kích','%',0,1],ccResist:['Kháng Khống Chế','%',0,1],cursePoisonResist:['Kháng Tà Độc','%',0,1],cdr:['Giảm Hồi Chiêu','%',0,1]};
 /* dòng chính theo ô (trần ở Cấp 1, Phàm Phẩm); Nhẫn và Ngọc Bội 50/50 hai kiểu */
-const GMAIN={vk:[[['atk',8]]],ao:[[['maxHp',30],['def',3]]],hai:[[['mspeedPct',5]]],nhan:[[['atk',5]],[['critRate',3]]],boi:[[['maxMp',20],['mpRegen',1]],[['maxHp',24]]]};
+const GMAIN={vk:[[['atk',8]]],ao:[[['maxHp',30],['def',3]]],hai:[[['mspeedPct',5]]],nhan:[[['atk',5]],[['critRate',3]]],phu:[[['cdr',2.5],['mpRegen',0.6]]],non:[[['maxHp',18],['def',2]]],tay:[[['maxHp',22],['hpRegen',0.4]]],boi:[[['atk',5]],[['critRate',3]],[['maxMp',20],['mpRegen',1]],[['maxHp',24]]]};/* boi: 0-1 = Nhẫn, 2-3 = Ngọc bội */
 /* bể dòng phụ theo ô; maxMp ở Ngọc Bội kèm mpRegen */
-const GSUB={vk:['critRate','critDmg','armorPen','aspdPct','accuracy','lifesteal'],ao:['hpRegen','def','critResist','ccResist','cursePoisonResist'],hai:['evasion','aspdPct','ccResist','cdr','maxHp','def'],nhan:['critRate','critDmg','armorPen','accuracy','lifesteal','aspdPct'],boi:['cdr','maxMp','cursePoisonResist','ccResist','critResist','lifesteal']};
+const GSUB={vk:['critRate','critDmg','armorPen','aspdPct','accuracy','lifesteal'],ao:['hpRegen','def','critResist','ccResist','cursePoisonResist'],hai:['evasion','aspdPct','ccResist','cdr','maxHp','def'],nhan:['critRate','critDmg','armorPen','accuracy','lifesteal','aspdPct'],boi:['cdr','maxMp','cursePoisonResist','ccResist','critResist','lifesteal'],phu:['cdr','mpRegen','maxMp','critResist','ccResist','cursePoisonResist','maxHp'],non:['def','maxHp','critResist','ccResist','cursePoisonResist','hpRegen'],tay:['hpRegen','def','maxHp','ccResist','critResist','aspdPct']};
 const GSUBC={critRate:2.5,critDmg:10,armorPen:3,aspdPct:3,accuracy:3,lifesteal:1.5,hpRegen:0.6,maxHp:18,def:2,critResist:4,ccResist:4,cursePoisonResist:5,evasion:2,cdr:2.5,maxMp:12,mpRegen:0.5};
 const GLEG=[{id:'critMp',t:'Đòn bạo kích hồi 3 Nội Lực [CD 2s]'},{id:'lowShield',t:'Sinh Lực dưới 30%: nhận khiên 15% Sinh Lực tối đa trong 5 giây [CD 20s]'},{id:'sealDmg',t:'+15% sát thương kích nổ ấn'}];
 const gLvK=(k,lv)=>GSTAT[k][2]?1+0.05*(Math.max(1,lv)-1):1+0.012*(Math.max(1,lv)-1);
@@ -10039,21 +10039,25 @@ function gSeed(s){let h=2166136261;for(const ch of String(s))h=Math.imul(h^ch.ch
 /* tung chỉ số cho món ở ô slot, phẩm tier, cấp lv. o.main = chỉ số kiểu dòng chính (0/1) nếu muốn ép; o.keep = khóa dòng phụ muốn giữ (đồ cũ) */
 function gearRoll(slot,tier,lv,rng,o){rng=rng||Math.random;o=o||{};const R=rarOf(tier),U=()=>0.8+0.2*rng(),opts=GMAIN[slot]||GMAIN.vk,mi=o.main!=null?o.main:(opts.length>1&&rng()<0.5?1:0),main=opts[Math.min(mi,opts.length-1)];
  const mainStats=main.map(([k,c])=>({k,v:gRound(k,c*R.m*gLvK(k,lv)*U())}));const used=new Set(mainStats.map(s=>s.k));
- let pool=(GSUB[slot]||[]).filter(k=>!used.has(k));const pickK=[];for(const k of(o.keep||[]))if(pool.includes(k)&&!pickK.includes(k)&&pickK.length<R.sub)pickK.push(k);pool=pool.filter(k=>!pickK.includes(k));
+ let pool=(GSUB[slot==='boi'&&mi<2?'nhan':slot]||[]).filter(k=>!used.has(k));const pickK=[];for(const k of(o.keep||[]))if(pool.includes(k)&&!pickK.includes(k)&&pickK.length<R.sub)pickK.push(k);pool=pool.filter(k=>!pickK.includes(k));
  while(pickK.length<R.sub&&pool.length)pickK.push(pool.splice((rng()*pool.length)|0,1)[0]);
- const subStats=pickK.map(k=>{const s={k,v:gRound(k,GSUBC[k]*R.m*gLvK(k,lv)*U())};if(k==='maxMp'&&slot==='boi')s.r=gRound('mpRegen',GSUBC.mpRegen*R.m*gLvK('mpRegen',lv)*U());return s});
+ const subStats=pickK.map(k=>{const s={k,v:gRound(k,GSUBC[k]*R.m*gLvK(k,lv)*U())};if(k==='maxMp'&&(slot==='boi'||slot==='phu'))s.r=gRound('mpRegen',GSUBC.mpRegen*R.m*gLvK('mpRegen',lv)*U());return s});
  return{mainStats,subStats,mainType:mi,specialEffect:tier>=4?{...GLEG[(rng()*GLEG.length)|0]}:null}}
 function gearApply(it,g){it.mainStats=g.mainStats;it.subStats=g.subStats;it.mainType=g.mainType;it.specialEffect=g.specialEffect;it.rarity=rarOf(it.tier).k;it.gv=2;gearLegacy(it);return it}
 /* khung tương thích: base/aff theo khóa trong trận để các chỗ cũ (Luyện Khí, so sánh) vẫn đọc được */
 function gearLegacy(it){const b={};for(const s of it.mainStats||[])b[GK2S[s.k]]=(b[GK2S[s.k]]||0)+s.v;it.base=b;const a=[];for(const s of it.subStats||[]){a.push([GK2S[s.k],s.v]);if(s.r)a.push(['mpR',s.r])}it.aff=a;delete it.sp;delete it.spv}
-function gearSlotOf(it){let s=it.slot;if(s==='boi'&&/( Giới| Nhẫn|Nhẫn )/.test(' '+it.name+' '))return 'nhan';return LEGACY_SLOT[s]||s}
+function gearSlotOf(it){const g=GNAME[it.name];if(g&&GSLOT[g[1]])return GSLOT[g[1]][1];let s=it.slot;return LEGACY_SLOT[s]||s}
+const isRingIt=it=>/( Giới| Nhẫn|Nhẫn )/.test(' '+it.name+' ')||(GNAME[it.name]&&GSLOT[GNAME[it.name][1]][0]==='nhan');
 /* chuyển đồ cũ (base/aff tự do) sang khung mới, xác định theo id nên tải lại không đổi số */
 function gearMigrate(it){if(it.gv===2&&it.mainStats)return false;const old=it.slot;it.slot=gearSlotOf(it);if(!GEAR_SLOTS.includes(it.slot))it.slot='ao';it.tier=Math.max(0,Math.min(4,it.tier|0));const lv=it.lv||TIER_LV[it.tier]||1;if(!it.lv)it.lv=lv;
  const ob=it.base||{},keep=[];for(const[k]of(it.aff||[])){const c=GS2K[k];if(c&&!keep.includes(c))keep.push(c)}
- let main=0;if(it.slot==='nhan')main=ob.crit!=null&&ob.dmgW==null?1:0;else if(it.slot==='boi')main=(ob.hp!=null&&ob.mp==null&&old!=='phu')?1:0;
+ let main=0;if(it.slot==='boi'){const ring=isRingIt(it);main=ring?(ob.crit!=null&&ob.dmgW==null?1:0):2+((ob.hp!=null&&ob.mp==null&&old!=='phu')?1:0)}
  gearApply(it,gearRoll(it.slot,it.tier,lv,gSeed(it.id),{main,keep}));return true}
-function gearMigrateAll(){const L=save.inv||(save.inv=[]);let ch=0;for(const it of L)if(gearMigrate(it))ch++;for(const it of(save.pend||[]))if(gearMigrate(it))ch++;
- const eq=save.eq||(save.eq={}),ne={};for(const sl of['vk','ao','hai','nhan','boi','phu','non','tay']){const id=eq[sl];if(!id)continue;const it=L.find(x=>x.id===id);if(!it)continue;if(!ne[it.slot])ne[it.slot]=id;else ch++}
+/* 06/12: tách lại 7 ô cho đồ đã chuyển về 5 ô hôm 05/12 (theo tên món); một lần, xác định theo id */
+function gearResplit(it){if(it.gv!==2||!it.mainStats)return false;const to=gearSlotOf(it);if(!GEAR_SLOTS.includes(to))return false;let mt=it.mainType|0;if(to==='boi')mt=(isRingIt(it)?0:2)+(mt%2);else mt=0;
+ if(to===it.slot&&(to!=='boi'||mt===(it.mainType|0)))return false;it.slot=to;gearApply(it,gearRoll(to,it.tier,it.lv||1,gSeed(it.id),{main:mt,keep:(it.subStats||[]).map(x=>x.k)}));return true}
+function gearMigrateAll(){const L=save.inv||(save.inv=[]);let ch=0;if(!save.slot7){for(const it of L)if(gearResplit(it))ch++;for(const it of(save.pend||[]))if(gearResplit(it))ch++;save.slot7=1}for(const it of L)if(gearMigrate(it))ch++;for(const it of(save.pend||[]))if(gearMigrate(it))ch++;
+ const eq=save.eq||(save.eq={}),ne={};for(const sl of['vk','ao','hai','phu','boi','non','tay','nhan']){const id=eq[sl];if(!id)continue;const it=L.find(x=>x.id===id);if(!it)continue;if(!ne[it.slot])ne[it.slot]=id;else ch++}
  if(Object.keys(eq).some(k=>eq[k]!==ne[k])||Object.keys(ne).some(k=>eq[k]!==ne[k])){save.eq=ne;ch++}return ch}
 /* cộng chỉ số đồ đang mặc theo khóa chuẩn (getComputedCharacterStats(...).gearBonus). Dòng chính nhân hệ số cường hóa. */
 function gearBonus(eqOv){const b={},inv=invList(),eq=eqOv||eqMap();for(const sl in eq){const it=inv.find(x=>x.id===eq[sl]);if(!it||it.damaged)continue;const f=forgeBaseFactor(it);for(const s of it.mainStats||[])b[s.k]=(b[s.k]||0)+s.v*f;for(const s of it.subStats||[]){b[s.k]=(b[s.k]||0)+s.v;if(s.r)b.mpRegen=(b.mpRegen||0)+s.r}}return b}
@@ -10086,7 +10090,7 @@ const FORGE_PERKS={
  hai:{stat:'dashCdr',values:[3,4.5,6]},
  phu:{stat:'mpR',values:[.25,.375,.5]},
  nhan:{stat:'crit',values:[1,1.5,2]},
- boi:{stat:'mpR',values:[.25,.375,.5]},
+ boi:{stat:'crit',values:[1,1.5,2]},
  non:{stat:'armor',values:[0.5,0.75,1]},
  tay:{stat:'hp',values:[3,4.5,6]},
  gantay:{stat:'bSpd',values:[2,3,4]}
@@ -10248,7 +10252,7 @@ function openInv(){invFrom='menu';$('#menu').hidden=true;$('#inv').hidden=false;
 const SETB={};/* SETB[mã bộ]={4:'mô tả',6:'mô tả'} — để trống thì hiện "Sắp mở" */
 function itemLoai(it){if(it.slot==='vk'){const w=String(it.name).trim().split(/\s+/).pop();return 'Vũ Khí - '+w}return SLOTS[it.slot].n}
 function itemPower(it){const eq=eqMap(),lv=heroLv(),a=powerOf(lobbyStats({...eq,[it.slot]:it.id}),lv),b=powerOf(lobbyStats({...eq,[it.slot]:undefined}),lv);return Math.max(0,a-b)}
-function itemSetHTML(it){const gn=GNAME[it.name];if(!gn)return '';const si=gn[0],g=GSETS[si],inv=invList(),eq=eqMap(),SL=['ao','hai','nhan','boi'];
+function itemSetHTML(it){const gn=GNAME[it.name];if(!gn)return '';const si=gn[0],g=GSETS[si],inv=invList(),eq=eqMap(),SL=['ao','hai','tay','phu','boi','non'];
  const worn=SL.filter(k=>{const o=inv.find(x=>x.id===eq[k]);return o&&GNAME[o.name]&&GNAME[o.name][0]===si}).length;
  const b=SETB[g[0]]||{};const row=(n)=>`<div class="sbr${worn>=n?' on':''}"><i>${n} món</i><span>${b[n]||'Sắp mở'}</span></div>`;
  return `<div class="setb"><b class="sth">Bộ ${g[1]} <em>(${worn}/4)</em></b>${row(2)}${row(4)}</div>`}
@@ -10270,9 +10274,9 @@ function renderInv(){const inv=invList(),eq=eqMap(),pend=save.pend||[];
  const disBtn=$('#ipDis');if(disBtn){disBtn.textContent=pend.length?'Phân giải ('+pend.length+')':'Phân giải';disBtn.classList.toggle('has-pend',pend.length>0)}
  if(invTab==='vat'&&invSel&&!String(invSel).startsWith('vat:')&&invSel!=='__dis'&&invSel!=='__pend'){const v0=vatList()[0];invSel=v0?'vat:'+v0.k:null}else if(invTab!=='vat'&&String(invSel).startsWith('vat:'))invSel=null;
  if(invSel==null){if(pend.length)invSel='__pend';else if(invTab==='vat'){const v0=vatList()[0];if(v0)invSel='vat:'+v0.k}else{const TABF0={all:()=>1,vk:x=>x.slot==='vk',ao:x=>x.slot==='ao',phap:x=>x.slot!=='vk'&&x.slot!=='ao'};const sub=inv.filter(TABF0[invTab]||TABF0.all);invSel=(invTab==='all'&&eq.vk)||(sub[0]&&sub[0].id)||null}}
- const SLP={vk:[15.25,32.84],ao:[21.83,32.84],hai:[28.41,32.84],nhan:[18.54,46.87],boi:[25.12,46.87]},CELL=['left:44.56%;top:38.26%;width:5.56%;height:10.41%','left:50.51%;top:38.26%;width:5.56%;height:10.41%','left:56.46%;top:38.26%;width:5.56%;height:10.41%','left:62.41%;top:38.26%;width:5.56%;height:10.41%','left:68.36%;top:38.26%;width:5.56%;height:10.41%','left:44.56%;top:49.84%;width:5.56%;height:10.41%','left:50.51%;top:49.84%;width:5.56%;height:10.41%','left:56.46%;top:49.84%;width:5.56%;height:10.41%','left:62.41%;top:49.84%;width:5.56%;height:10.41%','left:68.36%;top:49.84%;width:5.56%;height:10.41%','left:44.56%;top:61.42%;width:5.56%;height:10.41%','left:50.51%;top:61.42%;width:5.56%;height:10.41%','left:56.46%;top:61.42%;width:5.56%;height:10.41%','left:62.41%;top:61.42%;width:5.56%;height:10.41%','left:68.36%;top:61.42%;width:5.56%;height:10.41%','left:44.56%;top:73.01%;width:5.56%;height:10.41%','left:50.51%;top:73.01%;width:5.56%;height:10.41%','left:56.46%;top:73.01%;width:5.56%;height:10.41%','left:62.41%;top:73.01%;width:5.56%;height:10.41%','left:68.36%;top:73.01%;width:5.56%;height:10.41%'],f=n=>Number(n||0).toLocaleString('vi-VN');
+ const SLP={vk:[15.25,32.84],phu:[21.83,32.84],ao:[28.41,32.84],non:[34.99,32.84],boi:[15.25,46.87],tay:[21.83,46.87],hai:[28.41,46.87]},CELL=['left:44.56%;top:38.26%;width:5.56%;height:10.41%','left:50.51%;top:38.26%;width:5.56%;height:10.41%','left:56.46%;top:38.26%;width:5.56%;height:10.41%','left:62.41%;top:38.26%;width:5.56%;height:10.41%','left:68.36%;top:38.26%;width:5.56%;height:10.41%','left:44.56%;top:49.84%;width:5.56%;height:10.41%','left:50.51%;top:49.84%;width:5.56%;height:10.41%','left:56.46%;top:49.84%;width:5.56%;height:10.41%','left:62.41%;top:49.84%;width:5.56%;height:10.41%','left:68.36%;top:49.84%;width:5.56%;height:10.41%','left:44.56%;top:61.42%;width:5.56%;height:10.41%','left:50.51%;top:61.42%;width:5.56%;height:10.41%','left:56.46%;top:61.42%;width:5.56%;height:10.41%','left:62.41%;top:61.42%;width:5.56%;height:10.41%','left:68.36%;top:61.42%;width:5.56%;height:10.41%','left:44.56%;top:73.01%;width:5.56%;height:10.41%','left:50.51%;top:73.01%;width:5.56%;height:10.41%','left:56.46%;top:73.01%;width:5.56%;height:10.41%','left:62.41%;top:73.01%;width:5.56%;height:10.41%','left:68.36%;top:73.01%;width:5.56%;height:10.41%'],f=n=>Number(n||0).toLocaleString('vi-VN');
  const selIt=inv.find(x=>x.id===invSel);
- $('#slots').innerHTML=Object.keys(SLP).map(k=>{const S0=SLOTS[k],it=inv.find(x=>x.id===eq[k]),on=(selIt&&selIt.slot===k)||invSel==='slot:'+k,lb=S0.n,sil=it?'':slotSil(k);return `<div class="gs3${on?' sel':''}${it?'':' emp'}" data-k="${k}" style="left:${SLP[k][0]}%;top:${SLP[k][1]}%;width:5.74%;height:12.9%" title="${S0.n}"><div class="gc">${it?itemEl(it,0):`<i class="sil" style="${sil}"></i>`}</div><span class="gsn3">${lb}</span></div>`}).join('');
+ $('#slots').innerHTML=Object.keys(SLP).map(k=>{const S0=SLOTS[k],it=inv.find(x=>x.id===eq[k]),on=(selIt&&selIt.slot===k)||invSel==='slot:'+k,lb=({boi:'Nhẫn/Bội',tay:'Đai'})[k]||S0.n,sil=it?'':slotSil(k);return `<div class="gs3${on?' sel':''}${it?'':' emp'}" data-k="${k}" style="left:${SLP[k][0]}%;top:${SLP[k][1]}%;width:5.74%;height:12.9%" title="${S0.n}"><div class="gc">${it?itemEl(it,0):`<i class="sil" style="${sil}"></i>`}</div><span class="gsn3">${lb}</span></div>`}).join('');
  {const b=equipBonus(),B=books(),ks=Object.keys(BOOKS),own=ks.filter(k=>B[k]).length;$('#eqCard').innerHTML=`<b class="eqt">Tổng cộng thêm</b><div class="eqr"><span>Công Kích</span><em>${fmtv('dmgW',(b.dmgW||0)+(b.dmgM||0))}</em></div><div class="eqr bk"><span>Bí tịch</span><em>${own}/${ks.length}</em></div>`}
  const sorted=[...inv];
  renderBooks();renderPend();
