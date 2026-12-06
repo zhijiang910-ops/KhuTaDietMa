@@ -10299,7 +10299,7 @@ function hairSheet(h){const ok=outKey(),O=OUTC.find(o=>o.k===ok),baseOut=/^hero_
  g.putImageData(d,0,0);h._hc[key]=c;return c}catch(e){h._hc[key]=h.img;return h.img}}
 const STA={max:100,cap:115,regenMs:15*60*1000};
 function prof(){const p=save.prof||null;if(p&&p.sect==='doanhon')p.sect='tramyeu';/* 03/12 khóa phái chính thức về tramyeu; hồ sơ cũ doanhon tự chuyển *//* 30/11 đổi khóa phái Trảm Yêu → Đoạn Hồn, hồ sơ cũ tự chuyển */return p}
-function profNeed(lv){return Math.round(200+lv*60+lv*lv*3)} /* giảm dốc cho đường tới Lv200 */
+function profNeed(lv){return Math.round(200+lv*60+lv*lv*3)} /* giảm dốc cho đường tới trần (nay Lv180) */
 function profGain(x){const P0=prof();if(!P0||!(x>0))return 0;let up=0;P0.exp=(P0.exp||0)+Math.round(x);while(P0.lv<LV_OPEN&&P0.exp>=profNeed(P0.lv)){P0.exp-=profNeed(P0.lv);P0.lv++;up++}if(P0.lv>=LV_OPEN)P0.exp=Math.min(P0.exp,profNeed(P0.lv)-1);persist();return up}
 function sta(){return save.sta||(save.sta={v:STA.max,t:Date.now()})}
 function staTick(){const s0=sta(),now=Date.now();if(!(s0.t<=now))s0.t=now;if(s0.v>=STA.max){if(s0.t!==now&&s0.v>=STA.max)s0.t=now;return s0}
@@ -11277,7 +11277,7 @@ function endRun(win){{const b=document.getElementById('trP');if(b)b.remove()}/* 
 /* ================= TRANG BỊ: 7 PHẨM CẤP ================= */
 const TIERS=[{n:'Phàm Phẩm',k:'Phàm khí',m:1,a:0,v:1},{n:'Linh Phẩm',k:'Linh khí',m:1.12,a:1,v:3},{n:'Huyền Phẩm',k:'Huyền khí',m:1.25,a:2,v:8},{n:'Địa Phẩm',k:'Địa khí',m:1.42,a:3,v:20},{n:'Thiên Phẩm',k:'Thiên binh',m:1.65,a:4,v:50},{n:'Thánh phẩm',k:'Thánh khí',m:7,a:4,v:120},{n:'Hỗn Độn',k:'Chí bảo',m:10,a:5,v:300}];
 /* Bảy phẩm trang bị · Bạch, Lục, Lam, Hoàng, Tử, Hồng, Hắc. */
-const LV_MAX=200,LV_OPEN=70,TIER_OPEN=5;/* 25/11 chủ game: chỉ mở 5 phẩm (Phàm, Linh, Bảo, Tiên, Thần); Thánh phẩm và Hỗn Độn khóa tạm */
+const LV_MAX=180,LV_OPEN=90,TIER_OPEN=5;/* 06/12 chủ game: trần toàn game Lv180, giai đoạn 1 mở tới Lv90 *//* 25/11 chủ game: chỉ mở 5 phẩm (Phàm, Linh, Bảo, Tiên, Thần); Thánh phẩm và Hỗn Độn khóa tạm */
 const TIER_LV=[1,7,14,22,32,43,56];
 const tierOfLv=lv=>{let t=0;for(let i=0;i<TIER_LV.length;i++)if(lv>=TIER_LV[i])t=i;return t};
 const heroLv=()=>(prof()&&prof().lv)||1;
