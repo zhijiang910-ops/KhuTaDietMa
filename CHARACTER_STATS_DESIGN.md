@@ -861,3 +861,6 @@ Không sửa source; không đổi hệ số kỹ năng, `pw`, `hit`, `hurtPlaye
 - **Q38:** `statMigAuto` chạy một lần khi vào game, không nút: backup premig (lỗi = không làm gì), cờ `statMigV`, kiểm toàn vẹn trên bản sao trước khi ghi (id/số món/ô đang mặc/không dòng chết/không NaN), đọc lại sau ghi, lỗi thì khôi phục backup; chạy lại không đổi. **Vẫn TẮT (`STAT_MIG_ON=false`)** cho tới khi chủ game duyệt bật trên save thật. Chấp nhận tăng sức mạnh do đổi dòng chết thành dòng có ích, không hạ chỉ số khác.
 - **Combat Lab cần kiểm:** tương tác hpPct, maxMp, mpRegen với sát thương, khiên, hồi phục và tần suất dùng skill.
 - Test: stat_s0, stat_s3 (gồm 5 ca statMigAuto), disu_engine, sect_smoke đạt; stat_s2 cần chạy lại sau thay đổi này.
+
+### 17c. NGHIỆM THU S3 (duyệt chủ game)
+Q36 giữ bể 5 phẩm, mở rộng phẩm 6–7 ở Prompt 02 (chưa mở khóa). Q37 trần hpPct 0,5/1/1,5/2/3/4/5%, cân bằng tổng hiệu lực tại Combat Lab. Q38 **BẬT** `STAT_MIG_ON=true` (migration tự động một lần, backup premig, `statMigV`, idempotent, rollback). Chấp nhận tăng lực chiến, không hạ chỉ số khác. Test sau bật: stat_s0, stat_s2 (từng nhát trùng bản gốc), stat_s3, disu_engine đạt; sect_smoke không lỗi trang. Tiếp theo: Prompt 02 (EQUIPMENT_DESIGN.md); S4 phối hợp Prompt 07, S6 phối hợp Prompt 03, S5 để Alpha.

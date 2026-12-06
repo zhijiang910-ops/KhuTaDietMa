@@ -94,7 +94,7 @@ async function trace(sect,wp){
  const before=await ev(pg,()=>localStorage.getItem('tdst'));
  console.log('A. STAT_S0 có mặt và KHÔNG được game gọi');
  ok(await ev(pg,()=>typeof STAT_S0==='object'&&STAT_S0.version==='S0'),'STAT_S0 tồn tại');
- const src=fs.readFileSync(path.join(ROOT,'game/index.html'),'utf8');const uses=(src.match(/STAT_S0\b/g)||[]).length;ok(uses<=12&&/const STAT_MIG_ON=false/.test(src),'S3: STAT_S0 chỉ được gearLinesMigrate dùng và cờ STAT_MIG_ON=false ('+uses+' lần xuất hiện)');
+ const src=fs.readFileSync(path.join(ROOT,'game/index.html'),'utf8');const uses=(src.match(/STAT_S0\b/g)||[]).length;ok(uses<=12&&/const STAT_MIG_ON=true/.test(src),'S3: STAT_S0 chỉ được gearLinesMigrate dùng và cờ STAT_MIG_ON=true (Q38 đã duyệt) ('+uses+' lần xuất hiện)');
  console.log('B. Phủ khóa BASE bởi STAT_DEF');
  const cov=await ev(pg,()=>{const miss=[];for(const k of Object.keys(BASE)){const nk=STAT_S0.aliasKey(k);if(!(nk in STAT_S0.DEF))miss.push(k)}return miss});ok(cov.length===0,'mọi khóa BASE có trong STAT_DEF (thiếu: '+cov.join(',')+')');
  const live=await ev(pg,()=>{const o=[];for(const k of Object.keys(STAT_S0.DEF)){const d=STAT_S0.DEF[k];if(d.status.startsWith('xóa')||d.planned||k==='atk'||k==='atkPct')continue;if(!(k in BASE))o.push(k)}return o});ok(live.length===0,'khóa trong STAT_DEF (đang chạy) đều có trong BASE (lạc: '+live.join(',')+')');

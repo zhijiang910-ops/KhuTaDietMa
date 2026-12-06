@@ -12,7 +12,7 @@ const oldCards=JSON.parse(JSON.parse(fs.readFileSync(path.join(__dirname,'golden
   const pp=STAT_S0.proposedPools();o.same=Object.keys(GSUB).every(s=>JSON.stringify([...GSUB[s]].sort())===JSON.stringify([...pp[s]].sort()));
   o.free={};for(const s of Object.keys(GSUB)){const mains=GMAIN[s].map(m=>m.map(x=>x[0]));o.free[s]=mains.map(m=>GSUB[s].filter(k=>!m.includes(k)).length)}
   o.sub=GRAR.map(g=>g.sub);o.mig=STAT_MIG_ON;return o});
- ok(A.dead.length===0,'không ô nào còn accuracy/critResist trong bể');ok(A.has.ao&&A.has.non&&A.has.tay&&A.has.cap===3,'Áo có maxMp, Nón có mpRegen, Đai có hpPct, cap hpPct '+A.has.cap);ok(A.same,'bể thật = bể đề xuất của migration');ok(A.mig===false,'cờ migration thật STAT_MIG_ON tắt');
+ ok(A.dead.length===0,'không ô nào còn accuracy/critResist trong bể');ok(A.has.ao&&A.has.non&&A.has.tay&&A.has.cap===3,'Áo có maxMp, Nón có mpRegen, Đai có hpPct, cap hpPct '+A.has.cap);ok(A.same,'bể thật = bể đề xuất của migration');ok(A.mig===true,'cờ migration STAT_MIG_ON bật (Q38 đã duyệt)');
  const mn=Math.min(...Object.values(A.free).flat());console.log('   dòng phụ theo phẩm (5 phẩm đang mở):',A.sub.join(','),'| số dòng trống nhỏ nhất theo ô:',JSON.stringify(A.free));
  ok(mn>=Math.max(...A.sub),'đủ bể cho phẩm cao nhất đang mở ('+mn+' ≥ '+Math.max(...A.sub)+')');
  console.log('   phẩm 6-7 (khóa): nếu mở với 5 và 6 dòng phụ thì bể nhỏ nhất '+mn+' → THIẾU (xem Q36), bộ tạo đồ tự giới hạn theo bể nên không lỗi, không trùng');

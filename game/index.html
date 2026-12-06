@@ -12990,7 +12990,7 @@ const STAT_S0=(()=>{
 window.STAT_S0=STAT_S0;
 /* 07/12 S3: MIGRATION DÒNG PHỤ ĐỒ CŨ (bỏ Chính Xác, Kháng Bạo Kích). TẮT mặc định: chỉ chạy trên BẢN SAO save (test) cho tới khi chủ game duyệt chạy thật.
    Thuần theo từng món (không thêm/xóa món, không đổi id/ô/phẩm/cấp/cường hóa/dòng chính/số dòng phụ), chạy lại không đổi. */
-const STAT_MIG_ON=false;
+const STAT_MIG_ON=true;
 function gearLinesMigrate(sv,opt){const dry=!!(opt&&opt.dry),rep={scanned:0,withDead:0,changed:0,errors:[],byWhere:{},deltas:[]},seen=new Set();
  const walk=(o,where,d)=>{if(!o||typeof o!=='object'||d>6||seen.has(o))return;seen.add(o);
   if(Array.isArray(o.subStats)&&Array.isArray(o.mainStats)&&o.id!=null){rep.scanned++;const dead=o.subStats.some(x=>x&&STAT_S0.DEAD.includes(x.k));if(dead){rep.withDead++;rep.byWhere[where]=(rep.byWhere[where]||0)+1;
