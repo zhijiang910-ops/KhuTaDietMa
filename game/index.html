@@ -6244,7 +6244,7 @@ html body #hud #curRow #coins,html body #hud #curRow #souls{height:26px!importan
 html body #hud #quests{top:calc(max(10px,env(safe-area-inset-top)) + 2px + 57px + 14px)!important}
 @media (min-height:521px){html body #hud #quests{top:calc(max(10px,env(safe-area-inset-top)) + 2px + 65px + 14px)!important}}
 html body #hud #diBar.v6{position:absolute!important;margin:0!important;max-width:none!important;z-index:5;pointer-events:none;overflow:hidden}
-html body #hud{--k:1;--vbw:calc(min(360px,42vw,100vw - 400px - env(safe-area-inset-right,0px))*.8)}
+html body #hud{--k:1;--vbw:calc(min(360px,42vw,100vw - 400px - env(safe-area-inset-right,0px))*.94)}
 @media (max-height:360px){html body #hud{--k:.88}}
 @media (max-height:300px){html body #hud{--k:.76}}
 @media (pointer:coarse),(max-height:520px){
@@ -6270,6 +6270,13 @@ html body #hud #lowVig{background:radial-gradient(ellipse 125% 125% at 50% 50%,r
 
 html body #hud #avaLv{display:none!important}
 html body #hud #wtime{transition:opacity .4s}html body #hud #wtime.wtfade{opacity:0!important;pointer-events:none}
+html body #hud #vbars .vr.hp .vt span{font-size:14.3px!important}html body #hud #vbars .vr.mp .vt span{font-size:12.1px!important}
+html body #hud #quests{width:180px!important}
+html body #hud #quests .qi .q-ic{width:14px!important;height:14px!important;min-width:14px!important;flex:none}html body #hud #quests .qi{gap:4px!important}
+html body #hud #quests #qHead{padding:2px 6px 2px 5px!important}
+html body #hud #quests #qList{padding:2px 4px 3px!important}
+html body #hud #quests .qi{padding:2px 3px 3px!important}
+html body #hud #quests:before,html body #hud #quests:after{transform:scale(.75)}
 </style>
 <style id="gearTip2">/* 07/12 panel chi tiết: tên trái / giá trị phải, nhóm ngăn bằng đường kẻ mảnh, dòng chính vàng nhạt, dòng phụ xanh ngọc */
 #inv #ipStat .gtip .gtn{color:var(--rc,#f0e0c0)!important}
@@ -10294,7 +10301,7 @@ function render(){
 const el={};for(const id of['coinv','soulv','wlabel','wfill','wtxt','wmarks','wtime','bossfill','killv','combov','comboDigits','comboBonus','lvlv','xpfill','mpfill','mptxt','hpfill','hptxt','skills','godBtn','godTxt','godMeter','notice','dashBtn','bossbar'])el[id]=document.getElementById(id);
 const last={};function setT(k,el_,v){if(last[k]!==v){last[k]=v;el_.textContent=v}}function setW(k,el_,v){v=Math.round(v*1000)/10;if(last[k]!==v){last[k]=v;el_.style.width=v+'%'}}
 let noticeT=0;
-function notice(t,s,ink){el.notice.innerHTML=(ink?'<i class="nk"></i>':'')+'<span>'+t+'</span>'+(s?'<small>'+s+'</small>':'');el.notice.classList.toggle('ink',!!ink);el.notice.classList.remove('on');void el.notice.offsetWidth;el.notice.classList.add('on');noticeT=ink?2.2:1.8}
+function notice(t,s,ink){{const k=t+'|'+(s||''),n=performance.now();if(window.__ntK===k&&n-(window.__ntT||0)<6000)return;window.__ntK=k;window.__ntT=n}el.notice.innerHTML=(ink?'<i class="nk"></i>':'')+'<span>'+t+'</span>'+(s?'<small>'+s+'</small>':'');el.notice.classList.toggle('ink',!!ink);el.notice.classList.remove('on');void el.notice.offsetWidth;el.notice.classList.add('on');noticeT=ink?2.2:1.8}
 function paintCoin(){const cn=$('#coinIco');if(!cn)return;cn.width=cn.height=16;const g=cn.getContext('2d');g.clearRect(0,0,16,16);g.imageSmoothingEnabled=false;
  g.fillStyle='#4a2a08';g.beginPath();g.arc(8,8,7.6,0,TAU);g.fill();g.fillStyle='#c98a1e';g.beginPath();g.arc(8,8,6.6,0,TAU);g.fill();g.fillStyle='#f5d070';g.beginPath();g.arc(7.4,7.4,5.4,0,TAU);g.fill();
  g.fillStyle='#e0a83a';g.fillRect(9,4,2,8);g.fillStyle='#4a2a08';g.fillRect(6,6,4,4);g.fillStyle='#fff3c0';g.fillRect(4,4,2,1)}
@@ -14785,9 +14792,9 @@ function renderQuests(){
  const hb=$('#qHead b'),hc=$('#qHeadCnt');
  if(G.am){
   if(hb&&hb.textContent!=='Cáo Thị Bí Cảnh')hb.textContent='Cáo Thị Bí Cảnh';
-  if(hc){const ct='Tầng '+G.am.floor;if(hc.textContent!==ct)hc.textContent=ct;}
+  if(hc){const ct='Tầng '+G.am.floor;if(hc.textContent!==ct)hc.textContent=ct;hc.style.display='none'}
  }else{
-  if(hb&&hb.textContent!=='Lệnh Trừ Tà')hb.textContent='Lệnh Trừ Tà';
+  if(hb&&hb.textContent!=='Lệnh Trừ Tà')hb.textContent='Lệnh Trừ Tà';if(hc)hc.style.display='';
   if(hc&&Array.isArray(G.qs)){
    const doneN=G.qs.filter(q=>q.done).length;
    const ct=doneN+'/'+G.qs.length;
