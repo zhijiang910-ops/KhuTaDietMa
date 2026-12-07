@@ -33,3 +33,13 @@ Mỗi dòng: ngày · quyết định · nơi có chi tiết. Không hỏi lại
 - Dữ liệu 7 phẩm/13 mốc/54 vũ khí/hiệu ứng bộ 2-4-6/trait chỉ là config chưa kích hoạt (Trấn Tà ĐÃ kích hoạt 07/12: dòng `item.tt` ở vũ khí Địa/Thiên 30%/60% và hộ phù, `ttMul` trong `hit()`/`rawDmg(tt)`, Hộ Đạo trong `hurtPlayer`, Nhiếp Hồn trong `soulDrop`; mặc định đề xuất Q24/Q32/Q33 được dùng, số TẠM, tắt bằng `TT_ON=false`), nối vào drop khi Alpha duyệt hệ số.
 - Không thêm migration; "2 dòng chính" chỉ ghi nhận, không đổi dòng chính hiện có (tránh lệch cân bằng).
 - Alpha 4 phái đại diện: Mao Sơn, Thiên Cương, Trảm Yêu Ty, Truy Nguyệt (có thể đổi, đảo ngược được).
+
+
+## 08/12 · Định hướng game và HUD — chủ game đã chốt
+- Action Roguelike, không phát triển theo cơ chế MMORPG; Lịch Luyện cơ chế vừa phải, Bí Cảnh có chiều sâu hơn. Boss chơi solo được, phối hợp mang lại lợi thế.
+- 12 map chính; Alpha ưu tiên 6 map, mở tối đa Lv90. Định hướng 8 Bí Cảnh, ưu tiên 3 Bí Cảnh đầu. Không giới hạn thiết kế thế giới theo sprite quái hiện có.
+- Mobile First: hiệu năng và khả năng quan sát ưu tiên hàng đầu; không thêm icon cố định chỉ vì có chức năng mới.
+- Thanh tiến độ là trung tâm thông tin chiến đấu; thanh thời gian mặc định ẩn, chỉ xuất hiện hỗ trợ khi gameplay cần thời hạn, không lặp nội dung.
+- Cáo Thị tối đa hiển thị 3 nhiệm vụ; Dị Sự thay thế tạm thời cùng vị trí, kết thúc khôi phục tiến độ nhiệm vụ.
+- Combat Lab phải có trước khi cân bằng combat.
+Chi tiết triển khai: `GAME_ROADMAP.md` mục 8. Thông số baseline chưa khóa.
