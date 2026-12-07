@@ -71,3 +71,22 @@ Cập nhật ngắn trong `TASK_QUEUE.md` (+ `TIEN_TRIEN.md`, `DECISIONS.md` n�
 - Lỗi nghiêm trọng (mất dữ liệu, crash, sai combat như Pause/NaN) ưu tiên P0, đăng ký hoặc cập nhật task liên quan, kiểm nguyên nhân gốc và hồi quy; không bỏ qua khóa an toàn hoặc quyết định đã duyệt.
 - Yêu cầu mới thực sự độc lập thì đăng ký Task ID, phạm vi, phụ thuộc và ưu tiên; không tự mở rộng gameplay hoặc thay quyết định đã khóa khi chưa được duyệt.
 - Trước khi tạm ngắt nhiệm vụ chính, lưu điểm tiếp tục, branch/commit và bước kế tiếp trong TASK_QUEUE.md. Sau khi xử lý phát sinh, quay lại nhiệm vụ chính nếu còn trong phạm vi được giao và không có blocker; nếu chưa thể tiếp tục, ghi rõ lý do. Không đánh dấu DONE thiếu kiểm định.
+
+## 10. Chống mất tính năng cũ
+- Kiểm tra diff và hồi quy vùng bị ảnh hưởng; với UI/art so sánh trước/sau cùng điều kiện. Không xóa asset, chức năng hoặc hiệu ứng đã duyệt để giải quyết lỗi bố cục. Khôi phục riêng phần bị mất, không rollback công việc khác.
+
+## 11. Mốc ổn định và khôi phục
+- Sau mỗi đợt nghiệm thu lớn, ghi commit ổn định và kết quả test vào TASK_QUEUE/ROADMAP. Khi lỗi, ưu tiên revert có phạm vi hoặc bản vá riêng; không reset/force push hay ghi đè save.
+
+## 12. Giới hạn việc đang làm
+- Mỗi phiên một nhiệm vụ chính; chỉ ngắt vì P0 hoặc công việc độc lập được phân công. Ghi điểm tiếp tục theo mục 9. Không mở hàng loạt task dở dang.
+
+## 13. Đủ tốt để dừng
+- Đạt tiêu chí kỹ thuật, đồng bộ mỹ thuật và sử dụng thực tế thì chuyển việc; không chau chuốt vô hạn. Quái thường ưu tiên đủ chuẩn; nhân vật chính và boss ưu tiên chất lượng cao hơn. Không hạ chuẩn an toàn, gameplay hoặc asset đã khóa.
+
+## 14. Nghiệm thu theo bằng chứng
+- Phân biệt thiết kế, code, tích hợp runtime, kiểm thử và chủ game nghiệm thu; ghi trạng thái theo mục 8. Config chưa kích hoạt, ảnh/GIF mô phỏng hoặc test chưa chạy không phải bằng chứng gameplay đạt. Ghi rõ giới hạn thiết bị và phần chưa xác minh.
+
+## 15. Bảo vệ mục tiêu Alpha
+- Ưu tiên Alpha Lv90 với 4 phái đã duyệt, combat, kiếm đồ, hiệu năng và ổn định. Đưa mở rộng không thiết yếu vào backlog; không tự cắt phạm vi đã duyệt.
+- Ưu tiên công việc: P0 crash/mất save/NaN/lỗi combat nghiêm trọng; P1 lõi Alpha; P2 nhân vật/kỹ năng/quái/boss; P3 UI/UX; P4 chau chuốt; P5 mở rộng sau Alpha. Nâng ưu tiên theo mức ảnh hưởng thực tế và phụ thuộc. Đây là mức ưu tiên xử lý, không đổi ID P01–P24 hoặc thứ tự phụ thuộc đã duyệt.
