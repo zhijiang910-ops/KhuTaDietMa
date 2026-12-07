@@ -13,6 +13,14 @@
 - So sơ bộ bảng Idle: giữ Âm Binh Thủ Lĩnh (thân 99, toàn hình 127, 36 khung), Man Giáp và Hắc Vũ (36 khung/bộ), cùng Ngưu Đầu, Mã Diện, Hắc/Bạch Vô Thường đã đạt. So tiếp Quỷ Bùn Thủ Lĩnh với bản thường (114,8 px, còn dấu hiệu hình dáng cấp bậc khác mạnh), Khô Cốt với Quái Liêm Hồn Sứ, và Huyền Lang với Ma Khuyển Vương (silhouette gần nhau). Sáu Idle bổ sung: Tinh Anh 97–99 px, ba Boss Sư Đà Lĩnh 174–185 px. Hoàng Nha có đầu ước tính 88 px, cần đo lại phần sọ riêng. Đây là nhận xét từ bảng Idle, nghiệm thu từng bộ và kiểm trong game còn treo.
 - PixelLab mở tới Sign in. Chờ đăng nhập trong tab phiên làm việc. 0 lượt đã dùng, 0 asset mới, 0 asset game sửa. Bước tiếp theo: chạy Idle Vong Hồn trước, rồi Khô Cốt và Quỷ Bùn. Kiểm `size_check.py` và hiển thị trong game trước khi tích hợp.
 
+- Chuẩn nghiệm thu và thứ tự rà soát đầy đủ tại [MONSTER_ART_MASTER.md](MONSTER_ART_MASTER.md). Các số dưới đây là chiều cao toàn Idle, theo thứ tự atlas game → mẫu bàn giao. Main A là tham chiếu chung. PixelLab chờ đăng nhập, chưa có thông số chạy thành công.
+
+| ID | Cao toàn Idle | Canvas mẫu | Đầu mẫu ước tính | Nguồn Idle mẫu | Trạng thái | Animation mẫu | Lượt |
+|---|---:|---|---|---|---|---|---:|
+| `quai_04_vong_hon` | 73 → 72 px | 128 × 128 | 26 × 29 px | `sprite-de-sua/quai_04_vong_hon/idle-moi.png` | Chưa xử lý | Chưa dựng | 0 |
+| `quai_06_oanhon_xa` | 67 → 85 px | 128 × 128 | 28 × 28 px | `sprite-de-sua/quai_06_oanhon_xa/idle-moi.png` | Chưa xử lý | Chưa dựng | 0 |
+| `quai_12_quy_bun` | 62 → 78 px | 128 × 128 | 33 × 30 px | `sprite-de-sua/quai_12_quy_bun/idle-moi.png` | Chưa xử lý | Chưa dựng | 0 |
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
