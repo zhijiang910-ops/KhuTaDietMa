@@ -50,6 +50,8 @@
 
 - `cap_langvuong` · **Idle đạt** ở vòng nghiệm thu hình tĩnh. PixelLab web Creator → Edit image → Pixen, 1 lượt, No Background, Auto-add Off. Lấy frame native 105 × 104 từ ZIP `(2)`, đặt (+19,+6) lên canvas 144 × 116. Bản mới `ma-khuyen-vuong-idle.png`, PNG alpha nhị phân, bbox (32,15,111,110) giữ nguyên so nguồn đã căn, 95 px nét vẽ × 1,24 ≈ 118 px hiển thị, neo bàn giao dự kiến (72,113) theo offset. Giáp vai sắt bất đối xứng viền ngà, bờm gãy và xích ngực tách cấp rõ khi so 1×/2× trên nền Hoàng Tuyền với Huyền Lang. Ảnh và clip đã xuất. Tổng 5 lượt PixelLab. Chưa dựng animation mới, chưa thay atlas trong game. Khi dựng, dùng Idle mới làm chuẩn, giữ neo và metadata nhịp của atlas đang chạy.
 
+- Khô Cốt thử lần 2 bằng Creator → Edit image → Pro Flash (128 × 128, Remove background, 6 lượt sau khi nạp nguồn). Bbox giữ (37,39,90,124) và cao 85 px, nhưng alpha trong mask mép mũ trùng hoàn toàn ảnh nguồn. Mép sau mũ chưa thu, còn thay màu ngoài vùng sửa. So 1×/4× trên Vong Xuyên cạnh Sơn Tặc, xuất ảnh và clip. Loại bản thử; giữ nguồn, dừng chỉnh toàn ảnh cho Khô Cốt. Tổng bộ quái 11 lượt, atlas game chưa thay.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
