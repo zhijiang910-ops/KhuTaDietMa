@@ -6123,6 +6123,15 @@ html body #lbm.fr3 .amRTop small{font-family:"Noto Serif",serif;opacity:.88}
 html body #lbm.fr3 .amRBot span{color:#D1C3AA}
 html body #lbm.fr3 .amRCard.lock .amRTop b{color:#cdbd9f!important}
 html body #lbm.fr3 .amRCard.lock .amRBot b{color:#cdbd9f!important}
+/* Vạn Tượng Lục: Thần Binh Phổ 3 cột × 2 hàng, thẻ có phân cấp Hán / tên hệ / môn phái / trạng thái */
+html body #lbm.fr3 .tbcgrid.w6{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body #lbm.fr3 .tbcgrid.w6 .tbcc{padding:calc(var(--u)*4) calc(var(--u)*5)!important;gap:calc(var(--u)*3);justify-content:center}
+html body #lbm.fr3 .tbcgrid.w6 .tbci{height:auto!important;min-height:0!important;margin:0!important}
+html body #lbm.fr3 .tbcgrid.w6 .tbcs,html body #lbm.fr3 .tbcgrid.w6 .tbcn,html body #lbm.fr3 .tbcgrid.w6 em{margin:0!important}
+html body #lbm.fr3 .tbcgrid.w6 .tbci b{font-size:calc(var(--u)*56);line-height:1;font-weight:500;color:#e9c16e}
+html body #lbm.fr3 .tbcn{font:600 max(8px,calc(var(--u)*24))/1.15 "Noto Serif",serif!important;color:#F5E6CE}
+html body #lbm.fr3 .tbcs{font:500 max(7px,calc(var(--u)*19))/1.2 "Be Vietnam Pro",sans-serif;color:#B8AA96}
+html body #lbm.fr3 .tbcc em{font:600 max(7px,calc(var(--u)*19))/1.2 "Be Vietnam Pro",sans-serif!important;color:#78C9AD!important}
 </style>
 </head>
 <body>
@@ -11080,12 +11089,12 @@ let tbcTab='vk',vtSel=null;
 function renderTBC(){$('#lbmT').textContent='Vạn Tượng Lục';const D=vtAll();if(!D[tbcTab])tbcTab='vk';
  const cnt=k=>{let o=0,a=0;for(const s_ of D[k])for(const e of s_.list){a++;if(e.own)o++}return [o,a]};
  const all=tbcCount(),cur=VT_CATS.find(c=>c[2]===tbcTab)||VT_CATS[1];
- const card=(e,i)=>`<div class="tbcc${e.own?'':' no'}" data-vt="${i}" tabindex="0"><div class="tbci">${e.slot?'<canvas data-s="'+e.slot+'" data-n="'+e.n+'" data-t="'+(e.tier||0)+'"></canvas>':'<b>'+e.g+'</b>'}</div><span class="tbcn">${e.n}</span><em>${e.det}</em></div>`;
+ const card=(e,i)=>`<div class="tbcc${e.own?'':' no'}" data-vt="${i}" tabindex="0"><div class="tbci">${e.slot?'<canvas data-s="'+e.slot+'" data-n="'+e.n+'" data-t="'+(e.tier||0)+'"></canvas>':'<b>'+e.g+'</b>'}</div>${(()=>{const m=/^(Hệ [^()]+) \((.+)\)$/.exec(e.n);return m?'<span class="tbcn">'+m[1]+'</span><span class="tbcs">'+m[2]+'</span>':'<span class="tbcn">'+e.n+'</span>'})()}<em>${e.det}</em></div>`;
  let idx=0;window.__vtList=[];
  $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Vạn Tượng Lục</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>
- <section class="fp fpaper nvp" style="left:14.2%;top:23%;width:30%;height:66%"><div class="frib">Danh mục · ${all.own}/${all.all}</div><div class="uxpad"><div class="vtcats">${VT_CATS.map(([ic,n,k])=>{const c=cnt(k);return `<button type="button" data-tbc="${k}" class="vtcat${tbcTab===k?' on':''}" aria-label="${n}"><img src="assets/ui/icons/i_${ic}.webp?v=0712ic" alt="" draggable="false"><span>${n}</span><small>${c[0]}/${c[1]}</small></button>`}).join('')}</div></div></section>
- <section class="fp fpaper nvp" style="left:45.2%;top:23%;width:51.4%;height:66%"><div class="frib">${cur[1]}</div><div class="uxpad"><div class="vtdet" id="vtDet"><b>Chạm một mục để xem chi tiết</b></div>
-  ${D[tbcTab].map(s_=>`<div class="fgh">${s_.h} (${s_.list.filter(e=>e.own).length}/${s_.list.length})</div><div class="tbcgrid">${s_.list.map(e=>{window.__vtList.push(e);return card(e,idx++)}).join('')}</div>`).join('')}
+ <section class="fp fpaper nvp" style="left:14.2%;top:23%;width:37.4%;height:66%"><div class="frib">Danh mục · ${all.own}/${all.all}</div><div class="uxpad"><div class="vtcats">${VT_CATS.map(([ic,n,k])=>{const c=cnt(k);return `<button type="button" data-tbc="${k}" class="vtcat${tbcTab===k?' on':''}" aria-label="${n}"><img src="assets/ui/icons/i_${ic}.webp?v=0712ic" alt="" draggable="false"><span>${n}</span><small>${c[0]}/${c[1]}</small></button>`}).join('')}</div></div></section>
+ <section class="fp fpaper nvp" style="left:52.6%;top:23%;width:44%;height:66%"><div class="frib">${cur[1]}</div><div class="uxpad"><div class="vtdet" id="vtDet"><b>Chạm một mục để xem chi tiết</b></div>
+  ${D[tbcTab].map(s_=>`<div class="fgh">${s_.h} (${s_.list.filter(e=>e.own).length}/${s_.list.length})</div><div class="tbcgrid${s_.list.length&&s_.list.every(e=>/^Hệ /.test(e.n))?" w6":""}">${s_.list.map(e=>{window.__vtList.push(e);return card(e,idx++)}).join('')}</div>`).join('')}
  </div></section>`;
  popNav('fNav','inv',false,'tangbao');
  $('#lbmB').querySelectorAll('canvas[data-s]').forEach(cn=>{try{drawItemIcon(cn,{id:'tbc',slot:cn.dataset.s,tier:+cn.dataset.t,st:1,name:cn.dataset.n,base:{},aff:[]})}catch(e){}})}
