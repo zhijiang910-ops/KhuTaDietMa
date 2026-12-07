@@ -2,9 +2,45 @@
 
 ## Trạng thái hiện tại (06/12) · đọc phần này trước
 - Quy tắc chung: `AI_RULES.md`. Phân công: `TASK_QUEUE.md`. Quyết định đã duyệt: `DECISIONS.md`. Chi tiết kỹ thuật theo ngày: cuối `CLAUDE.md`.
-- DS-1 Dị Sự Huyết Quan: H1–H10 xong, tự xuất hiện trong Lịch Luyện; nghiệm thu tải lại đạt (`RANDOM_HORROR_EVENTS.md` mục 15). Bước tiếp: chủ game chơi thử, sau đó DS-2.
+- Dị Sự (07/12): đủ 5 Dị Sự tự xuất hiện trong Lịch Luyện, thay hẳn Kỳ Ngộ cũ; test `disu_all.js`, `disu_reload.js` đạt (`RANDOM_HORROR_EVENTS.md` mục 15–16). Bước tiếp: chủ game chơi thử, cân bằng sau.
 - P0 chỉ số/trang bị: phiên P0 đang làm (S0–S3).
 - Các mục bên dưới là lịch sử 24–25/11, có thể đã cũ.
+
+### ART-QUAI · bàn giao 07/12
+- Nguồn: ZIP đính kèm `ban-giao-toan-bo-quai-khu-ta-diet-ma(1).zip`, atlas tại `ce6d741`. ZIP qua kiểm tra toàn vẹn. 51 mục: 24 thường, 6 Thủ Lĩnh, 15 atlas Tinh Anh/Boss, 6 Idle bổ sung. Mở `DOC-TRUOC.md` và `DANH-SACH-VA-SO-DO.csv` trong ZIP để định vị file.
+- Mốc `tham-chieu/main-a-104px-ao-diu.png`: canvas 128×128, bbox alpha (48,14,86,118), cao 104 px. So ngang 1×, phóng 5× nearest-neighbor. Đo riêng thân và phần nhô, đo sọ tới cằm bỏ tóc/mũ/sừng. Quái thường/Tinh Anh giữ nhỏ hơn Main khi vào game. Dùng góc 3/4, màu âm giới, cụm pixel rõ và viền tối. Giữ nguồn nguyên bản.
+- Ưu tiên Idle `quai_04_vong_hon` (atlas 73 → mẫu 72 px), `quai_06_oanhon_xa` (67 → 85), `quai_12_quy_bun` (62 → 78). Đây là mẫu có sẵn, chưa phải kết quả phiên này. Vong Hồn: tách tóc đen và nếp áo khỏi nền tối. Khô Cốt: đọc rõ sọ, tay và cung ở 1×. Quỷ Bùn: đọc khối bùn nặng và tay, giữ độ khác biệt với Thủ Lĩnh. Trước mỗi lượt, xác nhận ảnh đầu vào, vùng sửa, canvas, hướng nhìn, nền alpha và chi phí hiển thị. Thử một ứng viên Idle mỗi lần, đối chiếu gốc và Main, chỉ giữ bản tốt hơn, chốt Idle rồi dựng animation.
+- So sơ bộ bảng Idle: giữ Âm Binh Thủ Lĩnh (thân 99, toàn hình 127, 36 khung), Man Giáp và Hắc Vũ (36 khung/bộ), cùng Ngưu Đầu, Mã Diện, Hắc/Bạch Vô Thường đã đạt. So tiếp Quỷ Bùn Thủ Lĩnh với bản thường (114,8 px, còn dấu hiệu hình dáng cấp bậc khác mạnh), Khô Cốt với Quái Liêm Hồn Sứ, và Huyền Lang với Ma Khuyển Vương (silhouette gần nhau). Sáu Idle bổ sung: Tinh Anh 97–99 px, ba Boss Sư Đà Lĩnh 174–185 px. Hoàng Nha có đầu ước tính 88 px, cần đo lại phần sọ riêng. Đây là nhận xét từ bảng Idle, nghiệm thu từng bộ và kiểm trong game còn treo.
+- PixelLab đã đăng nhập. Vong Hồn thử 1 lượt Creator → Edit image → Pixen, No Background, nguồn `idle-moi.png` 128 × 128, Auto-add Off. Prompt chỉnh đầu/cổ vai, giữ tay, áo, đuôi và neo. Ứng viên trong Gallery đổi viền đuôi và nếp áo ngoài vùng cần sửa, chưa đạt; giữ nguồn. Creator vô hiệu hóa Inpaint; Pixelorama báo thiếu WebGL 2. Cần môi trường Pixelorama có WebGL 2 để khoanh vùng trước khi dùng thêm lượt. Lượt 2 dùng cùng nguồn và canvas, thu hẹp chỉ cằm/mặt bên trong tóc. So PNG 1×: xuất hiện vệt sáng trên đỉnh tóc, đường áo và đuôi vẫn bị vẽ lại. Kết luận hai ứng viên chưa đạt. Giữ bản nguồn, dừng Pixen toàn ảnh. Chưa dựng animation hay sửa asset game.
+
+- Chuẩn nghiệm thu và thứ tự rà soát đầy đủ tại [MONSTER_ART_MASTER.md](MONSTER_ART_MASTER.md). Các số dưới đây là chiều cao toàn Idle, theo thứ tự atlas game → mẫu bàn giao. Main A là tham chiếu chung. Chưa có thông số PixelLab đạt nghiệm thu.
+
+| ID | Cao toàn Idle | Canvas mẫu | Đầu mẫu ước tính | Nguồn Idle mẫu | Trạng thái | Animation mẫu | Lượt |
+|---|---:|---|---|---|---|---|---:|
+| `quai_04_vong_hon` | 73 → 72 px | 128 × 128 | 26 × 29 px | `sprite-de-sua/quai_04_vong_hon/idle-moi.png` | Đang chỉnh Idle | Chưa dựng | 2 |
+| `quai_06_oanhon_xa` | 67 → 85 px | 128 × 128 | 28 × 28 px | `sprite-de-sua/quai_06_oanhon_xa/idle-moi.png` | Chưa xử lý | Chưa dựng | 0 |
+| `quai_12_quy_bun` | 62 → 78 px | 128 × 128 | 33 × 30 px | `sprite-de-sua/quai_12_quy_bun/idle-moi.png` | Chưa xử lý | Chưa dựng | 0 |
+
+
+#### Rà soát tiếp ở 1× và 5×
+
+- Khô Cốt Cung Thủ: atlas 60 × 67 px, mẫu 53 × 85 px (bbox). Mẫu rõ sọ, bàn tay nắm cung và áo ở 1×. Mũ trùm làm đầu nhìn nặng, nhưng phần sọ lộ ra nhỏ hơn cả khối mũ. Giữ mẫu 85 px làm ứng viên Idle để kiểm map và đo sọ riêng. Giữ atlas đang chạy cho tới khi mẫu qua kiểm. Nếu sửa, ưu tiên đường viền mũ và cổ, giữ bàn tay và cung.
+- Quỷ Bùn thường: atlas 51 × 62 px, mẫu 66 × 78 px. Cả hai đọc ra dáng khom và tay dài, mẫu 78 px nhấn mạnh sọ/hốc mắt và ngón tay. Cần so trên nền bùn hoặc đá tối, giữ dáng khom. Nếu chỉnh đầu, giảm độ nặng của vòm sọ trong vùng khóa, giữ hàm và vai. Giữ atlas hiện hành trong lúc chờ.
+- Dạ Xoa Xích Quỷ (101 px) và Thực Nhân Cốt Yêu Thủ Lĩnh (102 px): tạm giữ; Dạ Xoa đọc bằng dáng đứng và xoa, Cốt Yêu bằng bề ngang, vai và chùy xương. Hai con ở vùng thấp của dải Thủ Lĩnh; ưu tiên kiểm cảm giác cấp bậc trong trận.
+- Quỷ Sai (83 px): ưu tiên kiểm độ đọc khi đặt trên map tối, đầu và thân chìm hơn vũ khí trong bản xem 1×. Ngưu Ma Vương và Ma Khuyển Vương (đều 118 px làm tròn): giữ atlas hiện hành, ưu tiên kiểm Ma Khuyển với Huyền Lang Yêu vì dáng đầu sói và cấu trúc áo giáp gần nhau.
+- Quái Liêm Hồn Sứ: atlas 94 × 89 px có dáng lao và hai lưỡi móc; mẫu 67 × 97 px chuyển thành sọ lớn, mũ trùm và một lưỡi thấy rõ. Giữ atlas vì mẫu đổi silhouette và cách đọc vũ khí, đồng thời cần thử scale hiện hành trước khi đưa mẫu vào game.
+- Lượt rà này dùng 0 lượt PixelLab. So 1× toàn nhóm, phóng 5× riêng Khô Cốt/Quỷ Bùn trên nền kiểm trung tính. Kiểm trên map thực tế và nghiệm thu tích hợp còn treo.
+
+
+- Kiểm nền thật từ asset game tại `0671c018`: Khô Cốt trên `g_vongxuyen.jpg`, Quỷ Bùn trên `g_hoangtuyen.jpg`, đặt cạnh Main A 104 px, hiển thị 1× và 2×. Ưu tiên mẫu Khô Cốt 85 px vì mắt sọ và tay/cung rõ. Quỷ Bùn 78 px rõ dáng và tay hơn atlas, nhưng mảng sáng của sọ gần tông nền Hoàng Tuyền; giữ atlas trong lúc xét chỉnh tương phản cục bộ. Đây là kiểm Idle tĩnh, chưa kiểm camera, neo hoặc animation trong trận. Không dùng thêm lượt. Từ đây mọi đợt sửa kèm ảnh và video so sánh trước/sau theo yêu cầu chủ game.
+
+- Khô Cốt: mô phỏng Idle trên nền Vong Xuyên ở tầm Vừa/Gần theo công thức camera game. Atlas hiện hành có 92 px alpha × 0,73043 ≈ 67,2 px thế giới; mẫu 85 px tại scale thử 1,0, nếu tái dùng 0,73043 sẽ chỉ còn 62,1 px. Neo mẫu thử (63,5; 126) để mép chân cách điểm neo 2 px, gần mức atlas cũ khoảng 2,2 px thế giới. Mẫu đọc rõ sọ và tay/cung ở tầm Vừa. Clip 10 giây và ảnh so sánh đã xuất. Chromium local thiếu binary nên đây là mô phỏng theo cấu hình, chưa kiểm gameplay. Chưa thay atlas hoặc scale trong game, chưa chốt Run/Attack, 0 lượt PixelLab thêm.
+
+- Chủ game duyệt chỉnh mũ Khô Cốt: hai mẫu đều cao 85 px. Đầu Khô Cốt tính cả mũ khoảng 28 × 28 px, Sơn Tặc bỏ đuôi khăn khoảng 22 × 27 px. Thu 2–3 px bề ngang từ phía sau mũ Khô Cốt; giữ phần mặt, đỉnh mũ, tay/cung, bao tên, thân, neo và chiều cao. Ưu tiên mask mép ngoài phía sau mũ, soi 1× cùng Sơn Tặc. Phiên này chưa có quyền điều khiển trình duyệt để chạy PixelLab; 0 lượt thêm, chưa xuất ứng viên. Khi có ứng viên, xuất ảnh/clip trước–sau.
+
+- Khô Cốt thử 1 lượt PixelLab Creator → Edit image → Pixen, ảnh nguồn `idle-moi.png` 128 × 128, No Background, Auto-add Off, yêu cầu bóp mép trái sau mũ 2–3 px. Đã so PNG 1× và 4× trên Vong Xuyên cạnh Sơn Tặc. Bbox nguồn (37,39,90,124), kết quả (36,36,90,123), cao 87 px thay vì 85. Có 1.964 pixel có nội dung đổi ở hàng 69 trở xuống. Loại ứng viên vì đổi ngoài mũ và lệch neo. Giữ mẫu Idle nguồn; lần tiếp theo cần sửa theo mask. Tổng bộ quái 3 lượt PixelLab, chưa dựng animation và chưa đổi atlas game.
+
+- Quỷ Bùn thử 1 lượt Creator → Edit image → Pixen, 128 × 128, No Background, Auto-add Off, tăng tương phản mảng sọ trên nền Hoàng Tuyền. Bbox giữ (31,46,97,124) và cao 78 px. Mảng sọ tách nền hơn nhưng kết quả đổi khối đầu và viền tay, có 2.013 pixel thay đổi dưới sọ (từ hàng 76), nên chưa chọn thay Idle nguồn. Đã xuất ảnh 1×/4× và video tĩnh. Tổng 4 lượt PixelLab. Kiểm Creator Classic/Pixen/Pro không tìm thấy điều khiển mask. Để tiếp tục chỉnh cục bộ, cần PixelLab Inpaint qua Pixelorama/Aseprite hoặc được chủ game duyệt dùng API/MCP chính thức. Chưa đổi atlas game.
 
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 

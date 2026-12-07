@@ -528,3 +528,14 @@ Ba con số chủ game hỏi:
 - Trạng thái phiên: `omen · bet · fight · done · fail · skip · gone · lost`.
 - **Nghiệm thu** `cong_cu/claude/test30/disu_reload.js` 18/18 (852×393): tải lại trước hiến tế, sau hiến tế, khi đánh Huyết Trì Ác Quỷ, ngay sau nhận thưởng (2 lần + qua checkpoint mới); không vượt 2 Huyết Quan/lượt; kết quả cố định theo seed; không nhân đôi tiền/Linh Hồn/đồ/Phôi; checkpoint cũ chạy được; điều kiện xuất hiện. Hồi quy: `disu_huyetquan.js`, `disu_engine.js` đạt, `stat_s0.js` (P0) ĐẠT; 0 lỗi trang.
 - **Lưu ý:** tải lại sau khi hiến tế thì HP trở về mức checkpoint (checkpoint vốn lưu HP), nhưng phiên đã mất nên không cược lại được.
+
+## 16. Nghiệm thu Huyết Quan + 4 Dị Sự còn lại (07/12)
+- Huyết Quan nghiệm thu (18/18). Chủ game chấp nhận: tải lại khi Dị Sự CHƯA xong thì HP về như đầu ải (mỗi ải vốn hồi đầy máu ở `startWave`), không hoàn lượt, không cược lại.
+- **Chặn exploit đã nhận thưởng mà được hoàn HP/tiền:** chi phí (`inst.costC` tiền trận, `inst.hpF` HP theo % tối đa) gắn vào lần phát thưởng kế tiếp (`paid[...].costC/hpF`). `diResume` cộng lại tiền thưởng TRỪ tiền đã trả; `diHpDebt()` (gọi SAU `startWave`/`openBreak` trong `resumeCP`) trừ lại HP đã hiến. Không đổi hệ checkpoint.
+- **4 Dị Sự bật (`impl:1`), cùng Engine + phiên H6/H7/H9:** điều kiện xuất hiện, phần thưởng = mục 3 và 6 (baseline TẠM).
+  - Quỷ Tân Nương (`escort`): kiệu `Dp_ht_xe` máu 150%, đi 60 px/s khi người chơi trong 220 px, 3 đợt phục kích; kiệu vỡ hoặc xa >450 px quá 8 s → Quỷ Tân Nương (Tinh Anh `cuongthi2` máu ×2,2) + Oán Hỉ; Từ chối = Oán Hỉ 45 s; Đốt kiệu = 15% tiền, 6 Cương Thi Hỉ Phục. Thắng rước: Hỉ Khí 90 s.
+  - Âm Binh Mượn Đường (`evade`): hành lang cao 140 px, cảnh báo 2 s, đoàn 10 âm binh (hình nộm `drawEnemy`, không AI) đi 14 s; chạm ≤1 → thắng + Âm Phù 60 s; ≥2 → 6 âm binh truy kích 25 s, không thưởng. Chặn = 12 âm binh + Quỷ Tướng. Dâng lễ = 10% tiền.
+  - Quỷ Đả Tường (`maze`, không NPC, điềm báo là vệt sương): vòng sương 520 px giữ người chơi bên trong; 3 cột `Dp_cotden` số mờ, chỉ tính khi BƯỚC VÀO cột, sai thì về cột 1, xáo số, sinh 3 quái, khựng 1 s. Thắp nến = 1 bình thuốc (không có thì 12% tiền), số hiện rõ, thưởng nửa. Phá sương = 25 quái / 40 s. Hết giờ: Mê Hồn 30 s.
+  - Quỷ Thị (`trade`, chỉ khi có ≥2 Linh Hồn hoặc đồ chưa mặc): bày 3/5 sạp theo seed, mỗi sạp đổi một lần (khóa phát thưởng theo sạp `id:sN`), không có giờ chơi (hộp thoại tạm dừng trận).
+- **Dị Khí** (`DIK`, `diMod`, `G.diMods`, hiện trong hàng biểu tượng cạnh chân dung): Oán Hỉ +15% sát thương nhận (1 dòng trong `hurtPlayer`), Mê Hồn −20% / Âm Phù +10% tốc chạy (`diSpdMul`), Hỉ Khí hồi 1,5% sinh lực mỗi 5 s, Quỷ Lộc +15% Đồng Tệ (`coinDrop`). Chưa làm: +12 May mắn của Hỉ Khí (đụng chỉ số P0).
+- Test `cong_cu/claude/test30/disu_all.js` 24/24 (2 lần liên tiếp), hộp Quỷ Thị vừa khung ở 550×278, 811×260.

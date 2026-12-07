@@ -23,3 +23,5 @@ Mỗi dòng: ngày · quyết định · nơi có chi tiết. Không hỏi lại
 - H10 · Huyết Quan: 3 map Lịch Luyện, ải 2–5, cấp ≥8, tối đa 2/lượt (baseline thử nghiệm)
 - 06/12 · Hệ số thưởng ×(1 + 0,25 × bậc) chỉ cho tiền và Linh Hồn, không nhân tỉ lệ rơi đồ/Phôi
 - 06/12 · Chưa mở rộng 4 Dị Sự còn lại khi Huyết Quan chưa đạt; chưa cân bằng chính thức
+- 07/12 · Nghiệm thu Huyết Quan. Tải lại khi Dị Sự chưa xong: HP về như checkpoint, không hoàn lượt/cược lại; ĐÃ nhận thưởng thì không hoàn HP/tiền đã trả (`diHpDebt`)
+- 07/12 · Triển khai 4 Dị Sự còn lại theo thiết kế mục 3 + baseline tạm; Dị Khí có hiệu lực (chi tiết `RANDOM_HORROR_EVENTS.md` mục 16)
