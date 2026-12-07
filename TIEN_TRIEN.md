@@ -96,3 +96,4 @@ Game vốn là bản Tây Du, đang chuyển chủ đề sang **khử tà diệt
 - **Âm Giới đã nối vào game (25/11):** ô ở sảnh, 2 lượt/ngày, mốc mỗi trùm, mỗi tầng: diệt âm binh → kẻ canh → rương → cổng lên tầng. Đang mở tầng 1–3 (chặng 1). Số liệu tạm, chưa cân bằng.
 
 - (07/12) Prompt 02 trang bị: `EQUIPMENT_DESIGN.md` + khối dữ liệu `07/12 PROMPT 02` (7 phẩm, 13 mốc, 54 vũ khí, set bonus, Trấn Tà, trait; chưa kích hoạt). Test `test30/equip_p02.js`.
+- (07/12) 13 icon mới (6 sảnh 3D + 7 outline) đã tích hợp; test `test30/icon13.js`.
