@@ -28,3 +28,8 @@ Mỗi dòng: ngày · quyết định · nơi có chi tiết. Không hỏi lại
 - (07/12) Dị Sự xuất hiện 2 lớp: điều kiện tự nhiên + hạn mức theo chặng 5 ải vượt thật (24%, cố định theo hạt giống save), tối đa 1/lượt, không giới hạn ngày; thưởng chính = đồ độc quyền, nguyên liệu cường hóa, Phôi Bí Tịch (Dị Khí phụ); Hỉ Khí +12 May mắn chờ P0. Chi tiết `RANDOM_HORROR_EVENTS.md` mục 17.
 - 07/12 · Dị Sự xuất hiện qua điều kiện đặc trưng tự nhiên (trig) trong chặng đủ tư cách + dự phòng 75 giây ở 2 ải cuối chặng, tổng ≈24%; Âm Binh +24 là nhiệm vụ ẩn nohit, không sửa game (`RANDOM_HORROR_EVENTS.md` mục 18)
 - 07/12 · Nghiệm thu mục 18: Dị Sự định sẵn theo seed mỗi chặng (`diDesig`), fallback chỉ cho chặng trúng 24% và chỉ tính giờ chơi thật (bỏ AFK 5 giây); Prompt 14 hoàn thành kỹ thuật, ngưỡng cân bằng chuyển Alpha (`RANDOM_HORROR_EVENTS.md` mục 19)
+
+## 07/12 Prompt 02 trang bị
+- Dữ liệu 7 phẩm/13 mốc/54 vũ khí/hiệu ứng bộ 2-4-6/Trấn Tà/trait chỉ là config chưa kích hoạt, nối vào drop khi Alpha duyệt hệ số.
+- Không thêm migration; "2 dòng chính" chỉ ghi nhận, không đổi dòng chính hiện có (tránh lệch cân bằng).
+- Alpha 4 phái đại diện: Mao Sơn, Thiên Cương, Trảm Yêu Ty, Truy Nguyệt (có thể đổi, đảo ngược được).

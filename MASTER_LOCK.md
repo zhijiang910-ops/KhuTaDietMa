@@ -19,3 +19,7 @@ Bản sao bất biến: `nguon/master_lock/` (hash trong `SHA256SUMS.txt`). **Kh
 - Tốc độ hiện tại (khung): idle 4, run 8, attack(A) 8, attack2(B) 8→7 dùng, attack3(C) 10, hit 4, death 4.
 - Khóa nhận diện: giới tính, tỷ lệ, tóc/màu/phụ kiện, trang phục/họa tiết/bảng màu, thiết kế kiếm, pixel density, độ dày outline, góc nhìn, pivot, kích thước hiển thị. Không dùng nhân vật 3D của Hovl, không tạo nhân vật mới.
 - Quy tắc kiểm frame mới: so với Master ở 1× và phóng nearest-neighbor; frame nào PixelLab đổi trang phục/kiếm/màu/tỷ lệ/mặt thì **FAIL**, không generate lại nhân vật từ đầu.
+
+## Prompt 02 · Trang bị (07/12, đã chốt)
+- 8 ô giữ nguyên; 7 phẩm (1–5 mở, 6–7 khóa, dữ liệu baseline); 7 bộ, 13 mốc (1/15, 30/45, 60/75, 90/105, 120/135, 150/165, 180); mốc giữa = nâng cấp cấp món, giữ hình/phẩm/cường hóa/dòng phụ.
+- Tách `itemId`/`itemLevel`/`setId`/`appearanceId`; vũ khí là lớp riêng, animation theo họ; 54 vũ khí (42 thường + 12 boss) theo 3 giai đoạn 24/36/54. Chi tiết: `EQUIPMENT_DESIGN.md`.
