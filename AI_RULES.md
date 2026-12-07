@@ -54,3 +54,11 @@ Cập nhật ngắn trong `TASK_QUEUE.md` (+ `TIEN_TRIEN.md`, `DECISIONS.md` n�
 - Khi triển khai điều chỉnh chất lượng tự động, dùng ngưỡng ổn định và thời gian chờ để tránh đổi mức liên tục; ưu tiên tái sử dụng cơ chế hiện có.
 - UI Thụ Lộc và tương tác tương tự: ưu tiên ảnh tĩnh tối ưu dung lượng, CSS transform/opacity ngắn, particle giới hạn; không dùng model 3D thật, WebGL riêng hoặc GIF/video chạy liên tục nếu không cần. Nếu lag, giảm ngay về đổi ảnh và chuyển động tối giản.
 - AI được quyền tự giảm hiệu ứng trang trí trong phạm vi nhiệm vụ để bảo đảm hiệu năng, không cần hỏi lại. Báo cáo ngắn kết quả đo, thay đổi và giới hạn kiểm thử theo quy tắc bàn giao.
+
+## 8. Roadmap tập trung (chủ game duyệt 08/12)
+- Mọi AI (Claude, Gemini, Codex và agent khác) đọc `GAME_ROADMAP.md` khi bắt đầu phiên, sau đó chỉ đọc nhiệm vụ liên quan trong `TASK_QUEUE.md`.
+- Đăng ký Task ID, người phụ trách, phạm vi và trạng thái trước khi sửa. Cập nhật dòng Roadmap liên quan khi nhận việc, đổi trạng thái, gặp blocker hoặc bàn giao; chi tiết commit/test lưu tại TASK_QUEUE, không chép log.
+- Phân biệt TECH (mốc kỹ thuật), REVIEW (chờ duyệt), DONE (nghiệm thu đủ), LOCKED (chủ game khóa), UNVERIFIED (chưa xác minh), PARTIAL, TODO, DOING, BLOCKED. Không coi config chưa kích hoạt hoặc video mô phỏng là nghiệm thu gameplay.
+- Khi bàn giao, ghi branch/commit, test thực chạy, blocker, bước tiếp theo. Nếu chưa push, nói rõ; không ghi DONE thiếu bằng chứng. Giữ nguyên các quyết định khóa.
+- Roadmap là bản tổng quan, TASK_QUEUE là phân công chi tiết, TIEN_TRIEN là lịch sử, DECISIONS là quyết định. Nếu lệch nhau, đối chiếu nguồn và cập nhật đúng dòng; không ghi đè việc phiên khác.
+- Báo cáo định kỳ 09:00 và 21:00 giờ Việt Nam chỉ đọc repo, nêu thay đổi, việc chờ duyệt và bước tiếp; không tự sửa code.
