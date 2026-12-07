@@ -6049,6 +6049,14 @@ html body #lobby #lbStage #lbDoor .lbtag::after{content:"";position:absolute;lef
 
 @media (max-height:300px){html body #lbm.fr3 .pnav button .pnic{width:17px!important;height:17px!important}html body #lbm.fr3 .fbt{font-size:11px!important;letter-spacing:0!important;gap:3px!important}html body #lbm.fr3 .fbt,html body #lbm.fr3 .fbt *{font-size:11px!important}html body #lbm.fr3 .nvc::before,html body #lbm.fr3 .nvc::after{display:none!important}}
 </style>
+<style id="dockAlign">
+/* 07/12 căn icon + chữ thanh dưới: MỘT khối căn giữa ô (trên = dưới, trái = phải), icon nằm trọn trong ô */
+html body #lobby #lbGrid.lbgrid.g7>.lbt.lbt[data-s]{container-type:size;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important}
+html body #lobby #lbGrid.lbgrid.g7>.lbt.lbt[data-s]>i{flex:none!important;width:54cqh!important;height:54cqh!important;min-width:0!important;max-width:none!important;margin:0!important}
+html body #lobby #lbGrid.lbgrid.g7>.lbt.lbt[data-s]>b{flex:none!important;margin:2cqh 0 0!important;padding:0!important;line-height:1.3!important;height:auto!important;max-width:96%!important}
+html body #lobby #lbGrid.lbgrid.g7>.lbt.lbt[data-s]>small{position:absolute!important}
+html body #lobby #lbGrid.lbgrid.g7>.lbt.lbt[data-s]>i{width:64cqh!important;height:64cqh!important}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
