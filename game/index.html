@@ -6356,7 +6356,8 @@ html body #hud #topRow #top #tbar #wbar{min-width:24px;flex:1 1 auto}
 html body #hud #topRow #top #wtime{position:absolute!important;top:calc(100% + 4px)!important;left:50%!important;transform:translateX(-50%)!important;margin:0!important;white-space:nowrap}
 html body #hud #topRow #curRow{position:static!important;flex:none;top:auto!important;right:auto!important;left:auto!important;margin:0!important}
 html body #hud #topRow #pauseBtn{position:relative!important;right:auto!important;top:auto!important;left:auto!important;flex:none;margin:0!important}
-@media (max-width:700px){html body #hud #topRow{gap:6px!important;left:max(198px,calc(env(safe-area-inset-left) + 194px))!important}html body #hud #topRow #top #tbar{padding-left:9px!important;padding-right:9px!important;gap:5px!important}html body #hud #topRow #top #tbar #wtxt{display:none!important}}
+@media (max-width:700px){html body #hud #topRow{gap:6px!important;left:max(198px,calc(env(safe-area-inset-left) + 194px))!important}html body #hud #topRow #top #tbar{padding-left:8px!important;padding-right:8px!important;gap:4px!important}html body #hud #topRow{gap:4px!important;right:max(6px,env(safe-area-inset-right))!important;left:max(201px,calc(env(safe-area-inset-left) + 197px))!important}html body #hud #topRow #curRow{gap:3px!important}html body #hud #topRow #curRow #coins,html body #hud #topRow #curRow #souls{padding:2px 5px 2px 3px!important;gap:3px!important}html body #hud #topRow #curRow #coinv,html body #hud #topRow #curRow #soulv{font-size:13px!important;min-width:0!important}html body #hud #topRow #top{min-width:184px!important}html body #hud #topRow #top #tbar #wbar{min-width:52px}html body #hud #topRow #top #tbar #tWave{font-size:10px!important}}
+@media (max-width:600px){html body #hud #topRow #curRow #coins::before,html body #hud #topRow #curRow #souls::before{width:16px!important;height:16px!important}html body #hud #topRow #curRow #coinv,html body #hud #topRow #curRow #soulv{font-size:12px!important}html body #hud #topRow #curRow #coins,html body #hud #topRow #curRow #souls{padding:2px 4px 2px 3px!important;gap:2px!important}}
 </style>
 <style id="gearTip2">/* 07/12 panel chi tiết: tên trái / giá trị phải, nhóm ngăn bằng đường kẻ mảnh, dòng chính vàng nhạt, dòng phụ xanh ngọc */
 #inv #ipStat .gtip .gtn{color:var(--rc,#f0e0c0)!important}
@@ -12995,7 +12996,7 @@ function rollCounter(element,oldValue,value){
 function hud(dt){if(P&&!Number.isFinite(P.hp)&&!window.__hpNaN){window.__hpNaN={hp:P.hp,S:S.hp,wave:G&&G.wave,sw:G&&G.sw,fl:G&&G.am&&G.am.floor,t:G&&G.t};console.error('[HP NaN]',JSON.stringify(window.__hpNaN))}
  if(!G)return;
  if(noticeT>0){noticeT-=dt;if(noticeT<=0)el.notice.classList.remove('on')}
- setT('c',el.coinv,G.coins);{let fly=0;if(G.vd)for(const d of G.vd)if(d.k==='soul')fly+=d.v||1;setT('sl',el.soulv,Math.max(0,Math.round((save.linhhon||0)-fly)))}updPots();{const cdv=Math.max(0,potCd/POT_CD);if(last.pcd!==cdv){last.pcd=cdv;for(const b of document.querySelectorAll('#skills .potc i'))b.style.setProperty('--cd',cdv)}} 
+ const cmp=v=>(window.innerWidth<=700&&v>=10000)?(v>=1e6?(v/1e6).toFixed(1)+'M':Math.round(v/1000)+'K'):v;setT('c',el.coinv,cmp(G.coins));{let fly=0;if(G.vd)for(const d of G.vd)if(d.k==='soul')fly+=d.v||1;setT('sl',el.soulv,cmp(Math.max(0,Math.round((save.linhhon||0)-fly))))}updPots();{const cdv=Math.max(0,potCd/POT_CD);if(last.pcd!==cdv){last.pcd=cdv;for(const b of document.querySelectorAll('#skills .potc i'))b.style.setProperty('--cd',cdv)}} 
  if(last.kk!==G.kills){
   rollCounter(el.killv,last.kk,G.kills);
   last.kk=G.kills;
