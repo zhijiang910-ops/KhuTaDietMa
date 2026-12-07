@@ -12322,7 +12322,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
 
 
 
-/* === PASS 15 (0612p16): U LINH LAN HOA TINH CHINH & QUY MON QUAN KINH DI 3 NHIP === */
+/* === PASS 15 (0612p38): U LINH LAN HOA TINH CHINH & QUY MON QUAN KINH DI 3 NHIP === */
 (function(){
   const st = document.getElementById('lbStage');
   const lobby = document.getElementById('lobby');
@@ -12368,119 +12368,501 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
     return (plumeCache[ck] = c);
   }
 
-  const WISPS = [
-    { x: 0.2085, y: 0.520, ry: 0.605, s: 0.94, cShadow: '5,20,18',  cDeep: '8,108,84',   cMid: '42,226,170', cCore: '214,255,238', rgbMid: [42,226,170],  rgbCore: [214,255,238], ph: 0.35, dx: 0.0055, dy: 0.0082 },
-    { x: 0.3145, y: 0.650, ry: 0.724, s: 0.86, cShadow: '5,16,30',  cDeep: '12,80,162',  cMid: '62,188,252', cCore: '220,246,255', rgbMid: [62,188,252],  rgbCore: [220,246,255], ph: 2.15, dx: 0.0058, dy: 0.0078 },
-    { x: 0.4260, y: 0.444, ry: 0.566, s: 0.52, cShadow: '5,18,16',  cDeep: '10,102,82',  cMid: '52,218,168', cCore: '214,255,236', rgbMid: [52,218,168],  rgbCore: [214,255,236], ph: 3.85, dx: 0.0040, dy: 0.0062 },
-    { x: 0.8982, y: 0.558, ry: 0.595, s: 0.62, cShadow: '16,7,26',  cDeep: '82,32,158',  cMid: '172,108,252',cCore: '238,224,255', rgbMid: [172,108,252], rgbCore: [238,224,255], ph: 1.45, dx: 0.0036, dy: 0.0060 },
-    { x: 0.9495, y: 0.610, ry: 0.644, s: 0.52, cShadow: '24,7,9',   cDeep: '148,26,24',  cMid: '244,92,58',  cCore: '255,228,196', rgbMid: [244,92,58],   rgbCore: [255,228,196], ph: 4.75, dx: 0.0032, dy: 0.0054 }
+  // ============================================================================
+  // 1. TRANG TRÍ MÔI TRƯỜNG SẢNH CỔ MIẾU ĐÊM MƯA (BỎ MA TRƠI — ĐIỆN ẢNH TỰ NHIÊN 60 FPS, 0 SHADOWBLUR)
+  // Neo trực tiếp vào kiến trúc thật của sanh.webp (1672×941):
+  // - Ánh lồng đèn đỏ Quỷ Môn & đèn dầu Đàn Tế thở ấm + bóng nước lăn tăn trên mặt gạch đá ướt
+  // - Lá phong đỏ cổ miếu xoay lật 3D theo gió mưa đêm, bắt sáng ấm khi bay ngang lồng đèn
+  // - Khói trầm hương & tàn hương vàng bay lên từ 2 lư hương Thỉnh Thần
+  // - Dải sương lạnh mỏng trôi là là qua Cầu Đá, Sân Miếu & Bậc Thềm + chuông đồng hiên miếu ngân khẽ theo gió
+  // ============================================================================
+  const bridgeEl = document.getElementById('lbBridge');
+  const altarEl  = document.getElementById('lbAltar');
+
+  // 4 nguồn sáng kiến trúc thật trên nền sanh.webp (tọa độ chuẩn hóa 0..1)
+  const ARCH_LIGHTS = [
+    { id: 'bridge', x: 0.168, y: 0.468, ry: 0.692, rScale: 0.92, baseA: 0.085, cDeep: '168,84,28',  cMid: '232,152,68', cCore: '255,228,172', rgbMid: [232,152,68], rgbCore: [255,228,172], ph: 0.7 },
+    { id: 'altar',  x: 0.354, y: 0.438, ry: 0.636, rScale: 1.06, baseA: 0.105, cDeep: '184,96,26',  cMid: '244,168,66', cCore: '255,238,186', rgbMid: [244,168,66], rgbCore: [255,238,186], ph: 2.1 },
+    { id: 'lantL',  x: 0.571, y: 0.346, ry: 0.654, rScale: 1.12, baseA: 0.110, cDeep: '172,24,20',  cMid: '238,68,42',  cCore: '255,212,150', rgbMid: [238,68,42],  rgbCore: [255,212,150], ph: 3.4 },
+    { id: 'lantR',  x: 0.801, y: 0.330, ry: 0.646, rScale: 1.08, baseA: 0.105, cDeep: '168,22,20',  cMid: '234,64,40',  cCore: '255,208,146', rgbMid: [234,64,40],  rgbCore: [255,208,146], ph: 5.0 }
   ];
-  const sparks = [];
 
-  function drawWaterReflection(g, cx, ry, R, t, w) {
-    const [mr, mg, mb] = w.rgbMid;
-    const [cr, cg, cb] = w.rgbCore;
-    g.save();
-    g.globalCompositeOperation = 'lighter';
-    const baseW = R * (1.75 + Math.sin(t * 3.1 + w.ph) * 0.22);
-    const baseH = Math.max(1.4, R * 0.25);
-    const rg = g.createRadialGradient(cx, ry, 0, cx, ry, baseW);
-    rg.addColorStop(0, `rgba(${mr},${mg},${mb},0.22)`);
-    rg.addColorStop(0.6, `rgba(${mr},${mg},${mb},0.07)`);
-    rg.addColorStop(1, `rgba(${mr},${mg},${mb},0)`);
-    g.fillStyle = rg;
-    g.beginPath(); g.ellipse(cx, ry, baseW, baseH, 0, 0, Math.PI * 2); g.fill();
+  // 2 lư hương thật tại Đàn Thỉnh Thần (khớp .lbinc-a 33.6%,44.9% & .lbinc-b 39.0%,45.2%)
+  const CENSERS = [
+    { x: 0.336, y: 0.449, ph: 0.4 },
+    { x: 0.390, y: 0.452, ph: 2.9 }
+  ];
 
-    for (let k = 0; k < 2; k++) {
-      const sOff = (k === 0 ? -0.16 : 0.24) * R + Math.sin(t * 4.0 + w.ph + k * 2.1) * R * 0.09;
-      const sw = R * (0.86 - k * 0.24) * (0.85 + 0.15 * Math.sin(t * 5.1 + w.ph + k));
-      g.strokeStyle = k === 0 ? `rgba(${cr},${cg},${cb},0.22)` : `rgba(${mr},${mg},${mb},0.16)`;
-      g.lineWidth = Math.max(0.85, R * 0.09);
+  // 5 dải sương đêm mỏng trôi ngang mặt cầu đá & sân gạch ướt
+  const COURTYARD_MISTS = [
+    { x: 0.19, y: 0.715, w: 0.28, h: 0.082, vx: -0.011, alpha: 0.19, variant: 0, flip:  1, ph: 0.5 },
+    { x: 0.46, y: 0.768, w: 0.33, h: 0.090, vx: -0.009, alpha: 0.16, variant: 1, flip: -1, ph: 2.2 },
+    { x: 0.74, y: 0.668, w: 0.30, h: 0.084, vx: -0.012, alpha: 0.18, variant: 2, flip:  1, ph: 3.8 },
+    { x: 0.88, y: 0.785, w: 0.32, h: 0.088, vx: -0.010, alpha: 0.15, variant: 0, flip: -1, ph: 5.1 },
+    { x: 0.33, y: 0.635, w: 0.25, h: 0.072, vx: -0.008, alpha: 0.14, variant: 1, flip:  1, ph: 1.4 }
+  ];
+
+  const incenseEmbers = [];
+  const incenseWisps  = [];
+  const waterRipples  = [];
+  const rainDrops     = [];
+  const mapleLeaves   = [];
+  const bellChimes    = [];
+  let nextWindChimeAt = 5.5;
+
+  // Pre-bake 3 mẫu Lá Phong Cổ Miếu (64×64) để xoay lật 3D mượt 60 FPS không tốn CPU vẽ Bezier mỗi frame
+  let mapleStampBank = null;
+  function getMapleLeafStamps() {
+    if (mapleStampBank) return mapleStampBank;
+    const palettes = [
+      { body0: '#9e1f1b', body1: '#4d0b0c', vein: 'rgba(255,168,96,0.38)', rim: 'rgba(255,198,120,0.92)' },
+      { body0: '#b8321e', body1: '#5c120d', vein: 'rgba(255,184,108,0.42)', rim: 'rgba(255,212,134,0.94)' },
+      { body0: '#861a22', body1: '#3d080d', vein: 'rgba(242,144,88,0.34)',  rim: 'rgba(255,186,112,0.88)' }
+    ];
+    const bakeOne = (pal, litMode) => {
+      const c = document.createElement('canvas');
+      c.width = c.height = 64;
+      const g = c.getContext('2d');
+      g.translate(32, 34);
+      // 5-lobed classic East Asian maple silhouette
       g.beginPath();
-      g.moveTo(cx - sw, ry + sOff);
-      g.lineTo(cx + sw, ry + sOff);
-      g.stroke();
-    }
-    g.restore();
+      g.moveTo(0, 14);
+      g.bezierCurveTo(-3, 12, -10, 15, -16, 12);
+      g.bezierCurveTo(-13, 7, -11, 5, -23, 2);
+      g.bezierCurveTo(-16, -3, -14, -5, -19, -14);
+      g.bezierCurveTo(-10, -11, -7, -12, -6, -24);
+      g.bezierCurveTo(-2, -17, -1, -17, 0, -27);
+      g.bezierCurveTo(1, -17, 2, -17, 6, -24);
+      g.bezierCurveTo(7, -12, 10, -11, 19, -14);
+      g.bezierCurveTo(14, -5, 16, -3, 23, 2);
+      g.bezierCurveTo(11, 5, 13, 7, 16, 12);
+      g.bezierCurveTo(10, 15, 3, 12, 0, 14);
+      g.closePath();
+
+      if (litMode) {
+        const lg = g.createRadialGradient(-4, -6, 2, 0, -4, 26);
+        lg.addColorStop(0, 'rgba(255,222,148,0.95)');
+        lg.addColorStop(0.55, 'rgba(244,112,48,0.65)');
+        lg.addColorStop(1, 'rgba(180,38,24,0)');
+        g.fillStyle = lg;
+        g.fill();
+        g.strokeStyle = pal.rim;
+        g.lineWidth = 1.35;
+        g.stroke();
+      } else {
+        const bg = g.createLinearGradient(-18, -24, 16, 16);
+        bg.addColorStop(0, pal.body0);
+        bg.addColorStop(1, pal.body1);
+        g.fillStyle = bg;
+        g.fill();
+        // Cuống lá & gân lá mảnh
+        g.strokeStyle = pal.vein;
+        g.lineWidth = 1.05;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(0, 21); g.lineTo(0, -21);
+        g.moveTo(0, 2);  g.lineTo(-14, -10);
+        g.moveTo(0, 2);  g.lineTo(14, -10);
+        g.moveTo(0, 8);  g.lineTo(-16, 2);
+        g.moveTo(0, 8);  g.lineTo(16, 2);
+        g.stroke();
+      }
+      return c;
+    };
+    mapleStampBank = palettes.map(p => ({ base: bakeOne(p, false), lit: bakeOne(p, true) }));
+    return mapleStampBank;
   }
 
-  // Ma Trơi Lân Hỏa tinh chỉnh: Bỏ hạt xoay cơ học, dịu tâm trắng, thêm đuôi khói mảnh vuốt dưới đáy & 2 lưỡi lửa ma tách ngọn tự nhiên!
-  function drawEtherealGhostWisp(g, cx, cy, R, t, w, driftVx) {
-    const shadowSpr = getSoftPlume(w.cShadow, 0.44, 0.20);
-    const deepSpr   = getSoftPlume(w.cDeep,   0.54, 0.27);
-    const midSpr    = getSoftPlume(w.cMid,    0.35, 0.15);
-    const coreSpr   = getSoftPlume(w.cCore,   0.44, 0.16);
+  function spawnMapleLeaf(cw, ch, initialScatter) {
+    // Xuất phát từ tán cây / mái hiên cổ miếu phía trên bên phải, trôi chéo qua sân theo chiều gió mưa ~11°
+    const x = initialScatter ? (Math.random() * cw * 1.12) : (cw * (0.52 + Math.random() * 0.62));
+    const y = initialScatter ? (Math.random() * ch * 0.74) : (-ch * (0.03 + Math.random() * 0.16));
+    const depth = 0.68 + Math.random() * 0.56; // xa -> gần tạo chiều sâu 3D
+    return {
+      x, y, depth,
+      vx: -cw * (0.036 + Math.random() * 0.028) * (0.8 + 0.35 * depth),
+      vy:  ch * (0.046 + Math.random() * 0.032) * (0.8 + 0.32 * depth),
+      size: cw * (0.0058 + Math.random() * 0.0036) * depth,
+      yaw: Math.random() * 6.28,
+      vyaw: (Math.random() - 0.5) * 2.4,
+      tumble: Math.random() * 6.28,
+      vtumble: 2.2 + Math.random() * 2.6,
+      swayPh: Math.random() * 6.28,
+      swayFreq: 1.4 + Math.random() * 1.2,
+      floorY: ch * (0.68 + Math.random() * 0.16),
+      variant: (Math.random() * 3) | 0,
+      rippled: false
+    };
+  }
 
-    const flicker = 1 + 0.09 * Math.sin(t * 5.2 + w.ph) + 0.05 * Math.cos(t * 8.7 + w.ph * 1.7);
-    const H = R * 3.45 * flicker;
-    const wind = -driftVx * R * 0.55 + Math.sin(t * 2.6 + w.ph) * R * 0.42 + Math.sin(t * 5.8 + w.ph * 1.4) * R * 0.15;
+  function ensureMaplePool(cw, ch, isLite) {
+    const target = isLite ? 6 : 14;
+    while (mapleLeaves.length < target) {
+      mapleLeaves.push(spawnMapleLeaf(cw, ch, true));
+    }
+    if (mapleLeaves.length > target) mapleLeaves.length = target;
+  }
+
+  // Khởi tạo màn mưa đêm mảnh rơi xiên ~11° khớp đúng góc mưa vẽ trong nền sanh.webp
+  function ensureRainPool(cw, ch, isLite) {
+    const targetN = isLite ? 30 : 68;
+    while (rainDrops.length < targetN) {
+      rainDrops.push({
+        x: Math.random() * cw * 1.14,
+        y: Math.random() * ch * 0.86,
+        spd: (0.50 + Math.random() * 0.36) * ch,
+        len: (0.024 + Math.random() * 0.027) * ch,
+        seed: Math.random() * 6.28
+      });
+    }
+    if (rainDrops.length > targetN) rainDrops.length = targetN;
+  }
+
+  // Nhịp thở tự nhiên của ngọn đèn dầu / lồng đèn cổ miếu trước gió đêm
+  function getCandleBreath(t, ph) {
+    const slow = 0.5 + 0.5 * Math.sin(t * 1.65 + ph);
+    const gust = 0.5 + 0.5 * Math.sin(t * 4.35 + ph * 2.13);
+    const micro = 0.5 + 0.5 * Math.sin(t * 9.4 + ph * 3.7);
+    return 0.68 + 0.24 * slow + 0.14 * gust + 0.06 * micro;
+  }
+
+  // Bóng đèn lồng & đèn đàn tế loang lăn tăn trên mặt gạch đá ướt mưa
+  function drawLanternWetReflection(g, cx, ry, R, t, lt, pulse) {
+    const [mr, mg, mb] = lt.rgbMid;
+    const [cr, cg, cb] = lt.rgbCore;
+    const alphaK = lt.baseA * pulse * 1.35;
 
     g.save();
-    g.globalCompositeOperation = 'source-over';
-    g.drawImage(shadowSpr, cx - R * 1.45, cy - R * 1.65, R * 2.90, R * 3.10);
-
     g.globalCompositeOperation = 'lighter';
-    g.globalAlpha = 0.46;
-    g.drawImage(deepSpr, cx - R * 2.35, cy - R * 2.75, R * 4.70, R * 4.50);
 
-    // Đuôi âm hỏa mảnh vuốt nhọn mềm dưới đáy theo hướng trôi
-    for (let ti = 1; ti <= 4; ti++) {
-      const tu = ti / 4;
-      const tx = cx - wind * tu * 0.52 + Math.sin(t * 4.2 + w.ph + tu * 2.2) * R * 0.12;
-      const ty = cy + R * (0.24 + tu * 0.92);
-      const tr = R * (0.58 * (1 - tu * 0.72));
-      g.globalAlpha = (1 - tu) * 0.52;
-      g.drawImage(deepSpr, tx - tr, ty - tr * 1.15, tr * 2.0, tr * 2.3);
+    const puddleSp = getSoftPlume(lt.cMid, 0.34, 0.13);
+    const pw = R * (3.2 + Math.sin(t * 2.1 + lt.ph) * 0.24);
+    const ph = Math.max(4.0, R * 0.62);
+    g.globalAlpha = Math.min(0.42, alphaK * 1.05);
+    g.drawImage(puddleSp, cx - pw, ry - ph, pw * 2, ph * 2);
+
+    // 5 ngấn sóng nước ngang bị mưa cắt lăn tăn
+    const streakDepth = R * 2.35;
+    for (let si = 0; si < 5; si++) {
+      const su = si / 4;
+      const sy = ry - R * 0.10 + su * streakDepth;
+      const waveShift = Math.sin(t * 3.8 + lt.ph + si * 1.55) * R * (0.14 + su * 0.20);
+      const sw = R * (0.92 - su * 0.54) * (0.88 + 0.12 * Math.sin(t * 4.9 + si));
+      const sa = (1 - su * 0.74) * (si === 0 ? 0.26 : 0.17) * (alphaK * 3.1);
+      g.strokeStyle = si === 0
+        ? `rgba(${cr},${cg},${cb},${Math.min(0.36, sa).toFixed(3)})`
+        : `rgba(${mr},${mg},${mb},${Math.min(0.26, sa).toFixed(3)})`;
+      g.lineWidth = Math.max(0.95, R * (0.10 - su * 0.035));
+      g.beginPath();
+      g.moveTo(cx + waveShift - sw, sy);
+      g.lineTo(cx + waveShift + sw, sy);
+      g.stroke();
     }
-
-    // Thân Lân Hỏa chính uốn lượn tự nhiên
-    const N = 13;
-    for (let i = 0; i < N; i++) {
-      const u = i / (N - 1);
-      const sCurve = Math.sin(u * Math.PI * 1.65 - t * 4.9 - w.ph) * R * (0.38 * u + 0.18 * u * u) + wind * Math.pow(u, 1.28);
-      const px = cx + sCurve;
-      const py = cy + R * 0.18 - u * H;
-      const rad = R * (0.96 * Math.pow(1 - u * 0.86, 1.22) * (0.90 + 0.15 * Math.sin(u * 2.9 - t * 3.2)));
-      const stretchY = 1.22 + u * 0.62;
-      g.globalAlpha = (1 - Math.pow(u, 1.50)) * 0.86;
-      g.drawImage(deepSpr, px - rad * 1.24, py - rad * stretchY * 1.12, rad * 2.48, rad * stretchY * 2.24);
-      g.globalAlpha = (1 - Math.pow(u, 1.32)) * 0.76;
-      g.drawImage(midSpr,  px - rad * 0.90, py - rad * stretchY * 0.94, rad * 1.80, rad * stretchY * 1.88);
-    }
-
-    // Hai lưỡi lửa ma bất đối xứng tách ngọn liếm nhẹ lên không trung
-    for (const side of [-1, 1]) {
-      const M = 7;
-      const tongueH = H * (side < 0 ? 0.82 : 0.66) * (0.92 + 0.12 * Math.sin(t * 6.4 + side * 2.1 + w.ph));
-      for (let j = 0; j < M; j++) {
-        const v = j / (M - 1);
-        const fork = side * R * (0.28 * v + 0.24 * Math.sin(v * Math.PI)) + Math.sin(v * 3.6 - t * 6.2 + side * 1.5 + w.ph) * R * 0.16 + wind * Math.pow(v, 1.15) * 0.78;
-        const sx = cx + fork;
-        const sy = cy - R * 0.10 - v * tongueH;
-        const sr = R * 0.46 * (1 - v * 0.84);
-        g.globalAlpha = Math.sin(v * Math.PI) * 0.60;
-        g.drawImage(midSpr, sx - sr, sy - sr * 1.45, sr * 2.0, sr * 2.9);
-      }
-    }
-
-    // Tim lửa thon mảnh dịu mắt (không tròn trắng gắt như bóng đèn)
-    for (let k = 0; k < 6; k++) {
-      const uk = k / 5;
-      const kx = cx + Math.sin(uk * 2.4 - t * 5.2 - w.ph) * R * 0.12 * uk + wind * uk * 0.32;
-      const ky = cy + R * 0.10 - uk * (H * 0.48);
-      const kr = R * 0.40 * Math.pow(1 - uk * 0.80, 1.35);
-      g.globalAlpha = (1 - uk) * 0.64;
-      g.drawImage(coreSpr, kx - kr * 0.85, ky - kr * 1.35, kr * 1.70, kr * 2.70);
-    }
-
     g.globalAlpha = 1;
     g.restore();
   }
 
   // ============================================================================
-  // 2. TƯƠNG TÁC CỔNG BÍ CẢNH (QUỶ MÔN QUAN) — GIỮ NHỊP 1 BÁT QUÁI & NHỊP 3 KHÓI, XÓA SẠCH VỆT VÀNG & CỤC ĐỎ!
+  // 2. TƯƠNG TÁC CỔNG BÍ CẢNH (QUỶ MÔN QUAN) — ĐÔI MẮT MỞ -> TỪ TỪ KHÉP LẠI & SƯƠNG LẠNH TRẢI DẢI CHÂN THỰC!
   // ============================================================================
   const doorEl = document.getElementById('lbDoor');
+  const lbdinEl = st.querySelector('.lbdin');
+
+  let demonEyesCv = lbdinEl ? lbdinEl.querySelector('#lbDemonEyesCv') : null;
+  if (lbdinEl && !demonEyesCv) {
+    demonEyesCv = document.createElement('canvas');
+    demonEyesCv.id = 'lbDemonEyesCv';
+    demonEyesCv.width = 380;
+    demonEyesCv.height = 220;
+    demonEyesCv.setAttribute('aria-hidden', 'true');
+    lbdinEl.appendChild(demonEyesCv);
+  }
+
+  // Pre-bake dải Sương Âm Hàn Kéo Ngang & Tơ Khói Mỏng Bán Trong Suốt (360x112 Anisotropic Curl-Filaments)
+  // Bỏ 100% cục bông gòn tròn đục cũ; mỗi dải gồm các gân sương lượn sóng mảnh có khoảng hở nhìn xuyên thấy bậc đá ướt!
+  let naturalMistCache = null;
+  function getNaturalGroundMistSprites() {
+    if (naturalMistCache) return naturalMistCache;
+    naturalMistCache = { dark: [], cold: [], crimson: [], tendril: [] };
+    const W = 360, H = 112;
+
+    const hash2 = (ix, iy, seed) => {
+      let n = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(seed, 1442695041);
+      n = Math.imul(n ^ (n >>> 13), 1274126177);
+      return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+    };
+    const vnoise = (x, y, seed) => {
+      const ix = Math.floor(x), iy = Math.floor(y);
+      const fx = x - ix, fy = y - iy;
+      const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+      const a = hash2(ix, iy, seed), b = hash2(ix + 1, iy, seed);
+      const c = hash2(ix, iy + 1, seed), d = hash2(ix + 1, iy + 1, seed);
+      return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+    };
+    const fbm = (x, y, seed) => {
+      let v = 0, amp = 0.52, freq = 1.0;
+      for (let o = 0; o < 5; o++) {
+        v += amp * vnoise(x * freq, y * freq, seed + o * 37);
+        freq *= 2.04;
+        amp *= 0.49;
+      }
+      return v;
+    };
+
+    const bakeVeil = (seed, kind) => {
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d');
+      const img = ctx.createImageData(W, H);
+      const data = img.data;
+
+      for (let py = 0; py < H; py++) {
+        const ny = (py / (H - 1)) * 2 - 1; // -1..1
+        for (let px = 0; px < W; px++) {
+          const nx = (px / (W - 1)) * 2 - 1; // -1..1
+
+          // Envelope dẹt kéo dài ngang, biên tan mềm như tơ sương (0% hình cầu bông gòn!)
+          const envX = Math.pow(Math.max(0, 1 - nx * nx), 1.45);
+          const waveCenterY = Math.sin(nx * 2.8 + seed * 0.7) * 0.18;
+          const dny = Math.abs(ny - waveCenterY);
+          const envY = Math.exp(-dny * dny * 2.85) * Math.max(0, 1 - ny * ny);
+          const env = envX * envY;
+          if (env <= 0.006) continue;
+
+          // Anisotropic Domain-Warped Curl Filaments: tạo các sợi sương mảnh xen kẽ khe thoáng tự nhiên
+          const sx = nx * 2.25 + 4.5;
+          const sy = ny * 5.6 + 3.1;
+          const warpX = (fbm(sx * 0.85, sy * 0.85, seed) - 0.5) * 1.85;
+          const warpY = (fbm(sx * 0.85 + 5.3, sy * 0.85 + 2.9, seed + 19) - 0.5) * 1.15;
+
+          const baseHaze = fbm(sx + warpX, sy + warpY, seed + 53);
+          const ridge1 = 1.0 - Math.abs(fbm((sx + warpX) * 1.35, (sy + warpY) * 1.55, seed + 97) * 2.0 - 1.0);
+          const ridge2 = 1.0 - Math.abs(fbm((sx - warpX * 0.6) * 2.1, (sy + warpY) * 2.2, seed + 149) * 2.0 - 1.0);
+          const wisps = Math.pow(ridge1, 2.2) * 0.68 + Math.pow(ridge2, 2.6) * 0.38;
+
+          // Ngưỡng cắt nhẹ tạo khoảng rỗng nhìn xuyên qua bậc đá ướt, nhưng giữ rõ gân sương bồng bềnh!
+          const rawD = Math.max(0, (baseHaze * 0.46 + wisps * 0.82 - 0.27) * 1.88);
+          const dens = Math.min(1, rawD * env);
+          if (dens <= 0.005) continue;
+
+          const topLight = Math.max(0, Math.min(1, 0.64 - ny * 0.36 + wisps * 0.18));
+          let r, g, b, alpha;
+          if (kind === 'dark') {
+            // Hắc âm khí thoát ra từ lòng cửa xóa viền cứng chân cửa
+            r = 12 + 22 * topLight;
+            g = 17 + 28 * topLight;
+            b = 24 + 36 * topLight;
+            alpha = dens * 0.82;
+          } else if (kind === 'crimson') {
+            // Huyết vụ trầm ấm nhuốm ánh đèn lồng & mắt quỷ sát bậc cửa (0% màu hồng giả!)
+            r = 58 + 92 * topLight;
+            g = 15 + 22 * topLight;
+            b = 19 + 26 * topLight;
+            alpha = dens * 0.62;
+          } else if (kind === 'tendril') {
+            // Sợi tơ sương mảnh uốn dọc hai trụ đá giống khói lư hương đàn tế
+            r = 92 + 64 * topLight;
+            g = 110 + 72 * topLight;
+            b = 126 + 80 * topLight;
+            alpha = Math.pow(dens, 1.15) * 0.66;
+          } else {
+            // Sương đêm mưa xám lam lạnh tiệp 100% với dải sương thật trong tranh sanh.webp!
+            r = 84 + 68 * topLight;
+            g = 102 + 76 * topLight;
+            b = 118 + 84 * topLight;
+            alpha = dens * 0.74;
+          }
+
+          const p4 = (py * W + px) * 4;
+          data[p4]     = r | 0;
+          data[p4 + 1] = g | 0;
+          data[p4 + 2] = b | 0;
+          data[p4 + 3] = Math.max(0, Math.min(255, (alpha * 255) | 0));
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return cv;
+    };
+
+    naturalMistCache.dark.push(bakeVeil(103, 'dark'), bakeVeil(211, 'dark'));
+    naturalMistCache.crimson.push(bakeVeil(307, 'crimson'), bakeVeil(419, 'crimson'));
+    naturalMistCache.cold.push(bakeVeil(509, 'cold'), bakeVeil(613, 'cold'), bakeVeil(727, 'cold'));
+    naturalMistCache.tendril.push(bakeVeil(839, 'tendril'), bakeVeil(947, 'tendril'));
+    return naturalMistCache;
+  }
+
+  // Đôi Mắt Đỏ 3D: Hé Mở sắc lẹm -> Nhìn uy áp -> TỪ TỪ KHÉP MÍ LẠI nặng nề chìm vào bóng tối!
+  function render3DDemonEyes(openAmt, t, gazeX, gazeY, isClosing) {
+    if (!demonEyesCv) return;
+    const g = demonEyesCv.getContext('2d');
+    const W = demonEyesCv.width, H = demonEyesCv.height;
+    g.clearRect(0, 0, W, H);
+    if (openAmt <= 0.008) return;
+
+    const cyBase = H * 0.48;
+    const eyeSpanX = W * 0.225;
+    const pulse = 0.94 + 0.06 * Math.sin(t * 4.4);
+    const slitTight = 1.0 - 0.48 * Math.min(1, openAmt * 1.15);
+    const glowFade = isClosing ? Math.pow(openAmt, 1.22) : openAmt;
+
+    g.save();
+    // 1. Quầng huyết quang hắt lên hốc xương mày (tự lịm tắt dần khi khép mắt)
+    for (const side of [-1, 1]) {
+      const ex = W * 0.5 + side * eyeSpanX;
+      const ey = cyBase;
+      const amb = g.createRadialGradient(ex, ey, 2, ex, ey, 64);
+      amb.addColorStop(0, `rgba(235, 24, 34, ${(0.30 * glowFade * pulse).toFixed(3)})`);
+      amb.addColorStop(0.52, `rgba(115, 8, 16, ${(0.13 * glowFade).toFixed(3)})`);
+      amb.addColorStop(1, 'rgba(16, 1, 3, 0)');
+      g.fillStyle = amb;
+      g.beginPath(); g.ellipse(ex, ey, 64, 38, -side * 0.18, 0, Math.PI * 2); g.fill();
+    }
+
+    // 2. Gờ xương mày 3D & rãnh hốc mắt sâu
+    for (const side of [-1, 1]) {
+      const ex = W * 0.5 + side * eyeSpanX;
+      const ey = cyBase;
+      g.save();
+      g.translate(ex, ey);
+      g.scale(side, 1);
+
+      const browGrd = g.createLinearGradient(-42, 0, 50, -30);
+      browGrd.addColorStop(0, `rgba(130, 16, 22, ${(0.55 * glowFade).toFixed(3)})`);
+      browGrd.addColorStop(0.5, `rgba(205, 36, 42, ${(0.62 * glowFade).toFixed(3)})`);
+      browGrd.addColorStop(1, 'rgba(40, 4, 8, 0)');
+      g.strokeStyle = browGrd;
+      g.lineWidth = 3.0;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(-40, -1);
+      g.bezierCurveTo(-18, -18, 14, -27, 50, -29);
+      g.stroke();
+
+      g.strokeStyle = `rgba(2, 0, 4, ${(0.95 * glowFade).toFixed(3)})`;
+      g.lineWidth = 4.2;
+      g.beginPath();
+      g.moveTo(-39, 3);
+      g.bezierCurveTo(-16, -13, 14, -22, 48, -24);
+      g.stroke();
+      g.restore();
+    }
+
+    // 3. Đôi mắt Ma Vương 3D (mí trên hạ thấp tự nhiên khi từ từ khép mắt!)
+    for (const side of [-1, 1]) {
+      const ex = W * 0.5 + side * eyeSpanX;
+      const ey = cyBase;
+      const hOpen = Math.max(0.02, openAmt);
+      const lidCloseT = 1.0 - hOpen;
+
+      g.save();
+      g.translate(ex, ey);
+
+      const buildFierceEye = (sw, sh) => {
+        const ix = -side * 40 * sw, iy = 8 * sh;
+        const ox =  side * 46 * sw, oy = -15 * sh;
+        const closedMidY1 = (iy * 0.68 + oy * 0.32);
+        const closedMidY2 = (iy * 0.32 + oy * 0.68);
+        const ux1 = -side * 15 * sw, uy1 = closedMidY1 * lidCloseT + (-16 * sh) * hOpen;
+        const ux2 =  side * 14 * sw, uy2 = closedMidY2 * lidCloseT + (-22 * sh) * hOpen;
+        const lx1 =  side * 20 * sw, ly1 = closedMidY2 * lidCloseT + ( 10 * sh) * hOpen;
+        const lx2 = -side * 10 * sw, ly2 = closedMidY1 * lidCloseT + ( 15 * sh) * hOpen;
+        g.beginPath();
+        g.moveTo(ix, iy);
+        g.bezierCurveTo(ux1, uy1, ux2, uy2, ox, oy);
+        g.bezierCurveTo(lx1, ly1, lx2, ly2, ix, iy);
+        g.closePath();
+      };
+
+      buildFierceEye(1.10, 1.18);
+      g.fillStyle = `rgba(3, 0, 3, ${(0.96 * Math.min(1, glowFade * 1.4)).toFixed(3)})`;
+      g.fill();
+
+      g.save();
+      buildFierceEye(1.0, 1.0);
+      g.clip();
+
+      const cxDome = gazeX * 3.0 - side * 1.0;
+      const cyDome = -2.0 + gazeY * 2.0;
+      const domeGrd = g.createRadialGradient(cxDome - 4, cyDome - 4, 2, cxDome, cyDome, 44);
+      domeGrd.addColorStop(0.00, '#ffbe86');
+      domeGrd.addColorStop(0.18, '#ff4d38');
+      domeGrd.addColorStop(0.46, '#e01422');
+      domeGrd.addColorStop(0.76, '#7c0610');
+      domeGrd.addColorStop(1.00, '#220104');
+      g.globalAlpha = Math.min(1, glowFade * 1.18);
+      g.fillStyle = domeGrd;
+      g.fillRect(-56, -36, 112, 72);
+
+      const irX = cxDome, irY = cyDome - 0.5;
+      const irRx = 22.0, irRy = 16.5;
+      const irisRing = g.createRadialGradient(irX - 2, irY - 3, 2, irX, irY, irRx);
+      irisRing.addColorStop(0, 'rgba(255, 224, 172, 0.85)');
+      irisRing.addColorStop(0.35, 'rgba(255, 68, 48, 0.65)');
+      irisRing.addColorStop(0.78, 'rgba(165, 10, 20, 0.70)');
+      irisRing.addColorStop(1, 'rgba(38, 1, 5, 0.92)');
+      g.fillStyle = irisRing;
+      g.beginPath(); g.ellipse(irX, irY, irRx, irRy, -side * 0.14, 0, Math.PI * 2); g.fill();
+
+      const pw = (2.0 + 2.2 * slitTight) * pulse;
+      const ph = 15.2 * Math.max(0.25, hOpen);
+      g.fillStyle = 'rgba(255, 236, 188, 0.94)';
+      g.beginPath();
+      g.moveTo(irX, irY - ph - 1.4);
+      g.quadraticCurveTo(irX + pw + 1.8, irY, irX, irY + ph + 1.4);
+      g.quadraticCurveTo(irX - pw - 1.8, irY, irX, irY - ph - 1.4);
+      g.fill();
+
+      g.fillStyle = '#050002';
+      g.beginPath();
+      g.moveTo(irX, irY - ph);
+      g.quadraticCurveTo(irX + pw, irY, irX, irY + ph);
+      g.quadraticCurveTo(irX - pw, irY, irX, irY - ph);
+      g.fill();
+
+      const topLidAO = g.createLinearGradient(0, -22, 0, 12);
+      topLidAO.addColorStop(0, 'rgba(2, 0, 4, 0.95)');
+      topLidAO.addColorStop(Math.max(0.18, 0.55 * hOpen), `rgba(14, 1, 4, ${(0.35 + 0.55 * lidCloseT).toFixed(3)})`);
+      topLidAO.addColorStop(1, `rgba(8, 0, 2, ${(0.45 * lidCloseT).toFixed(3)})`);
+      g.fillStyle = topLidAO;
+      g.fillRect(-56, -36, 112, 54);
+
+      if (hOpen > 0.22) {
+        g.globalAlpha = Math.min(1, (hOpen - 0.22) * 1.8);
+        g.fillStyle = 'rgba(255, 250, 248, 0.96)';
+        g.beginPath();
+        g.ellipse(irX - 6.8, irY - 5.2, 4.4, 2.1, -0.32, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = 'rgba(255, 224, 220, 0.84)';
+        g.beginPath();
+        g.arc(irX + 6.2, irY + 4.4, 1.55, 0, Math.PI * 2);
+        g.fill();
+      }
+
+      g.restore(); // end clip
+
+      const ix = -side * 40, iy = 8;
+      const ox =  side * 46, oy = -15;
+      const closedMidY1 = (iy * 0.68 + oy * 0.32);
+      const closedMidY2 = (iy * 0.32 + oy * 0.68);
+      g.strokeStyle = `rgba(255, 96, 86, ${(0.72 * glowFade).toFixed(3)})`;
+      g.lineWidth = 1.35;
+      g.beginPath();
+      g.moveTo(ox, oy);
+      g.bezierCurveTo(side * 20, closedMidY2 * lidCloseT + 10 * hOpen, -side * 10, closedMidY1 * lidCloseT + 15 * hOpen, ix, iy);
+      g.stroke();
+
+      g.strokeStyle = `rgba(18, 1, 4, ${(0.96 * Math.min(1, glowFade * 1.5)).toFixed(3)})`;
+      g.lineWidth = 2.1;
+      g.beginPath();
+      g.moveTo(ix, iy);
+      g.bezierCurveTo(-side * 15, closedMidY1 * lidCloseT - 16 * hOpen, side * 14, closedMidY2 * lidCloseT - 22 * hOpen, ox, oy);
+      g.stroke();
+
+      g.restore();
+    }
+    g.restore();
+  }
+
   const TALISMANS = [
     { x: 1138, y: 290, w: 22, h: 62, rot: 0.01 },
     { x: 1139, y: 382, w: 20, h: 52, rot: -0.01 },
@@ -12496,15 +12878,103 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
     [1224, 412, 1139, 364]
   ];
 
+  // Chu kỳ mở cổng gọn 1.62s: Mở mắt (0.22->0.58s) -> Nhìn thẳng uy áp (0.58->0.88s) -> ĐÓNG MẮT NHANH DỨT KHOÁT (0.88->1.34s = 0.46s!) -> Mở Bí Cảnh (1.52s)
   const doorState = {
     hover: 0,
     opening: false,
     openT: 0,
-    openDur: 1.28,
+    openDur: 1.62,
     embers: [],
     mists: []
   };
   window.__qmqDoorState = doorState;
+
+  function populateNaturalGateMists(mistsArr) {
+    mistsArr.length = 0;
+    // 1) 5 lớp Hắc Âm Khí tràn sát ngưỡng cửa xóa viền cắt ngang đáy cổng
+    for (let m = 0; m < 5; m++) {
+      const side = (m % 2 === 0 ? -1 : 1);
+      mistsArr.push({
+        kind: 'dark',
+        variant: m % 2,
+        delay: 0.10 + m * 0.07,
+        dur: 2.05,
+        x0: 1139 + (m - 2) * 24,
+        y0: 446 + (m % 3) * 12,
+        vx: side * (22 + m * 12),
+        vy: 14 + (m % 2) * 6,
+        w0: 165, w1: 265 + m * 18,
+        h0: 48,  h1: 76,
+        flip: side,
+        shear: side * 0.22,
+        maxAlpha: 0.62,
+        phase: m * 1.4
+      });
+    }
+    // 2) 4 dải Huyết Vụ trầm ấm sát bậc thềm (ăn ánh đèn lồng & mắt đỏ, lịm dần khi mắt khép!)
+    for (let m = 0; m < 4; m++) {
+      const side = (m % 2 === 0 ? -1 : 1);
+      mistsArr.push({
+        kind: 'crimson',
+        variant: m % 2,
+        delay: 0.18 + m * 0.09,
+        dur: 1.90,
+        x0: 1139 + side * (14 + m * 10),
+        y0: 454 + (m % 2) * 14,
+        vx: side * (38 + m * 18),
+        vy: 16,
+        w0: 145, w1: 245 + m * 16,
+        h0: 42,  h1: 68,
+        flip: side,
+        shear: side * 0.28,
+        maxAlpha: 0.44,
+        phase: 2.1 + m * 1.6
+      });
+    }
+    // 3) 11 dải Sương Đêm Xám Chàm Lạnh trải ngang là là xuống bậc tam cấp đá ướt (tiệp màu sương thật trong sanh.webp!)
+    for (let m = 0; m < 11; m++) {
+      const side = (m % 2 === 0 ? -1 : 1);
+      const lane = (m % 5) - 2;
+      mistsArr.push({
+        kind: 'cold',
+        variant: m % 3,
+        delay: 0.16 + m * 0.085,
+        dur: 2.02,
+        x0: 1139 + lane * 28,
+        y0: 456 + (m % 4) * 13,
+        vx: side * (44 + (m % 4) * 28) + lane * 18,
+        vy: 18 + (m % 3) * 8,
+        w0: 165 + (m % 3) * 24,
+        w1: 315 + (m % 4) * 36,
+        h0: 38 + (m % 2) * 8,
+        h1: 66 + (m % 3) * 10,
+        flip: side,
+        shear: side * (0.25 + (m % 3) * 0.12),
+        maxAlpha: 0.48 + (m % 3) * 0.05,
+        phase: 0.8 + m * 1.23
+      });
+    }
+    // 4) 4 tơ khói mảnh cuốn nhẹ bên hai mép trụ cửa đá (mô phỏng hơi lạnh gặp gió đêm mưa)
+    for (let m = 0; m < 4; m++) {
+      const side = (m < 2 ? -1 : 1);
+      mistsArr.push({
+        kind: 'tendril',
+        variant: m % 2,
+        delay: 0.22 + (m % 2) * 0.22,
+        dur: 1.88,
+        x0: 1139 + side * 66,
+        y0: 438 - (m % 2) * 26,
+        vx: side * 28 - 14,
+        vy: -28 - (m % 2) * 14,
+        w0: 115, w1: 195,
+        h0: 34,  h1: 58,
+        flip: side,
+        shear: -0.32 * side,
+        maxAlpha: 0.38,
+        phase: 4.2 + m * 1.7
+      });
+    }
+  }
 
   function triggerGateOpenSequence() {
     if (doorState.opening) return;
@@ -12525,7 +12995,6 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
 
     try { if (typeof sfx === 'function' && !MUTE) sfx('boss_warn', 0.38, -175); } catch (e) {}
 
-    // Nhịp 1: 42 mảnh tàn phù vàng & tia lửa chu sa nổ tung khi phá ấn Bát Quái
     doorState.embers.length = 0;
     for (let i = 0; i < 42; i++) {
       const srcT = TALISMANS[i % TALISMANS.length];
@@ -12547,22 +13016,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
       });
     }
 
-        // Nhịp 3 (0612p16): Duy nhất 1 làn khói âm hàn thanh thoát lượn nhẹ từ khe cửa ra thềm đá
-    doorState.mists.length = 0;
-    for (let m = 0; m < 9; m++) {
-      const u = m / 8;
-      doorState.mists.push({
-        idx: m,
-        u: u,
-        delay: 0.44 + u * 0.18,
-        x0: 1139 + (u - 0.3) * 14,
-        y0: 416 + u * 34,
-        vx: 38 + u * 46,
-        vy: 14 + u * 10,
-        r0: 14 + (1 - Math.abs(u - 0.5)) * 10,
-        r1: 38 + (1 - Math.abs(u - 0.45)) * 28
-      });
-    }
+    populateNaturalGateMists(doorState.mists);
 
     setTimeout(() => {
       try {
@@ -12575,8 +13029,9 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
         doorState.opening = false;
         doorState.openT = 0;
         doorState.hover = 0;
-      }, 150);
-    }, 1220);
+        render3DDemonEyes(0, 0, 0, 0, false);
+      }, 140);
+    }, 1520);
   }
 
   if (doorEl) {
@@ -12633,6 +13088,26 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
     g.restore();
   }
 
+  function computeGateEyeCurve(openT) {
+    // 0.22s -> 0.58s: hé mở sắc lạnh (0 -> 1)
+    // 0.58s -> 0.88s: giữ nhìn thẳng uy áp (1.0)
+    // 0.88s -> 1.34s: ĐÓNG MẮT NHANH DỨT KHOÁT (1.0 -> 0.0 chỉ trong 0.46s — nhanh hơn gấp đôi!)
+    if (openT <= 0.22) return { open: 0, closing: false };
+    if (openT < 0.58) {
+      const u = (openT - 0.22) / 0.36;
+      return { open: u * u * (3 - 2 * u), closing: false };
+    }
+    if (openT < 0.88) {
+      return { open: 1.0, closing: false };
+    }
+    if (openT < 1.34) {
+      const cu = (openT - 0.88) / 0.46;
+      const fastClose = Math.pow(Math.max(0, 1 - cu), 1.68);
+      return { open: fastClose, closing: true };
+    }
+    return { open: 0, closing: true };
+  }
+
   function drawDoorInteractions(g, cw, ch, t, dt) {
     const k = cw / 1672;
     const gx = 1139 * k, gy = 354 * k;
@@ -12645,14 +13120,33 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
     }
 
     const hv = doorState.hover;
-    const opU = doorState.opening ? (doorState.openT / doorState.openDur) : 0;
+    const opT = doorState.openT;
+    const mistBank = getNaturalGroundMistSprites();
 
-    // A. IDLE & HOVER TRƯỚC KHI MỞ CỬA (tắt ngay lập tức khi bấm mở để 0% lưu lại vệt vàng giữa khe!)
+    // A. IDLE & HOVER TRƯỚC KHI MỞ CỬA: Làn sương mỏng là là sát bậc đá ướt
     const sealVis = doorState.opening ? 0 : (0.24 + hv * 0.76);
     if (sealVis > 0.01) {
       g.save();
-      g.globalCompositeOperation = 'lighter';
+      g.globalCompositeOperation = 'source-over';
+      for (let pi = 0; pi < 4; pi++) {
+        const cyc = (t * (0.11 + hv * 0.08) + pi / 4) % 1;
+        const fade = Math.sin(cyc * Math.PI) * (0.26 + hv * 0.28);
+        const dir = pi % 2 === 0 ? -1 : 1;
+        const px = (1140 + dir * (22 + cyc * 102) + Math.sin(t * 0.9 + pi * 1.9) * 16) * k;
+        const py = (468 + (pi % 2) * 11 + cyc * 15) * k;
+        const pw = (178 + cyc * 105) * k;
+        const ph = (38 + cyc * 18) * k;
+        const spr = mistBank.cold[pi % mistBank.cold.length];
+        g.save();
+        g.globalAlpha = fade;
+        g.transform(dir, 0, dir * 0.24 * cyc, 1, px, py);
+        g.drawImage(spr, -pw * 0.5, -ph * 0.5, pw, ph);
+        g.restore();
+      }
+      g.restore();
 
+      g.save();
+      g.globalCompositeOperation = 'lighter';
       const pulse = 0.55 + 0.45 * Math.sin(t * (isHot ? 7.5 : 2.2));
       const slitAlpha = (0.14 + hv * 0.54) * pulse * sealVis;
       const slitW = (1.6 + hv * 3.2) * k;
@@ -12696,7 +13190,6 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
           g.quadraticCurveTo(((x1 + x2) * 0.5) * k, ((y1 + y2) * 0.5 + 10) * k, x2 * k, y2 * k);
           g.stroke();
         }
-
         g.save();
         g.translate(gx, gy);
         drawBaguaOctagon(g, 66 * k, t * 0.45, `rgba(255,198,108,${hv * 0.72 * sealVis})`, Math.max(1.1, 1.8 * k));
@@ -12708,17 +13201,19 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
       g.restore();
     }
 
-    // B. KHI BẤM MỞ CỬA: NHỊP 1 BÁT QUÁI PHÁ ẤN -> NHỊP 2 CỬA GỖ MỞ SẠCH KHÔNG VỆT VÀNG -> NHỊP 3 KHÓI ĐEN TRÀN & QUỶ VƯƠNG THẬP ĐIỆN TRỒI RA TRONG .lbdin!
+    // B. KHI BẤM MỞ CỬA: MỞ MẮT -> TỪ TỪ KHÉP MẮT LẠI & DẢI SƯƠNG ÂM HÀN TRẢI THỀM ĐÁ!
     if (!doorState.opening) return;
 
-    const wispMistSpr = getSoftPlume('192,202,220', 0.44, 0.19);
-    const darkCoreMist = getSoftPlume('28,24,38', 0.58, 0.26);
+    const eyeSt = computeGateEyeCurve(opT);
+    const gazeX = Math.sin(t * 2.4) * 0.14 * eyeSt.open;
+    const gazeY = (eyeSt.closing ? (1 - eyeSt.open) * 0.22 : (1 - eyeSt.open) * 0.30) + Math.cos(t * 1.9) * 0.06;
+    render3DDemonEyes(eyeSt.open, t, gazeX, gazeY, eyeSt.closing);
 
     g.save();
 
-    // 1. Nhịp 1: Pháp Trận Bát Quái phát sáng nổ tung & đứt 6 dây xích chu sa (u = 0.00 -> 0.34) — GIỮ NGUYÊN
-    if (opU < 0.34) {
-      const bu = opU / 0.34;
+    // 1. Nhịp 1: Pháp Trận Bát Quái phát sáng nổ tung & đứt 6 dây chu sa (0 -> 0.44s)
+    if (opT < 0.44) {
+      const bu = opT / 0.44;
       const bf = (1 - bu);
       g.save();
       g.globalCompositeOperation = 'lighter';
@@ -12745,44 +13240,61 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
       g.restore();
     }
 
-    // 2. Gợn sóng nhẹ dưới sân sảnh
+    // 2. Gợn sóng xung kích dưới sân nước
     const wy = 612 * k;
     g.save();
     g.globalCompositeOperation = 'lighter';
     for (let wi = 0; wi < 2; wi++) {
-      const wu = Math.max(0, (opU - wi * 0.14) / (1 - wi * 0.14));
+      const wu = Math.max(0, (opT - wi * 0.22) / 1.65);
       if (wu <= 0 || wu >= 1) continue;
-      g.strokeStyle = `rgba(196,48,48,${(1 - wu) * 0.24})`;
-      g.lineWidth = Math.max(1.0, 1.3 * k);
-      g.beginPath(); g.ellipse(gx, wy, (24 + wu * 96) * k, (4 + wu * 14) * k, 0, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = `rgba(196,48,48,${(1 - wu) * 0.26})`;
+      g.lineWidth = Math.max(1.0, 1.25 * k);
+      g.beginPath(); g.ellipse(gx, wy, (26 + wu * 118) * k, (4 + wu * 16) * k, 0, 0, Math.PI * 2); g.stroke();
     }
     g.restore();
 
-    // 3. Nhịp 3: Đúng 1 làn khói sương âm hàn mỏng uốn chữ S trôi nhẹ từ lòng cửa ra bậc thềm
+    // 3. Dải Sương Lạnh Đa Tầng Chân Thực (trượt ngang shear mượt qua bậc đá, 0% cục bông gòn, 0% xoay bánh xe!)
+    if (!doorState.mists.length) populateNaturalGateMists(doorState.mists);
     g.globalCompositeOperation = 'source-over';
     for (const ms of doorState.mists) {
-      const mt = doorState.openT - ms.delay;
-      if (mt <= 0) continue;
-      const mu = Math.min(1, mt / 0.78);
-      const sWave = Math.sin(ms.u * 4.2 - mt * 3.6) * 22 * mu;
-      const mx = (ms.x0 - ms.vx * mt * 0.55 + sWave) * k;
-      const my = (ms.y0 + ms.vy * mt) * k;
-      const mr = (ms.r0 + (ms.r1 - ms.r0) * mu) * k;
-      const fade = Math.sin(Math.min(1, mu * 2.2) * Math.PI * 0.5) * (1 - mu * 0.55);
-      g.globalAlpha = fade * 0.62;
-      g.drawImage(darkCoreMist, mx - mr * 1.18, my - mr * 0.50, mr * 2.36, mr * 1.00);
-      g.globalAlpha = fade * 0.72;
-      g.drawImage(wispMistSpr, mx - mr * 0.92, my - mr * 0.38, mr * 1.84, mr * 0.76);
+      const mt = opT - ms.delay;
+      if (mt <= 0 || mt >= ms.dur) continue;
+      const mu = mt / ms.dur;
+      const easeOut = 1 - Math.pow(1 - mu, 1.75);
+      const driftWaveX = Math.sin(ms.phase + mt * 1.55) * 18 * easeOut;
+      const driftWaveY = Math.cos(ms.phase * 1.3 + mt * 1.2) * 4.5 * easeOut;
+      const mx = (ms.x0 + ms.vx * easeOut + driftWaveX) * k;
+      const my = (ms.y0 + ms.vy * easeOut + driftWaveY) * k;
+      const mw = (ms.w0 + (ms.w1 - ms.w0) * easeOut) * k;
+      const mh = (ms.h0 + (ms.h1 - ms.h0) * easeOut) * k;
+
+      const fadeIn = Math.min(1, mu * 3.4);
+      const fadeOut = Math.pow(Math.max(0, 1 - mu), 1.22);
+      let alpha = fadeIn * fadeOut * ms.maxAlpha;
+      if (ms.kind === 'crimson') {
+        alpha *= (0.18 + 0.82 * eyeSt.open); // Ánh huyết khí lịm dần êm ái theo đôi mắt đang khép!
+      }
+      if (alpha <= 0.008) continue;
+
+      const bank = mistBank[ms.kind];
+      const spr = bank[ms.variant % bank.length];
+      const shearDyn = (ms.shear || 0) * (0.55 + 0.65 * easeOut) + Math.sin(ms.phase + mt * 1.8) * 0.08;
+      g.save();
+      g.globalAlpha = alpha;
+      // Biến dạng trượt ngang (shear) tạo chuyển động sương trôi bị gió lùa thực tế, 0% xoay tròn bánh xe!
+      g.transform(ms.flip, 0, shearDyn, 1, mx, my);
+      g.drawImage(spr, -mw * 0.5, -mh * 0.5, mw, mh);
+      g.restore();
     }
 
-    // 4. Mảnh tàn phù cháy bay tản từ Nhịp 1 (tắt gọn ở Nhịp 2 để không vương vệt vàng trước cửa)
-    if (opU < 0.58) {
+    // 4. Mảnh tàn phù cháy bay tản từ Nhịp 1
+    if (opT < 0.82) {
       g.globalAlpha = 1;
       for (const em of doorState.embers) {
-        const el = doorState.openT;
+        const el = opT;
         const ex = (em.x + em.vx * el) * k;
         const ey = (em.y + em.vy * el + 58 * el * el) * k;
-        const eal = Math.max(0, 1 - (opU / 0.58));
+        const eal = Math.max(0, 1 - (opT / 0.82));
         if (eal <= 0.02) continue;
         if (em.isTalismanScrap) {
           g.save();
@@ -12825,53 +13337,413 @@ addEventListener('hashchange',()=>{if(location.hash==='#xem-hoat-anh'&&!document
     const g = wcv.getContext('2d');
     g.clearRect(0, 0, cw, ch);
 
+    // Giữ nguyên 100% tương tác mở cổng Quỷ Môn Quan 3 nhịp & mắt quỷ
     drawDoorInteractions(g, cw, ch, t, dt);
 
-    const unitR = cw * 0.0098;
-    const maxSparks = isLite ? 16 : 38;
+    const k1672 = cw / 1672;
+    const baseLightR = cw * 0.032;
+    const bridgeHot = !!(bridgeEl && bridgeEl.classList.contains('hot'));
+    const altarHot  = !!(altarEl && altarEl.classList.contains('hot'));
+    const doorHot   = !!(doorState.hovered || doorState.opening);
 
-    for (let i = 0; i < WISPS.length; i++) {
-      const w = WISPS[i];
-      const ox = (Math.sin(t * 0.82 + w.ph) + 0.35 * Math.sin(t * 1.9 + w.ph * 1.7)) * w.dx * cw;
-      const oy = (Math.sin(t * 1.48 + w.ph * 1.3) + 0.28 * Math.cos(t * 2.6 + w.ph)) * w.dy * ch;
-      const driftVx = Math.cos(t * 0.82 + w.ph) * 0.65;
-      const cx = w.x * cw + ox;
-      const cy = w.y * ch + oy;
-      const R = unitR * w.s;
+    // ------------------------------------------------------------------------
+    // A. DẢI SƯƠNG ĐÊM MỎNG TRÔI LÀ LÀ QUA CẦU ĐÁ & MẶT SÂN ƯỚT
+    // ------------------------------------------------------------------------
+    const mistSprites = getNaturalGroundMistSprites().cold;
+    if (mistSprites && mistSprites.length) {
+      g.save();
+      g.globalCompositeOperation = 'source-over';
+      const mistCount = isLite ? 3 : COURTYARD_MISTS.length;
+      for (let mi = 0; mi < mistCount; mi++) {
+        const cm = COURTYARD_MISTS[mi];
+        cm.x += cm.vx * dt;
+        if (cm.x < -0.22) cm.x = 1.18;
+        const breathe = 0.82 + 0.18 * Math.sin(t * 0.72 + cm.ph);
+        const mx = cm.x * cw;
+        const my = (cm.y + Math.sin(t * 0.55 + cm.ph) * 0.006) * ch;
+        const mw = cm.w * cw;
+        const mh = cm.h * ch * breathe;
+        const shear = -0.18 + Math.sin(t * 0.65 + cm.ph) * 0.05;
+        g.save();
+        g.globalAlpha = cm.alpha * breathe;
+        g.transform(cm.flip, 0, shear, 1, mx, my);
+        g.drawImage(mistSprites[cm.variant % mistSprites.length], -mw * 0.5, -mh * 0.5, mw, mh);
+        g.restore();
+      }
+      g.restore();
+    }
 
-      drawWaterReflection(g, cx, w.ry * ch + oy * 0.18, R, t, w);
-      drawEtherealGhostWisp(g, cx, cy, R, t, w, driftVx);
+    // ------------------------------------------------------------------------
+    // B. QUẦNG SÁNG LỒNG ĐÈN & ĐÈN ĐÀN TẾ THỞ ẤM + BÓNG NƯỚC SÂN ĐÁ
+    // ------------------------------------------------------------------------
+    const liveLights = [];
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    for (let li = 0; li < ARCH_LIGHTS.length; li++) {
+      const lt = ARCH_LIGHTS[li];
+      let boost = 1.0;
+      if (lt.id === 'bridge' && bridgeHot) boost = 1.45;
+      else if (lt.id === 'altar' && altarHot) boost = 1.50;
+      else if ((lt.id === 'lantL' || lt.id === 'lantR') && doorHot) boost = 1.38;
 
-      if (sparks.length < maxSparks && Math.random() < dt * (isLite ? 2.8 : 5.6)) {
-        sparks.push({
-          x: cx + (Math.random() - 0.5) * R * 0.72,
-          y: cy - R * (1.3 + Math.random() * 1.5),
-          vx: (Math.random() - 0.5) * R * 1.1,
-          vy: -(R * (1.7 + Math.random() * 2.1)),
-          r: Math.max(0.9, R * (0.11 + Math.random() * 0.09)),
-          c: w.rgbCore,
-          cOuter: w.rgbMid,
+      const pulse = getCandleBreath(t, lt.ph) * boost;
+      const lx = lt.x * cw;
+      const ly = lt.y * ch;
+      const ry = lt.ry * ch;
+      const R  = baseLightR * lt.rScale;
+
+      const deepSpr = getSoftPlume(lt.cDeep, 0.36, 0.14);
+      const midSpr  = getSoftPlume(lt.cMid,  0.34, 0.13);
+      const coreSpr = getSoftPlume(lt.cCore, 0.44, 0.16);
+
+      const outerR = R * (1.85 + 0.14 * pulse);
+      g.globalAlpha = Math.min(0.38, lt.baseA * pulse);
+      g.drawImage(deepSpr, lx - outerR, ly - outerR, outerR * 2, outerR * 2);
+
+      const midR = R * (0.95 + 0.10 * pulse);
+      g.globalAlpha = Math.min(0.34, lt.baseA * pulse * 0.92);
+      g.drawImage(midSpr, lx - midR, ly - midR, midR * 2, midR * 2);
+
+      const coreR = R * 0.36;
+      g.globalAlpha = Math.min(0.32, lt.baseA * pulse * 0.85);
+      g.drawImage(coreSpr, lx - coreR, ly - coreR, coreR * 2, coreR * 2);
+
+      liveLights.push({ lx, ly, ry, R, lt, pulse });
+    }
+    g.globalAlpha = 1;
+    g.restore();
+
+    for (let li = 0; li < liveLights.length; li++) {
+      const lv = liveLights[li];
+      drawLanternWetReflection(g, lv.lx, lv.ry, lv.R * 0.72, t, lv.lt, lv.pulse);
+    }
+
+    // ------------------------------------------------------------------------
+    // C. KHÓI TRẦM HƯƠNG & TÀN HƯƠNG VÀNG TỪ 2 LƯ HƯƠNG ĐÀN THỈNH THẦN
+    // ------------------------------------------------------------------------
+    const spawnSmokeRate = (isLite ? 1.6 : 3.2) * (altarHot ? 1.6 : 1.0);
+    if (incenseWisps.length < (isLite ? 12 : 24) && Math.random() < dt * spawnSmokeRate) {
+      const cs = CENSERS[(Math.random() * CENSERS.length) | 0];
+      incenseWisps.push({
+        x: cs.x * cw + (Math.random() - 0.5) * cw * 0.004,
+        y: cs.y * ch,
+        vx: -cw * (0.006 + Math.random() * 0.006),
+        vy: -ch * (0.022 + Math.random() * 0.014),
+        r0: cw * 0.0045,
+        r1: cw * (0.020 + Math.random() * 0.010),
+        ph: Math.random() * 6.28,
+        a: 0,
+        life: 2.6 + Math.random() * 1.2
+      });
+    }
+    if (incenseWisps.length) {
+      const smokeSpr = getSoftPlume('198,188,176', 0.20, 0.08);
+      g.save();
+      g.globalCompositeOperation = 'source-over';
+      for (let si = incenseWisps.length - 1; si >= 0; si--) {
+        const sw = incenseWisps[si];
+        sw.a += dt;
+        if (sw.a >= sw.life) { incenseWisps.splice(si, 1); continue; }
+        const u = sw.a / sw.life;
+        sw.x += (sw.vx + Math.sin(t * 2.1 + sw.ph - u * 4.2) * cw * 0.0055) * dt;
+        sw.y += sw.vy * dt;
+        const rad = sw.r0 + (sw.r1 - sw.r0) * u;
+        const al = Math.sin(Math.min(1, u * 3.2) * Math.PI * 0.5) * Math.pow(1 - u, 1.15) * (altarHot ? 0.30 : 0.21);
+        if (al <= 0.008) continue;
+        g.globalAlpha = al;
+        g.drawImage(smokeSpr, sw.x - rad * 1.15, sw.y - rad * 0.9, rad * 2.3, rad * 1.8);
+      }
+      g.globalAlpha = 1;
+      g.restore();
+    }
+
+    // Tàn hương vàng nhỏ bay lên từ lư hương & đốm lửa ấm nhẹ quanh đèn lồng khi có gió
+    const maxEmbers = isLite ? 14 : 30;
+    const emberRate = (isLite ? 2.2 : 4.8) * (altarHot ? 1.85 : 1.0);
+    if (incenseEmbers.length < maxEmbers && Math.random() < dt * emberRate) {
+      const fromLantern = Math.random() < 0.28;
+      let sx, sy;
+      if (fromLantern) {
+        const ltPick = Math.random() < 0.5 ? ARCH_LIGHTS[2] : ARCH_LIGHTS[3];
+        sx = ltPick.x * cw + (Math.random() - 0.5) * cw * 0.012;
+        sy = (ltPick.y + 0.018) * ch;
+      } else {
+        const cs = CENSERS[(Math.random() * CENSERS.length) | 0];
+        sx = cs.x * cw + (Math.random() - 0.5) * cw * 0.008;
+        sy = cs.y * ch;
+      }
+      incenseEmbers.push({
+        x: sx,
+        y: sy,
+        vx: -cw * (0.009 + Math.random() * 0.014),
+        vy: fromLantern ? (ch * (0.008 + Math.random() * 0.014)) : (-ch * (0.024 + Math.random() * 0.026)),
+        r: Math.max(1.1, cw * (0.0010 + Math.random() * 0.0009)),
+        ph: Math.random() * 6.28,
+        a: 0,
+        life: 1.5 + Math.random() * 1.3,
+        warmRed: fromLantern
+      });
+    }
+    if (incenseEmbers.length) {
+      const goldMid  = getSoftPlume('248,162,56', 0.44, 0.18);
+      const goldCore = getSoftPlume('255,240,192', 0.56, 0.22);
+      const redMid   = getSoftPlume('244,82,44', 0.44, 0.18);
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      for (let ei = incenseEmbers.length - 1; ei >= 0; ei--) {
+        const em = incenseEmbers[ei];
+        em.a += dt;
+        if (em.a >= em.life) { incenseEmbers.splice(ei, 1); continue; }
+        const u = em.a / em.life;
+        em.x += (em.vx + Math.sin(t * 3.4 + em.ph) * cw * 0.0045) * dt;
+        em.y += em.vy * dt;
+        const env = Math.sin(Math.min(1, u * 3.5) * Math.PI * 0.5) * (1 - u);
+        const twk = 0.45 + 0.55 * Math.sin(t * 7.5 + em.ph);
+        const al = env * twk * 0.88;
+        if (al <= 0.02) continue;
+        const glowR = em.r * 3.0;
+        const coreR = em.r * 1.25;
+        g.globalAlpha = al * 0.78;
+        g.drawImage(em.warmRed ? redMid : goldMid, em.x - glowR, em.y - glowR, glowR * 2, glowR * 2);
+        g.globalAlpha = Math.min(1, al);
+        g.drawImage(goldCore, em.x - coreR, em.y - coreR, coreR * 2, coreR * 2);
+      }
+      g.globalAlpha = 1;
+      g.restore();
+    }
+
+    // ------------------------------------------------------------------------
+    // D. GỢN NƯỚC MƯA ĐỒNG TÂM TRÊN SÂN GẠCH ĐÁ ƯỚT
+    // ------------------------------------------------------------------------
+    if (waterRipples.length < (isLite ? 12 : 28) && Math.random() < dt * (isLite ? 5.0 : 11.5)) {
+      const rx = cw * (0.09 + Math.random() * 0.84);
+      const ry = ch * (0.63 + Math.random() * 0.21);
+      // Kiểm tra xem giọt mưa rơi gần bóng đèn nào để nhuốm sắc ấm tự nhiên
+      let tintMid = [148, 174, 198], tintCore = [208, 228, 246];
+      for (let li = 0; li < liveLights.length; li++) {
+        const lv = liveLights[li];
+        const dist = Math.hypot(rx - lv.lx, (ry - lv.ry) * 2.1);
+        if (dist < lv.R * 2.4) {
+          tintMid = lv.lt.rgbMid;
+          tintCore = lv.lt.rgbCore;
+          break;
+        }
+      }
+      waterRipples.push({
+        x: rx,
+        y: ry,
+        r0: cw * 0.0018,
+        r1: cw * (0.013 + Math.random() * 0.012),
+        rgb: tintMid,
+        rgbCore: tintCore,
+        a: 0,
+        life: 0.95 + Math.random() * 0.65
+      });
+    }
+
+    if (waterRipples.length) {
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      for (let ri = waterRipples.length - 1; ri >= 0; ri--) {
+        const rp = waterRipples[ri];
+        rp.a += dt;
+        if (rp.a >= rp.life) { waterRipples.splice(ri, 1); continue; }
+        const ru = rp.a / rp.life;
+        const rx = rp.r0 + (rp.r1 - rp.r0) * (1 - Math.pow(1 - ru, 1.75));
+        const ry = Math.max(1.2, rx * 0.24);
+        const ral = Math.sin(Math.min(1, ru * 3.5) * Math.PI * 0.5) * Math.pow(1 - ru, 1.28) * 0.36;
+        g.strokeStyle = `rgba(${rp.rgb[0]},${rp.rgb[1]},${rp.rgb[2]},${ral.toFixed(3)})`;
+        g.lineWidth = Math.max(0.9, cw * 0.00095);
+        g.beginPath();
+        g.ellipse(rp.x, rp.y, rx, ry, 0, 0, Math.PI * 2);
+        g.stroke();
+
+        if (ru > 0.18) {
+          const rx2 = rx * 0.56;
+          const ry2 = Math.max(0.9, rx2 * 0.24);
+          g.strokeStyle = `rgba(${rp.rgbCore[0]},${rp.rgbCore[1]},${rp.rgbCore[2]},${(ral * 0.48).toFixed(3)})`;
+          g.lineWidth = Math.max(0.75, cw * 0.0007);
+          g.beginPath();
+          g.ellipse(rp.x, rp.y, rx2, ry2, 0, 0, Math.PI * 2);
+          g.stroke();
+        }
+        if (ru < 0.18) {
+          const spU = 1 - ru / 0.18;
+          g.strokeStyle = `rgba(${rp.rgbCore[0]},${rp.rgbCore[1]},${rp.rgbCore[2]},${(spU * 0.45).toFixed(3)})`;
+          g.lineWidth = Math.max(0.85, cw * 0.00085);
+          g.beginPath();
+          g.moveTo(rp.x, rp.y);
+          g.lineTo(rp.x, rp.y - (3.0 + 3.8 * (1 - spU)) * k1672);
+          g.stroke();
+        }
+      }
+      g.restore();
+    }
+
+    // ------------------------------------------------------------------------
+    // E. MƯA ĐÊM RƠI XIÊN ~11° BẮT SÁNG ẤM KHI XUYÊN QUA QUẦNG LỒNG ĐÈN
+    // ------------------------------------------------------------------------
+    ensureRainPool(cw, ch, isLite);
+    if (rainDrops.length) {
+      g.save();
+      g.lineCap = 'round';
+      const rainSlopeX = -0.195;
+      for (let di = 0; di < rainDrops.length; di++) {
+        const rd = rainDrops[di];
+        rd.y += rd.spd * dt;
+        rd.x += rd.spd * rainSlopeX * dt;
+        if (rd.y > ch * 0.83 || rd.x < -20) {
+          rd.x = Math.random() * cw * 1.14;
+          rd.y = -Math.random() * ch * 0.15;
+        }
+        let bestInf = 0, bestLt = null;
+        for (let li = 0; li < liveLights.length; li++) {
+          const lv = liveLights[li];
+          const d = Math.hypot(rd.x - lv.lx, rd.y - lv.ly);
+          const radAura = lv.R * 2.45;
+          if (d < radAura) {
+            const inf = Math.pow(1 - d / radAura, 1.5) * lv.pulse;
+            if (inf > bestInf) { bestInf = inf; bestLt = lv; }
+          }
+        }
+        const dx = rd.len * rainSlopeX;
+        const dy = rd.len;
+        if (bestInf > 0.06 && bestLt) {
+          const [mr, mg, mb] = bestLt.lt.rgbMid;
+          g.globalCompositeOperation = 'lighter';
+          const ra = Math.min(0.46, 0.06 + bestInf * 0.36);
+          g.strokeStyle = `rgba(${mr},${mg},${mb},${ra.toFixed(3)})`;
+          g.lineWidth = Math.max(0.9, cw * 0.00095);
+          g.beginPath();
+          g.moveTo(rd.x, rd.y);
+          g.lineTo(rd.x + dx, rd.y + dy);
+          g.stroke();
+        } else {
+          g.globalCompositeOperation = 'source-over';
+          g.strokeStyle = 'rgba(162, 182, 202, 0.068)';
+          g.lineWidth = Math.max(0.75, cw * 0.00072);
+          g.beginPath();
+          g.moveTo(rd.x, rd.y);
+          g.lineTo(rd.x + dx, rd.y + dy);
+          g.stroke();
+        }
+      }
+      g.restore();
+    }
+
+    // ------------------------------------------------------------------------
+    // F. LÁ PHONG ĐỎ CỔ MIẾU XOAY LẬT 3D TRONG GIÓ ĐÊM
+    // ------------------------------------------------------------------------
+    ensureMaplePool(cw, ch, isLite);
+    const leafBank = getMapleLeafStamps();
+    if (mapleLeaves.length && leafBank) {
+      const gust = Math.sin(t * 0.85) * 0.35 + Math.sin(t * 1.95 + 1.2) * 0.22;
+      g.save();
+      for (let i = 0; i < mapleLeaves.length; i++) {
+        const lf = mapleLeaves[i];
+        const flutterX = Math.sin(t * lf.swayFreq + lf.swayPh) * cw * 0.016;
+        const flutterY = Math.cos(t * lf.swayFreq * 1.3 + lf.swayPh) * ch * 0.008;
+        lf.x += (lf.vx * (1 + gust * 0.45) + flutterX) * dt;
+        lf.y += (lf.vy + flutterY) * dt;
+        lf.yaw += lf.vyaw * dt;
+        lf.tumble += lf.vtumble * dt;
+
+        // Khi lá chạm mặt sân nước ướt: tạo vòng gợn nhẹ rồi mờ dần
+        let fadeAlpha = 0.88;
+        if (lf.y >= lf.floorY) {
+          if (!lf.rippled && waterRipples.length < 30) {
+            lf.rippled = true;
+            waterRipples.push({
+              x: lf.x,
+              y: lf.floorY,
+              r0: cw * 0.0022,
+              r1: cw * 0.016,
+              rgb: [212, 92, 64],
+              rgbCore: [255, 198, 138],
+              a: 0,
+              life: 1.05
+            });
+          }
+          const over = (lf.y - lf.floorY) / (ch * 0.055);
+          fadeAlpha = Math.max(0, 0.88 * (1 - over));
+        }
+
+        if (fadeAlpha <= 0.02 || lf.x < -cw * 0.08 || lf.y > ch * 0.92) {
+          mapleLeaves[i] = spawnMapleLeaf(cw, ch, false);
+          continue;
+        }
+
+        // Kiểm tra ánh đèn chiếu ấm lên mặt lá khi lá bay ngang lồng đèn / đàn tế
+        let litAmt = 0;
+        for (let li = 0; li < liveLights.length; li++) {
+          const lv = liveLights[li];
+          const d = Math.hypot(lf.x - lv.lx, lf.y - lv.ly);
+          if (d < lv.R * 2.2) {
+            litAmt = Math.max(litAmt, (1 - d / (lv.R * 2.2)) * 0.85);
+          }
+        }
+
+        const stamp = leafBank[lf.variant % leafBank.length];
+        // Phép chiếu lật 3D: cos(tumble) nén trục ngắn của chiếc lá khi lật nghiêng trong không trung
+        const flipScaleY = 0.24 + 0.76 * Math.abs(Math.cos(lf.tumble));
+        const bankTilt = Math.sin(lf.tumble) * 0.32;
+        const drawR = lf.size;
+
+        g.save();
+        g.translate(lf.x, lf.y);
+        g.rotate(lf.yaw + bankTilt);
+        g.scale(1, flipScaleY);
+        g.globalCompositeOperation = 'source-over';
+        g.globalAlpha = fadeAlpha;
+        g.drawImage(stamp.base, -drawR, -drawR, drawR * 2, drawR * 2);
+        if (litAmt > 0.05) {
+          g.globalCompositeOperation = 'lighter';
+          g.globalAlpha = fadeAlpha * litAmt;
+          g.drawImage(stamp.lit, -drawR, -drawR, drawR * 2, drawR * 2);
+        }
+        g.restore();
+      }
+      g.globalAlpha = 1;
+      g.restore();
+    }
+
+    // ------------------------------------------------------------------------
+    // G. CHUÔNG ĐỒNG HIÊN MIẾU NGÂN KHẼ THEO CƠN GIÓ ĐÊM (~12s/lần)
+    // ------------------------------------------------------------------------
+    if (t >= nextWindChimeAt) {
+      nextWindChimeAt = t + 11.5 + Math.random() * 4.5;
+      if (!st.classList.contains('bring')) {
+        st.classList.add('windbreeze');
+        setTimeout(() => st.classList.remove('windbreeze'), 2900);
+      }
+      const bells = [[178, 455], [254, 455], [310, 475]];
+      for (let bi = 0; bi < bells.length; bi++) {
+        bellChimes.push({
+          x: bells[bi][0] * k1672,
+          y: bells[bi][1] * k1672,
+          delay: bi * 0.16,
           a: 0,
-          life: 0.65 + Math.random() * 0.52
+          life: 1.45
         });
       }
     }
-
-    if (sparks.length) {
+    if (bellChimes.length) {
       g.save();
       g.globalCompositeOperation = 'lighter';
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const sp = sparks[i];
-        sp.a += dt;
-        if (sp.a >= sp.life) { sparks.splice(i, 1); continue; }
-        const u = sp.a / sp.life;
-        sp.x += (sp.vx + Math.sin(t * 5.0 + i) * (cw * 0.0045)) * dt;
-        sp.y += sp.vy * dt;
-        const al = Math.sin(Math.min(1, u * 3.2) * Math.PI * 0.5) * (1 - u) * 0.78;
-        g.fillStyle = `rgba(${sp.cOuter[0]},${sp.cOuter[1]},${sp.cOuter[2]},${al * 0.42})`;
-        g.beginPath(); g.arc(sp.x, sp.y, sp.r * 2.0, 0, Math.PI * 2); g.fill();
-        g.fillStyle = `rgba(${sp.c[0]},${sp.c[1]},${sp.c[2]},${al})`;
-        g.beginPath(); g.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); g.fill();
+      for (let bi = bellChimes.length - 1; bi >= 0; bi--) {
+        const bc = bellChimes[bi];
+        bc.a += dt;
+        const bt = bc.a - bc.delay;
+        if (bt <= 0) continue;
+        if (bt >= bc.life) { bellChimes.splice(bi, 1); continue; }
+        const bu = bt / bc.life;
+        const br = (6 + bu * 36) * k1672;
+        const bal = (1 - bu) * (1 - bu) * 0.28;
+        g.strokeStyle = `rgba(255, 214, 136, ${bal.toFixed(3)})`;
+        g.lineWidth = Math.max(0.85, 1.25 * k1672);
+        g.beginPath();
+        g.arc(bc.x, bc.y, br, 0, Math.PI * 2);
+        g.stroke();
       }
       g.restore();
     }
