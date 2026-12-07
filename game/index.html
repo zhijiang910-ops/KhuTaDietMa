@@ -5940,6 +5940,25 @@ html body #lobby .lbgrid.lbgrid.g7>.lbt.lbt[data-s]>b{line-height:1.28!important
 @media (max-height:300px){html body #lobby .lbgrid.lbgrid.g7>.lbt.lbt[data-s]{overflow:visible!important}html body #lobby .lbgrid.lbgrid.g7>.lbt.lbt[data-s]>i{width:min(30px,calc(var(--barH)*.46))!important;height:min(30px,calc(var(--barH)*.46))!important}}
 html body #lbm.fr3 .vtcat span{white-space:normal;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:clip;min-height:2.24em;text-align:center}
 </style>
+<style id="dtEat">
+html body #lbm.fr3 #dtBun{overflow:visible;background:none!important;border:0!important;width:min(100%,calc(var(--u)*380));aspect-ratio:300/230;-webkit-tap-highlight-color:transparent}
+html body #lbm.fr3 #dtBun .dtf{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 52%,#000 58%,transparent 98%);mask-image:radial-gradient(ellipse 50% 52% at 50% 52%,#000 58%,transparent 98%)}
+html body #lbm.fr3 #dtBun .dtb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+html body #lbm.fr3 #dtBun .dtb.top{clip-path:inset(0 0 38% 0);transform-origin:50% 62%;will-change:transform}
+html body #lbm.fr3 #dtBun.chew .dtb.top{animation:dtEat .3s ease-out}
+html body #lbm.fr3 #dtBun:disabled{opacity:.7;filter:grayscale(.3)}
+html body #lbm.fr3 .dtcrumb{width:5px;height:5px;border-radius:2px}
+@keyframes dtEat{0%{transform:none}28%{transform:translateY(-5px) rotate(-2.5deg) scale(1.03,.95)}62%{transform:translateY(1px) rotate(1.5deg) scale(.99,1.02)}100%{transform:none}}
+html body #lbm.fr3 #dtBun .dtst{position:absolute;left:44%;top:6%;width:14%;height:24%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.22),transparent 70%);filter:blur(3px);opacity:0;pointer-events:none;animation:dtSteam 3.6s ease-in-out infinite}
+html body #lbm.fr3 #dtBun .dtst.s2{left:54%;animation-delay:1.7s}
+html body #lbm.fr3 #dtBun.done .dtst,html body #lbm.fr3 #dtBun:disabled .dtst{display:none}
+@keyframes dtSteam{0%{opacity:0;transform:translate(0,18px) scale(.7)}35%{opacity:.7}100%{opacity:0;transform:translate(6px,-22px) scale(1.2)}}
+html body #lbm.fr3 .dtseals i.flash{animation:dtFlash2 .5s ease-out}
+@keyframes dtFlash2{0%{box-shadow:0 0 0 0 rgba(255,222,140,.9)}100%{box-shadow:0 0 0 calc(var(--u)*16) rgba(255,222,140,0)}}
+.dtfl{position:absolute;z-index:3;pointer-events:none;transform:translateX(-50%);font:800 max(11px,calc(var(--u)*26)) "Be Vietnam Pro",sans-serif;color:#ffe3a0;text-shadow:0 1px 2px #000,0 0 6px rgba(255,190,80,.6);animation:dtFl .9s ease-out forwards}
+@keyframes dtFl{0%{opacity:0;margin-top:6px}15%{opacity:1}100%{opacity:0;margin-top:-34px}}
+@media (prefers-reduced-motion:reduce){html body #lbm.fr3 #dtBun.chew .dtb.top,html body #lbm.fr3 #dtBun .dtst{animation:none}}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -11312,7 +11331,7 @@ function renderDT(tickOnly){const i=dtInfo(),s0=staTick();$('#lbmT').textContent
  <section class="fp fpaper nvp" style="left:14.2%;top:23%;width:40.5%;height:66%"><div class="frib">Đàn Lễ Thụ Lộc</div>
   <div class="skStage">
    <div class="skev"><div><b>Thụ Lộc Hằng Ngày</b><div style="font-size:.86em;color:#d6c5a4">07:00 · 14:00 · 21:00 (giờ Việt Nam)</div></div><em class="${canEat?'':'wait'}">${canEat?'Đang mở':i.open&&i.rem<=0?'Đã nhận':'Chờ mở'}</em></div>
-   <button id="dtBun" type="button" aria-label="Đĩa bánh lễ, chạm để ăn từng miếng" ${canEat?'':'disabled'}><canvas id="dtBunCv" width="220" height="146"></canvas></button>
+   <button id="dtBun" type="button" aria-label="Đĩa bánh lễ, chạm để ăn từng miếng" ${canEat?'':'disabled'}><span class="dtf" id="dtF"><img class="dtb base" alt="" draggable="false"><img class="dtb top" alt="" draggable="false"></span><i class="dtst s1"></i><i class="dtst s2"></i></button>
    <div class="dtseals" aria-label="Tiến độ ${lit}/${DT.bites}">${[0,1,2,3,4].map(k=>`<i class="${k<lit?'on':''}"></i>`).join('')}</div>
    <div id="dtMsg" class="dtmsg2">${canEat?'Chạm bánh để thưởng thức từng miếng ('+dtBites+'/'+DT.bites+') hoặc bấm Nhận lộc ngay':i.open&&i.rem<=0?'Đã thụ lộc trọn vẹn khung giờ này':i.open?'Thể lực đã chạm trần '+STA.cap+' · tiêu bớt rồi quay lại':'Chưa tới giờ dâng lễ · quay lại vào khung kế tiếp'}</div>
   </div>
@@ -11340,35 +11359,13 @@ function renderDT(tickOnly){const i=dtInfo(),s0=staTick();$('#lbmT').textContent
  const cn=$('#dtBun');if(cn){cn.classList.toggle('can',canEat);cn.onclick=()=>eatBite(false)}
  const go=$('#dtGo');if(go)go.onclick=()=>eatBite(true);
  paintBun(lit)}
+const DT_FOOD=['bao','u','nguyet'],DT_STATE=[0,1,1,2,2,3];
+function dtFood(){const i=dtInfo(),h=i.open?i.h:i.next.h,k=DT.slots.indexOf(h);return DT_FOOD[k<0?0:k]}
+function dtSrc(b){return 'assets/ui/thuloc/'+dtFood()+'_'+DT_STATE[Math.max(0,Math.min(DT.bites,b))]+'.webp?v=0712tl'}
 function paintBun(b){
- const cn=$('#dtBunCv');if(!cn||!cn.getContext)return;
- const g=cn.getContext('2d'),W=220,H=146;g.clearRect(0,0,W,H);
- g.fillStyle='rgba(0,0,0,.48)';g.beginPath();g.ellipse(110,122,82,15,0,0,TAU);g.fill();
- const pl=g.createLinearGradient(0,96,0,126);pl.addColorStop(0,'#6e241b');pl.addColorStop(1,'#2c0c08');
- g.fillStyle=pl;g.beginPath();g.ellipse(110,112,78,16,0,0,TAU);g.fill();
- g.strokeStyle='#c99b52';g.lineWidth=2;g.beginPath();g.ellipse(110,110,74,13,0,0,TAU);g.stroke();
- g.fillStyle='#1b0c09';g.beginPath();g.ellipse(110,109,64,9,0,0,TAU);g.fill();
- if(b>=DT.bites){
-  for(const [x,y,w,h] of [[78,104,9,5],[98,108,7,4],[116,103,8,5],[134,107,6,3],[106,101,5,3]]){
-   g.fillStyle='#cfa86e';g.fillRect(x,y,w,h);g.fillStyle='#f6e4be';g.fillRect(x,y,Math.max(2,w-2),2)
-  }
-  return
- }
- const buf=document.createElement('canvas');buf.width=W;buf.height=H;const h=buf.getContext('2d');
- const drawZongzi=(cx,cy,sc,rot)=>{h.save();h.translate(cx,cy);h.rotate(rot);h.scale(sc,sc);
-  const lg=h.createLinearGradient(-34,-28,32,28);lg.addColorStop(0,'#4e7442');lg.addColorStop(.55,'#35542d');lg.addColorStop(1,'#1e3319');
-  h.fillStyle=lg;h.beginPath();h.moveTo(0,-38);h.quadraticCurveTo(42,-8,36,26);h.quadraticCurveTo(0,38,-36,26);h.quadraticCurveTo(-42,-8,0,-38);h.closePath();h.fill();
-  h.strokeStyle='rgba(190,220,160,.28)';h.lineWidth=1.4;for(let k=-2;k<=2;k++){h.beginPath();h.moveTo(k*6,-28+Math.abs(k)*4);h.quadraticCurveTo(k*10,4,k*8,28);h.stroke()}
-  h.strokeStyle='#b83228';h.lineWidth=3.2;h.beginPath();h.moveTo(-29,2);h.quadraticCurveTo(0,10,29,2);h.stroke();
-  h.fillStyle='#d84a3a';h.beginPath();h.arc(0,5,4.5,0,TAU);h.fill();h.restore()};
- drawZongzi(86,78,.94,-.14);drawZongzi(132,82,1,.12);
- h.globalCompositeOperation='destination-out';
- const bites=[[156,66,22],[136,88,24],[114,62,24],[86,80,26]];
- for(let i=0;i<Math.min(b,4);i++){const [x,y,r]=bites[i];h.beginPath();h.arc(x,y,r,0,TAU);h.fill();h.beginPath();h.arc(x-8,y+6,r*.55,0,TAU);h.fill()}
- h.globalCompositeOperation='source-over';
- g.drawImage(buf,0,0);
- for(let i=0;i<b;i++){g.fillStyle=i%2?'#d8b882':'#f6e5c4';g.fillRect(148-i*14,105+(i%2)*2,5,3)}
-}
+ const f=$('#dtF');if(!f)return;const src=dtSrc(b);
+ f.querySelectorAll('img').forEach(m=>{if(m.getAttribute('src')!==src)m.src=src});
+ const bn=$('#dtBun');if(bn)bn.classList.toggle('done',b>=DT.bites)}
 function popBunCrumbs(){
  const cn=$('#dtBun');if(!cn)return;
  const root=cn.parentElement,rect=cn.getBoundingClientRect(),base=root.getBoundingClientRect();
@@ -11381,15 +11378,17 @@ function popBunCrumbs(){
   root.appendChild(p);setTimeout(()=>p.remove(),600)
  }
 }
+function dtFloat(t){const cn=$('#dtBun');if(!cn)return;const root=cn.parentElement,r=cn.getBoundingClientRect(),b=root.getBoundingClientRect();const e=document.createElement('b');e.className='dtfl';e.textContent=t;e.style.left=(r.left-b.left+r.width/2)+'px';e.style.top=(r.top-b.top+r.height*.28)+'px';root.appendChild(e);setTimeout(()=>e.remove(),950)}
 function eatBite(instant){
  const i=dtInfo(),s0=staTick();
  if(dtBusy||!i.open||i.rem<=0||s0.v>=STA.cap)return;
- if(!instant){const t=performance.now();if(t-dtLast<140)return;dtLast=t}
+ if(!instant){const t=performance.now();if(t-dtLast<330)return;dtLast=t}
  dtBites=instant?DT.bites:dtBites+1;save.dtb={key:i.key,n:dtBites};persist();
- const cn=$('#dtBun');if(cn){cn.classList.remove('chew');void cn.offsetWidth;cn.classList.add('chew')}
- paintBun(dtBites);popBunCrumbs();
+ const cn=$('#dtBun');if(cn){cn.classList.remove('chew');void cn.offsetWidth;cn.classList.add('chew');setTimeout(()=>cn.classList.remove('chew'),330)}
+ if(instant)paintBun(dtBites);else setTimeout(()=>{if($('#dtF'))paintBun(dtBites)},110);
+ popBunCrumbs();dtFloat(dtBites>=DT.bites?'+'+Math.min(DT.amt,Math.max(0,STA.cap-s0.v))+' Thể lực':'Phúc '+dtBites+'/'+DT.bites);
  sfx('sword_hit',0.14,0.1);
- document.querySelectorAll('#lbmB .dtseals i').forEach((e,k)=>e.classList.toggle('on',k<dtBites));
+ document.querySelectorAll('#lbmB .dtseals i').forEach((e,k)=>{const on=k<dtBites;if(on&&!e.classList.contains('on')){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}e.classList.toggle('on',on)});
  const msg=$('#dtMsg');
  if(msg&&dtBites<DT.bites)msg.textContent='Đã thưởng thức '+dtBites+'/'+DT.bites+' miếng · '+(['Thơm lừng lá tre!','Đậm vị nếp mới!','Nội tức ấm dần...','Sắp trọn lễ rồi!'][dtBites-1]||'');
  if(dtBites>=DT.bites){
