@@ -87,5 +87,11 @@ Nguồn quyết định: DECISIONS.md. Các số liệu cân bằng ở mục 7 
 UI-HUD: mở lại phần bị ảnh hưởng, giữ art V2/V6 và hitbox; dùng cùng thanh cho tiến độ ải/HP đối thủ trọng điểm/hoàn thành, thông báo ngắn gần thanh; thanh thời gian phụ chỉ hiện khi cần, không reflow, đồng bộ Pause. Nghiệm thu runtime trước khi khóa bố cục.
 P07: Combat Lab là điều kiện trước cân bằng P20; preset stress test mục 7, save cách ly, đo FPS/frame time, kiểm mobile thật và phân biệt fixture với gameplay thật.
 
+
+## Backlog rà soát sau khi hoàn thành các ưu tiên — 08/12
+Chủ game yêu cầu ghi nhớ mục 2 và 3 của bản rà soát, chưa triển khai hoặc tự chốt. Không chen ngang các nhiệm vụ ưu tiên hiện tại.
+- Thông số chưa khóa: quota/mật độ quái, thời gian clear, tầm xa và số quái khai hỏa, HP/MP và lượng thuốc, ngưỡng AUTO/CD, vị trí/kích thước/số icon trạng thái, CC/cộng dồn/chống khóa điều khiển, số lượng và loot vật thể phá hủy, công thức/nguyên liệu/giá trị đan, cơ chế/độ khó/thời gian Boss, bonus bộ 2/4/6, nội tại/drop vũ khí Boss, hệ số Trấn Tà, tỷ lệ triệu hồi/bảo hiểm/nâng sao Thần Giáng. Giữ baseline, cân bằng sau test.
+- Các điểm lệch tài liệu cần xác minh lại trước khi chỉnh: Alpha Cửu U Tông vs Truy Nguyệt; tổng prompt 24 vs 26; trạng thái nghiệm thu HUD; quy tắc Dị Sự cũ 3/lượt vs mới 1/lượt; MASTER_LOCK nhân vật cũ vs Huyền Mặc chưa nghiệm thu; thống kê P03 và thông tin lịch sử cấp/phẩm/phái trong TIEN_TRIEN. Không coi các điểm này là lỗi runtime đã xác minh; đối chiếu bản mới nhất và quyết định đã khóa khi xử lý.
+
 ## Cách duy trì
 Mỗi phiên cập nhật đúng dòng liên quan khi nhận việc, đổi trạng thái, gặp blocker hoặc bàn giao; dùng Task ID và liên kết commit/test trong TASK_QUEUE. Không sao chép log kỹ thuật. Nếu chưa push hoặc chưa kiểm chứng, ghi UNVERIFIED/REVIEW. Khi có xung đột, đối chiếu nguồn chính thức và ghi rõ chênh lệch; không tự sửa quyết định đã khóa. Báo cáo 09:00/21:00 giờ Việt Nam đọc main, đối chiếu thay đổi, nêu việc cần duyệt và bước tiếp theo; không tự sửa code.
