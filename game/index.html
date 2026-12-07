@@ -6152,6 +6152,14 @@ html body #lobby .lbprof .lbName{font-size:1.12em!important;font-weight:700!impo
 html body #lobby .lbprof .lbCp{font-size:1.14em!important}
 html body #lobby .lbprof .lbbar.xp{height:11px!important}
 html body #lobby .lbprof .lbbar.xp .lbXpT{font-size:max(7px,.72em)!important;line-height:1;display:flex;align-items:center;justify-content:center}
+/* Lịch Luyện: tiêu đề Sa Bàn không cắt trên màn nhỏ */
+html body #menu.vaf .vaRibL{gap:calc(var(--u)*8)}
+html body #menu.vaf .vaRibL>span{min-width:0;white-space:nowrap;font-size:max(7px,calc(var(--u)*30))!important}
+html body #menu.vaf .vaRibL>em{flex:none;font-size:max(6.5px,calc(var(--u)*22))!important}
+@media (max-height:300px){html body #menu.vaf .vaRibL>span{font-size:7.4px!important}html body #menu.vaf .vaRibL>em{font-size:6.2px!important}}
+@media (max-width:700px){html body #menu.vaf .vaRibL>span{font-size:0!important}html body #menu.vaf .vaRibL>span b{font-size:max(7px,calc(var(--u)*30))!important}html body #menu.vaf .vccName{font-size:.92em!important}}
+html body #menu.vaf .vaRibL>span{flex:1 0 auto!important;overflow:visible!important;text-overflow:clip!important}
+html body #menu.vaf .vaRibL>em{flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
 </style>
 </head>
 <body>
