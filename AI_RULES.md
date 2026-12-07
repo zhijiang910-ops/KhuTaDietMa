@@ -62,3 +62,12 @@ Cập nhật ngắn trong `TASK_QUEUE.md` (+ `TIEN_TRIEN.md`, `DECISIONS.md` n�
 - Khi bàn giao, ghi branch/commit, test thực chạy, blocker, bước tiếp theo. Nếu chưa push, nói rõ; không ghi DONE thiếu bằng chứng. Giữ nguyên các quyết định khóa.
 - Roadmap là bản tổng quan, TASK_QUEUE là phân công chi tiết, TIEN_TRIEN là lịch sử, DECISIONS là quyết định. Nếu lệch nhau, đối chiếu nguồn và cập nhật đúng dòng; không ghi đè việc phiên khác.
 - Báo cáo định kỳ 09:00 và 21:00 giờ Việt Nam chỉ đọc repo, nêu thay đổi, việc chờ duyệt và bước tiếp; không tự sửa code.
+
+## 9. Yêu cầu phát sinh và chống trùng nhiệm vụ (chủ game duyệt 08/12)
+- Trước khi xử lý yêu cầu mới, đối chiếu dòng liên quan trong GAME_ROADMAP.md, TASK_QUEUE.md và quyết định đã khóa. Không rà soát lại toàn dự án.
+- Nếu trùng hoặc bổ sung nhiệm vụ hiện có, cập nhật Task ID đó; không tạo prompt/task trùng. Nếu đã nghiệm thu, chỉ mở lại phần bị ảnh hưởng và giữ nguyên phần còn đạt.
+- Nếu AI khác đang phụ trách cùng vùng file/hàm, phối hợp bàn giao hoặc tách phạm vi/branch trước khi sửa; không ghi đè hoặc sửa chồng.
+- Sửa nhỏ, đảo ngược được trong phạm vi đã duyệt thì tự xử lý và kiểm thử; ghi ngắn vào task liên quan, không tạo dòng Roadmap riêng cho từng pixel. Không tự đổi trạng thái cả hệ thống vì một sửa nhỏ.
+- Lỗi nghiêm trọng (mất dữ liệu, crash, sai combat như Pause/NaN) ưu tiên P0, đăng ký hoặc cập nhật task liên quan, kiểm nguyên nhân gốc và hồi quy; không bỏ qua khóa an toàn hoặc quyết định đã duyệt.
+- Yêu cầu mới thực sự độc lập thì đăng ký Task ID, phạm vi, phụ thuộc và ưu tiên; không tự mở rộng gameplay hoặc thay quyết định đã khóa khi chưa được duyệt.
+- Trước khi tạm ngắt nhiệm vụ chính, lưu điểm tiếp tục, branch/commit và bước kế tiếp trong TASK_QUEUE.md. Sau khi xử lý phát sinh, quay lại nhiệm vụ chính nếu còn trong phạm vi được giao và không có blocker; nếu chưa thể tiếp tục, ghi rõ lý do. Không đánh dấu DONE thiếu kiểm định.
