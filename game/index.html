@@ -13279,7 +13279,7 @@ const iok=i=>i&&i.complete&&i.naturalWidth>0;
  Nhánh Dị Sự không chọn được mục nào đủ điều kiện thì cơ hội đó trôi qua (không đổi sang loại khác).
  Mỗi loại sự kiện: EV_DEFS[id] = {name,arrow,ring,spawn(),approach(e,dt),open(e),start(e),tick(e,dt),kill(e,en),hurt(e,d),timeout(e)}.
  Dị Sự: DISU_DEFS[mã] (dữ liệu) + DISU_MECH[cơ chế] (code). Mục impl:0 chưa có cơ chế, không bao giờ được chọn. */
-const DISU_CFG={enabled:true,first:40,gap:[70,110],roll:{shop:0.20,rob:0.18},minT:15,dueMax:75,quietR:280,robMinWave:2,perWave:1,perRun:1,runP:0.24,span:5,
+const DISU_CFG={enabled:true,first:40,gap:[70,110],roll:{shop:0.20,rob:0.18},minT:15,dueMax:75,quietR:280,afkT:5,robMinWave:2,perWave:1,perRun:1,runP:0.24,span:5,
  loot:{big:{x:0.45,t:2,thiet:[2,3],hiem:0.5,book:0.35},mid:{x:0.2,t:1,thiet:[1,2],hiem:0.15,book:0.15},small:{x:0,thiet:[1,1],hiem:0,book:0.05}},omenLife:40,col:'#c2384a'};
 try{const q=new URLSearchParams(location.search).get('disu');if(q)window.__diForce=q}catch(_){}
 const EV_NPC={thuong:{n:'Thương Nhân Thần Bí',bg:'#3a1a50'},sontac:{n:'Quỷ Sai Gác Đường',bg:'#4a1410'},langnhan:{n:'Ma Khuyển Sứ',bg:'#4a1410'}};
@@ -13475,10 +13475,20 @@ DISU_MECH.trade={
   const o=e.stalls.map(id=>QT_STALL.find(s=>s.id===id)).map(s=>({t:s.t,d:'',dis:e.bought[s.id]?'Đã đổi':s.ok()?'':'Khóa: '+s.why,
    fn:()=>{if(e.bought[s.id]||!s.ok()){evOpen(e);return}e.bought[s.id]=1;const m=s.buy(e);persist();notice('Quỷ Thị · Đổi xong',(m||[]).join(' · ')||'Xong');evOpen(e)}}));
   o.push({t:'Rời chợ',d:'',fn:()=>{const I=e.inst;if(I&&!['done','fail','skip','gone','lost'].includes(I.st)){I.st=Object.keys(e.bought).length?'done':'skip';if(I.st==='done')diLog('done',e.dk);persist()}evClose(e)}});return o}};
-function diPick(T){if(!DISU_CFG.enabled||!G.route)return null;const R=diRun();
- if(R.n>=DISU_CFG.perRun||(R.w[G.sw]|0)>=DISU_CFG.perWave)return null;
- const m=curMap(),L=[];for(const id in DISU_DEFS){const d=DISU_DEFS[id];if(!d.impl||d.test)continue;if(d.maps&&!d.maps.includes(m))continue;if(d.sw&&(G.sw<d.sw[0]||G.sw>d.sw[1]))continue;if(d.lv&&G.level<d.lv)continue;if(d.max&&(R.seen[id]|0)>=d.max)continue;if(d.cond&&!d.cond())continue;if(T&&d.trig&&!d.trig(T))continue;L.push([id,d.w||1])}
- if(!L.length)return null;let t=Math.random()*L.reduce((a,b)=>a+b[1],0);for(const[id,w]of L){if((t-=w)<=0)return id}return L[0][0]}
+function diList(){if(!DISU_CFG.enabled||!G.route)return [];const R=diRun();
+ if(R.n>=DISU_CFG.perRun||(R.w[G.sw]|0)>=DISU_CFG.perWave)return [];
+ const m=curMap(),L=[];for(const id in DISU_DEFS){const d=DISU_DEFS[id];if(!d.impl||d.test)continue;if(d.maps&&!d.maps.includes(m))continue;if(d.sw&&(G.sw<d.sw[0]||G.sw>d.sw[1]))continue;if(d.lv&&G.level<d.lv)continue;if(d.max&&(R.seen[id]|0)>=d.max)continue;if(d.cond&&!d.cond())continue;L.push([id,d.w||1])}
+ return L.sort((a,b)=>a[0]<b[0]?-1:1)}
+function diWPick(L,r){let t=r*L.reduce((a,b)=>a+b[1],0);for(const[id,w]of L){if((t-=w)<=0)return id}return L.length?L[L.length-1][0]:null}
+function diPick(T){const L=diList().filter(([id])=>!T||!DISU_DEFS[id].trig||DISU_DEFS[id].trig(T));return L.length?diWPick(L,Math.random()):null}
+/* 07/12 nghiệm thu: Dị Sự "định sẵn" của ải = chọn theo trọng số w trong danh sách đủ tư cách (xếp theo mã, không phụ thuộc thứ tự code),
+ hạt giống = save + chặng + ải + map nên thoát vào lại không đổi được. Chỉ điều kiện của Dị Sự định sẵn mới gọi nó ra,
+ nên phân bố bám trọng số w thay vì nghiêng về điều kiện dễ đạt; nhiều điều kiện cùng đạt cũng không đổi kết quả. */
+function diDesig(){const L=diList();if(!L.length)return null;const d=diDeck();
+ /* ưu tiên Dị Sự của cả chặng (chọn theo trọng số trong toàn bộ 5 Dị Sự); ải hiện tại không đủ tư cách cho nó thì mới chọn trong danh sách của ải */
+ const A=Object.keys(DISU_DEFS).filter(k=>DISU_DEFS[k].impl&&!DISU_DEFS[k].test).sort().map(k=>[k,DISU_DEFS[k].w||1]);
+ const c=diWPick(A,diRandAt(diHash(d.ps+'|'+d.k),3));if(L.some(x=>x[0]===c))return c;
+ return diWPick(L,diRandAt(diHash(d.ps+'|'+d.k+'|'+(G.sw|0)+'|'+curMap()),2))}
 /* H6 (duyệt 06/12): bộ đếm lượt + phiên Dị Sự lưu NGAY khi xuất hiện vào save.disu (ngoài checkpoint, không rollback theo đầu ải).
  save.disu = {seen:{mã:tổng}, run:{id,n,w:{ải:số},seen:{mã:số}}, cur:{id,rid,dk,sw,n,seed,st,q,k,out}, paid:{mãPhiên:{rid,c,soul,t}}}
  st: omen (mới hiện) · bet (đã xác nhận, chờ phát thưởng) · fight · done · fail · skip · gone (sang đợt) · lost (tải lại giữa chừng). */
@@ -13495,14 +13505,17 @@ function diSt(e,st){const I=e&&e.inst;if(I&&!['done','fail','skip','gone','lost'
 /* 07/12 ĐIỀU KIỆN TỰ NHIÊN: trong chặng đủ tư cách (diElig), Dị Sự chỉ xuất hiện khi lối chơi bình thường của ải chạm đúng
  điều kiện đặc trưng của nó (DISU_DEFS[mã].trig/why). Không có mục tiêu hay nhiệm vụ nào hiện ra. Nếu tới 2 ải cuối của chặng mà ải đã kéo dài
  dueMax giây vẫn chưa có điều kiện nào chạm thì cho xuất hiện theo điều kiện đủ tư cách (map/ải/cấp), giữ tổng tỉ lệ ≈ runP. */
-function diTrack(dt){let T=G._diTr;if(!T||T.sw!==G.sw||T.rid!==G.rid)T=G._diTr={sw:G.sw,rid:G.rid,t:0,k0:G.kills|0,k:0,d:0,q:0,n:0,lx:P.x,ly:P.y};
- T.t+=dt;T.k=(G.kills|0)-T.k0;const m=Math.hypot(P.x-T.lx,P.y-T.ly);if(m<300)T.d+=m;T.lx=P.x;T.ly=P.y;
+function diTrack(dt){let T=G._diTr;if(!T||T.sw!==G.sw||T.rid!==G.rid)T=G._diTr={sw:G.sw,rid:G.rid,t:0,k0:G.kills|0,k:0,d:0,q:0,n:0,lx:P.x,ly:P.y,idle:0,kl:G.kills|0};
+ /* thời gian chơi thực: vòng cập nhật đã dừng khi Tạm dừng/menu; thêm: đứng yên không hạ quái quá afkT giây thì không tính (AFK) */
+ const m=Math.hypot(P.x-T.lx,P.y-T.ly),kk=G.kills|0;T.idle=(m>0.5||kk!==T.kl)?0:T.idle+dt;T.kl=kk;const afk=T.idle>DISU_CFG.afkT;
+ T.k=kk-T.k0;if(m<300)T.d+=m;T.lx=P.x;T.ly=P.y;if(afk)return T;T.t+=dt;
  let n=0,near=0;const Rq=DISU_CFG.quietR;for(const e of G.enemies){if(e.dead||e._di||e.dummy)continue;n++;if(!near&&Math.hypot(e.x-P.x,e.y-P.y)<Rq)near=1}
  T.n=n;T.q=near?0:T.q+dt;return T}
 function diDueTick(dt){if(!DISU_CFG.enabled||!G.route||G.training||G.am||G.arena)return 0;const T=diTrack(dt);
- if(T.t<DISU_CFG.minT)return 0;return diSpawnTry(T,T.t>=DISU_CFG.dueMax&&diDeck().p>=DISU_CFG.span-2)}
+ if(T.t<DISU_CFG.minT||T.idle>DISU_CFG.afkT)return 0;return diSpawnTry(T,T.t>=DISU_CFG.dueMax&&diDeck().p>=DISU_CFG.span-2)}
 /* T=null: bỏ qua điều kiện đặc trưng (chỉ còn map/ải/cấp, dùng cho kiểm thử); fb=1: dự phòng cuối chặng */
-function diSpawnTry(T,fb){if(G.ev||!diElig())return 0;let dk=diPick(T);if(!dk&&T&&fb)dk=diPick();if(!dk)return 0;diDeck().used=1;if(T)T.via=dk;diStart(dk);return 1}
+function diSpawnTry(T,fb){if(G.ev||!diElig())return 0;let dk;
+ if(T){dk=diDesig();const d=dk&&DISU_DEFS[dk];if(!d||!(fb||!d.trig||d.trig(T)))return 0}else dk=diPick();if(!dk)return 0;diDeck().used=1;if(T)T.via=dk;diStart(dk);return 1}
 function diDeck(){const s=diStore();if(!s.deck)s.deck={k:0,p:0,used:0,ps:diNewRid(),cl:{},clr:''};return s.deck}
 function diElig(){if(window.__diElig!=null)return !!window.__diElig;const d=diDeck();return !d.used&&diRandAt(diHash(d.ps+'|'+d.k),0)<DISU_CFG.runP}
 function diDeckClear(){if(!G||!G.route||G.training||G.am||G.arena||!G.rid)return;const d=diDeck();if(d.clr!==G.rid){d.cl={};d.clr=G.rid}
@@ -16766,7 +16779,7 @@ function statMigAuto(sv,st,persistFn){const out={ran:false,ok:true,why:'',change
  catch(e){for(const k in old){if(old[k]===undefined)delete sv[k];else sv[k]=old[k]}try{STAT_S0.restore(st,'premig')}catch(_){}out.ok=false;out.why='write-fail:'+e.message}
  return out}
 
-window.TDST={diSpawnTry,diLibView,diDeck,diElig,diDeckClear,diLog,diTrack,diDueTick,DIK,diMod,diModOn,QT_STALL,qtJunk,pots,diHpDebt,diStore,diHash,diRandAt,diResume,hqOpen,hqRoll,hqOdds,DISU_MECH,diSpawn,gearLinesMigrate,STAT_MIG_ON:()=>STAT_MIG_ON,diStart,evStart,evRoll,evWave,DISU_CFG,DISU_DEFS,EV_DEFS,WEAPONS,getComputedCharacterStats,makeItem,gearRoll,gearBonus,gearMigrateAll,equip,renderInv,addStatus,chuSaAdd,detonateChuSa,msBolt,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},SHARED_ASSETS,SECT_ASSETS,loadedSects,loadSectAssets,loadSharedAssets,setLowFx,CAPS,VFX,TGT,STI,part,fx,imgOk,lobbyStats,invList,eqMap,persist,heroLv,hit,tutHook,wardSk,hurtPlayer,get S(){return S},useDanNow,bossPhase2,huntList,forgeItem,weaponForge,claimChest,routeChest,addItems,dtInfo,openLbm,eatBite,chestRoll,gods,danBag,secOn,eqWeapon,saveCP,resumeCP,finishRoute,rprog,mats,needFork,openChest,dropChest,endRun,showLobby,openCreate,renderCreate,profGain,staTick,chestTier,addStatus,brkTier,openInv,makeItem,enterArena,exitArena,openShop,useDan,gainBook,brkTrap,BOOKS,openMarket,evOpen,evTick,qHook,hudSkills,hitBrk,drinkPot,gotPot,pots,openBreak,gotGear,get G(){return G},get P(){return P},get S(){return S},keys,newRun,tryTransform,endWave,sel,startWave,kill,openInv,makeItem,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},statMigAuto,lineCap,EQ_RAR,EQ_SETS,EQ_MILESTONES,EQ_SETBONUS,EQ_WEAPONS,EQ_TRANTA,EQ_TRAIT,eqRarOpen,eqSubPool,eqMeta,eqUpgradeLevel,eqValidate,eqWeaponAt,eqSetCount,eqTrantaMax};
+window.TDST={diDesig,diList,diSpawnTry,diLibView,diDeck,diElig,diDeckClear,diLog,diTrack,diDueTick,DIK,diMod,diModOn,QT_STALL,qtJunk,pots,diHpDebt,diStore,diHash,diRandAt,diResume,hqOpen,hqRoll,hqOdds,DISU_MECH,diSpawn,gearLinesMigrate,STAT_MIG_ON:()=>STAT_MIG_ON,diStart,evStart,evRoll,evWave,DISU_CFG,DISU_DEFS,EV_DEFS,WEAPONS,getComputedCharacterStats,makeItem,gearRoll,gearBonus,gearMigrateAll,equip,renderInv,addStatus,chuSaAdd,detonateChuSa,msBolt,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},SHARED_ASSETS,SECT_ASSETS,loadedSects,loadSectAssets,loadSharedAssets,setLowFx,CAPS,VFX,TGT,STI,part,fx,imgOk,lobbyStats,invList,eqMap,persist,heroLv,hit,tutHook,wardSk,hurtPlayer,get S(){return S},useDanNow,bossPhase2,huntList,forgeItem,weaponForge,claimChest,routeChest,addItems,dtInfo,openLbm,eatBite,chestRoll,gods,danBag,secOn,eqWeapon,saveCP,resumeCP,finishRoute,rprog,mats,needFork,openChest,dropChest,endRun,showLobby,openCreate,renderCreate,profGain,staTick,chestTier,addStatus,brkTier,openInv,makeItem,enterArena,exitArena,openShop,useDan,gainBook,brkTrap,BOOKS,openMarket,evOpen,evTick,qHook,hudSkills,hitBrk,drinkPot,gotPot,pots,openBreak,gotGear,get G(){return G},get P(){return P},get S(){return S},keys,newRun,tryTransform,endWave,sel,startWave,kill,openInv,makeItem,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},statMigAuto,lineCap};
 }
 </script>
 <script>

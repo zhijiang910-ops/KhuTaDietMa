@@ -26,7 +26,8 @@ const SEED={prof:{name:'Thu',gender:'nam',weapon:'kiem',hair:0,hairC:0,lv:12,exp
       if(!G.ev&&TDST.diDueTick(1)&&G.ev&&G.ev.id==='disu'){n++;const T=G._diTr;via[T.via]=(via[T.via]||0)+1;if(T.t>=TDST.DISU_CFG.dueMax&&!TDST.DISU_DEFS[T.via].trig(T))fb++}}
      G.ev=null;TDST.diDeckClear()}if(n)hit++;max=Math.max(max,n)}out[nm]={rate:+(hit/2000).toFixed(3),max,fb,via}}
   G.enemies=E0;G.coins=c0;s.deck=JSON.parse(dk0);TDST.EV('diRunNew()');return out});
- ok(['thưa','vừa','đông'].every(k=>sim[k].rate>=0.19&&sim[k].rate<=0.25&&sim[k].max<=1),'Tỉ lệ có Dị Sự / lượt hoàn chỉnh theo điều kiện tự nhiên (lối đánh thưa/vừa/đông), tối đa 1 '+JSON.stringify(sim));
+ const share=k=>{const v=sim[k].via,t=Object.values(v).reduce((a,b)=>a+b,0);return Math.max(...Object.values(v))/t};
+ ok(['thưa','vừa','đông'].every(k=>sim[k].rate>=0.19&&sim[k].rate<=0.25&&sim[k].max<=1&&Object.keys(sim[k].via).length===5&&share(k)<=0.4),'Tỉ lệ có Dị Sự / lượt hoàn chỉnh theo điều kiện tự nhiên (lối đánh thưa/vừa/đông), tối đa 1 '+JSON.stringify(sim));
  // 2b) mỗi Dị Sự cần đúng điều kiện đặc trưng; trạng thái thường (vừa vào ải) không kích; chặng không đủ tư cách thì điều kiện không có tác dụng
  const tr=await pg.evaluate(()=>{const G=TDST.G,D=TDST.DISU_DEFS,r={};window.__diElig=true;G.level=20;TDST.save.linhhon=5;const c0=G.coins;
   const hi={huyetquan:{k:25,d:0,q:0,n:0},quytannuong:{k:0,d:0,q:5,n:0},ambinh:{k:0,d:0,q:0,n:12},daotuong:{k:0,d:7000,q:0,n:0},quythi:{k:0,d:0,q:3,n:0}};
@@ -35,6 +36,12 @@ const SEED={prof:{name:'Thu',gender:'nam',weapon:'kiem',hair:0,hairC:0,lv:12,exp
    r[id]=run()}
   window.__diElig=false;G.ev=null;const off=TDST.diSpawnTry({k:99,d:9999,q:9,n:20});window.__diElig=null;G.coins=c0;return{r,off}});
  ok(Object.values(tr.r).every(x=>x.ok)&&Object.values(tr.r).every(x=>!x.low)&&!tr.off,'Điều kiện đặc trưng từng Dị Sự (đủ/không đủ) và chặng không đủ tư cách thì không xuất hiện '+JSON.stringify(tr));
+ // 2c) ổn định: Dị Sự định sẵn không đổi khi vào lại cùng ải; AFK không tính giờ
+ const st=await pg.evaluate(()=>{const G=TDST.G,P=TDST.P,s=TDST.save.disu,d0=JSON.stringify(s.deck);G.level=20;TDST.save.linhhon=5;s.deck={k:3,p:1,used:0,ps:'stab',cl:{},clr:''};const r={};
+  for(const sw of[2,3,4]){G.sw=sw;const a=[];for(let i=0;i<20;i++){TDST.EV('diRunNew()');a.push(TDST.diDesig())}r[sw]=[...new Set(a)].join(',')}
+  window.__diElig=true;G.sw=3;G._diTr=null;G.ev=null;const E0=G.enemies;G.enemies=[];for(let i=0;i<200;i++)TDST.diTrack(0.1);const tAfk=G._diTr.t;for(let i=0;i<50;i++){P.x+=3;TDST.diTrack(0.1)}const tMove=G._diTr.t;
+  G.enemies=E0;window.__diElig=null;s.deck=JSON.parse(d0);TDST.EV('diRunNew()');return{r,tAfk:+tAfk.toFixed(1),tMove:+tMove.toFixed(1)}});
+ ok(Object.values(st.r).every(v=>v&&!v.includes(','))&&st.tAfk<=5.1&&st.tMove>=st.tAfk+4.9,'Dị Sự định sẵn ổn định khi vào lại (theo ải) + AFK không tính giờ '+JSON.stringify(st));
  const why=await pg.evaluate(()=>Object.entries(TDST.DISU_DEFS).filter(([k,d])=>d.impl&&!d.test).map(([k,d])=>k+':'+(d.why?1:0)+(d.trig?1:0)).join(' '));
  ok(!/:0|:10/.test(why),'5 Dị Sự đều có điều kiện + chú thích: '+why);
  const lv=await pg.evaluate(()=>{const v=TDST.diLibView();return{n:v.length,ids:v.map(x=>x.id+(x.known?'+':'-')).join(',')}});
