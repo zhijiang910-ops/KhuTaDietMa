@@ -16,3 +16,8 @@
 | UI-SANH | Sảnh responsive: khung hồ sơ PC −11%, cảm ứng −19%, mép trên = mép trái (safe-area), cụm tiền tệ + Cài đặt cùng trục mép trên, cấp thành huy hiệu dưới avatar · 07/12 | Claude | `game/index.html` (`<style id="lbResp">`, `profFit`) | Xong, chờ chủ game duyệt ảnh; duyệt xong ghi chuẩn vào AI_RULES.md |
 | UI-21 | Bộ 21 icon UI (sảnh 6, chức năng 6, Vạn Tượng Lục 9) · 07/12 | Claude | `game/assets/ui/icons/{i_,s_}*.webp`, CSS `<style id="ic21">`, `renderTBC`/`vtExtra`/`VT_CATS`, `popNav` (`PNIC`), nền menu `popup/{hanhnang3,khung3,thuloc2,menu_on_*}.webp` đã xóa icon cũ | DONE | Vạn Tượng Lục thay Tàng Bảo Các (khóa `tangbao`, dữ liệu `save.tbc` giữ, thêm `tbc.mon` đếm quái hạ). Biển Thỉnh Thần/Bí Cảnh/Lịch Luyện chưa đổi (icon vẽ sẵn trong ảnh biển) |
 | UI-HUD | Tinh chỉnh cuối + nghiệm thu HUD chiến đấu (07/12) | Claude | `game/index.html` (`#hudV6`) | Xong, chờ chủ game duyệt ảnh; sau duyệt khóa bố cục HUD, quay lại nhiệm vụ hệ thống | | 07/12 đã tích hợp HUD Asset V2 (chờ nghiệm thu)
+
+
+### Bổ sung 08/12 — quyết định chủ game
+- UI-HUD: mở lại riêng phần thanh tiến độ/thời gian và Cáo Thị/Dị Sự theo GAME_ROADMAP mục 8; giữ phần art/layout đã đạt. Chưa nghiệm thu yêu cầu mới.
+- P07 Combat Lab: TODO, điều kiện trước cân bằng combat P20; đăng ký phạm vi và người phụ trách trước triển khai. Stress test theo GAME_ROADMAP mục 7–8.
