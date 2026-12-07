@@ -53,8 +53,9 @@ const SEED={prof:{name:'Thu',gender:'nam',weapon:'kiem',hair:0,hairC:0,lv:12,exp
  ok(d3.coins===d2.coins&&d3.soul===d0.soul,'D: qua checkpoint mới rồi tải lại: tiền không cộng hai lần '+JSON.stringify(d3));
  // ===== E: giới hạn 2 Huyết Quan / lượt, kể cả tải lại
  await pg.evaluate(()=>{window.__diR=null});await fresh(2);
+ await pg.evaluate(()=>{for(const k in TDST.DISU_DEFS)if(k!=='huyetquan'&&!TDST.DISU_DEFS[k].test)TDST.DISU_DEFS[k].impl=0;});
  const e1=await pg.evaluate(()=>{const G=TDST.G;let c=0;for(const sw of[2,3]){G.sw=sw;for(let i=0;i<2000;i++){G.ev=null;TDST.evRoll();if(G.ev&&G.ev.dk==='huyetquan')break}if(G.ev&&G.ev.dk==='huyetquan'){c++;TDST.DISU_MECH.gamble.waveEnd(G.ev)}G.ev=null}TDST.saveCP('ready',4);return{c,seen:TDST.save.disu.run.seen.huyetquan|0}});
- await reload();await resume();
+ await reload();await resume();await pg.evaluate(()=>{for(const k in TDST.DISU_DEFS)if(k!=='huyetquan'&&!TDST.DISU_DEFS[k].test)TDST.DISU_DEFS[k].impl=0;});
  const e2=await pg.evaluate(()=>{const G=TDST.G;let c=0;for(const sw of[4,5]){G.sw=sw;G.level=10;for(let i=0;i<2000;i++){G.ev=null;TDST.evRoll();if(G.ev&&G.ev.dk==='huyetquan'){c++;break}}G.ev=null}return{c,seen:TDST.save.disu.run.seen.huyetquan|0,n:TDST.save.disu.run.n}});
  ok(e1.c===2&&e1.seen===2&&e2.c===0&&e2.seen===2,'E: 2 Huyết Quan rồi tải lại: không gặp thêm '+JSON.stringify({e1,e2}));
  // ===== F: kết quả cố định theo hạt giống, RNG riêng
@@ -64,7 +65,7 @@ const SEED={prof:{name:'Thu',gender:'nam',weapon:'kiem',hair:0,hairC:0,lv:12,exp
  ok(Math.abs(f.dist.empty/4000-.35)<.03&&Math.abs(f.dist.chau/4000-.15)<.03,'F: phân bố bậc 0 khớp trọng số 35/30/20/15 '+JSON.stringify(f.dist));
  // ===== G: checkpoint cũ không có rid
  await fresh(2);await pg.evaluate(()=>{const s=TDST.save;delete s.cp.rid;s.cp.di={n:1,w:{2:1},seen:{huyetquan:1}};s.disu.run={id:'cu',n:9,w:{},seen:{}};TDST.EV('persist()')});
- await reload();await resume();
+ await reload();await resume();await pg.evaluate(()=>{for(const k in TDST.DISU_DEFS)if(k!=='huyetquan'&&!TDST.DISU_DEFS[k].test)TDST.DISU_DEFS[k].impl=0;});
  const g=await pg.evaluate(()=>({rid:TDST.G.rid,cpRid:TDST.save.cp.rid,run:TDST.save.disu.run,st:TDST.G.state}));
  ok(g.rid&&g.rid===g.cpRid&&g.run.n===1&&g.run.seen.huyetquan===1&&g.run.id===g.rid,'G: checkpoint cũ (không rid): chạy tiếp, lấy bộ đếm từ cp.di '+JSON.stringify(g));
  // ===== H: điều kiện xuất hiện H10
