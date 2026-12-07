@@ -6372,6 +6372,30 @@ html body #hud #topRow #pauseBtn{position:relative!important;right:auto!importan
 #inv #ipStat .gtip.gpwb{border:0!important;border-top:1px solid rgba(184,146,86,.28)!important;border-radius:0!important;margin-top:4px;padding:3px 0 0!important;background:none!important}
 #inv .setb,#inv .fgi,#inv .cmp{border:0!important;background:none!important;border-top:1px solid rgba(184,146,86,.28)!important;border-radius:0!important;margin-top:4px!important}
 </style>
+<style id="lbResp">
+/* 07/12 CHUẨN RESPONSIVE SẢNH (nhóm HUD góc trên): một biến mép --lbTop dùng chung cho mép TRÊN và mép TRÁI của khung hồ sơ, mép trên + mép phải của nút Cài đặt và cụm tiền tệ (tính safe-area: tai thỏ nằm giữa cạnh nên góc chỉ cần ~35% inset ngang). Cỡ khung do profFit (PC x0,89, cảm ứng/màn thấp x0,81). Chữ có sàn px riêng, không co theo khung. Logo giữ vị trí cũ. */
+html body #lobby{--lbE:clamp(8px,min(1.5vw,2.8vh),18px);--lbTop:max(var(--lbE),env(safe-area-inset-top),calc(env(safe-area-inset-left)*.35),calc(env(safe-area-inset-right)*.35))}
+html body #lobby .lbprof.lbprof{top:var(--lbTop)!important}
+html body #lobby .lbtitle{top:calc(max(16px,calc(env(safe-area-inset-top) + 8px),3.8vh) - 4px)!important}
+html body #lobby .lbgear{top:var(--lbTop)!important;right:var(--lbTop)!important}
+html body #lobby .lbres.lbcurs{right:calc(var(--lbTop) + clamp(34px,5.4vh,52px) + 8px)!important}
+@media (min-width:701px){html body #lobby .lbcurs.lbcurs{top:var(--lbTop)!important}}
+@media (max-width:700px){html body #lobby .lbcurs.lbcurs{top:calc(var(--lbTop) + clamp(34px,5.4vh,52px) + 6px)!important}}
+html body #lobby .lbprof.lbprof #lbName{font-size:max(12px,4.35cqw)!important}
+html body #lobby .lbprof.lbprof .lblv{font-size:max(9px,3.1cqw)!important}
+html body #lobby .lbprof.lbprof .lbcp #lbCp{font-size:max(11px,4.2cqw)!important}
+html body #lobby .lbprof.lbprof .lbbar>em{font-size:max(8px,2.5cqw)!important}
+/* cấp chuyển thành huy hiệu ở đáy vòng avatar để hàng tên đủ chỗ (tên 8 ký tự không bị cắt) */
+html body #lobby .lbprof.lbprof .lbnr{width:43.041%!important;overflow:visible}
+html body #lobby .lbprof.lbprof .lblv{position:absolute!important;left:-11.17cqw;top:22.77cqw;transform:translate(-50%,-50%);z-index:3;white-space:nowrap}
+@container (max-width:430px){html body #lobby .lbprof.lbprof .lbcp small{display:none!important}}
+@container (max-width:232px){html body #lobby .lbprof.lbprof .lbnr{top:11%!important;height:15%!important}
+html body #lobby .lbprof.lbprof .lbcp.lbcp{top:30%!important;height:18%!important}
+html body #lobby .lbprof.lbprof .lbcp small{display:none!important}
+html body #lobby .lbprof.lbprof .lbbar.sta{top:50.5%!important;height:12.5%!important}
+html body #lobby .lbprof.lbprof .lbbar.xp{top:66.5%!important;height:11.5%!important}
+html body #lobby .lbprof.lbprof .lblv{font-size:8.5px!important;top:23.84cqw}}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -12441,8 +12465,8 @@ function lobbyTick(){const P0=prof();if(!P0)return;if(!$('#lbm').hidden&&lbmK===
 /* ===== SẢNH SÂN KHẤU (26/11): ảnh nền, nhân vật, 2 vùng bấm CÙNG hệ tọa độ ảnh 1672x941, co giãn/dịch chuyển cùng nhau ===== */
 const LB_AR=1672/941;
 function profFit(){/* 29/11 chủ game: ô hồ sơ sát trái, rộng hết mức miễn không đè biển Thần Giáng Đàn (và tiêu đề) */const pr=$('#lobby .lbprof'),al=$('#lbAltar .lbtag')||$('#lbAltar'),ti=$('#lobby .lbtitle');if(!pr||!al)return;
- const AR=1789/699,GAP=6,left=2,top=pr.getBoundingClientRect().top,A=al.getBoundingClientRect(),T=ti?ti.getBoundingClientRect():null;
- let w=Math.min(560,innerWidth*0.42);if(T&&T.width)w=Math.min(w,T.left-GAP-left);/* chạm biển nếu bề ngang vượt mép trái biển VÀ đáy vượt đỉnh biển */if(left+w>A.left-GAP&&top+w/AR>A.top-GAP)w=Math.max(A.left-GAP-left,(A.top-GAP-top)*AR);w=Math.max(200,Math.floor(w));
+ const AR=1789/699,GAP=6,top=pr.getBoundingClientRect().top,left=Math.round(top)/* 07/12: mép trái = mép trên (--lbTop) */,TOUCH=matchMedia('(pointer:coarse)').matches||innerHeight<=520,K=TOUCH?0.81:0.89,A=al.getBoundingClientRect(),T=ti?ti.getBoundingClientRect():null;
+ let w=Math.min(560,innerWidth*0.42);const L0=2;/* cỡ gốc tính như bản cũ (mép 2px) rồi mới nhân hệ số nhóm */if(T&&T.width)w=Math.min(w,T.left-GAP-L0);/* chạm biển nếu bề ngang vượt mép trái biển VÀ đáy vượt đỉnh biển */if(L0+w>A.left-GAP&&top+w/AR>A.top-GAP)w=Math.max(A.left-GAP-L0,(A.top-GAP-top)*AR);w=Math.max(160,Math.floor(Math.min(w,Math.min(560,innerWidth*0.42))*K));
  pr.style.setProperty('left',left+'px','important');pr.style.setProperty('width',w+'px','important')}
 function lbStageFit(){const L=$('#lobby'),st=$('#lbStage');if(!L||!st||L.hidden||lbCovered())return;const vw=L.clientWidth,vh=L.clientHeight;if(!vw||!vh)return;requestAnimationFrame(profFit);
  const W=Math.max(vw,vh*LB_AR),H=W/LB_AR,bar=$('#lbGrid'),barH=bar?bar.offsetHeight:0;
