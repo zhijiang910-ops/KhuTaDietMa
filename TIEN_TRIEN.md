@@ -47,6 +47,8 @@
 
 - QA Huyền Lang Yêu / Ma Khuyển Vương: dải PNG ZIP (2) có 31/31 khung Idle, Run, Attack, Hit, Death trùng RGBA khi bỏ 3 cột đệm bên phải ô Huyền Lang. Đây là cặp duy nhất trùng Idle sau crop alpha trong 45 atlas. Metadata `main` vẫn ghi Huyền Lang w108 scale 0,84, Ma Khuyển w105 scale 1,24, cùng neo (53,107). Idle trong game khoảng 80 và 118 px; mẫu Huyền Lang 102 px làm hai cấp gần nhau hơn. Giữ atlas Huyền Lang hiện hành; khi làm Ma Khuyển, ưu tiên silhouette riêng (vai lệch, bờm gáy gãy, dấu ấn xích lớn) trước khi dựng animation, giữ hướng và nhận diện sói. Đã xem trên nền Hoàng Tuyền ở 1×/2×, không dùng thêm lượt.
 
+- `cap_langvuong` · **Idle đạt** ở vòng nghiệm thu hình tĩnh. PixelLab web Creator → Edit image → Pixen, 1 lượt, No Background, Auto-add Off. Lấy frame native 105 × 104 từ ZIP `(2)`, đặt (+19,+6) lên canvas 144 × 116. Bản mới `ma-khuyen-vuong-idle.png`, PNG alpha nhị phân, bbox (32,15,111,110) giữ nguyên so nguồn đã căn, 95 px nét vẽ × 1,24 ≈ 118 px hiển thị, neo bàn giao dự kiến (72,113) theo offset. Giáp vai sắt bất đối xứng viền ngà, bờm gãy và xích ngực tách cấp rõ khi so 1×/2× trên nền Hoàng Tuyền với Huyền Lang. Ảnh và clip đã xuất. Tổng 5 lượt PixelLab. Chưa dựng animation mới, chưa thay atlas trong game. Khi dựng, dùng Idle mới làm chuẩn, giữ neo và metadata nhịp của atlas đang chạy.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
