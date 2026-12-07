@@ -46,7 +46,7 @@ Thứ tự: lỗi P0 khẩn cấp; P03→04→05→06→09→10→11→12; P07/0
 | SECT | Kỹ năng 4 phái Alpha | Chưa xác minh hiện trạng · REVIEW | Đối chiếu SECT_STATUS; Cửu U là ưu tiên theo chat |
 | ART-QUAI | Quái/Boss 51 mục | Codex · DOING | Ma Khuyển Idle đạt tĩnh, Run thử 1 chưa đạt; Khô Cốt/Vong Hồn/Quỷ Bùn chờ; không đổi atlas trước QC |
 | UI-21 | Icon và Vạn Tượng Lục | Claude · TECH | TASK_QUEUE ghi DONE; biển Thỉnh Thần/Bí Cảnh/Lịch Luyện còn icon cũ |
-| UI-HUD | Combat HUD V6 | Claude dự kiến · UNVERIFIED | Pause trước, layout, AUTO, Thần Giáng, cảnh báo thấp máu; giữ art/font pixel |
+| UI-HUD | Combat HUD V6 + tinh chỉnh cuối | Claude · CHỜ CHỦ GAME DUYỆT (sau duyệt: KHÓA bố cục HUD) | Pause trước, layout, AUTO, Thần Giáng, cảnh báo thấp máu; giữ art/font pixel |
 | BUG-PAUSE | Pause vẫn nhận sát thương | P0 · UNVERIFIED | Đóng băng simulation, test 60s và resume |
 | BUG-HP | HP NaN/102 | P0 · UNVERIFIED | Tái hiện và tìm nguồn, không che lỗi UI |
 | UI-BAG | Hành Nang và chi tiết vật phẩm | Claude dự kiến · UNVERIFIED | Lọc đồ đang mặc, bảo toàn ID/save; render dữ liệu thật; phối hợp P09 |
