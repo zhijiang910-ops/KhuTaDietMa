@@ -21,6 +21,16 @@
 | `quai_06_oanhon_xa` | 67 → 85 px | 128 × 128 | 28 × 28 px | `sprite-de-sua/quai_06_oanhon_xa/idle-moi.png` | Chưa xử lý | Chưa dựng | 0 |
 | `quai_12_quy_bun` | 62 → 78 px | 128 × 128 | 33 × 30 px | `sprite-de-sua/quai_12_quy_bun/idle-moi.png` | Chưa xử lý | Chưa dựng | 0 |
 
+
+#### Rà soát tiếp ở 1× và 5×
+
+- Khô Cốt Cung Thủ: atlas 60 × 67 px, mẫu 53 × 85 px (bbox). Mẫu rõ sọ, bàn tay nắm cung và áo ở 1×. Mũ trùm làm đầu nhìn nặng, nhưng phần sọ lộ ra nhỏ hơn cả khối mũ. Giữ mẫu 85 px làm ứng viên Idle để kiểm map và đo sọ riêng. Giữ atlas đang chạy cho tới khi mẫu qua kiểm. Nếu sửa, ưu tiên đường viền mũ và cổ, giữ bàn tay và cung.
+- Quỷ Bùn thường: atlas 51 × 62 px, mẫu 66 × 78 px. Cả hai đọc ra dáng khom và tay dài, mẫu 78 px nhấn mạnh sọ/hốc mắt và ngón tay. Cần so trên nền bùn hoặc đá tối, giữ dáng khom. Nếu chỉnh đầu, giảm độ nặng của vòm sọ trong vùng khóa, giữ hàm và vai. Giữ atlas hiện hành trong lúc chờ.
+- Dạ Xoa Xích Quỷ (101 px) và Thực Nhân Cốt Yêu Thủ Lĩnh (102 px): tạm giữ; Dạ Xoa đọc bằng dáng đứng và xoa, Cốt Yêu bằng bề ngang, vai và chùy xương. Hai con ở vùng thấp của dải Thủ Lĩnh; ưu tiên kiểm cảm giác cấp bậc trong trận.
+- Quỷ Sai (83 px): ưu tiên kiểm độ đọc khi đặt trên map tối, đầu và thân chìm hơn vũ khí trong bản xem 1×. Ngưu Ma Vương và Ma Khuyển Vương (đều 118 px làm tròn): giữ atlas hiện hành, ưu tiên kiểm Ma Khuyển với Huyền Lang Yêu vì dáng đầu sói và cấu trúc áo giáp gần nhau.
+- Quái Liêm Hồn Sứ: atlas 94 × 89 px có dáng lao và hai lưỡi móc; mẫu 67 × 97 px chuyển thành sọ lớn, mũ trùm và một lưỡi thấy rõ. Giữ atlas vì mẫu đổi silhouette và cách đọc vũ khí, đồng thời cần thử scale hiện hành trước khi đưa mẫu vào game.
+- Lượt rà này dùng 0 lượt PixelLab. So 1× toàn nhóm, phóng 5× riêng Khô Cốt/Quỷ Bùn trên nền kiểm trung tính. Kiểm trên map thực tế và nghiệm thu tích hợp còn treo.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
