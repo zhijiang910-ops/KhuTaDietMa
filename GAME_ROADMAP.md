@@ -75,5 +75,17 @@ Trạng thái PLANNED: định hướng đã thống nhất, số liệu thử n
 - UI-HUD/P21/P14 — Cáo Thị giữ art/vị trí V6; tối đa hiển thị 3 nhiệm vụ đầu, không giới hạn nhận chỉ vì HUD (đề xuất ưu tiên). Nhiệm vụ dư xem danh sách/Pause; hoàn thành thì đưa nhiệm vụ kế tiếp lên. Dị Sự xuất hiện: ẩn Cáo Thị, thay bằng khung mục tiêu Dị Sự riêng cùng vị trí/ngân sách chiều cao, không popup giữa màn hình, không chặn input hoặc tự Pause. Kết thúc thành công/thất bại: thông báo ngắn rồi khôi phục Cáo Thị và tiến độ thật; nhiệm vụ ẩn vẫn theo dõi theo điều kiện gốc. Resume đúng trạng thái. Đề xuất ưu tiên khung cơ chế Boss > Dị Sự > nhiệm vụ thường, chỉ một khung tại một thời điểm; không giấu cảnh báo nguy hiểm hoặc mục tiêu có hạn giờ cần thiết. Kiểm mobile, không reflow HUD. Thay baseline cũ 1 nhiệm vụ + Dị Sự chung panel.
 - UI-HUD/P07/P16/P24 — Adaptive Combat HUD: ưu tiên telegraph, boss/quái/đạn/vật thể cơ chế, điều khiển và CC; thu gọn buff/nhiệm vụ, hoãn thông báo loot, giảm opacity nền nút khi che nguy hiểm, không di chuyển hitbox/joystick/kỹ năng. Vật thể cơ chế spawn trong vùng nhìn tiếp cận được; cảnh báo mép màn hình khi cần. VFX bản thân giảm theo mức chất lượng, giữ 100% thông tin nguy hiểm. Mục tiêu diện tích HUD 25% thường/30% cao trào (đo thực tế). Stress test 550×278 và các viewport mobile: 50 quái/10 ranged, boss AoE, 4 vật thể, 5 nhiệm vụ +1 Dị Sự, 8 buff/4 debuff, AUTO thuốc, Ultimate/Thần Giáng; kiểm FPS, khả năng né/nhìn cơ chế, không thu nhỏ chữ/nút máy móc. Không khóa layout trước runtime QA.
 
+## 8. Quyết định LOCKED — 08/12, chủ game duyệt
+- Action Roguelike, không phát triển theo cơ chế MMORPG; Lịch Luyện cơ chế vừa phải, Bí Cảnh có chiều sâu hơn. Boss chơi solo được, phối hợp mang lại lợi thế.
+- 12 map chính; Alpha ưu tiên 6 map, mở tối đa Lv90. Định hướng 8 Bí Cảnh, ưu tiên 3 Bí Cảnh đầu. Không giới hạn thiết kế thế giới theo sprite quái hiện có.
+- Mobile First: hiệu năng và khả năng quan sát ưu tiên hàng đầu; không thêm icon cố định chỉ vì có chức năng mới.
+- Thanh tiến độ là trung tâm thông tin chiến đấu; thanh thời gian mặc định ẩn, chỉ xuất hiện hỗ trợ khi gameplay cần thời hạn, không lặp nội dung.
+- Cáo Thị tối đa hiển thị 3 nhiệm vụ; Dị Sự thay thế tạm thời cùng vị trí, kết thúc khôi phục tiến độ nhiệm vụ.
+- Combat Lab phải có trước khi cân bằng combat.
+Nguồn quyết định: DECISIONS.md. Các số liệu cân bằng ở mục 7 vẫn là baseline.
+
+UI-HUD: mở lại phần bị ảnh hưởng, giữ art V2/V6 và hitbox; dùng cùng thanh cho tiến độ ải/HP đối thủ trọng điểm/hoàn thành, thông báo ngắn gần thanh; thanh thời gian phụ chỉ hiện khi cần, không reflow, đồng bộ Pause. Nghiệm thu runtime trước khi khóa bố cục.
+P07: Combat Lab là điều kiện trước cân bằng P20; preset stress test mục 7, save cách ly, đo FPS/frame time, kiểm mobile thật và phân biệt fixture với gameplay thật.
+
 ## Cách duy trì
 Mỗi phiên cập nhật đúng dòng liên quan khi nhận việc, đổi trạng thái, gặp blocker hoặc bàn giao; dùng Task ID và liên kết commit/test trong TASK_QUEUE. Không sao chép log kỹ thuật. Nếu chưa push hoặc chưa kiểm chứng, ghi UNVERIFIED/REVIEW. Khi có xung đột, đối chiếu nguồn chính thức và ghi rõ chênh lệch; không tự sửa quyết định đã khóa. Báo cáo 09:00/21:00 giờ Việt Nam đọc main, đối chiếu thay đổi, nêu việc cần duyệt và bước tiếp theo; không tự sửa code.
