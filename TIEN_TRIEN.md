@@ -40,6 +40,8 @@
 
 - Khô Cốt thử 1 lượt PixelLab Creator → Edit image → Pixen, ảnh nguồn `idle-moi.png` 128 × 128, No Background, Auto-add Off, yêu cầu bóp mép trái sau mũ 2–3 px. Đã so PNG 1× và 4× trên Vong Xuyên cạnh Sơn Tặc. Bbox nguồn (37,39,90,124), kết quả (36,36,90,123), cao 87 px thay vì 85. Có 1.964 pixel có nội dung đổi ở hàng 69 trở xuống. Loại ứng viên vì đổi ngoài mũ và lệch neo. Giữ mẫu Idle nguồn; lần tiếp theo cần sửa theo mask. Tổng bộ quái 3 lượt PixelLab, chưa dựng animation và chưa đổi atlas game.
 
+- Quỷ Bùn thử 1 lượt Creator → Edit image → Pixen, 128 × 128, No Background, Auto-add Off, tăng tương phản mảng sọ trên nền Hoàng Tuyền. Bbox giữ (31,46,97,124) và cao 78 px. Mảng sọ tách nền hơn nhưng kết quả đổi khối đầu và viền tay, có 2.013 pixel thay đổi dưới sọ (từ hàng 76), nên chưa chọn thay Idle nguồn. Đã xuất ảnh 1×/4× và video tĩnh. Tổng 4 lượt PixelLab. Kiểm Creator Classic/Pixen/Pro không tìm thấy điều khiển mask. Để tiếp tục chỉnh cục bộ, cần PixelLab Inpaint qua Pixelorama/Aseprite hoặc được chủ game duyệt dùng API/MCP chính thức. Chưa đổi atlas game.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
