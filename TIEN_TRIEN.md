@@ -34,6 +34,8 @@
 
 - Kiểm nền thật từ asset game tại `0671c018`: Khô Cốt trên `g_vongxuyen.jpg`, Quỷ Bùn trên `g_hoangtuyen.jpg`, đặt cạnh Main A 104 px, hiển thị 1× và 2×. Ưu tiên mẫu Khô Cốt 85 px vì mắt sọ và tay/cung rõ. Quỷ Bùn 78 px rõ dáng và tay hơn atlas, nhưng mảng sáng của sọ gần tông nền Hoàng Tuyền; giữ atlas trong lúc xét chỉnh tương phản cục bộ. Đây là kiểm Idle tĩnh, chưa kiểm camera, neo hoặc animation trong trận. Không dùng thêm lượt. Từ đây mọi đợt sửa kèm ảnh và video so sánh trước/sau theo yêu cầu chủ game.
 
+- Khô Cốt: mô phỏng Idle trên nền Vong Xuyên ở tầm Vừa/Gần theo công thức camera game. Atlas hiện hành có 92 px alpha × 0,73043 ≈ 67,2 px thế giới; mẫu 85 px tại scale thử 1,0, nếu tái dùng 0,73043 sẽ chỉ còn 62,1 px. Neo mẫu thử (63,5; 126) để mép chân cách điểm neo 2 px, gần mức atlas cũ khoảng 2,2 px thế giới. Mẫu đọc rõ sọ và tay/cung ở tầm Vừa. Clip 10 giây và ảnh so sánh đã xuất. Chromium local thiếu binary nên đây là mô phỏng theo cấu hình, chưa kiểm gameplay. Chưa thay atlas hoặc scale trong game, chưa chốt Run/Attack, 0 lượt PixelLab thêm.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
