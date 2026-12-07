@@ -53,7 +53,7 @@ Thứ tự: lỗi P0 khẩn cấp; P03→04→05→06→09→10→11→12; P07/0
 | UI-TOUCH | Vòng vàng khi bấm | UNVERIFIED | Xác định nguồn trước khi sửa; giữ viền trạng thái |
 | DS-1/2/4/5/6 | 5 Dị Sự | Claude · TECH | Chủ game chơi thử, cân bằng Alpha, đồ độc quyền và Hỉ Khí còn chờ |
 | DS-3 | Dị Sự ải Boss/sprite Huyết Quan | TODO | Backlog |
-| MAP | Lịch Luyện/Âm Giới, preview 3 map | UNVERIFIED | Kiểm asset và trạng thái runtime; không coi ảnh thử là đạt |
+| MAP | Lịch Luyện/Âm Giới, preview 3 map | UNVERIFIED (UI-LL đọc chữ: REVIEW) | Kiểm asset và trạng thái runtime; không coi ảnh thử là đạt. UI-LL 08/12: cỡ chữ/ô/nút màn Lịch Luyện, chờ chủ game duyệt ảnh trước/sau |
 | GOD | Thỉnh Thần/Thần Giáng, 4 Thần đầu | UNVERIFIED | Đối chiếu thiết kế và runtime, art/animation chưa xác nhận |
 | UI-FOOD | Thụ Lộc tương tác | UNVERIFIED | Kiểm tích hợp, hiệu năng, lưu lượt ăn |
 | BAL | Cân bằng toàn game | TODO | Sau Combat Lab và 4 phái Alpha |
