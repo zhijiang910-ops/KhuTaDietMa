@@ -54,9 +54,9 @@ const SEED={prof:{name:'Thu',gender:'nam',weapon:'kiem',hair:0,hairC:0,lv:12,exp
  // ===== E: giới hạn 2 Huyết Quan / lượt, kể cả tải lại
  await pg.evaluate(()=>{window.__diR=null});await fresh(2);
  await pg.evaluate(()=>{for(const k in TDST.DISU_DEFS)if(k!=='huyetquan'&&!TDST.DISU_DEFS[k].test)TDST.DISU_DEFS[k].impl=0;});
- const e1=await pg.evaluate(()=>{window.__diElig=true;const G=TDST.G;let c=0;for(const sw of[2,3]){G.sw=sw;for(let i=0;i<2000;i++){G.ev=null;TDST.evRoll();if(G.ev&&G.ev.dk==='huyetquan')break}if(G.ev&&G.ev.dk==='huyetquan'){c++;TDST.DISU_MECH.gamble.waveEnd(G.ev)}G.ev=null}TDST.saveCP('ready',4);return{c,seen:TDST.save.disu.run.seen.huyetquan|0}});
+ const e1=await pg.evaluate(()=>{window.__diElig=true;const G=TDST.G;let c=0;for(const sw of[2,3]){G.sw=sw;for(let i=0;i<2000;i++){G.ev=null;TDST.diSpawnTry();if(G.ev&&G.ev.dk==='huyetquan')break}if(G.ev&&G.ev.dk==='huyetquan'){c++;TDST.DISU_MECH.gamble.waveEnd(G.ev)}G.ev=null}TDST.saveCP('ready',4);return{c,seen:TDST.save.disu.run.seen.huyetquan|0}});
  await reload();await resume();await pg.evaluate(()=>{for(const k in TDST.DISU_DEFS)if(k!=='huyetquan'&&!TDST.DISU_DEFS[k].test)TDST.DISU_DEFS[k].impl=0;});
- const e2=await pg.evaluate(()=>{window.__diElig=true;const G=TDST.G;let c=0;for(const sw of[4,5]){G.sw=sw;G.level=10;for(let i=0;i<2000;i++){G.ev=null;TDST.evRoll();if(G.ev&&G.ev.dk==='huyetquan'){c++;break}}G.ev=null}return{c,seen:TDST.save.disu.run.seen.huyetquan|0,n:TDST.save.disu.run.n}});
+ const e2=await pg.evaluate(()=>{window.__diElig=true;const G=TDST.G;let c=0;for(const sw of[4,5]){G.sw=sw;G.level=10;for(let i=0;i<2000;i++){G.ev=null;TDST.diSpawnTry();if(G.ev&&G.ev.dk==='huyetquan'){c++;break}}G.ev=null}return{c,seen:TDST.save.disu.run.seen.huyetquan|0,n:TDST.save.disu.run.n}});
  ok(e1.c===1&&e1.seen===1&&e2.c===0&&e2.seen===1,'E: 1 Dị Sự/lượt, tải lại: không gặp thêm '+JSON.stringify({e1,e2}));
  // ===== F: kết quả cố định theo hạt giống, RNG riêng
  const f=await pg.evaluate(()=>{const seed=TDST.diHash('abc|3|2');const roll=()=>{const e={inst:{seed,q:0}};return TDST.hqRoll(2,e)};const a=roll();for(let i=0;i<1000;i++)Math.random();const b=roll();
@@ -69,7 +69,7 @@ const SEED={prof:{name:'Thu',gender:'nam',weapon:'kiem',hair:0,hairC:0,lv:12,exp
  const g=await pg.evaluate(()=>({rid:TDST.G.rid,cpRid:TDST.save.cp.rid,run:TDST.save.disu.run,st:TDST.G.state}));
  ok(g.rid&&g.rid===g.cpRid&&g.run.n===1&&g.run.seen.huyetquan===1&&g.run.id===g.rid,'G: checkpoint cũ (không rid): chạy tiếp, lấy bộ đếm từ cp.di '+JSON.stringify(g));
  // ===== H: điều kiện xuất hiện H10
- const h=await pg.evaluate(()=>{window.__diElig=true;const G=TDST.G,c=[];for(const[sw,lv]of[[1,10],[2,7],[2,8],[5,10],[6,10]]){G.sw=sw;G.level=lv;let k=0;const s=TDST.save.disu.run;for(let i=0;i<300;i++){s.w={};s.n=0;s.seen={};G.ev=null;TDST.evRoll();if(G.ev&&G.ev.dk==='huyetquan')k++}G.ev=null;c.push(sw+'/'+lv+':'+k)}return c});
+ const h=await pg.evaluate(()=>{window.__diElig=true;const G=TDST.G,c=[];for(const[sw,lv]of[[1,10],[2,7],[2,8],[5,10],[6,10]]){G.sw=sw;G.level=lv;let k=0;const s=TDST.save.disu.run;for(let i=0;i<300;i++){s.w={};s.n=0;s.seen={};G.ev=null;TDST.diSpawnTry();if(G.ev&&G.ev.dk==='huyetquan')k++}G.ev=null;c.push(sw+'/'+lv+':'+k)}return c});
  ok(/^1\/10:0$/.test(h[0])&&/:0$/.test(h[1])&&!/:0$/.test(h[2])&&!/:0$/.test(h[3])&&/:0$/.test(h[4]),'H: ải 2–5, cấp ≥8 (ải/cấp:số lần trong 300 cơ hội) '+h.join(' '));
  await pg.screenshot({path:`${OUT}/reload_${W}x${H}.png`});
  }catch(x){R.push('DỪNG: '+x.message.split('\n')[0])}

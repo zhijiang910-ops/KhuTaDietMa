@@ -4,6 +4,7 @@
 - Quy tắc chung: `AI_RULES.md`. Phân công: `TASK_QUEUE.md`. Quyết định đã duyệt: `DECISIONS.md`. Chi tiết kỹ thuật theo ngày: cuối `CLAUDE.md`.
 - Dị Sự (07/12): đủ 5 Dị Sự tự xuất hiện trong Lịch Luyện, thay hẳn Kỳ Ngộ cũ; test `disu_all.js`, `disu_reload.js` đạt (`RANDOM_HORROR_EVENTS.md` mục 15–16). Bước tiếp: chủ game chơi thử, cân bằng sau.
 - Dị Sự (07/12, mục 17): xuất hiện 2 lớp, ~24% lượt có 1 Dị Sự, chống thoát vào lại, thưởng chính đồ độc quyền/nguyên liệu/Bí Tịch, hook Dị Sự Lục; test `disu_spawn.js`.
+- Dị Sự (07/12, mục 18): mỗi Dị Sự có điều kiện tự nhiên riêng (hạ 20 quái, lặng sóng, đông quái, đi xa, túi nhiều tiền), tổng vẫn ≈24%; sửa cột Đả Tường dưới chân; `diLibView` cho Dị Sự Lục
 - P0 chỉ số/trang bị: phiên P0 đang làm (S0–S3).
 - Các mục bên dưới là lịch sử 24–25/11, có thể đã cũ.
 

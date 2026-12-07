@@ -550,3 +550,34 @@ Ba con số chủ game hỏi:
 - **Hook Dị Sự Lục (Vạn Tượng Lục, prompt 19):** `save.disu.lib[mã]={found,seen,done,fail,rew:{c,soul,gear,excl,book,thiet,hiem}}`, gọi từ `diStart`/`evGrant`/`evWin`/`evFail`/Quỷ Thị rời chợ; nghe qua `window.DISU_HOOKS` (mảng hàm) hoặc sự kiện `window` 'disu'.
 - **Idempotent:** trừ lại HP/tiền chỉ tính khoản đã trả sau `cp.saved` của chính lượt; sang checkpoint ải mới thì không áp nữa; tải lại 2 lần như nhau.
 - Test: `cong_cu/claude/test30/disu_spawn.js` (7 mục); `disu_all.js` chạy 4 cỡ điện thoại (550×278, 811×260, 852×393, 956×440).
+
+## 18. Điều kiện kích hoạt tự nhiên + truy lỗi (07/12, sau baseline Alpha mục 17)
+- **Giữ nguyên lớp chặng:** 5 ải vượt thật, 24% theo hạt giống save, chống thoát vào lại, tối đa 1 Dị Sự/chặng (`diDeck/diElig/diDeckClear`).
+- **Điều kiện đặc trưng (`DISU_DEFS[mã].trig` + chú thích `why`)**, đo bằng `diTrack` theo ải (reset khi đổi ải hoặc lượt), không hiện mục tiêu, không phải nhiệm vụ:
+  - Huyết Quan: đã hạ ≥20 quái trong ải (máu đổ đủ nhiều).
+  - Quỷ Tân Nương: 4 giây không còn quái nào trong 280 px (lặng sóng).
+  - Âm Binh Mượn Đường: ≥10 quái cùng lúc trên sân (âm khí dày).
+  - Quỷ Đả Tường: đã đi quãng ≥6000 px trong ải (lạc bước).
+  - Quỷ Thị: mang ≥120 tiền và 2 giây không còn quái trong 280 px.
+  - Map/ải/cấp/`cond` vẫn chỉ là điều kiện đủ tư cách.
+- **Luồng:** `evTick → diDueTick(dt)` (mỗi khung, sau `minT` 15 giây của ải) → `diSpawnTry(T)`. Dị Sự KHÔNG còn tung trong `evRoll` (chỉ còn Thương Nhân 20%, Kẻ Cướp 18%).
+- **Dự phòng giữ tỉ lệ:** ở 2 ải cuối của chặng, ải đã kéo dài `dueMax` 75 giây mà chưa điều kiện nào chạm thì xuất hiện theo điều kiện đủ tư cách.
+- **Hiệu chỉnh** (mô phỏng 2000 lượt × 3 lối đánh, `disu_spawn.js` mục 2): tổng 23,6% / 24,0% / 24,7%, tối đa 1.
+  - Lối đánh quyết định Dị Sự nào hay gặp: đánh thưa nghiêng Quỷ Thị, đánh đông nghiêng Huyết Quan.
+- **Âm Binh +150 thay vì +126 (truy nguyên, KHÔNG phải lỗi game):** ledger `save.disu.paid` ghi đúng 126.
+  - Phần +24 là nhiệm vụ ẩn "Không trúng đòn" (`QDEF nohit`, thưởng 18+6×chặng = 24) hoàn thành trong lúc đo, vì test bật bất tử (`P.inv=1`).
+  - Đã tái hiện có chủ đích bằng cách ép nhiệm vụ này: 150 = 126 + 24.
+  - Test nay tắt nhiệm vụ (`G.qs=[]`) và đối chiếu ledger.
+  - Ghi chú: khung nhiệm vụ đang ẩn trên HUD (30/11) nhưng vẫn cộng tiền.
+- **Quỷ Đả Tường, cột dưới chân:**
+  - Lỗi: chạm sai thì xáo số, cột người chơi đang đứng có thể thành cột 1. Cột chỉ kích khi bước VÀO, nên người chơi đứng yên không thấy gì xảy ra.
+  - Sửa: `dtShuffle(e,L,av)` không cho cột đang đứng thành cột 1. Người chơi luôn phải bước sang cột khác, và cột cũ kích lại bình thường sau khi bước ra.
+  - Cột ban đầu cách tâm ≥180 px nên không sinh dưới chân.
+- **Dị Sự Lục:**
+  - Màn Vạn Tượng Lục chưa có trong code, nên chưa dựng màn hình.
+  - Đã thêm hợp đồng đọc `diLibView()`: 5 mục cố định; mục chưa gặp ẩn tên/điều kiện; gồm số lần gặp/thắng/thua và thưởng cộng dồn.
+  - Màn hình sau này đọc hàm này và nghe `DISU_HOOKS` hoặc sự kiện `'disu'`.
+- **Không đổi:**
+  - Đồ độc quyền giữ baseline (tiền tố 異, chưa chỉ số riêng).
+  - Hỉ Khí +12 May mắn chờ P0.
+  - Không thêm Dị Sự, không cân bằng chính thức.

@@ -16,16 +16,34 @@ const SEED={prof:{name:'Thu',gender:'nam',weapon:'kiem',hair:0,hairC:0,lv:12,exp
  // 1) lớp 2: tỉ lệ chặng đủ điều kiện theo hạt giống
  const p=await pg.evaluate(()=>{const d=TDST.diDeck();let n=0;for(let k=0;k<20000;k++)if(TDST.diRandAt(TDST.diHash(d.ps+'|'+k),0)<TDST.DISU_CFG.runP)n++;return n/20000});
  ok(Math.abs(p-0.24)<0.015,'Lớp 2: tỉ lệ chặng có Dị Sự ≈24%: '+p.toFixed(3));
- // 2) mô phỏng lượt hoàn chỉnh (5 ải), 1 hoặc 2 cơ hội/ải, điều kiện tự nhiên thật (map amdia, cấp 12)
- const sim=await pg.evaluate(()=>{const G=TDST.G,out={};G.level=12;TDST.save.linhhon=5;window.__diElig=null;const s=TDST.save.disu,dk0=JSON.stringify(s.deck);
-  for(const opp of[1,2,3]){s.deck={k:0,p:0,used:0,ps:'sim'+opp,cl:{},clr:''};let hit=0,max=0;for(let r=0;r<3000;r++){TDST.EV('diRunNew()');let n=0;for(let sw=1;sw<=5;sw++){G.sw=sw;for(let i=0;i<opp;i++){G.ev=null;TDST.evRoll();if(G.ev&&G.ev.id==='disu')n++}G.ev=null;TDST.diDeckClear()}if(n)hit++;max=Math.max(max,n)}out[opp]={rate:+(hit/3000).toFixed(3),max}}
-  s.deck=JSON.parse(dk0);TDST.EV('diRunNew()');return out});
- ok(sim[2].rate>=0.18&&sim[2].rate<=0.25&&sim[1].max<=1&&sim[2].max<=1&&sim[3].max<=1,'Tỉ lệ có Dị Sự / lượt hoàn chỉnh, tối đa 1 (cơ hội/ải: kết quả) '+JSON.stringify(sim));
+ // 2) mô phỏng lượt hoàn chỉnh (5 ải) với điều kiện tự nhiên: thế giới giả (quái đông/thưa, hạ quái, di chuyển) theo giây, đo tổng tỉ lệ
+ const sim=await pg.evaluate(()=>{const G=TDST.G,P=TDST.P,out={};G.level=12;TDST.save.linhhon=5;window.__diElig=null;const s=TDST.save.disu,dk0=JSON.stringify(s.deck),E0=G.enemies,c0=G.coins;
+  for(const[nm,kr,crowd]of[['thưa',0.18,6],['vừa',0.35,10],['đông',0.6,16]]){s.deck={k:0,p:0,used:0,ps:'sim'+nm,cl:{},clr:''};let hit=0,max=0,via={},fb=0;
+   for(let r=0;r<2000;r++){TDST.EV('diRunNew()');G.rid='r'+nm+r;let n=0;G.coins=20;for(let sw=1;sw<=5;sw++){G.sw=sw;G._diTr=null;G.ev=null;const D=40+Math.random()*70;let k=0;
+     for(let t=0;t<D;t++){k+=Math.random()<kr?1+(Math.random()*2|0):0;G.kills=k+1000*sw;G.coins+=Math.random()<.3?3:0;const m=Math.random()*crowd*1.4|0;
+      G.enemies=[];for(let i=0;i<m;i++){const a=Math.random()*6.28,d=Math.random()<.6?120+Math.random()*200:300+Math.random()*400;G.enemies.push({x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d})}
+      const a=Math.random()*6.28;P.x+=Math.cos(a)*90;P.y+=Math.sin(a)*90;
+      if(!G.ev&&TDST.diDueTick(1)&&G.ev&&G.ev.id==='disu'){n++;const T=G._diTr;via[T.via]=(via[T.via]||0)+1;if(T.t>=TDST.DISU_CFG.dueMax&&!TDST.DISU_DEFS[T.via].trig(T))fb++}}
+     G.ev=null;TDST.diDeckClear()}if(n)hit++;max=Math.max(max,n)}out[nm]={rate:+(hit/2000).toFixed(3),max,fb,via}}
+  G.enemies=E0;G.coins=c0;s.deck=JSON.parse(dk0);TDST.EV('diRunNew()');return out});
+ ok(['thưa','vừa','đông'].every(k=>sim[k].rate>=0.19&&sim[k].rate<=0.25&&sim[k].max<=1),'Tỉ lệ có Dị Sự / lượt hoàn chỉnh theo điều kiện tự nhiên (lối đánh thưa/vừa/đông), tối đa 1 '+JSON.stringify(sim));
+ // 2b) mỗi Dị Sự cần đúng điều kiện đặc trưng; trạng thái thường (vừa vào ải) không kích; chặng không đủ tư cách thì điều kiện không có tác dụng
+ const tr=await pg.evaluate(()=>{const G=TDST.G,D=TDST.DISU_DEFS,r={};window.__diElig=true;G.level=20;TDST.save.linhhon=5;const c0=G.coins;
+  const hi={huyetquan:{k:25,d:0,q:0,n:0},quytannuong:{k:0,d:0,q:5,n:0},ambinh:{k:0,d:0,q:0,n:12},daotuong:{k:0,d:7000,q:0,n:0},quythi:{k:0,d:0,q:3,n:0}};
+  for(const id in hi){const d=D[id];G.rmap=d.maps?d.maps[0]:'amdia';TDST.EV('sel.map=G.rmap');G.sw=d.sw[0]+1>d.sw[1]?d.sw[0]:d.sw[0]+1;G.coins=id==='quythi'?200:10;
+   const run=()=>{for(const k in D)if(!D[k].test)D[k]._w=D[k].w;const L=TDST.EV('(()=>{const R=diRun();R.w={};R.n=0;R.seen={};return 1})()');G.ev=null;const T=hi[id];const ok=d.trig(T),low=d.trig({k:0,d:0,q:0,n:0});return{ok,low}};
+   r[id]=run()}
+  window.__diElig=false;G.ev=null;const off=TDST.diSpawnTry({k:99,d:9999,q:9,n:20});window.__diElig=null;G.coins=c0;return{r,off}});
+ ok(Object.values(tr.r).every(x=>x.ok)&&Object.values(tr.r).every(x=>!x.low)&&!tr.off,'Điều kiện đặc trưng từng Dị Sự (đủ/không đủ) và chặng không đủ tư cách thì không xuất hiện '+JSON.stringify(tr));
+ const why=await pg.evaluate(()=>Object.entries(TDST.DISU_DEFS).filter(([k,d])=>d.impl&&!d.test).map(([k,d])=>k+':'+(d.why?1:0)+(d.trig?1:0)).join(' '));
+ ok(!/:0|:10/.test(why),'5 Dị Sự đều có điều kiện + chú thích: '+why);
+ const lv=await pg.evaluate(()=>{const v=TDST.diLibView();return{n:v.length,ids:v.map(x=>x.id+(x.known?'+':'-')).join(',')}});
+ ok(lv.n===5,'Dị Sự Lục: diLibView đủ 5 mục '+JSON.stringify(lv));
  // 3) chống spam thoát vào lại: 30 lần vào lại không đổi chặng, không quay lại được điều kiện
  const spam=await pg.evaluate(()=>{const s=TDST.save.disu;s.deck={k:7,p:2,used:0,ps:'spam',cl:{},clr:''};const e0=TDST.diElig();let same=0;
   for(let i=0;i<30;i++){TDST.EV('diRunNew()');TDST.G.sw=1;if(TDST.diElig()===e0&&s.deck.k===7&&s.deck.p===2)same++}TDST.G.sw=1;TDST.diDeckClear();TDST.diDeckClear();TDST.diDeckClear();return{e0,same,p:s.deck.p,k:s.deck.k}});
  ok(spam.same===30&&spam.p===3&&spam.k===7,'Thoát vào lại 30 lần không vượt ải: chặng và điều kiện giữ nguyên; vượt 1 ải gọi 3 lần chỉ đếm 1 '+JSON.stringify(spam));
- const used=await pg.evaluate(()=>{const s=TDST.save.disu,G=TDST.G;let ps='';for(let i=0;i<500;i++){ps='u'+i;if(TDST.diRandAt(TDST.diHash(ps+'|0'),0)<.24)break}s.deck={k:0,p:0,used:0,ps,cl:{},clr:''};TDST.EV('diRunNew()');G.sw=3;G.level=12;const a=TDST.diElig();let got=0;for(let i=0;i<200&&!got;i++){G.ev=null;TDST.evRoll();if(G.ev&&G.ev.id==='disu')got=1}G.ev=null;const b=TDST.diElig();TDST.EV('diRunNew()');const c=TDST.diElig();for(let sw=1;sw<=5;sw++){G.sw=sw;TDST.diDeckClear()}return{a,got,b,c,d:TDST.diElig(),k:s.deck.k}});
+ const used=await pg.evaluate(()=>{const s=TDST.save.disu,G=TDST.G;let ps='';for(let i=0;i<500;i++){ps='u'+i;if(TDST.diRandAt(TDST.diHash(ps+'|0'),0)<.24)break}s.deck={k:0,p:0,used:0,ps,cl:{},clr:''};TDST.EV('diRunNew()');G.sw=3;G.level=12;const a=TDST.diElig();let got=0;for(let i=0;i<200&&!got;i++){G.ev=null;TDST.diSpawnTry();if(G.ev&&G.ev.id==='disu')got=1}G.ev=null;const b=TDST.diElig();TDST.EV('diRunNew()');const c=TDST.diElig();for(let sw=1;sw<=5;sw++){G.sw=sw;TDST.diDeckClear()}return{a,got,b,c,d:TDST.diElig(),k:s.deck.k}});
  ok(used.a&&used.got&&!used.b&&!used.c&&used.k===1,'Đã gặp Dị Sự: hết lượt của chặng, vào lượt mới vẫn không gặp lại tới khi vượt đủ 5 ải '+JSON.stringify(used));
  // 4) phần thưởng chính + hook Dị Sự Lục
  await fresh();const rw=await pg.evaluate(()=>{const G=TDST.G,P=TDST.P,got=[];window.DISU_HOOKS.push(d=>got.push(d.kind));const m0=JSON.stringify(TDST.EV('mats()'));const n0=TDST.save.inv.length;

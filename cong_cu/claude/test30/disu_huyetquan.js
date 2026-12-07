@@ -70,7 +70,9 @@ const step=(pg,n=1)=>pg.evaluate(n=>{for(let i=0;i<n;i++){if(TDST.P)TDST.P.inv=1
  await start(1,0.5);await pick(0);await step(pg,3);await pg.evaluate(()=>TDST.evWave(3));await step(pg,2);
  ok(await pg.evaluate(()=>!TDST.G.ev&&!TDST.G.enemies.some(x=>x._di&&!x.dead)),'sang đợt: hủy + dọn quái Dị Sự');
  // không tự xuất hiện khi chưa duyệt H10
- const n=await pg.evaluate(()=>{window.__diElig=true;for(const k in TDST.DISU_DEFS)if(k!=='huyetquan'&&!TDST.DISU_DEFS[k].test)TDST.DISU_DEFS[k].impl=0;const G=TDST.G,c={};G.sw=3;G.level=20;for(let i=0;i<2000;i++){G.ev=null;const s=TDST.save.disu.run;if(s){s.w={};s.n=0;s.seen={}}TDST.evRoll();if(G.ev&&G.ev.id==='disu')c[G.ev.dk]=(c[G.ev.dk]||0)+1}G.ev=null;return c});
- ok(n.huyetquan>1050&&n.huyetquan<1350,'H10: Huyết Quan tự xuất hiện ở ải 3, cấp 20 khi chặng đủ điều kiện (≈60% của 2000 cơ hội): '+JSON.stringify(n));
+ const n=await pg.evaluate(()=>{window.__diElig=true;for(const k in TDST.DISU_DEFS)if(k!=='huyetquan'&&!TDST.DISU_DEFS[k].test)TDST.DISU_DEFS[k].impl=0;const G=TDST.G,c={};G.sw=3;G.level=20;for(let i=0;i<2000;i++){G.ev=null;const s=TDST.save.disu.run;if(s){s.w={};s.n=0;s.seen={}}TDST.diSpawnTry();if(G.ev&&G.ev.id==='disu')c[G.ev.dk]=(c[G.ev.dk]||0)+1}G.ev=null;return c});
+ ok(n.huyetquan===2000,'H10: chặng đủ điều kiện, ải 3, cấp 20: Huyết Quan đủ tư cách 2000/2000 '+JSON.stringify(n));
+ const tg=await pg.evaluate(()=>{const G=TDST.G,s=TDST.save.disu.run,r={};for(const k of[5,19,20,35]){s.w={};s.n=0;s.seen={};G.ev=null;TDST.diSpawnTry({k,d:0,q:0,n:0});r[k]=!!(G.ev&&G.ev.dk==='huyetquan')}G.ev=null;return r});
+ ok(!tg[5]&&!tg[19]&&tg[20]&&tg[35],'Điều kiện tự nhiên Huyết Quan: chỉ hiện khi đã hạ ≥20 quái trong ải '+JSON.stringify(tg));
  }catch(x){R.push('DỪNG: '+x.message.split('\n')[0])}
  console.log(R.join('\n'));const E=errs.map(String).filter(x=>!/404/.test(x));console.log('lỗi trang (trừ 404):',E.length,E.slice(0,6));await b.close()})();
