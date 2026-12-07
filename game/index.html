@@ -2965,8 +2965,7 @@ html body .vt .tr i.full:not(.gh){border-right:0!important}
 </style>
 <style id="cpIcon">html body #hud .acp .cpi{background:url(assets/ui/lobby/ic_lucchien.webp?v=2911sanh) center/contain no-repeat!important;image-rendering:auto!important;filter:brightness(1.4) contrast(1.1) drop-shadow(0 0 3px rgba(255,190,80,.7))!important;width:26px!important;height:26px!important;margin-left:-3px!important}@media (max-height:460px){html body #hud .acp .cpi{width:20px!important;height:20px!important}}</style>
 <style id="hudV2">
-/* 30/11 ẨN TẠM khung Nhiệm vụ trong trận (chủ game sẽ sửa rồi làm lại). Hiện lại: xóa dòng này */
-html body #quests{display:none!important}
+/* Đã mở khung Nhiệm vụ Mẫu 1 — Lệnh Trừ Tà + VFX 60 FPS */
 /* 30/11 số Hạ gục/Liên kích và % EXP dùng chữ pixel (TDST Pixel/Silkscreen) bị vỡ nét trên điện thoại -> đổi sang Noto Serif như phần còn lại của HUD */
 html body #killv,html body #killv *,html body #comboDigits,html body #comboDigits *,html body #combov b{font-family:"Noto Serif",serif!important;font-weight:800!important;font-variant-numeric:tabular-nums;letter-spacing:0!important}
 html body .axp em,html body #tPct,html body #coins,html body #coinv{font-family:"Noto Serif",serif!important;font-weight:800!important;font-variant-numeric:tabular-nums}
@@ -4551,7 +4550,688 @@ body:has(#diBar:not([hidden])) #notice{top:max(24%,128px)!important}
 #lbm.fr3 .nvp16 .nvr span{display:block;font:700 clamp(11px,calc(var(--u)*22),12.5px)/1.2 "Noto Serif",serif;color:#e7c27a;margin-bottom:2px}
 #lbm.fr3 .nvp16 .nvr p{margin:0;font:500 clamp(12px,calc(var(--u)*24),13.5px)/1.4 "Noto Serif",serif;color:#d9cdb2}
 </style>
-</head>
+<style id="p35QuestVfxCss">
+/* ==========================================================================
+   PASS 38 — MẪU 1: LỆNH TRỪ TÀ · ĐÀN LỆNH ĐÀO MỘC & HOÀNG PHÙ CHU SA (#quests & #questFxCv)
+   Phong cách: Mao Sơn Đạo Pháp · Trục Đào Mộc Nạm Chu Sa · Gương Bát Quái Xoay Chậm ·
+   Đôi Hoàng Phù Treo Đáy · Đóng Mộc [敕成] + Hoàng Phù Hóa Hỏa + Kim Quang Phi Tệ 60 FPS
+   Tuyệt đối 0% filter:blur, 0% ctx.shadowBlur
+   ========================================================================== */
+html body #hud #questFxCv {
+  position: absolute !important;
+  left: -8px !important;
+  top: 0 !important;
+  width: min(560px, 72vw) !important;
+  height: min(540px, 95vh) !important;
+  pointer-events: none !important;
+  z-index: 26 !important;
+}
+
+html body #hud #ava #avaFx:empty {
+  display: none !important;
+  min-height: 0 !important;
+}
+html body #hud #curRow {
+  top: calc(max(10px, env(safe-area-inset-top)) + 88px) !important;
+  z-index: 11 !important;
+}
+@keyframes qCoinPillPop {
+  0% { transform: scale(1); }
+  42% { transform: scale(1.16); border-color: #fff0a6; box-shadow: 0 0 12px rgba(255, 198, 72, 0.72), 0 2px 6px rgba(0, 0, 0, 0.65); }
+  100% { transform: scale(1); }
+}
+html body #hud #curRow #coins.pop {
+  animation: qCoinPillPop 0.26s cubic-bezier(.22, 1, .36, 1) !important;
+}
+html body #hud #curRow #coins.pop #coinv {
+  color: #fff4b8 !important;
+  text-shadow: 0 0 8px rgba(255, 204, 76, 0.95), 0 1px 2px #000 !important;
+}
+
+/* --- Tổng Thể Khung Đàn Lệnh Đào Mộc (#quests) --- */
+html body #hud #quests {
+  position: absolute !important;
+  left: max(14px, env(safe-area-inset-left)) !important;
+  top: calc(max(10px, env(safe-area-inset-top)) + 122px) !important;
+  width: 274px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  pointer-events: auto !important;
+  z-index: 9 !important;
+  user-select: none !important;
+  overflow: visible !important;
+}
+html body #hud #quests[hidden] {
+  display: none !important;
+}
+html body.playing #trP ~ #quests,
+html body.playing #trP ~ #questFxCv {
+  display: none !important;
+}
+html body #hud #quests::before,
+html body #hud #quests::after {
+  display: none !important;
+}
+
+/* --- Đỉnh Đàn Lệnh Đào Mộc & Chốt Đồng Nạm Ngọc Chu Sa (#qHead) --- */
+html body #hud #qHead {
+  all: unset !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 5.5px 10px 5.5px 8px !important;
+  cursor: pointer !important;
+  border-radius: 6px 6px 0 0 !important;
+  background:
+    radial-gradient(110% 150% at 14% 50%, rgba(214, 46, 24, 0.32) 0%, transparent 60%),
+    linear-gradient(180deg, #35140e 0%, #1d0b08 55%, #110605 100%) !important;
+  border: 1px solid rgba(230, 176, 88, 0.88) !important;
+  border-bottom: 1.5px solid rgba(218, 54, 32, 0.82) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 176, 0.34),
+    0 4px 12px rgba(0, 0, 0, 0.72) !important;
+  transition: border-color 0.16s ease, transform 0.12s ease !important;
+}
+html body #hud #qHead:hover {
+  border-color: #ffe28a !important;
+}
+html body #hud #qHead:active {
+  transform: scale(0.988) !important;
+}
+html body #hud #qHead::before,
+html body #hud #qHead::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: -2.5px !important;
+  bottom: -2.5px !important;
+  width: 6.5px !important;
+  height: auto !important;
+  border-radius: 2px !important;
+  background:
+    radial-gradient(circle at 50% 50%, #ff5a3c 0 2px, #6e0d06 2.2px 3.3px, transparent 3.5px),
+    linear-gradient(180deg, #5e3818 0%, #f2c26b 32%, #8c2314 50%, #eab65c 68%, #36190a 100%) !important;
+  border: 1px solid #1c0a04 !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.82) !important;
+  pointer-events: none !important;
+}
+html body #hud #qHead::before { left: -4px !important; }
+html body #hud #qHead::after { right: -4px !important; left: auto !important; }
+
+html body #hud #quests.min #qHead {
+  border-radius: 6px !important;
+  border-bottom-color: rgba(230, 176, 88, 0.88) !important;
+}
+
+/* Gương Bát Quái Thái Cực Đồng Cổ xoay chậm (.qh-seal) */
+@keyframes qBaguaSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+html body #hud #qHead .qh-seal {
+  width: 21px !important;
+  height: 21px !important;
+  border-radius: 0 !important;
+  flex: none !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #hud #qHead .qh-seal svg {
+  width: 21px !important;
+  height: 21px !important;
+  display: block !important;
+  overflow: visible !important;
+}
+html body #hud #qHead .qh-seal .taiji-rot {
+  transform-origin: 12px 12px !important;
+  animation: qBaguaSpinSlow 11s linear infinite !important;
+}
+
+html body #hud #qHead b {
+  flex: 1 !important;
+  min-width: 0 !important;
+  font: 800 12.8px/1.15 "Noto Serif", Georgia, serif !important;
+  color: #ffe8ba !important;
+  letter-spacing: 0.03em !important;
+  text-shadow: 0 1px 3px #000, 0 0 6px rgba(214, 52, 28, 0.36) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html body #hud #qHead .qh-cnt {
+  flex: none !important;
+  font: 800 10px/1 "Be Vietnam Pro", sans-serif !important;
+  font-style: normal !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #ffe799 !important;
+  padding: 2.5px 6px !important;
+  border-radius: 4px !important;
+  background: linear-gradient(180deg, rgba(126, 24, 14, 0.78), rgba(48, 12, 8, 0.88)) !important;
+  border: 1px solid rgba(238, 184, 92, 0.65) !important;
+  text-shadow: 0 1px 2px #000 !important;
+}
+
+html body #hud #qHead i {
+  flex: none !important;
+  font-style: normal !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  color: #f4c46a !important;
+  transition: transform 0.22s ease !important;
+}
+html body #hud #quests.min #qHead i {
+  transform: rotate(-90deg) !important;
+}
+
+/* --- Thân Đàn Lệnh Hắc Mộc Nẹp Đồng & Chỉ Chu Sa (#qList & .qi) --- */
+html body #hud #qList {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  padding: 6px 6.5px 7px !important;
+  background:
+    radial-gradient(110% 80% at 50% 0%, rgba(196, 38, 20, 0.16), transparent 68%),
+    linear-gradient(180deg, rgba(16, 9, 8, 0.94), rgba(22, 11, 9, 0.91) 55%, rgba(12, 6, 5, 0.94)) !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-left: 2px solid #d49b46 !important;
+  border-right: 2px solid rgba(202, 146, 68, 0.74) !important;
+  box-shadow:
+    inset 2px 0 0 rgba(208, 42, 22, 0.55),
+    inset -2px 0 0 rgba(208, 42, 22, 0.35),
+    0 10px 20px rgba(0, 0, 0, 0.68) !important;
+  overflow: visible !important;
+}
+html body #hud #qList::before,
+html body #hud #qList::after {
+  display: none !important;
+}
+html body #hud #quests.min #qList {
+  display: none !important;
+}
+
+/* Từng Thẻ Lệnh Đào Mộc (.qi) */
+html body #hud #qList .qi {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 5.5px 7px 6px 6.5px !important;
+  border-radius: 4px !important;
+  background: linear-gradient(90deg, rgba(38, 18, 13, 0.92) 0%, rgba(22, 12, 9, 0.80) 100%) !important;
+  border: 1px solid rgba(212, 158, 78, 0.34) !important;
+  border-left: 2.5px solid #d98238 !important;
+  box-shadow: none !important;
+  color: #f8eed9 !important;
+  overflow: hidden !important;
+  transition: border-color 0.16s ease, transform 0.14s ease, background 0.16s ease !important;
+}
+html body #hud #qList .qi + .qi {
+  border-top: 1px solid rgba(212, 158, 78, 0.34) !important;
+}
+html body #hud #qList .qi:hover {
+  border-color: rgba(245, 200, 112, 0.72) !important;
+  border-left-color: #f4a84e !important;
+}
+
+/* Ô Ấn Phù Pháp Khí Mao Sơn (.q-ic) */
+html body #hud #qList .qi .q-ic {
+  width: 24px !important;
+  height: 24px !important;
+  flex: none !important;
+  border-radius: 5px !important;
+  display: grid !important;
+  place-items: center !important;
+  background: radial-gradient(circle at 50% 35%, #5c1a10, #240906) !important;
+  border: 1px solid rgba(232, 174, 88, 0.68) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 150, 0.22) !important;
+  transition: transform 0.18s ease, border-color 0.18s ease !important;
+}
+html body #hud #qList .qi .q-ic svg {
+  width: 15px !important;
+  height: 15px !important;
+  display: block !important;
+}
+
+html body #hud #qList .qi .q-body {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+html body #hud #qList .qi .q-top {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  margin-bottom: 4px !important;
+}
+
+html body #hud #qList .qi .qi-txt {
+  flex: 1 !important;
+  min-width: 0 !important;
+  font: 600 10.9px/1.2 "Be Vietnam Pro", sans-serif !important;
+  color: #f8eed9 !important;
+  text-shadow: 0 1px 2px #000 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html body #hud #qList .qi .q-meta {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex: none !important;
+}
+
+html body #hud #qList .qi em.qi-cnt {
+  flex: none !important;
+  font: 700 10.2px/1 "Be Vietnam Pro", sans-serif !important;
+  font-style: normal !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #ffd98e !important;
+  text-shadow: 0 1px 2px #000 !important;
+}
+
+html body #hud #qList .qi b.qi-rew {
+  flex: none !important;
+  font: 800 9.5px/1 "Be Vietnam Pro", sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #ffe89c !important;
+  padding: 1.5px 4.5px !important;
+  border-radius: 3px !important;
+  background: rgba(120, 74, 14, 0.48) !important;
+  border: 1px solid rgba(238, 186, 86, 0.45) !important;
+  text-shadow: 0 1px 1px #000 !important;
+}
+
+html body #hud #qList .qi span.qi-done-lbl {
+  flex: none !important;
+  font: 700 10px/1 "Noto Serif", Georgia, serif !important;
+  color: rgba(255, 224, 158, 0.62) !important;
+  margin-right: 44px !important;
+}
+
+/* Thanh Tiến Độ Chu Sa -> Hoàng Kim (.qi-track & .qi-fill) */
+html body #hud #qList .qi .qi-track {
+  position: relative !important;
+  height: 4.5px !important;
+  border-radius: 99px !important;
+  background: rgba(8, 4, 3, 0.85) !important;
+  border: 1px solid rgba(204, 148, 72, 0.28) !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+html body #hud #qList .qi .qi-fill {
+  display: block !important;
+  position: relative !important;
+  height: 100% !important;
+  border-radius: 99px !important;
+  background: linear-gradient(90deg, #9e1e10 0%, #e84e24 65%, #ffd269 100%) !important;
+  transition: width 0.24s cubic-bezier(.22, 1, .36, 1) !important;
+}
+/* Mũi Kim Quang Thoi (.qi-tip) bám sát đầu mút thanh tiến độ */
+html body #hud #qList .qi .qi-fill .qi-tip {
+  position: absolute !important;
+  right: -2.8px !important;
+  top: 50% !important;
+  width: 5.5px !important;
+  height: 5.5px !important;
+  transform: translateY(-50%) rotate(45deg) !important;
+  background: #fffce4 !important;
+  border: 0 !important;
+  box-shadow: 0 0 5px #ffd768, 0 0 2px #ffffff !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.14s ease !important;
+}
+html body #hud #qList .qi.has-prog .qi-fill .qi-tip {
+  opacity: 1 !important;
+}
+
+/* --- Trục Đáy Đào Mộc & Đôi Lá Hoàng Phù Đung Đưa (#qFoot) --- */
+@keyframes qTalSwayA {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(4.5deg); }
+}
+@keyframes qTalSwayB {
+  0%, 100% { transform: rotate(4.5deg); }
+  50% { transform: rotate(-5deg); }
+}
+html body #hud #qFoot {
+  display: block !important;
+  position: relative !important;
+  height: 8px !important;
+  border-radius: 0 0 5px 5px !important;
+  background: linear-gradient(180deg, #38140d 0%, #6e2718 48%, #1c0906 100%) !important;
+  border: 1px solid rgba(224, 170, 84, 0.82) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.72) !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+html body #hud #quests.min #qFoot {
+  display: none !important;
+}
+html body #hud #qFoot .q-foot-line {
+  position: absolute !important;
+  left: 24% !important;
+  right: 24% !important;
+  top: 50% !important;
+  height: 2px !important;
+  transform: translateY(-50%) !important;
+  background: linear-gradient(90deg, transparent, #ff5636 22%, #ffe08c 50%, #ff5636 78%, transparent) !important;
+}
+html body #hud #qFoot .tal-hang {
+  position: absolute !important;
+  top: 6px !important;
+  width: 14px !important;
+  height: 27px !important;
+  transform-origin: 50% 0% !important;
+  pointer-events: none !important;
+}
+html body #hud #qFoot .tal-hang svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+html body #hud #qFoot .tal-hang.tl {
+  left: 10px !important;
+  animation: qTalSwayA 3.4s ease-in-out infinite !important;
+}
+html body #hud #qFoot .tal-hang.tr {
+  right: 10px !important;
+  animation: qTalSwayB 3.8s ease-in-out infinite !important;
+}
+
+/* --- Hiệu Ứng Khai Mở Lệnh Mới (.qi-enter) & Xung Nhịp Tiến Độ (.qi-tick) --- */
+@keyframes qUnfurlIn {
+  0% { opacity: 0; transform: translateX(-10px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes qSheenPass {
+  0% { transform: translateX(-120%) skewX(-20deg); opacity: 0.88; }
+  100% { transform: translateX(230%) skewX(-20deg); opacity: 0; }
+}
+html body #hud #qList .qi.qi-enter {
+  animation: qUnfurlIn 0.28s cubic-bezier(.22, 1, .36, 1) both !important;
+}
+html body #hud #qList .qi.qi-enter::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 55% !important;
+  background: linear-gradient(90deg, transparent, rgba(255, 212, 118, 0.30), rgba(232, 74, 38, 0.22), transparent) !important;
+  animation: qSheenPass 0.48s ease-out forwards !important;
+  pointer-events: none !important;
+}
+
+@keyframes qTickCardM1 {
+  0% { border-color: rgba(255, 216, 118, 0.92); background: linear-gradient(90deg, rgba(78, 30, 16, 0.95), rgba(38, 16, 10, 0.88)); }
+  100% { border-color: rgba(212, 158, 78, 0.34); }
+}
+html body #hud #qList .qi.qi-tick {
+  animation: qTickCardM1 0.28s ease-out !important;
+}
+html body #hud #qList .qi.qi-tick .q-ic {
+  transform: scale(1.12) !important;
+  border-color: #ffe694 !important;
+}
+html body #hud #qList .qi.qi-tick em.qi-cnt {
+  color: #ffffff !important;
+}
+
+/* --- Kỳ Ngộ / Kèo / Rương / Cổng / Bí Cảnh (.qi.ev) --- */
+@keyframes qEvBorderBreath {
+  0%, 100% { border-color: rgba(246, 172, 72, 0.62); }
+  50% { border-color: rgba(255, 224, 132, 1); }
+}
+html body #hud #qList .qi.ev {
+  background: linear-gradient(90deg, rgba(72, 24, 12, 0.92), rgba(34, 14, 9, 0.84)) !important;
+  border: 1px solid rgba(246, 194, 92, 0.62) !important;
+  border-left: 3px solid #ffd166 !important;
+  animation: qEvBorderBreath 2.1s ease-in-out infinite !important;
+}
+html body #hud #qList .qi.ev .q-ic {
+  background: radial-gradient(circle at 50% 35%, #7c2410, #2e0b05) !important;
+  border-color: #ffda7a !important;
+}
+html body #hud #qList .qi.ev .qi-txt {
+  color: #ffe9a8 !important;
+  font-weight: 700 !important;
+}
+html body #hud #qList .qi.ev .qi-fill {
+  background: linear-gradient(90deg, #b86b14 0%, #f2b238 65%, #fff0a6 100%) !important;
+}
+html body #hud #qList .qi.ev.fail {
+  background: rgba(34, 14, 14, 0.78) !important;
+  border-color: rgba(168, 64, 54, 0.52) !important;
+  border-left-color: #a83c32 !important;
+  animation: none !important;
+  opacity: 0.76 !important;
+}
+html body #hud #qList .qi.ev.fail .qi-txt {
+  color: #ff9482 !important;
+  text-decoration: line-through !important;
+}
+
+/* --- Hoàn Thành Nhiệm Vụ & Đóng Mộc Chu Sa Nghiêng [敕成] (.qi.done & .qi-stamp) --- */
+@keyframes qDoneSweep {
+  0% { transform: translateX(-115%) skewX(-20deg); opacity: 0.95; }
+  100% { transform: translateX(230%) skewX(-20deg); opacity: 0; }
+}
+@keyframes qStampSlam {
+  0% { opacity: 0; transform: translateY(-50%) scale(2.55) rotate(-24deg); }
+  58% { opacity: 1; transform: translateY(-50%) scale(0.90) rotate(-7deg); }
+  78% { opacity: 1; transform: translateY(-50%) scale(1.06) rotate(-11deg); }
+  100% { opacity: 1; transform: translateY(-50%) scale(1) rotate(-9deg); }
+}
+html body #hud #qList .qi.done {
+  background:
+    radial-gradient(120% 150% at 85% 50%, rgba(224, 54, 28, 0.30) 0%, rgba(224, 54, 28, 0) 62%),
+    linear-gradient(90deg, rgba(92, 60, 12, 0.94) 0%, rgba(52, 34, 8, 0.88) 65%, rgba(28, 18, 6, 0.82) 100%) !important;
+  border-color: #ffdc7a !important;
+  border-left: 2.5px solid #ffe082 !important;
+  box-shadow: inset 0 0 10px rgba(255, 208, 96, 0.22) !important;
+}
+html body #hud #qList .qi.done::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 62% !important;
+  background: linear-gradient(90deg, transparent, rgba(255, 244, 190, 0.56), transparent) !important;
+  animation: qDoneSweep 0.64s cubic-bezier(.16, 1, .3, 1) forwards !important;
+  pointer-events: none !important;
+}
+html body #hud #qList .qi.done .q-ic {
+  border-color: #ffe28a !important;
+  background: radial-gradient(circle at 50% 35%, #8a2812, #360d05) !important;
+}
+html body #hud #qList .qi.done span {
+  text-decoration: none !important;
+}
+html body #hud #qList .qi.done .qi-txt {
+  color: #fff3c8 !important;
+  text-decoration: none !important;
+}
+html body #hud #qList .qi.done .qi-fill {
+  width: 100% !important;
+  background: linear-gradient(90deg, #d89628 0%, #ffda6a 55%, #fff7c8 100%) !important;
+}
+html body #hud #qList .qi.done .q-meta {
+  display: none !important;
+}
+
+html body #hud #qList .qi .qi-stamp {
+  position: absolute !important;
+  right: 7px !important;
+  top: 50% !important;
+  transform: translateY(-50%) rotate(-9deg) !important;
+  padding: 2.5px 6.5px !important;
+  border-radius: 4px !important;
+  background: radial-gradient(circle at 30% 30%, rgba(228, 48, 28, 0.98), rgba(134, 16, 8, 0.98)) !important;
+  border: 1.5px solid #ffdc80 !important;
+  box-shadow: inset 0 0 0 1px rgba(92, 8, 4, 0.85), 0 2px 7px rgba(0, 0, 0, 0.88) !important;
+  font: 900 10.5px/1.1 "Noto Serif", Georgia, serif !important;
+  letter-spacing: 0.08em !important;
+  color: #fff4d2 !important;
+  text-shadow: 0 1px 2px #000 !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+  animation: qStampSlam 0.38s cubic-bezier(.2, .9, .3, 1.15) both !important;
+}
+
+/* --- Phù Hiệu Báo Thưởng Nổi (印 Lệnh Thành · +XX Đồng) --- */
+html body #hud #qDoneToast {
+  position: absolute !important;
+  left: calc(100% + 9px) !important;
+  top: 1px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 3.5px 10px 3.5px 5.5px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, rgba(122, 26, 15, 0.97), rgba(42, 18, 9, 0.96)) !important;
+  border: 1px solid #ffd878 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.78) !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  transform: translateX(-8px) scale(0.92) !important;
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(.22, 1, .36, 1) !important;
+  z-index: 28 !important;
+}
+html body #hud #qDoneToast.on {
+  opacity: 1 !important;
+  transform: translateX(0) scale(1) !important;
+}
+html body #hud #qDoneToast .qdt-ic {
+  width: 17px !important;
+  height: 17px !important;
+  border-radius: 50% !important;
+  transform: none !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #dc3620 !important;
+  border: 1px solid #ffe498 !important;
+  font: 900 10px/1 "Noto Serif", Georgia, serif !important;
+  color: #fff6da !important;
+  flex: none !important;
+}
+html body #hud #qDoneToast b {
+  font: 800 11.2px/1 "Noto Serif", Georgia, serif !important;
+  color: #ffe692 !important;
+  text-shadow: 0 1px 2px #000 !important;
+}
+
+/* --- Tối Ưu Điện Thoại Xoay Ngang (max-height: 520px) — Gọn Sắc Nét, Không Chạm Joystick --- */
+@media (max-height: 520px) {
+  html body #hud #curRow {
+    top: calc(max(8px, env(safe-area-inset-top)) + 74px) !important;
+  }
+  html body #hud #quests {
+    top: calc(max(8px, env(safe-area-inset-top)) + 100px) !important;
+    width: 212px !important;
+  }
+  html body #hud #qHead {
+    padding: 3.5px 7.5px 3.5px 6.5px !important;
+    gap: 5px !important;
+  }
+  html body #hud #qHead::before,
+  html body #hud #qHead::after {
+    width: 5px !important;
+    top: -2px !important;
+    bottom: -2px !important;
+  }
+  html body #hud #qHead .qh-seal,
+  html body #hud #qHead .qh-seal svg {
+    width: 16.5px !important;
+    height: 16.5px !important;
+  }
+  html body #hud #qHead b {
+    font-size: 10.6px !important;
+  }
+  html body #hud #qHead .qh-cnt {
+    font-size: 8.8px !important;
+    padding: 1.5px 4.5px !important;
+  }
+  html body #hud #qList {
+    padding: 4px 4.5px 4.5px !important;
+    gap: 3px !important;
+  }
+  html body #hud #qList .qi {
+    padding: 3.5px 5px 4px 5px !important;
+    gap: 5px !important;
+  }
+  html body #hud #qList .qi .q-ic {
+    width: 19px !important;
+    height: 19px !important;
+  }
+  html body #hud #qList .qi .q-ic svg {
+    width: 12.5px !important;
+    height: 12.5px !important;
+  }
+  html body #hud #qList .qi .q-top {
+    margin-bottom: 2.5px !important;
+  }
+  html body #hud #qList .qi .qi-txt {
+    font-size: 9.5px !important;
+  }
+  html body #hud #qList .qi em.qi-cnt {
+    font-size: 8.8px !important;
+  }
+  html body #hud #qList .qi b.qi-rew {
+    font-size: 8.2px !important;
+    padding: 1px 3.5px !important;
+  }
+  html body #hud #qList .qi span.qi-done-lbl {
+    font-size: 8.6px !important;
+    margin-right: 36px !important;
+  }
+  html body #hud #qList .qi .qi-track {
+    height: 3.5px !important;
+  }
+  html body #hud #qList .qi .qi-stamp {
+    font-size: 8.5px !important;
+    padding: 1.5px 4.5px !important;
+    right: 5px !important;
+  }
+  html body #hud #qFoot {
+    height: 6px !important;
+  }
+  html body #hud #qFoot .tal-hang {
+    width: 10px !important;
+    height: 19px !important;
+    top: 4.5px !important;
+  }
+  html body #hud #qDoneToast {
+    padding: 2.5px 8px 2.5px 4.5px !important;
+    gap: 4.5px !important;
+  }
+  html body #hud #qDoneToast .qdt-ic {
+    width: 14px !important;
+    height: 14px !important;
+    font-size: 8.5px !important;
+  }
+  html body #hud #qDoneToast b {
+    font-size: 9.8px !important;
+  }
+}
+</style>
+<style id="questLow">@media (max-height:300px){html body #hud #quests{left:max(150px,calc(env(safe-area-inset-left) + 138px))!important;top:calc(max(8px,env(safe-area-inset-top)) + 78px)!important}}</style></head>
 <body>
 <canvas id="cv"></canvas>
 <div id="ldg" role="status" aria-live="polite"><div class="lbg"></div><div class="lv"></div><img class="lt" src="assets/ui/loading/tieude.webp" alt="Khử Tà Diệt Ma">
@@ -4566,7 +5246,7 @@ body:has(#diBar:not([hidden])) #notice{top:max(24%,128px)!important}
  <div id="bossbar" hidden><div class="bn">Ngưu Ma Vương</div><div class="bb"><i id="bossfill"></i></div></div>
  <button id="pauseBtn" aria-label="Tạm dừng"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg><i class="tas"></i></button>
  <div id="killbox"><b id="killv">0</b><span class="kl">Hạ gục</span><em id="combov"><b id="comboDigits"></b><small>Liên kích</small><span id="comboBonus"></span></em></div>
- <div id="quests"><button id="qHead"><b>Nhiệm vụ</b><i>▾</i></button><div id="qList"></div></div>
+ <div id="quests"><button id="qHead"><b>Nhiệm vụ</b><i>▾</i></button><div id="qDoneToast" aria-hidden="true"><span class="qdt-ic">印</span><b id="qDoneTxt">+18 Đồng</b></div><div id="qList"></div><div id="qFoot" aria-hidden="true"><i></i></div></div><canvas id="questFxCv" aria-hidden="true"></canvas>
  <div id="vbars">
   <div class="vr mp"><i class="ve"><svg viewBox="0 0 9 12" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="1" fill="#061a3a"/><rect x="3" y="1" width="1" height="1" fill="#061a3a"/><rect x="4" y="1" width="1" height="1" fill="#3a96f0"/><rect x="5" y="1" width="1" height="1" fill="#061a3a"/><rect x="3" y="2" width="1" height="1" fill="#061a3a"/><rect x="4" y="2" width="1" height="1" fill="#3a96f0"/><rect x="5" y="2" width="1" height="1" fill="#061a3a"/><rect x="2" y="3" width="1" height="1" fill="#061a3a"/><rect x="3" y="3" width="1" height="1" fill="#3a96f0"/><rect x="4" y="3" width="1" height="1" fill="#3a96f0"/><rect x="5" y="3" width="1" height="1" fill="#3a96f0"/><rect x="6" y="3" width="1" height="1" fill="#061a3a"/><rect x="1" y="4" width="1" height="1" fill="#061a3a"/><rect x="2" y="4" width="1" height="1" fill="#3a96f0"/><rect x="3" y="4" width="1" height="1" fill="#9fd6ff"/><rect x="4" y="4" width="1" height="1" fill="#3a96f0"/><rect x="5" y="4" width="1" height="1" fill="#3a96f0"/><rect x="6" y="4" width="1" height="1" fill="#3a96f0"/><rect x="7" y="4" width="1" height="1" fill="#061a3a"/><rect x="1" y="5" width="1" height="1" fill="#061a3a"/><rect x="2" y="5" width="1" height="1" fill="#9fd6ff"/><rect x="3" y="5" width="1" height="1" fill="#ffffff"/><rect x="4" y="5" width="1" height="1" fill="#3a96f0"/><rect x="5" y="5" width="1" height="1" fill="#3a96f0"/><rect x="6" y="5" width="1" height="1" fill="#3a96f0"/><rect x="7" y="5" width="1" height="1" fill="#061a3a"/><rect x="0" y="6" width="1" height="1" fill="#061a3a"/><rect x="1" y="6" width="1" height="1" fill="#3a96f0"/><rect x="2" y="6" width="1" height="1" fill="#9fd6ff"/><rect x="3" y="6" width="1" height="1" fill="#3a96f0"/><rect x="4" y="6" width="1" height="1" fill="#3a96f0"/><rect x="5" y="6" width="1" height="1" fill="#3a96f0"/><rect x="6" y="6" width="1" height="1" fill="#3a96f0"/><rect x="7" y="6" width="1" height="1" fill="#1a5ab0"/><rect x="8" y="6" width="1" height="1" fill="#061a3a"/><rect x="0" y="7" width="1" height="1" fill="#061a3a"/><rect x="1" y="7" width="1" height="1" fill="#3a96f0"/><rect x="2" y="7" width="1" height="1" fill="#3a96f0"/><rect x="3" y="7" width="1" height="1" fill="#3a96f0"/><rect x="4" y="7" width="1" height="1" fill="#3a96f0"/><rect x="5" y="7" width="1" height="1" fill="#3a96f0"/><rect x="6" y="7" width="1" height="1" fill="#3a96f0"/><rect x="7" y="7" width="1" height="1" fill="#1a5ab0"/><rect x="8" y="7" width="1" height="1" fill="#061a3a"/><rect x="0" y="8" width="1" height="1" fill="#061a3a"/><rect x="1" y="8" width="1" height="1" fill="#3a96f0"/><rect x="2" y="8" width="1" height="1" fill="#3a96f0"/><rect x="3" y="8" width="1" height="1" fill="#3a96f0"/><rect x="4" y="8" width="1" height="1" fill="#3a96f0"/><rect x="5" y="8" width="1" height="1" fill="#3a96f0"/><rect x="6" y="8" width="1" height="1" fill="#1a5ab0"/><rect x="7" y="8" width="1" height="1" fill="#1a5ab0"/><rect x="8" y="8" width="1" height="1" fill="#061a3a"/><rect x="1" y="9" width="1" height="1" fill="#061a3a"/><rect x="2" y="9" width="1" height="1" fill="#3a96f0"/><rect x="3" y="9" width="1" height="1" fill="#3a96f0"/><rect x="4" y="9" width="1" height="1" fill="#3a96f0"/><rect x="5" y="9" width="1" height="1" fill="#1a5ab0"/><rect x="6" y="9" width="1" height="1" fill="#1a5ab0"/><rect x="7" y="9" width="1" height="1" fill="#061a3a"/><rect x="2" y="10" width="1" height="1" fill="#061a3a"/><rect x="3" y="10" width="1" height="1" fill="#1a5ab0"/><rect x="4" y="10" width="1" height="1" fill="#1a5ab0"/><rect x="5" y="10" width="1" height="1" fill="#1a5ab0"/><rect x="6" y="10" width="1" height="1" fill="#061a3a"/><rect x="3" y="11" width="1" height="1" fill="#061a3a"/><rect x="4" y="11" width="1" height="1" fill="#061a3a"/><rect x="5" y="11" width="1" height="1" fill="#061a3a"/></svg></i><div class="vt"><div class="tr"><i class="gh" id="mpgh"></i><i id="mpfill"></i></div><span id="mptxt"></span></div><em class="vl">Nội lực</em><button type="button" class="hud-resource" data-info="mpBar" aria-label="Xem chi tiết nội lực"></button></div>
   <div class="vr hp"><i class="ve"><svg viewBox="0 0 11 10" shape-rendering="crispEdges"><rect x="2" y="0" width="1" height="1" fill="#2a0604"/><rect x="3" y="0" width="1" height="1" fill="#2a0604"/><rect x="4" y="0" width="1" height="1" fill="#2a0604"/><rect x="6" y="0" width="1" height="1" fill="#2a0604"/><rect x="7" y="0" width="1" height="1" fill="#2a0604"/><rect x="8" y="0" width="1" height="1" fill="#2a0604"/><rect x="1" y="1" width="1" height="1" fill="#2a0604"/><rect x="2" y="1" width="1" height="1" fill="#e8382a"/><rect x="3" y="1" width="1" height="1" fill="#e8382a"/><rect x="4" y="1" width="1" height="1" fill="#e8382a"/><rect x="5" y="1" width="1" height="1" fill="#2a0604"/><rect x="6" y="1" width="1" height="1" fill="#e8382a"/><rect x="7" y="1" width="1" height="1" fill="#e8382a"/><rect x="8" y="1" width="1" height="1" fill="#e8382a"/><rect x="9" y="1" width="1" height="1" fill="#2a0604"/><rect x="0" y="2" width="1" height="1" fill="#2a0604"/><rect x="1" y="2" width="1" height="1" fill="#e8382a"/><rect x="2" y="2" width="1" height="1" fill="#ffd6cc"/><rect x="3" y="2" width="1" height="1" fill="#ffd6cc"/><rect x="4" y="2" width="1" height="1" fill="#e8382a"/><rect x="5" y="2" width="1" height="1" fill="#e8382a"/><rect x="6" y="2" width="1" height="1" fill="#e8382a"/><rect x="7" y="2" width="1" height="1" fill="#e8382a"/><rect x="8" y="2" width="1" height="1" fill="#e8382a"/><rect x="9" y="2" width="1" height="1" fill="#e8382a"/><rect x="10" y="2" width="1" height="1" fill="#2a0604"/><rect x="0" y="3" width="1" height="1" fill="#2a0604"/><rect x="1" y="3" width="1" height="1" fill="#e8382a"/><rect x="2" y="3" width="1" height="1" fill="#ffd6cc"/><rect x="3" y="3" width="1" height="1" fill="#e8382a"/><rect x="4" y="3" width="1" height="1" fill="#e8382a"/><rect x="5" y="3" width="1" height="1" fill="#e8382a"/><rect x="6" y="3" width="1" height="1" fill="#e8382a"/><rect x="7" y="3" width="1" height="1" fill="#e8382a"/><rect x="8" y="3" width="1" height="1" fill="#e8382a"/><rect x="9" y="3" width="1" height="1" fill="#e8382a"/><rect x="10" y="3" width="1" height="1" fill="#2a0604"/><rect x="0" y="4" width="1" height="1" fill="#2a0604"/><rect x="1" y="4" width="1" height="1" fill="#e8382a"/><rect x="2" y="4" width="1" height="1" fill="#e8382a"/><rect x="3" y="4" width="1" height="1" fill="#e8382a"/><rect x="4" y="4" width="1" height="1" fill="#e8382a"/><rect x="5" y="4" width="1" height="1" fill="#e8382a"/><rect x="6" y="4" width="1" height="1" fill="#e8382a"/><rect x="7" y="4" width="1" height="1" fill="#e8382a"/><rect x="8" y="4" width="1" height="1" fill="#e8382a"/><rect x="9" y="4" width="1" height="1" fill="#9a160c"/><rect x="10" y="4" width="1" height="1" fill="#2a0604"/><rect x="1" y="5" width="1" height="1" fill="#2a0604"/><rect x="2" y="5" width="1" height="1" fill="#e8382a"/><rect x="3" y="5" width="1" height="1" fill="#e8382a"/><rect x="4" y="5" width="1" height="1" fill="#e8382a"/><rect x="5" y="5" width="1" height="1" fill="#e8382a"/><rect x="6" y="5" width="1" height="1" fill="#e8382a"/><rect x="7" y="5" width="1" height="1" fill="#e8382a"/><rect x="8" y="5" width="1" height="1" fill="#9a160c"/><rect x="9" y="5" width="1" height="1" fill="#2a0604"/><rect x="2" y="6" width="1" height="1" fill="#2a0604"/><rect x="3" y="6" width="1" height="1" fill="#e8382a"/><rect x="4" y="6" width="1" height="1" fill="#e8382a"/><rect x="5" y="6" width="1" height="1" fill="#e8382a"/><rect x="6" y="6" width="1" height="1" fill="#e8382a"/><rect x="7" y="6" width="1" height="1" fill="#9a160c"/><rect x="8" y="6" width="1" height="1" fill="#2a0604"/><rect x="3" y="7" width="1" height="1" fill="#2a0604"/><rect x="4" y="7" width="1" height="1" fill="#e8382a"/><rect x="5" y="7" width="1" height="1" fill="#e8382a"/><rect x="6" y="7" width="1" height="1" fill="#9a160c"/><rect x="7" y="7" width="1" height="1" fill="#2a0604"/><rect x="4" y="8" width="1" height="1" fill="#2a0604"/><rect x="5" y="8" width="1" height="1" fill="#9a160c"/><rect x="6" y="8" width="1" height="1" fill="#2a0604"/><rect x="5" y="9" width="1" height="1" fill="#2a0604"/></svg></i><div class="vt"><div class="tr"><i class="gh" id="hpgh"></i><i id="hpfill"></i><i class="shd" id="hpshd"></i></div><span id="hptxt"></span></div><em class="vl">Khí huyết</em><button type="button" class="hud-resource" data-info="hpBar" aria-label="Xem chi tiết khí huyết"></button></div>
@@ -6665,7 +7345,7 @@ function newRun(skip){
  recalc();P.hp=S.hp;P.mp=S.mp*0.6;
  paintGodIcon();
  for(const id of['menu','brk','end','pause'])$('#'+id).hidden=true;
- $('#hud').hidden=false;
+ $('#hud').hidden=false;{const _q=$('#quests');if(_q)_q.hidden=false;if(window.__questVfx&&window.__questVfx.wake)window.__questVfx.wake()}
  tutInit();if(skip===true)return;
  save.cp=null;diRunNew();persist();saveCP('ready',1);startWave(1);
 }
@@ -12097,7 +12777,45 @@ function drawNpc(){const e=G.ev;if(!e)return;if(e.on){const M=e.id==='disu'&&DIS
 function drawNpcArrow(c){const e=G.ev;if(!e||e.on)return;const sx=(e.x-G.cam.x)*ZOOM+VW/2,sy=(e.y-G.cam.y)*ZOOM+VH/2;if(sx>30&&sx<VW-30&&sy>30&&sy<VH-30)return;
  const a=Math.atan2(sy-VH/2,sx-VW/2),m=46,x=clamp(VW/2+Math.cos(a)*VW,m,VW-m),y=clamp(VH/2+Math.sin(a)*VH,m+30,VH-m-40);
  c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=0.75+0.25*Math.sin(G.t*6);c.fillStyle=EV_DEFS[e.id].arrow;c.strokeStyle='#3a1406';c.lineWidth=2;c.beginPath();c.moveTo(16,0);c.lineTo(-8,-11);c.lineTo(-3,0);c.lineTo(-8,11);c.closePath();c.fill();c.stroke();c.restore()}
-/* ---- bảng nhiệm vụ trong trận ---- */
+/* === PASS 35 QUEST VFX START === */
+/* ---- Mẫu 1: Lệnh Trừ Tà (Đàn Lệnh Đào Mộc & Hoàng Phù Chu Sa) & VFX 60 FPS (Pass 38 — 0% shadowBlur) ---- */
+let _qUidSeq = 1;
+
+/* Gương Bát Quái Thái Cực Đồng Cổ & Đôi Hoàng Phù Chu Sa chuẩn Mẫu 1 */
+const M1_BAGUA_SVG =
+  '<svg width="21" height="21" viewBox="0 0 24 24" fill="none">' +
+    '<polygon points="12,1.2 19.6,4.4 22.8,12 19.6,19.6 12,22.8 4.4,19.6 1.2,12 4.4,4.4" fill="#2c0d08" stroke="#f3c468" stroke-width="1.45"/>' +
+    '<polygon points="12,3.5 18,6 20.5,12 18,18 12,20.5 6,18 3.5,12 6,6" fill="#7a150b" stroke="#ff5836" stroke-width="0.9"/>' +
+    '<g class="taiji-rot">' +
+      '<circle cx="12" cy="12" r="4.6" fill="#d92e18" stroke="#ffe492" stroke-width="0.95"/>' +
+      '<path d="M12,7.4 A4.6,4.6 0 0,1 12,16.6 A2.3,2.3 0 0,1 12,12 A2.3,2.3 0 0,0 12,7.4 Z" fill="#fff1bd"/>' +
+      '<circle cx="12" cy="9.7" r="0.9" fill="#9e170b"/>' +
+      '<circle cx="12" cy="14.3" r="0.9" fill="#fff4cc"/>' +
+    '</g>' +
+  '</svg>';
+
+const M1_TALISMAN_SVG =
+  '<svg viewBox="0 0 14 26" fill="none">' +
+    '<line x1="7" y1="0" x2="7" y2="3.5" stroke="#e2381e" stroke-width="1.4"/>' +
+    '<polygon points="2,3.5 12,3.5 12,21.5 9.5,25 7,22.6 4.5,25 2,21.5" fill="#e6ac36" stroke="#8f160b" stroke-width="1"/>' +
+    '<path d="M4.5 7h5M7 5.8v14.2M4.5 11.2l5 2.2-5 2.4" stroke="#a6160a" stroke-width="1.15" stroke-linecap="round"/>' +
+  '</svg>';
+
+/* Bộ Ấn Phù Pháp Khí Mao Sơn cho từng loại Lệnh Trừ Tà */
+const Q_ICONS = {
+  kill:   '<svg viewBox="0 0 20 20" fill="none"><path d="M3.5 16.5L15.8 4.2M12.8 3.8h3.4v3.4M16.5 16.5L4.2 4.2M7.2 3.8H3.8v3.4" stroke="#ffd476" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><polygon points="10,6.8 12.2,10 10,13.2 7.8,10" fill="#e63922" stroke="#fff0b8" stroke-width="0.9"/></svg>',
+  elite:  '<svg viewBox="0 0 20 20" fill="none"><polygon points="10,2.2 15.8,5.2 17.2,11.6 13.4,16.8 6.6,16.8 2.8,11.6 4.2,5.2" fill="#68120a" stroke="#ffca68" stroke-width="1.45"/><path d="M5.5 6.2L8.2 8.5M14.5 6.2L11.8 8.5" stroke="#ff5c38" stroke-width="1.5" stroke-linecap="round"/><circle cx="7.6" cy="10.6" r="1.25" fill="#ffea9c"/><circle cx="12.4" cy="10.6" r="1.25" fill="#ffea9c"/><path d="M7.4 14h5.2" stroke="#ffd476" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  brk:    '<svg viewBox="0 0 20 20" fill="none"><path d="M8.4 3.2h3.2l-.6 2.2c1.8.8 2.5 2.4 1.8 4 2.1 1.1 2.7 3.5 1.7 5.4-.9 1.6-2.5 2.4-4.5 2.4s-3.6-.8-4.5-2.4c-1-1.9-.4-4.3 1.7-5.4-.7-1.6 0-3.2 1.8-4l-.6-2.2z" fill="#541b10" stroke="#ffd272" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.5 9.3h5" stroke="#ff5232" stroke-width="1.6" stroke-linecap="round"/><path d="M10 11.4l-1.1 2.2h2.2L10 15.6" stroke="#fff0b5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  combo:  '<svg viewBox="0 0 20 20" fill="none"><polygon points="11.4,2.2 5.2,10.4 9.6,10.4 8.2,17.8 14.8,9.4 10.4,9.4" fill="#ffcf54" stroke="#ff522c" stroke-width="1.25" stroke-linejoin="round"/><circle cx="10" cy="10" r="7.6" stroke="#ffe492" stroke-width="0.9" stroke-dasharray="2.4 2.2"/></svg>',
+  nohit:  '<svg viewBox="0 0 20 20" fill="none"><polygon points="10,2.2 15.5,4.5 17.8,10 15.5,15.5 10,17.8 4.5,15.5 2.2,10 4.5,4.5" fill="#46160d" stroke="#ffd878" stroke-width="1.45"/><circle cx="10" cy="10" r="3.6" fill="#d9341c" stroke="#fff2be" stroke-width="1.1"/><circle cx="10" cy="10" r="1.3" fill="#fff6d6"/></svg>',
+  god:    '<svg viewBox="0 0 20 20" fill="none"><rect x="5.2" y="2.8" width="9.6" height="14.4" rx="1.4" fill="#d99b26" stroke="#fff0b2" stroke-width="1.2"/><path d="M10 5.2v9.6M7.4 7.6l5.2 1.8M12.6 10.8l-5.2 2" stroke="#a6170b" stroke-width="1.55" stroke-linecap="round"/></svg>',
+  wave:   '<svg viewBox="0 0 20 20" fill="none"><path d="M10 3v1.5M6 9.2c0-2.5 1.8-4.4 4-4.4s4 1.9 4 4.4l1.6 4.6H4.4L6 9.2z" fill="#702814" stroke="#ffd87a" stroke-width="1.45" stroke-linejoin="round"/><circle cx="10" cy="15.8" r="1.6" fill="#ffe694"/></svg>',
+  lvl:    '<svg viewBox="0 0 20 20" fill="none"><polygon points="10,2.2 12.3,7.1 17.6,7.7 13.7,11.3 14.8,16.6 10,13.9 5.2,16.6 6.3,11.3 2.4,7.7 7.7,7.1" fill="#e23d22" stroke="#ffe694" stroke-width="1.3" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.1" fill="#fff6d2"/></svg>',
+  ev:     '<svg viewBox="0 0 20 20" fill="none"><polygon points="10,1.8 16.2,5.4 16.2,14.6 10,18.2 3.8,14.6 3.8,5.4" fill="#9c190d" stroke="#ffe286" stroke-width="1.45"/><path d="M10 5v6.2M7.5 7.4L10 5l2.5 2.4" stroke="#fff3c4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="14" r="1.5" fill="#ffd970"/></svg>',
+  portal: '<svg viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="10" rx="5.8" ry="7.4" stroke="#ff623d" stroke-width="1.65"/><ellipse cx="10" cy="10" rx="2.8" ry="4.4" fill="#5e120a" stroke="#ffe48e" stroke-width="1.2"/></svg>',
+  chest:  '<svg viewBox="0 0 20 20" fill="none"><rect x="3.2" y="6.2" width="13.6" height="9.8" rx="1.8" fill="#5e1d10" stroke="#ffd875" stroke-width="1.5"/><path d="M3.2 10.4h13.6M10 8.8v3.4" stroke="#ffeaa8" stroke-width="1.6" stroke-linecap="round"/></svg>'
+};
+
 const QDEF=[
  {k:'kill',t:s=>'Hạ '+s.n+' yêu binh',n:st=>40+20*st,r:st=>12+6*st},
  {k:'elite',t:s=>'Hạ '+s.n+' tinh anh',n:st=>2+Math.floor(st/2),r:st=>20+8*st},
@@ -12107,22 +12825,772 @@ const QDEF=[
  {k:'god',t:s=>'Thần Giáng '+s.n+' lần',n:st=>1,r:st=>15+5*st},
  {k:'wave',t:s=>'Hoàn thành '+s.n+' đợt',n:st=>2,r:st=>14+5*st},
  {k:'lvl',t:s=>'Đạt cấp '+s.n,n:st=>(G?G.level:1)+3,r:st=>15+5*st,max:1}];
-function newQuest(){const st=G.stage||1,used=new Set(G.qs.map(q=>q.k));const pool=QDEF.filter(d=>!used.has(d.k));const d=pick(pool);const q={k:d.k,n:d.n(st),p:0,r:d.r(st),max:!!d.max,done:false};q.txt=d.t(q);if(d.k==='lvl')q.p=G.level;return q}
-function initQuests(){G.qs=[];for(let i=0;i<3;i++)G.qs.push(newQuest());renderQuests()}
-function qHook(k,v){if(!G||!G.qs)return;let ch=false;for(const q of G.qs){if(q.done||q.k!==k)continue;const np=q.max?Math.max(q.p,v):q.p+v;if(np!==q.p){q.p=Math.min(q.n,np);ch=true;if(q.p>=q.n)completeQuest(q)}}if(ch)renderQuests()}
-function completeQuest(q){q.done=true;G.coins+=q.r;sfx('taiji_open',0.4,0);notice('Hoàn thành nhiệm vụ',q.txt+' · +'+q.r+' tiền');
- setTimeout(()=>{if(!G||!G.qs)return;const i=G.qs.indexOf(q);if(i>=0){G.qs[i]=newQuest();renderQuests()}},1800)}
-function renderQuests(){const el_=$('#qList');if(!el_||!G||!G.qs)return;let h='';
- if(G.route&&G.keo&&G.sw===5&&G.wave>=10)h+=`<div class="qi ev"><i class="qic"></i><span>Kèo: phá cột băng</span><em>${Math.min(2,G.keoN||0)}/2</em></div>`;
- if(G.am){const A=G.am;h+=`<div class="qi ev"><i class="qic"></i><span>Bí Cảnh tầng ${A.floor}: ${A.phase==='exit'?'bước vào cổng':A.chest?'mở rương báu':A.guardOut?'hạ '+amGuardName(A.floor):'diệt âm binh'}</span><em>${A.prog||''}</em></div>`}
- if(G.waveChest)h+=`<div class="qi ev"><i class="qic"></i><span>Ải ${G.sw}/5: tiến lại mở Bảo Rương Trấn Tà</span></div>`;
- if(G.wavePortals&&G.wavePortals.length)h+=`<div class="qi ev"><i class="qic"></i><span>${G.wavePortals.length>1?'Chọn 1 trong 2 Cổng Nhánh trên sân':'Bước vào Cổng U Minh qua ải kế'}</span></div>`;
- if(G.arena){const A=G.arena;h+=`<div class="qi ev"><i class="qic"></i><span>${MAPS[A.kind].name}: ${A.chest?'mở rương báu':A.bossOut?'hạ '+ET[A.bossT].name:'diệt âm binh'}</span><em>${A.prog||''}</em></div>`}
 
- h+=G.qs.map(q=>`<div class="qi${q.done?' done':''}"><i class="qic"></i><span>${q.txt}</span><em>${q.done?'✓':Math.floor(q.p)+'/'+q.n}</em><u style="width:${Math.min(100,q.p/q.n*100)}%"></u></div>`).join('');el_.innerHTML=h;
- const hb=$('#qHead b');if(hb){const t='Nhiệm vụ '+G.qs.filter(q=>q.done).length+'/'+G.qs.length;if(hb.textContent!==t)hb.textContent=t}}
-$('#qHead').addEventListener('click',()=>{$('#quests').classList.toggle('min');try{localStorage.setItem('tdst_qmin',$('#quests').classList.contains('min')?'1':'0')}catch(e){}});
-try{const v=localStorage.getItem('tdst_qmin');if(v==='1'||(v===null&&innerHeight<=520))$('#quests').classList.add('min')}catch(e){}
+/* ---- Hệ thống VFX Thưởng & Hóa Phù 60 FPS (0% shadowBlur, tự nghỉ RAF = 0% CPU khi nhàn rỗi) ---- */
+const __questVfx = (() => {
+  let cvEl = null, g = null, rafId = 0, lastT = 0, toastTimer = 0;
+  const sparks = [], rings = [], starbursts = [], talismans = [], coins = [], floats = [];
+  const lastTickAt = new Map();
+
+  function makeGlowSprite(colorInner, colorMid) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 32;
+    const x = c.getContext('2d');
+    const grd = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+    grd.addColorStop(0, colorInner);
+    grd.addColorStop(0.42, colorMid);
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = grd;
+    x.fillRect(0, 0, 32, 32);
+    return c;
+  }
+
+  /* Lá Hoàng Phù Chu Sa pre-baked trên offscreen canvas cho hiệu ứng Hóa Phù Lửa */
+  function makeTalismanSprite() {
+    const c = document.createElement('canvas');
+    c.width = 24;
+    c.height = 36;
+    const x = c.getContext('2d');
+
+    const glow = x.createRadialGradient(12, 18, 2, 12, 18, 17);
+    glow.addColorStop(0, 'rgba(255, 214, 102, 0.72)');
+    glow.addColorStop(0.6, 'rgba(226, 62, 28, 0.34)');
+    glow.addColorStop(1, 'rgba(200, 30, 10, 0)');
+    x.fillStyle = glow;
+    x.fillRect(0, 0, 24, 36);
+
+    const body = x.createLinearGradient(5, 5, 19, 31);
+    body.addColorStop(0, '#ffe88e');
+    body.addColorStop(0.55, '#eab038');
+    body.addColorStop(1, '#c47418');
+    x.fillStyle = body;
+    x.strokeStyle = '#8f180b';
+    x.lineWidth = 1.1;
+    x.beginPath();
+    x.rect(6, 5, 12, 24);
+    x.fill();
+    x.stroke();
+
+    x.strokeStyle = '#b8190c';
+    x.lineWidth = 1.3;
+    x.beginPath();
+    x.moveTo(12, 8);
+    x.lineTo(12, 25);
+    x.moveTo(8.5, 11);
+    x.lineTo(15.5, 13.5);
+    x.lineTo(8.5, 16.5);
+    x.lineTo(15.5, 19.5);
+    x.stroke();
+    return c;
+  }
+
+  /* Đồng tiền cổ lỗ vuông 3D pre-baked trên offscreen canvas */
+  function makeAncientCoinSprite() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 38;
+    const x = c.getContext('2d');
+
+    const halo = x.createRadialGradient(19, 19, 2, 19, 19, 18.5);
+    halo.addColorStop(0, 'rgba(255,238,150,0.96)');
+    halo.addColorStop(0.54, 'rgba(255,194,74,0.48)');
+    halo.addColorStop(1, 'rgba(255,160,40,0)');
+    x.fillStyle = halo;
+    x.fillRect(0, 0, 38, 38);
+
+    const body = x.createLinearGradient(7, 7, 31, 31);
+    body.addColorStop(0, '#fff8ce');
+    body.addColorStop(0.46, '#f6be48');
+    body.addColorStop(1, '#8c4e10');
+    x.fillStyle = body;
+    x.beginPath();
+    x.arc(19, 19, 10.8, 0, Math.PI * 2);
+    x.fill();
+    x.lineWidth = 1.55;
+    x.strokeStyle = '#fff6d6';
+    x.stroke();
+
+    x.fillStyle = '#241105';
+    x.fillRect(15.6, 15.6, 6.8, 6.8);
+    x.strokeStyle = '#ffde84';
+    x.lineWidth = 1;
+    x.strokeRect(15.6, 15.6, 6.8, 6.8);
+    return c;
+  }
+
+  const SPR_GOLD     = makeGlowSprite('rgba(255,250,210,1)', 'rgba(244,172,52,0.58)');
+  const SPR_CRIMSON  = makeGlowSprite('rgba(255,214,186,1)', 'rgba(228,56,28,0.62)');
+  const SPR_TALISMAN = makeTalismanSprite();
+  const SPR_COIN     = makeAncientCoinSprite();
+
+  function ensureCv() {
+    if (!cvEl) cvEl = document.getElementById('questFxCv');
+    if (!cvEl) return false;
+    const w = cvEl.offsetWidth || 520, h = cvEl.offsetHeight || 520;
+    const dpr = Math.min(window.devicePixelRatio || 1, (typeof LOWFX !== 'undefined' && LOWFX) ? 1.25 : 1.75);
+    const tw = Math.max(1, Math.round(w * dpr)), th = Math.max(1, Math.round(h * dpr));
+    if (cvEl.width !== tw || cvEl.height !== th) {
+      cvEl.width = tw;
+      cvEl.height = th;
+    }
+    g = cvEl.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return true;
+  }
+
+  function localBox(el) {
+    if (!el || !cvEl) return null;
+    if (typeof lrect === 'function') {
+      const r = lrect(el), c = lrect(cvEl);
+      return { left: r.left - c.left, top: r.top - c.top, width: r.width, height: r.height, right: r.right - c.left, bottom: r.bottom - c.top };
+    }
+    const r = el.getBoundingClientRect(), c = cvEl.getBoundingClientRect();
+    return { left: r.left - c.left, top: r.top - c.top, width: r.width, height: r.height, right: r.right - c.left, bottom: r.bottom - c.top };
+  }
+
+  function wake() {
+    if (!rafId && (sparks.length || rings.length || starbursts.length || talismans.length || coins.length || floats.length)) {
+      lastT = performance.now();
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  /* VFX 1: Hoàng phù khai lệnh & tàn lửa chu sa lướt nhẹ khi mở thẻ nhiệm vụ mới */
+  function unfurlRow(rowEl) {
+    if (!ensureCv() || !rowEl) return;
+    const b = localBox(rowEl);
+    if (!b || b.width <= 0) return;
+    const low = (typeof LOWFX !== 'undefined' && LOWFX);
+    const n = low ? 3 : 6;
+    for (let i = 0; i < n; i++) {
+      sparks.push({
+        x: b.left + 10 + Math.random() * (b.width * 0.72),
+        y: b.top + b.height * (0.25 + Math.random() * 0.55),
+        vx: 18 + Math.random() * 34,
+        vy: -10 - Math.random() * 18,
+        size: 7.5 + Math.random() * 6,
+        a: 0,
+        life: 0.30 + Math.random() * 0.18,
+        spr: i % 2 === 0 ? SPR_CRIMSON : SPR_GOLD
+      });
+    }
+    if (!low) {
+      talismans.push({
+        x: b.left + 22,
+        y: b.top + b.height * 0.5,
+        vx: 38,
+        vy: -22,
+        rot: -0.25,
+        vrot: 2.2,
+        sc: 0.58,
+        a: 0,
+        life: 0.38
+      });
+    }
+    wake();
+  }
+
+  /* VFX 2: Sóng xung kích kim quang & tia lửa Chu Sa - Hoàng Kim bắn ra tại đầu mũi (.qi-tip) */
+  function tickRow(rowEl, pct, uid) {
+    const now = performance.now();
+    if (uid && now - (lastTickAt.get(uid) || 0) < 105) return;
+    if (uid) lastTickAt.set(uid, now);
+    if (!ensureCv() || !rowEl) return;
+    const rb = localBox(rowEl);
+    if (!rb || rb.width <= 0) return;
+    const tipEl = rowEl.querySelector('.qi-tip');
+    const tb = tipEl ? localBox(tipEl) : null;
+    const sx = tb && tb.width > 0 ? (tb.left + tb.width * 0.5) : (rb.left + rb.width * Math.max(0.08, Math.min(1, pct / 100)));
+    const sy = tb && tb.height > 0 ? (tb.top + tb.height * 0.5) : (rb.bottom - 5);
+    const low = (typeof LOWFX !== 'undefined' && LOWFX);
+
+    rings.push({ x: sx, y: sy, r0: 2, r1: 20, a: 0, life: 0.26, col: [255, 228, 132], w: 1.6 });
+    const n = low ? 5 : 9;
+    for (let i = 0; i < n; i++) {
+      const ang = -Math.PI * 0.85 + Math.random() * Math.PI * 1.45;
+      const spd = 28 + Math.random() * 58;
+      sparks.push({
+        x: sx,
+        y: sy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 12,
+        size: 8 + Math.random() * 8,
+        a: 0,
+        life: 0.28 + Math.random() * 0.20,
+        spr: i % 3 === 0 ? SPR_CRIMSON : SPR_GOLD
+      });
+    }
+    wake();
+  }
+
+  function showToast(reward) {
+    const tEl = document.getElementById('qDoneToast');
+    const bEl = document.getElementById('qDoneTxt');
+    const icEl = tEl ? tEl.querySelector('.qdt-ic') : null;
+    if (!tEl || !bEl) return;
+    if (icEl) icEl.textContent = '印';
+    bEl.textContent = 'Lệnh Thành · +' + (reward || 0) + ' Đồng';
+    tEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => tEl.classList.remove('on'), 2250);
+  }
+
+  /* VFX 3: Hoàn thành Lệnh Trừ Tà — Đóng Ấn [敕成] + Bát Quái Trận + Hoàng Phù Hóa Hỏa + Kim Quang Phi Tệ */
+  function completeRow(rowEl, reward) {
+    if (reward > 0) showToast(reward);
+    if (!ensureCv() || !rowEl) return;
+    const rb = localBox(rowEl);
+    if (!rb || rb.width <= 0) return;
+    const stampEl = rowEl.querySelector('.qi-stamp');
+    const sb = stampEl ? localBox(stampEl) : null;
+    const sx = sb && sb.width > 0 ? (sb.left + sb.width * 0.5) : (rb.right - 26);
+    const sy = sb && sb.height > 0 ? (sb.top + sb.height * 0.5) : (rb.top + rb.height * 0.5);
+    const low = (typeof LOWFX !== 'undefined' && LOWFX);
+
+    /* 1. Bát Quái Kim Quang Trận 8 tia xoay + Sóng xung kích đôi Hoàng Kim & Chu Sa nơi đóng ấn [敕成] */
+    starbursts.push({ x: sx, y: sy, r0: 7, r1: 48, a: 0, life: 0.58, rot: Math.random() * Math.PI });
+    rings.push({ x: sx, y: sy, r0: 6, r1: 62, a: 0, life: 0.56, col: [255, 222, 115], w: 2.7 });
+    rings.push({ x: sx, y: sy, r0: 4, r1: 40, a: -0.05, life: 0.46, col: [242, 76, 46], w: 2.2 });
+
+    /* 2. Hoàng Phù Hóa Hỏa — Các lá bùa vàng bung quanh con dấu rồi hóa tàn lửa chu sa */
+    const nTal = low ? 2 : 5;
+    for (let i = 0; i < nTal; i++) {
+      const ang = -Math.PI * 0.9 + (i / Math.max(1, nTal - 1)) * Math.PI * 1.4 + (Math.random() - 0.5) * 0.25;
+      const spd = 34 + Math.random() * 48;
+      talismans.push({
+        x: sx + (Math.random() - 0.5) * 10,
+        y: sy + (Math.random() - 0.5) * 8,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 22,
+        rot: (Math.random() - 0.5) * 1.2,
+        vrot: (Math.random() < 0.5 ? -1 : 1) * (2.5 + Math.random() * 3),
+        sc: 0.68 + Math.random() * 0.25,
+        a: 0,
+        life: 0.48 + Math.random() * 0.18
+      });
+    }
+
+    /* 3. Tàn linh hỏa Hoàng Kim & Chu Sa bung tỏa quanh ấn [敕成] */
+    const nSpk = low ? 11 : 20;
+    for (let i = 0; i < nSpk; i++) {
+      const ang = (i / nSpk) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+      const spd = 42 + Math.random() * 96;
+      sparks.push({
+        x: sx + (Math.random() - 0.5) * 14,
+        y: sy + (Math.random() - 0.5) * 8,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 14,
+        size: 10 + Math.random() * 11,
+        a: 0,
+        life: 0.46 + Math.random() * 0.34,
+        spr: i % 3 === 0 ? SPR_CRIMSON : SPR_GOLD
+      });
+    }
+
+    /* 4. Kim Quang Phi Tệ — Đồng tiền cổ lỗ vuông 3D bay vòng cung Bezier lên nổ sáng ô #coins */
+    const coinTargetEl = document.getElementById('coins');
+    const cb = coinTargetEl ? localBox(coinTargetEl) : { left: 22, top: 88, width: 64, height: 26 };
+    const tx = cb.left + Math.min(20, cb.width * 0.38);
+    const ty = cb.top + cb.height * 0.5;
+
+    const totalRew = reward || 18;
+    const nCoins = low ? 5 : 9;
+    for (let i = 0; i < nCoins; i++) {
+      const x0 = rb.left + rb.width * (0.42 + Math.random() * 0.46);
+      const y0 = rb.top + rb.height * 0.5;
+      const sideSwing = 38 + (i % 3) * 24 + Math.random() * 24;
+      coins.push({
+        x0,
+        y0,
+        cx: Math.max(x0, tx) + sideSwing,
+        cy: Math.min(y0, ty) - (14 + Math.random() * 30),
+        tx,
+        ty,
+        delay: 0.04 + i * 0.055,
+        a: 0,
+        dur: 0.58 + (i % 3) * 0.06,
+        spinPh: Math.random() * Math.PI * 2,
+        isLast: i === nCoins - 1,
+        reward: totalRew,
+        trail: []
+      });
+    }
+    wake();
+  }
+
+  function pulseHudCoins(isLast, reward, tx, ty) {
+    const cEl = document.getElementById('coins');
+    if (cEl) {
+      cEl.classList.remove('pop');
+      void cEl.offsetWidth;
+      cEl.classList.add('pop');
+    }
+    rings.push({ x: tx, y: ty, r0: 4, r1: 24, a: 0, life: 0.28, col: [255, 224, 118], w: 1.8 });
+    for (let k = 0; k < 4; k++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 24 + Math.random() * 42;
+      sparks.push({
+        x: tx,
+        y: ty,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        size: 8 + Math.random() * 6.5,
+        a: 0,
+        life: 0.25 + Math.random() * 0.15,
+        spr: SPR_GOLD
+      });
+    }
+    if (isLast && reward > 0) {
+      const crEl = document.getElementById('curRow');
+      const crB = crEl ? localBox(crEl) : null;
+      floats.push({
+        x: crB && crB.width > 0 ? (crB.right + 10) : (tx + 96),
+        y: ty + 4,
+        txt: '+' + reward + ' Đồng',
+        a: 0,
+        life: 1.25
+      });
+    }
+  }
+
+  function step(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+    lastT = now;
+    if (!ensureCv()) { rafId = 0; return; }
+    const cw = cvEl.offsetWidth || 520, ch = cvEl.offsetHeight || 520;
+    g.clearRect(0, 0, cw, ch);
+
+    /* 1. Bát Quái Kim Quang Trận xoay lúc đóng ấn [敕成] */
+    for (let i = starbursts.length - 1; i >= 0; i--) {
+      const sb = starbursts[i];
+      sb.a += dt;
+      if (sb.a >= sb.life) { starbursts.splice(i, 1); continue; }
+      const u = sb.a / sb.life;
+      const rad = sb.r0 + (sb.r1 - sb.r0) * (1 - Math.pow(1 - u, 3));
+      const al = (1 - u) * 0.88;
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      g.translate(sb.x, sb.y);
+      g.rotate(sb.rot + u * 0.9);
+      g.strokeStyle = `rgba(255, 232, 148, ${al.toFixed(3)})`;
+      g.lineWidth = 1.6 * (1 - u * 0.5);
+      g.beginPath();
+      for (let k = 0; k < 8; k++) {
+        const ang = (k / 8) * Math.PI * 2;
+        const px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+        if (k === 0) g.moveTo(px, py); else g.lineTo(px, py);
+      }
+      g.closePath();
+      g.stroke();
+      for (let k = 0; k < 8; k++) {
+        const ang = (k / 8) * Math.PI * 2;
+        g.beginPath();
+        g.moveTo(Math.cos(ang) * (rad * 0.44), Math.sin(ang) * (rad * 0.44));
+        g.lineTo(Math.cos(ang) * (rad * 1.18), Math.sin(ang) * (rad * 1.18));
+        g.stroke();
+      }
+      g.restore();
+    }
+
+    /* 2. Sóng xung kích đôi Hoàng Kim & Chu Sa */
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const rg = rings[i];
+      rg.a += dt;
+      if (rg.a < 0) continue;
+      if (rg.a >= rg.life) { rings.splice(i, 1); continue; }
+      const u = rg.a / rg.life;
+      const ease = 1 - Math.pow(1 - u, 3);
+      const rad = rg.r0 + (rg.r1 - rg.r0) * ease;
+      const al = (1 - u) * 0.92;
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      g.strokeStyle = `rgba(${rg.col[0]},${rg.col[1]},${rg.col[2]},${al.toFixed(3)})`;
+      g.lineWidth = rg.w * (1 - u * 0.65);
+      g.beginPath();
+      g.arc(rg.x, rg.y, rad, 0, Math.PI * 2);
+      g.stroke();
+      g.restore();
+    }
+
+    /* 3. Lá Hoàng Phù bay lượn & hóa hỏa */
+    for (let i = talismans.length - 1; i >= 0; i--) {
+      const tl = talismans[i];
+      tl.a += dt;
+      if (tl.a >= tl.life) { talismans.splice(i, 1); continue; }
+      const u = tl.a / tl.life;
+      tl.x += tl.vx * dt;
+      tl.y += tl.vy * dt;
+      tl.vy -= 18 * dt;
+      tl.rot += tl.vrot * dt;
+      const al = u < 0.2 ? u / 0.2 : Math.pow(1 - (u - 0.2) / 0.8, 1.25);
+      const sc = tl.sc * (1 - u * 0.28);
+      g.save();
+      g.globalAlpha = Math.max(0, Math.min(1, al));
+      g.translate(tl.x, tl.y);
+      g.rotate(tl.rot);
+      g.scale(sc, sc);
+      g.drawImage(SPR_TALISMAN, -12, -18, 24, 36);
+      g.restore();
+    }
+
+    /* 4. Tàn linh hỏa Hoàng Kim & Chu Sa */
+    if (sparks.length) {
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.a += dt;
+        if (sp.a >= sp.life) { sparks.splice(i, 1); continue; }
+        const u = sp.a / sp.life;
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.vx *= 0.94;
+        sp.vy = sp.vy * 0.94 + 30 * dt;
+        const al = Math.sin(Math.min(1, u * 3.2) * Math.PI * 0.5) * (1 - u);
+        const sz = sp.size * (1 - u * 0.35);
+        g.globalAlpha = Math.max(0, Math.min(1, al));
+        g.drawImage(sp.spr, sp.x - sz * 0.5, sp.y - sz * 0.5, sz, sz);
+      }
+      g.globalAlpha = 1;
+      g.restore();
+    }
+
+    /* 5. Kim Quang Phi Tệ bay vòng cung Bezier vào túi #coins */
+    for (let i = coins.length - 1; i >= 0; i--) {
+      const c = coins[i];
+      if (c.delay > 0) { c.delay -= dt; continue; }
+      c.a += dt;
+      const u = Math.min(1, c.a / c.dur);
+      const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      const inv = 1 - e;
+      const x = inv * inv * c.x0 + 2 * inv * e * c.cx + e * e * c.tx;
+      const y = inv * inv * c.y0 + 2 * inv * e * c.cy + e * e * c.ty;
+      c.trail.push([x, y]);
+      if (c.trail.length > 7) c.trail.shift();
+
+      if (c.trail.length > 1) {
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+        for (let k = 1; k < c.trail.length; k++) {
+          const tu = k / c.trail.length;
+          g.strokeStyle = `rgba(255, 214, 96, ${(tu * 0.62).toFixed(3)})`;
+          g.lineWidth = 1.2 + tu * 2.5;
+          g.lineCap = 'round';
+          g.beginPath();
+          g.moveTo(c.trail[k - 1][0], c.trail[k - 1][1]);
+          g.lineTo(c.trail[k][0], c.trail[k][1]);
+          g.stroke();
+        }
+        g.restore();
+      }
+
+      const spinW = 0.48 + 0.52 * Math.abs(Math.cos(c.a * 14 + c.spinPh));
+      const sz = 21 * (0.86 + 0.24 * Math.sin(u * Math.PI));
+      g.save();
+      g.translate(x, y);
+      g.scale(spinW, 1);
+      g.drawImage(SPR_COIN, -sz * 0.5, -sz * 0.5, sz, sz);
+      g.restore();
+
+      if (u >= 1) {
+        pulseHudCoins(c.isLast, c.reward, c.tx, c.ty);
+        coins.splice(i, 1);
+      }
+    }
+
+    /* 6. Chữ nổi +XX Đồng cạnh thanh tiền tệ */
+    for (let i = floats.length - 1; i >= 0; i--) {
+      const fl = floats[i];
+      fl.a += dt;
+      if (fl.a >= fl.life) { floats.splice(i, 1); continue; }
+      const u = fl.a / fl.life;
+      const fy = fl.y - 12 * (1 - Math.pow(1 - u, 2));
+      const al = u < 0.16 ? u / 0.16 : 1 - (u - 0.16) / 0.84;
+      g.save();
+      g.globalAlpha = Math.max(0, Math.min(1, al));
+      g.font = '800 13px "Noto Serif", Georgia, serif';
+      g.lineWidth = 3.2;
+      g.strokeStyle = 'rgba(18, 6, 4, 0.95)';
+      g.strokeText(fl.txt, fl.x, fy);
+      g.fillStyle = '#ffe88e';
+      g.fillText(fl.txt, fl.x, fy);
+      g.restore();
+    }
+
+    if (sparks.length || rings.length || starbursts.length || talismans.length || coins.length || floats.length) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      rafId = 0;
+    }
+  }
+
+  return { unfurlRow, tickRow, completeRow, wake };
+})();
+window.__questVfx = __questVfx;
+
+function newQuest(){
+ const st=G.stage||1,used=new Set(G.qs.map(q=>q.k));
+ const pool=QDEF.filter(d=>!used.has(d.k));
+ const d=pick(pool.length?pool:QDEF);
+ const q={uid:'q_'+(++_qUidSeq),k:d.k,n:d.n(st),p:0,r:d.r(st),max:!!d.max,done:false,_vfxDone:false};
+ q.txt=d.t(q);
+ if(d.k==='lvl')q.p=G.level;
+ return q;
+}
+function initQuests(){G.qs=[];for(let i=0;i<3;i++)G.qs.push(newQuest());renderQuests()}
+function qHook(k,v){
+ if(!G||!G.qs||G.am||G.training)return;
+ let ch=false;
+ for(const q of G.qs){
+  if(q.done||q.k!==k)continue;
+  const np=q.max?Math.max(q.p,v):q.p+v;
+  if(np!==q.p){
+   q.p=Math.min(q.n,np);
+   ch=true;
+   if(q.p>=q.n)completeQuest(q);
+  }
+ }
+ if(ch)renderQuests();
+}
+function completeQuest(q){
+ if(!q||q.done)return;
+ q.done=true;
+ q.p=q.n;
+ G.coins+=q.r;
+ sfx('taiji_open',0.45,0.04);
+ renderQuests();
+ setTimeout(()=>{
+  if(!G||!G.qs)return;
+  const i=G.qs.indexOf(q);
+  if(i>=0){G.qs[i]=newQuest();renderQuests()}
+ },2750);
+}
+
+function _parseEvPct(cntStr){
+ if(!cntStr)return 100;
+ const m=String(cntStr).match(/(\d+)\s*\/\s*(\d+)/);
+ if(m&&+m[2]>0)return Math.max(0,Math.min(100,(+m[1]/+m[2])*100));
+ const mp=String(cntStr).match(/(\d+)\s*%/);
+ if(mp)return Math.max(0,Math.min(100,+mp[1]));
+ return 100;
+}
+
+function _ensureQHeadParts(){
+ const qh=$('#qHead');
+ if(qh){
+  let s=qh.querySelector('.qh-seal');
+  if(!s){
+   s=document.createElement('span');
+   s.className='qh-seal m1-seal';
+   s.setAttribute('aria-hidden','true');
+   s.innerHTML=M1_BAGUA_SVG;
+   qh.insertBefore(s,qh.firstChild);
+  }else if(!s.classList.contains('m1-seal')||!s.querySelector('svg')){
+   s.className='qh-seal m1-seal';
+   s.innerHTML=M1_BAGUA_SVG;
+  }
+  if(!qh.querySelector('#qHeadCnt')){
+   const c=document.createElement('em');
+   c.className='qh-cnt';
+   c.id='qHeadCnt';
+   c.textContent='0/3';
+   const chev=qh.querySelector('i');
+   qh.insertBefore(c,chev||null);
+  }
+ }
+ const qf=$('#qFoot');
+ if(qf&&!qf.querySelector('.tal-hang')){
+  qf.innerHTML=
+   '<i class="q-foot-line"></i>'+
+   '<span class="tal-hang tl">'+M1_TALISMAN_SVG+'</span>'+
+   '<span class="tal-hang tr">'+M1_TALISMAN_SVG+'</span>';
+ }
+}
+
+function renderQuests(){
+ const wrap=$('#quests'),el_=$('#qList');
+ if(!wrap||!el_||!G)return;
+ if(G.training){wrap.hidden=true;return}
+ wrap.hidden=false;
+ _ensureQHeadParts();
+
+ const items=[];
+ if(G.route&&G.keo&&G.sw===5&&G.wave>=10){
+  const kn=Math.min(2,G.keoN||0);
+  items.push({uid:'ev_keo',isEv:true,ic:'ev',txt:'Kèo: phá cột băng',cnt:kn+'/2',pct:(kn/2)*100,p:kn,rew:0,done:kn>=2,fail:false});
+ }
+ if(G.am){
+  const A=G.am;
+  const sub=A.phase==='exit'?'Bước vào cổng Luân Hồi':A.chest?'Mở rương báu vật':A.guardOut?'Hạ '+amGuardName(A.floor):'Diệt sạch âm binh';
+  items.push({uid:'ev_am_'+A.floor,isEv:true,ic:A.phase==='exit'?'portal':A.chest?'chest':'ev',txt:'Tầng '+A.floor+': '+sub,cnt:A.prog||'',pct:_parseEvPct(A.prog),p:0,rew:0,done:false,fail:false});
+ }
+ if(G.waveChest){
+  items.push({uid:'ev_wchest_'+G.sw,isEv:true,ic:'chest',txt:'Ải '+G.sw+'/5: mở Bảo Rương Trấn Tà',cnt:'Báu vật',pct:100,p:1,rew:0,done:false,fail:false});
+ }
+ if(G.wavePortals&&G.wavePortals.length){
+  items.push({uid:'ev_wportal_'+G.sw,isEv:true,ic:'portal',txt:G.wavePortals.length>1?'Chọn 1 trong 2 Cổng Nhánh':'Bước vào Cổng U Minh qua ải kế',cnt:'Khai mở',pct:100,p:1,rew:0,done:false,fail:false});
+ }
+ if(G.arena){
+  const A=G.arena;
+  items.push({uid:'ev_arena',isEv:true,ic:A.chest?'chest':'ev',txt:MAPS[A.kind].name+': '+(A.chest?'mở rương báu':A.bossOut?'hạ '+ET[A.bossT].name:'diệt âm binh'),cnt:A.prog||'',pct:_parseEvPct(A.prog),p:0,rew:0,done:false,fail:false});
+ }
+ if(G.ev&&G.ev.on){
+  const e=G.ev;
+  const _ep=String(e.prog||'').includes('NaN')?'':(e.prog||'');
+  items.push({uid:'ev_npc',isEv:true,ic:'ev',txt:e.txt,cnt:_ep,pct:_parseEvPct(_ep),p:0,rew:0,done:false,fail:!!e.fail});
+ }
+
+ /* Ẩn 3 nhiệm vụ thường trong Bí Cảnh Raid (G.am), chỉ hiện Cáo Thị Tầng Bí Cảnh */
+ if(!G.am&&Array.isArray(G.qs)){
+  for(const q of G.qs){
+   const pct=q.n>0?Math.max(0,Math.min(100,(q.p/q.n)*100)):0;
+   items.push({
+    uid:q.uid||(q.uid='q_'+(++_qUidSeq)),
+    isEv:false,
+    ic:q.k,
+    txt:q.txt,
+    cnt:q.done?'Hoàn tất':Math.floor(q.p)+'/'+q.n,
+    pct:q.done?100:pct,
+    p:q.p,
+    rew:q.r||0,
+    done:!!q.done,
+    fail:false,
+    ref:q
+   });
+  }
+ }
+
+ if(!items.length){wrap.hidden=true;return}
+
+ const existing=new Map();
+ for(const ch of Array.from(el_.children)){
+  const id=ch.getAttribute('data-qid');
+  if(id)existing.set(id,ch);
+ }
+ const keepIds=new Set(items.map(it=>it.uid));
+ for(const [id,node] of existing){
+  if(!keepIds.has(id))node.remove();
+ }
+
+ let cursor=el_.firstElementChild;
+ for(const it of items){
+  let row=existing.get(it.uid);
+  const isNew=!row;
+  const iconSvg=Q_ICONS[it.ic]||Q_ICONS.kill;
+  if(isNew){
+   row=document.createElement('div');
+   row.setAttribute('data-qid',it.uid);
+   row.className='qi qi-enter'+(it.isEv?' ev':'')+(it.done?' done':'')+(it.fail?' fail':'')+(it.pct>0.5?' has-prog':'');
+   row._lastP=it.p;
+   row._icKey=it.ic;
+   const rewHtml=it.rew>0?`<b class="qi-rew">+${it.rew}</b>`:'';
+   row.innerHTML=
+    `<div class="q-ic" aria-hidden="true">${iconSvg}</div>`+
+    `<div class="q-body">`+
+     `<div class="q-top">`+
+      `<span class="qi-txt"></span>`+
+      `<span class="q-meta"><em class="qi-cnt"></em>${rewHtml}</span>`+
+      `<span class="qi-done-lbl" hidden>Hoàn tất</span>`+
+     `</div>`+
+     `<div class="qi-track"><i class="qi-fill" style="width:${it.pct.toFixed(1)}%"><s class="qi-tip"></s></i></div>`+
+    `</div>`;
+   row.querySelector('.qi-txt').textContent=it.txt;
+   row.querySelector('.qi-cnt').textContent=it.cnt;
+   const dl=row.querySelector('.qi-done-lbl');
+   if(dl)dl.hidden=!it.done;
+   setTimeout(()=>row.classList.remove('qi-enter'),480);
+  }
+
+  if(row!==cursor){
+   el_.insertBefore(row,cursor);
+  }else{
+   cursor=cursor.nextElementSibling;
+  }
+
+  if(!isNew){
+   row.classList.toggle('ev',!!it.isEv);
+   row.classList.toggle('done',!!it.done);
+   row.classList.toggle('fail',!!it.fail);
+   row.classList.toggle('has-prog',it.pct>0.5);
+   if(row._icKey!==it.ic){
+    row._icKey=it.ic;
+    const icEl=row.querySelector('.q-ic');
+    if(icEl)icEl.innerHTML=iconSvg;
+   }
+   const txtEl=row.querySelector('.qi-txt');
+   if(txtEl&&txtEl.textContent!==it.txt)txtEl.textContent=it.txt;
+   const cntEl=row.querySelector('.qi-cnt');
+   if(cntEl&&cntEl.textContent!==it.cnt)cntEl.textContent=it.cnt;
+   const dl=row.querySelector('.qi-done-lbl');
+   if(dl)dl.hidden=!it.done;
+   const fillEl=row.querySelector('.qi-fill');
+   if(fillEl){
+    const wStr=it.pct.toFixed(1)+'%';
+    if(fillEl.style.width!==wStr)fillEl.style.width=wStr;
+   }
+   if(!it.done&&row._lastP!=null&&it.p>row._lastP){
+    row.classList.remove('qi-tick');
+    void row.offsetWidth;
+    row.classList.add('qi-tick');
+    __questVfx.tickRow(row,it.pct,it.uid);
+   }
+   row._lastP=it.p;
+  }else{
+   requestAnimationFrame(()=>__questVfx.unfurlRow(row));
+  }
+
+  if(it.done){
+   if(!row.querySelector('.qi-stamp')){
+    const st=document.createElement('span');
+    st.className='qi-stamp';
+    st.textContent='敕成';
+    row.appendChild(st);
+   }
+   if(it.ref&&!it.ref._vfxDone){
+    it.ref._vfxDone=true;
+    requestAnimationFrame(()=>__questVfx.completeRow(row,it.rew));
+   }
+  }
+ }
+
+ const hb=$('#qHead b'),hc=$('#qHeadCnt');
+ if(G.am){
+  if(hb&&hb.textContent!=='Cáo Thị Bí Cảnh')hb.textContent='Cáo Thị Bí Cảnh';
+  if(hc){const ct='Tầng '+G.am.floor;if(hc.textContent!==ct)hc.textContent=ct;}
+ }else{
+  if(hb&&hb.textContent!=='Lệnh Trừ Tà')hb.textContent='Lệnh Trừ Tà';
+  if(hc&&Array.isArray(G.qs)){
+   const doneN=G.qs.filter(q=>q.done).length;
+   const ct=doneN+'/'+G.qs.length;
+   if(hc.textContent!==ct)hc.textContent=ct;
+  }
+ }
+ __questVfx.wake();
+}
+
+window.__demoQuestVfx = function(){
+ if(!G||!Array.isArray(G.qs)||!G.qs.length||G.am||G.training)return;
+ const q=G.qs.find(x=>!x.done);
+ if(!q)return;
+ const step=Math.max(1,Math.ceil((q.n-q.p)*0.55));
+ if(q.p+step<q.n){
+  q.p+=step;
+  renderQuests();
+  setTimeout(()=>{if(G&&!q.done)completeQuest(q)},240);
+ }else{
+  completeQuest(q);
+ }
+};
+
+$('#qHead').addEventListener('click',()=>{
+ $('#quests').classList.toggle('min');
+ __questVfx.wake();
+ try{localStorage.setItem('tdst_qmin',$('#quests').classList.contains('min')?'1':'0')}catch(e){}
+});
+try{
+ const v=localStorage.getItem('tdst_qmin');
+ if(v==='1'||(v===null&&innerHeight<=420))$('#quests').classList.add('min');
+}catch(e){}
+/* === PASS 35 QUEST VFX END === */
 function mkPrice(it){return Math.round(PRICE[it.tier]*(1+0.15*((it.st||1)-1)))}
 function rollMarket(){const st=G.stage,cap=Math.min(3,1+Math.floor(st/2));G.mk=[];for(let i=0;i<4;i++){const it=makeItem(st,Math.min(cap,rollTier(st,false)+(i===3?1:0)));G.mk.push({it,sold:false})}G.mkRe=(G.mkRe||0)}
 function openMarket(fresh){if(fresh){rollMarket();G.mkRe=0}G.state='market';$('#hud').hidden=true;$('#market').hidden=false;$('#mkCoin').textContent=G.coins;
