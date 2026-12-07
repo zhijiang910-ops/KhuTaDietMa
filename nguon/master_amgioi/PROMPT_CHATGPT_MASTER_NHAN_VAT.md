@@ -1,63 +1,35 @@
-# Prompt gửi ChatGPT: MASTER nhân vật chính (nam + nữ) cho Khử Tà Diệt Ma
+# PROMPT CHATGPT: MASTER NHÂN VẬT CHÍNH (Main A, 108 px) — SHEET ĐỘNG TÁC
 
-**Cách dùng:** mở cuộc trò chuyện ChatGPT mới, ĐÍNH KÈM ảnh mẫu `hero_nam_ns.png` (hoặc `hero_nu_ns.png`) trong `nguon/master_nhan_vat/` để nó thấy phong cách và cỡ. Dán nguyên văn phần dưới. Làm MỖI LẦN MỘT GIỚI, duyệt rồi mới làm giới kia. Bước đầu chỉ cần MỘT ảnh đứng, chưa cần animation.
+Gửi kèm ảnh `nguon/master_nhan_vat/main_a_108px/master_main_a_nam_idle.png` (khung Idle đã duyệt) và `MASTER_KICH_THUOC_TAY_CHAN.md`. Mục tiêu: vẽ TIẾP các khung động tác CÙNG nhân vật, KHÔNG đổi thiết kế.
 
----
+## PROMPT (dán nguyên)
 
-## PROMPT (dán từ đây)
+You are drawing animation frames for the SAME character shown in the attached idle image. Dark-xianxia chibi pixel art. DO NOT redesign: keep exact hair bun, indigo robe with ivory trim, sash, boots, face, proportions, palette.
 
-Bạn là họa sĩ pixel art cho game hành động chibi "Khử Tà Diệt Ma" (đề tài âm phủ, khử tà, võ hiệp cổ trang). Tôi cần **nhân vật chính (NAM)** mới, đứng làm "master" để sau này làm trang phục và animation. Ảnh đính kèm là master cũ: chỉ lấy **phong cách và tỉ lệ**, không chép lại nhân vật đó.
+HARD TECHNICAL RULES (game-engine requirements, violating any = reject):
+1. Every frame is its own transparent PNG, canvas exactly 128x128, RGBA, alpha only 0 or 255 (no anti-aliasing, no soft edges, no glow, no shadow, no ground).
+2. TRUE 1:1 pixel grid. One drawn pixel = one image pixel. NO 2x2 blocks, no upscaled art, no blur, no dithering noise.
+3. Character height 108 px (head top y=10, soles y=117/118). Feet baseline is the SAME y in every frame. Anchor point (66,118) between the feet must not drift; body may lean but the anchor stays.
+4. Facing 3/4 right, same camera as the idle. Both hands EMPTY (weapons are separate layers). No effects, no motion lines, no text, no watermark, no background.
+5. Max 64 colors total across ALL frames, reuse the idle palette exactly (same hex values for robe, trim, skin, hair, boots, outline). Thin dark outline 1 px like the idle.
+6. Same silhouette width budget: body about 38 px wide at rest; poses may extend arms/legs but keep the head the same size (30 px) and never rescale the character between frames.
+7. Do not squash or stretch the body between frames. Movement = pose change only.
 
-### 1. Phong cách bắt buộc
-- Pixel art thật, **nhìn nghiêng sang phải**, nền trong suốt.
-- **Chibi**: đầu to, thân ngắn, tay chân gọn, dễ đọc ở cỡ nhỏ.
-- **Viền ngoài đen mảnh 1 px**, bên trong không viền dày.
-- Màu **dịu, hơi xỉn, tối**, mỗi chất liệu **4–5 tông** từ tối đến sáng. Không chói, không neon, không gradient mượt, không khử răng cưa, không bóng đổ, không quầng sáng.
-- Tổng số màu khoảng **50–80**.
-- Cổ trang võ hiệp: áo dài tay rộng, đai lưng, tóc buộc. **Không** đồ hiện đại, không võ sĩ karate.
-- Bộ đồ **cơ bản, trung tính** (vải xanh xám hoặc nâu), vì sau này sẽ có áo riêng cho từng cấp và từng phái.
-- **KHÔNG cầm vũ khí, KHÔNG bàn tay nắm đồ** (tôi gắn vũ khí bằng code). Hai tay buông tự nhiên, bàn tay mở hờ.
-- Không chữ, không khung, không nền.
+FRAMES TO DRAW (name -> description):
+- idle_01..06: gentle breathing, chest +-1 px, hair/sash sway 1-2 px. Frame 01 = the attached image exactly.
+- run_01..08: side-3/4 run cycle, contact/down/pass/up x2 sides, torso leaning 2 px forward, arms swinging opposite to legs, sash trailing back. Feet never go below the baseline.
+- atkA_01..07: straight right punch/thrust with empty hand: wind-up (0-1), strike frame 4 = arm fully extended at shoulder height (HIT frame), recover (5-7).
+- atkB_01..07: backhand sweep, other arm, hit frame 4 with torso rotated.
+- atkC_01..08: heavy overhead-to-low downward slash with empty hands clasped, hit frame 4-5, step forward 6 px at most, recover.
+- hit_01..03: flinch backward, head tilts back 3 px, knees bend 2 px.
+- death_01..08: stagger, drop to knees, fall backward, final frame lying flat (keep within 128x128, lying body stays above y=118).
+- dash_01..04: forward lunge pose, body low and angled, trailing leg extended.
 
-### 2. Kích thước và vị trí (quan trọng, game ghép bằng code)
-- Canvas **128×128 px**, PNG RGBA nền trong suốt.
-- Nhân vật cao **104 px** (từ đỉnh đầu tới đế giày), **đỉnh đầu ở y=14, đế giày ở y=118**.
-- **Cổ ở y≈48, hông ở y≈94.** Trục thân thẳng đứng ở **x≈66**.
-- Hai chân đứng khép, đế giày chạm cùng một đường y=118.
-- Tư thế đứng yên (idle), nhìn sang phải, trọng tâm thẳng.
-- Vì game tách rời **đầu / thân / chân sau / chân trước** rồi chỉ dịch từng phần vài pixel, hãy vẽ sao cho **bốn phần này không đè lên nhau lẫn lộn**: tóc và dải buộc nằm trong vùng đầu, vạt áo không buông qua phần chân quá dài, chân sau và chân trước thấy rõ riêng.
+SHEET LAYOUT (also provide): one sheet, cell 128x128, one row per animation in the order above, left-to-right frames, transparent background, plus the individual PNGs. Add a second preview sheet at 4x nearest-neighbour with a 1-px grid and a baseline line at y=118 for QA (preview only, not for the game).
 
-### 3. Cách làm để pixel THẬT (chỗ hay hỏng nhất)
-Mô hình hay cho "pixel giả" (lưới không đều hoặc ảnh nhỏ phóng đôi). Không được. Làm như sau:
-1. Tạo ảnh nguồn lớn (~1024 px), pixel rõ khối, mảng màu phẳng, viền đen gọn.
-2. Dùng Python chuyển về pixel thật bằng đoạn mã sau (chỉnh `SRC`, `OUT`):
-```python
-from PIL import Image
-import numpy as np
-SRC='nguon.png'; OUT='master_nam_128.png'
-im=Image.open(SRC).convert('RGBA')
-a=np.array(im); bg=a[0,0,:3].astype(int)
-if a[0,0,3]>0:
-    d=np.abs(a[...,:3].astype(int)-bg).sum(2); a[...,3]=np.where(d<40,0,255)
-im=Image.fromarray(a.astype(np.uint8)); im=im.crop(im.getbbox())
-H=104; W=round(im.width*H/im.height)
-im=im.resize((W,H),Image.BOX)
-al=np.array(im)[...,3]>128
-rgb=Image.fromarray(np.array(im)[...,:3]).quantize(colors=64,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE).convert('RGB')
-out=np.dstack([np.array(rgb),(al*255).astype(np.uint8)])
-img=Image.fromarray(out,'RGBA')
-canvas=Image.new('RGBA',(128,128),(0,0,0,0))
-canvas.paste(img,(66-W//2,14),img)   # đỉnh đầu y=14, đế giày y=118
-canvas.save(OUT)
-print(canvas.size, canvas.getbbox(), len(set(map(tuple,np.array(canvas).reshape(-1,4)))))
-```
-3. Gửi lại tôi: ảnh 128×128 và dòng in ra (bbox phải có đáy = 118, cao 104).
+SELF-CHECK BEFORE ANSWERING: overlay all frames of one animation; head size identical, baseline identical, palette identical, no frame wider than 64 px, no blurry or semi-transparent pixel. If any check fails, redraw.
 
-### 4. Tự kiểm trước khi gửi
-- [ ] Nghiêng sang phải, cao đúng 104 px, đế giày ở y=118.
-- [ ] Viền đen 1 px, 50–80 màu, không gradient.
-- [ ] Không vũ khí, không nắm tay.
-- [ ] Đầu, thân, chân sau, chân trước tách rõ.
-- [ ] Phong cách giống ảnh mẫu (chibi, màu dịu), nhưng là nhân vật mới.
-
-Khi tôi duyệt NAM thì làm NỮ cùng phong cách, cùng kích thước và cùng toạ độ (đỉnh đầu y=14, đế y=118, cổ y≈48, hông y≈94, trục x≈66), tóc dài hơn, vẫn cổ trang.
+## Ghi chú cho Claude khi nhận ảnh về
+- KHÔNG vào game ngay: soi từng khung theo luật 4 (so master, 98–99%), đo bbox, baseline y=117/118, đếm màu, kiểm khối 2×2 (bài học Phán Quan/Mạnh Bà).
+- Game hiện dùng sheet 160×128 và con rối 5 tọa độ 104 px (`PUPPET_SPEC`); khung 128 phải đặt lệch dx=16 khi ghép vào atlas 160×128. Chưa có nữ, chưa có 12 bộ giáp: làm Main A nam trước.
+- Cần chủ game quyết trước khi dùng: thay con rối hay thay sheet cũ; số khung mỗi động tác có thể đổi theo `animation` hiện có (A 8, B 7, C 10 khung).
