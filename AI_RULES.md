@@ -44,3 +44,13 @@ Chỉ tạo file mới khi chưa có nơi lưu tương đương. Không sao ché
 
 ## 6. Bàn giao (khi xong việc hoặc chuyển phiên)
 Cập nhật ngắn trong `TASK_QUEUE.md` (+ `TIEN_TRIEN.md`, `DECISIONS.md` nếu có): Task ID · trạng thái TODO/DOING/BLOCKED/DONE · branch + commit SHA · quyết định mới đã duyệt · file và hàm đã sửa · kết quả kiểm thử · blocker · bước tiếp theo. Không chép lịch sử chat hay báo cáo cũ.
+
+## 7. Ưu tiên hiệu năng (chủ game duyệt 07/12)
+- Trải nghiệm mượt mà, ổn định và phản hồi điều khiển nhanh luôn ưu tiên hơn hiệu ứng đẹp. Mục tiêu 60 FPS ổn định trên thiết bị mục tiêu, có chế độ 30 FPS cho máy yếu.
+- Đo hiệu năng trước/sau mỗi tính năng mới trong phạm vi liên quan; kiểm tra FPS, thời gian khung hình, giật khi tải và bộ nhớ, ưu tiên mobile cấu hình thấp. Nếu thiếu thiết bị thật, ghi rõ giới hạn kiểm thử, không tuyên bố đã đạt trên máy yếu.
+- Nếu phát hiện tụt FPS, giật hoặc tăng bộ nhớ bất thường, chủ động tối ưu hoặc giảm hiệu ứng ngay, không chờ chủ game duyệt. Không nghiệm thu tính năng gây suy giảm đáng kể chưa xử lý.
+- Giảm particle, bóng đổ, ánh sáng, animation trang trí và hiệu ứng UI trước; không làm mất độ rõ đòn đánh, cảnh báo boss, phản hồi điều khiển hoặc thay đổi logic combat, phần thưởng hay chỉ số đã khóa.
+- Dừng hiệu ứng ngoài màn hình/khi đóng giao diện; giải phóng tài nguyên không còn dùng. Tải asset theo nhu cầu, tải trước trạng thái cần thiết để tránh khựng khi tương tác; không tải toàn bộ tài nguyên lúc khởi động.
+- Khi triển khai điều chỉnh chất lượng tự động, dùng ngưỡng ổn định và thời gian chờ để tránh đổi mức liên tục; ưu tiên tái sử dụng cơ chế hiện có.
+- UI Thụ Lộc và tương tác tương tự: ưu tiên ảnh tĩnh tối ưu dung lượng, CSS transform/opacity ngắn, particle giới hạn; không dùng model 3D thật, WebGL riêng hoặc GIF/video chạy liên tục nếu không cần. Nếu lag, giảm ngay về đổi ảnh và chuyển động tối giản.
+- AI được quyền tự giảm hiệu ứng trang trí trong phạm vi nhiệm vụ để bảo đảm hiệu năng, không cần hỏi lại. Báo cáo ngắn kết quả đo, thay đổi và giới hạn kiểm thử theo quy tắc bàn giao.
