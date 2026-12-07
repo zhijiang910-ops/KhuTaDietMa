@@ -92,3 +92,5 @@ Game vốn là bản Tây Du, đang chuyển chủ đề sang **khử tà diệt
 - Màn tạo nhân vật: avatar tự chọn (6 ảnh), ảnh nền chung `assets/ui/nen_tao_nhan_vat.jpg` (đang là ảnh tạm, chủ game sẽ thay).
 - PixelLab bị chủ game cấm từ 25/11 (số dư thật ~1.683/4.600 lượt).
 - **Âm Giới đã nối vào game (25/11):** ô ở sảnh, 2 lượt/ngày, mốc mỗi trùm, mỗi tầng: diệt âm binh → kẻ canh → rương → cổng lên tầng. Đang mở tầng 1–3 (chặng 1). Số liệu tạm, chưa cân bằng.
+
+- (07/12) Prompt 02 trang bị: `EQUIPMENT_DESIGN.md` + khối dữ liệu `07/12 PROMPT 02` (7 phẩm, 13 mốc, 54 vũ khí, set bonus, Trấn Tà, trait; chưa kích hoạt). Test `test30/equip_p02.js`.

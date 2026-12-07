@@ -12864,6 +12864,56 @@ const GLEG=[{id:'critMp',t:'Đòn bạo kích hồi 3 Nội Lực [CD 2s]'},{id:
 const HPP_CAP=[0.5,1,1.5,2,3,4,5];
 function lineCap(k,tier,lv){if(k==='hpPct'){const c=HPP_CAP[Math.max(0,Math.min(6,tier|0))],f=Math.min(1,gLvK('hpPct',lv)/gLvK('hpPct',90));return c*f}return GSUBC[k]*rarOf(tier).m*gLvK(k,lv)}
 const gLvK=(k,lv)=>GSTAT[k][2]?1+0.05*(Math.max(1,lv)-1):1+0.012*(Math.max(1,lv)-1);
+/* ===== 07/12 PROMPT 02 · TRANG BỊ (EQUIPMENT_DESIGN.md). CHỈ DỮ LIỆU + HÀM THUẦN, CHƯA NỐI VÀO DROP/TẠO ĐỒ. Hệ số mang cờ baseline=true là số TẠM chờ Alpha.
+   Tách 4 khái niệm: itemId (món cụ thể), itemLevel (cấp món, mốc 13), setId (bộ, để đếm hiệu ứng), appearanceId (hình/icon/sheet; mốc giữa dùng lại hình của mốc gốc). */
+const EQ_RAR=[
+ {id:1,k:'common',n:'Phàm Phẩm',sub:0,open:1},{id:2,k:'uncommon',n:'Linh Phẩm',sub:1,open:1},{id:3,k:'rare',n:'Huyền Phẩm',sub:2,open:1},{id:4,k:'epic',n:'Địa Phẩm',sub:3,open:1},{id:5,k:'legendary',n:'Thiên Phẩm',sub:4,open:1},
+ {id:6,k:'saint',n:'Thánh Phẩm',sub:5,open:0,m:1.90,baseline:true,hpPctCap:4},{id:7,k:'chaos',n:'Hỗn Độn Phẩm',sub:6,open:0,m:2.20,baseline:true,hpPctCap:5}];
+const eqRarOpen=i=>!!(EQ_RAR[(i|0)-1]&&EQ_RAR[(i|0)-1].open&&(i|0)<=TIER_OPEN);
+/* bể dòng phụ mở rộng cho phẩm 6–7 (5–6 dòng): GSUB + khóa bổ sung HỢP LỆ theo ô; không accuracy/critResist; dùng khi mở phẩm 6–7 (Alpha) */
+const EQ_SUBX={vk:['atk','mspeedPct'],ao:['maxHp','evasion','hpPct','mspeedPct'],hai:['hpRegen','mspeedPct'],nhan:['critRate','cdr','maxHp'],boi:['hpRegen','def','hpPct'],phu:['hpRegen','def','hpPct'],non:['mspeedPct','evasion'],tay:['critRate','cdr']};
+const eqSubPool=(slot,rar)=>{const base=GSUB[slot]||[],ex=rar>=6?(EQ_SUBX[slot]||[]):[],mn=new Set();for(const o of GMAIN[slot]||[])for(const l of o)mn.add(l[0]);return [...new Set(base.concat(ex))].filter(k=>!mn.has(k)&&k!=='accuracy'&&k!=='critResist')};
+/* 7 bộ, 13 mốc. base = mốc có hình riêng; mid = mốc nâng cấp cấp món, dùng lại hình của base liền trước */
+const EQ_SETS=[
+ {setId:'hanhgia',n:'Hành Giả',levels:[1,15],base:[1],mid:[15]},{setId:'huyetsa',n:'Huyết Sa',levels:[30,45],base:[30],mid:[45]},{setId:'hanthiet',n:'Hàn Thiết',levels:[60,75],base:[60],mid:[75]},
+ {setId:'hacvu',n:'Hắc Vũ',levels:[90,105],base:[90],mid:[105]},{setId:'vongxuyen',n:'Vong Xuyên',levels:[120,135],base:[120],mid:[135]},{setId:'bachcot',n:'Bạch Cốt',levels:[150,165],base:[150],mid:[165]},{setId:'diemla',n:'Diêm La',levels:[180],base:[180],mid:[]}];
+const EQ_MILESTONES=EQ_SETS.flatMap(s=>s.levels);/* 13 mốc */
+const eqSetOfLv=lv=>{let r=EQ_SETS[0];for(const s of EQ_SETS)if(lv>=s.levels[0])r=s;return r};
+const eqBaseLv=lv=>{let b=1;for(const m of EQ_SETS.flatMap(s=>s.base))if(m<=lv)b=m;return b};
+const eqAppearanceId=(setId,slot,lv)=>setId+'.'+slot+'@'+eqBaseLv(lv);
+/* hiệu ứng bộ 2/4/6: cấu trúc, hệ số/nội tại CHƯA chốt (null = chưa kích hoạt). Cho phép trộn bộ; mốc nâng giữa tính vào bộ gốc */
+const EQ_SETBONUS={tiers:[2,4,6],mix:true,midCountsAsBase:true,active:false,bonus:Object.fromEntries(EQ_SETS.map(s=>[s.setId,{2:null,4:null,6:null}]))};
+const eqSetCount=items=>{const c={};for(const it of items||[]){if(!it)continue;const m=eqMeta(it);if(m.setId)c[m.setId]=(c[m.setId]||0)+1}return c};
+function eqMeta(it){const lv=it.lv||1,s=eqSetOfLv(lv),gn=GNAME[it.name],setId=it.setId||(gn&&EQ_SETS[gn[0]]?EQ_SETS[gn[0]].setId:null)||s.setId;
+ return {itemId:it.id,itemLevel:lv,setId,appearanceId:it.appearanceId||eqAppearanceId(setId,it.slot,it.baseLv||eqBaseLv(lv)),rarity:(it.tier|0)+1,enh:it.forge||0}}
+/* nâng cấp mốc giữa: KHÔNG tung lại, KHÔNG đổi hình/phẩm/cường hóa/dòng phụ; chỉ trả bản sao với itemLevel mới (chưa nối vào game) */
+function eqUpgradeLevel(it,to){if(!EQ_MILESTONES.includes(to)||to<=(it.lv||1))return null;const m=eqMeta(it),o=Object.assign({},it);o.lv=to;o.setId=m.setId;o.appearanceId=m.appearanceId;o.baseLv=it.baseLv||eqBaseLv(it.lv||1);o.tier=it.tier;o.subStats=it.subStats;o.mainStats=it.mainStats;return o}
+/* 54 vũ khí: 6 phái chính, mỗi phái 7 thường (Lv1/30/60/90/120/150/180) + 2 boss (2 lối chơi). Phái ẩn (cauhon, bachcot) không tính. */
+const EQ_WFAM={maoson:{fam:'kiem',n:'Mao Sơn Phái'},thiencuong:{fam:'quyen',n:'Thiên Cương Môn'},tramyeu:{fam:'dao',n:'Trảm Yêu Ty'},phasat:{fam:'thuong',n:'Phá Sát Doanh'},cuuu:{fam:'phien',n:'Cửu U Tông'},truynguyet:{fam:'cung',n:'Truy Nguyệt Các'}};
+const EQ_WLV=[1,30,60,90,120,150,180],EQ_ALPHA_SECTS=['maoson','thiencuong','tramyeu','truynguyet'];
+const EQ_WSRC={lichluyen:'Lịch Luyện',amgioi:'Âm Giới / Raid',disu:'Dị Sự'};
+const EQ_ANIM={kiem:'anim.kiem',quyen:'anim.quyen',dao:'anim.dao',thuong:'anim.thuong',phien:'anim.phien',cung:'anim.cung'};/* mỗi họ 1 animationProfile, dùng chung mọi phẩm/mốc */
+const EQ_WEAPONS=(()=>{const L=[];for(const sc in EQ_WFAM){const f=EQ_WFAM[sc].fam;
+ EQ_WLV.forEach((lv,i)=>L.push({id:sc+'.w'+lv,sect:sc,family:f,kind:'normal',lv,weaponSprite:sc+'.n'+lv,appearanceId:sc+'.n'+lv,animationProfileId:EQ_ANIM[f],src:'lichluyen',phase:EQ_ALPHA_SECTS.includes(sc)&&i<4?'alpha':(i<4?'lv90':'lv180')}));
+ for(const st of ['A','B'])L.push({id:sc+'.boss'+st,sect:sc,family:f,kind:'boss',lv:null,weaponSprite:sc+'.b'+st,appearanceId:sc+'.b'+st,animationProfileId:EQ_ANIM[f],src:'amgioi',style:st,trait:null,phase:EQ_ALPHA_SECTS.includes(sc)?'alpha':'lv90'})}
+ return L})();
+/* mốc giữa (15/45/75/105/135/165) của vũ khí thường dùng lại sprite mốc gốc liền trước */
+const eqWeaponAt=(sect,lv)=>{const base=EQ_WLV.filter(x=>x<=lv).pop()||1;return EQ_WEAPONS.find(w=>w.sect===sect&&w.kind==='normal'&&w.lv===base)};
+/* kiểm kê hình hiện có (WPN/WCLASS_ART): chỉ những khóa thật có trong game; thiếu = cần làm, KHÔNG tạo lại cái đang dùng được */
+const EQ_ASSET_NOTE='assets/wpn chỉ còn cukiem, cungluc, dhcotdao, kiem03; xem EQUIPMENT_DESIGN.md §5';
+/* Trấn Tà (Prompt 03): vũ khí tối đa 1 dòng Trấn Tà tấn công, Hộ phù tối đa 1 dòng hỗ trợ, ô khác 0; không vào Lực Chiến; không nhân đôi hệ dòng phụ */
+const EQ_TRANTA={vk:{attack:1,support:0},phu:{attack:0,support:1},_other:{attack:0,support:0},inPower:false};
+const eqTrantaMax=(slot,kind)=>((EQ_TRANTA[slot]||EQ_TRANTA._other)[kind])|0;
+/* nội tại vũ khí boss (Prompt 11): chỉ khung dữ liệu */
+const EQ_TRAIT={schema:['id','name','desc','trigger','cooldown','params'],list:[]};
+function eqValidate(){const e=[];if(EQ_MILESTONES.length!==13)e.push('mốc!=13');if(EQ_WEAPONS.length!==54)e.push('vũ khí!=54');
+ if(EQ_WEAPONS.filter(w=>w.kind==='normal').length!==42||EQ_WEAPONS.filter(w=>w.kind==='boss').length!==12)e.push('42+12');
+ const ph={alpha:0,lv90:0};EQ_WEAPONS.forEach(w=>{if(w.phase==='alpha')ph.alpha++});if(ph.alpha!==24)e.push('alpha!=24 '+ph.alpha);
+ const lv90=EQ_WEAPONS.filter(w=>w.phase!=='lv180').length;if(lv90!==36)e.push('lv90!=36 '+lv90);
+ for(const s of GEAR_SLOTS){if(s==='vk')continue;const need=EQ_RAR[6].sub,n=eqSubPool(s,7).length;if(n<need)e.push('bể '+s+' '+n+'<'+need);const n5=eqSubPool(s,6).length;if(n5<EQ_RAR[5].sub)e.push('bể6 '+s)}
+ for(const s of GEAR_SLOTS){const n=eqSubPool(s,5).length;if(n<4)e.push('bể5 '+s+' '+n)}
+ return e}
+
 function gRound(k,v){const d=GSTAT[k][3];return d?Math.max(0.1,Math.round(v*10)/10):Math.max(1,Math.round(v))}
 function gSeed(s){let h=2166136261;for(const ch of String(s))h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 /* tung chỉ số cho món ở ô slot, phẩm tier, cấp lv. o.main = chỉ số kiểu dòng chính (0/1) nếu muốn ép; o.keep = khóa dòng phụ muốn giữ (đồ cũ) */
@@ -16715,7 +16765,7 @@ function statMigAuto(sv,st,persistFn){const out={ran:false,ok:true,why:'',change
  catch(e){for(const k in old){if(old[k]===undefined)delete sv[k];else sv[k]=old[k]}try{STAT_S0.restore(st,'premig')}catch(_){}out.ok=false;out.why='write-fail:'+e.message}
  return out}
 
-window.TDST={diSpawnTry,diLibView,diDeck,diElig,diDeckClear,diLog,diTrack,diDueTick,DIK,diMod,diModOn,QT_STALL,qtJunk,pots,diHpDebt,diStore,diHash,diRandAt,diResume,hqOpen,hqRoll,hqOdds,DISU_MECH,diSpawn,gearLinesMigrate,STAT_MIG_ON:()=>STAT_MIG_ON,diStart,evStart,evRoll,evWave,DISU_CFG,DISU_DEFS,EV_DEFS,WEAPONS,getComputedCharacterStats,makeItem,gearRoll,gearBonus,gearMigrateAll,equip,renderInv,addStatus,chuSaAdd,detonateChuSa,msBolt,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},SHARED_ASSETS,SECT_ASSETS,loadedSects,loadSectAssets,loadSharedAssets,setLowFx,CAPS,VFX,TGT,STI,part,fx,imgOk,lobbyStats,invList,eqMap,persist,heroLv,hit,tutHook,wardSk,hurtPlayer,get S(){return S},useDanNow,bossPhase2,huntList,forgeItem,weaponForge,claimChest,routeChest,addItems,dtInfo,openLbm,eatBite,chestRoll,gods,danBag,secOn,eqWeapon,saveCP,resumeCP,finishRoute,rprog,mats,needFork,openChest,dropChest,endRun,showLobby,openCreate,renderCreate,profGain,staTick,chestTier,addStatus,brkTier,openInv,makeItem,enterArena,exitArena,openShop,useDan,gainBook,brkTrap,BOOKS,openMarket,evOpen,evTick,qHook,hudSkills,hitBrk,drinkPot,gotPot,pots,openBreak,gotGear,get G(){return G},get P(){return P},get S(){return S},keys,newRun,tryTransform,endWave,sel,startWave,kill,openInv,makeItem,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},statMigAuto,lineCap};
+window.TDST={diSpawnTry,diLibView,diDeck,diElig,diDeckClear,diLog,diTrack,diDueTick,DIK,diMod,diModOn,QT_STALL,qtJunk,pots,diHpDebt,diStore,diHash,diRandAt,diResume,hqOpen,hqRoll,hqOdds,DISU_MECH,diSpawn,gearLinesMigrate,STAT_MIG_ON:()=>STAT_MIG_ON,diStart,evStart,evRoll,evWave,DISU_CFG,DISU_DEFS,EV_DEFS,WEAPONS,getComputedCharacterStats,makeItem,gearRoll,gearBonus,gearMigrateAll,equip,renderInv,addStatus,chuSaAdd,detonateChuSa,msBolt,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},SHARED_ASSETS,SECT_ASSETS,loadedSects,loadSectAssets,loadSharedAssets,setLowFx,CAPS,VFX,TGT,STI,part,fx,imgOk,lobbyStats,invList,eqMap,persist,heroLv,hit,tutHook,wardSk,hurtPlayer,get S(){return S},useDanNow,bossPhase2,huntList,forgeItem,weaponForge,claimChest,routeChest,addItems,dtInfo,openLbm,eatBite,chestRoll,gods,danBag,secOn,eqWeapon,saveCP,resumeCP,finishRoute,rprog,mats,needFork,openChest,dropChest,endRun,showLobby,openCreate,renderCreate,profGain,staTick,chestTier,addStatus,brkTier,openInv,makeItem,enterArena,exitArena,openShop,useDan,gainBook,brkTrap,BOOKS,openMarket,evOpen,evTick,qHook,hudSkills,hitBrk,drinkPot,gotPot,pots,openBreak,gotGear,get G(){return G},get P(){return P},get S(){return S},keys,newRun,tryTransform,endWave,sel,startWave,kill,openInv,makeItem,MAPS,mapTraps,amStartRun,amEnterFloor,amSave,prof,get save(){return save},statMigAuto,lineCap,EQ_RAR,EQ_SETS,EQ_MILESTONES,EQ_SETBONUS,EQ_WEAPONS,EQ_TRANTA,EQ_TRAIT,eqRarOpen,eqSubPool,eqMeta,eqUpgradeLevel,eqValidate,eqWeaponAt,eqSetCount,eqTrantaMax};
 }
 </script>
 <script>
