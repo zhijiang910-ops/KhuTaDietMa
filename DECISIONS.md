@@ -25,3 +25,4 @@ Mỗi dòng: ngày · quyết định · nơi có chi tiết. Không hỏi lại
 - 06/12 · Chưa mở rộng 4 Dị Sự còn lại khi Huyết Quan chưa đạt; chưa cân bằng chính thức
 - 07/12 · Nghiệm thu Huyết Quan. Tải lại khi Dị Sự chưa xong: HP về như checkpoint, không hoàn lượt/cược lại; ĐÃ nhận thưởng thì không hoàn HP/tiền đã trả (`diHpDebt`)
 - 07/12 · Triển khai 4 Dị Sự còn lại theo thiết kế mục 3 + baseline tạm; Dị Khí có hiệu lực (chi tiết `RANDOM_HORROR_EVENTS.md` mục 16)
+- (07/12) Dị Sự xuất hiện 2 lớp: điều kiện tự nhiên + hạn mức theo chặng 5 ải vượt thật (24%, cố định theo hạt giống save), tối đa 1/lượt, không giới hạn ngày; thưởng chính = đồ độc quyền, nguyên liệu cường hóa, Phôi Bí Tịch (Dị Khí phụ); Hỉ Khí +12 May mắn chờ P0. Chi tiết `RANDOM_HORROR_EVENTS.md` mục 17.

@@ -38,7 +38,7 @@ const SEED={prof:{name:'Thu',gender:'nam',weapon:'kiem',hair:0,hairC:0,lv:12,exp
  await step(pg,140);await start('quytannuong');await step(pg,3);await pick(1);
  ok(await pg.evaluate(()=>!TDST.G.ev&&TDST.diModOn('oanhi')),'Tân Nương từ chối: Oán Hỉ');
  // ===== Âm Binh
- await fresh();await start('ambinh');await step(pg,3);await pick(0);
+ await fresh();await start('ambinh');await step(pg,3);await pg.screenshot({path:`${OUT}/ab_hop_${W}x${H}.png`});await pick(0);
  await step(pg,200,"()=>{const e=TDST.G.ev;if(e&&e.mode==='yield'){TDST.P.y=e.cy+300}}");await pg.screenshot({path:`${OUT}/ab_nhuong_${W}x${H}.png`});
  await step(pg,800,"()=>{const e=TDST.G.ev;if(e&&e.mode==='yield'){TDST.P.y=e.cy+300}}");
  const ab1=await ev();ok(ab1&&ab1.won&&await pg.evaluate(()=>TDST.diModOn('amphu')),'Âm Binh nhường đường (không bị chạm): thắng + Âm Phù '+JSON.stringify(ab1));
@@ -57,7 +57,7 @@ const SEED={prof:{name:'Thu',gender:'nam',weapon:'kiem',hair:0,hairC:0,lv:12,exp
  const wrong=await pg.evaluate(()=>{const e=TDST.G.ev,p=e.pl.find(q=>q.n===2);TDST.P.x=p.x;TDST.P.y=p.y;return e.pl.map(q=>q.n).join('')});await step(pg,2);
  const wr=await pg.evaluate(()=>({next:TDST.G.ev.next,mobs:TDST.G.enemies.filter(x=>x._di&&!x.dead).length}));
  ok(wr.next===1&&wr.mobs>=3,'Đả Tường chạm sai: về cột 1, sinh quái '+JSON.stringify(wr));
- await step(pg,70);for(let k=1;k<=3;k++){await pg.evaluate(k=>{const e=TDST.G.ev,p=e.pl.find(q=>q.n===k);TDST.P.x=p.x;TDST.P.y=p.y},k);await step(pg,2)}
+ await step(pg,70);for(let k=1;k<=3;k++){await pg.evaluate(()=>{const e=TDST.G.ev;TDST.P.x=e.cx;TDST.P.y=e.cy});await step(pg,2);/* rời cột trước (cột chỉ kích khi bước vào) */await pg.evaluate(k=>{const e=TDST.G.ev,p=e.pl.find(q=>q.n===k);TDST.P.x=p.x;TDST.P.y=p.y},k);await step(pg,2)}
  ok((await ev()).won,'Đả Tường đúng thứ tự 1-2-3: thoát');
  const cl=await pg.evaluate(()=>{const P=TDST.P;return true});
  await step(pg,140);await start('daotuong');await step(pg,3);await pick(0);await step(pg,3);
@@ -83,14 +83,14 @@ const SEED={prof:{name:'Thu',gender:'nam',weapon:'kiem',hair:0,hairC:0,lv:12,exp
  await pick(5);await reload();const q2=await wallet();
  ok(q2.c===cpC+paid.c-paid.cc&&Math.abs(q2.hp-(1-paid.h))<0.01&&q2.soul===q1.soul,'Quỷ Thị tải lại: tiền = checkpoint + thưởng − chi trả, HP hiến không hoàn, Linh Hồn giữ '+JSON.stringify({cpC,paid,q2}));
  // exploit Huyết Quan: Châu Báu bậc 2 rồi tải lại → HP hiến không được hoàn
- await fresh();await start('huyetquan');await step(pg,3);await pg.evaluate(()=>{window.__diR=0.95;TDST.hqOpen(TDST.G.ev,2);window.__diR=null});const hq0=await wallet();
+ await fresh();await start('huyetquan');await step(pg,3);await pg.screenshot({path:`${OUT}/hq_hop_${W}x${H}.png`});await pg.evaluate(()=>{window.__diR=0.95;TDST.hqOpen(TDST.G.ev,2);window.__diR=null});const hq0=await wallet();
  await reload();const hq1=await wallet();
  ok(hq0.hp===0.6&&Math.abs(hq1.hp-0.6)<0.01&&hq1.soul===hq0.soul,'Huyết Quan nhận Châu Báu rồi tải lại: HP vẫn −40% (không hoàn) '+JSON.stringify({hq0,hq1}));
  await reload();ok(Math.abs((await wallet()).hp-0.6)<0.01,'Huyết Quan tải lại lần 2: không trừ thêm');
  // xuất hiện tự nhiên + giới hạn
- const nat=await pg.evaluate(()=>{const G=TDST.G,c={},bad=[];G.level=12;TDST.save.linhhon=5;for(const m of['amdia','mieu','tuyetson']){G.rmap=m;TDST.EV('sel.map=G.rmap');for(let sw=1;sw<=6;sw++){G.sw=sw;for(let i=0;i<300;i++){const s=TDST.save.disu.run;s.w={};s.n=0;s.seen={};G.ev=null;TDST.evRoll();if(G.ev&&G.ev.id==='disu'){const k=G.ev.dk;c[k]=(c[k]||0)+1;const d=TDST.DISU_DEFS[k];if(d.sw&&(sw<d.sw[0]||sw>d.sw[1]))bad.push(k+'@'+sw);if(d.maps&&!d.maps.includes(TDST.EV('curMap()')))bad.push(k+'@'+m)}}}}G.ev=null;return{c,bad,map:TDST.EV('curMap()')}});
+ const nat=await pg.evaluate(()=>{window.__diElig=true;const G=TDST.G,c={},bad=[];G.level=12;TDST.save.linhhon=5;for(const m of['amdia','mieu','tuyetson']){G.rmap=m;TDST.EV('sel.map=G.rmap');for(let sw=1;sw<=6;sw++){G.sw=sw;for(let i=0;i<300;i++){const s=TDST.save.disu.run;s.w={};s.n=0;s.seen={};G.ev=null;TDST.evRoll();if(G.ev&&G.ev.id==='disu'){const k=G.ev.dk;c[k]=(c[k]||0)+1;const d=TDST.DISU_DEFS[k];if(d.sw&&(sw<d.sw[0]||sw>d.sw[1]))bad.push(k+'@'+sw);if(d.maps&&!d.maps.includes(TDST.EV('curMap()')))bad.push(k+'@'+m)}}}}G.ev=null;return{c,bad,map:TDST.EV('curMap()')}});
  ok(Object.keys(nat.c).length===5&&!nat.bad.length,'Cả 5 Dị Sự tự xuất hiện đúng map/ải '+JSON.stringify(nat));
- const lim=await pg.evaluate(()=>{const G=TDST.G,s=TDST.save.disu.run;s.w={};s.n=0;s.seen={};let n=0;for(let sw=2;sw<=5;sw++){G.sw=sw;for(let i=0;i<300;i++){G.ev=null;TDST.evRoll();if(G.ev&&G.ev.id==='disu'){n++;TDST.EV('evWave(1)')}}}return{n,run:s.n}});
- ok(lim.n<=3&&lim.run<=3,'Tối đa 3 Dị Sự/lượt, 1/ải '+JSON.stringify(lim));
+ const lim=await pg.evaluate(()=>{window.__diElig=true;const G=TDST.G,s=TDST.save.disu.run;s.w={};s.n=0;s.seen={};let n=0;for(let sw=2;sw<=5;sw++){G.sw=sw;for(let i=0;i<300;i++){G.ev=null;TDST.evRoll();if(G.ev&&G.ev.id==='disu'){n++;TDST.EV('evWave(1)')}}}return{n,run:s.n}});
+ ok(lim.n===1&&lim.run===1,'Tối đa 1 Dị Sự/lượt '+JSON.stringify(lim));
  }catch(x){R.push('DỪNG: '+x.message.split('\n')[0])}
  console.log(R.join('\n'));const E=errs.map(String).filter(x=>!/404/.test(x));console.log('lỗi trang (trừ 404):',E.length,E.slice(0,6));await b.close()})();

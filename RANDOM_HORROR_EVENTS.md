@@ -539,3 +539,14 @@ Ba con số chủ game hỏi:
   - Quỷ Thị (`trade`, chỉ khi có ≥2 Linh Hồn hoặc đồ chưa mặc): bày 3/5 sạp theo seed, mỗi sạp đổi một lần (khóa phát thưởng theo sạp `id:sN`), không có giờ chơi (hộp thoại tạm dừng trận).
 - **Dị Khí** (`DIK`, `diMod`, `G.diMods`, hiện trong hàng biểu tượng cạnh chân dung): Oán Hỉ +15% sát thương nhận (1 dòng trong `hurtPlayer`), Mê Hồn −20% / Âm Phù +10% tốc chạy (`diSpdMul`), Hỉ Khí hồi 1,5% sinh lực mỗi 5 s, Quỷ Lộc +15% Đồng Tệ (`coinDrop`). Chưa làm: +12 May mắn của Hỉ Khí (đụng chỉ số P0).
 - Test `cong_cu/claude/test30/disu_all.js` 24/24 (2 lần liên tiếp), hộp Quỷ Thị vừa khung ở 550×278, 811×260.
+
+## 17. Xuất hiện 2 lớp, thưởng chính, hook Dị Sự Lục (07/12)
+- **Lớp 1 (điều kiện tự nhiên):** `diPick` như cũ (map, ải, cấp, `cond`).
+- **Lớp 2 (hạn mức theo chặng):** `save.disu.deck={k,p,used,ps,cl,clr}`. Mỗi ải THẬT SỰ vượt (hook đầu `finishWave`, mỗi ải của một lượt đếm 1 lần) cộng `p`; đủ `DISU_CFG.span`=5 ải là sang chặng mới (`k++`, `used=0`). Chặng có Dị Sự hay không cố định bằng `diRandAt(diHash(ps|k))<runP` (0,24), `ps` sinh một lần cho mỗi save. Đã gặp thì `used=1` tới hết chặng. Thoát/vào lại không đổi chặng nên không quay lại được điều kiện; không giới hạn theo ngày. Khi chặng đủ điều kiện, mỗi cơ hội 60% ra Dị Sự (`roll.disu`). `perRun`=1.
+- **Đo (mô phỏng 3000 lượt × 5 ải, map Hoang Thôn, cấp 12):** 1 cơ hội/ải: 23,2%; 2–3 cơ hội/ải: 24,7% lượt có Dị Sự; tối đa 1/lượt.
+- **Thưởng chính** (`DISU_CFG.loot`, TẠM): kết quả tốt (`g:'big'`) 45% đồ độc quyền Huyền+ (`it.excl=mã`, tên `異 …`), 2–3 Huyền Thiết, 50% Băng Tâm Liên, 35% Phôi Bí Tịch; vừa (`mid`) 20%/1–2/15%/15%; kém (`small`) 1 Huyền Thiết, 5% Phôi. Tiền, Linh Hồn, thuốc, Dị Khí giữ là thưởng phụ. Đồ độc quyền hiện chỉ là đồ thường gắn nhãn; chỉ số/hiệu ứng riêng chờ thiết kế.
+- **Hiệu suất farm:** tối đa 1 Dị Sự trên ~4 lượt 5 ải và không quay lại được, nên giá trị Dị Sự luôn là phần phụ của lượt Lịch Luyện (chưa so số với Raid vì chưa cân bằng).
+- **Hỉ Khí +12 May mắn:** CHƯA làm, chờ P0 xong (Hỉ Khí hiện chỉ hồi máu).
+- **Hook Dị Sự Lục (Vạn Tượng Lục, prompt 19):** `save.disu.lib[mã]={found,seen,done,fail,rew:{c,soul,gear,excl,book,thiet,hiem}}`, gọi từ `diStart`/`evGrant`/`evWin`/`evFail`/Quỷ Thị rời chợ; nghe qua `window.DISU_HOOKS` (mảng hàm) hoặc sự kiện `window` 'disu'.
+- **Idempotent:** trừ lại HP/tiền chỉ tính khoản đã trả sau `cp.saved` của chính lượt; sang checkpoint ải mới thì không áp nữa; tải lại 2 lần như nhau.
+- Test: `cong_cu/claude/test30/disu_spawn.js` (7 mục); `disu_all.js` chạy 4 cỡ điện thoại (550×278, 811×260, 852×393, 956×440).
