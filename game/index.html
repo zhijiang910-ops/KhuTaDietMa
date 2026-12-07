@@ -6161,6 +6161,21 @@ html body #menu.vaf .vaRibL>em{flex:none;font-size:max(6.5px,calc(var(--u)*22))!
 html body #menu.vaf .vaRibL>span{flex:1 0 auto!important;overflow:visible!important;text-overflow:clip!important}
 html body #menu.vaf .vaRibL>em{flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
 </style>
+<style id="lbLiveCss">
+/* Living Lobby — chỉ transform/opacity */
+#lbLive{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#lbLive .lbrain{position:absolute;inset:0;overflow:hidden;opacity:.34}
+#lbLive .lbrain u{position:absolute;left:-10%;top:-120%;width:120%;height:240%;background:repeating-linear-gradient(104deg,transparent 0 13px,rgba(190,205,230,.34) 13px 14px,transparent 14px 31px,rgba(190,205,230,.2) 31px 32px,transparent 32px 53px);background-size:100% 100%;animation:lbRainFall .55s linear infinite;will-change:transform}
+@keyframes lbRainFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(-2.2%,50%,0)}}
+#lbLive .lbrip{position:absolute;width:5.2%;aspect-ratio:3.2/1;margin:-0.8% 0 0 -2.6%;border:1px solid rgba(200,220,255,.5);border-radius:50%;opacity:0;animation:lbRip 2.8s ease-out infinite;will-change:transform,opacity}
+@keyframes lbRip{0%{transform:scale(.25);opacity:.55}70%{opacity:.18}100%{transform:scale(1.35);opacity:0}}
+#lbLive .lbflk{position:absolute;width:4.2%;aspect-ratio:1;margin:-2.1% 0 0 -2.1%;border-radius:50%;background:radial-gradient(circle,rgba(255,120,60,.55),rgba(255,70,30,.18) 45%,transparent 70%);mix-blend-mode:screen;animation:lbFlk 2.3s steps(1,end) infinite;will-change:opacity}
+@keyframes lbFlk{0%{opacity:.55}8%{opacity:.85}15%{opacity:.5}27%{opacity:.8}38%{opacity:.6}52%{opacity:.9}66%{opacity:.55}80%{opacity:.78}100%{opacity:.6}}
+#lbLive .lbalt{position:absolute;left:35.4%;top:47%;width:11%;aspect-ratio:2.4/1;margin:-2.3% 0 0 -5.5%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,170,80,.5),transparent 68%);mix-blend-mode:screen;opacity:.0;transition:opacity .25s}
+#lbStage.pray #lbLive .lbalt{opacity:.9}
+#lobby.lbpause #lbLive *,#lobby.lbhid #lbLive *{animation-play-state:paused!important}
+#lbLive[data-rm="true"]{display:none}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -12329,7 +12344,22 @@ $('#lbCont').addEventListener('click',()=>{if(save.cp)resumeCP()});
 $('#backLobby').addEventListener('click',showLobby); $('#vX').addEventListener('click',()=>$('#backLobby').click());
 $('#routeBox').addEventListener('change',e=>{if(e.target.id==='keoChk'){sel.keo=e.target.checked;save.keo=sel.keo;persist()}});
 $('#lowfx3').addEventListener('change',e=>setLowFx(e.target.checked));
-function wispSync(){const w=$('#lbWisps');if(w)w.dataset.reducedMotion=String(!!LOWFX)}wispSync();
+function wispSync(){const w=$('#lbWisps');if(w)w.dataset.reducedMotion=String(!!LOWFX);if(window.__liveSync)window.__liveSync()}wispSync();
+/* ===== 07/12 LIVING LOBBY: mưa nhẹ, gợn nước, đèn lồng lập lòe — chỉ CSS transform/opacity, vài phần tử cố định; tắt khi Giảm hiệu ứng / tab ẩn / popup mở ===== */
+(function(){const st=document.getElementById('lbStage');if(!st||document.getElementById('lbLive'))return;
+ const L=document.createElement('div');L.id='lbLive';L.setAttribute('aria-hidden','true');
+ const rip=[[65.4,69.3,0],[75.8,77.7,1.1],[52.3,74.9,2.0],[88.9,65.6,.6]].map(([x,y,d])=>`<i class="lbrip" style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');
+ const flk=[[31.6,38.1,0],[57.1,34.4,.7],[80.1,33.1,1.4]].map(([x,y,d])=>`<i class="lbflk" style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');
+ L.innerHTML='<div class="lbrain"><u></u></div>'+rip+flk+'<i class="lbalt"></i>';
+ const w=document.getElementById('lbWisps');(w&&w.parentNode===st?w.nextSibling:st.firstChild.nextSibling)?st.insertBefore(L,(w&&w.nextSibling)||st.children[1]):st.appendChild(L);
+ const sync=()=>{L.dataset.rm=String(!!LOWFX);const lb=document.getElementById('lobby');if(lb)lb.classList.toggle('lbhid',document.hidden)};
+ document.addEventListener('visibilitychange',sync);window.__liveSync=sync;sync();
+ /* chạm vào nhân vật sảnh -> mở bảng Nhân Vật (chỉ khi chạm đúng điểm ảnh của sprite) */
+ const lob=document.getElementById('lobby')||st;lob.addEventListener('click',e=>{const c=document.getElementById('lbHero');if(!c||(e.target!==lob&&e.target!==st))return;const r=c.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+  try{const g=c.getContext('2d'),px=Math.floor((e.clientX-r.left)*c.width/r.width),py=Math.floor((e.clientY-r.top)*c.height/r.height);const d=g.getImageData(Math.max(0,px-2),Math.max(0,py-2),5,5).data;let a=0;for(let i=3;i<d.length;i+=4)a=Math.max(a,d[i]);if(a<40)return}catch(_){return}
+  const b=document.querySelector('#lbGrid .lbt[data-lb="nhanvat"]');if(b)b.click()});
+})();
+
 /* ================= CẤP TRANG BỊ · BÍ TỊCH · ĐAN DƯỢC ================= */
 function itemLv(){return Math.max(1,(G&&G.level)||1)}
 function ilv(it){return it&&it.lv?'Cấp '+it.lv+' · ':''}
