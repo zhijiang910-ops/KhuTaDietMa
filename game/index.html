@@ -6267,6 +6267,18 @@ html body #hud{--k:1;--vbw:calc(min(360px,42vw,100vw - 400px - env(safe-area-ins
 @media (max-height:430px) and (min-height:301px){html body #hud #killbox{transform:scale(.62)!important}}
 html body #hud #lowVig{background:radial-gradient(ellipse 125% 125% at 50% 50%,rgba(190,20,20,0) 80%,rgba(190,20,20,.30) 100%)!important}
 </style>
+<style id="gearTip2">/* 07/12 panel chi tiết: tên trái / giá trị phải, nhóm ngăn bằng đường kẻ mảnh, dòng chính vàng nhạt, dòng phụ xanh ngọc */
+#inv #ipStat .gtip .gtn{color:var(--rc,#f0e0c0)!important}
+#inv .gtip .gts{border:0!important;background:none!important;padding:3px 0 2px!important;border-top:1px solid rgba(184,146,86,.28)!important;margin:3px 0 0!important;border-radius:0!important}
+#inv .gtip .gts h5{margin:0 0 2px}
+#inv .gtip .gtr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#inv .gtip .gtr span{text-align:left}#inv .gtip .gtr b{text-align:right;margin-left:auto}
+#inv .gtip .gts:not(.gsub) .gtr span,#inv .gtip .gts:not(.gsub) .gtr b{color:#F2DDA6}
+#inv .gtip .gsub .gtr span,#inv .gtip .gsub .gtr b{color:#6FD8B8}
+#inv .gtip .gsub .gnone span{color:#9a8f7c}
+#inv #ipStat .gtip.gpwb{border:0!important;border-top:1px solid rgba(184,146,86,.28)!important;border-radius:0!important;margin-top:4px;padding:3px 0 0!important;background:none!important}
+#inv .setb,#inv .fgi,#inv .cmp{border:0!important;background:none!important;border-top:1px solid rgba(184,146,86,.28)!important;border-radius:0!important;margin-top:4px!important}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -12895,7 +12907,7 @@ function rollCounter(element,oldValue,value){
   return '<i class="roll-digit" aria-hidden="true"><span>'+digit+'</span><span class="old-digit">'+(old===' '?'':old)+'</span></i>';
  }).join('');
 }
-function hud(dt){
+function hud(dt){if(P&&!Number.isFinite(P.hp)&&!window.__hpNaN){window.__hpNaN={hp:P.hp,S:S.hp,wave:G&&G.wave,sw:G&&G.sw,fl:G&&G.am&&G.am.floor,t:G&&G.t};console.error('[HP NaN]',JSON.stringify(window.__hpNaN))}
  if(!G)return;
  if(noticeT>0){noticeT-=dt;if(noticeT<=0)el.notice.classList.remove('on')}
  setT('c',el.coinv,G.coins);{let fly=0;if(G.vd)for(const d of G.vd)if(d.k==='soul')fly+=d.v||1;setT('sl',el.soulv,Math.max(0,Math.round((save.linhhon||0)-fly)))}updPots();{const cdv=Math.max(0,potCd/POT_CD);if(last.pcd!==cdv){last.pcd=cdv;for(const b of document.querySelectorAll('#skills .potc i'))b.style.setProperty('--cd',cdv)}} 
@@ -13289,9 +13301,10 @@ const gfmt=(k,v)=>{const u=GSTAT[k]?GSTAT[k][1]:'',a=Math.abs(v);return (v<0?'�
 function gearTipHTML(it,worn){const R=rarOf(it.tier),fl=forgeLevel(it),fa=forgeBaseFactor(it),need=TIER_LV[it.tier];
  const main=(it.mainStats||[]).map(s=>`<div class="gtr"><span>${GSTAT[s.k][0]}</span><b>${gfmt(s.k,s.v*fa)}</b></div>`).join('');
  const sub=(it.subStats||[]).map(s=>`<div class="gtr"><span>• ${GSTAT[s.k][0]}${s.r?' & Hồi':''}</span><b>${gfmt(s.k,s.v)}${s.r?' · '+gfmt('mpRegen',s.r)+'/s':''}</b></div>`).join('');
- return `<div class="gtip" style="--rc:${R.c}"><div class="gtn">${it.name}${fl?' +'+fl:''}</div><div class="gtm">${SLOTS[it.slot].n} · Cấp ${it.lv||1} · [${R.n}]${worn?' <em class="wornb">Đang mặc</em>':''}</div>
+ return `<div class="gtip" style="--rc:${R.c}"><div class="gtn">${it.name}${fl?' +'+fl:''}</div><div class="gtm">${itemLoai(it)} · Yêu cầu Cấp ${need} · [${R.n}]${worn?' <em class="wornb">Đang mặc</em>':''}</div>
  <div class="gts"><h5>DÒNG CHÍNH</h5>${main}</div><div class="gts gsub"><h5>DÒNG PHỤ <i>${(it.subStats||[]).length}/${R.sub}</i></h5>${sub||'<div class="gtr gnone"><span>Phàm Phẩm không có dòng phụ</span></div>'}</div>
- ${it.specialEffect?`<div class="gleg"><b>★ Đặc hiệu Thiên Phẩm</b><span>${it.specialEffect.t}</span></div>`:''}<div class="gtr gpw"><span>Lực chiến</span><b>+${Math.round(itemPower(it)).toLocaleString("vi-VN")}</b></div></div>`}
+ ${it.specialEffect?`<div class="gleg"><b>★ Đặc hiệu Thiên Phẩm</b><span>${it.specialEffect.t}</span></div>`:''}</div>`}
+function gearPowerHTML(it){return `<div class="gtip gpwb"><div class="gtr gpw"><span>Lực chiến</span><b>+${Math.round(itemPower(it)).toLocaleString("vi-VN")}</b></div></div>`}
 
 function invList(){const L=save.inv||(save.inv=[]);if(!invList.mig){invList.mig=1;try{if(gearMigrateAll())setTimeout(()=>{try{persist()}catch(e){}},0)}catch(e){console.error(e)}if(STAT_MIG_ON)try{const r=statMigAuto(save,localStorage,persist);if(!r.ok)console.warn('statMig',r.why)}catch(e){console.error(e)}for(const it of L)if(it.plus&&!it.forge){it.forge=Math.min(9,it.plus);delete it.plus}}return L}
 function eqMap(){return save.eq||(save.eq={})}
@@ -13449,7 +13462,7 @@ function drawItemIcon(cn,it){const gn=it&&GNAME[it.name];if(gn){const at=gearAtl
 function itemEl(it,eqd){const fl=forgeLevel(it);return `<div class="item t${it.tier}${it.slot==='vk'?' weapon':''}${GNAME[it.name]?' gset':''}${it.damaged?' dmgd':fl>=9?' fg9':fl>=6?' fg6':''}" data-id="${it.id}"><canvas></canvas>${it.lv?'<span class="ilv">'+it.lv+'</span>':''}${it.damaged?'<span class="forge-tag bad">Nứt</span>':fl?'<span class="forge-tag'+(fl>=9?' p9':fl>=6?' p6':'')+'">+'+fl+'</span>':''}${eqd?'<span class="eqd">Mặc</span>':''}</div>`}
 function paintIcons(root){root.querySelectorAll('.item').forEach(d=>{const it=invList().find(x=>x.id===d.dataset.id)||(save.pend||[]).find(x=>x.id===d.dataset.id)||(G&&G.chestItems||[]).find(x=>x.id===d.dataset.id)||(G&&G.mk||[]).map(m=>m.it).find(x=>x.id===d.dataset.id);if(it)drawItemIcon(d.querySelector('canvas'),it)})}
 function equip(id){const it=invList().find(x=>x.id===id);if(!it||it.damaged)return;if(heroLv()<TIER_LV[it.tier]){notice('Cần đạt Cấp '+TIER_LV[it.tier]+' để mặc đồ '+TIERS[it.tier].n);return}eqMap()[it.slot]=id;persist();if(G&&P)recalc()}
-function unequip(sl){delete eqMap()[sl];persist();if(G&&P)recalc()}
+function unequip(sl){if(!eqMap()[sl])return false;if(bagInvList().length>=INV_MAX){try{notice('Túi đồ đã đầy ('+INV_MAX+'/'+INV_MAX+')','Phân giải hoặc dọn bớt đồ rồi hãy tháo')}catch(e){}return false}delete eqMap()[sl];persist();if(G&&P)recalc();return true}
 /* 27/11 menu trái của popup (thẻ vẽ sẵn trong ảnh nền): chữ + vùng bấm trùng từng thẻ; bấm thì đóng popup và mở mục tương ứng ở sảnh */
 const PNO=new Set(['nhanvat','inv','luyendan','luyenvk','tangbao','amgioi','caidat']);/* 7 icon outline mới; diemtam/luyencong chưa có bản outline nên giữ icon cũ */
 const PNIC={nhanvat:'nhan_vat',inv:'hanh_nang',luyendan:'luyen_dan',luyenvk:'luyen_khi',tangbao:'van_tuong_luc',amgioi:'bi_canh',caidat:'cai_dat',diemtam:'su_kien',luyencong:'luyen_cong'};
@@ -13508,7 +13521,7 @@ function renderInv(){const inv=invList(),eq=eqMap(),wornIds=new Set(Object.value
  const selIt=inv.find(x=>x.id===invSel);
  $('#slots').innerHTML=Object.keys(SLP).map(k=>{const S0=SLOTS[k],it=inv.find(x=>x.id===eq[k]),on=(selIt&&selIt.slot===k)||invSel==='slot:'+k,lb=({boi:'Bội',tay:'Đai'})[k]||S0.n,sil=it?'':slotSil(k);return `<div class="gs3${on?' sel':''}${it?'':' emp'}" data-k="${k}" style="left:${SLP[k][0]}%;top:${SLP[k][1]}%;width:5.74%;height:12.9%" title="${S0.n}"><div class="gc">${it?itemEl(it,0):`<i class="sil" style="${sil}"></i>`}</div><span class="gsn3">${lb}</span></div>`}).join('');
  {const b=equipBonus(),B=books(),ks=Object.keys(BOOKS),own=ks.filter(k=>B[k]).length;$('#eqCard').innerHTML=`<b class="eqt">Tổng cộng thêm</b><div class="eqr"><span>Công Kích</span><em>${fmtv('atk',b.atk||0)}</em></div><div class="eqr bk"><span>Bí tịch</span><em>${own}/${ks.length}</em></div>`}
- const sorted=[...inv];
+ const sorted=[...bagInv];
  renderBooks();renderPend();
  $('#bagn').textContent=bagInv.length+'/'+INV_MAX;
  document.querySelectorAll('#ipTabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===invTab);requestAnimationFrame(()=>fitText(b))});
@@ -13551,7 +13564,7 @@ function renderInv(){const inv=invList(),eq=eqMap(),wornIds=new Set(Object.value
  if(!it&&String(invSel).startsWith('slot:')){const k=invSel.slice(5),S0=SLOTS[k];if(S0){$('#ipStat').innerHTML=`${pendBanner}<div class="gdh"><div class="gdi3"><i class="sil" style="${slotSil(k)}"></i></div><div class="gdn2"><b>${S0.n}</b><span>Ô trang bị đang trống</span></div></div><p class="gds">Chạm chọn một món cùng loại trong túi đồ để xem so sánh chỉ số và trang bị.</p>`;$('#ipAct').replaceChildren();const op=$('#openPend');if(op)op.onclick=()=>{invSel='__pend';renderInv()};return}}
  if(!it){$('#ipStat').innerHTML=`${pendBanner}<p class="gdp3">Chạm vào trang bị hoặc vật phẩm trong túi để xem chi tiết, so sánh chỉ số và phân giải.</p>`;$('#ipAct').replaceChildren();const op=$('#openPend');if(op)op.onclick=()=>{invSel='__pend';renderInv()};return}
  const worn=eq[it.slot]===it.id,need=TIER_LV[it.tier],lock=worn?'':(it.damaged?'Đồ hư hỏng, cần sửa ở Luyện Khí trước khi mặc':heroLv()<need?'Cần đạt Cấp '+need+' để mặc đồ '+TIERS[it.tier].n:''),fl=forgeLevel(it);
- $('#ipStat').innerHTML=`${pendBanner}${it.mainStats?gearTipHTML(it,worn):`<div class="dhd"><b class="dnm tname t${it.tier}">${it.name}</b></div><div class="istat">${itemStats(it)}</div>`}${worn?'':eqCompareHTML(it)}${forgeInfoHTML(it)}${itemSetHTML(it)}`;
+ $('#ipStat').innerHTML=`${pendBanner}${it.mainStats?gearTipHTML(it,worn):`<div class="dhd"><b class="dnm tname t${it.tier}">${it.name}</b></div><div class="istat">${itemStats(it)}</div>`}${itemSetHTML(it)}${forgeInfoHTML(it)}${worn?'':eqCompareHTML(it)}${it.mainStats?gearPowerHTML(it):''}`;
  $('#ipAct').innerHTML=`<div class="cbtns">${worn?'<button class="btn gold" id="dforge" type="button">Rèn →</button><button class="btn" id="ueq" type="button">Tháo ra</button>':'<button class="btn gold" id="deq" type="button"'+(lock?' disabled':'')+'>'+(it.damaged?'Đi sửa →':'Mặc')+'</button><button class="btn" id="dsc" type="button">Phân giải +'+TIERS[it.tier].v+'</button>'}</div>`;
  if(it.damaged&&!worn)$('#deq').disabled=false;
  why.textContent=lock||'';
