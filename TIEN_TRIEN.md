@@ -31,6 +31,9 @@
 - Quái Liêm Hồn Sứ: atlas 94 × 89 px có dáng lao và hai lưỡi móc; mẫu 67 × 97 px chuyển thành sọ lớn, mũ trùm và một lưỡi thấy rõ. Giữ atlas vì mẫu đổi silhouette và cách đọc vũ khí, đồng thời cần thử scale hiện hành trước khi đưa mẫu vào game.
 - Lượt rà này dùng 0 lượt PixelLab. So 1× toàn nhóm, phóng 5× riêng Khô Cốt/Quỷ Bùn trên nền kiểm trung tính. Kiểm trên map thực tế và nghiệm thu tích hợp còn treo.
 
+
+- Kiểm nền thật từ asset game tại `0671c018`: Khô Cốt trên `g_vongxuyen.jpg`, Quỷ Bùn trên `g_hoangtuyen.jpg`, đặt cạnh Main A 104 px, hiển thị 1× và 2×. Ưu tiên mẫu Khô Cốt 85 px vì mắt sọ và tay/cung rõ. Quỷ Bùn 78 px rõ dáng và tay hơn atlas, nhưng mảng sáng của sọ gần tông nền Hoàng Tuyền; giữ atlas trong lúc xét chỉnh tương phản cục bộ. Đây là kiểm Idle tĩnh, chưa kiểm camera, neo hoặc animation trong trận. Không dùng thêm lượt. Từ đây mọi đợt sửa kèm ảnh và video so sánh trước/sau theo yêu cầu chủ game.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
