@@ -11,9 +11,9 @@ Trạng thái: TODO chưa giao/chưa xác nhận bắt đầu; DOING đang làm;
 
 | ID | Hệ thống | Trạng thái / bước tiếp |
 |---|---|---|
-| P01 | Chỉ số nhân vật | DOING — S0–S3 xong, migration bật; S4/S6/S5 còn |
+| P01 | Chỉ số nhân vật | DOING — S0–S3 xong, migration bật; S4/S5 còn; S6 xong 07/12 |
 | P02 | Trang bị | TECH — config xong, chưa kích hoạt gameplay |
-| P03 | Trấn Tà | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |
+| P03 | Trấn Tà | DONE kỹ thuật 07/12 — runtime BẬT (`TT_ON`), số TẠM; chờ Alpha cân bằng, Khắc Ấn Rèn Đúc/vũ khí boss chưa làm |
 | P04 | Chi tiết kỹ năng | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |
 | P05 | Công thức combat | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |
 | P06 | Kiến trúc config | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |

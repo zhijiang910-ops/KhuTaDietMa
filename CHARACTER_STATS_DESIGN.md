@@ -615,7 +615,7 @@ Kiểm bằng tự động: duyệt mọi món trong 3000 mẫu `gearRoll` mỗi
 | S2 | Gộp `dmgW/dmgM→atk`, `wDmg→atkPct`; xóa `openBoost`; trần Né 50; kẹp `crit`; thêm `hpPct` (giá trị 0) | **không** (hồi quy 5.4) | **XONG 07/12** (mục 16) |
 | S3 | **[CODE XONG 07/12, migration thật TẮT, chờ nghiệm thu]** Ngừng tạo Chính Xác/Kháng Bạo Kích; thêm dòng bể Áo (`maxMp`, Q31)/Nón (`mpRegen`)/Đai (`hpPct`, Q30); migration đồ cũ (11.2) | ⚠ có (dòng chết thành dòng sống, đã chấp nhận) | **Chuẩn bị + thử trên BẢN SAO save được phép; migration trên save thật chờ báo cáo + duyệt riêng** |
 | S4 | Lực chiến baseline (song song, chưa thay) + Combat Lab (`?lab=1`) | không | chờ S2 |
-| S6 (mới) | Trấn Tà: `enemyFamily`, dòng riêng `item.tt` (Vũ khí, Hộ phù), hệ số trong `hit()`, Hộ Đạo, Nhiếp Hồn | ⚠ có khi có đồ Trấn Tà; không có `item.tt` thì ×1 | chờ Q24, Q27, Q32, Q33 và kết quả Lab |
+| S6 (mới, ✓ 07/12 runtime) | Trấn Tà: `enemyFamily`, dòng riêng `item.tt` (Vũ khí, Hộ phù), hệ số trong `hit()`, Hộ Đạo, Nhiếp Hồn | ⚠ có khi có đồ Trấn Tà; không có `item.tt` thì ×1 | chờ Q24, Q27, Q32, Q33 và kết quả Lab |
 | S5 | **Sau Alpha:** tách Tốc đánh / Giảm hồi chiêu / Giảm hồi Thần Giáng, gộp `bSpd` | ⚠ có | sau cân bằng Alpha |
 
 **Thứ tự đề xuất:** S0 ✓ → S1 ✓ → (duyệt Q30, Q31) → S2 → S3 (migration thật chỉ chạy sau duyệt riêng) → S4 → S6 → S5.

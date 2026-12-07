@@ -30,6 +30,6 @@ Mỗi dòng: ngày · quyết định · nơi có chi tiết. Không hỏi lại
 - 07/12 · Nghiệm thu mục 18: Dị Sự định sẵn theo seed mỗi chặng (`diDesig`), fallback chỉ cho chặng trúng 24% và chỉ tính giờ chơi thật (bỏ AFK 5 giây); Prompt 14 hoàn thành kỹ thuật, ngưỡng cân bằng chuyển Alpha (`RANDOM_HORROR_EVENTS.md` mục 19)
 
 ## 07/12 Prompt 02 trang bị
-- Dữ liệu 7 phẩm/13 mốc/54 vũ khí/hiệu ứng bộ 2-4-6/Trấn Tà/trait chỉ là config chưa kích hoạt, nối vào drop khi Alpha duyệt hệ số.
+- Dữ liệu 7 phẩm/13 mốc/54 vũ khí/hiệu ứng bộ 2-4-6/trait chỉ là config chưa kích hoạt (Trấn Tà ĐÃ kích hoạt 07/12: dòng `item.tt` ở vũ khí Địa/Thiên 30%/60% và hộ phù, `ttMul` trong `hit()`/`rawDmg(tt)`, Hộ Đạo trong `hurtPlayer`, Nhiếp Hồn trong `soulDrop`; mặc định đề xuất Q24/Q32/Q33 được dùng, số TẠM, tắt bằng `TT_ON=false`), nối vào drop khi Alpha duyệt hệ số.
 - Không thêm migration; "2 dòng chính" chỉ ghi nhận, không đổi dòng chính hiện có (tránh lệch cân bằng).
 - Alpha 4 phái đại diện: Mao Sơn, Thiên Cương, Trảm Yêu Ty, Truy Nguyệt (có thể đổi, đảo ngược được).
