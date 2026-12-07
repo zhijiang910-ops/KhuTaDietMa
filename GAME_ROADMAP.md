@@ -93,5 +93,10 @@ Chủ game yêu cầu ghi nhớ mục 2 và 3 của bản rà soát, chưa tri�
 - Thông số chưa khóa: quota/mật độ quái, thời gian clear, tầm xa và số quái khai hỏa, HP/MP và lượng thuốc, ngưỡng AUTO/CD, vị trí/kích thước/số icon trạng thái, CC/cộng dồn/chống khóa điều khiển, số lượng và loot vật thể phá hủy, công thức/nguyên liệu/giá trị đan, cơ chế/độ khó/thời gian Boss, bonus bộ 2/4/6, nội tại/drop vũ khí Boss, hệ số Trấn Tà, tỷ lệ triệu hồi/bảo hiểm/nâng sao Thần Giáng. Giữ baseline, cân bằng sau test.
 - Các điểm lệch tài liệu cần xác minh lại trước khi chỉnh: Alpha Cửu U Tông vs Truy Nguyệt; tổng prompt 24 vs 26; trạng thái nghiệm thu HUD; quy tắc Dị Sự cũ 3/lượt vs mới 1/lượt; MASTER_LOCK nhân vật cũ vs Huyền Mặc chưa nghiệm thu; thống kê P03 và thông tin lịch sử cấp/phẩm/phái trong TIEN_TRIEN. Không coi các điểm này là lỗi runtime đã xác minh; đối chiếu bản mới nhất và quyết định đã khóa khi xử lý.
 
+## Tài liệu lưu thiết kế thế giới và Bí Cảnh
+- [WORLD_STORY_MASTER.md](WORLD_STORY_MASTER.md): giữ tên 12 map, 4 hồi, boss và roster Alpha đã bàn.
+- [RAID_DESIGN_MASTER.md](RAID_DESIGN_MASTER.md): giữ tên 8 Bí Cảnh, boss, phân tầng và roster 3–4 Bí Cảnh đầu.
+Không sáng tác lại tên khi tiếp tục P16/P17. Phân biệt LOCKED với BASELINE; phần chưa khôi phục đầy đủ cần đối chiếu, không tự điền. Chỉ lưu tài liệu, không đổi thứ tự ưu tiên.
+
 ## Cách duy trì
 Mỗi phiên cập nhật đúng dòng liên quan khi nhận việc, đổi trạng thái, gặp blocker hoặc bàn giao; dùng Task ID và liên kết commit/test trong TASK_QUEUE. Không sao chép log kỹ thuật. Nếu chưa push hoặc chưa kiểm chứng, ghi UNVERIFIED/REVIEW. Khi có xung đột, đối chiếu nguồn chính thức và ghi rõ chênh lệch; không tự sửa quyết định đã khóa. Báo cáo 09:00/21:00 giờ Việt Nam đọc main, đối chiếu thay đổi, nêu việc cần duyệt và bước tiếp theo; không tự sửa code.
