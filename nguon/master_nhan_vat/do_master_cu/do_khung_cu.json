@@ -1,0 +1,1720 @@
+{
+ "nam": {
+  "idle_0": {
+   "cell": [
+    0,
+    0
+   ],
+   "bbox": [
+    50,
+    12,
+    100,
+    117
+   ],
+   "cao": 106,
+   "rong": 51,
+   "dinh_dau_y": 12,
+   "got_chan_y": 117,
+   "co_y": 47,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": -1.0,
+   "chan_trai_phai_x": [
+    78,
+    84
+   ],
+   "socket_kiem": {
+    "chuoi_x": 91.7,
+    "chuoi_y": 77.7,
+    "goc": 32.9,
+    "lop": "b"
+   }
+  },
+  "idle_1": {
+   "cell": [
+    160,
+    0
+   ],
+   "bbox": [
+    52,
+    13,
+    99,
+    117
+   ],
+   "cao": 105,
+   "rong": 48,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 48,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": -0.7,
+   "chan_trai_phai_x": [
+    78,
+    84
+   ],
+   "socket_kiem": {
+    "chuoi_x": 91.4,
+    "chuoi_y": 78.2,
+    "goc": 30.1,
+    "lop": "b"
+   }
+  },
+  "idle_2": {
+   "cell": [
+    320,
+    0
+   ],
+   "bbox": [
+    54,
+    13,
+    100,
+    117
+   ],
+   "cao": 105,
+   "rong": 47,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 49,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": -0.5,
+   "chan_trai_phai_x": [
+    78,
+    84
+   ],
+   "socket_kiem": {
+    "chuoi_x": 91.1,
+    "chuoi_y": 78.7,
+    "goc": 30.1,
+    "lop": "b"
+   }
+  },
+  "idle_3": {
+   "cell": [
+    480,
+    0
+   ],
+   "bbox": [
+    58,
+    12,
+    100,
+    117
+   ],
+   "cao": 106,
+   "rong": 43,
+   "dinh_dau_y": 12,
+   "got_chan_y": 117,
+   "co_y": 48,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": -0.4,
+   "chan_trai_phai_x": [
+    78,
+    84
+   ],
+   "socket_kiem": {
+    "chuoi_x": 90.6,
+    "chuoi_y": 77.9,
+    "goc": 32.3,
+    "lop": "b"
+   }
+  },
+  "run_0": {
+   "cell": [
+    640,
+    0
+   ],
+   "bbox": [
+    51,
+    14,
+    106,
+    115
+   ],
+   "cao": 102,
+   "rong": 56,
+   "dinh_dau_y": 14,
+   "got_chan_y": 115,
+   "co_y": 48,
+   "dau_cao": 34,
+   "tam_x_lech_neo80": 1.0,
+   "chan_trai_phai_x": [
+    96,
+    99
+   ],
+   "socket_kiem": {
+    "chuoi_x": 94.6,
+    "chuoi_y": 80.0,
+    "goc": 30.5,
+    "lop": "b"
+   }
+  },
+  "run_1": {
+   "cell": [
+    800,
+    0
+   ],
+   "bbox": [
+    50,
+    14,
+    102,
+    117
+   ],
+   "cao": 104,
+   "rong": 53,
+   "dinh_dau_y": 14,
+   "got_chan_y": 117,
+   "co_y": 49,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": 0.9,
+   "chan_trai_phai_x": [
+    88,
+    93
+   ],
+   "socket_kiem": {
+    "chuoi_x": 94.6,
+    "chuoi_y": 79.9,
+    "goc": 32.7,
+    "lop": "b"
+   }
+  },
+  "run_2": {
+   "cell": [
+    960,
+    0
+   ],
+   "bbox": [
+    55,
+    12,
+    104,
+    116
+   ],
+   "cao": 105,
+   "rong": 50,
+   "dinh_dau_y": 12,
+   "got_chan_y": 116,
+   "co_y": 47,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": 2.3,
+   "chan_trai_phai_x": [
+    78,
+    82
+   ],
+   "socket_kiem": {
+    "chuoi_x": 99.7,
+    "chuoi_y": 80.8,
+    "goc": 33.7,
+    "lop": "b"
+   }
+  },
+  "run_3": {
+   "cell": [
+    1120,
+    0
+   ],
+   "bbox": [
+    55,
+    9,
+    108,
+    107
+   ],
+   "cao": 99,
+   "rong": 54,
+   "dinh_dau_y": 9,
+   "got_chan_y": 107,
+   "co_y": 44,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": 2.8,
+   "chan_trai_phai_x": [
+    68,
+    69
+   ],
+   "socket_kiem": {
+    "chuoi_x": 95.7,
+    "chuoi_y": 79.6,
+    "goc": 25.0,
+    "lop": "b"
+   }
+  },
+  "run_4": {
+   "cell": [
+    1280,
+    0
+   ],
+   "bbox": [
+    51,
+    14,
+    105,
+    114
+   ],
+   "cao": 101,
+   "rong": 55,
+   "dinh_dau_y": 14,
+   "got_chan_y": 114,
+   "co_y": 49,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": 2.4,
+   "chan_trai_phai_x": [
+    95,
+    99
+   ],
+   "socket_kiem": {
+    "chuoi_x": 95.6,
+    "chuoi_y": 79.9,
+    "goc": 32.0,
+    "lop": "b"
+   }
+  },
+  "run_5": {
+   "cell": [
+    1440,
+    0
+   ],
+   "bbox": [
+    51,
+    14,
+    102,
+    117
+   ],
+   "cao": 104,
+   "rong": 52,
+   "dinh_dau_y": 14,
+   "got_chan_y": 117,
+   "co_y": 49,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": 1.6,
+   "chan_trai_phai_x": [
+    85,
+    92
+   ],
+   "socket_kiem": {
+    "chuoi_x": 95.7,
+    "chuoi_y": 79.7,
+    "goc": 34.5,
+    "lop": "b"
+   }
+  },
+  "run_6": {
+   "cell": [
+    1600,
+    0
+   ],
+   "bbox": [
+    55,
+    12,
+    104,
+    116
+   ],
+   "cao": 105,
+   "rong": 50,
+   "dinh_dau_y": 12,
+   "got_chan_y": 116,
+   "co_y": 48,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": 2.0,
+   "chan_trai_phai_x": [
+    78,
+    82
+   ],
+   "socket_kiem": {
+    "chuoi_x": 99.7,
+    "chuoi_y": 80.8,
+    "goc": 33.7,
+    "lop": "b"
+   }
+  },
+  "run_7": {
+   "cell": [
+    1760,
+    0
+   ],
+   "bbox": [
+    55,
+    9,
+    108,
+    107
+   ],
+   "cao": 99,
+   "rong": 54,
+   "dinh_dau_y": 9,
+   "got_chan_y": 107,
+   "co_y": 44,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": 1.8,
+   "chan_trai_phai_x": [
+    68,
+    69
+   ],
+   "socket_kiem": {
+    "chuoi_x": 100.6,
+    "chuoi_y": 78.9,
+    "goc": 32.5,
+    "lop": "b"
+   }
+  },
+  "attack_0": {
+   "cell": [
+    1920,
+    0
+   ],
+   "bbox": [
+    50,
+    2,
+    99,
+    117
+   ],
+   "cao": 116,
+   "rong": 50,
+   "dinh_dau_y": 2,
+   "got_chan_y": 117,
+   "co_y": 15,
+   "dau_cao": 13,
+   "tam_x_lech_neo80": -1.7,
+   "chan_trai_phai_x": [
+    76,
+    98
+   ]
+  },
+  "attack_1": {
+   "cell": [
+    2080,
+    0
+   ],
+   "bbox": [
+    49,
+    3,
+    103,
+    119
+   ],
+   "cao": 117,
+   "rong": 55,
+   "dinh_dau_y": 3,
+   "got_chan_y": 119,
+   "co_y": 17,
+   "dau_cao": 14,
+   "tam_x_lech_neo80": -1.1,
+   "chan_trai_phai_x": [
+    75,
+    80
+   ]
+  },
+  "attack_2": {
+   "cell": [
+    2240,
+    0
+   ],
+   "bbox": [
+    46,
+    18,
+    121,
+    121
+   ],
+   "cao": 104,
+   "rong": 76,
+   "dinh_dau_y": 18,
+   "got_chan_y": 121,
+   "co_y": 46,
+   "dau_cao": 28,
+   "tam_x_lech_neo80": 2.3,
+   "chan_trai_phai_x": [
+    72,
+    77
+   ],
+   "socket_kiem": {
+    "chuoi_x": 107,
+    "chuoi_y": 49,
+    "goc": -13.1,
+    "lop": "b"
+   }
+  },
+  "attack_3": {
+   "cell": [
+    2400,
+    0
+   ],
+   "bbox": [
+    45,
+    22,
+    117,
+    122
+   ],
+   "cao": 101,
+   "rong": 73,
+   "dinh_dau_y": 22,
+   "got_chan_y": 122,
+   "co_y": 52,
+   "dau_cao": 30,
+   "tam_x_lech_neo80": 3.8,
+   "chan_trai_phai_x": [
+    68,
+    74
+   ],
+   "socket_kiem": {
+    "chuoi_x": 113.4,
+    "chuoi_y": 71.0,
+    "goc": 46.8,
+    "lop": "b"
+   }
+  },
+  "attack_4": {
+   "cell": [
+    0,
+    128
+   ],
+   "bbox": [
+    47,
+    19,
+    107,
+    121
+   ],
+   "cao": 103,
+   "rong": 61,
+   "dinh_dau_y": 19,
+   "got_chan_y": 121,
+   "co_y": 51,
+   "dau_cao": 32,
+   "tam_x_lech_neo80": 1.8,
+   "chan_trai_phai_x": [
+    72,
+    78
+   ],
+   "socket_kiem": {
+    "chuoi_x": 102.2,
+    "chuoi_y": 77.0,
+    "goc": 57.4,
+    "lop": "b"
+   }
+  },
+  "attack_5": {
+   "cell": [
+    160,
+    128
+   ],
+   "bbox": [
+    50,
+    13,
+    114,
+    117
+   ],
+   "cao": 105,
+   "rong": 65,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 48,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": 0.2,
+   "chan_trai_phai_x": [
+    78,
+    84
+   ]
+  },
+  "attack2_0": {
+   "cell": [
+    320,
+    128
+   ],
+   "bbox": [
+    47,
+    16,
+    101,
+    121
+   ],
+   "cao": 106,
+   "rong": 55,
+   "dinh_dau_y": 16,
+   "got_chan_y": 121,
+   "co_y": 50,
+   "dau_cao": 34,
+   "tam_x_lech_neo80": -2.2,
+   "chan_trai_phai_x": [
+    75,
+    80
+   ],
+   "socket_kiem": {
+    "chuoi_x": 71.9,
+    "chuoi_y": 70.0,
+    "goc": 166.9,
+    "lop": "b"
+   }
+  },
+  "attack2_1": {
+   "cell": [
+    480,
+    128
+   ],
+   "bbox": [
+    39,
+    17,
+    104,
+    122
+   ],
+   "cao": 106,
+   "rong": 66,
+   "dinh_dau_y": 17,
+   "got_chan_y": 122,
+   "co_y": 51,
+   "dau_cao": 34,
+   "tam_x_lech_neo80": -4.2,
+   "chan_trai_phai_x": [
+    72,
+    78
+   ]
+  },
+  "attack2_2": {
+   "cell": [
+    640,
+    128
+   ],
+   "bbox": [
+    46,
+    18,
+    110,
+    121
+   ],
+   "cao": 104,
+   "rong": 65,
+   "dinh_dau_y": 18,
+   "got_chan_y": 121,
+   "co_y": 52,
+   "dau_cao": 34,
+   "tam_x_lech_neo80": 1.4,
+   "chan_trai_phai_x": [
+    71,
+    76
+   ]
+  },
+  "attack2_3": {
+   "cell": [
+    800,
+    128
+   ],
+   "bbox": [
+    43,
+    19,
+    143,
+    120
+   ],
+   "cao": 102,
+   "rong": 101,
+   "dinh_dau_y": 19,
+   "got_chan_y": 120,
+   "co_y": 51,
+   "dau_cao": 32,
+   "tam_x_lech_neo80": 4.7,
+   "chan_trai_phai_x": [
+    70,
+    75
+   ]
+  },
+  "attack2_4": {
+   "cell": [
+    960,
+    128
+   ],
+   "bbox": [
+    50,
+    13,
+    114,
+    117
+   ],
+   "cao": 105,
+   "rong": 65,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 48,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": 0.3,
+   "chan_trai_phai_x": [
+    78,
+    84
+   ]
+  },
+  "hit_0": {
+   "cell": [
+    1120,
+    128
+   ],
+   "bbox": [
+    49,
+    12,
+    100,
+    117
+   ],
+   "cao": 106,
+   "rong": 52,
+   "dinh_dau_y": 12,
+   "got_chan_y": 117,
+   "co_y": 47,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": -1.0,
+   "chan_trai_phai_x": [
+    78,
+    84
+   ],
+   "socket_kiem": {
+    "chuoi_x": 90.6,
+    "chuoi_y": 77.9,
+    "goc": 31.4,
+    "lop": "f"
+   }
+  },
+  "hit_1": {
+   "cell": [
+    1280,
+    128
+   ],
+   "bbox": [
+    48,
+    11,
+    95,
+    117
+   ],
+   "cao": 107,
+   "rong": 48,
+   "dinh_dau_y": 11,
+   "got_chan_y": 117,
+   "co_y": 47,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": -4.9,
+   "chan_trai_phai_x": [
+    78,
+    84
+   ],
+   "socket_kiem": {
+    "chuoi_x": 90.6,
+    "chuoi_y": 77.4,
+    "goc": 29.0,
+    "lop": "f"
+   }
+  },
+  "hit_2": {
+   "cell": [
+    1440,
+    128
+   ],
+   "bbox": [
+    42,
+    11,
+    97,
+    117
+   ],
+   "cao": 107,
+   "rong": 56,
+   "dinh_dau_y": 11,
+   "got_chan_y": 117,
+   "co_y": 47,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": -3.9,
+   "chan_trai_phai_x": [
+    78,
+    84
+   ],
+   "socket_kiem": {
+    "chuoi_x": 90.8,
+    "chuoi_y": 77.7,
+    "goc": 30.0,
+    "lop": "f"
+   }
+  },
+  "hit_3": {
+   "cell": [
+    1600,
+    128
+   ],
+   "bbox": [
+    46,
+    11,
+    99,
+    117
+   ],
+   "cao": 107,
+   "rong": 54,
+   "dinh_dau_y": 11,
+   "got_chan_y": 117,
+   "co_y": 47,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": -2.1,
+   "chan_trai_phai_x": [
+    78,
+    84
+   ],
+   "socket_kiem": {
+    "chuoi_x": 91.5,
+    "chuoi_y": 78.1,
+    "goc": 29.1,
+    "lop": "f"
+   }
+  },
+  "death_0": {
+   "cell": [
+    1760,
+    128
+   ],
+   "bbox": [
+    50,
+    12,
+    100,
+    117
+   ],
+   "cao": 106,
+   "rong": 51,
+   "dinh_dau_y": 12,
+   "got_chan_y": 117,
+   "co_y": 47,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": -0.9,
+   "chan_trai_phai_x": [
+    78,
+    84
+   ],
+   "socket_kiem": {
+    "chuoi_x": 92.5,
+    "chuoi_y": 79.0,
+    "goc": 32.0,
+    "lop": "b"
+   }
+  },
+  "death_1": {
+   "cell": [
+    1920,
+    128
+   ],
+   "bbox": [
+    46,
+    30,
+    116,
+    118
+   ],
+   "cao": 89,
+   "rong": 71,
+   "dinh_dau_y": 30,
+   "got_chan_y": 118,
+   "co_y": 40,
+   "dau_cao": 10,
+   "tam_x_lech_neo80": 2.6,
+   "chan_trai_phai_x": [
+    66,
+    69
+   ],
+   "socket_kiem": {
+    "chuoi_x": 97.2,
+    "chuoi_y": 94.6,
+    "goc": 24.0,
+    "lop": "b"
+   }
+  },
+  "death_2": {
+   "cell": [
+    2080,
+    128
+   ],
+   "bbox": [
+    40,
+    63,
+    131,
+    118
+   ],
+   "cao": 56,
+   "rong": 92,
+   "dinh_dau_y": 63,
+   "got_chan_y": 118,
+   "co_y": 81,
+   "dau_cao": 18,
+   "tam_x_lech_neo80": 10.5,
+   "chan_trai_phai_x": [
+    48,
+    54
+   ],
+   "socket_kiem": {
+    "chuoi_x": 118,
+    "chuoi_y": 111,
+    "goc": 0.0,
+    "lop": "b"
+   }
+  },
+  "death_3": {
+   "cell": [
+    2240,
+    128
+   ],
+   "bbox": [
+    35,
+    71,
+    141,
+    124
+   ],
+   "cao": 54,
+   "rong": 107,
+   "dinh_dau_y": 71,
+   "got_chan_y": 124,
+   "co_y": 77,
+   "dau_cao": 6,
+   "tam_x_lech_neo80": 11.7,
+   "chan_trai_phai_x": [
+    100,
+    116
+   ],
+   "socket_kiem": {
+    "chuoi_x": 110,
+    "chuoi_y": 112,
+    "goc": 0.0,
+    "lop": "f"
+   }
+  }
+ },
+ "nu": {
+  "idle_0": {
+   "cell": [
+    0,
+    0
+   ],
+   "bbox": [
+    38,
+    13,
+    100,
+    117
+   ],
+   "cao": 105,
+   "rong": 63,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 25,
+   "dau_cao": 12,
+   "tam_x_lech_neo80": -6.5,
+   "chan_trai_phai_x": [
+    78,
+    86
+   ],
+   "socket_kiem": {
+    "chuoi_x": 89.7,
+    "chuoi_y": 74.8,
+    "goc": 34.2,
+    "lop": "b"
+   }
+  },
+  "idle_1": {
+   "cell": [
+    160,
+    0
+   ],
+   "bbox": [
+    39,
+    13,
+    100,
+    117
+   ],
+   "cao": 105,
+   "rong": 62,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 48,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": -6.4,
+   "chan_trai_phai_x": [
+    78,
+    86
+   ],
+   "socket_kiem": {
+    "chuoi_x": 91.6,
+    "chuoi_y": 72.8,
+    "goc": 26.6,
+    "lop": "b"
+   }
+  },
+  "idle_2": {
+   "cell": [
+    320,
+    0
+   ],
+   "bbox": [
+    42,
+    13,
+    100,
+    117
+   ],
+   "cao": 105,
+   "rong": 59,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 48,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": -6.0,
+   "chan_trai_phai_x": [
+    78,
+    86
+   ],
+   "socket_kiem": {
+    "chuoi_x": 92.3,
+    "chuoi_y": 72.6,
+    "goc": 16.7,
+    "lop": "b"
+   }
+  },
+  "idle_3": {
+   "cell": [
+    480,
+    0
+   ],
+   "bbox": [
+    42,
+    13,
+    98,
+    117
+   ],
+   "cao": 105,
+   "rong": 57,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 49,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": -6.1,
+   "chan_trai_phai_x": [
+    78,
+    86
+   ],
+   "socket_kiem": {
+    "chuoi_x": 93.1,
+    "chuoi_y": 73.1,
+    "goc": 13.1,
+    "lop": "b"
+   }
+  },
+  "run_0": {
+   "cell": [
+    640,
+    0
+   ],
+   "bbox": [
+    38,
+    15,
+    105,
+    115
+   ],
+   "cao": 101,
+   "rong": 68,
+   "dinh_dau_y": 15,
+   "got_chan_y": 115,
+   "co_y": 50,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": -3.8,
+   "chan_trai_phai_x": [
+    94,
+    96
+   ],
+   "socket_kiem": {
+    "chuoi_x": 93.7,
+    "chuoi_y": 76.7,
+    "goc": 35.3,
+    "lop": "b"
+   }
+  },
+  "run_1": {
+   "cell": [
+    800,
+    0
+   ],
+   "bbox": [
+    38,
+    15,
+    104,
+    118
+   ],
+   "cao": 104,
+   "rong": 67,
+   "dinh_dau_y": 15,
+   "got_chan_y": 118,
+   "co_y": 51,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": -3.3,
+   "chan_trai_phai_x": [
+    86,
+    94
+   ],
+   "socket_kiem": {
+    "chuoi_x": 93.7,
+    "chuoi_y": 76.7,
+    "goc": 35.3,
+    "lop": "b"
+   }
+  },
+  "run_2": {
+   "cell": [
+    960,
+    0
+   ],
+   "bbox": [
+    40,
+    14,
+    104,
+    118
+   ],
+   "cao": 105,
+   "rong": 65,
+   "dinh_dau_y": 14,
+   "got_chan_y": 118,
+   "co_y": 26,
+   "dau_cao": 12,
+   "tam_x_lech_neo80": -3.2,
+   "chan_trai_phai_x": [
+    77,
+    82
+   ],
+   "socket_kiem": {
+    "chuoi_x": 94.7,
+    "chuoi_y": 75.7,
+    "goc": 34.8,
+    "lop": "b"
+   }
+  },
+  "run_3": {
+   "cell": [
+    1120,
+    0
+   ],
+   "bbox": [
+    38,
+    11,
+    107,
+    109
+   ],
+   "cao": 99,
+   "rong": 70,
+   "dinh_dau_y": 11,
+   "got_chan_y": 109,
+   "co_y": 47,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": -2.6,
+   "chan_trai_phai_x": [
+    66,
+    68
+   ],
+   "socket_kiem": {
+    "chuoi_x": 94.8,
+    "chuoi_y": 72.6,
+    "goc": 36.5,
+    "lop": "b"
+   }
+  },
+  "run_4": {
+   "cell": [
+    1280,
+    0
+   ],
+   "bbox": [
+    36,
+    15,
+    105,
+    114
+   ],
+   "cao": 100,
+   "rong": 70,
+   "dinh_dau_y": 15,
+   "got_chan_y": 114,
+   "co_y": 50,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": -2.7,
+   "chan_trai_phai_x": [
+    93,
+    98
+   ],
+   "socket_kiem": {
+    "chuoi_x": 94.8,
+    "chuoi_y": 76.6,
+    "goc": 36.5,
+    "lop": "b"
+   }
+  },
+  "run_5": {
+   "cell": [
+    1440,
+    0
+   ],
+   "bbox": [
+    40,
+    15,
+    104,
+    118
+   ],
+   "cao": 104,
+   "rong": 65,
+   "dinh_dau_y": 15,
+   "got_chan_y": 118,
+   "co_y": 51,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": -2.7,
+   "chan_trai_phai_x": [
+    84,
+    92
+   ],
+   "socket_kiem": {
+    "chuoi_x": 94.8,
+    "chuoi_y": 76.6,
+    "goc": 36.5,
+    "lop": "b"
+   }
+  },
+  "run_6": {
+   "cell": [
+    1600,
+    0
+   ],
+   "bbox": [
+    40,
+    14,
+    104,
+    118
+   ],
+   "cao": 105,
+   "rong": 65,
+   "dinh_dau_y": 14,
+   "got_chan_y": 118,
+   "co_y": 52,
+   "dau_cao": 38,
+   "tam_x_lech_neo80": -3.3,
+   "chan_trai_phai_x": [
+    78,
+    82
+   ],
+   "socket_kiem": {
+    "chuoi_x": 93.5,
+    "chuoi_y": 76.0,
+    "goc": 33.7,
+    "lop": "b"
+   }
+  },
+  "run_7": {
+   "cell": [
+    1760,
+    0
+   ],
+   "bbox": [
+    38,
+    11,
+    107,
+    109
+   ],
+   "cao": 99,
+   "rong": 70,
+   "dinh_dau_y": 11,
+   "got_chan_y": 109,
+   "co_y": 47,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": -3.4,
+   "chan_trai_phai_x": [
+    66,
+    68
+   ],
+   "socket_kiem": {
+    "chuoi_x": 94.8,
+    "chuoi_y": 72.6,
+    "goc": 36.5,
+    "lop": "b"
+   }
+  },
+  "attack_0": {
+   "cell": [
+    1920,
+    0
+   ],
+   "bbox": [
+    33,
+    0,
+    98,
+    120
+   ],
+   "cao": 121,
+   "rong": 66,
+   "dinh_dau_y": 0,
+   "got_chan_y": 120,
+   "co_y": 14,
+   "dau_cao": 14,
+   "tam_x_lech_neo80": -6.8,
+   "chan_trai_phai_x": [
+    92,
+    97
+   ]
+  },
+  "attack_1": {
+   "cell": [
+    2080,
+    0
+   ],
+   "bbox": [
+    30,
+    0,
+    102,
+    121
+   ],
+   "cao": 122,
+   "rong": 73,
+   "dinh_dau_y": 0,
+   "got_chan_y": 121,
+   "co_y": 15,
+   "dau_cao": 15,
+   "tam_x_lech_neo80": -6.3,
+   "chan_trai_phai_x": [
+    97,
+    100
+   ]
+  },
+  "attack_2": {
+   "cell": [
+    2240,
+    0
+   ],
+   "bbox": [
+    28,
+    19,
+    115,
+    121
+   ],
+   "cao": 103,
+   "rong": 88,
+   "dinh_dau_y": 19,
+   "got_chan_y": 121,
+   "co_y": 47,
+   "dau_cao": 28,
+   "tam_x_lech_neo80": -3.7,
+   "chan_trai_phai_x": [
+    69,
+    107
+   ],
+   "socket_kiem": {
+    "chuoi_x": 112.2,
+    "chuoi_y": 51.1,
+    "goc": -16.5,
+    "lop": "b"
+   }
+  },
+  "attack_3": {
+   "cell": [
+    2400,
+    0
+   ],
+   "bbox": [
+    25,
+    22,
+    114,
+    123
+   ],
+   "cao": 102,
+   "rong": 90,
+   "dinh_dau_y": 22,
+   "got_chan_y": 123,
+   "co_y": 54,
+   "dau_cao": 32,
+   "tam_x_lech_neo80": -3.9,
+   "chan_trai_phai_x": [
+    67,
+    72
+   ],
+   "socket_kiem": {
+    "chuoi_x": 111.2,
+    "chuoi_y": 72.1,
+    "goc": 46.3,
+    "lop": "b"
+   }
+  },
+  "attack_4": {
+   "cell": [
+    0,
+    128
+   ],
+   "bbox": [
+    30,
+    19,
+    104,
+    121
+   ],
+   "cao": 103,
+   "rong": 75,
+   "dinh_dau_y": 19,
+   "got_chan_y": 121,
+   "co_y": 53,
+   "dau_cao": 34,
+   "tam_x_lech_neo80": -4.7,
+   "chan_trai_phai_x": [
+    70,
+    78
+   ],
+   "socket_kiem": {
+    "chuoi_x": 102.1,
+    "chuoi_y": 76.4,
+    "goc": 57.4,
+    "lop": "b"
+   }
+  },
+  "attack_5": {
+   "cell": [
+    160,
+    128
+   ],
+   "bbox": [
+    38,
+    14,
+    119,
+    117
+   ],
+   "cao": 104,
+   "rong": 82,
+   "dinh_dau_y": 14,
+   "got_chan_y": 117,
+   "co_y": 48,
+   "dau_cao": 34,
+   "tam_x_lech_neo80": -4.8,
+   "chan_trai_phai_x": [
+    78,
+    86
+   ]
+  },
+  "attack2_0": {
+   "cell": [
+    320,
+    128
+   ],
+   "bbox": [
+    32,
+    16,
+    99,
+    122
+   ],
+   "cao": 107,
+   "rong": 68,
+   "dinh_dau_y": 16,
+   "got_chan_y": 122,
+   "co_y": 54,
+   "dau_cao": 38,
+   "tam_x_lech_neo80": -7.7,
+   "chan_trai_phai_x": [
+    92,
+    97
+   ],
+   "socket_kiem": {
+    "chuoi_x": 62.7,
+    "chuoi_y": 72.5,
+    "goc": 164.1,
+    "lop": "b"
+   }
+  },
+  "attack2_1": {
+   "cell": [
+    480,
+    128
+   ],
+   "bbox": [
+    25,
+    17,
+    101,
+    123
+   ],
+   "cao": 107,
+   "rong": 77,
+   "dinh_dau_y": 17,
+   "got_chan_y": 123,
+   "co_y": 29,
+   "dau_cao": 12,
+   "tam_x_lech_neo80": -10.4,
+   "chan_trai_phai_x": [
+    71,
+    100
+   ]
+  },
+  "attack2_2": {
+   "cell": [
+    640,
+    128
+   ],
+   "bbox": [
+    23,
+    18,
+    110,
+    122
+   ],
+   "cao": 105,
+   "rong": 88,
+   "dinh_dau_y": 18,
+   "got_chan_y": 122,
+   "co_y": 52,
+   "dau_cao": 34,
+   "tam_x_lech_neo80": -5.1,
+   "chan_trai_phai_x": [
+    102,
+    106
+   ]
+  },
+  "attack2_3": {
+   "cell": [
+    800,
+    128
+   ],
+   "bbox": [
+    21,
+    18,
+    143,
+    121
+   ],
+   "cao": 104,
+   "rong": 123,
+   "dinh_dau_y": 18,
+   "got_chan_y": 121,
+   "co_y": 51,
+   "dau_cao": 33,
+   "tam_x_lech_neo80": -3.4,
+   "chan_trai_phai_x": [
+    67,
+    108
+   ]
+  },
+  "attack2_4": {
+   "cell": [
+    960,
+    128
+   ],
+   "bbox": [
+    38,
+    13,
+    119,
+    117
+   ],
+   "cao": 105,
+   "rong": 82,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 25,
+   "dau_cao": 12,
+   "tam_x_lech_neo80": -5.0,
+   "chan_trai_phai_x": [
+    78,
+    86
+   ]
+  },
+  "hit_0": {
+   "cell": [
+    1120,
+    128
+   ],
+   "bbox": [
+    38,
+    13,
+    100,
+    117
+   ],
+   "cao": 105,
+   "rong": 63,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 25,
+   "dau_cao": 12,
+   "tam_x_lech_neo80": -6.5,
+   "chan_trai_phai_x": [
+    78,
+    86
+   ],
+   "socket_kiem": {
+    "chuoi_x": 90.7,
+    "chuoi_y": 74.7,
+    "goc": 35.3,
+    "lop": "b"
+   }
+  },
+  "hit_1": {
+   "cell": [
+    1280,
+    128
+   ],
+   "bbox": [
+    33,
+    13,
+    95,
+    117
+   ],
+   "cao": 105,
+   "rong": 63,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 48,
+   "dau_cao": 35,
+   "tam_x_lech_neo80": -12.2,
+   "chan_trai_phai_x": [
+    78,
+    86
+   ],
+   "socket_kiem": {
+    "chuoi_x": 88.3,
+    "chuoi_y": 72.5,
+    "goc": 22.2,
+    "lop": "b"
+   }
+  },
+  "hit_2": {
+   "cell": [
+    1440,
+    128
+   ],
+   "bbox": [
+    30,
+    13,
+    98,
+    117
+   ],
+   "cao": 105,
+   "rong": 69,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 51,
+   "dau_cao": 38,
+   "tam_x_lech_neo80": -9.5,
+   "chan_trai_phai_x": [
+    78,
+    86
+   ],
+   "socket_kiem": {
+    "chuoi_x": 90.5,
+    "chuoi_y": 74.2,
+    "goc": 27.5,
+    "lop": "b"
+   }
+  },
+  "hit_3": {
+   "cell": [
+    1600,
+    128
+   ],
+   "bbox": [
+    35,
+    13,
+    100,
+    117
+   ],
+   "cao": 105,
+   "rong": 66,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 49,
+   "dau_cao": 36,
+   "tam_x_lech_neo80": -7.2,
+   "chan_trai_phai_x": [
+    78,
+    86
+   ],
+   "socket_kiem": {
+    "chuoi_x": 91.3,
+    "chuoi_y": 75.4,
+    "goc": 32.0,
+    "lop": "b"
+   }
+  },
+  "death_0": {
+   "cell": [
+    1760,
+    128
+   ],
+   "bbox": [
+    38,
+    13,
+    100,
+    117
+   ],
+   "cao": 105,
+   "rong": 63,
+   "dinh_dau_y": 13,
+   "got_chan_y": 117,
+   "co_y": 25,
+   "dau_cao": 12,
+   "tam_x_lech_neo80": -6.5,
+   "chan_trai_phai_x": [
+    78,
+    86
+   ],
+   "socket_kiem": {
+    "chuoi_x": 90.7,
+    "chuoi_y": 74.7,
+    "goc": 35.3,
+    "lop": "b"
+   }
+  },
+  "death_1": {
+   "cell": [
+    1920,
+    128
+   ],
+   "bbox": [
+    46,
+    31,
+    114,
+    120
+   ],
+   "cao": 90,
+   "rong": 69,
+   "dinh_dau_y": 31,
+   "got_chan_y": 120,
+   "co_y": 41,
+   "dau_cao": 10,
+   "tam_x_lech_neo80": -0.4,
+   "chan_trai_phai_x": [
+    67,
+    70
+   ],
+   "socket_kiem": {
+    "chuoi_x": 103.1,
+    "chuoi_y": 92.9,
+    "goc": 15.6,
+    "lop": "b"
+   }
+  },
+  "death_2": {
+   "cell": [
+    2080,
+    128
+   ],
+   "bbox": [
+    42,
+    55,
+    133,
+    120
+   ],
+   "cao": 66,
+   "rong": 92,
+   "dinh_dau_y": 55,
+   "got_chan_y": 120,
+   "co_y": 63,
+   "dau_cao": 8,
+   "tam_x_lech_neo80": 11.0,
+   "chan_trai_phai_x": [
+    45,
+    49
+   ],
+   "socket_kiem": {
+    "chuoi_x": 106,
+    "chuoi_y": 111,
+    "goc": -3.9,
+    "lop": "f"
+   }
+  },
+  "death_3": {
+   "cell": [
+    2240,
+    128
+   ],
+   "bbox": [
+    36,
+    74,
+    145,
+    124
+   ],
+   "cao": 51,
+   "rong": 110,
+   "dinh_dau_y": 74,
+   "got_chan_y": 124,
+   "co_y": 92,
+   "dau_cao": 18,
+   "tam_x_lech_neo80": 16.0,
+   "chan_trai_phai_x": [
+    100,
+    116
+   ],
+   "socket_kiem": {
+    "chuoi_x": 113,
+    "chuoi_y": 113,
+    "goc": -4.2,
+    "lop": "f"
+   }
+  }
+ }
+}
