@@ -38,6 +38,8 @@
 
 - Chủ game duyệt chỉnh mũ Khô Cốt: hai mẫu đều cao 85 px. Đầu Khô Cốt tính cả mũ khoảng 28 × 28 px, Sơn Tặc bỏ đuôi khăn khoảng 22 × 27 px. Thu 2–3 px bề ngang từ phía sau mũ Khô Cốt; giữ phần mặt, đỉnh mũ, tay/cung, bao tên, thân, neo và chiều cao. Ưu tiên mask mép ngoài phía sau mũ, soi 1× cùng Sơn Tặc. Phiên này chưa có quyền điều khiển trình duyệt để chạy PixelLab; 0 lượt thêm, chưa xuất ứng viên. Khi có ứng viên, xuất ảnh/clip trước–sau.
 
+- Khô Cốt thử 1 lượt PixelLab Creator → Edit image → Pixen, ảnh nguồn `idle-moi.png` 128 × 128, No Background, Auto-add Off, yêu cầu bóp mép trái sau mũ 2–3 px. Đã so PNG 1× và 4× trên Vong Xuyên cạnh Sơn Tặc. Bbox nguồn (37,39,90,124), kết quả (36,36,90,123), cao 87 px thay vì 85. Có 1.964 pixel có nội dung đổi ở hàng 69 trở xuống. Loại ứng viên vì đổi ngoài mũ và lệch neo. Giữ mẫu Idle nguồn; lần tiếp theo cần sửa theo mask. Tổng bộ quái 3 lượt PixelLab, chưa dựng animation và chưa đổi atlas game.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
