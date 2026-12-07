@@ -6238,6 +6238,35 @@ html body #menu.vaf .vnxT b{font-size:max(9px,calc(var(--u)*20))}
 #lobby.lbpause #lbLive *,#lobby.lbhid #lbLive *{animation-play-state:paused!important}
 #lbLive[data-rm="true"]{display:none}
 </style>
+<style id="hudV6">/* 07/12 COMBAT HUD V6: tiền tệ lên góc phải (JS đặt tọa độ), Cáo Thị sát avatar, Dị Sự dưới Cáo Thị, cụm kỹ năng gọn góc dưới phải, AUTO nhỏ, HP/MP -20%, Thần Giáng cạnh HP/MP, thấp máu chỉ viền */
+html body #hud #curRow{left:auto!important;gap:6px!important}
+html body #hud #curRow #coins,html body #hud #curRow #souls{height:26px!important;padding:2px 10px 2px 5px!important}
+html body #hud #quests{top:calc(max(10px,env(safe-area-inset-top)) + 2px + 57px + 14px)!important}
+@media (min-height:521px){html body #hud #quests{top:calc(max(10px,env(safe-area-inset-top)) + 2px + 65px + 14px)!important}}
+html body #hud #diBar.v6{position:absolute!important;margin:0!important;max-width:none!important;z-index:5;pointer-events:none;overflow:hidden}
+html body #hud{--k:1;--vbw:calc(min(360px,42vw,100vw - 400px - env(safe-area-inset-right,0px))*.8)}
+@media (max-height:360px){html body #hud{--k:.88}}
+@media (max-height:300px){html body #hud{--k:.76}}
+@media (pointer:coarse),(max-height:520px){
+ html body #hud #skills .skr:first-child>:nth-child(1){--d:calc(42*var(--k));--r:calc(115*var(--k) - 21*var(--k));--b:calc(118*var(--k) - 21*var(--k))}
+ html body #hud #skills .skr:first-child>:nth-child(2){--d:calc(42*var(--k));--r:calc(77*var(--k) - 21*var(--k));--b:calc(141*var(--k) - 21*var(--k))}
+ html body #hud #skills .skr:first-child>:nth-child(3){--d:calc(42*var(--k));--r:calc(32*var(--k) - 21*var(--k));--b:calc(148*var(--k) - 21*var(--k))}
+ html body #hud #skills .skr:first-child>:nth-child(4){--d:calc(58*var(--k));--r:calc(11*var(--k));--b:calc(11*var(--k))}
+ html body #hud #skills .skr:first-child>:nth-child(5){--d:calc(42*var(--k));--r:calc(140*var(--k) - 21*var(--k));--b:calc(80*var(--k) - 21*var(--k))}
+ html body #hud #dashBtn{--d:calc(46*var(--k));--r:calc(85*var(--k));--b:calc(13*var(--k))}
+ html body #hud #godBtn{--d:calc(46*var(--k));--b:calc(14*var(--k))}
+ html body #hud #skills .skr.s2>.sk.au.au1.au1{--d:calc(26*var(--k));--r:calc(72*var(--k) - 13*var(--k));--b:calc(190*var(--k) - 13*var(--k))}
+ html body #hud #skills .skr.s2>.sk.au.au2.au2{--d:calc(26*var(--k));--r:calc(36*var(--k) - 13*var(--k));--b:calc(190*var(--k) - 13*var(--k))}
+ html body #hud #vbars{width:var(--vbw)!important}
+}
+@media (max-height:300px) and (pointer:coarse),(max-height:300px){
+ html body #hud #skills .skr.s2>.sk.au.au1.au1{--r:calc(225*var(--k) - 13*var(--k));--b:calc(75*var(--k) - 13*var(--k))}
+ html body #hud #skills .skr.s2>.sk.au.au2.au2{--r:calc(185*var(--k) - 13*var(--k));--b:calc(75*var(--k) - 13*var(--k))}
+ html body #hud #skills .sk.au .autag{font-size:6px!important}
+}
+@media (max-height:430px) and (min-height:301px){html body #hud #killbox{transform:scale(.62)!important}}
+html body #hud #lowVig{background:radial-gradient(ellipse 125% 125% at 50% 50%,rgba(190,20,20,0) 80%,rgba(190,20,20,.30) 100%)!important}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -8531,7 +8560,7 @@ function routeStageTick(dt){
    if(!G._portalBusy&&pt.t>0.38&&Math.hypot(pt.x-P.x,pt.y-P.y)<58){
     G._portalBusy=true;if(pt.path)G.path=pt.path;
     sfx('taiji_open',0.58,0);fx({k:'ring',x:pt.x,y:pt.y,r0:14,r1:128,c:pt.c||'#6ef5c8',T:0.36});
-    setTimeout(()=>{if(!G)return;G._portalBusy=false;G.wavePortals=null;G._waveLooted=false;if(G.route){saveCP('ready',G.sw+1);startWave(G.sw+1)}else startWave(G.wave+1)},220);
+    later(0.22,()=>{if(!G)return;G._portalBusy=false;G.wavePortals=null;G._waveLooted=false;if(G.route){saveCP('ready',G.sw+1);startWave(G.sw+1)}else startWave(G.wave+1)});
     break;
    }
   }
@@ -9286,8 +9315,27 @@ addEventListener('orientationchange',()=>{for(const t of [80,300,700])setTimeout
 setInterval(viewApply,500);
 
 /* HUD điện thoại ngang: đo vị trí thật của nút Lướt và cụm kỹ năng rồi đặt thanh máu nằm giữa, nút Thần Giáng ngồi trên cụm kỹ năng -> không bao giờ đè nhau ở mọi cỡ màn */
+/* 07/12 COMBAT HUD V6: đặt tiền tệ cạnh nút Pause; Cáo Thị -> Dị Sự xếp dọc; chỉ ghi DOM khi giá trị đổi */
+(function(){let sig='';function tick(){const hud=document.getElementById('hud');if(!hud||hud.hidden||!G||G.state!=='play')return;
+ const pb=$('#pauseBtn'),cr=$('#curRow'),q=$('#quests'),di=$('#diBar'),tb=$('#tbar'),joy=$('#joy');if(!pb||!cr)return;
+ if(di&&di.parentNode!==hud){di.classList.add('v6');hud.insertBefore(di,q?q.nextSibling:null)}
+ const hr=hud.getBoundingClientRect(),p=pb.getBoundingClientRect(),cw=cr.offsetWidth,ch=cr.offsetHeight;if(!p.width||!cw)return;
+ let right=hr.right-p.left+8,top=p.top-hr.top+(p.height-ch)/2,kt=0;
+ const t=tb?tb.getBoundingClientRect():null;
+ if(t&&hr.right-right-cw<t.right+8){right=hr.right-p.right;top=p.bottom-hr.top+4;kt=Math.round(top+ch+8)}
+ right=Math.round(right);top=Math.round(top);
+ const jt=joy&&joy.offsetHeight?joy.getBoundingClientRect().top-hr.top:hr.height;
+ let qx=0,qy=0,qw=0,qb=0,dh=0;if(q&&q.offsetWidth){const r=q.getBoundingClientRect();qx=Math.round(r.left-hr.left);qy=Math.round(r.top-hr.top);qw=Math.round(r.width);qb=Math.round(r.bottom-hr.top)}
+ const dOn=di&&!di.hidden&&q&&q.offsetWidth;
+ const vr0=$('#vbars');const s=[vr0?Math.round(vr0.getBoundingClientRect().right):0,right,top,kt,qx,qy,qw,qb,dOn?1:0,Math.round(jt)].join();if(s===sig)return;sig=s;
+ cr.style.setProperty('right',right+'px','important');cr.style.setProperty('top',top+'px','important');hud.style.setProperty('--v6kt',kt?kt+'px':'');
+ const gb=$('#godBtn'),vb=$('#vbars');if(gb&&vb&&matchMedia('(pointer:coarse),(max-height:520px)').matches){const v=vb.getBoundingClientRect(),gw=gb.offsetWidth;if(v.width)gb.style.setProperty('right',Math.round(hr.right-v.right-10-gw)+'px','important')}
+ const kb=$('#killbox');if(kb){if(kt)kb.style.setProperty('top',kt+'px','important');else kb.style.removeProperty('top')}
+ if(dOn){di.style.left=qx+'px';di.style.top=(qb+6)+'px';di.style.width=qw+'px';di.style.maxHeight=Math.max(24,jt-8-(qb+6))+'px'}
+}
+setInterval(tick,300);addEventListener('resize',()=>{sig=''})})();
 function hudFit(){const hud=$('#hud');if(!hud||hud.hidden)return;const vb=$('#vbars'),gb=$('#godBtn'),sk=$('#skills'),dh=$('#dashBtn');if(!vb||!sk||!dh)return;
- if(window.matchMedia('(pointer:coarse),(max-height:520px)').matches){vb.style.left=vb.style.right='';gb&&(gb.style.left=gb.style.right=gb.style.bottom='');return}/* 30/11 vòng cung: vị trí do CSS (#arcHud) */
+ if(window.matchMedia('(pointer:coarse),(max-height:520px)').matches){vb.style.left=vb.style.right='';gb&&(gb.style.left=gb.style.bottom='');return}/* 30/11 vòng cung: vị trí do CSS (#arcHud) */
  const low=(VIEW.on?(VIEW.rot?VIEW.W:VIEW.H):innerHeight)<=520;
  if(!low){vb.style.left=vb.style.right='';if(gb){gb.style.right=gb.style.bottom='';gb.style.left='';/* 26/11: CSS giả định ô kỹ năng rộng 222px nhưng ô to hơn (231px) nên nút Thần Giáng đè lên ô Q; đặt sát mép trái cụm kỹ năng thật */{const W0=VIEW.on?(VIEW.rot?VIEW.H:VIEW.W):innerWidth,k0=lrect(sk);if(k0&&k0.width>0&&getComputedStyle(gb).position!=='static')gb.style.setProperty('right',Math.round(W0-k0.left+8)+'px','important')}}return}
  const W=VIEW.on?(VIEW.rot?VIEW.H:VIEW.W):innerWidth,H=VIEW.on?(VIEW.rot?VIEW.W:VIEW.H):innerHeight,d=lrect(dh),k=lrect(sk);
@@ -10049,7 +10097,7 @@ function trMonAll(){if(!G||!G.training)return;trMonClear();const ks=trMonKeys(),
  P.x=X0-110;P.y=Y0;P.vx=P.vy=0;if(G.cam){G.cam.x=P.x+160;G.cam.y=P.y}
  notice('Kiểm quái: '+n+' loại','Dòng đầu quái thường, rồi Tinh Anh, mini-boss, trùm · đi sang phải để xem')}
 function trMonAnim(kind){for(const e of G.enemies){if(!e.trLbl)continue;const m=ESPR[e.type],h=m&&CH[m[0]];
-  if(kind==='atk'){if(h&&h.meta.pack){e.artStart=G.t;e.artLead=.5;e.artImpact=null;setTimeout(()=>{if(G&&e){e.artStart=null;e.artImpact=G.t}},520)}else{e.st='wind';setTimeout(()=>{e.st='move'},1000)}}
+  if(kind==='atk'){if(h&&h.meta.pack){e.artStart=G.t;e.artLead=.5;e.artImpact=null;later(0.52,()=>{if(G&&e){e.artStart=null;e.artImpact=G.t}})}else{e.st='wind';later(1,()=>{e.st='move'})}}
   else if(kind==='hit'){e.trHit=G.t;e.artHit=G.t}
   else if(kind==='run'){e.artMoving=!e.artMoving}}}
 const TRAR=new WeakMap();
@@ -14740,7 +14788,7 @@ window.__demoQuestVfx = function(){
  if(q.p+step<q.n){
   q.p+=step;
   renderQuests();
-  setTimeout(()=>{if(G&&!q.done)completeQuest(q)},240);
+  later(0.24,()=>{if(G&&!q.done)completeQuest(q)});
  }else{
   completeQuest(q);
  }
@@ -15300,7 +15348,7 @@ window.__PERF=PERF;{let k=0;try{k=localStorage.getItem('tdst_perf')==='1'}catch(
 function viewSync(){for(const b of document.querySelectorAll('.seg[data-seg="view"] button'))b.classList.toggle('on',b.dataset.v===(SET.view||'vua'))}
 function viewSet(v){SET.view=v;saveSet();resize();viewSync()}
 document.addEventListener('click',e=>{const b=e.target.closest('.seg[data-seg="view"] button');if(b)viewSet(b.dataset.v)});
-function togglePause(){if(!G||G.state!=='play')return;G.paused=!G.paused;$('#pause').hidden=!G.paused;$('#lowfx2').checked=LOWFX;if(G.paused){pauseStats();setSnd();$('#optShake').checked=SET.shake;$('#optNums').checked=SET.nums;resSync();{const p=$('#optPerf');if(p)p.checked=PERF.on}}joy.on=false;joyEl.hidden=true;tutRender()}
+function togglePause(){if(!G||G.state!=='play')return;G.paused=!G.paused;$('#pause').hidden=!G.paused;$('#lowfx2').checked=LOWFX;if(G.paused){for(const k in keys)keys[k]=false;try{cancelSkillAim();P.manualQueue=null}catch(e){}pauseStats();setSnd();$('#optShake').checked=SET.shake;$('#optNums').checked=SET.nums;resSync();{const p=$('#optPerf');if(p)p.checked=PERF.on}}joy.on=false;joyEl.hidden=true;tutRender()}
 $('#resumeBtn').addEventListener('click',togglePause);
 let quitArm=0;
 $('#quitBtn').addEventListener('click',()=>{if(!quitArm){quitArm=1;$('#quitBtn').textContent=G&&G.route?'Xác nhận bỏ trận? (giữ mốc ải)':'Xác nhận bỏ trận?';$('#quitBtn').classList.add('warn');setTimeout(()=>{quitArm=0;$('#quitBtn').textContent='Bỏ trận';$('#quitBtn').classList.remove('warn')},5000);return}quitArm=0;$('#quitBtn').textContent='Bỏ trận';$('#quitBtn').classList.remove('warn');G.paused=false;$('#pause').hidden=true;P.hp=0;endRun(false)});
