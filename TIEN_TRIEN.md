@@ -42,6 +42,11 @@
 
 - Quỷ Bùn thử 1 lượt Creator → Edit image → Pixen, 128 × 128, No Background, Auto-add Off, tăng tương phản mảng sọ trên nền Hoàng Tuyền. Bbox giữ (31,46,97,124) và cao 78 px. Mảng sọ tách nền hơn nhưng kết quả đổi khối đầu và viền tay, có 2.013 pixel thay đổi dưới sọ (từ hàng 76), nên chưa chọn thay Idle nguồn. Đã xuất ảnh 1×/4× và video tĩnh. Tổng 4 lượt PixelLab. Kiểm Creator Classic/Pixen/Pro không tìm thấy điều khiển mask. Để tiếp tục chỉnh cục bộ, cần PixelLab Inpaint qua Pixelorama/Aseprite hoặc được chủ game duyệt dùng API/MCP chính thức. Chưa đổi atlas game.
 
+- Chủ game đã duyệt dùng PixelLab API/MCP chính thức. ZIP bàn giao `(2)` qua CRC, Idle Khô Cốt 85 px đồng nhất byte với ZIP `(1)`. Đã khoanh mask 128 × 128, 181 px trắng ở mép sau mũ, bbox (52,40,68,66), lưu `kho-cot-mask-mep-mu.png`. Schema Inpaint v3 đã xác nhận trắng=sửa, đen=giữ. Đọc `/v2/balance` qua cấu hình proxy ghi trong repo trả HTTP 401 và chưa có credential PixelLab trong phiên. Chưa gửi lệnh tạo, tổng 4 lượt. Khi xác thực sẵn sàng, xác minh balance rồi chạy đúng một lượt, kiểm diff ngoài mask, chiều cao và neo, xuất ảnh/clip so với Sơn Tặc.
+
+
+- QA Huyền Lang Yêu / Ma Khuyển Vương: dải PNG ZIP (2) có 31/31 khung Idle, Run, Attack, Hit, Death trùng RGBA khi bỏ 3 cột đệm bên phải ô Huyền Lang. Đây là cặp duy nhất trùng Idle sau crop alpha trong 45 atlas. Metadata `main` vẫn ghi Huyền Lang w108 scale 0,84, Ma Khuyển w105 scale 1,24, cùng neo (53,107). Idle trong game khoảng 80 và 118 px; mẫu Huyền Lang 102 px làm hai cấp gần nhau hơn. Giữ atlas Huyền Lang hiện hành; khi làm Ma Khuyển, ưu tiên silhouette riêng (vai lệch, bờm gáy gãy, dấu ấn xích lớn) trước khi dựng animation, giữ hướng và nhận diện sói. Đã xem trên nền Hoàng Tuyền ở 1×/2×, không dùng thêm lượt.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
