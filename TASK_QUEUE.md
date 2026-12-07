@@ -8,4 +8,4 @@
 | DS-3 | Dị Sự ải Boss; sprite Huyết Quan riêng | chưa giao | | TODO (backlog) | |
 | P0 | Chỉ số / trang bị (S0–S3) | Claude phiên P0 | công thức chiến đấu, chỉ số, trang bị | DOING (S0–S3 DONE 07/12, migration BẬT) | S4 phối hợp Prompt 07 (Combat Lab), S6 phối hợp Prompt 03, S5 Alpha; Prompt 02 EQUIPMENT_DESIGN.md chờ nội dung prompt |
 | BAL | Cân bằng số liệu toàn game | chưa giao | | TODO | làm tập trung sau |
-| ART-QUAI | Đồng bộ Idle bộ quái bằng PixelLab | Codex | Gói bàn giao 51 mục; ưu tiên `quai_04_vong_hon`, `quai_06_oanhon_xa`, `quai_12_quy_bun`; xuất bản ứng viên riêng | BLOCKED | Đã đăng nhập; Vong Hồn thử 1 lượt Pixen chưa đạt; chỉnh mặt nạ cần Pixelorama có WebGL 2. Xem mục ART-QUAI trong `TIEN_TRIEN.md`. |
+| ART-QUAI | Đồng bộ Idle bộ quái bằng PixelLab | Codex | Gói bàn giao 51 mục; ưu tiên `quai_04_vong_hon`, `quai_06_oanhon_xa`, `quai_12_quy_bun`; xuất bản ứng viên riêng | BLOCKED | Đã đăng nhập; Vong Hồn thử 2 lượt Pixen chưa đạt; chỉnh mặt nạ cần Pixelorama có WebGL 2. Xem mục ART-QUAI trong `TIEN_TRIEN.md`. |
