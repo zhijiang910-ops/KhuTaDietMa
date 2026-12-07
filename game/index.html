@@ -5896,7 +5896,16 @@ html body #menu.vaf .vfPill{padding:0 4px!important;gap:2px!important;font-size:
 html body #menu.vaf .vfPill small{display:none!important}
 html body #menu.vaf .vaTrailHdr{font-size:6.5px!important}
 }
-</style></head>
+</style><style id="lowFurn">
+@media (max-height:300px){
+html body #lbm.fr3 .ldmat small{display:none!important}
+html body #lbm.fr3 .ldmat{padding:calc(var(--u)*3) calc(var(--u)*6)!important;min-height:0!important}
+html body #lbm.fr3 .ldCaulBox{min-height:calc(var(--u)*120)!important;flex:1 0 auto!important}
+html body #lbm.fr3 .ldCaulBox>small{display:none!important}
+html body #lbm.fr3 .ldCaulImg{height:calc(var(--u)*92)!important;max-height:none!important;min-height:36px!important;flex:none!important}
+}
+</style>
+</head>
 <body>
 <canvas id="cv"></canvas>
 <div id="ldg" role="status" aria-live="polite"><div class="lbg"></div><div class="lv"></div><img class="lt" src="assets/ui/loading/tieude.webp" alt="Khử Tà Diệt Ma">
