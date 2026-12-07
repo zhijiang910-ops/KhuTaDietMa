@@ -6348,6 +6348,15 @@ html body #hud #quests #qHead{padding:2px 6px 2px 5px!important}
 html body #hud #quests #qList{padding:2px 4px 3px!important}
 html body #hud #quests .qi{padding:2px 3px 3px!important}
 html body #hud #quests:before,html body #hud #quests:after{transform:scale(.75)}
+html body #hud #topRow{position:absolute;left:max(204px,calc(env(safe-area-inset-left) + 200px));right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;flex-wrap:nowrap;align-items:center;gap:10px;z-index:6;pointer-events:none}
+html body #hud #topRow>*{pointer-events:auto}
+html body #hud #topRow #top{position:relative!important;left:auto!important;top:auto!important;right:auto!important;transform:none!important;width:auto!important;max-width:520px;margin:0 0 0 auto!important;flex:1 1 0;min-width:0;display:block!important}
+html body #hud #topRow #top #tbar{width:100%!important;box-sizing:border-box;min-width:0}
+html body #hud #topRow #top #tbar #wbar{min-width:24px;flex:1 1 auto}
+html body #hud #topRow #top #wtime{position:absolute!important;top:calc(100% + 4px)!important;left:50%!important;transform:translateX(-50%)!important;margin:0!important;white-space:nowrap}
+html body #hud #topRow #curRow{position:static!important;flex:none;top:auto!important;right:auto!important;left:auto!important;margin:0!important}
+html body #hud #topRow #pauseBtn{position:relative!important;right:auto!important;top:auto!important;left:auto!important;flex:none;margin:0!important}
+@media (max-width:700px){html body #hud #topRow{gap:6px!important;left:max(198px,calc(env(safe-area-inset-left) + 194px))!important}html body #hud #topRow #top #tbar{padding-left:9px!important;padding-right:9px!important;gap:5px!important}html body #hud #topRow #top #tbar #wtxt{display:none!important}}
 </style>
 <style id="gearTip2">/* 07/12 panel chi tiết: tên trái / giá trị phải, nhóm ngăn bằng đường kẻ mảnh, dòng chính vàng nhạt, dòng phụ xanh ngọc */
 #inv #ipStat .gtip .gtn{color:var(--rc,#f0e0c0)!important}
@@ -9410,20 +9419,15 @@ setInterval(viewApply,500);
 
 /* HUD điện thoại ngang: đo vị trí thật của nút Lướt và cụm kỹ năng rồi đặt thanh máu nằm giữa, nút Thần Giáng ngồi trên cụm kỹ năng -> không bao giờ đè nhau ở mọi cỡ màn */
 /* 07/12 COMBAT HUD V6: đặt tiền tệ cạnh nút Pause; Cáo Thị -> Dị Sự xếp dọc; chỉ ghi DOM khi giá trị đổi */
-(function(){let sig='';function tick(){const hud=document.getElementById('hud');if(!hud||hud.hidden||!G||G.state!=='play')return;
- const pb=$('#pauseBtn'),cr=$('#curRow'),q=$('#quests'),di=$('#diBar'),tb=$('#tbar'),joy=$('#joy');if(!pb||!cr)return;
+(function(){let sig='';{const h=document.getElementById('hud'),t=document.getElementById('top'),c=document.getElementById('curRow'),pb=document.getElementById('pauseBtn');if(h&&t&&c&&pb&&!document.getElementById('topRow')){const r=document.createElement('div');r.id='topRow';h.insertBefore(r,t);r.append(t,c,pb)}}
+function tick(){const hud=document.getElementById('hud');if(!hud||hud.hidden||!G||G.state!=='play')return;
+ const q=$('#quests'),di=$('#diBar'),joy=$('#joy');
  if(di&&di.parentNode!==hud){di.classList.add('v6');hud.insertBefore(di,q?q.nextSibling:null)}
- const hr=hud.getBoundingClientRect(),p=pb.getBoundingClientRect(),cw=cr.offsetWidth,ch=cr.offsetHeight;if(!p.width||!cw)return;
- let right=hr.right-p.left+8,top=p.top-hr.top+(p.height-ch)/2,kt=0;
- const t=tb?tb.getBoundingClientRect():null;
- if(t&&hr.right-right-cw<t.right+8){right=hr.right-p.right;top=p.bottom-hr.top+4;kt=Math.round(top+ch+8)}
- right=Math.round(right);top=Math.round(top);
+ const hr=hud.getBoundingClientRect();
  const jt=joy&&joy.offsetHeight?joy.getBoundingClientRect().top-hr.top:hr.height;
  let qx=0,qy=0,qw=0,qb=0,dh=0;if(q&&q.offsetWidth){const r=q.getBoundingClientRect();qx=Math.round(r.left-hr.left);qy=Math.round(r.top-hr.top);qw=Math.round(r.width);qb=Math.round(r.bottom-hr.top)}
  const dOn=di&&!di.hidden&&q&&q.offsetWidth;
- const vr0=$('#vbars');const s=[vr0?Math.round(vr0.getBoundingClientRect().right):0,right,top,kt,qx,qy,qw,qb,dOn?1:0,Math.round(jt)].join();if(s===sig)return;sig=s;
- cr.style.setProperty('right',right+'px','important');cr.style.setProperty('top',top+'px','important');hud.style.setProperty('--v6kt',kt?kt+'px':'');
-  const kb=$('#killbox');if(kb){if(kt)kb.style.setProperty('top',kt+'px','important');else kb.style.removeProperty('top')}
+ const vr0=$('#vbars');const s=[vr0?Math.round(vr0.getBoundingClientRect().right):0,qx,qy,qw,qb,dOn?1:0,Math.round(jt)].join();if(s===sig)return;sig=s;
  if(dOn){di.style.left=qx+'px';di.style.top=(qb+6)+'px';di.style.width=qw+'px';di.style.maxHeight=Math.max(24,jt-8-(qb+6))+'px'}
 }
 setInterval(tick,300);addEventListener('resize',()=>{sig=''})})();
