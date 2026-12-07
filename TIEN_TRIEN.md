@@ -6,6 +6,13 @@
 - P0 chỉ số/trang bị: phiên P0 đang làm (S0–S3).
 - Các mục bên dưới là lịch sử 24–25/11, có thể đã cũ.
 
+### ART-QUAI · bàn giao 07/12
+- Nguồn: ZIP đính kèm `ban-giao-toan-bo-quai-khu-ta-diet-ma(1).zip`, atlas tại `ce6d741`. ZIP qua kiểm tra toàn vẹn. 51 mục: 24 thường, 6 Thủ Lĩnh, 15 atlas Tinh Anh/Boss, 6 Idle bổ sung. Mở `DOC-TRUOC.md` và `DANH-SACH-VA-SO-DO.csv` trong ZIP để định vị file.
+- Mốc `tham-chieu/main-a-104px-ao-diu.png`: canvas 128×128, bbox alpha (48,14,86,118), cao 104 px. So ngang 1×, phóng 5× nearest-neighbor. Đo riêng thân và phần nhô, đo sọ tới cằm bỏ tóc/mũ/sừng. Quái thường/Tinh Anh giữ nhỏ hơn Main khi vào game. Dùng góc 3/4, màu âm giới, cụm pixel rõ và viền tối. Giữ nguồn nguyên bản.
+- Ưu tiên Idle `quai_04_vong_hon` (atlas 73 → mẫu 72 px), `quai_06_oanhon_xa` (67 → 85), `quai_12_quy_bun` (62 → 78). Đây là mẫu có sẵn, chưa phải kết quả phiên này. Vong Hồn: tách tóc đen và nếp áo khỏi nền tối. Khô Cốt: đọc rõ sọ, tay và cung ở 1×. Quỷ Bùn: đọc khối bùn nặng và tay, giữ độ khác biệt với Thủ Lĩnh. Trước mỗi lượt, xác nhận ảnh đầu vào, vùng sửa, canvas, hướng nhìn, nền alpha và chi phí hiển thị. Thử một ứng viên Idle mỗi lần, đối chiếu gốc và Main, chỉ giữ bản tốt hơn, chốt Idle rồi dựng animation.
+- So sơ bộ bảng Idle: giữ Âm Binh Thủ Lĩnh (thân 99, toàn hình 127, 36 khung), Man Giáp và Hắc Vũ (36 khung/bộ), cùng Ngưu Đầu, Mã Diện, Hắc/Bạch Vô Thường đã đạt. So tiếp Quỷ Bùn Thủ Lĩnh với bản thường (114,8 px, còn dấu hiệu hình dáng cấp bậc khác mạnh), Khô Cốt với Quái Liêm Hồn Sứ, và Huyền Lang với Ma Khuyển Vương (silhouette gần nhau). Sáu Idle bổ sung: Tinh Anh 97–99 px, ba Boss Sư Đà Lĩnh 174–185 px. Hoàng Nha có đầu ước tính 88 px, cần đo lại phần sọ riêng. Đây là nhận xét từ bảng Idle, nghiệm thu từng bộ và kiểm trong game còn treo.
+- PixelLab mở tới Sign in. Chờ đăng nhập trong tab phiên làm việc. 0 lượt đã dùng, 0 asset mới, 0 asset game sửa. Bước tiếp theo: chạy Idle Vong Hồn trước, rồi Khô Cốt và Quỷ Bùn. Kiểm `size_check.py` và hiển thị trong game trước khi tích hợp.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
