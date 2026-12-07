@@ -581,3 +581,12 @@ Ba con số chủ game hỏi:
   - Đồ độc quyền giữ baseline (tiền tố 異, chưa chỉ số riêng).
   - Hỉ Khí +12 May mắn chờ P0.
   - Không thêm Dị Sự, không cân bằng chính thức.
+
+## 19. Nghiệm thu kỹ thuật mục 18 · Prompt 14 HOÀN THÀNH KỸ THUẬT (07/12)
+- **Chốt:** 24% theo save, tối đa 1 Dị Sự mỗi chặng 5 ải, không reroll khi thoát vào lại, không giới hạn ngày; điều kiện tự nhiên, không hiện nhiệm vụ; ngưỡng (`minT` 15, `dueMax` 75, `afkT` 5, `quietR` 280, ngưỡng `trig` từng Dị Sự) là config TẠM trong `DISU_CFG`/`DISU_DEFS`, cân bằng ở Alpha.
+- **Fallback 75 giây** chỉ chạy khi chặng đã trúng 24% (`diSpawnTry` kiểm `diElig` trước), đồng hồ `T.t` chỉ tăng khi đang chơi: Tạm dừng/menu đã dừng vòng cập nhật; thêm AFK = đứng yên và không hạ quái quá 5 giây thì không tính (`diTrack`, `T.idle`).
+- **Đả Tường** đo quãng đường bằng tọa độ thế giới (`P.x/P.y`), bỏ bước nhảy >300 px (dịch chuyển).
+- **Chọn ổn định, cân phân bố** (`diDesig`): mỗi chặng chọn trước 1 Dị Sự theo trọng số `w` từ hạt giống save + chặng; ải không đủ tư cách cho nó thì chọn trong danh sách của ải (hạt giống thêm ải + map). Danh sách xếp theo mã nên không phụ thuộc thứ tự code; chỉ điều kiện của Dị Sự định sẵn mới gọi nó ra, nên nhiều điều kiện cùng đạt không đổi kết quả.
+- **Phân bố mô phỏng** (2000 lượt × 3 lối đánh): tổng 23,0 / 23,8 / 24,3%, đủ 5 loại, loại nhiều nhất ≤30% (trước khi định sẵn: tới 42%). Âm Binh ít nhất khi đánh thưa (cần ải ≥3 và ≥10 quái).
+- **Giữ nguyên:** thưởng độc quyền, Hỉ Khí (chờ P0), sửa Âm Binh/Đả Tường, API `diLibView()` + `DISU_HOOKS` cho Prompt 19.
+- **Hồi quy:** `disu_spawn` 11/11 (852×393, 550×278), `disu_all` 25/25 (852×393, 550×278), `disu_huyetquan` 19/19 (811×260), `disu_reload` 18/18 (956×440), `disu_engine` 18/18.
