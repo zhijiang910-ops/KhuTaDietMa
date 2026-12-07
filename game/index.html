@@ -6105,6 +6105,25 @@ html body #lbm.fr3 .tbcgrid .tbcc.no .tbci{opacity:.5}
 .pnav button.on span{color:#FFF3D6!important}
 #lbm.fr3 .pnav button.on .pnic,#inv .pnav button.on .pnic,#menu.vaf .pnav button.on .pnic{transform:translateY(-50%)!important}
 </style>
+<style id="uxGlobal">
+/* 07/12 UI V4 — component dùng chung: Screen Header, Back Button */
+/* Screen Header: cùng font/cỡ/độ đậm/màu, KHÔNG icon đứng trước tiêu đề */
+html body #lbm .fT::before,html body #menu.vaf .fT::before{display:none!important;content:none!important}
+html body #inv .ipT,html body #lbm.fr3 .fT,html body #menu.vaf .fT,html body #lbm.dtbg .dtT{font-family:"Noto Serif Display","Noto Serif",serif!important;font-weight:700!important;font-size:calc(var(--u)*60)!important;letter-spacing:.02em!important;color:#F3DDB0!important;-webkit-text-fill-color:#F3DDB0;line-height:1.3!important}
+/* Back Button: mũi tên + chữ cùng trục, khoảng 6px, chữ serif SemiBold ngà */
+html body .fX,html body .ipX,html body .dtX{font-family:"Noto Serif",serif!important;font-weight:600!important;font-size:max(7.5px,calc(var(--u)*21))!important;color:#F5E6CE!important;gap:5px;letter-spacing:0;text-shadow:0 1px 0 #000,0 0 3px rgba(0,0,0,.7)}
+html body .fX .bkw{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.bk{display:inline-block;flex:none;width:1.1em;height:.72em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M17 6H2M7 1L2 6l5 5' fill='none' stroke='%23F5E6CE' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;margin-right:5px}
+html body .fX .bkw .bk{margin-right:0}
+/* Bí Cảnh: 3 thẻ cùng bố cục — bỏ tên lặp ở chân thẻ, nhãn mốc dưới dòng phụ, chân thẻ gọn */
+html body #lbm.fr3 .amRCard:not(.lock) .amRBot>b{display:none}
+html body #lbm.fr3 .amRRib{top:calc(var(--u)*88)!important;right:calc(var(--u)*10)!important}
+html body #lbm.fr3 .amRTop b{font-weight:700!important}
+html body #lbm.fr3 .amRTop small{font-family:"Noto Serif",serif;opacity:.88}
+html body #lbm.fr3 .amRBot span{color:#D1C3AA}
+html body #lbm.fr3 .amRCard.lock .amRTop b{color:#cdbd9f!important}
+html body #lbm.fr3 .amRCard.lock .amRBot b{color:#cdbd9f!important}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -6219,7 +6238,7 @@ html body #lbm.fr3 .tbcgrid .tbcc.no .tbci{opacity:.5}
 </section>
 <section id="menu" class="screen vaf" hidden>
  <div class="lbmp vafp"><div class="vafB" id="vafB">
-  <nav class="pnav" id="vNav"></nav><div class="fT">Lịch Luyện</div><button class="fX" id="vX" type="button" aria-label="Trở lại sảnh" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
+  <nav class="pnav" id="vNav"></nav><div class="fT">Lịch Luyện</div><button class="fX" id="vX" type="button" aria-label="Trở lại sảnh" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>
   <div class="vahide" hidden><div id="genders" class="row2"></div><div id="weapons"></div><button id="backLobby" class="btn" type="button">Về sảnh</button><div class="keys"></div></div>
   <section class="fp fpaper nvp vaL mapp" style="left:14.0%;top:22.2%;width:46.8%;height:57.6%">
    <div class="frib vaRibL"><span>Sa Bàn · <b id="mapName" style="color:#ffd87a"></b></span><em id="vaTotalStars" class="vaStarSum"></em></div>
@@ -6328,7 +6347,7 @@ html body #lbm.fr3 .tbcgrid .tbcc.no .tbci{opacity:.5}
  <div class="ipf v3" role="dialog" aria-label="Hành Nang">
   <nav class="pnav" id="ipNav"></nav>
   <h2 class="ipT" style="left:31.10%;top:4.25%;width:28.11%;height:14.88%">Hành Nang</h2>
-  <button id="invBackTop" class="ipX" type="button" aria-label="Trở lại sảnh" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="ar">← </span>Trở lại</button>
+  <button id="invBackTop" class="ipX" type="button" aria-label="Trở lại sảnh" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><i class="bk"></i>Trở lại</button>
   <div class="ipRes" id="ipRes" style="left:62.20%;top:15.52%;width:27.21%;height:4.25%"></div>
   <b class="ipP" style="left:21.53%;top:23.91%;width:12.56%;height:6.38%">Đang mặc</b><b class="ipP ipPBag" style="left:53.53%;top:23.91%;width:11.40%;height:6.38%">Túi đồ</b>
   <div class="ipTabs" id="ipTabs"><button data-tab="all" style="left:44.74%;top:31.14%;width:5.68%;height:4.78%" class="on"><span class="tl">Tất cả</span><span class="ts">Tất cả</span></button><button data-tab="vk" style="left:50.84%;top:31.14%;width:5.26%;height:4.78%"><span class="tl">Vũ khí</span><span class="ts">Vũ khí</span></button><button data-tab="ao" style="left:56.58%;top:31.14%;width:5.32%;height:4.78%"><span class="tl">Áo</span><span class="ts">Áo</span></button><button data-tab="phap" style="left:62.38%;top:31.14%;width:5.38%;height:4.78%"><span class="tl">Phụ kiện</span><span class="ts">Phụ</span></button><button data-tab="vat" style="left:68.24%;top:31.14%;width:5.32%;height:4.78%"><span class="tl">Khác</span><span class="ts">Khác</span></button></div>
@@ -11063,7 +11082,7 @@ function renderTBC(){$('#lbmT').textContent='Vạn Tượng Lục';const D=vtAll
  const all=tbcCount(),cur=VT_CATS.find(c=>c[2]===tbcTab)||VT_CATS[1];
  const card=(e,i)=>`<div class="tbcc${e.own?'':' no'}" data-vt="${i}" tabindex="0"><div class="tbci">${e.slot?'<canvas data-s="'+e.slot+'" data-n="'+e.n+'" data-t="'+(e.tier||0)+'"></canvas>':'<b>'+e.g+'</b>'}</div><span class="tbcn">${e.n}</span><em>${e.det}</em></div>`;
  let idx=0;window.__vtList=[];
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Vạn Tượng Lục</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Vạn Tượng Lục</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>
  <section class="fp fpaper nvp" style="left:14.2%;top:23%;width:30%;height:66%"><div class="frib">Danh mục · ${all.own}/${all.all}</div><div class="uxpad"><div class="vtcats">${VT_CATS.map(([ic,n,k])=>{const c=cnt(k);return `<button type="button" data-tbc="${k}" class="vtcat${tbcTab===k?' on':''}" aria-label="${n}"><img src="assets/ui/icons/i_${ic}.webp?v=0712ic" alt="" draggable="false"><span>${n}</span><small>${c[0]}/${c[1]}</small></button>`}).join('')}</div></div></section>
  <section class="fp fpaper nvp" style="left:45.2%;top:23%;width:51.4%;height:66%"><div class="frib">${cur[1]}</div><div class="uxpad"><div class="vtdet" id="vtDet"><b>Chạm một mục để xem chi tiết</b></div>
   ${D[tbcTab].map(s_=>`<div class="fgh">${s_.h} (${s_.list.filter(e=>e.own).length}/${s_.list.length})</div><div class="tbcgrid">${s_.list.map(e=>{window.__vtList.push(e);return card(e,idx++)}).join('')}</div>`).join('')}
@@ -11072,7 +11091,7 @@ function renderTBC(){$('#lbmT').textContent='Vạn Tượng Lục';const D=vtAll
  $('#lbmB').querySelectorAll('canvas[data-s]').forEach(cn=>{try{drawItemIcon(cn,{id:'tbc',slot:cn.dataset.s,tier:+cn.dataset.t,st:1,name:cn.dataset.n,base:{},aff:[]})}catch(e){}})}
 $('#lbmB').addEventListener('click',e=>{if(lbmK!=='tangbao')return;const b=e.target.closest('[data-tbc]');if(b){tbcTab=b.dataset.tbc;renderTBC();return}const c=e.target.closest('[data-vt]');if(!c)return;const it=(window.__vtList||[])[+c.dataset.vt],box=$('#vtDet');if(!it||!box)return;$('#lbmB').querySelectorAll('.tbcc.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');box.innerHTML='<b>'+it.n+'</b><em>'+it.det+'</em><small>'+(it.d||'')+'</small>'});
 function renderCD(){$('#lbmT').textContent='Cài Đặt';const bv=window.__BUILD&&window.__BUILD.indexOf('__')!==0?window.__BUILD:'0412p5';
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Cài Đặt</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Cài Đặt</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>
  <section class="fp fpaper nvp" style="left:14.2%;top:23%;width:40.5%;height:66%"><div class="frib">Âm Thanh & Chiến Đấu</div>
   <div class="uxpad">
    <div class="uxbox">
@@ -11200,7 +11219,7 @@ function nvDetailHTML(){const s=lobbyStats(),eb=equipBonus(),bb=bookBonus(),tc=(
   if(rows.length)out.push(`<div class="fgh">${gn}</div>`+rows.join(''))}
  return out.join('')||'<p class="fno">Chưa có chỉ số phụ cộng thêm.</p>'}
 function renderNV(){nvInfo=null;$('#lbmT').textContent='Nhân Vật';const P0=prof()||{},S0=(typeof SECTS!=='undefined'&&SECTS[P0.sect])||{};
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Nhân Vật</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Nhân Vật</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>
  <section class="fp nvl" style="left:14.2%;top:23%;width:40.5%;height:66%"><div class="fyard"><canvas id="nvHero" class="fhero" width="320" height="300" aria-label="Nhân vật đang dùng"></canvas></div><div class="fid"><b class="fnm">${P0.name||''}</b><span>Cấp ${P0.lv||1}${S0.n?' · '+S0.n:''}</span><span>Lực chiến <b id="nvCp">${lobbyPower().toLocaleString('vi-VN')}</b></span></div><div class="nvacts"><button class="fbt" data-nv="kynang" type="button"><i style="background-image:url(assets/ui/lobby/nv_kynang.webp)"></i><b>Kỹ Năng</b></button><button class="fbt alt" data-nv="ngoaihinh" type="button"><i class="mir"></i><b>Ngoại Hình</b></button></div></section>
  <section class="fp fpaper nvp nvp16" style="left:56.4%;top:23%;width:40.2%;height:66%"><div class="frib">Thuộc tính</div>${nvTabsHTML()}<div class="fbody nvb16" id="nvBody">${nvStatsHTML()}</div></section>`;
  popNav('fNav','inv',false,'nhanvat');nvHeroDraw();window.__nvT=setInterval(()=>{if($('#lbm').hidden||lbmK!=='nhanvat'){clearInterval(window.__nvT);return}nvHeroDraw()},125)}
@@ -11394,7 +11413,7 @@ function renderKN(){$('#lbmT').textContent='Kỹ Năng · Bí Tịch';
   const row4=`<div class="knrow kr3"><b class="knrl">Nội tại</b><div class="knrc" style="--np:${NP}">${Array.from({length:NP},(_,i)=>cell(GR.pas[i],'N'+(i+1))).join('')}</div></div>`;
   const x=knSel==='__dash'?{id:'__dash',name:'Lướt',icon:'L',kind:'dash'}:kit.find(y=>y.id===knSel)||kit[0]||{};
     const sOn=sec().on&&SEC[sec().on]?SEC[sec().on].n:'Chưa trang bị';
-  $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Kỹ Năng</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>${subNav}
+  $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Kỹ Năng</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>${subNav}
   <section class="fp fpaper nvp knL" style="left:14.2%;top:23%;width:44.5%;height:66%"><div class="frib">Võ Học ${W.name}</div>
    <div class="uxpad knLp">
     <div class="kngrp">${grid6}${row4}</div>
@@ -11426,7 +11445,7 @@ function renderKN(){$('#lbmT').textContent='Kỹ Năng · Bí Tịch';
  </div>`;
  const canUp=!atMax&&curM.bag>=1&&(save.ngoc||0)>=c.ngoc&&(save.linhhon||0)>=c.hon&&(M.duoc||0)>=c.duoc&&(M.hiem||0)>=c.hiem;
  const secEquipBtn=curM.sec&&curM.lv>=1?`<button type="button" class="uxbtn sec" data-secon="${curM.sec}" style="width:100%">${sec().on===curM.sec?'✓ Đang trang bị Thân pháp Lướt này (Bấm để tháo)':'Trang bị làm Thân pháp Lướt'}</button>`:'';
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Bí Tịch</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>${subNav}
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Bí Tịch</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>${subNav}
  <section class="fp fpaper nvp" style="left:14.2%;top:23%;width:44.5%;height:66%"><div class="frib">${catTitle}</div>
   <div class="uxpad"><div class="btgrid">${cards}</div></div>
  </section>
@@ -11473,7 +11492,7 @@ function renderDT(tickOnly){const i=dtInfo(),s0=staTick();$('#lbmT').textContent
  if(!dtBusy){const sb=save.dtb;dtBites=sb&&sb.key===i.key?Math.min(DT.bites,sb.n|0):0}
  const lit=i.open&&i.rem<=0?DT.bites:i.open?dtBites:0;
  const tm=i.open?hh(i.h):hh(i.next.h),st=i.open?(i.rem>0?`Khung ${hh(i.h)} đang mở · còn <b id="dtLeft" style="color:#6fd4b0">${mmss(i.left)}</b>`:`Đã nhận lộc khung ${hh(i.h)} · đóng sau <b id="dtLeft">${mmss(i.left)}</b>`):`Mở khung kế (${hh(i.next.h)}) sau <b id="dtLeft" style="color:#ffd88a">${mmss(i.next.inMs)}</b>`,get=i.open?Math.max(0,Math.min(i.rem,STA.cap-s0.v)):DT.amt;
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Sự Kiện</div><button class="fX" id="fX" type="button" aria-label="Trở lại sảnh" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Sự Kiện</div><button class="fX" id="fX" type="button" aria-label="Trở lại sảnh" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>
  <section class="fp fpaper nvp" style="left:14.2%;top:23%;width:40.5%;height:66%"><div class="frib">Đàn Lễ Thụ Lộc</div>
   <div class="skStage">
    <div class="skev"><div><b>Thụ Lộc Hằng Ngày</b><div style="font-size:.86em;color:#d6c5a4">07:00 · 14:00 · 21:00 (giờ Việt Nam)</div></div><em class="${canEat?'':'wait'}">${canEat?'Đang mở':i.open&&i.rem<=0?'Đã nhận':'Chờ mở'}</em></div>
@@ -11557,7 +11576,7 @@ const RECIPE=[{k:'cuong',n:'Cuồng Huyết Đan',g:'狂',c:'#ff8a3a',need:{duoc
  {k:'trucco',n:'Trúc Cơ Đan',g:'築',c:'#78d4ff',need:{duoc:2,hiem:1},d:'Đan cố bản vĩnh viễn: cộng thẳng +'+TRUCCO.hp+' Sinh lực tối đa cho nhân vật. Mỗi mức sao Lịch Luyện hoàn thành mở thêm 1 giới hạn dùng.',ok:()=>(save.trucco||0)<truccoMax(),lim:()=>'Đã phục dụng '+(save.trucco||0)+'/'+truccoMax()+' (tối đa 5)'}];
 function canCraftAnyDan(){const m=mats();return RECIPE.some(r=>r.ok()&&Object.entries(r.need).every(([k,v])=>(m[k]||0)>=v))}
 function renderLD(msgTxt){$('#lbmT').textContent='Luyện Đan';const m=mats();
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Luyện Đan</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Luyện Đan</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>
  <section class="fp fpaper nvp ldL" style="left:14.2%;top:23%;width:36.8%;height:66%"><div class="frib">U Minh Đan Đỉnh & Linh Dược</div>
   <div class="uxpad" style="justify-content:space-between;gap:calc(var(--u)*7)">
    <div class="ldCaulBox">
@@ -11606,7 +11625,7 @@ const CM={test:true,start:'wukong',price:30,cur:'Đồng Tệ',shardNeed:3,w:{wu
 function gods(){const g=save.gods||(save.gods={own:[CM.start],shard:0});if(!g.own.includes(CM.start))g.own.unshift(CM.start);return g}
 function godOwned(k){return gods().own.includes(k)}
 function renderCM(msg){$('#lbmT').textContent='Thỉnh Thần';const g=gods(),keys=Object.keys(GODS);
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Thỉnh Thần</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Thỉnh Thần</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>
  <section class="fp fpaper nvp" style="left:14.2%;top:23%;width:33.5%;height:66%"><div class="frib">Đàn Thỉnh Thần</div>
   <div class="uxpad" style="justify-content:space-between">
    <div style="display:flex;flex-direction:column;gap:calc(var(--u)*8)">
@@ -11656,7 +11675,7 @@ function renderLVK(msg){ensureLobbyStarterGear();$('#lbmT').textContent=lvkMode=
    const nxT=Math.min((typeof TIER_OPEN!=='undefined'?TIER_OPEN:5)-1,avgT+1),feeNgoc=30+avgT*25,feeSt=1;
    const canFuse=picked.length===5&&(save.ngoc||0)>=feeNgoc&&stones>=feeSt;
    const outTxt=picked.length<5?`Đặt đủ 5 pháp khí chưa mặc (+0) vào Ngũ Quỷ Trận (đang chọn ${picked.length}/5)`:`5 ${allVk?'Binh Khí':'Pháp Khí'} → Ngưng tụ 1 ${allVk?'Binh Khí':'Pháp Khí'} ${TIERS[nxT].n} mới!`;
-   $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Hợp Nhất</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>${topSub}
+   $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Hợp Nhất</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>${topSub}
    <section class="fp fpaper nvp" style="left:14.2%;top:23%;width:38.5%;height:66%"><div class="frib">Kho Phôi Hiến Tế</div>
     <div class="uxpad" style="justify-content:space-between">
      <div style="display:flex;flex-direction:column;gap:calc(var(--u)*7);min-height:0;flex:1">
@@ -11712,7 +11731,7 @@ function renderLVK(msg){ensureLobbyStarterGear();$('#lbmT').textContent=lvkMode=
    const nS=fuseSlots.length,validN=nS===3||nS===5,feeNgoc=nS===5?60:35,feeHon=nS===5?1:0;
    const canFuseB=validN&&(save.ngoc||0)>=feeNgoc&&(save.linhhon||0)>=feeHon;
    const outTxt=nS<3?`Chọn 3 phôi (đổi sách cùng hệ) hoặc đủ 5 phôi (65% đột phá hệ cao hơn) · đang chọn ${nS}`:nS===3?'3 Phôi Bí Tịch → Đổi ngẫu nhiên 1 Bí Tịch khác cùng hệ':nS===4?'Thêm 1 phôi nữa (đủ 5) hoặc bớt 1 phôi (còn 3) để khai trận':'5 Phôi Bí Tịch → 65% Đột phá lên Bí Tịch hệ cao hơn (Cơ Bản → Nội Tại → Chiêu Thức)!';
-   $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Hợp Nhất</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>${topSub}
+   $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Hợp Nhất</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>${topSub}
    <section class="fp fpaper nvp" style="left:14.2%;top:23%;width:38.5%;height:66%"><div class="frib">Túi Phôi Tàn Quyển</div>
     <div class="uxpad" style="justify-content:space-between">
      <div style="display:flex;flex-direction:column;gap:calc(var(--u)*7);min-height:0;flex:1">
@@ -11771,7 +11790,7 @@ function renderLVK(msg){ensureLobbyStarterGear();$('#lbmT').textContent=lvkMode=
  const cand=allCand.filter(fltFn);
  let w=allCand.find(x=>x.id===lvkSelId)||eqWeapon()||allCand[0]||null;
  if(w)lvkSelId=w.id;
- if(!w){$('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Luyện Khí</div><button class="fX" id="fX" type="button" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>${topSub}<section class="fp fpaper nvp" style="left:14.2%;top:23%;width:82.4%;height:66%"><div class="frib">Âm Hỏa Huyết Lô</div><div class="uxpad" style="align-items:center;justify-content:center"><p>Chưa có pháp khí nào trong Hành Nang để đoạn luyện.</p></div></section>`;popNav('fNav','inv',false,'luyenvk');return}
+ if(!w){$('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Luyện Khí</div><button class="fX" id="fX" type="button" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>${topSub}<section class="fp fpaper nvp" style="left:14.2%;top:23%;width:82.4%;height:66%"><div class="frib">Âm Hỏa Huyết Lô</div><div class="uxpad" style="align-items:center;justify-content:center"><p>Chưa có pháp khí nào trong Hành Nang để đoạn luyện.</p></div></section>`;popNav('fNav','inv',false,'luyenvk');return}
 
  const lv=forgeLevel(w),atCap=!w.damaged&&lv>=FORGE_OPEN;
  const cost=w.damaged?REPAIR_COST:atCap?0:FORGE_COST[lv],coinNeed=w.damaged?REPAIR_COIN:atCap?0:(FORGE_COIN[lv]||100),soulNeed=w.damaged||atCap?0:forgeSoulNeed(lv);
@@ -11827,7 +11846,7 @@ function renderLVK(msg){ensureLobbyStarterGear();$('#lbmT').textContent=lvkMode=
 
  const canDo=cost>0&&stones>=cost&&(save.ngoc||0)>=coinNeed&&(save.linhhon||0)>=soulNeed&&(!useW||(save.ngoctt||0)>=wardNeed);
 
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Luyện Khí</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>${topSub}
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Luyện Khí</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>${topSub}
  <section class="fp fpaper nvp lvkL" style="left:14.2%;top:23%;width:24.8%;height:66%"><div class="frib">Kho Pháp Khí (${cand.length})</div>
   <div class="uxpad" style="gap:calc(var(--u)*5)">
    <div class="lvkflt">
@@ -12544,7 +12563,7 @@ function renderAM(){$('#lbmT').textContent='Bí Cảnh';
   </div>`;
  }
 
- $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Bí Cảnh</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span>← Trở lại</span></button>
+ $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Bí Cảnh</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bk"></i>Trở lại</span></button>
  <div class="amGalWrap">
   <div class="amHintBar"><span>Chọn <b>Bí Cảnh (Raid)</b> bên dưới để xem lộ trình các tầng trùm chính và phần thưởng</span><span>Mốc Địa Ngục: <b>Tầng ${Math.min(amSave().cp,AM_RULES.floors)}/${AM_RULES.floors}</b></span></div>
   <div class="amRaidGrid">${cardsHtml}</div>
