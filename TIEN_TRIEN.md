@@ -36,6 +36,8 @@
 
 - Khô Cốt: mô phỏng Idle trên nền Vong Xuyên ở tầm Vừa/Gần theo công thức camera game. Atlas hiện hành có 92 px alpha × 0,73043 ≈ 67,2 px thế giới; mẫu 85 px tại scale thử 1,0, nếu tái dùng 0,73043 sẽ chỉ còn 62,1 px. Neo mẫu thử (63,5; 126) để mép chân cách điểm neo 2 px, gần mức atlas cũ khoảng 2,2 px thế giới. Mẫu đọc rõ sọ và tay/cung ở tầm Vừa. Clip 10 giây và ảnh so sánh đã xuất. Chromium local thiếu binary nên đây là mô phỏng theo cấu hình, chưa kiểm gameplay. Chưa thay atlas hoặc scale trong game, chưa chốt Run/Attack, 0 lượt PixelLab thêm.
 
+- Chủ game duyệt chỉnh mũ Khô Cốt: hai mẫu đều cao 85 px. Đầu Khô Cốt tính cả mũ khoảng 28 × 28 px, Sơn Tặc bỏ đuôi khăn khoảng 22 × 27 px. Thu 2–3 px bề ngang từ phía sau mũ Khô Cốt; giữ phần mặt, đỉnh mũ, tay/cung, bao tên, thân, neo và chiều cao. Ưu tiên mask mép ngoài phía sau mũ, soi 1× cùng Sơn Tặc. Phiên này chưa có quyền điều khiển trình duyệt để chạy PixelLab; 0 lượt thêm, chưa xuất ứng viên. Khi có ứng viên, xuất ảnh/clip trước–sau.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
