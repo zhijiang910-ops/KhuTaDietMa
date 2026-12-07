@@ -62,6 +62,8 @@
 
 - `quai_06_oanhon_xa` · Kiểm lại đường chỉnh mask: PixelLab Editor báo trình duyệt thiếu WebGL 2; Creator không cung cấp WebMCP Inpaint và môi trường chạy chưa có `PIXELLAB_API_KEY`. Chưa chỉnh pixel, 0 lượt thêm. Đã đóng gói đúng PNG nguồn, mask 181 px, ảnh so Sơn Tặc và tiêu chí nghiệm thu vào `kho-cot-goi-chinh-mep-mu.zip` (`libfile_f090525732ec8191a89515ebafc79178`). Khi mở được Inpaint, sửa 2–3 px ở mép sau mũ và kiểm toàn bộ pixel ngoài mask. Bản gốc giữ nguyên.
 
+- `quai_06_oanhon_xa` · Chủ game duyệt chỉnh tay trên bản sao. Idle mới thu 2–3 px ở phần giữa mép sau mũ, vuốt về đỉnh mũ và bao tên. So từng pixel: 72 pixel khác trong mask (38 pixel làm trong suốt để thu viền), 0 ngoài mask; không thêm màu, alpha chỉ 0/255, canvas 128 × 128, bbox vẫn (37,39,90,124), cao 85 px. So 1× và phóng nearest-neighbor trên Vong Xuyên cạnh Sơn Tặc. Giữ ứng viên Idle chỉnh tay `kho-cot-idle-mep-mu-v2.png` (`libfile_6eb2f3c443688191b81162516cf5c4ee`). Ảnh `kho-cot-mep-mu-truoc-sau.png` (`libfile_956c68866a04819181d3def249faa01c`), clip `kho-cot-mep-mu-truoc-sau.mp4` (`libfile_0c86cb945c988191974e974d7029db44`). 0 lượt PixelLab, chưa tích hợp hoặc chỉnh animation.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
