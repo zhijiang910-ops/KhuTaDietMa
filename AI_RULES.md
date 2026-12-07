@@ -90,3 +90,7 @@ Cập nhật ngắn trong `TASK_QUEUE.md` (+ `TIEN_TRIEN.md`, `DECISIONS.md` n�
 ## 15. Bảo vệ mục tiêu Alpha
 - Ưu tiên Alpha Lv90 với 4 phái đã duyệt, combat, kiếm đồ, hiệu năng và ổn định. Đưa mở rộng không thiết yếu vào backlog; không tự cắt phạm vi đã duyệt.
 - Ưu tiên công việc: P0 crash/mất save/NaN/lỗi combat nghiêm trọng; P1 lõi Alpha; P2 nhân vật/kỹ năng/quái/boss; P3 UI/UX; P4 chau chuốt; P5 mở rộng sau Alpha. Nâng ưu tiên theo mức ảnh hưởng thực tế và phụ thuộc. Đây là mức ưu tiên xử lý, không đổi ID P01–P24 hoặc thứ tự phụ thuộc đã duyệt.
+
+
+## 16. Định hướng gameplay và HUD đã khóa (08/12)
+Tuân thủ quyết định 08/12 trong `DECISIONS.md` và `GAME_ROADMAP.md` mục 8 khi thiết kế combat, map, Boss, HUD. Không chuyển sang cơ chế MMORPG; ưu tiên solo khả thi, phối hợp có lợi, mobile-first và khả năng quan sát. Không thêm icon cố định chỉ vì có chức năng mới. Combat Lab phải có trước cân bằng combat.
