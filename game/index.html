@@ -5959,6 +5959,13 @@ html body #lbm.fr3 .dtseals i.flash{animation:dtFlash2 .5s ease-out}
 @keyframes dtFl{0%{opacity:0;margin-top:6px}15%{opacity:1}100%{opacity:0;margin-top:-34px}}
 @media (prefers-reduced-motion:reduce){html body #lbm.fr3 #dtBun.chew .dtb.top,html body #lbm.fr3 #dtBun .dtst{animation:none}}
 </style>
+<style id="viLabel">
+/* 07/12 nhãn tiếng Việt không bị cắt dấu: line-height thấp + overflow:hidden cắt dấu chồng */
+html body #lobby .lbgrid.lbgrid.g7>.lbt.lbt{overflow:visible!important}
+html body #lobby .lbgrid.lbgrid.g7>.lbt.lbt b{margin-bottom:.45em!important;margin-top:0!important}
+html body #lobby .lbgrid.g7 .lbt b{line-height:1.55!important;overflow:visible!important;text-overflow:clip!important;padding-top:.12em;font-family:"Noto Serif","Be Vietnam Pro",serif!important}
+.pnav button{line-height:1.5!important;overflow:visible!important;font-family:"Noto Serif","Be Vietnam Pro",serif!important}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
