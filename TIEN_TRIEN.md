@@ -54,6 +54,8 @@
 
 - Khô Cốt thử lần 2 bằng Creator → Edit image → Pro Flash (128 × 128, Remove background, 6 lượt sau khi nạp nguồn). Bbox giữ (37,39,90,124) và cao 85 px, nhưng alpha trong mask mép mũ trùng hoàn toàn ảnh nguồn. Mép sau mũ chưa thu, còn thay màu ngoài vùng sửa. So 1×/4× trên Vong Xuyên cạnh Sơn Tặc, xuất ảnh và clip. Loại bản thử; giữ nguồn, dừng chỉnh toàn ảnh cho Khô Cốt. Tổng bộ quái 11 lượt, atlas game chưa thay.
 
+- `cap_langvuong` · Ma Khuyển Vương: Idle đã đạt, bắt đầu dựng Run. PixelLab Creator → Animate with text → V3; nguồn `ma-khuyen-vuong-idle.png` (144 × 116, cao 95 px; `libfile_660da30904688191859994d4b30fff83`), góc 3/4 hướng phải, nền trong suốt, Frame count 8, palette None, Auto-add Off. Lệnh chạy tại chỗ, giữ mõm, giáp vai, xích, đai đỏ và một đuôi. Giá 3 lượt; tổng QA bộ quái 14. Kết quả có trong Gallery dưới prompt `Fast grounded in-place run loop`; preview báo 9 ô, cần tách frame tham chiếu khỏi 8 frame chuyển động sau khi lấy file. Bản tải chưa có tệp xác minh, còn phải kiểm vòng lặp, chân, neo và so clip với `sprite-de-sua/cap_langvuong/png-tu-atlas-game/run.png` (8 × 70 ms). Run chưa nghiệm thu; giữ atlas game. Lấy kết quả hiện có trước khi cân nhắc thêm lượt.
+
 Dán file này vào đầu cuộc trò chuyện mới. Chi tiết đầy đủ nằm ở `CLAUDE.md`. Khi mâu thuẫn, `CLAUDE.md` và code game là bản đúng.
 
 ## Game là gì
