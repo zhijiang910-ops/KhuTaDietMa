@@ -1,6 +1,6 @@
 // Combat Lab Stress Test + HUD playable. Chạy THẬT (không đồng hồ ảo) trong Chromium PC headless: số FPS KHÔNG đại diện điện thoại thật.
 // NODE_PATH=$(npm root -g) node hud_lab.js <ra> [WxH,...] [số quái] [giây]
-const path=require('path'),fs=require('fs');const ROOT=path.resolve(__dirname,'../../../game');const L=require('../rec_lib');const OUT=process.argv[2]||'.';
+const path=require('path'),fs=require('fs');const ROOT=process.env.GAME||path.resolve(__dirname,'../../../game');const L=require('../rec_lib');const OUT=process.argv[2]||'.';
 const VS=(process.argv[3]||'550x278,667x375,740x360,852x393,956x440,1280x720,1920x1080').split(',');const N=+(process.argv[4]||50),SEC=+(process.argv[5]||12);
 const IDS=['#topRow','#wtime','#quests','#diBar','#vbars','#stBar','#potBar','#godBtn','#dashBtn','#joy','#killbox','#ava','#labP','.sk'];
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const all=[];
