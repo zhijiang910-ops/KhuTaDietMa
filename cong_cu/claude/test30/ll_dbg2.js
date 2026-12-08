@@ -1,0 +1,4 @@
+const path=require('path');const ROOT=path.resolve(__dirname,'../../../game');const L=require('../rec_lib');
+(async()=>{for(const [W,H] of [[1920,1080],[1280,720],[550,278]]){const {b,pg}=await L.open(ROOT,{gender:'nam',w:W,h:H,forge:6});await pg.goto('http://game.test/?hw=1');await pg.waitForTimeout(2000);
+await pg.evaluate(()=>{document.querySelector('#lbGo').click()});await pg.waitForTimeout(1000);
+console.log(W,await pg.evaluate(()=>{const r=e=>{const x=document.querySelector(e).getBoundingClientRect();return [e,Math.round(x.left),Math.round(x.right),Math.round(x.top),Math.round(x.bottom)]};return JSON.stringify([r('#vX'),r('#llRes'),r('.llR'),r('.fT'),...[...document.querySelectorAll('#llRes .lbcur')].map(e=>{const x=e.getBoundingClientRect();return [Math.round(x.left),Math.round(x.width),Math.round(x.height)]})])}));await b.close()}})();

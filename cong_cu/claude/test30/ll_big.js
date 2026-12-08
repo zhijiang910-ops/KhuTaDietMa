@@ -1,0 +1,4 @@
+const path=require('path');const ROOT=path.resolve(__dirname,'../../../game');const L=require('../rec_lib');const OUT=process.argv[2];
+(async()=>{for(const [W,H] of [[1280,720],[550,278]]){const {b,pg}=await L.open(ROOT,{gender:'nam',w:W,h:H,forge:6,mobile:H<500,dsf:H<500?2:1});await pg.goto('http://game.test/?hw=1');await pg.waitForTimeout(2000);
+await pg.evaluate(()=>{TDST.EV('save.ngoc=1234567;save.linhhon=98765;save.ngoctt=12345678');document.querySelector('#lbGo').click()});await pg.waitForTimeout(1000);
+console.log(W,await pg.evaluate(()=>[...document.querySelectorAll('#llRes .lbcur')].map(e=>{const b=e.querySelector('b'),r=e.getBoundingClientRect(),br=b.getBoundingClientRect();return [b.textContent,br.left>=r.left+e.clientWidth*.28,br.right<=r.right+1]})));await pg.screenshot({path:`${OUT}/big_${W}.png`,clip:{x:W*.5,y:H*.12,width:W*.5,height:H*.12}});await b.close()}})();
