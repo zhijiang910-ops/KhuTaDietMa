@@ -1,0 +1,7 @@
+Liên Kích V2 SFX (nguồn Lien_Kich_SFX.zip, V1, không tạo lại). Ánh xạ file cũ -> mốc mới -> ID:
+combo_050.wav -> 100  -> combo_100
+combo_100.wav -> 250  -> combo_250
+combo_200.wav -> 500  -> combo_500
+combo_500.wav -> 1000 -> combo_1000
+combo_1000.wav-> 2000 -> combo_2000
+Định dạng: WAV mono 44,1 kHz 16-bit (giữ nguyên, WebAudio giải mã trực tiếp, không chuyển đổi).
