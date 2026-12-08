@@ -43,3 +43,6 @@ Mỗi dòng: ngày · quyết định · nơi có chi tiết. Không hỏi lại
 - Cáo Thị tối đa hiển thị 3 nhiệm vụ; Dị Sự thay thế tạm thời cùng vị trí, kết thúc khôi phục tiến độ nhiệm vụ.
 - Combat Lab phải có trước khi cân bằng combat.
 Chi tiết triển khai: `GAME_ROADMAP.md` mục 8. Thông số baseline chưa khóa.
+
+## UI Lịch Luyện — điều hướng Hồi (08/12, LOCKED)
+Chủ game chọn phương án 3: bỏ chữ Sa Bàn, thay bằng thanh điều hướng Hồi với mũi tên trái/phải, tên Hồi, Hồi I–IV và sao chinh phục của Hồi đang xem (tối đa15). Giữ 3 ô map ngang mỗi Hồi, 12 map/4 Hồi theo WORLD_STORY_MASTER.md; Hồi chưa mở có khóa, không cho vào map khóa. Chuyển Trúc Cơ +HP sang chi tiết thưởng sao, không xóa quyền lợi. Giữ khung mỹ thuật ngoài và chức năng hiện tại; không đại tu UI. Alpha 2 Hồi đầu/6 map, các Hồi sau khóa. Đây là quyết định bố cục, chưa triển khai runtime; tích hợp trong nhiệm vụ UI Lịch Luyện hiện có, không tạo task trùng.
