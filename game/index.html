@@ -9541,7 +9541,7 @@ function revert(silent){
 function purge(src){G.pproj=G.pproj.filter(p=>p.src!==src);G.zones=G.zones.filter(z=>z.src!==src);G.later=G.later.filter(l=>l.src!==src)}
 
 /* ================= UPDATE ================= */
-function update(dt){if(G&&G._qPend&&!G.paused){G._qPend=0;try{renderQuests()}catch(e){}}
+function update(dt){if(G&&G._qSnd&&!G.paused){G._qSnd=0;sfx('taiji_open',0.45,0.04)}if(G&&G._qPend&&!G.paused){G._qPend=0;try{renderQuests()}catch(e){}}
  if(G.slow>0){G.slow-=dt;dt*=0.35}
  if(P.skillAim)limitSkillAim(P.skillAim);
  G.t+=dt;P.t+=dt;
@@ -13287,12 +13287,16 @@ function curFit(){const R=$('#lbRes'),G=$('#lbGear'),T=$('#lobby .lbtitle'),P=$(
  /* 08/12 UI-SANH: 3 ô tiền + Cài đặt LUÔN một hàng, chung trục tâm Y. Đủ chỗ: hàng trên cùng (cạnh Cài đặt). Không đủ (logo chắn): cả cụm xuống dưới logo, hàng vẫn thẳng, ô tiền co bề rộng, Cài đặt đi cùng hàng. Không offset riêng từng máy. */
  G.style.removeProperty('top');R.style.removeProperty('top');
  const gh=G.getBoundingClientRect().height,rh=R.getBoundingClientRect().height,lt=parseFloat(getComputedStyle($('#lobby')).getPropertyValue('--lbTop'))||g.top;
- if(innerWidth>700&&availTop>=need){const cy=lt+gh/2;R.style.setProperty('top',Math.round(cy-rh/2)+'px','important')}
+ /* 08/12 chủ game: tiền tệ phải nằm hàng trên cạnh Cài đặt; thiếu chỗ thì co ô (tối thiểu 3,0 lần cao, số đã rút gọn K/M) trước khi xuống hàng 2 */
+ const ch0=cs[0].getBoundingClientRect().height,cwMin=Math.ceil(ch0*2.45),cwTop=Math.floor((availTop-gap*2)/3);
+ if(innerWidth>700&&availTop<need&&cwTop>=cwMin){for(const c of cs){c.style.setProperty('--cw',Math.min(cw,cwTop)+'px','important');c.classList.toggle('rbT',cwTop<ch0*3.5)}}
+
+ if(innerWidth>700&&(availTop>=need||cwTop>=cwMin)){const cy=lt+gh/2;R.style.setProperty('top',Math.round(cy-rh/2)+'px','important')}
  else{R.classList.add('r2');const tb=T?T.getBoundingClientRect().bottom:lt+gh,rowC=Math.round(Math.max(lt+gh/2,tb+4+gh/2));
   G.style.setProperty('top',Math.round(rowC-gh/2)+'px','important');R.style.setProperty('--r2top',Math.round(rowC-rh/2)+'px');
   const pr=P?P.getBoundingClientRect().right:0,avail=g.left-(pr+10);if(avail<need){const w=Math.max(60,Math.floor((avail-gap*2)/3));for(const c of cs){c.style.setProperty('--cw',w+'px','important');c.classList.toggle('rbT',w<c.getBoundingClientRect().height*3.5)}}}
- for(const c of cs){const b=c.querySelector('b'),i=c.querySelector('i');if(!b)continue;const full=b.dataset.v!=null?Number(b.dataset.v):null;if(full==null)continue;b.textContent=curNum(full);
-  const room=c.getBoundingClientRect().right-(parseFloat(getComputedStyle(c).paddingRight)||0)-i.getBoundingClientRect().right-3;if(b.getBoundingClientRect().width>room)b.textContent=curShort(full)}}
+ for(const c of cs){const b=c.querySelector('b'),i=c.querySelector('i');if(!b)continue;const full=b.dataset.v!=null?Number(b.dataset.v):null;if(full==null)continue;b.textContent=curShort(full);/* ≥10.000 luôn rút gọn K/M/B; chạm ô xem số chính xác */b.style.removeProperty('font-size');
+  const room=c.getBoundingClientRect().right-(parseFloat(getComputedStyle(c).paddingRight)||0)-i.getBoundingClientRect().right-3;let fs=parseFloat(getComputedStyle(b).fontSize);while(b.getBoundingClientRect().width>room&&fs>10){fs-=0.5;b.style.setProperty('font-size',fs+'px','important')}}}
 
 function lbStageFit(){const L=$('#lobby'),st=$('#lbStage');if(!L||!st||L.hidden||lbCovered())return;const vw=L.clientWidth,vh=L.clientHeight;if(!vw||!vh)return;requestAnimationFrame(profFit);
  const W=Math.max(vw,vh*LB_AR),H=W/LB_AR,bar=$('#lbGrid'),barH=bar?bar.offsetHeight:0;
@@ -15892,7 +15896,7 @@ function completeQuest(q){
  q.done=true;
  q.p=q.n;
  G.coins+=q.r;
- sfx('taiji_open',0.45,0.04);
+ if(G.paused)G._qSnd=1;else sfx('taiji_open',0.45,0.04);/* Pause: tiếng đi cùng hình khi Resume */
  renderQuests();
  const _g=G;later(2.75,()=>{/* V5.3: theo đồng hồ trận (Pause thì dòng 敕成 đứng yên) */
   if(!G||G!==_g||!G.qs)return;
