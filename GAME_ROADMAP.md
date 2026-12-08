@@ -17,7 +17,7 @@ Trạng thái: TODO chưa giao/chưa xác nhận bắt đầu; DOING đang làm;
 | P04 | Chi tiết kỹ năng | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |
 | P05 | Công thức combat | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |
 | P06 | Kiến trúc config | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |
-| P07 | Combat Lab | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |
+| P07 | Combat Lab | TECH 08/12 — Stress Test DEV trong Luyện Công (20/35/50/70/100 quái, seed, save cách ly, xuất kết quả); chưa đo điện thoại thật |
 | P08 | Migration save | PARTIAL — migration chỉ số đã bật; chưa đóng prompt |
 | P09 | Hành Nang | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |
 | P10 | Cường hóa | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |
@@ -36,7 +36,7 @@ Trạng thái: TODO chưa giao/chưa xác nhận bắt đầu; DOING đang làm;
 | P23 | Onboarding | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |
 | P24 | QA Alpha | TODO — chưa có xác nhận hoàn thành trong nguồn đã đọc |
 
-Thứ tự: lỗi P0 khẩn cấp; P03→04→05→06→09→10→11→12; P07/08 phối hợp P0; P13–19 theo phụ thuộc; P20–24 sau nền tảng. P14 không làm lại.
+Ưu tiên 08/12 (PLAYABLE BUILD): P0 → HUD → Combat Lab → bản test điện thoại, sau đó mới thay đổi gameplay. Thứ tự: lỗi P0 khẩn cấp; P03→04→05→06→09→10→11→12; P07/08 phối hợp P0; P13–19 theo phụ thuộc; P20–24 sau nền tảng. P14 không làm lại.
 
 ## 2–6. Các luồng công việc
 | ID | Nhóm / nhiệm vụ | Phụ trách / trạng thái | Bước tiếp |
@@ -46,9 +46,9 @@ Thứ tự: lỗi P0 khẩn cấp; P03→04→05→06→09→10→11→12; P07/0
 | SECT | Kỹ năng 4 phái Alpha | Chưa xác minh hiện trạng · REVIEW | Đối chiếu SECT_STATUS; Cửu U là ưu tiên theo chat |
 | ART-QUAI | Quái/Boss 51 mục | Codex · DOING | Ma Khuyển Idle đạt tĩnh, Run thử 1 chưa đạt; Khô Cốt/Vong Hồn/Quỷ Bùn chờ; không đổi atlas trước QC |
 | UI-21 | Icon và Vạn Tượng Lục | Claude · TECH | TASK_QUEUE ghi DONE; biển Thỉnh Thần/Bí Cảnh/Lịch Luyện còn icon cũ |
-| UI-HUD | Combat HUD V6 + tinh chỉnh cuối (HP/MP dài +18%, chữ +10%, Cáo Thị -15% rộng), hàng trên cùng 1 container flex căn tâm Y; thanh tiến độ giữ đủ nhãn tầng + x/y + % (không ẩn; ≥667px đạt -1,5%..+13% so bản cũ, 550×278 còn -18%, giới hạn vật lý) | Claude · CHỜ CHỦ GAME DUYỆT (sau duyệt: KHÓA bố cục HUD) | Pause trước, layout, AUTO, Thần Giáng, cảnh báo thấp máu; giữ art/font pixel | **07/12 HUD Asset V2:** Phù Ấn Trấn Tà (3 mảnh, lõi vàng/xanh/đỏ, ghim Tinh Anh, phong ấn), Ngọc Giản Trừ Tà (9/3-slice, phóng đều), hiệu ứng thưởng V2 chỉ hình (đồng tiền + linh hỏa bay vòng cung, chống bắn trùng, giải phóng khi rời trận). Chờ chủ game nghiệm thu rồi khóa HUD.
-| BUG-PAUSE | Pause vẫn nhận sát thương | P0 · UNVERIFIED | Đóng băng simulation, test 60s và resume |
-| BUG-HP | HP NaN/102 | P0 · UNVERIFIED | Tái hiện và tìm nguồn, không che lỗi UI |
+| UI-HUD | Combat HUD V6 (07/12) + mở lại 08/12: tiến độ = trung tâm (Boss/Thủ Lĩnh dùng cùng thanh), 1 dòng thông báo/đồng hồ có điều kiện, Cáo Thị ≤3 dòng, Dị Sự thay Cáo Thị cùng chỗ, khung ô thuốc + vùng Buff/Debuff + icon chủng tộc (chờ ảnh) | Claude · REVIEW | Chủ game test điện thoại bằng `?dev=1` (Combat Lab) |
+| BUG-PAUSE | Pause vẫn nhận sát thương | P0 · DONE 08/12 | Không tái hiện: test 10 s mô phỏng + 3 s thật, trạng thái không đổi (`p0_pause_touch.js`) |
+| BUG-HP | HP NaN/102 | P0 · DOING | Chưa tái hiện (6 phái); đã gắn bẫy `nanTrap` ghi dòng code gây NaN, hiện ở bảng Đo hiệu năng |
 | UI-BAG | Hành Nang và chi tiết vật phẩm | Claude dự kiến · UNVERIFIED | Lọc đồ đang mặc, bảo toàn ID/save; render dữ liệu thật; phối hợp P09 |
 | UI-TOUCH | Vòng vàng khi bấm | UNVERIFIED | Xác định nguồn trước khi sửa; giữ viền trạng thái |
 | DS-1/2/4/5/6 | 5 Dị Sự | Claude · TECH | Chủ game chơi thử, cân bằng Alpha, đồ độc quyền và Hỉ Khí còn chờ |
