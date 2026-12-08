@@ -27,3 +27,6 @@
 
 ### LIÊN KÍCH V2 (08/12) — REVIEW, chờ chủ game nghe SFX và duyệt
 - Một cấu hình `COMBO_CFG` trong `game/index.html` (6 mốc 1/100/250/500/1000/2000, màu, CK%/tốc chạy%/giảm nội lực%, SFX, giữ 3 s, rã 0,5 s × 10% snapshot tối đa 5 s). Rã theo giờ mô phỏng (tạm dừng thì đứng), đóng băng khi không thể đánh (tối đa 5 s mỗi lần để không giữ vô hạn). Thưởng CHỈ mốc hiện tại, qua `recalc()` (`atkPct`, `speed`) và `humanSkillManaCost`. Thưởng cũ (Nộ/Bạo/ST theo 25/100/300) đã thay. HUD: tăng mốc phóng 1→1,2→1 trong 0,4 s, chữ thưởng 1,2 s, bỏ hoạt ảnh số theo từng đòn. SFX 5 WAV ở `game/assets/sfx/combo/` (xem MANIFEST.txt). Nghe thử: `?dev=1` → Luyện Công → bảng Stress Test · DEV, hàng "Liên kích". Test: `cong_cu/claude/test30/lienkich_v2.js`, `lienkich_sizes.js`, `lienkich_balance.js`. Chưa đo FPS máy thật, chưa thử iPhone.
+
+### UI-LL V5.1 Desktop layout polish (08/12) — REVIEW, chờ chủ game nghiệm thu
+- Xem CLAUDE.md mục "UI-LL V5.1". Chưa thử máy thật/Safari.

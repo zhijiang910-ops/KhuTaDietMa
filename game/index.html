@@ -6670,6 +6670,73 @@ html body #menu.vaf.vaf .llBan #llBanImg{object-fit:fill!important;image-renderi
 #tRace{image-rendering:pixelated;image-rendering:crisp-edges}
 #menu.vaf .llBan.lk::after{background:rgba(8,6,8,.22)}
 </style>
+<style id="llV51">
+/* 08/12 UI-LL V5.1: bố cục PC (60:40, banner 100% cột trái, footer Thể lực | Hộ Pháp | Khởi Hành). Chỉ #menu.vaf; mobile giữ nguyên trừ footer Hộ Pháp. Không đổi dữ liệu, banner, khung. */
+#menu.vaf .llGodF{display:flex;align-items:center;gap:calc(var(--u)*10);flex:0 1 auto;min-width:0;margin:0 auto}
+#menu.vaf .llGodF canvas{flex:none;width:clamp(22px,calc(var(--u)*62),60px);height:clamp(22px,calc(var(--u)*62),60px);border-radius:50%;border:1px solid #c9963f}
+#menu.vaf .llGodF>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+#menu.vaf .llGodF small{color:#a8937a;font:500 clamp(8px,calc(var(--u)*14),15px)/1.2 "Be Vietnam Pro",sans-serif;white-space:nowrap}
+#menu.vaf .llGodF b{color:#ffe4ac;font:700 clamp(10px,calc(var(--u)*21),24px)/1.2 "Noto Serif",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menu.vaf .llGodF em{display:none}
+#menu.vaf .llGodF .llMini{min-height:clamp(20px,calc(var(--u)*38),40px)}
+#menu.vaf .llGoW{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:calc(var(--u)*12)}
+html body #menu.vaf.vaf .llFoot.llFoot #best{flex:1 1 0!important;min-width:0!important;max-width:none!important}
+html body #menu.vaf.vaf .llFoot.llFoot .llGoW .btn{flex:0 0 auto!important;width:auto!important}
+html body #menu.vaf.vaf .llFoot.llFoot .llGoW #startBtn,html body #menu.vaf.vaf .llFoot.llFoot .llGoW #vaContBtn,html body #menu.vaf.vaf .llFoot.llFoot .llGoW #invBtn{max-width:none!important;flex:0 0 auto!important}
+@media (max-width:760px),(max-height:300px){#menu.vaf .llGodF small,#menu.vaf .llGodF .llMini{display:none}}
+@media not all and (min-width:1000px) and (min-height:560px){
+ /* màn nhỏ: Lv và sao dồn xuống đáy thẻ để thẳng hàng giữa 3 thẻ dù tên 1 hay 2 dòng */
+ html body #menu.vaf.vaf .llMap{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important}
+ html body #menu.vaf.vaf .llMap b{flex:1 0 auto!important}
+ html body #menu.vaf.vaf .llMap small{margin-top:auto}
+}
+@media (min-width:1000px) and (min-height:560px){
+ /* hai cột 60:40, thẳng hàng trên/dưới, khe ~14px */
+ html body #menu.vaf.vaf .llL{left:14%!important;width:calc(49.68% - var(--u)*7)!important}
+ html body #menu.vaf.vaf .llR{left:calc(63.68% + var(--u)*7)!important;width:calc(33.12% - var(--u)*7)!important}
+ html body #menu.vaf.vaf .llFoot{left:14%!important;width:82.8%!important}
+ html body #menu.vaf.vaf .llFoot.llFoot{align-items:center!important;gap:calc(var(--u)*14)!important}
+ html body #menu.vaf.vaf .llFoot.llFoot .llGoW #startBtn{width:clamp(150px,calc(var(--u)*270),320px)!important;min-width:0!important;height:clamp(34px,calc(var(--u)*46),56px)!important;font-size:clamp(14px,calc(var(--u)*21),26px)!important;padding:0 calc(var(--u)*16)!important;box-shadow:none!important;animation:none!important}
+ html body #menu.vaf.vaf .llFoot.llFoot .llGoW #vaContBtn{height:clamp(34px,calc(var(--u)*46),56px)!important;font-size:clamp(13px,calc(var(--u)*19),23px)!important}
+ /* banner phủ 100% cột trái, giữ 4:1 */
+ html body #menu.vaf.vaf .llBan{width:100%!important;margin-inline:0!important;align-self:stretch!important}
+ /* gọn dọc để đủ nội dung không cuộn */
+ html body #menu.vaf.vaf .llL,html body #menu.vaf.vaf .llR{padding:calc(var(--u)*10) calc(var(--u)*12)!important;gap:calc(var(--u)*8)!important}
+ html body #menu.vaf.vaf .llLB{gap:calc(var(--u)*8)!important}
+ /* typography */
+ #menu.vaf .llHoiT b{font-size:clamp(16px,calc(var(--u)*24),30px)}
+ #menu.vaf .llHoiT small{font-size:clamp(12px,calc(var(--u)*17),20px)}
+ #menu.vaf .llArr{width:calc(var(--u)*50);height:calc(var(--u)*44);font-size:clamp(16px,calc(var(--u)*30),34px)}
+ #menu.vaf .llMaps{gap:calc(var(--u)*8)}
+ #menu.vaf .llMap{display:grid;grid-template-columns:auto 1fr;align-content:start;column-gap:calc(var(--u)*8);row-gap:calc(var(--u)*3);padding:calc(var(--u)*7) calc(var(--u)*12);min-height:calc(var(--u)*88)}
+ #menu.vaf .llMap b{grid-column:1/-1;font-size:clamp(13px,calc(var(--u)*19),23px);line-height:1.2;min-height:2.4em;display:flex;align-items:flex-start;overflow-wrap:break-word}
+ #menu.vaf .llMap small{grid-column:1;align-self:center;font-size:clamp(11px,calc(var(--u)*14),16px)}
+ #menu.vaf .llMap em{grid-column:2;justify-self:end;align-self:center;white-space:nowrap;font-size:clamp(11px,calc(var(--u)*14),16px)}
+ html body #menu.vaf.vaf .llDesc{font-size:clamp(12px,calc(var(--u)*15.5),19px)!important;line-height:1.42!important;padding-top:calc(var(--u)*2)}
+ #menu.vaf .llLbl{width:calc(var(--u)*104);font-size:clamp(14px,calc(var(--u)*19),23px)}
+ html body #menu.vaf.vaf .llSt{height:clamp(30px,calc(var(--u)*46),52px)!important;font-size:clamp(12px,calc(var(--u)*17),20px)!important}
+ #menu.vaf .llSg{width:calc(var(--u)*38);height:calc(var(--u)*38);font-size:clamp(11px,calc(var(--u)*15),18px)}
+ #menu.vaf .llNote{font-size:clamp(11px,calc(var(--u)*13.5),16px)}
+ /* cột phải: 4 nhóm cách đều, tiêu đề cách nội dung ~9px */
+ html body #menu.vaf.vaf .llRB{gap:0!important}
+ #menu.vaf .llSec{gap:calc(var(--u)*8);padding:calc(var(--u)*10) 0;border-bottom:1px solid #4a372544}
+ #menu.vaf .llSec:first-child{padding-top:0}
+ #menu.vaf .llH{font-size:clamp(14px,calc(var(--u)*19),24px)}
+ #menu.vaf .llH small{font-size:clamp(11px,calc(var(--u)*13.5),16px)}
+ #menu.vaf .llFic{width:clamp(18px,calc(var(--u)*30),34px);height:clamp(18px,calc(var(--u)*30),34px)}
+ #menu.vaf .llBoss b{font-size:clamp(14px,calc(var(--u)*22),28px)}
+ #menu.vaf .llBoss small{font-size:clamp(11px,calc(var(--u)*13.5),16px)}
+ #menu.vaf .llBoss img,#menu.vaf .llBossPh{width:calc(var(--u)*64);height:calc(var(--u)*64)}
+ #menu.vaf .llRaces{row-gap:calc(var(--u)*6)}
+ #menu.vaf .llRace b,#menu.vaf .llRace em{font-size:clamp(12px,calc(var(--u)*15.5),19px)}
+ #menu.vaf .llRc{width:clamp(18px,calc(var(--u)*28),32px);height:clamp(18px,calc(var(--u)*28),32px)}
+ #menu.vaf .llDi{width:clamp(30px,calc(var(--u)*54),62px);height:clamp(30px,calc(var(--u)*54),62px)}
+ #menu.vaf .llDrop small{font-size:clamp(11px,calc(var(--u)*13.5),16px)}
+ #menu.vaf .llNo{font-size:clamp(11px,calc(var(--u)*14),16px)}
+ #menu.vaf .llMs b{font-size:clamp(12px,calc(var(--u)*16),19px)}
+ #menu.vaf .llMs small{font-size:clamp(11px,calc(var(--u)*13.5),16px)}
+}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -6810,9 +6877,10 @@ html body #menu.vaf.vaf .llBan #llBanImg{object-fit:fill!important;image-renderi
   </section>
   <footer class="vaFoot llFoot" style="left:14.0%;top:80.8%;width:82.8%;height:8.2%">
    <div id="best" class="vaFootRes"></div>
-   <button id="invBtn" class="btn vaSecBtn" type="button" hidden>Kho đồ</button>
+   <div class="llGodF" id="llGodF"></div>
+   <div class="llGoW"><button id="invBtn" class="btn vaSecBtn" type="button" hidden>Kho đồ</button>
    <button id="vaContBtn" class="btn vacont" type="button" hidden>Tiếp tục</button>
-   <button id="startBtn" class="btn gold vaGoBtn" type="button">Khởi Hành</button>
+   <button id="startBtn" class="btn gold vaGoBtn" type="button">Khởi Hành</button></div>
   </footer>
  </div></div>
 </section>
@@ -15972,14 +16040,14 @@ function buildMenu(){try{popNav('vNav','inv',false,'vuotai')}catch(er){}
  intel.innerHTML=`
   <div class="llSec"><div class="llH">${llFic('thuquan')}<span>Thủ quan</span></div>
    <div class="llBoss">${bimg?`<img src="${bimg}" alt="">`:'<i class="llBossPh">☠</i>'}<div><b>${LM.boss}</b><small>Trùm ải 5</small></div></div></div>
-  <div class="llSec"><div class="llH">${llFic('giaochien')}<span>Yêu ma giao chiến</span><small>tỉ lệ thiết kế</small></div>
+  <div class="llSec"><div class="llH">${llFic('giaochien')}<span>Yêu ma giao chiến</span>${HUD_DEV?'<small>tỉ lệ thiết kế (DEV)</small>':''}</div>
    ${LM.race?`<div class="llRaces">${LM.race.map(([k,p])=>`<span class="llRace">${llRace(k)}<b>${(RACE_ICON[k]||{n:k}).n}</b><em>${p}%</em></span>`).join('')}</div>`:'<p class="llNo">Chưa có ghi chép.</p>'}</div>
   <div class="llSec"><div class="llH">${llFic('chinhphat')}<span>Chiến lợi phẩm</span></div>
    ${LM.drop?`<div class="llDrops">${LM.drop.map(llDropIc).join('')}</div>`:'<p class="llNo">Chưa có ghi chép.</p>'}</div>
   ${meta?`<div class="llSec"><button type="button" class="llH llTog" data-vamore aria-expanded="${vaDetail?'true':'false'}">${llFic('thuong')}<span>Phần thưởng sao</span><small>${gotN}/3 đã nhận</small>${rdy?'<i class="llDot"></i>':''}<b class="llCar">${vaDetail?'▴':'▾'}</b></button>
-   ${vaDetail?`<div class="llMsL">${msRows}<p class="llNo">Trúc Cơ: mỗi sao thông quan +${TRUCCO.hp} HP trần (đang +${truccoMax()*TRUCCO.hp} HP).</p></div>`:''}</div>`:''}
-  <div class="llSec llGod"><canvas width="160" height="160"></canvas><div><small>Hộ Pháp xuất trận</small><b>${curGod?curGod.name:'—'}</b><em>${curGod?curGod.tier:''}</em></div><button type="button" class="llMini" data-llgod="1">Đổi</button></div>`;
- const gc=intel.querySelector('.llGod canvas');if(gc&&curGod)portrait(gc,curGod.look,curGod.wpn,'#4a2a0c');
+   ${vaDetail?`<div class="llMsL">${msRows}<p class="llNo">Trúc Cơ: mỗi sao thông quan +${TRUCCO.hp} HP trần (đang +${truccoMax()*TRUCCO.hp} HP).</p></div>`:''}</div>`:''}`;
+ {const gf=$('#llGodF');if(gf)gf.innerHTML=`<canvas width="160" height="160"></canvas><div><small>Hộ Pháp xuất trận</small><b>${curGod?curGod.name:'—'}</b><em>${curGod?curGod.tier:''}</em></div><button type="button" class="llMini" data-llgod="1">Đổi</button>`}
+ const gc=document.querySelector('#llGodF canvas');if(gc&&curGod)portrait(gc,curGod.look,curGod.wpn,'#4a2a0c');
 
  $('#gods').innerHTML=Object.entries(GODS).map(([k,g])=>`<button type="button" class="opt gopt${sel.god===k?' on':''}${godOwned(k)?'':' lockg'}" data-o="${k}" ${godOwned(k)?'':'disabled'}><canvas></canvas><b style="color:#ffe4ac">${g.name}</b><small style="color:#c9b086">${g.tier}</small></button>`).join('');
  const g=GODS[sel.god],gi=$('#godInfo');

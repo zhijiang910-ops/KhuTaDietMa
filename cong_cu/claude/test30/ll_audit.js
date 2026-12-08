@@ -1,0 +1,14 @@
+// Lịch Luyện V5.1: đo tràn/cuộn/lệch hàng ở 8 cỡ × 6 địa vực. NODE_PATH=$(npm root -g) node ll_audit.js <ra> [WxH,..]
+const path=require('path'),fs=require('fs');const ROOT=path.resolve(__dirname,'../../../game');const L=require('../rec_lib');const OUT=process.argv[2]||'.';
+const VS=(process.argv[3]||'550x278,667x375,740x360,852x393,956x440,1280x720,1536x707,1920x1080').split(',');
+(async()=>{fs.mkdirSync(OUT,{recursive:true});for(const v of VS){const [W,H]=v.split('x').map(Number);const mob=H<=520;
+ const {b,pg,errs}=await L.open(ROOT,{gender:'nam',w:W,h:H,forge:6,mobile:mob,dsf:mob?2:1});
+ await pg.goto('http://game.test/?hw=1');await pg.waitForTimeout(2200);await pg.evaluate(()=>{document.querySelector('#lbGo').click()});await pg.waitForTimeout(1200);
+ for(let i=0;i<6;i++){
+  await pg.evaluate(i=>{const hi=i>=3?1:0;const cur=+(document.querySelector('.llHoiT')?.dataset?.h||0);TDST.EV('vaHoi='+hi+';vaView=LL_HOI[vaHoi].maps['+(i%3)+'];vaDetail='+(i===5?'true':'false')+';buildMenu();paintMap()')},i);await pg.waitForTimeout(500);
+  const r=await pg.evaluate(()=>{const q=s=>document.querySelector(s);const L=q('.llLB'),R=q('.llRB');const cards=[...document.querySelectorAll('.llMap')].map(c=>{const b=c.querySelector('b').getBoundingClientRect(),sm=c.querySelector('small').getBoundingClientRect(),em=c.querySelector('em').getBoundingClientRect(),cr=c.getBoundingClientRect();return {w:Math.round(cr.width),h:Math.round(cr.height),row:Math.round(sm.top)===Math.round(em.top)||Math.abs(sm.top-em.top)<6,smY:Math.round(sm.top),bo:Math.round(b.bottom-cr.bottom)>0}});
+   const ban=q('#llBanW').getBoundingClientRect(),st=q('#startBtn').getBoundingClientRect(),ft=q('.llFoot').getBoundingClientRect(),pl=q('.llL').getBoundingClientRect(),pr=q('.llR').getBoundingClientRect(),gd=q('#llGodF').getBoundingClientRect(),lbr=L.getBoundingClientRect();
+   return {Lscroll:L.scrollHeight-L.clientHeight,Rscroll:R.scrollHeight-R.clientHeight,banW:Math.round(ban.width),banH:Math.round(ban.height),ratio:+(ban.width/ban.height).toFixed(2),colFill:Math.round(100*ban.width/lbr.width),start:[Math.round(st.width),Math.round(st.height)],footOverlap:Math.max(0,Math.round(pl.bottom-ft.top)),godOut:gd.right>innerWidth||gd.bottom>innerHeight,alignTB:[Math.round(pl.top-pr.top),Math.round(pl.bottom-pr.bottom)],gap:Math.round(pr.left-pl.right),cards:cards.map(c=>c.row).join(''),cardH:[...new Set(cards.map(c=>c.h))].join('/'),cardW:[...new Set(cards.map(c=>c.w))].join('/'),smY:[...new Set(cards.map(c=>c.smY))].join('/')}});
+  console.log(v,'map',i,JSON.stringify(r));
+  if([0,3,5].includes(i)&&(W===1920||W===956||W===1280||W===550))await pg.screenshot({path:`${OUT}/au_${v}_${i}.png`});}
+ const er=[...new Set(errs.map(String))].filter(e=>!/404|Failed/.test(e));if(er.length)console.log('ERR',er.slice(0,2));await b.close()}})();
