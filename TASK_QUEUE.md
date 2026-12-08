@@ -33,3 +33,6 @@
 
 ### UI-LL V5.1 Desktop layout polish (08/12) — REVIEW, chờ chủ game nghiệm thu
 - Xem CLAUDE.md mục "UI-LL V5.1". Chưa thử máy thật/Safari.
+
+### Ưu tiên Combat AI Core — 08/12
+- P05/P06/P15/P17 phối hợp P07: TODO ưu tiên sớm theo GAME_ROADMAP mục PLAYABLE FIRST. Claude tiếp nhận sau khi đăng ký phạm vi hàm/branch và kiểm tra xung đột với UI; Codex hỗ trợ test độc lập. Kiểm runtime hiện có, triển khai Spawn Director, Density Budget, Aggro/Attack Range, melee/ranged token, windup/recovery, separation/tiếp cận/né vật cản, CC protection; sau đó power budget và phân bổ quái. Không tạo task/engine trùng, không sửa Final, không khóa hệ số trước Combat Lab. Test Pause, checkpoint, quota, Dị Sự, né đòn, giới hạn token, hiệu năng mobile. Chưa tích hợp code.
