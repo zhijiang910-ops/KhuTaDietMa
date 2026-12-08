@@ -97,3 +97,5 @@ Tuân thủ quyết định 08/12 trong `DECISIONS.md` và `GAME_ROADMAP.md` m�
 
 ## 17. Sản xuất art
 Khi nhận nhiệm vụ art, đọc `ART_PRODUCTION_MASTER.md` và module liên quan, đối chiếu master thực tế và `MASTER_LOCK.md`. Giữ gameplay native pixel art, minh họa UI theo master bán hiện thực; không tự đổi phong cách hoặc tạo lại asset đạt. Phân biệt baseline với khóa runtime, pilot trước sản xuất hàng loạt, QC và bàn giao theo tài liệu. Không thay đổi thứ tự Roadmap.
+
+ART DIRECTION LOCK (08/12, chủ game duyệt): bắt buộc phân loại theo sáu nhóm Master tại ART_PRODUCTION_MASTER.md mục 14 trước mọi nhiệm vụ art. Không áp pixel máy móc lên UI; icon vật phẩm Native Pixel Art, icon chức năng bán hiện thực, giữ master skill/VFX và asset đã duyệt. Kiểm kho, tham chiếu thật, QC đúng nhóm; không tự mở đợt redraw.
