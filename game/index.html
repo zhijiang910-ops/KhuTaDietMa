@@ -3118,11 +3118,15 @@ html body #hud #combov.has-combo #comboDigits{font-size:32px!important}
 <style id="uhonPill">#uhPill{display:none;align-self:flex-start;align-items:center;gap:5px;height:22px;padding:0 9px 0 4px;margin-bottom:2px;border-radius:12px;background:#0B1210;border:1px solid #3CE0A0;box-shadow:0 0 0 1px #02130d;pointer-events:none}#uhPill i{width:18px;height:18px;background:url(assets/vfx/cu_f_wisp_sheet.webp?v=0512b2) 0 50%/400% 100% no-repeat}#uhPill b{font:800 12px/1 "Noto Serif",serif;color:#BFF7DD;letter-spacing:0;font-variant-numeric:tabular-nums}#uhPill.pop{animation:uhPop .22s ease-out}@keyframes uhPop{0%{transform:scale(1.22)}100%{transform:scale(1)}}</style>
 <style id="comboTier">/* 01/12 Liên kích bản cũ (chữ pixel, viền đen 2px, cỡ cố định) đổi màu theo mốc: <50 ngà, 50 cam, 100 xanh lá, 150 vàng, 200 đỏ, 250+ tím */
 html body #hud #combov[data-cm="0"] #comboDigits{color:#f6e7c1!important}
-html body #hud #combov[data-cm="1"] #comboDigits{color:#ffa24a!important}
-html body #hud #combov[data-cm="2"] #comboDigits{color:#4fe07a!important}
-html body #hud #combov[data-cm="3"] #comboDigits{color:#ffd84a!important}
-html body #hud #combov[data-cm="4"] #comboDigits{color:#ff3b47!important}
-html body #hud #combov[data-cm="5"] #comboDigits{color:#c084fc!important}
+html body #hud #combov[data-cm="1"] #comboDigits{color:#B5E3A2!important}
+html body #hud #combov[data-cm="2"] #comboDigits{color:#79C9F5!important}
+html body #hud #combov[data-cm="3"] #comboDigits{color:#F4D16B!important}
+html body #hud #combov[data-cm="4"] #comboDigits{color:#FF9252!important}
+html body #hud #combov[data-cm="5"] #comboDigits{color:#FF5959!important}
+html body #hud #combov[data-cm="0"] #comboDigits{color:#FFFFFF!important}
+#combov.tierup #comboDigits{animation:cbTier2 .4s ease-out!important;transform-origin:100% 50%}@keyframes cbTier2{0%{transform:scale(1)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
+#combov #comboBonus{transition:opacity .25s}#combov #comboBonus.off{opacity:0}
+#combov.bump #comboDigits,#combov .roll-digit{animation:none!important}
 html body #hud #killbox{padding-right:max(8px,env(safe-area-inset-right,0px)*0)}
 </style>
 <style id="crInfoShow">/* 01/12 luôn hiện Vũ khí + Sở trường ở cột Môn phái (bỏ dòng Màu chủ đạo) */
@@ -7114,6 +7118,7 @@ const SNAMES=['sword_slash','sword_hit','sword_wave','wanjian_launch','rulai_imp
 let AC=null;const SBUF={},SL={};let voices=0;
 function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null;return}
  AC._g=AC.createGain();AC._g.gain.value=MUTE?0:SET.vol/100;AC._g.connect(AC.destination);
+ for(const n of ['combo_100','combo_250','combo_500','combo_1000','combo_2000'])fetch('assets/sfx/combo/'+n+'.wav').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{SBUF[n]=buf}).catch(()=>{});
  for(const n of SNAMES)fetch('assets/sfx/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{SBUF[n]=buf}).catch(()=>{})}
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{audioInit();if(AC&&AC.state==='suspended')AC.resume()},{passive:true}));
 function sfx(n,vol,gap){if(MUTE||!AC||AC.state!=='running'||!SBUF[n])return;const s=SL[n]||(SL[n]={last:-1,live:0});const now=AC.currentTime;if(now-s.last<(gap==null?0.06:gap)*(MOBILE?1.6:1)||s.live>=3||voices>=10)return;s.last=now;
@@ -8852,6 +8857,7 @@ function recalc(){
  if(P.pf.kiemtam)s.crit+=12;if(P.pf.thietcot){s.armor+=8;s.hp*=1.2}if(s.hpPct)s.hp*=1+s.hpPct/100;if(P.pf.phulinh)s.atk+=25;if(P.pf.linhkhi)s.mpR*=1.6;
  if(P.kit.w==='quyen'&&P.form!=='god'&&P.pf.tc_pas3_phamacuong){s.hp*=1.15;s.armor*=1.15}/* 30/11 P3 Phá Ma Bất Hoại */
  if(P.form==='god')s.armor+=P.god.def.armor;
+ {const cl=COMBO_CFG.levels[P.cbLv||0];s.atkPct+=cl.atk;s.speed+=cl.spd}/* 08/12 Liên kích V2: chỉ mốc hiện tại, cộng vào Công Kích %/tốc chạy dùng chung */
  s.dodge=Math.min(s.dodge,50);s.crit=Math.max(0,Math.min(s.crit,100));s.godCdr=Math.min(s.godCdr,50);S=s;S.CS=getComputedCharacterStats(s,P.kit.w);try{P.gfx=gearFx()}catch(e){P.gfx={}}
  P.hp=Math.min(P.hp,S.hp);P.mp=Math.min(P.mp,S.mp);
 }
@@ -9028,32 +9034,47 @@ function part(x,y,vx,vy,T,s,c,add,g){const L=G.parts,M=CAPS.MAX_PARTICLES;while(
 function burst(x,y,c,n){n=LOWFX?Math.ceil(n/3):n;for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(40,220);part(x,y,Math.cos(a)*s,Math.sin(a)*s-60,rnd(.3,.7),rnd(2,4),c,1,200)}}
 function fireBurst(x,y,r){const n=LOWFX?6:18;for(let i=0;i<n;i++){const a=rnd(0,TAU),d=rnd(0,r);part(x+Math.cos(a)*d,y+Math.sin(a)*d,rnd(-20,20),rnd(-120,-40),rnd(.4,.8),rnd(3,7),pick(['#ff8a2a','#ffcf4a','#ff4a1a']),1,-40)}}
 function cracks(x,y,r){fx({k:'crack',x,y,r,T:0.85,seed:Math.random()*1000,gr:1});/* nện lớn: thêm vết nứt nhỏ quanh tâm thay vì phóng to một hình */if(r>150){const n=r>220?4:3,a0=Math.random()*TAU;for(let i=0;i<n;i++){const a=a0+i*TAU/n+rnd(-0.3,0.3),d=r*rnd(0.5,0.62);fx({k:'crack',x:x+Math.cos(a)*d,y:y+Math.sin(a)*d*0.55,r:70,sc:1,fl:Math.random()<0.5,T:0.85+rnd(0,0.15),seed:0,gr:1})}}burst(x,y,'#9a7050',10)}
-const COMBO_HOLD=2.2,COMBO_DECAY=2.4;
-const COMBO_REWARDS=[
- {at:25,rage:5,crit:0,dmg:0,label:'Nộ +5%',detail:'Tích Nộ nhanh hơn 5%'},
- {at:100,rage:5,crit:4,dmg:0,label:'Nộ +5% · Bạo +4%',detail:'Tích Nộ nhanh hơn 5%, thêm 4 điểm phần trăm chí mạng'},
- {at:300,rage:5,crit:4,dmg:5,label:'Nộ +5% · Bạo +4% · ST +5%',detail:'Tích Nộ nhanh hơn 5%, thêm 4 điểm phần trăm chí mạng và 5% sát thương'}
-];
+/* 08/12 LIÊN KÍCH V2: MỘT cấu hình duy nhất. Thưởng KHÔNG cộng dồn giữa các mốc (chỉ mốc hiện tại). 2000 là mốc thưởng cao nhất, không phải trần đếm. Số baseline, chưa cân bằng cuối. */
+const COMBO_CFG={grace:3,decayEvery:0.5,decayRate:0.10,decayMax:5,freezeBudget:5,sfxGap:1.5,sfxVol:0.42,bonusShow:1.2,upAnim:0.4,
+ levels:[{at:0,col:'#FFFFFF',atk:0,spd:0,mp:0},
+  {at:100,col:'#B5E3A2',atk:2,spd:0,mp:0,sfx:'combo_100'},
+  {at:250,col:'#79C9F5',atk:4,spd:2,mp:0,sfx:'combo_250'},
+  {at:500,col:'#F4D16B',atk:6,spd:3,mp:2,sfx:'combo_500'},
+  {at:1000,col:'#FF9252',atk:8,spd:4,mp:4,sfx:'combo_1000'},
+  {at:2000,col:'#FF5959',atk:10,spd:5,mp:5,sfx:'combo_2000'}]};
+const COMBO_REWARDS=[];/* thưởng cũ (Nộ/Bạo/ST theo 25/100/300) đã thay bằng COMBO_CFG */
 const NO_COMBO_REWARD={rage:0,crit:0,dmg:0,label:'',detail:''};
-function comboReward(combo){
- for(let i=COMBO_REWARDS.length-1;i>=0;i--)if(combo>=COMBO_REWARDS[i].at)return COMBO_REWARDS[i];
- return NO_COMBO_REWARD;
-}
+function comboReward(combo){return NO_COMBO_REWARD}
+function comboLvOf(n){const L=COMBO_CFG.levels;for(let i=L.length-1;i>0;i--)if(n>=L[i].at)return i;return 0}
+function comboCur(){return COMBO_CFG.levels[(P&&P.cbLv)||0]}
+function comboBonusTxt(l){const c=COMBO_CFG.levels[l];const a=['Công Kích +'+c.atk+'%'];if(c.spd)a.push('Tốc chạy +'+c.spd+'%');if(c.mp)a.push('Hao nội lực -'+c.mp+'%');return a.join(' · ')}
+function comboSfx(lv){/* chỉ mốc cao nhất vừa vượt, mỗi mốc 1 lần/chuỗi, cách nhau >=1,5 s (giờ mô phỏng), không phát bù */
+ const c=COMBO_CFG,pl=P.cbPlayed||(P.cbPlayed={});let ok=c.levels[lv].sfx&&!pl[lv]&&(P.cbSfxT==null||G.t-P.cbSfxT>=c.sfxGap)&&!G.paused&&G.state==='play';
+ for(let i=1;i<=lv;i++)pl[i]=1;if(!ok)return false;P.cbSfxT=G.t;window.__cbLog&&window.__cbLog.push(['sfx',lv,G.t]);sfx(c.levels[lv].sfx,window.__cbVol!=null?window.__cbVol:c.sfxVol,0);return true}
+function comboLvCheck(up){const lv=comboLvOf(P.combo);if(lv===(P.cbLv||0))return;const prev=P.cbLv||0;P.cbLv=lv;recalc();
+ if(up&&lv>prev){P.cbUpT=G.t;P.cbUpLv=lv;if(lv>(P.cbShown||0)){P.cbShown=lv;P.cbShowT=G.t+COMBO_CFG.bonusShow}comboSfx(lv)}}
+function comboReset(){P.combo=0;P.comboPeak=0;P.comboIdle=0;P.comboDecT=0;P.comboSnap=0;P.comboFrz=0;P.cbPlayed={};P.cbSfxT=null;P.cbShown=0;if(P.cbLv){P.cbLv=0;recalc()}}
 function addCombo(){
- P.combo++;
- P.comboAtHit=P.combo;
- P.comboT=COMBO_HOLD+COMBO_DECAY;
+ P.combo++;P.comboIdle=0;P.comboDecT=0;P.comboSnap=0;P.comboFrz=0;
+ if(P.combo>(G.maxCombo||0))G.maxCombo=P.combo;
+ comboLvCheck(true);
  if(P.combo<=P.comboPeak)return;
  P.comboPeak=P.combo;
  if(P.combo%5===0)qHook('combo',P.combo);
  if(P.combo%20===0)addRage(1.5);
 }
+/* đóng băng đồng hồ rã khi không thể đánh (tạm dừng, chuyển đợt/tầng, bảng thẻ, không còn mục tiêu hợp lệ, choáng); tối đa freezeBudget giây mỗi lần để không giữ chuỗi vô hạn */
+function comboFrozen(){if(!G||G.paused||G.state!=='play'||G.clearing||P.hp<=0)return true;if(stOn('choang'))return true;for(const e of G.enemies)if(!e.dead&&!e.isBrk&&!e.inv&&e.hp>0)return false;return true}
 function updateCombo(dt){
- if(P.comboT<=0)return;
- P.comboT=Math.max(0,P.comboT-dt);
- const remaining=Math.min(1,P.comboT/COMBO_DECAY);
- P.combo=Math.ceil(P.comboAtHit*remaining);
- if(P.combo===0)P.comboPeak=0;
+ if(P.combo<=0)return;const C=COMBO_CFG;
+ if(comboFrozen()){P.comboFrz=(P.comboFrz||0)+dt;if(P.comboFrz<=C.freezeBudget)return}
+ const i0=P.comboIdle||0;P.comboIdle=i0+dt;if(P.comboIdle<C.grace)return;
+ if(!P.comboSnap)P.comboSnap=P.combo;
+ P.comboDecT=(P.comboDecT||0)+Math.min(dt,P.comboIdle-C.grace);
+ const step=Math.max(1,Math.ceil(P.comboSnap*C.decayRate));
+ while(P.comboDecT>=C.decayEvery-1e-9&&P.combo>0){P.comboDecT-=C.decayEvery;P.combo=Math.max(0,P.combo-step)}
+ if(P.combo<=0){comboReset();return}
+ comboLvCheck(false);
 }
 function addRage(v){
  if(P.form==='god'){if(P.refund<S.refund){const a=Math.min(v*0.6,S.refund-P.refund);P.rage=Math.min(100,P.rage+a);P.refund+=a}return}
@@ -9402,7 +9423,7 @@ function applyHumanSkill(s,target){
  s.fl=0.3;
 }
 function humanSkillManaCost(def){
- return (def.mp||0)*(msOn()&&P.pf.ms_pas4_nguphong&&msBlades3()?0.85:1);
+ return (def.mp||0)*(msOn()&&P.pf.ms_pas4_nguphong&&msBlades3()?0.85:1)*(1-COMBO_CFG.levels[P.cbLv||0].mp/100);
 }
 function castQueuedHumanSkill(){
  const queued=P.manualQueue;
@@ -9845,12 +9866,22 @@ function labObjDraw(c2){const c=LAB.cur;if(!c||!c.obj)return;for(const o of c.ob
 function labExport(){const txt=JSON.stringify({ghi_chu:'Combat Lab Stress Test (mô phỏng, DEV). Số đo trên thiết bị này.',ket_qua:LAB.res},null,1);try{navigator.clipboard&&navigator.clipboard.writeText(txt)}catch(e){}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='combat_lab_'+Date.now()+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){}
  const ta=document.getElementById('labOut');if(ta){ta.hidden=false;ta.value=txt;ta.select()}}
+/* 08/12 Liên Kích V2: công cụ nghe SFX + thử mốc (chỉ DEV, chỉ Luyện Công; chỉ đổi trạng thái chạy trong bộ nhớ, không đụng save/thưởng) */
+const CB_LV=[100,250,500,1000,2000];
+function labCb(v){const a=v.split(':'),k=a[0],n=+a[1];
+ if(k==='cbs'){const c=COMBO_CFG.levels[CB_LV.indexOf(n)+1];sfx(c.sfx,window.__cbVol!=null?window.__cbVol:COMBO_CFG.sfxVol,0)}
+ else if(k==='cbv'){window.__cbVol=n/100;labView()}
+ else if(k==='cbn'){comboReset();P.combo=n-1;P.comboPeak=n-1;G.maxCombo=Math.max(G.maxCombo|0,P.combo);comboLvCheck(false)}
+ else if(k==='cbm'){comboReset();P.combo=n;G.maxCombo=Math.max(G.maxCombo|0,n);comboLvCheck(true)}/* nhảy qua nhiều mốc cùng lúc: chỉ mốc cao nhất phát */
+ else if(k==='cbr'){comboReset();window.__cbLog=[]}
+ labView()}
 function labView(){let b=document.getElementById('labP');if(!HUD_DEV||!G||!G.training){if(b)b.remove();return}
  if(!b){b=document.createElement('div');b.id='labP';document.body.appendChild(b);b.addEventListener('click',e=>{const t=e.target.closest('[data-lab]');if(!t)return;e.stopPropagation();const v=t.dataset.lab;
-   if(v==='start')labStart(LAB.n);else if(v==='reset')labStop(false);else if(v==='exp')labExport();else if(v==='min'){b.classList.toggle('min')}else if(/^\d+$/.test(v)){LAB.n=+v;labView()}})}
+   if(v==='start')labStart(LAB.n);else if(v==='reset')labStop(false);else if(v==='exp')labExport();else if(v==='min'){b.classList.toggle('min')}else if(v.indexOf('cb')===0){labCb(v)}else if(/^\d+$/.test(v)){LAB.n=+v;labView()}})}
  const R=LAB.res.slice(-5).reverse().map(r=>`<tr><td>${r.n}</td><td>${r.fps}</td><td>${r.low1}</td><td>${r.p95ms}</td><td>${r.khung_khuc_50ms}</td><td>${r.quai_max}/${r.dan_max}/${r.vfx_max}</td></tr>`).join('');
  b.innerHTML=`<div class="lbH"><b>Stress Test · DEV</b><button data-lab="min">▾</button></div><div class="lbB"><div class="lbR">${[20,35,50,70,100].map(n=>`<button data-lab="${n}" class="${LAB.n===n?'on':''}">${n}</button>`).join('')}</div>
  <div class="lbR"><button data-lab="start" ${LAB.cur?'disabled':''}>Bắt đầu</button><button data-lab="reset">Reset</button><button data-lab="exp" ${LAB.res.length?'':'disabled'}>Xuất kết quả</button></div>
+ <div class="lbR"><b>Liên kích</b>${CB_LV.map(n=>`<button data-lab="cbs:${n}" title="Nghe SFX gốc">♪${n}</button>`).join('')}</div><div class="lbR">Vol <input type="range" min="0" max="100" step="5" value="${Math.round((window.__cbVol!=null?window.__cbVol:COMBO_CFG.sfxVol)*100)}" oninput="labCb('cbv:'+this.value)" style="width:90px"></div><div class="lbR">Đặt sát mốc: ${CB_LV.map(n=>`<button data-lab="cbn:${n}" title="Đặt ${n-1}, đánh 1 đòn để vượt">${n-1}</button>`).join('')}<button data-lab="cbm:2000" title="Nhảy qua nhiều mốc một lượt">∑ nhiều mốc</button><button data-lab="cbr">Về 0</button></div><small>Combo ${P.combo|0} · mốc ${P.cbLv|0} · +${COMBO_CFG.levels[P.cbLv|0].atk}% CK</small>
  <div id="labNow">${LAB.cur?'Đang chạy…':'Seed '+LAB.seed+' · '+LAB.T+' giây/lượt · save cách ly'}</div>
  ${R?`<table><tr><th>Quái</th><th>FPS</th><th>1%Low</th><th>P95ms</th><th>Khựng</th><th>Max q/đ/vfx</th></tr>${R}</table>`:''}<textarea id="labOut" hidden readonly></textarea><small>Vật thể, nhiệm vụ, Buff/Debuff, AUTO thuốc là MÔ PHỎNG.</small></div>`;{const kb=document.getElementById('killbox');if(kb&&kb.offsetHeight){b.style.top=Math.round(kb.getBoundingClientRect().bottom+6)+'px';b.style.maxHeight='calc(100dvh - '+Math.round(kb.getBoundingClientRect().bottom+14)+'px)'}}}
 function bossRaceTick(boss){const im=el.tRace||(el.tRace=document.getElementById('tRace'));if(!im)return;const fam=boss&&typeof monFam==='function'?monFam(boss.type):'';const src=fam?raceIconSrc(fam):'';if(last.trc!==src){last.trc=src;if(src){im.src=src;im.hidden=false;im.title=RACE_ICON[fam].n}else im.hidden=true}}
@@ -13367,7 +13398,7 @@ function amFloorDone(){const A=G.am,a=amSave(),f=A.floor;a.best=Math.max(a.best|
  finishWave()}
 function amNextFloor(){const A=G.am;if(!A)return;G.state='play';amEnterFloor(A.floor+1)}
 const amNextText=()=>{const n=G.am.floor+1,F=amFloor(n);return F?'Tầng '+n+' · '+MAPS[F.map].name+' · canh tầng: '+amGuardName(n)+'.':''};
-function amSumHTML(){const A=G.am;return `<div class="panel"><h2>Xong tầng ${A.floor}/${AM_RULES.floors}</h2><div class="sumg"><div class="tile"><b>${G.kills}</b><span>Tổng hạ gục</span></div><div class="tile"><b>${fmt(G.dmgDealt)}</b><span>Sát thương gây ra</span></div><div class="tile"><b>${G.level}</b><span>Cấp trong lượt</span></div><div class="tile"><b>${G.coins}</b><span>Tiền đồng</span></div></div><h3>Tầng tiếp theo</h3><p>${amNextText()}</p></div>`}
+function amSumHTML(){const A=G.am;return `<div class="panel"><h2>Xong tầng ${A.floor}/${AM_RULES.floors}</h2><div class="sumg"><div class="tile"><b>${G.kills}</b><span>Tổng hạ gục</span></div><div class="tile"><b>${G.maxCombo|0}</b><span>Liên kích cao nhất</span></div><div class="tile"><b>${fmt(G.dmgDealt)}</b><span>Sát thương gây ra</span></div><div class="tile"><b>${G.level}</b><span>Cấp trong lượt</span></div><div class="tile"><b>${G.coins}</b><span>Tiền đồng</span></div></div><h3>Tầng tiếp theo</h3><p>${amNextText()}</p></div>`}
 function amEnd(win){const A=G.am;if(!A||G.over)return;cancelSkillAim();P.manualQueue=null;G.over=true;G.state='end';if(!win)P.deadAt=performance.now();
  const ngoc=win?Math.floor(G.coins*0.5+A.floor*40+60):0;save.ngoc=(save.ngoc||0)+ngoc;const pxp=win?Math.round(G.xpGain||0):0,pup=pxp?profGain(pxp):false;
  if(win)save.wins=(save.wins||0)+1;persist();
@@ -13451,16 +13482,13 @@ function hud(dt){if(P&&!Number.isFinite(P.hp)&&!window.__hpNaN){window.__hpNaN={
   rollCounter(el.killv,last.kk,G.kills);
   last.kk=G.kills;
  }
- if(P.comboT>0||last.cbd!==1){const dk=P.comboT>0?Math.min(1,Math.max(0,1-P.comboT/(COMBO_HOLD+COMBO_DECAY))):1,v=(Math.round(dk*25)/25).toFixed(2);if(last.cbd!==v){last.cbd=v;el.comboDigits.style.setProperty('--cd',v)}}
  if(last.cbv!==P.combo){
   const shown=P.combo>=2||(P.combo===1&&last.cbv>=2);
-  if(shown)rollCounter(el.comboDigits,last.cbv>=2?last.cbv:null,P.combo);
-  el.combov.classList.toggle('has-combo',shown);el.combov.classList.toggle('hot',shown&&P.combo>=10);el.combov.dataset.cm=P.combo>=250?5:P.combo>=200?4:P.combo>=150?3:P.combo>=100?2:P.combo>=50?1:0;if(shown&&last.cbB!==P.combo){if(last.cbB!=null&&P.combo>last.cbB){el.combov.classList.remove('bump');void el.combov.offsetWidth;el.combov.classList.add('bump')}last.cbB=P.combo}
-  const reward=comboReward(P.combo),tier=reward.dmg?'dmg':reward.crit?'crit':reward.rage?'rage':'';if(last.cbTier!==tier){if(tier&&(last.cbTier===undefined||['','rage','crit','dmg'].indexOf(tier)>['','rage','crit','dmg'].indexOf(last.cbTier||''))){el.combov.classList.remove('tierup');void el.combov.offsetWidth;el.combov.classList.add('tierup')}el.combov.classList.remove('t-rage','t-crit','t-dmg');if(tier)el.combov.classList.add('t-'+tier);last.cbTier=tier}
-  setT('comboBonus',el.comboBonus,reward.label);
-  el.comboBonus.title=reward.detail;
-  last.cbv=P.combo;
- }
+  if(shown){el.comboDigits.textContent=P.combo;el.comboDigits.setAttribute('aria-label',P.combo)}/* 08/12 V2: không hoạt ảnh theo từng đòn */
+  el.combov.classList.toggle('has-combo',shown);el.combov.dataset.cm=P.cbLv||0;last.cbv=P.combo}
+ if(last.cbU!==P.cbUpT){last.cbU=P.cbUpT;if(P.cbUpT!=null&&!LOWFX||P.cbUpT!=null){el.combov.classList.remove('tierup');void el.combov.offsetWidth;el.combov.classList.add('tierup')}}
+ {const on=P.cbShowT>G.t&&P.combo>0,txt=on?comboBonusTxt(P.cbLv||0):'';if(last.cbBt!==txt){last.cbBt=txt;if(txt)el.comboBonus.textContent=txt;el.comboBonus.classList.toggle('off',!txt)}}
+ if(P.combo<=0&&last.cbBt){last.cbBt='';el.comboBonus.classList.add('off')}
  const amBossList=(G.arena||G.am)?G.enemies.filter(e=>e.nm&&!e.dead):(G.boss&&!G.boss.dead?[G.boss]:[]);
  const boss=amBossList[0]||null;
  const waveBar=$('#tbar');
@@ -13649,7 +13677,7 @@ function openBreak(t){
  }else if(tab==='sum'){
   const nsw=G.nextStage?1:G.sw+1,nst=G.nextStage?G.stage+1:G.stage,nx=nsw===5?10:Math.min(9,(nst-1)*2+nsw),next=G.route?routePool(curMap(),nsw,nx):WAVE_TYPES[nx-1],types=[...new Set(next)].map(t=>ET[t].name).join(', ');
   body.innerHTML=forkHTML()+`<div class="panel"><h2>Kết toán ${G.route?'ải '+G.sw+'/5'+(G.path?' · '+(G.path==='ven'?'đường Ven núi':'đường Trại cướp'):''):'màn '+G.stage+' · đợt '+G.sw}</h2><div class="sumg">
-   <div class="tile"><b>${G.wK}</b><span>Hạ gục trong đợt</span></div><div class="tile"><b>${G.kills}</b><span>Tổng hạ gục</span></div>
+   <div class="tile"><b>${G.wK}</b><span>Hạ gục trong đợt</span></div><div class="tile"><b>${G.kills}</b><span>Tổng hạ gục</span></div><div class="tile"><b>${G.maxCombo|0}</b><span>Liên kích cao nhất</span></div>
    <div class="tile"><b>+${G.wC}</b><span>Tiền đồng nhận</span></div><div class="tile"><b>${fmt(G.wD)}</b><span>Sát thương gây ra</span></div>
    <div class="tile"><b>${Math.round(G.wT)}</b><span>Sát thương nhận</span></div><div class="tile"><b>${G.level}</b><span>Cấp · +${G.lvWave} trong đợt</span></div>${G.route?`<div class="tile"><b>${G.matRun.duoc||0}</b><span>Tuyết Sâm nhặt được</span></div>`:''}</div>
    <h3>Đợt tiếp theo</h3><p>${nx===10?'Ngưu Ma Vương cùng yêu binh hộ giá'+(G.route?' · '+types:''):types}${ELITES[nx-1]?' · '+ELITES[nx-1]+' Tinh Anh':''}</p></div>`;
@@ -16211,7 +16239,7 @@ function kitPauseHTML(){if(!P||!P.kit||P.form==='god')return '';const W=WEAPONS[
  return `<div class="pzkit"><div><b>Chủ động</b>${g.act.map((x,i)=>ic(x,'QFCX'[i])).join('')}<span class="pzkc">${du?`<img class="skic" src="${du}" alt="">`:''}<em>L</em></span></div><div><b>Hộ thể</b>${ic(g.buff,'V')}<b class="r2">Tự động</b>${g.auto.map((x,i)=>ic(x,i?'A'+(i+1):'ABC')).join('')}</div><div><b>Nội tại</b>${Array.from({length:Math.max(5,g.pas.length)},(_,i)=>ic(g.pas[i],String(i+1))).join('')}</div></div>`}
 function pauseStats(){const t=Math.floor(G.t),mm=String(Math.floor(t/60)).padStart(2,'0'),ss=String(t%60).padStart(2,'0');
  const row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
- $('#pzStats').innerHTML=row('Màn',G.stage)+row('Đợt',G.wave>=10?'Trùm':G.sw+'/5')+row('Thời gian',mm+':'+ss)+row('Hạ gục',G.kills)+row('Cấp',G.level)+row('Tiền',G.coins)+row('Sát thương',G.dmgDealt>=1e6?(G.dmgDealt/1e6).toFixed(1)+'M':G.dmgDealt>=1e4?Math.round(G.dmgDealt/1e3)+'K':Math.round(G.dmgDealt))+row('Bản đồ',MAPS[G.cfg.map].name)+kitPauseHTML()}
+ $('#pzStats').innerHTML=row('Màn',G.stage)+row('Đợt',G.wave>=10?'Trùm':G.sw+'/5')+row('Thời gian',mm+':'+ss)+row('Hạ gục',G.kills)+row('Liên kích',(P.combo|0)+' · '+comboBonusTxt(P.cbLv||0)+' (cao nhất '+(G.maxCombo|0)+')')+row('Cấp',G.level)+row('Tiền',G.coins)+row('Sát thương',G.dmgDealt>=1e6?(G.dmgDealt/1e6).toFixed(1)+'M':G.dmgDealt>=1e4?Math.round(G.dmgDealt/1e3)+'K':Math.round(G.dmgDealt))+row('Bản đồ',MAPS[G.cfg.map].name)+kitPauseHTML()}
  for(const c of $('#pzStats').children){if(/Bản đồ/.test(c.textContent)){c.style.gridColumn='1/-1';c.style.overflow='visible';for(const d of c.querySelectorAll('*')){d.style.whiteSpace='normal';d.style.overflow='visible';d.style.textOverflow='clip'}}}
 {const p=document.getElementById('optPerf');if(p)p.addEventListener('change',e=>perfSet(e.target.checked))}
 for(const id of['#lowfx1','#lowfx2'])$(id).addEventListener('change',e=>setLowFx(e.target.checked));
