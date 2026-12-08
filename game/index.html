@@ -6408,8 +6408,8 @@ html body #menu.vaf.vaf .llDesc{line-height:1.3!important}
 /* Living Lobby — chỉ transform/opacity */
 #lbLive{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 #lbLive .lbrain{position:absolute;inset:0;overflow:hidden;opacity:.34}
-#lbLive .lbrain u{position:absolute;left:-10%;top:-120%;width:120%;height:240%;background:repeating-linear-gradient(104deg,transparent 0 13px,rgba(190,205,230,.34) 13px 14px,transparent 14px 31px,rgba(190,205,230,.2) 31px 32px,transparent 32px 53px);background-size:100% 100%;animation:lbRainFall .55s linear infinite;will-change:transform}
-@keyframes lbRainFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(-2.2%,50%,0)}}
+#lbLive .lbrain u{position:absolute;left:0;top:-256px;width:calc(100% + 256px);height:calc(100% + 256px);background-repeat:repeat;background-size:256px 256px;animation:lbRainFall .55s linear infinite;will-change:transform}
+@keyframes lbRainFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(-11px,256px,0)}}
 #lbLive .lbrip{position:absolute;width:5.2%;aspect-ratio:3.2/1;margin:-0.8% 0 0 -2.6%;border:1px solid rgba(200,220,255,.5);border-radius:50%;opacity:0;animation:lbRip 2.8s ease-out infinite;will-change:transform,opacity}
 @keyframes lbRip{0%{transform:scale(.25);opacity:.55}70%{opacity:.18}100%{transform:scale(1.35);opacity:0}}
 #lbLive .lbflk{position:absolute;width:4.2%;aspect-ratio:1;margin:-2.1% 0 0 -2.1%;border-radius:50%;background:radial-gradient(circle,rgba(255,120,60,.55),rgba(255,70,30,.18) 45%,transparent 70%);mix-blend-mode:screen;animation:lbFlk 2.3s steps(1,end) infinite;will-change:opacity}
@@ -6580,7 +6580,7 @@ html body #lobby .lbprof.lbprof .lblv{font-size:max(9px,3.1cqw)!important}
 html body #lobby .lbprof.lbprof .lbcp #lbCp{font-size:max(11px,4.2cqw)!important}
 html body #lobby .lbprof.lbprof .lbbar>em{font-size:max(8px,2.5cqw)!important}
 /* cấp chuyển thành huy hiệu ở đáy vòng avatar để hàng tên đủ chỗ (tên 8 ký tự không bị cắt) */
-html body #lobby .lbprof.lbprof .lbnr{width:43.041%!important;overflow:visible}
+html body #lobby .lbprof.lbprof .lbnr{width:62%!important;overflow:visible}
 html body #lobby .lbprof.lbprof .lblv{position:absolute!important;left:-11.17cqw;top:22.77cqw;transform:translate(-50%,-50%);z-index:3;white-space:nowrap}
 @container (max-width:430px){html body #lobby .lbprof.lbprof .lbcp small{display:none!important}}
 @container (max-width:232px){html body #lobby .lbprof.lbprof .lbnr{top:11%!important;height:15%!important}
@@ -6643,7 +6643,7 @@ html body #hud #avaFx{display:none!important}
 html body #lobby #lbRes .lbcur.lbcur{--ch:clamp(27px,5.5vh,38px);--cw:calc(var(--ch)*3.7);width:var(--cw)!important;min-width:var(--cw)!important;max-width:var(--cw)!important;flex:none!important;overflow:visible}
 html body #lobby #lbRes.lbcurs{gap:clamp(4px,.6vw,6px)!important}
 html body #lobby #lbRes .lbcur.lbcur>b{font-size:calc(var(--ch)*.42)!important;margin-left:auto;line-height:1}
-html body #lobby #lbRes.lbcurs.r2{top:var(--r2top)!important;right:var(--lbTop)!important}
+html body #lobby #lbRes.lbcurs.r2{top:var(--r2top)!important;right:calc(var(--lbTop) + clamp(34px,5.4vh,52px) + 8px)!important}
 /* Biển: thân +18%, chữ +15%, đệm ngang thêm để rộng ~+22%; icon nằm ở lát trái nên to theo thân. Vùng chạm = cả biển. */
 html body #lobby:not(.sgOld) #lbStage #lbBridge .lbtag.lbtag,html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag{--P:max(calc(var(--sh,700px)*.044*1.18),28px)!important}
 html body #lobby:not(.sgOld) #lbStage #lbDoor .lbtag.lbtag{--P:max(calc(var(--sh,700px)*.053*1.18),34px)!important}
@@ -12871,8 +12871,13 @@ function curFit(){const R=$('#lbRes'),G=$('#lbGear'),T=$('#lobby .lbtitle'),P=$(
  const g=G.getBoundingClientRect(),cw=cs[0].getBoundingClientRect().width,gap=parseFloat(getComputedStyle(R).columnGap)||5,need=cw*3+gap*2;
  let lr=0;if(T){const t=T.getBoundingClientRect(),ink=Math.min(t.width,t.height*1100/255);lr=t.left+t.width/2+ink/2}
  const availTop=g.left-8-(lr+6);
- if(innerWidth>700&&availTop>=need){}else{R.classList.add('r2');R.style.setProperty('--r2top',Math.round(g.bottom+6)+'px');
-  const pr=P?P.getBoundingClientRect().right:0,avail=g.right-(pr+8);if(avail<need){const w=Math.max(60,Math.floor((avail-gap*2)/3));for(const c of cs)c.style.setProperty('--cw',w+'px')}}
+ /* 08/12 UI-SANH: 3 ô tiền + Cài đặt LUÔN một hàng, chung trục tâm Y. Đủ chỗ: hàng trên cùng (cạnh Cài đặt). Không đủ (logo chắn): cả cụm xuống dưới logo, hàng vẫn thẳng, ô tiền co bề rộng, Cài đặt đi cùng hàng. Không offset riêng từng máy. */
+ G.style.removeProperty('top');R.style.removeProperty('top');
+ const gh=G.getBoundingClientRect().height,rh=R.getBoundingClientRect().height,lt=parseFloat(getComputedStyle($('#lobby')).getPropertyValue('--lbTop'))||g.top;
+ if(innerWidth>700&&availTop>=need){const cy=lt+gh/2;R.style.setProperty('top',Math.round(cy-rh/2)+'px','important')}
+ else{R.classList.add('r2');const tb=T?T.getBoundingClientRect().bottom:lt+gh,rowC=Math.round(Math.max(lt+gh/2,tb+4+gh/2));
+  G.style.setProperty('top',Math.round(rowC-gh/2)+'px','important');R.style.setProperty('--r2top',Math.round(rowC-rh/2)+'px');
+  const pr=P?P.getBoundingClientRect().right:0,avail=g.left-(pr+10);if(avail<need){const w=Math.max(60,Math.floor((avail-gap*2)/3));for(const c of cs)c.style.setProperty('--cw',w+'px')}}
  for(const c of cs){const b=c.querySelector('b'),i=c.querySelector('i');if(!b)continue;const full=b.dataset.v!=null?Number(b.dataset.v):null;if(full==null)continue;b.textContent=curNum(full);
   const room=c.getBoundingClientRect().right-i.getBoundingClientRect().right-4;if(b.getBoundingClientRect().width>room)b.textContent=curShort(full)}}
 
@@ -12994,6 +12999,12 @@ function wispSync(){const w=$('#lbWisps');if(w)w.dataset.reducedMotion=String(!!
  const rip=[[65.4,69.3,0],[75.8,77.7,1.1],[52.3,74.9,2.0],[88.9,65.6,.6]].map(([x,y,d])=>`<i class="lbrip" style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');
  const flk=[[31.6,38.1,0],[57.1,34.4,.7],[80.1,33.1,1.4]].map(([x,y,d])=>`<i class="lbflk" style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');
  L.innerHTML='<div class="lbrain"><u></u></div>'+rip+flk+'<i class="lbalt"></i>';
+
+ /* 08/12 UI-SANH iOS: mưa = ô lặp 256px nướng sẵn theo đúng pixel thiết bị, dịch theo hướng vạch bằng px NGUYÊN (trước: lớp 120%x240% của sân khấu + dịch theo %, lẻ pixel nên Safari nhấp nháy thành sọc) */
+ try{const S=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1))),c=document.createElement('canvas');c.width=c.height=256*S;const x=c.getContext('2d');
+  const line=(ox,al)=>{x.fillStyle='rgba(190,205,230,'+al+')';for(let k=-1;k<=1;k++){x.beginPath();const X=(ox+k*256)*S;x.moveTo(X,0);x.lineTo(X+S,0);x.lineTo(X+S-11*S,256*S);x.lineTo(X-11*S,256*S);x.closePath();x.fill()}};
+  [[13,.5],[75,.32],[139,.5],[198,.32]].forEach(([o,a])=>line(o,a));
+  L.querySelector('.lbrain u').style.backgroundImage='url('+c.toDataURL()+')'}catch(e){}
  const w=document.getElementById('lbWisps');(w&&w.parentNode===st?w.nextSibling:st.firstChild.nextSibling)?st.insertBefore(L,(w&&w.nextSibling)||st.children[1]):st.appendChild(L);
  const sync=()=>{L.dataset.rm=String(!!LOWFX);const lb=document.getElementById('lobby');if(lb)lb.classList.toggle('lbhid',document.hidden)};
  document.addEventListener('visibilitychange',sync);window.__liveSync=sync;sync();
