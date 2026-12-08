@@ -6295,6 +6295,115 @@ html body #menu.vaf.vaf .vaFoot .btn{white-space:nowrap!important}
  html body #menu.vaf.vaf .vaRibL>span{font-size:10.5px!important}
 }
 </style>
+<style id="llV5">
+/* 08/12 UI-LL V5: Lịch Luyện 4 Hồi. Chỉ #menu.vaf. Không blur, không animation trang trí. */
+html body #menu.vaf.vaf .llL,html body #menu.vaf.vaf .llR{display:flex!important;flex-direction:column!important;padding:calc(var(--u)*12)!important;gap:calc(var(--u)*8)!important;overflow:hidden!important}
+html body #menu.vaf.vaf .llLB,html body #menu.vaf.vaf .llRB{position:relative!important;inset:auto!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;display:flex!important;flex-direction:column!important;gap:calc(var(--u)*10)!important;padding:0 calc(var(--u)*4) calc(var(--u)*6) 0!important;margin:0!important;scrollbar-width:thin}
+#menu.vaf .llHoi{display:flex;align-items:center;gap:calc(var(--u)*8);flex:none;background:linear-gradient(#3a1310,#240b0a);border:1px solid #8a5a2c;border-radius:calc(var(--u)*8);padding:calc(var(--u)*6)}
+#menu.vaf .llArr{flex:none;width:max(26px,calc(var(--u)*58));height:max(26px,calc(var(--u)*52));border:1px solid #9c7844;border-radius:calc(var(--u)*6);background:#1a0c09;color:#f1d9a3;font:700 max(16px,calc(var(--u)*38))/1 "Noto Serif",serif;padding:0;cursor:pointer}
+#menu.vaf .llArr:disabled{opacity:.32;cursor:default}
+#menu.vaf .llHoiT{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:calc(var(--u)*14);flex-wrap:wrap;text-align:center}
+#menu.vaf .llHoiT b{color:#f6e2b4;font:700 max(12px,calc(var(--u)*30))/1.2 "Noto Serif",serif}
+#menu.vaf .llHoiT small{color:#ffd166;font:600 max(10.5px,calc(var(--u)*22))/1.2 "Be Vietnam Pro",sans-serif;white-space:nowrap}
+#menu.vaf .llMaps{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8)}
+#menu.vaf .llMap{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*3);text-align:left;padding:calc(var(--u)*8) calc(var(--u)*10);border:1px solid #5e4630;border-radius:calc(var(--u)*7);background:#1b1210;color:#e8d6b4;cursor:pointer;min-width:0}
+#menu.vaf .llMap.on{border-color:#e2b462;background:linear-gradient(#4a1a14,#2a0f0c);box-shadow:inset 0 0 0 1px #e2b46255}
+#menu.vaf .llMap.lk{background:#141010;color:#9a8b78}
+#menu.vaf .llMap b{font:700 max(11px,calc(var(--u)*24))/1.15 "Noto Serif",serif;color:inherit;overflow-wrap:anywhere}
+#menu.vaf .llMap.on b{color:#fff0cc}
+#menu.vaf .llMap small{font:500 max(10px,calc(var(--u)*19))/1.2 "Be Vietnam Pro",sans-serif;color:#c9b086}
+#menu.vaf .llMap em{font:normal 600 max(10px,calc(var(--u)*19))/1.2 "Be Vietnam Pro",sans-serif;color:#ffd166;letter-spacing:.05em}
+#menu.vaf .llMap em s{text-decoration:none;color:#5a4a38}
+#menu.vaf .llMap.lk em{color:#a89a86;letter-spacing:0}
+#menu.vaf .llDot{position:absolute;top:calc(var(--u)*6);right:calc(var(--u)*6);width:max(7px,calc(var(--u)*14));height:max(7px,calc(var(--u)*14));border-radius:50%;background:#ff4d3a;box-shadow:0 0 0 1px #2a0a06}
+#menu.vaf .llBan{position:relative;flex:none;width:100%;aspect-ratio:4/1;border:1px solid #9c7844;border-radius:calc(var(--u)*6);overflow:hidden;background:#0a0806}
+html body #menu.vaf.vaf .llBan #mapArt,#menu.vaf .llBan img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;border:0!important;border-radius:0!important;display:block!important}
+html body #menu.vaf.vaf .llBan #mapArt[hidden],#menu.vaf .llBan img[hidden]{display:none!important}
+#menu.vaf .llBan.lk::after{content:"";position:absolute;inset:0;background:rgba(8,6,8,.55)}
+html body #menu.vaf.vaf .llDesc{display:block!important;margin:0!important;color:#dcc9a6;font:500 max(11px,calc(var(--u)*22))/1.4 "Be Vietnam Pro",sans-serif}
+#menu.vaf .llRowH{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex:none}
+#menu.vaf .llRowH span{color:#f1d9a3;font:700 max(11px,calc(var(--u)*22))/1.2 "Noto Serif",serif}
+#menu.vaf .llRowH small{color:#b8a283;font:500 max(10px,calc(var(--u)*19))/1.2 "Be Vietnam Pro",sans-serif;text-align:right}
+#menu.vaf .llStars{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*6)}
+html body #menu.vaf.vaf .llSt{position:relative;min-height:max(28px,calc(var(--u)*56));padding:0 2px!important;border:1px solid #5e4630!important;border-radius:calc(var(--u)*6)!important;background:#1b1210!important;color:#ffd166!important;font:700 max(10px,calc(var(--u)*21))/1 "Noto Serif",serif!important;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;cursor:pointer}
+html body #menu.vaf.vaf .llSt.on{border-color:#e2b462!important;background:linear-gradient(#5a1d16,#33100c)!important;color:#fff0cc!important}
+html body #menu.vaf.vaf .llSt:disabled{color:#5a4a38!important;cursor:default}
+#menu.vaf .llSt i{position:absolute;top:1px;right:3px;font:700 max(8px,calc(var(--u)*15))/1 sans-serif;color:#6fe0a8;font-style:normal}
+#menu.vaf .llStages{display:flex;align-items:center;padding:0 calc(var(--u)*4)}
+#menu.vaf .llSg{flex:none;width:max(22px,calc(var(--u)*46));height:max(22px,calc(var(--u)*46));border-radius:50%;display:grid;place-items:center;border:1px solid #5e4630;background:#160f0d;color:#8d7a62;font:700 max(10px,calc(var(--u)*20))/1 "Be Vietnam Pro",sans-serif}
+#menu.vaf .llSg.d{background:#3d2a12;border-color:#c9963f;color:#ffe2a0}
+#menu.vaf .llSg.c{border-color:#ffd166;color:#fff0cc;box-shadow:0 0 0 2px #ffd16633}
+#menu.vaf .llSg.b{color:#ff8a6a}
+#menu.vaf .llSl{flex:1;height:2px;background:#4a3826}
+#menu.vaf .llSec{display:flex;flex-direction:column;gap:calc(var(--u)*7);padding-bottom:calc(var(--u)*10);border-bottom:1px solid #4a372566}
+#menu.vaf .llSec:last-child{border-bottom:0}
+#menu.vaf .llH{display:flex;align-items:center;gap:calc(var(--u)*8);color:#f1d9a3;font:700 max(11px,calc(var(--u)*23))/1.2 "Noto Serif",serif;background:none;border:0;padding:0;width:100%;text-align:left;position:relative}
+#menu.vaf .llH small{margin-left:auto;color:#a8937a;font:500 max(9.5px,calc(var(--u)*17))/1.2 "Be Vietnam Pro",sans-serif;white-space:nowrap}
+#menu.vaf .llTog{cursor:pointer;min-height:max(26px,calc(var(--u)*46))}
+#menu.vaf .llTog .llDot{position:static;flex:none}
+#menu.vaf .llCar{color:#e2b462;font-size:max(11px,calc(var(--u)*22))}
+#menu.vaf .llFic{flex:none;width:max(16px,calc(var(--u)*32));height:max(16px,calc(var(--u)*32))}
+#menu.vaf .llFic.ph{display:grid;place-items:center;border-radius:50%;background:#3a1a12;border:1px solid #8a5a2c;color:#ffd9a0;font:normal 700 max(9px,calc(var(--u)*18))/1 sans-serif}
+#menu.vaf .llBoss{display:flex;align-items:center;gap:calc(var(--u)*10)}
+#menu.vaf .llBoss img,#menu.vaf .llBossPh{flex:none;width:max(38px,calc(var(--u)*84));height:max(38px,calc(var(--u)*84));border-radius:calc(var(--u)*8);border:1px solid #9c4a3a;background:radial-gradient(#3a1410,#120707);object-fit:cover}
+#menu.vaf .llBossPh{display:grid;place-items:center;color:#c9584a;font:normal 700 max(18px,calc(var(--u)*40))/1 serif}
+#menu.vaf .llBoss b{display:block;color:#ffcf9a;font:700 max(12px,calc(var(--u)*26))/1.2 "Noto Serif",serif}
+#menu.vaf .llBoss small{color:#c9b086;font:500 max(10px,calc(var(--u)*19))/1.3 "Be Vietnam Pro",sans-serif}
+#menu.vaf .llRaces{display:flex;flex-direction:column;gap:calc(var(--u)*5)}
+#menu.vaf .llRace{display:flex;align-items:center;gap:calc(var(--u)*8)}
+#menu.vaf .llRc{flex:none;width:max(18px,calc(var(--u)*32));height:max(18px,calc(var(--u)*32));border-radius:50%}
+#menu.vaf .llRc.ph{display:grid;place-items:center;color:#fff3dc;font:normal 700 max(8px,calc(var(--u)*14))/1 "Be Vietnam Pro",sans-serif;border:1px solid #0006}
+#menu.vaf .llRace b{flex:1;color:#e8d6b4;font:500 max(10.5px,calc(var(--u)*20))/1.2 "Be Vietnam Pro",sans-serif}
+#menu.vaf .llRace em{color:#ffd166;font:normal 700 max(10.5px,calc(var(--u)*20))/1.2 "Be Vietnam Pro",sans-serif;font-variant-numeric:tabular-nums}
+#menu.vaf .llDrops{display:flex;flex-wrap:wrap;gap:calc(var(--u)*8)}
+#menu.vaf .llDrop{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*3);width:max(44px,calc(var(--u)*96))}
+#menu.vaf .llDi{display:block;width:max(30px,calc(var(--u)*62));height:max(30px,calc(var(--u)*62));border-radius:calc(var(--u)*6);background:#160f0d;object-fit:contain}
+#menu.vaf .llDi.gear{background:url(assets/gear/luc.png) 0 0/700% 700% no-repeat}
+#menu.vaf .llDrop small{color:#d8c4a0;font:500 max(9px,calc(var(--u)*16))/1.15 "Be Vietnam Pro",sans-serif;text-align:center}
+#menu.vaf .llNo{margin:0;color:#a8937a;font:500 max(10px,calc(var(--u)*18))/1.35 "Be Vietnam Pro",sans-serif}
+#menu.vaf .llMsL{display:flex;flex-direction:column;gap:calc(var(--u)*6)}
+#menu.vaf .llMs{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:calc(var(--u)*6) calc(var(--u)*8);border:1px solid #4a3725;border-radius:calc(var(--u)*6);background:#160f0d}
+#menu.vaf .llMs.rdy{border-color:#e2b462}
+#menu.vaf .llMs b{display:block;color:#f6e2b4;font:700 max(10.5px,calc(var(--u)*20))/1.2 "Noto Serif",serif}
+#menu.vaf .llMs small{color:#c9b086;font:500 max(9.5px,calc(var(--u)*17))/1.3 "Be Vietnam Pro",sans-serif}
+#menu.vaf .llMini{flex:none;min-height:max(24px,calc(var(--u)*46));padding:0 max(8px,calc(var(--u)*14));border:1px solid #9c7844;border-radius:calc(var(--u)*6);background:linear-gradient(#5a1d16,#33100c);color:#ffe4ac;font:700 max(10.5px,calc(var(--u)*19))/1 "Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}
+#menu.vaf .llMini:disabled{background:#1b1210;color:#7a6a56;border-color:#4a3725;cursor:default}
+#menu.vaf .llGod{flex-direction:row;align-items:center;gap:calc(var(--u)*10)}
+#menu.vaf .llGod canvas{flex:none;width:max(38px,calc(var(--u)*80));height:max(38px,calc(var(--u)*80));border-radius:50%;border:1px solid #c9963f}
+#menu.vaf .llGod>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#menu.vaf .llGod small{color:#a8937a;font:500 max(9.5px,calc(var(--u)*17))/1.2 "Be Vietnam Pro",sans-serif}
+#menu.vaf .llGod b{color:#ffe4ac;font:700 max(11.5px,calc(var(--u)*24))/1.2 "Noto Serif",serif}
+#menu.vaf .llGod em{color:#ffd166;font:normal 600 max(10px,calc(var(--u)*18))/1.2 "Be Vietnam Pro",sans-serif}
+html body #menu.vaf.vaf .llFoot{display:flex!important;align-items:center!important;gap:calc(var(--u)*12)!important}
+html body #menu.vaf.vaf .llFoot #best{flex:1 1 auto!important;min-width:0}
+html body #menu.vaf.vaf .llFoot .vaGoBtn{flex:0 0 auto!important;min-width:max(120px,calc(var(--u)*330))!important}
+html body #menu.vaf.vaf .llFoot .vaGoBtn:disabled{filter:grayscale(.8) brightness(.7);cursor:default}
+#menu.vaf .llBan{aspect-ratio:auto;height:clamp(40px,calc(var(--u)*150),26vh)}
+#menu.vaf .llMap{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:calc(var(--u)*10);row-gap:2px}
+#menu.vaf .llMap b{flex:1 0 100%}
+#menu.vaf .llRaces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--u)*14)}
+#menu.vaf .llDrop{width:auto;min-width:max(44px,calc(var(--u)*90));max-width:max(70px,calc(var(--u)*150))}
+html body #menu.vaf.vaf .llFoot .vaGoBtn{flex:0 0 auto!important;width:auto!important;min-width:max(130px,calc(var(--u)*380))!important;max-width:45%!important}
+html body #menu.vaf.vaf .llFoot #vaContBtn{flex:0 0 auto!important;width:auto!important}
+#menu.vaf .llLine{display:flex;align-items:center;gap:calc(var(--u)*10);flex:none}
+#menu.vaf .llLbl{flex:none;width:max(48px,calc(var(--u)*104));color:#f1d9a3;font:700 max(11px,calc(var(--u)*22))/1.2 "Noto Serif",serif}
+#menu.vaf .llLine>div{flex:1;min-width:0}
+html body #menu.vaf.vaf .llSt{height:max(28px,calc(var(--u)*54))!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;width:auto!important;box-sizing:border-box!important}
+#menu.vaf .llNote{margin:0;color:#b8a283;font:500 max(10px,calc(var(--u)*19))/1.3 "Be Vietnam Pro",sans-serif}
+html body #menu.vaf.vaf .llLB{gap:calc(var(--u)*8)!important}
+#menu.vaf .llBan{height:clamp(36px,calc(var(--u)*132),22vh)}
+#menu.vaf .llMap{padding:calc(var(--u)*6) calc(var(--u)*9)}
+#menu.vaf .llArr{height:max(24px,calc(var(--u)*46))}
+html body #menu.vaf.vaf .llSt{height:max(26px,calc(var(--u)*50))!important;letter-spacing:0;font-size:max(11px,calc(var(--u)*23))!important}
+#menu.vaf .llSg{width:max(22px,calc(var(--u)*44));height:max(22px,calc(var(--u)*44))}
+html body #menu.vaf.vaf .llDesc{line-height:1.3!important}
+@media (max-height:460px){#menu.vaf .llLB>.llLine{order:1}#menu.vaf .llLB>.llNote{order:2}#menu.vaf .llLB>.llBan{order:3}#menu.vaf .llLB>.llDesc{order:4}}
+@media (max-height:300px){html body #menu.vaf.vaf .llL,html body #menu.vaf.vaf .llR{padding:calc(var(--u)*8)!important;gap:4px!important}#menu.vaf .llMap small{display:none}#menu.vaf .llHoiT small{font-size:10px}}
+#menu.vaf .llHoiT{flex-wrap:nowrap}#menu.vaf .llHoiT small{flex:none}#menu.vaf .llHoiT b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#menu.vaf .llRace b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:760px),(max-height:300px){#menu.vaf .llHt{display:none}#menu.vaf .llRaces{grid-template-columns:1fr}#menu.vaf .llH small{display:none}}
+#menu.vaf .llGodPick #gods{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*6)}
+</style>
 <style id="lbLiveCss">
 /* Living Lobby — chỉ transform/opacity */
 #lbLive{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
@@ -6660,38 +6769,33 @@ html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag{left:33%!important}
  <div class="lbmp vafp"><div class="vafB" id="vafB">
   <nav class="pnav" id="vNav"></nav><div class="fT">Lịch Luyện</div><button class="fX" id="vX" type="button" aria-label="Trở lại sảnh" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bkar"></i>Trở lại</span></button>
   <div class="vahide" hidden><div id="genders" class="row2"></div><div id="weapons"></div><button id="backLobby" class="btn" type="button">Về sảnh</button><div class="keys"></div></div>
-  <section class="fp fpaper nvp vaL mapp" style="left:14.0%;top:22.2%;width:46.8%;height:57.6%">
-   <div class="frib vaRibL"><span>Sa Bàn<b id="mapName" hidden></b></span><em id="vaTotalStars" class="vaStarSum"></em></div>
-   <div class="vasc vaLeftBody">
-    <div id="maps" class="vaChapGrid"></div>
-    <div class="vaDioramaWrap">
-     <canvas id="mapArt" width="640" height="236"></canvas>
-    </div>
-    <div class="vaBioInfo" id="vaBioOverlay"></div>
-    <p class="dim" id="mapDesc" style="display:none!important"></p>
-    <div id="diffs" class="stars5 vaStarRow"></div>
-    <div id="routeBox" class="vaRouteWrap"></div>
-    <label class="toggle" style="display:none!important"><input type="checkbox" id="lowfx1"> Giảm hiệu ứng</label>
+  <section class="fp fpaper nvp vaL mapp llL" style="left:14.0%;top:22.2%;width:46.8%;height:57.6%">
+   <div class="llHoi" id="llHoi"></div>
+   <div class="vasc llLB">
+    <div id="maps" class="llMaps"></div>
+    <div class="llBan" id="llBanW"><canvas id="mapArt" width="640" height="160"></canvas><img id="llBanImg" alt="" hidden></div>
+    <p class="llDesc" id="mapDesc"></p>
+    <div class="llLine"><span class="llLbl">Độ khó</span><div id="diffs" class="llStars"></div></div>
+    <div class="llLine"><span class="llLbl">Tiến độ</span><div id="llStages" class="llStages"></div></div>
+    <p class="llNote"><span id="llStarNote"></span> · <span id="llStageNote"></span></p>
+    <div hidden><div id="routeBox"></div><b id="mapName"></b><em id="vaTotalStars"></em><input type="checkbox" id="lowfx1"></div>
    </div>
   </section>
-  <section class="fp fpaper nvp vaR" style="left:61.6%;top:22.2%;width:35.2%;height:57.6%">
-   <div class="vaRTabs" role="tablist">
-    <button type="button" class="vaRTab on" data-vrtab="intel" id="vaTabIntel">📜 Tình Báo & Thưởng Sao <i id="vaChestDot" hidden></i></button>
-    <button type="button" class="vaRTab" data-vrtab="god" id="vaTabGod">⚜ Thần Tướng Hộ Pháp</button>
-   </div>
-   <div class="vasc vaRightBody">
+  <section class="fp fpaper nvp vaR llR" style="left:61.6%;top:22.2%;width:35.2%;height:57.6%">
+   <div class="vasc vaRightBody llRB">
     <div id="vaIntelPane" class="vaPane"></div>
-    <div id="vaGodPane" class="vaPane" hidden>
+    <div id="vaGodPane" class="vaPane llGodPick" hidden>
+     <div class="llRowH"><span>Chọn Hộ Pháp</span><button type="button" class="llMini" data-llgod="0">Xong</button></div>
      <div id="gods"></div>
      <div id="godInfo"></div>
     </div>
    </div>
   </section>
-  <footer class="vaFoot" style="left:14.0%;top:80.8%;width:82.8%;height:8.2%">
+  <footer class="vaFoot llFoot" style="left:14.0%;top:80.8%;width:82.8%;height:8.2%">
    <div id="best" class="vaFootRes"></div>
-   <button id="invBtn" class="btn vaSecBtn" type="button">Kho đồ</button>
+   <button id="invBtn" class="btn vaSecBtn" type="button" hidden>Kho đồ</button>
    <button id="vaContBtn" class="btn vacont" type="button" hidden>Tiếp tục</button>
-   <button id="startBtn" class="btn gold vaGoBtn" type="button">Khởi Hành Lịch Luyện</button>
+   <button id="startBtn" class="btn gold vaGoBtn" type="button">Khởi Hành</button>
   </footer>
  </div></div>
 </section>
@@ -12862,7 +12966,7 @@ $('#lobby').addEventListener('click',e=>{const t=e.target.closest('.lbt');if(!t)
  const T=LBT.find(x=>x.k===k);lobbyToast(T.n+(T.off?': cần máy chủ trực tuyến, sẽ mở khi có máy chủ.':': đang xây dựng, sẽ mở ở bản sau.'))});
 let lbToastT=0;function lobbyToast(t){let d=$('#lbToast');if(!d){d=document.createElement('div');d.id='lbToast';$('#lobby').appendChild(d)}d.textContent=t;d.classList.add('on');clearTimeout(lbToastT);lbToastT=setTimeout(()=>d.classList.remove('on'),2200)}
 $('#lbSwap').addEventListener('click',e=>{e.stopPropagation();openCreate()});
-$('#lbGo').addEventListener('click',()=>{if(save.cp&&save.cp.chestDone){lobbyToast('Kết toán ải vừa thắng trước khi vào ải mới');resumeCP();return}showOnly('menu');buildMenu();paintMap()});
+$('#lbGo').addEventListener('click',()=>{if(save.cp&&save.cp.chestDone){lobbyToast('Kết toán ải vừa thắng trước khi vào ải mới');resumeCP();return}showOnly('menu');vaView=null;vaHoi=null;buildMenu();paintMap()});
 $('#lbBossChest').addEventListener('click',()=>{
  if(!save.bossChest)return;
  showOnly('chest');
@@ -15715,190 +15819,150 @@ function setVaRTab(mode){
  if(tG)tG.classList.toggle('on',vaRTabMode==='god');
 }
 
+/* 08/12 UI-LL V5: Lịch Luyện theo 4 Hồi. Dữ liệu map dưới đây là BASELINE THIẾT KẾ (WORLD_STORY_MASTER), không phải tỉ lệ runtime. */
+const LL_HOI=[
+ {n:'Hồi I',t:'Âm Phong Khởi Kiếp',maps:['amdia','mieu','tuyetson']},
+ {n:'Hồi II',t:'Huyết Đỉnh Tà Loạn',maps:['vancomieu','tanlo','longmach'],need:'Thông quan 1★ cả 3 map Hồi I'},
+ {n:'Hồi III',t:'Tam Giới Thất Thủ',maps:['quythi','hacvuvuc','tangthan'],lockAlpha:1},
+ {n:'Hồi IV',t:'Thiên Địa Đại Kiếp',maps:['thiencung','huyethai','maouyen'],lockAlpha:1}
+];
+const LL_MAP={
+ amdia:{n:'Hoang Thôn Nghĩa Địa',lv:'Lv 1–15',boss:'Huyết Thi Vương',br:'thi',d:'Thi biến nơi nghĩa địa, dấu vết ai đó vận chuyển xác.',race:[['linh',50],['thi',35],['ta',15]],drop:['g0','soul'],pal:['#0d141d','#19283a','#2b435e','#7ad4ff']},
+ mieu:{n:'Cổ Miếu Hoang',lv:'Lv 15–30',boss:'Huyết Nhục La Hán',br:'ta',d:'Tà giáo làm ổ trong cổ miếu bỏ hoang.',race:[['ta',40],['linh',30],['thi',20],['yeu',10]],drop:['g0','g1','tome'],pal:['#140d18','#24162c','#3c2648','#d48aff']},
+ tuyetson:{n:'Tuyết Sơn Cổ Đạo',lv:'Lv 30–45',boss:'Tuyết Nữ Huyết Lệ',br:'linh',d:'Đèo tuyết giữ manh mối đầu tiên về Trấn Sinh.',race:[['yeu',45],['thi',35],['linh',20]],drop:['g1','sam','lien'],pal:['#0b1522','#182b40','#2d4a66','#bfe6ff']},
+ vancomieu:{n:'Vạn Cổ Miêu Cương',lv:'Lv 45–60',boss:'Vạn Độc Cổ Mẫu',br:'yeu',d:'Đất trùng cổ, nơi Cổ Đường nuôi độc.',race:[['yeu',65],['thi',20],['quy',15]],drop:['g1','g2','duoc'],pal:['#0e1a10','#1d3220','#35502e','#9cff7a']},
+ tanlo:{n:'Tàn Lô Huyết Phường',lv:'Lv 60–75',boss:'Tà Lô Kiếm Ma',br:'ta',d:'Lò rèn tà binh của Khí Đường.',race:[['ta',50],['thi',30],['quy',20]],drop:['g2','thiet'],pal:['#1a0c0a','#33150f','#5a2416','#ff9a5a']},
+ longmach:{n:'Long Mạch Hoàng Lăng',lv:'Lv 75–90',boss:'Cửu Long Thi Hoàng',br:'thi',d:'Hoàng lăng trên long mạch, Trấn Địa suy yếu.',race:[['thi',55],['ta',25],['linh',20]],drop:['g2','g3','thiet'],pal:['#100f16','#211d2c','#3b3346','#ffd27a']},
+ quythi:{n:'Quỷ Thị Đèn Hoa',lv:'Lv 90–105',boss:'Họa Bì Thành Chủ'},
+ hacvuvuc:{n:'Hắc Vũ Yêu Vực',lv:'Lv 105–120',boss:'Cửu Đầu Yêu Điểu'},
+ tangthan:{n:'Táng Thần Cổ Khư',lv:'Lv 120–135',boss:'Cổ Thần Đọa Lạc'},
+ thiencung:{n:'Thiên Cung Thất Thủ',lv:'Lv 135–150',boss:'Ma Hóa Thiên Vương'},
+ huyethai:{n:'Huyết Hải Ma Thai',lv:'Lv 150–165',boss:'Huyết Đỉnh Giáo Chủ'},
+ maouyen:{n:'Thái Cổ Ma Uyên',lv:'Lv 165–180',boss:'Thái Cổ Vô Diện Ma Hoàng'}
+};
+/* Chỗ chờ asset: điền src khi có file (trống = placeholder, không gọi mạng). Banner V3 1600×400 → assets/ui/lichluyen/banner_<map>.webp */
+const LL_BANNER={amdia:'',mieu:'',tuyetson:'',vancomieu:'',tanlo:'',longmach:''};
+const LL_BOSSIMG={};
+const LL_FIC={thuquan:{src:'',g:'☠'},giaochien:{src:'',g:'⚔'},chinhphat:{src:'',g:'⚑'},thuong:{src:'',g:'✦'}};
+const LL_DROP={g0:{n:'Bộ Hành Giả',set:0},g1:{n:'Bộ Huyết Sa',set:1},g2:{n:'Bộ Hàn Thiết',set:2},g3:{n:'Bộ Hắc Vũ',set:3},
+ soul:{n:'Linh Hồn',img:'assets/drops/drop_soul_orb.png'},tome:{n:'Bí Tịch',img:'assets/ui/icons/item_tome_sk.webp'},
+ sam:{n:'Tuyết Sâm',img:'assets/ui/icons/item_sam.webp'},lien:{n:'Băng Tâm Liên',img:'assets/ui/icons/item_lien.webp'},
+ duoc:{n:'Dược liệu',img:'assets/ui/icons/item_sam.webp'},thiet:{n:'Huyền Thiết',img:'assets/ui/icons/item_thiet.webp'}};
+let vaHoi=null,vaView=null;
+function llHoiOf(mk){const i=LL_HOI.findIndex(h=>h.maps.includes(mk));return i<0?0:i}
+function llHoiStars(i){return LL_HOI[i].maps.reduce((a,mk)=>a+(ROUTE_MAPS.includes(mk)?[1,2,3,4,5].filter(s=>rprog(mk).clear[s]).length:0),0)}
+function llHoiOpen(i){if(i===0)return true;const h=LL_HOI[i];if(h.lockAlpha)return false;return LL_HOI[i-1].maps.every(mk=>ROUTE_MAPS.includes(mk)&&rprog(mk).clear[1])}
+/* trạng thái map: play | build (hồi đã mở, map chưa xây) | lock */
+function llMapSt(mk){const i=llHoiOf(mk);if(!llHoiOpen(i))return 'lock';return ROUTE_MAPS.includes(mk)?'play':'build'}
+function llLockTxt(mk){const i=llHoiOf(mk),h=LL_HOI[i];if(llMapSt(mk)==='build')return 'Đang khai phá';return h.lockAlpha?'Mở sau Alpha':(h.need||'Chưa mở')}
+function llFic(k){const f=LL_FIC[k];return f.src?`<img class="llFic" src="${f.src}" alt="">`:`<i class="llFic ph">${f.g}</i>`}
+function llRace(k){const r=RACE_ICON[k]||{n:k,ph:'#555',ab:'?'};return r.src?`<img class="llRc" src="${r.src}" alt="">`:`<i class="llRc ph" style="background:${r.ph}">${r.ab}</i>`}
+function llDropIc(k){const d=LL_DROP[k];if(!d)return '';const ic=d.set!=null?`<i class="llDi gear" style="background-position:0 ${(d.set/6*100).toFixed(3)}%"></i>`:`<img class="llDi" src="${d.img}" alt="">`;return `<span class="llDrop" title="${d.n}">${ic}<small>${d.n}</small></span>`}
+
 function buildMenu(){try{popNav('vNav','inv',false,'vuotai')}catch(er){}
  if(sel.keo===undefined)sel.keo=!!save.keo;
  if(sel.danStart===undefined)sel.danStart=false;
- $('#genders').innerHTML=[['nam','Nam'],['nu','Nữ']].map(g=>`<button class="opt${sel.gender===g[0]?' on':''}" data-g="${g[0]}"><canvas></canvas><b>${g[1]}</b></button>`).join('');
- document.querySelectorAll('#genders canvas').forEach((cn,i)=>portrait(cn,i?'nu':'nam',sel.weapon));
- $('#weapons').innerHTML=Object.entries(WEAPONS).map(([k,w])=>`<button class="opt${sel.weapon===k?' on':''}" data-w="${k}"><span class="ico g">${w.g}</span><span><b>${w.name} · ${w.role}</b><small>${w.tr}</small></span></button>`).join('');
-
  if(!ROUTE_MAPS.includes(sel.map))sel.map='amdia';
- const rp=rprog(sel.map);
- sel.star=Math.max(1,Math.min(sel.star||rp.star,rp.star));
- const meta=getExpMeta(sel.map,ROUTE_MAPS.indexOf(sel.map));
+ if(!vaView||!LL_MAP[vaView])vaView=sel.map;
+ if(vaHoi==null)vaHoi=llHoiOf(vaView);
+ const H=LL_HOI[vaHoi],hOpen=llHoiOpen(vaHoi),hs=llHoiStars(vaHoi);
+ const vSt=llMapSt(vaView),play=vSt==='play',LM=LL_MAP[vaView];
+ if(play)sel.map=vaView;
+ const rp=play?rprog(vaView):{star:0,best:{},clear:{},claimed:{}};
+ if(play)sel.star=Math.max(1,Math.min(sel.star||rp.star,rp.star));
 
- // Tổng sao toàn Dương Gian
- const totSt=totalClearedStars();
- const tsEl=$('#vaTotalStars');
- if(tsEl)tsEl.innerHTML=`✦ Chinh phục: <b>${totSt}/${ROUTE_MAPS.length*5}★</b> · Trúc Cơ: <b>+${truccoMax()*TRUCCO.hp} HP</b>`;
+ // Điều hướng Hồi
+ $('#llHoi').innerHTML=`<button type="button" class="llArr" data-llhoi="-1" ${vaHoi>0?'':'disabled'} aria-label="Hồi trước">‹</button>
+  <div class="llHoiT"><b>${H.n}<span class="llHt"> · ${H.t}</span></b><small>${hOpen?`★ ${hs}/15`:'🔒 Chưa mở'}</small></div>
+  <button type="button" class="llArr" data-llhoi="1" ${vaHoi<LL_HOI.length-1?'':'disabled'} aria-label="Hồi sau">›</button>`;
 
- // 1. 3 Thẻ Chương Hồi Dương Gian
- $('#maps').innerHTML=ROUTE_MAPS.map((k,_idx)=>{
-  const m=MAPS[k]||{name:k},mt=getExpMeta(k,_idx),rm=rprog(k);
-  const clrCnt=[1,2,3,4,5].filter(s=>rm.clear[s]).length;
-  const hasDot=mapHasClaimableChest(k);
-  return `<button type="button" class="opt vaChapCard${sel.map===k?' on':''}" data-m="${k}">
-   <div class="vccTop"><span class="vccTag">${mt.chap}</span><em class="vccStars">${'★'.repeat(clrCnt)}${'☆'.repeat(5-clrCnt)}</em></div>
-   <b class="vccName">${m.name}</b>
-   <small class="vccSub">${mt.lv} · Mở tới ${rm.star}★</small>
-   ${hasDot?'<i class="vccDot" title="Có rương sao chờ nhận"></i>':''}
-  </button>`;
+ // 3 map
+ $('#maps').innerHTML=H.maps.map(mk=>{
+  const m=LL_MAP[mk],st=llMapSt(mk),cnt=st==='play'?[1,2,3,4,5].filter(s=>rprog(mk).clear[s]).length:0;
+  const dot=st==='play'&&mapHasClaimableChest(mk);
+  return `<button type="button" class="llMap${vaView===mk?' on':''}${st!=='play'?' lk':''}" data-llmap="${mk}">
+   <b>${m.n}</b><small>${m.lv}</small>
+   <em>${st==='play'?'★'.repeat(cnt)+'<s>'+'★'.repeat(5-cnt)+'</s>':st==='build'?'🔒 Đang khai phá':'🔒 Chưa mở'}</em>${dot?'<i class="llDot"></i>':''}</button>`;
  }).join('');
 
- // Dải lộ trình mở rộng Chương IV-VIII tích hợp gọn trong Tình Báo
+ // Banner + mô tả
+ const bsrc=LL_BANNER[vaView]||'',bim=$('#llBanImg'),bcv=$('#mapArt');
+ if(bim){bim.hidden=!bsrc;if(bsrc&&bim.getAttribute('src')!==bsrc)bim.src=bsrc}
+ if(bcv)bcv.hidden=!!bsrc;
+ $('#llBanW').classList.toggle('lk',vSt!=='play');
+ $('#mapDesc').textContent=LM.d||'Vùng đất này chưa có ghi chép.';
 
- $('#mapName').textContent=(MAPS[sel.map]?MAPS[sel.map].name:'Hoang Thôn')+' · '+stars(sel.star);
- $('#mapDesc').textContent=MAPS[sel.map]?MAPS[sel.map].desc:'';
-
- // Overlay đối chiếu Lực Chiến ngay trên Sa Bàn cảnh quan
- const myCp=lobbyPower(),recCp=meta.recCp[sel.star]||1000;
- const cpRatio=myCp/Math.max(1,recCp);
- const cpState=cpRatio>=1.18?['apdao','Áp đảo · Dễ vượt']:cpRatio>=0.85?['cansuc','Cân sức · Khuyến nghị']:['nguyhiem','Vượt cấp · Cẩn trọng'];
- const ovEl=$('#vaBioOverlay');
- if(ovEl){
-  const cpS=cpState[0]==='apdao'?'Áp đảo':cpState[0]==='cansuc'?'Vừa sức':'Nguy hiểm';
-  ovEl.innerHTML=`<div class="vbiL"><span class="vbiPill">${meta.climateTag}</span><span class="vbiBoss">☠ Trấn ải: <b>${meta.bossName}</b></span></div>
-   <div class="vbiR ${cpState[0]}" title="Lực chiến của bạn / mức đề xuất"><b>${myCp.toLocaleString('vi-VN')}</b><i>/</i><span>${recCp.toLocaleString('vi-VN')}</span><em>· ${cpS}</em></div>`;
- }
-
- // 2. Ma Trận 5 Bậc Sao Thử Thách
+ // Sao độ khó
  $('#diffs').innerHTML=[1,2,3,4,5].map(n=>{
-  const locked=n>rp.star,cleared=!!rp.clear[n];
-  return `<button type="button" class="opt st vaStarBtn${sel.star===n?' on':''}${cleared?' cleared':''}" data-star="${n}" ${locked?'disabled':''}>
-   <div class="vsbTop"><b>${n}★</b>${cleared?'<i class="vsbChk">✓</i>':''}</div>
-   <span class="vsbNm">${STAR_TITLES[n]}</span>
-   <small>${locked?'Qua '+(n-1)+'★':'HP ×'+String(STARS[n].hp).replace('.',',')+' · Công ×'+String(STARS[n].dmg).replace('.',',')}</small>
-  </button>`;
+  const locked=!play||n>rp.star,cleared=play&&!!rp.clear[n];
+  return `<button type="button" class="opt llSt${play&&sel.star===n?' on':''}${cleared?' cl':''}" data-star="${n}" ${locked?'disabled':''} aria-label="${n} sao">${n}★${cleared?'<i>✓</i>':''}</button>`;
  }).join('');
+ $('#llStarNote').textContent=play?(rp.star<5?`Qua ${rp.star}★ để mở ${rp.star+1}★`:'Đã mở đủ 5★'):llLockTxt(vaView);
 
- // 3. Sa Bàn Lộ Trình 5 Ải Tương Tác + 2 Pháp Lệnh Xuất Chinh
- const best=rp.best[sel.star]||0,cl=rp.clear[sel.star],cp=save.cp,s0=staTick();
- const focusKey=vaStageFocus||(cl?5:(best||1));
- const stInfo=STAGE_INTEL[focusKey]||STAGE_INTEL[1];
- const danCnt=danBag().cuong||0;
- if(danCnt<=0)sel.danStart=false;
+ // Tiến độ 5 ải
+ const best=play?(rp.best[sel.star]||0):0,cl=play&&!!rp.clear[sel.star];
+ $('#llStages').innerHTML=[1,2,3,4,5].map(k=>{const d=cl||best>=k,cur=play&&!d&&k===best+1;return `<span class="llSg${d?' d':''}${cur?' c':''}${k===5?' b':''}">${k===5?'☠':k}</span>`}).join('<i class="llSl"></i>');
+ $('#llStageNote').textContent=!play?(vSt==='build'?'chưa có ải':'Hồi '+['I','II','III','IV'][llHoiOf(vaView)]+' khóa'):cl?'Đã thông quan 5/5':best?`Kỷ lục ải ${best}/5`:'Chưa vượt ải nào';
 
- $('#routeBox').innerHTML=`
-  <div class="vaTrailBox">
-   <div class="vaTrailHdr">
-    <span>Lộ trình chinh phạt: <b style="color:#ffd88a">${cl?'Đã thông quan 5/5 Ải':best?'Kỷ lục Ải '+best+'/5':'Chưa khai mở'}</b></span>
-    <span>Bảo Rương Trùm: <b style="color:${s0.v>=CHEST_STA?'#74f2be':'#ff9a88'}">-${CHEST_STA} Thể lực (có ${s0.v}/${STA.max})</b></span>
-   </div>
-   <div class="rtrack vaTrackNodes">
-    ${[1,2,'f',3,4,5].map(k=>{
-     const isF=(k==='f'),isB=(k===5);
-     const isDone=!isF&&(cl||best>k||(best===5&&cl));
-     const isCur=!isF&&!isDone&&(best===k||(!best&&k===1));
-     const isSel=String(focusKey)===String(k);
-     const lbl=isF?'⑂':isB?'☠':k;
-     const sub=isF?'Kỳ ngộ':isB?'Trùm':'Ải '+k;
-     return `<button type="button" class="vaNode${isF?' fork':''}${isB?' boss':''}${isDone?' done':''}${isCur?' cur':''}${isSel?' sel':''}" data-stnode="${k}">
-      <span class="vnCircle">${lbl}</span><small>${sub}</small>
-     </button>`;
-    }).join('<i class="rl vaLine"></i>')}
-   </div>
-   <div class="vaStageNote"><b>${stInfo.t}:</b> <span>${stInfo.d}</span></div>
-  </div>
-  <div class="vaDirectives">
-   <button type="button" class="vaDirBtn${sel.keo?' on':''}" data-vadir="keo">
-    <span class="vdChk">${sel.keo?'✓':''}</span>
-    <div><b>⚔ Lập Kèo Phá Trụ Ải 5</b><small>Phá 2 cột băng trước khi hạ Trùm ➔ +1 lượt Linh Dược quý</small></div>
-   </button>
-   <button type="button" class="vaDirBtn${sel.danStart?' on':''}" data-vadir="dan" ${danCnt>0?'':'disabled'}>
-    <span class="vdChk">${sel.danStart?'✓':''}</span>
-    <div><b>🔥 Khai Đan Đầu Trận (${danCnt}/5)</b><small>${danCnt>0?'Tự dùng Cuồng Huyết Đan (+25% Sát thương 45s ở Ải 1)':'Chưa có Cuồng Huyết Đan (Luyện tại Đan Lô)'}</small></div>
-   </button>
-  </div>`;
-
- // 4. Cột Phải: Tab 1 (Tình Báo & Thưởng Thủ Thông Sao) + Tab 2 (Thần Tướng Hộ Pháp)
+ // Cột phải
  if(!godOwned(sel.god))sel.god=CM.start;
  const curGod=GODS[sel.god];
- const T=CHEST_T[sel.star]||CHEST_T[1],totW=T.tw.reduce((a,b)=>a+b,0);
- const maxTierIdx=T.tw.reduce((m,v,i)=>v>0?i:m,0);
- const tierBadges=T.tw.map((v,i)=>v>0?`<span class="vaDropChip t${i}"><b>${TIERS[i].n.replace(' phẩm','')}</b> ${Math.round(v/totW*100)}%</span>`:'').filter(Boolean).join('');
-
- const chestDot=$('#vaChestDot');
- if(chestDot)chestDot.hidden=!hasUnclaimedStarChest();
-
- const intelEl=$('#vaIntelPane');
- if(intelEl){
-  const affixes=[];
-  affixes.push(`Quái HP ×${STARS[sel.star].hp} · Sát thương ×${STARS[sel.star].dmg}`);
-  if(sel.star>=3)affixes.push('Tinh Anh bọc Cương Khí (phá giáp làm choáng)');
-  if(sel.star>=5)affixes.push('Đại Trùm thức tỉnh Cuồng Nộ Pha 2 ở 50% HP');
-  const _ms=ms=>{const rw=meta.milestones[ms],isClr=!!rp.clear[ms],isGot=!!rp.claimed[ms];return {ms,rw,isClr,isGot,st:isGot?'Đã nhận':isClr?'Có thể nhận!':'Chưa đạt',btn:isGot?'✓ Đã lĩnh thưởng':isClr?'Nhận Rương '+ms+'★':'Vượt '+ms+'★ để mở'}};
-  const nx=[1,3,5].map(_ms).find(m=>!m.isGot);
-  const mileRows=[1,3,5].map(_ms).map(m=>`<div class="vaMileRow2${m.isGot?' got':m.isClr?' ready':''}"><div><b>Mốc ${m.ms}★</b><em>${m.st}</em><small>${m.rw.label}</small></div><button type="button" class="vmcBtn" data-claimstar="${m.ms}" ${m.isClr&&!m.isGot?'':'disabled'}>${m.btn}</button></div>`).join('');
-  intelEl.innerHTML=`
-   <div class="vaNext">
-    <div class="vnxH"><b>Mốc thưởng kế tiếp · ${MAPS[sel.map].name}</b><small>Mỗi sao mở +20 HP trần Trúc Cơ</small></div>
-    ${nx?`<div class="vnxBody"><div class="vnxT"><b>Mốc ${nx.ms}★</b><em>${nx.st}</em><small>${nx.rw.label}</small></div><button type="button" class="vmcBtn" data-claimstar="${nx.ms}" ${nx.isClr&&!nx.isGot?'':'disabled'}>${nx.btn}</button></div>`:'<div class="vnxBody"><div class="vnxT"><b>Đã lĩnh đủ mọi mốc thưởng</b></div></div>'}
-   </div>
-   <div class="vaIntelLine"><span class="vmChip boss">☠ ${meta.bossName}</span><span class="vmChip elite">◈ ${meta.eliteName}</span><span class="vmx">HP ×${String(STARS[sel.star].hp).replace('.',',')} · Sát thương ×${String(STARS[sel.star].dmg).replace('.',',')}</span></div>
-   <button type="button" class="vaMore" data-vamore aria-expanded="${vaDetail?'true':'false'}">${vaDetail?'Thu gọn ▴':'Xem chi tiết ▾'}</button>
-   ${vaDetail?`<div class="vaDetail">
-    <div class="vdSec"><div class="vdH">Các mốc thưởng</div>${mileRows}</div>
-    <div class="vdSec"><div class="vdH">Tình báo yêu ma · ${sel.star}★ <small>${meta.lv}</small></div><div class="vaMobChips">${meta.mobs.map(mn=>`<span class="vmChip">${mn}</span>`).join('')}</div><div class="vaAffixList">${affixes.map(a=>`<span>• ${a}</span>`).join('')}</div></div>
-    <div class="vdSec"><div class="vdH">Chiến lợi phẩm rương Trùm · ${sel.star}★ <small>Trang bị ${T.gear[0]===T.gear[1]?T.gear[0]:T.gear[0]+'–'+T.gear[1]} món · Bí tịch ${Math.round(T.book*100)}%</small></div><div class="vaDropRow">${tierBadges}</div><div class="vaHerbNote">✦ Chắc chắn rơi: <b>+${T.thiet} Huyền Thiết</b> + <b>${sel.keo?'2 lượt':'1 lượt'} Linh Dược (${meta.herbs})</b></div><div class="vaNextRegions">🗺 Tiền phương sắp mở: <span>Chương IV · Hắc Phong Trại (Lv28)</span> · <span>Chương V · Huyết Sa Đạo (Lv40)</span></div></div>
-   </div>`:''}
-   <div class="vaGodQuickBar">
-    <div class="vgqLeft"><small>Hộ Pháp xuất trận:</small><b>${curGod?curGod.name:'Tôn Ngộ Không'} <em>(${curGod?curGod.tier:'SSS'} · ×${curGod?curGod.mult:3})</em></b></div>
-    <div class="vgqAvas">
-     ${Object.entries(GODS).map(([k,gd])=>`<button type="button" class="opt vgqBtn${sel.god===k?' on':''}${godOwned(k)?'':' lock'}" data-o="${k}" ${godOwned(k)?'':'disabled'} title="${gd.name} (${gd.tier})"><canvas width="64" height="64"></canvas></button>`).join('')}
-    </div>
-    <button type="button" class="vgqMore" data-vrtab="god">Chi tiết ▸</button>
-   </div>`;
-  intelEl.querySelectorAll('.vgqBtn canvas').forEach((cn,i)=>{const gd=Object.values(GODS)[i];portrait(cn,gd.look,gd.wpn,'#4a2a0c')});
- }
+ const meta=play?getExpMeta(vaView,ROUTE_MAPS.indexOf(vaView)):null;
+ const msRows=meta?[1,3,5].map(ms=>{const rw=meta.milestones[ms],c=!!rp.clear[ms],g=!!rp.claimed[ms];return `<div class="llMs${g?' got':c?' rdy':''}"><div><b>Mốc ${ms}★</b><small>${rw.label}</small></div><button type="button" class="llMini" data-claimstar="${ms}" ${c&&!g?'':'disabled'}>${g?'Đã nhận':c?'Nhận':'Chưa đạt'}</button></div>`}).join(''):'';
+ const gotN=meta?[1,3,5].filter(ms=>rp.claimed[ms]).length:0,rdy=meta&&mapHasClaimableChest(vaView);
+ const bimg=LL_BOSSIMG[vaView];
+ const intel=$('#vaIntelPane');
+ intel.innerHTML=`
+  <div class="llSec"><div class="llH">${llFic('thuquan')}<span>Thủ quan</span></div>
+   <div class="llBoss">${bimg?`<img src="${bimg}" alt="">`:'<i class="llBossPh">☠</i>'}<div><b>${LM.boss}</b><small>${LM.br?(RACE_ICON[LM.br]||{}).n+' · ':''}Trùm ải 5</small></div></div></div>
+  <div class="llSec"><div class="llH">${llFic('giaochien')}<span>Yêu ma giao chiến</span><small>tỉ lệ thiết kế</small></div>
+   ${LM.race?`<div class="llRaces">${LM.race.map(([k,p])=>`<span class="llRace">${llRace(k)}<b>${(RACE_ICON[k]||{n:k}).n}</b><em>${p}%</em></span>`).join('')}</div>`:'<p class="llNo">Chưa có ghi chép.</p>'}</div>
+  <div class="llSec"><div class="llH">${llFic('chinhphat')}<span>Chiến lợi phẩm</span></div>
+   ${LM.drop?`<div class="llDrops">${LM.drop.map(llDropIc).join('')}</div>`:'<p class="llNo">Chưa có ghi chép.</p>'}</div>
+  ${meta?`<div class="llSec"><button type="button" class="llH llTog" data-vamore aria-expanded="${vaDetail?'true':'false'}">${llFic('thuong')}<span>Phần thưởng sao</span><small>${gotN}/3 đã nhận</small>${rdy?'<i class="llDot"></i>':''}<b class="llCar">${vaDetail?'▴':'▾'}</b></button>
+   ${vaDetail?`<div class="llMsL">${msRows}<p class="llNo">Trúc Cơ: mỗi sao thông quan +${TRUCCO.hp} HP trần (đang +${truccoMax()*TRUCCO.hp} HP).</p></div>`:''}</div>`:''}
+  <div class="llSec llGod"><canvas width="160" height="160"></canvas><div><small>Hộ Pháp xuất trận</small><b>${curGod?curGod.name:'—'}</b><em>${curGod?curGod.tier:''}</em></div><button type="button" class="llMini" data-llgod="1">Đổi</button></div>`;
+ const gc=intel.querySelector('.llGod canvas');if(gc&&curGod)portrait(gc,curGod.look,curGod.wpn,'#4a2a0c');
 
  $('#gods').innerHTML=Object.entries(GODS).map(([k,g])=>`<button type="button" class="opt gopt${sel.god===k?' on':''}${godOwned(k)?'':' lockg'}" data-o="${k}" ${godOwned(k)?'':'disabled'}><canvas></canvas><b style="color:#ffe4ac">${g.name}</b><small style="color:#c9b086">${g.tier}</small></button>`).join('');
  const g=GODS[sel.god],gi=$('#godInfo');
  if(g&&gi){gi.innerHTML=`<div class="godStatBar">Thần giáng ${g.dur}s · Hồi ${g.cd}s · Sát thương ×${g.mult} · Hộ giáp +${g.armor}</div>`+[{n:g.basic.name,k:'A',d:'Đánh thường hóa thân'}].concat((g.skills||[]).map(k=>({n:k.name,k:k.hotkey||'✦',d:k.desc||''}))).map(k=>`<div class="gik"><i>${k.k}</i><div><b>${k.n}</b><small>${k.d}</small></div></div>`).join('')}
  document.querySelectorAll('#gods canvas').forEach((cn,i)=>{const gd=Object.values(GODS)[i];portrait(cn,gd.look,gd.wpn,'#4a2a0c')});
-
  setVaRTab(vaRTabMode);
 
- // 5. Footer tài nguyên sắc nét không bị cắt "..."
- $('#best').innerHTML=`
-  <span class="vfPill coin" title="Đồng Tệ"><i></i><b>${(save.ngoc||0).toLocaleString('vi-VN')}</b><small>Đồng</small></span>
-  <span class="vfPill soul" title="Linh Hồn"><i></i><b>${(save.linhhon||0).toLocaleString('vi-VN')}</b><small>Linh Hồn</small></span>
-  <span class="vfPill sta"><i>⚡</i><b>${s0.v}/${STA.max}</b><small>Thể lực</small></span>
-  ${cp?`<span class="vfPill cp">Đang dở: <b>${RN(cp.rmap)} ${stars(cp.star)}</b></span>`:''}`;
-
+ // Chân: thể lực + Tiếp tục + Khởi Hành
+ const cp=save.cp,s0=staTick();
+ $('#best').innerHTML=`<span class="vfPill sta" title="Mở Bảo Rương Trùm tốn ${CHEST_STA} Thể lực"><i>⚡</i><b>${s0.v}/${STA.max}</b><small>Thể lực</small></span>${cp?`<span class="vfPill cp">Đang dở: <b>${RN(cp.rmap)} ${stars(cp.star)}</b></span>`:''}`;
  const vc=$('#vaContBtn');if(vc){vc.hidden=!cp;if(cp){vc.textContent=cp.chestDone?'Kết toán Boss':'Tiếp tục ải '+(cp.phase==='rest'?cp.ai:cp.next||1)+'/5';vc.onclick=()=>resumeCP()}}
+ const sb=$('#startBtn');sb.disabled=!play;sb.textContent=play?'Khởi Hành':(vSt==='build'?'Đang khai phá':'Chưa mở');
  $('#lowfx1').checked=LOWFX;
 }
 
 $('#menu').addEventListener('click',e=>{
- const tabBtn=e.target.closest('[data-vrtab]');
- if(tabBtn){setVaRTab(tabBtn.dataset.vrtab);return}
+ const hb=e.target.closest('[data-llhoi]');
+ if(hb&&!hb.disabled){vaHoi=Math.max(0,Math.min(LL_HOI.length-1,vaHoi+(+hb.dataset.llhoi)));const H=LL_HOI[vaHoi];vaView=H.maps.find(mk=>llMapSt(mk)==='play')||H.maps[0];vaDetail=false;buildMenu();paintMap();return}
+ const mb=e.target.closest('[data-llmap]');
+ if(mb){vaView=mb.dataset.llmap;vaDetail=false;if(llMapSt(vaView)==='play'){sel.map=vaView;const rm=rprog(sel.map);sel.star=Math.max(1,Math.min(sel.star||rm.star,rm.star));Object.assign(save,sel);persist()}buildMenu();paintMap();return}
+ const gb=e.target.closest('[data-llgod]');
+ if(gb){setVaRTab(gb.dataset.llgod==='1'?'god':'intel');const bd=document.querySelector('.vaRightBody');if(bd)bd.scrollTop=0;return}
  const moreBtn=e.target.closest('[data-vamore]');
- if(moreBtn){const bd=document.querySelector('.vaRightBody'),st0=bd?bd.scrollTop:0;vaDetail=!vaDetail;buildMenu();if(bd)bd.scrollTop=vaDetail?st0:0;return}
+ if(moreBtn){vaDetail=!vaDetail;buildMenu();return}
  const claimBtn=e.target.closest('[data-claimstar]');
  if(claimBtn&&!claimBtn.disabled){claimStarChest(sel.map,+claimBtn.dataset.claimstar);return}
- const stNode=e.target.closest('[data-stnode]');
- if(stNode){vaStageFocus=stNode.dataset.stnode==='f'?'f':+stNode.dataset.stnode;buildMenu();return}
- const dirBtn=e.target.closest('[data-vadir]');
- if(dirBtn&&!dirBtn.disabled){
-  if(dirBtn.dataset.vadir==='keo'){sel.keo=!sel.keo;save.keo=sel.keo;persist();}
-  else if(dirBtn.dataset.vadir==='dan'){sel.danStart=!sel.danStart;}
-  buildMenu();return;
- }
  const b=e.target.closest('.opt');if(!b||b.disabled)return;
- if(b.dataset.g)sel.gender=b.dataset.g;
- if(b.dataset.w)sel.weapon=b.dataset.w;
  if(b.dataset.o)sel.god=b.dataset.o;
- if(b.dataset.d)sel.diff=b.dataset.d;
- if(b.dataset.m){sel.map=b.dataset.m;vaStageFocus=null;const rm=rprog(sel.map);sel.star=Math.max(1,Math.min(sel.star||rm.star,rm.star));}
  if(b.dataset.star)sel.star=+b.dataset.star;
- Object.assign(save,sel);persist();buildMenu();paintMap();
+ Object.assign(save,sel);persist();buildMenu();
 });
 
 function paintMap(){
- const cn=$('#mapArt');if(!cn)return;
- const g=cn.getContext('2d'),W=640,H_=236;
- if(cn.width!==W||cn.height!==H_){cn.width=W;cn.height=H_}
- const MP=MAPS[sel.map],meta=EXPEDITION_META[sel.map]||EXPEDITION_META.amdia;
+ /* 08/12 UI-LL V5: banner cảnh 4:1 (chỗ chờ banner V3). Chỉ vẽ phong cảnh map đang xem, không nhân vật, không bóng trùm. */
+ const cn=$('#mapArt');if(!cn||cn.hidden)return;
+ const mk=(typeof vaView!=='undefined'&&vaView&&LL_MAP[vaView])?vaView:sel.map,built=ROUTE_MAPS.includes(mk);
+ const g0=cn.getContext('2d'),W=640,H_=236;
+ if(cn.width!==W||cn.height!==160){cn.width=W;cn.height=160}
+ g0.setTransform(1,0,0,1,0,-62);const g=g0;
+ const MP=built?MAPS[mk]:null,meta=EXPEDITION_META[mk]||{palette:(LL_MAP[mk]&&LL_MAP[mk].pal)||['#0c0b10','#17141d','#2a2430','#8a7a9a']};
  const [c0,c1,c2,cAcc]=meta.palette;
 
  // 1. Bầu trời đêm u minh + trăng tà + dãy núi xa đa tầng (luôn đẹp sắc nét cả khi chưa tải tile ảnh ngoài)
@@ -15907,7 +15971,7 @@ function paintMap(){
  g.fillStyle=sky;g.fillRect(0,0,W,H_);
 
  // Quầng trăng âm giới
- const moonX=sel.map==='amdia'?500:sel.map==='mieu'?320:470, moonY=56;
+ const moonX=mk==='amdia'?500:mk==='mieu'?320:470, moonY=100;
  const mg=g.createRadialGradient(moonX,moonY,6,moonX,moonY,92);
  mg.addColorStop(0,'rgba(255,246,220,.88)');
  mg.addColorStop(0.22,cAcc+'55');
@@ -15924,8 +15988,8 @@ function paintMap(){
   }
   g.lineTo(W,H_);g.closePath();g.fill();
  };
- drawRidge(148,54,c2+'99',sel.map==='mieu'?2.4:sel.map==='tuyetson'?4.1:0.8);
- drawRidge(176,34,'#121012',sel.map==='mieu'?3.9:sel.map==='tuyetson'?5.5:1.9);
+ drawRidge(148,54,c2+'99',mk==='mieu'?2.4:mk==='tuyetson'?4.1:0.8);
+ drawRidge(176,34,'#121012',mk==='mieu'?3.9:mk==='tuyetson'?5.5:1.9);
 
  // Mặt đất chiến trường (dùng tile thật nếu đã nạp, hoặc nền đá cổ u minh)
  if(MP&&MP.ground&&mok(MP.ground)){
@@ -15935,14 +15999,14 @@ function paintMap(){
   g.restore();
  }else{
   const fg=g.createLinearGradient(0,150,0,H_);
-  fg.addColorStop(0,sel.map==='tuyetson'?'#1a2b3c':sel.map==='mieu'?'#1d1624':'#171c18');
+  fg.addColorStop(0,mk==='tuyetson'?'#1a2b3c':mk==='mieu'?'#1d1624':'#171c18');
   fg.addColorStop(1,'#090708');
   g.fillStyle=fg;g.fillRect(0,152,W,H_-152);
  }
 
  // Cảnh vật đặc trưng từng chương (Bia mộ & đèn lồng / Cổng cổ tự / Tùng tuyết & đình đá)
  g.save();
- if(sel.map==='amdia'){
+ if(mk==='amdia'){
   // Cây khô + bia mộ + đèn lồng ma trơi
   g.fillStyle='#0d0c0e';
   for(const bx of [76,124,430,486,568]){
@@ -15955,7 +16019,8 @@ function paintMap(){
    lg.addColorStop(0,'rgba(210,255,235,.95)');lg.addColorStop(0.35,'rgba(46,238,162,.45)');lg.addColorStop(1,'rgba(46,238,162,0)');
    g.fillStyle=lg;g.beginPath();g.arc(lx,ly,26,0,TAU);g.fill();
   }
- }else if(sel.map==='mieu'){
+ }else if(!built){
+ }else if(mk==='mieu'){
   // Mái cổ miếu cong + cột đá + đèn thờ vàng đỏ
   g.fillStyle='#140e19';
   g.fillRect(268,96,104,64);
@@ -15980,7 +16045,7 @@ function paintMap(){
  g.restore();
 
  // Vẽ thêm prop thật nếu ảnh đã nạp
- if(MP&&MP.ground){
+ if(built&&MP&&MP.ground){
   const pick2=MP.border?MP.border.slice(0,4):[];
   for(let i=0;i<pick2.length;i++){
    const n=pick2[i];if(!mok(n))continue;
@@ -15989,34 +16054,12 @@ function paintMap(){
   }
  }
 
- // Đối đầu Nhân Vật Chính (trái) vs Bóng Uy Áp Đại Trùm (phải)
- g.save();
- const bossGlow=g.createRadialGradient(492,162,6,492,162,74);
- bossGlow.addColorStop(0,'rgba(235,64,48,.38)');bossGlow.addColorStop(1,'rgba(235,64,48,0)');
- g.fillStyle=bossGlow;g.fillRect(418,88,148,148);
- // Bóng tà thần sừng trâu phía đông (chân thẳng hàng với nhân vật, y=204)
- g.translate(0,20);g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(492,204,34,7,0,0,TAU);g.fill();g.fillStyle='rgba(18,8,10,.88)';
- g.beginPath();g.arc(492,148,24,0,TAU);g.fill();
- g.beginPath();g.ellipse(492,184,34,26,0,Math.PI,0,true);g.fill();
- g.strokeStyle='#2a0c0e';g.lineWidth=6;g.lineCap='round';
- g.beginPath();g.moveTo(474,134);g.quadraticCurveTo(454,112,466,96);g.moveTo(510,134);g.quadraticCurveTo(530,112,518,96);g.stroke();
- // Đôi mắt đỏ rực của Đại Trùm
- g.fillStyle='#ff4838';
- g.beginPath();g.arc(484,147,3,0,TAU);g.arc(500,147,3,0,TAU);g.fill();
- g.restore();
-
- // Vẽ nhân vật người chơi phía tây hướng kiếm về phía Đại Trùm
- g.save();
- g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(196,204,26,7,0,0,TAU);g.fill();
- if(useHero(sel.gender,sel.weapon))drawHeroFrame(g,'idle',0,196,204,1,1.32,false);
- else{X=g;drawChar(196,198,LOOK[sel.gender],{f:1,t:0,w:sel.weapon,atk:-1,aa:0,sc:1.85,al:0.98});X=ctx}
- g.restore();
-
  // Viền tối điện ảnh trên & dưới để các huy hiệu chữ nổi bật 100%
  const vig=g.createLinearGradient(0,0,0,H_);
  vig.addColorStop(0,'rgba(5,4,6,.68)');vig.addColorStop(0.26,'rgba(5,4,6,0)');
  vig.addColorStop(0.76,'rgba(5,4,6,0)');vig.addColorStop(1,'rgba(5,4,6,.78)');
- g.fillStyle=vig;g.fillRect(0,0,W,H_);
+ g.fillStyle=vig;g.fillRect(0,62,W,160);
+ g0.setTransform(1,0,0,1,0,0);
 }
 
 function paintMapPack(cn,g,W,H_,MP,bare){g.save();g.fillStyle=MP.edge;g.fillRect(0,0,W,H_);if(mok(MP.ground)){const pt=g.createPattern(MIMG[MP.ground],'repeat');g.fillStyle=pt;g.fillRect(0,0,W,H_)}
