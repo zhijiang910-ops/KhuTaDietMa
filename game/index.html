@@ -9258,6 +9258,7 @@ function caiInitWave(oldTarget){/* gọi trong startWave sau khi G.wTarget/G.wav
  C.rw=Math.min(1,Math.max(0.05,(oldTarget||q)/q));/* giữ tổng thưởng mỗi ải: mỗi quái thường thưởng nhỏ lại theo tỉ lệ quota cũ/mới */
  G.wTarget=q;G.waveDur=CAI_CFG.durT[mi][st]}
 function caiMiX(C){return C.on?C.mi:(G.training?1:0)}
+function caiAmFull(){return caiOn()&&G.am&&(G._amC||0)>=CAI_CFG.cap[2][2]}
 function caiAlive(){let c=0,n=0,r=0;for(const e of G.enemies){if(e.dead||e._di||e.dummy||e.boss)continue;n++;c+=caiCost(e.type);if(ET[e.type]&&ET[e.type].ai==='ranged')r++}for(const s of G.spawnQ){if(s.amG)continue;n++;c+=caiCost(s.type);if(ET[s.type]&&ET[s.type].ai==='ranged')r++}return{n,c,r}}
 function caiPickType(field,C,adds){/* Monster Distribution + Power Budget */
  const st=C.st,spawnedShare=C.q===Infinity?0.5:C.spawned/C.q,over=C.pow>C.powB*Math.max(0.15,spawnedShare)*1.1;
@@ -9290,13 +9291,13 @@ function caiSteer(e,mx,my){/* né vật cản: thử xoay ±45°/±90° khi phí
  e._av=-s;return[-my*s,mx*s]}
 function caiTick(dt){/* mỗi khung, trước vòng updEnemy: cấp Melee/Ranged Attack Token */
  const C=caiS();if(!C||!caiOn())return;const mi=caiMiX(C);
- const tm=CAI_CFG.meleeTok[mi],rf=CAI_CFG.rangedFire[mi];let hm=0,hr=0;const cand=[];
- for(const e of G.enemies){if(e.dead||!e._cai)continue;
+ const tm=CAI_CFG.meleeTok[mi],rf=CAI_CFG.rangedFire[mi];let hm=0,hr=0,amc=0;const cand=[];
+ for(const e of G.enemies){if(!e.dead&&!e._di&&!e.amG&&!e.boss)amc+=caiCost(e.type);if(e.dead||!e._cai)continue;
   if(e._tk){if(e.st==='wind'||e._tkT>0){hm++;if(e.st!=='wind'){e._tkT-=dt;if(e._tkT<=0)e._tk=false}}else e._tk=false}
   if(e._tr){if(e.st==='wind')hr++;else e._tr=false}
   if(e._caiM&&!e._tk&&e.st==='move'&&e.stun<=0&&!(e.rec>0)&&e.cd<=0){const d=Math.hypot(P.x-e.x,P.y-e.y);if(d<e.r+P.r+100)cand.push([d,e])}}
  if(hm<tm&&cand.length){cand.sort((a,b)=>a[0]-b[0]);for(let i=0;i<cand.length&&hm<tm;i++){cand[i][1]._tk=true;cand[i][1]._tkT=2.2;hm++}}
- C.tm=hm;C.rf=hr;C.maxTm=Math.max(C.maxTm,hm);C.maxRf=Math.max(C.maxRf,hr);C.rfMax=rf;C.tmMax=tm}
+ G._amC=amc;C.tm=hm;C.rf=hr;C.maxTm=Math.max(C.maxTm,hm);C.maxRf=Math.max(C.maxRf,hr);C.rfMax=rf;C.tmMax=tm}
 function caiMelee(e,dt,d,ux,uy,dx,dy,art){/* trả [mx,my]; Aggro ≠ Attack Range; windup → hit-check hình học → recovery */
  const C=caiS(),atkR=e.r+P.r+18;let mx=0,my=0;
  if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){/* đòn có thể HỤT nếu người chơi đã rời vùng/hướng trúng */
@@ -9673,7 +9674,7 @@ function update(dt){if(G&&G._qSnd&&!G.paused){G._qSnd=0;sfx('taiji_open',0.45,0.
  if(!G.clearing&&!G.waveChest&&!G.wavePortals&&!G.chest&&!G.arena&&!G.am)G.waveT+=dt;
  buildGrid();if(G.state==='play'&&!G.clearing){G.noHit=(G.noHit||0)+dt;if(((G.noHit*4)|0)!==((G.noHit*4-dt*4)|0))qHook('nohit',Math.floor(G.noHit));evTick(dt)}
  if(G.state==='play')director(dt);
- for(let i=G.spawnQ.length-1;i>=0;i--){const s=G.spawnQ[i];s.t-=dt;if(s.t<=0){G.spawnQ.splice(i,1);{const e_=spawnEnemy(s.type,s.x,s.y);if(s.amG&&G.am)amTagGuard(e_,s)}}}
+ for(let i=G.spawnQ.length-1;i>=0;i--){const s=G.spawnQ[i];s.t-=dt;if(s.t<=0&&G.am&&!s.amG&&caiAmFull()){s.t=0;continue}/* CAI: Density Budget cho Bí Cảnh — giữ hàng đợi khi đủ mật độ */if(s.t<=0){G.spawnQ.splice(i,1);{const e_=spawnEnemy(s.type,s.x,s.y);if(s.amG&&G.am)amTagGuard(e_,s)}}}
  updPlayer(dt,false);
  caiTick(dt);
  for(const e of G.enemies)if(!e.dead)updEnemy(e,dt);
