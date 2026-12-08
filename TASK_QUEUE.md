@@ -22,6 +22,7 @@
 | BUG-PAUSE | Pause vẫn đánh tiếp | Claude | kiểm runtime | DONE 08/12 (không tái hiện; 10 s + 3 s thật không đổi trạng thái) | `test30/p0_pause_touch.js` |
 | BUG-HP | HP/MP NaN | Claude | `nanTrap(P)` ghi dòng code đầu tiên ra NaN, không đổi giá trị | DOING (chưa tái hiện; 6 phái × Lịch Luyện/Bí Cảnh 60 s) | `test30/p0_nan.js`; cần chủ game gửi dòng `HP/MP NaN` trong bảng Đo hiệu năng nếu gặp |
 | P07 | Combat Lab Stress Test (DEV, Luyện Công, `?dev=1`) | Claude | khối `08/12 P07 COMBAT LAB` (`LAB`, `labStart/labStop/labTick/labExport`), `<style id="labCss">` | TECH 08/12 (fixture mô phỏng, đo PC headless) | `test30/hud_lab.js`; cần số đo điện thoại thật |
+| CAI | Combat AI Core (P05/P06/P15/P17 + P07): Spawn Director, Density Budget, aggro/attack range, melee/ranged token, windup/recovery, separation/surround, né vật cản/chống kẹt, CC protection, power budget, phân bổ quái | Claude (phiên Combat AI) | `game/index.html` CHỈ khối mới `08/12 COMBAT AI CORE` (`CAI_CFG`, `caiS`, `caiInitWave`, `caiDirector`, `caiTick`, `caiMelee`, `caiCC`) + hook 1 dòng: `startWave`, `director`, `update`, `spawnEnemy`, `updEnemy` (chase/ranged), `addStatus`, `kill`/`coinDrop`/`ltDrop` (hệ số thưởng). KHÔNG đụng CSS/HUD/UI. Test `test30/cai_*.js` + Combat Lab | DOING 08/12 | không scale quái theo trang bị; hệ số baseline mục 7 chưa khóa |
 
 
 ### Bổ sung 08/12 — quyết định chủ game
