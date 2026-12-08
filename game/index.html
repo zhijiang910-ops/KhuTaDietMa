@@ -10029,12 +10029,21 @@ function bossAI(e,dt,d,ux,uy){
  }
  return d>110?[ux,uy]:[0,0];
 }
+/* ===== 08/12 BOSS TELEGRAPH ENGINE · một hàm trúng-vùng DUY NHẤT cho cả cảnh báo lẫn sát thương =====
+ Hình: circle (+ring = vòng khuyên), cone (quạt), line (chữ nhật từ gốc theo ang), cross (2 vạch vuông góc, len/w mỗi vạch, tâm tại x,y).
+ Cảnh báo vẽ ở drawHaz bằng cùng thông số; sát thương tại t>=T trong updHaz gọi hazInside với cùng h => hình hiện = hình trúng. */
+function hazInside(h,px,py,pr){
+ const dx=px-h.x,dy=py-h.y,dd=Math.hypot(dx,dy);
+ if(h.kind==='circle')return dd<h.r+pr*0.5&&(!h.ring||dd>h.ring-pr);
+ if(h.kind==='cone')return dd<h.r+pr&&Math.abs(angDiff(Math.atan2(dy,dx),h.ang))<h.sp/2;
+ const ca=Math.cos(h.ang),sa=Math.sin(h.ang),al=dx*ca+dy*sa,pp=-dx*sa+dy*ca;
+ if(h.kind==='cross')return (Math.abs(al)<h.len/2+pr&&Math.abs(pp)<h.w/2+pr)||(Math.abs(pp)<h.len/2+pr&&Math.abs(al)<h.w/2+pr);
+ return al>-pr&&al<h.len+pr&&Math.abs(pp)<h.w/2+pr;
+}
+function hazPush(o){const h=Object.assign({t:0,T:1,dmg:0},o);G.haz.push(h);return h}
 function updHaz(dt){
  for(const h of G.haz){h.t+=dt;if(h.t<h.T)continue;h.done=1;if(h.mine||!h.dmg){continue}
-  let inside=false;const dx=P.x-h.x,dy=P.y-h.y,dd=Math.hypot(dx,dy);
-  if(h.kind==='circle')inside=dd<h.r+P.r*0.5&&(!h.ring||dd>h.ring-P.r);
-  else if(h.kind==='cone')inside=dd<h.r+P.r&&Math.abs(angDiff(Math.atan2(dy,dx),h.ang))<h.sp/2;
-  else{const ca=Math.cos(h.ang),sa=Math.sin(h.ang),al=dx*ca+dy*sa,pp=Math.abs(-dx*sa+dy*ca);inside=al>-P.r&&al<h.len+P.r&&pp<h.w/2+P.r}
+  const inside=hazInside(h,P.x,P.y,P.r);
   if(inside)hurtPlayer(h.dmg,h.src&&!h.src.dead?h.src:null);
   if(h.slam){sfx('rulai_impact',0.45,0.15);if(G.decals.length<40)G.decals.push({img:'rulai_crater',x:h.x,y:h.y,w:h.r*2.1,h:h.r*1.7,t:0,T:2.2});fx({k:'ring',x:h.x,y:h.y,r0:(h.ring||10),r1:h.r,c:'#ff8a3a',T:0.35});cracks(h.x,h.y,h.r);G.shake=Math.max(G.shake,6)}
   else if(h.fire)fireBurst(h.x,h.y,h.r);
@@ -10577,6 +10586,7 @@ function drawHaz(h){
  const fill='rgba('+(h.mine?'255,210,100':tint||'255,40,20')+',';
  if(h.kind==='circle'){c.fillStyle=fill+'.13)';circle(h.x,h.y,h.r);if(h.ring){c.fillStyle='rgba(0,0,0,.18)';circle(h.x,h.y,h.ring)}c.strokeStyle=fill+'.7)';c.lineWidth=2;c.beginPath();c.arc(h.x,h.y,h.r,0,TAU);c.stroke();c.fillStyle=fill+'.28)';circle(h.x,h.y,h.r*k)}
  else if(h.kind==='cone'){c.fillStyle=fill+'.14)';c.beginPath();c.moveTo(h.x,h.y);c.arc(h.x,h.y,h.r,h.ang-h.sp/2,h.ang+h.sp/2);c.fill();c.fillStyle=fill+'.3)';c.beginPath();c.moveTo(h.x,h.y);c.arc(h.x,h.y,h.r*k,h.ang-h.sp/2,h.ang+h.sp/2);c.fill()}
+ else if(h.kind==='cross'){c.translate(h.x,h.y);c.rotate(h.ang);for(let i=0;i<2;i++){c.fillStyle=fill+'.14)';c.fillRect(-h.len/2,-h.w/2,h.len,h.w);c.fillStyle=fill+'.32)';c.fillRect(-h.len/2*k,-h.w/2,h.len*k,h.w);c.strokeStyle=fill+'.6)';c.lineWidth=1.5;c.strokeRect(-h.len/2,-h.w/2,h.len,h.w);c.rotate(Math.PI/2)}}
  else{c.translate(h.x,h.y);c.rotate(h.ang);c.fillStyle=fill+'.14)';c.fillRect(0,-h.w/2,h.len,h.w);c.fillStyle=fill+'.32)';c.fillRect(0,-h.w/2,h.len*k,h.w);c.strokeStyle=fill+'.6)';c.lineWidth=1.5;c.strokeRect(0,-h.w/2,h.len,h.w)}
  c.restore();
 }
