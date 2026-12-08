@@ -42,3 +42,6 @@ Banner LL BASELINE1600×400 4:1, 6 map theo WORLD_STORY_MASTER; không vẽ cứ
 6. Kiểm runtime thật, mobile-first 60 FPS mục tiêu/30 máy yếu, đo trước/sau, phân biệt fixture và gameplay; không tuyên bố đã test thiết bị thật nếu chưa có. Chỉ khóa sau nghiệm thu. Không thay Roadmap ưu tiên.
 ## 13. Lệnh ngắn dùng về sau
 "Đồng bộ repo, đọc AI_RULES.md và ART_PRODUCTION_MASTER.md, tra module [loại asset] và master thực tế. Tạo [tên/ID/số lượng] theo thiết kế đã lưu. Tự QC, chỉ giữ bản đạt, xuất riêng, không đổi master hay gameplay. Báo cáo ngắn file, thông số, test, blocker và bước tiếp."
+
+### Quyết định chủ game 08/12 — Tinh Anh (LOCKED)
+Giữ 6 cấp quái. Tinh Anh là biến thể cường hóa của Phổ Thông, dùng nguyên sprite và kích thước gốc, không tạo sprite riêng, không phóng to, không aura liên tục, không hiện tên. Nhận diện bằng thanh HP xanh lục và icon thuộc tính. Thủ Lĩnh trở lên có tạo hình riêng theo roster. Các giới hạn chiều cao khác vẫn BASELINE. Thuộc tính cụ thể, hệ số và tần suất xuất hiện chưa khóa; xử lý tại nhiệm vụ Elite Modifier (P15).
