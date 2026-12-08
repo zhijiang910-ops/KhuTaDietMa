@@ -6653,6 +6653,15 @@ html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag{left:33%!important}
 /* màn thấp (≤300px cao): nền sân khấu nhỏ nên giữ mức tăng ~+12-15%, dịch Thỉnh Thần lên/trái để không chạm Lịch Luyện và nhân vật */
 @media (max-height:300px){html body #lobby:not(.sgOld) #lbStage #lbBridge .lbtag.lbtag,html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag{--P:max(calc(var(--sh,700px)*.044*1.1),26px)!important}html body #lobby:not(.sgOld) #lbStage #lbDoor .lbtag.lbtag{--P:max(calc(var(--sh,700px)*.053*1.1),32px)!important}html body #lobby:not(.sgOld) #lbStage #lbBridge .lbtag.lbtag,html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag,html body #lobby:not(.sgOld) #lbStage #lbDoor .lbtag.lbtag{font-size:11.5px!important;padding-left:calc(var(--h)*.2)!important;padding-right:calc(var(--h)*.2)!important}html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag{left:31%!important;top:55.6%!important}}
 </style>
+<style id="llV5art">
+/* 08/12 UI-LL V5 asset chính thức: banner 4:1 (không méo, không cắt), icon chức năng mịn, icon chủng tộc nearest-neighbor */
+html body #menu.vaf.vaf .llBan{aspect-ratio:4/1!important;height:auto!important;width:min(100%,calc(clamp(36px,calc(var(--u)*150),26vh)*4))!important;margin-inline:auto;align-self:center}
+html body #menu.vaf.vaf .llBan #llBanImg{object-fit:fill!important;image-rendering:auto}
+#menu.vaf img.llFic{image-rendering:auto;object-fit:contain;border-radius:0;filter:drop-shadow(0 1px 1px #000a)}
+#menu.vaf img.llRc.px{image-rendering:pixelated;image-rendering:crisp-edges;border-radius:0;flex:none;max-width:none;max-height:none}
+#tRace{image-rendering:pixelated;image-rendering:crisp-edges}
+#menu.vaf .llBan.lk::after{background:rgba(8,6,8,.22)}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -9724,7 +9733,9 @@ setInterval(tick,300);addEventListener('resize',()=>{sig=''})})();
 const HUD_DEV=(()=>{try{return localStorage.getItem('tdst_dev')==='1'||new URLSearchParams(location.search).get('dev')==='1'}catch(e){return false}})();
 const HUDP={potOn:(()=>{try{return new URLSearchParams(location.search).get('hudprep')==='1'}catch(e){return false}})(),potAuto:{hp:false,mp:false},fixtures:null,tmTest:(()=>{try{return new URLSearchParams(location.search).get('hudtimer')==='1'}catch(e){return false}})()};
 /* Icon chủng tộc chính thức: đặt src (ví dụ 'assets/ui/race/race_quy.webp?v=...') khi chủ game gửi ảnh. Để trống thì game thường không vẽ gì. */
-const RACE_ICON={quy:{n:'Quỷ tộc',src:'',ph:'#8a3a3a',ab:'Q'},linh:{n:'Linh thể',src:'',ph:'#3a6f8a',ab:'L'},thi:{n:'Thi quái',src:'',ph:'#5f6b3a',ab:'T'},ta:{n:'Tà vật',src:'',ph:'#5a3a7a',ab:'TV'},yeu:{n:'Yêu tộc',src:'',ph:'#8a6a2a',ab:'Y'}};
+const RACE_ICON={quy:{n:'Quỷ tộc',src:'assets/ui/race/quy.png?v=0812ll',ph:'#8a3a3a',ab:'Q'},linh:{n:'Linh thể',src:'assets/ui/race/linh.png?v=0812ll',ph:'#3a6f8a',ab:'L'},thi:{n:'Thi quái',src:'assets/ui/race/thi.png?v=0812ll',ph:'#5f6b3a',ab:'T'},ta:{n:'Tà vật',src:'assets/ui/race/ta.png?v=0812ll',ph:'#5a3a7a',ab:'TV'},yeu:{n:'Yêu tộc',src:'assets/ui/race/yeu.png?v=0812ll',ph:'#8a6a2a',ab:'Y'}};
+/* 08/12 UI-LL V5: 6 cấp quái (chỉ màu chữ/viền, KHÔNG có icon cấp bậc). */
+const MON_RANK={pho:{n:'Phổ Thông',c:'#f2efe8'},tinh:{n:'Tinh Anh',c:'#5fd16a'},linh:{n:'Thủ Lĩnh',c:'#4aa8ff'},hung:{n:'Hung Linh',c:'#b77cff'},vuong:{n:'Quỷ Vương',c:'#ffcf4a'},daihung:{n:'Đại Hung',c:'#ff4a3a'}};
 const _raceImg={};
 function raceIcon(fam){const d=RACE_ICON[fam];if(!d)return null;
  if(d.src){let im=_raceImg[fam];if(!im){im=_raceImg[fam]=new Image();im.src=d.src}return imgOk(im)?im:null}
@@ -9984,7 +9995,7 @@ function drawEnemy(e){
   c.fillStyle='#b88446';c.fillRect(e.x-27,y-1,54,7);
   c.fillStyle='#3c1516';c.fillRect(e.x-26,y,52,5);
   c.fillStyle='#e7563c';c.fillRect(e.x-26,y,52*clamp(e.hp/e.mhp,0,1),5);
-  {const ri=raceIcon(monFam(e.type));if(ri)c.drawImage(ri,e.x-44,y-4,14,14)}/* 08/12 icon chủng tộc cạnh thanh máu Tinh Anh */
+  {const ri=raceIcon(monFam(e.type));if(ri){const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(ri,e.x-44,y-4,14,14);c.imageSmoothingEnabled=sm}}/* 08/12 icon chủng tộc cạnh thanh máu Tinh Anh */
   if(e.shMax){c.fillStyle='#0c1a22';c.fillRect(e.x-26,y-5,52,3);c.fillStyle='#9fe8ff';c.fillRect(e.x-26,y-5,52*clamp(e.shield/e.shMax,0,1),3)}
  }
 }
@@ -10750,7 +10761,7 @@ function render(){
   drawChestArrow(c);drawAmPortalArrow(c);
   if(LAB.cur)labObjDraw(c);
   if(G.lowTag&&G.state==='play'){const y=P.y-122+Math.sin(G.t*6)*2;c.font='800 13px "Be Vietnam Pro"';c.textAlign='center';c.lineWidth=4;c.strokeStyle='rgba(0,0,0,.85)';c.strokeText('Máu thấp',P.x,y);c.fillStyle='#ff6a5a';c.fillText('Máu thấp',P.x,y)}
-  /* 08/12: tên + thanh máu đối thủ trọng điểm nằm ở thanh thông tin trung tâm; trên đầu chỉ còn thanh máu mảnh + icon chủng tộc (không tên) */for(const t of G.enemies)if(t.nm&&!t.dead&&!t.boss){const y=t.y-t.r*3.4-2,w=56;c.fillStyle='#1a0806';c.fillRect(t.x-w/2-1,y+4,w+2,6);c.fillStyle='#d8382a';c.fillRect(t.x-w/2,y+5,w*Math.max(0,t.hp/t.mhp),4);const ri=raceIcon(monFam(t.type));if(ri)c.drawImage(ri,t.x-w/2-16,y+1,13,13)}
+  /* 08/12: tên + thanh máu đối thủ trọng điểm nằm ở thanh thông tin trung tâm; trên đầu chỉ còn thanh máu mảnh + icon chủng tộc (không tên) */for(const t of G.enemies)if(t.nm&&!t.dead&&!t.boss){const y=t.y-t.r*3.4-2,w=56;c.fillStyle='#1a0806';c.fillRect(t.x-w/2-1,y+4,w+2,6);c.fillStyle='#d8382a';c.fillRect(t.x-w/2,y+5,w*Math.max(0,t.hp/t.mhp),4);const ri=raceIcon(monFam(t.type));if(ri){const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(ri,t.x-w/2-16,y+1,13,13);c.imageSmoothingEnabled=sm}}
   for(const t of G.enemies)if(!t.dead&&t.swordMarkUntil>G.t){const left=(t.swordMarkUntil-G.t)/3,x=t.x,y=t.y-t.r*3.4-(t.nm?26:10);c.save();c.fillStyle='#f2c562';c.strokeStyle='#5a3a12';c.lineWidth=1.5;c.beginPath();c.moveTo(x,y-7);c.lineTo(x+5.5,y);c.lineTo(x,y+7);c.lineTo(x-5.5,y);c.closePath();c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.lineWidth=2;c.beginPath();c.arc(x,y,10,-Math.PI/2,-Math.PI/2+TAU*left);c.stroke();c.restore()}
   for(const z of G.zones)if(z.kind==='whirl'||z.kind==='blades'||z.kind==='staff'||z.kind==='staffx'||z.kind==='vkx2'||z.kind==='vkbig'||z.kind==='txk'||z.kind==='qypalm'||z.kind==='qcult'||z.kind==='tcwhirl'||z.kind==='mslk'||z.kind==='msbind'||z.kind==='msx'||z.kind==='ward'||z.kind==='msc'||z.kind==='msq'||z.kind==='dhx'||z.kind==='dhph'||z.kind==='dhaura'||z.kind==='dhgh'||z.kind==='cumin'||z.kind==='cufx'||z.kind==='psbar'||z.kind==='psz'||z.kind==='tnz')drawZone(z);if(tnOn()){tnPrismDraw(ctx);tnHalo(ctx)}if(psOn())psTopP(ctx);
   for(const p of G.pproj)if(!vpOut(p.x,p.y,120))drawProj(p);
@@ -15827,12 +15838,12 @@ const LL_HOI=[
  {n:'Hồi IV',t:'Thiên Địa Đại Kiếp',maps:['thiencung','huyethai','maouyen'],lockAlpha:1}
 ];
 const LL_MAP={
- amdia:{n:'Hoang Thôn Nghĩa Địa',lv:'Lv 1–15',boss:'Huyết Thi Vương',br:'thi',d:'Thi biến nơi nghĩa địa, dấu vết ai đó vận chuyển xác.',race:[['linh',50],['thi',35],['ta',15]],drop:['g0','soul'],pal:['#0d141d','#19283a','#2b435e','#7ad4ff']},
- mieu:{n:'Cổ Miếu Hoang',lv:'Lv 15–30',boss:'Huyết Nhục La Hán',br:'ta',d:'Tà giáo làm ổ trong cổ miếu bỏ hoang.',race:[['ta',40],['linh',30],['thi',20],['yeu',10]],drop:['g0','g1','tome'],pal:['#140d18','#24162c','#3c2648','#d48aff']},
- tuyetson:{n:'Tuyết Sơn Cổ Đạo',lv:'Lv 30–45',boss:'Tuyết Nữ Huyết Lệ',br:'linh',d:'Đèo tuyết giữ manh mối đầu tiên về Trấn Sinh.',race:[['yeu',45],['thi',35],['linh',20]],drop:['g1','sam','lien'],pal:['#0b1522','#182b40','#2d4a66','#bfe6ff']},
- vancomieu:{n:'Vạn Cổ Miêu Cương',lv:'Lv 45–60',boss:'Vạn Độc Cổ Mẫu',br:'yeu',d:'Đất trùng cổ, nơi Cổ Đường nuôi độc.',race:[['yeu',65],['thi',20],['quy',15]],drop:['g1','g2','duoc'],pal:['#0e1a10','#1d3220','#35502e','#9cff7a']},
- tanlo:{n:'Tàn Lô Huyết Phường',lv:'Lv 60–75',boss:'Tà Lô Kiếm Ma',br:'ta',d:'Lò rèn tà binh của Khí Đường.',race:[['ta',50],['thi',30],['quy',20]],drop:['g2','thiet'],pal:['#1a0c0a','#33150f','#5a2416','#ff9a5a']},
- longmach:{n:'Long Mạch Hoàng Lăng',lv:'Lv 75–90',boss:'Cửu Long Thi Hoàng',br:'thi',d:'Hoàng lăng trên long mạch, Trấn Địa suy yếu.',race:[['thi',55],['ta',25],['linh',20]],drop:['g2','g3','thiet'],pal:['#100f16','#211d2c','#3b3346','#ffd27a']},
+ amdia:{n:'Hoang Thôn Nghĩa Địa',lv:'Lv 1–15',boss:'Huyết Thi Vương',d:'Thi biến nơi nghĩa địa, dấu vết ai đó vận chuyển xác.',race:[['linh',50],['thi',35],['ta',15]],drop:['g0','soul'],pal:['#0d141d','#19283a','#2b435e','#7ad4ff']},
+ mieu:{n:'Cổ Miếu Hoang',lv:'Lv 15–30',boss:'Huyết Nhục La Hán',d:'Tà giáo làm ổ trong cổ miếu bỏ hoang.',race:[['ta',40],['linh',30],['thi',20],['yeu',10]],drop:['g0','g1','tome'],pal:['#140d18','#24162c','#3c2648','#d48aff']},
+ tuyetson:{n:'Tuyết Sơn Cổ Đạo',lv:'Lv 30–45',boss:'Tuyết Nữ Huyết Lệ',d:'Đèo tuyết giữ manh mối đầu tiên về Trấn Sinh.',race:[['yeu',45],['thi',35],['linh',20]],drop:['g1','sam','lien'],pal:['#0b1522','#182b40','#2d4a66','#bfe6ff']},
+ vancomieu:{n:'Vạn Cổ Miêu Cương',lv:'Lv 45–60',boss:'Vạn Độc Cổ Mẫu',d:'Đất trùng cổ, nơi Cổ Đường nuôi độc.',race:[['yeu',65],['thi',20],['quy',15]],drop:['g1','g2','duoc'],pal:['#0e1a10','#1d3220','#35502e','#9cff7a']},
+ tanlo:{n:'Tàn Lô Huyết Phường',lv:'Lv 60–75',boss:'Tà Lô Kiếm Ma',d:'Lò rèn tà binh của Khí Đường.',race:[['ta',50],['thi',30],['quy',20]],drop:['g2','thiet'],pal:['#1a0c0a','#33150f','#5a2416','#ff9a5a']},
+ longmach:{n:'Long Mạch Hoàng Lăng',lv:'Lv 75–90',boss:'Cửu Long Thi Hoàng',d:'Hoàng lăng trên long mạch, Trấn Địa suy yếu.',race:[['thi',55],['ta',25],['linh',20]],drop:['g2','g3','thiet'],pal:['#100f16','#211d2c','#3b3346','#ffd27a']},
  quythi:{n:'Quỷ Thị Đèn Hoa',lv:'Lv 90–105',boss:'Họa Bì Thành Chủ'},
  hacvuvuc:{n:'Hắc Vũ Yêu Vực',lv:'Lv 105–120',boss:'Cửu Đầu Yêu Điểu'},
  tangthan:{n:'Táng Thần Cổ Khư',lv:'Lv 120–135',boss:'Cổ Thần Đọa Lạc'},
@@ -15841,9 +15852,9 @@ const LL_MAP={
  maouyen:{n:'Thái Cổ Ma Uyên',lv:'Lv 165–180',boss:'Thái Cổ Vô Diện Ma Hoàng'}
 };
 /* Chỗ chờ asset: điền src khi có file (trống = placeholder, không gọi mạng). Banner V3 1600×400 → assets/ui/lichluyen/banner_<map>.webp */
-const LL_BANNER={amdia:'',mieu:'',tuyetson:'',vancomieu:'',tanlo:'',longmach:''};
+const LL_BANNER=Object.fromEntries(['amdia','mieu','tuyetson','vancomieu','tanlo','longmach'].map(k=>[k,'assets/ui/lichluyen/banner_'+k+'.webp?v=0812ll']));
 const LL_BOSSIMG={};
-const LL_FIC={thuquan:{src:'',g:'☠'},giaochien:{src:'',g:'⚔'},chinhphat:{src:'',g:'⚑'},thuong:{src:'',g:'✦'}};
+const LL_FIC={thuquan:{src:'assets/ui/lichluyen/thu_quan.png?v=0812ll',g:'☠'},giaochien:{src:'assets/ui/lichluyen/giao_chien.png?v=0812ll',g:'⚔'},chinhphat:{src:'assets/ui/lichluyen/chinh_phat.png?v=0812ll',g:'⚑'},thuong:{src:'assets/ui/lichluyen/phan_thuong.png?v=0812ll',g:'✦'}};
 const LL_DROP={g0:{n:'Bộ Hành Giả',set:0},g1:{n:'Bộ Huyết Sa',set:1},g2:{n:'Bộ Hàn Thiết',set:2},g3:{n:'Bộ Hắc Vũ',set:3},
  soul:{n:'Linh Hồn',img:'assets/drops/drop_soul_orb.png'},tome:{n:'Bí Tịch',img:'assets/ui/icons/item_tome_sk.webp'},
  sam:{n:'Tuyết Sâm',img:'assets/ui/icons/item_sam.webp'},lien:{n:'Băng Tâm Liên',img:'assets/ui/icons/item_lien.webp'},
@@ -15851,12 +15862,14 @@ const LL_DROP={g0:{n:'Bộ Hành Giả',set:0},g1:{n:'Bộ Huyết Sa',set:1},g2
 let vaHoi=null,vaView=null;
 function llHoiOf(mk){const i=LL_HOI.findIndex(h=>h.maps.includes(mk));return i<0?0:i}
 function llHoiStars(i){return LL_HOI[i].maps.reduce((a,mk)=>a+(ROUTE_MAPS.includes(mk)?[1,2,3,4,5].filter(s=>rprog(mk).clear[s]).length:0),0)}
-function llHoiOpen(i){if(i===0)return true;const h=LL_HOI[i];if(h.lockAlpha)return false;return LL_HOI[i-1].maps.every(mk=>ROUTE_MAPS.includes(mk)&&rprog(mk).clear[1])}
+function llHoiOpen(i){return !LL_HOI[i].lockAlpha}/* 08/12: Hồi Alpha xem được; map chưa có gameplay khóa Khởi Hành (build) */
+function llHoiReady(i){return i===0||LL_HOI[i-1].maps.every(mk=>ROUTE_MAPS.includes(mk)&&rprog(mk).clear[1])}
 /* trạng thái map: play | build (hồi đã mở, map chưa xây) | lock */
-function llMapSt(mk){const i=llHoiOf(mk);if(!llHoiOpen(i))return 'lock';return ROUTE_MAPS.includes(mk)?'play':'build'}
-function llLockTxt(mk){const i=llHoiOf(mk),h=LL_HOI[i];if(llMapSt(mk)==='build')return 'Đang khai phá';return h.lockAlpha?'Mở sau Alpha':(h.need||'Chưa mở')}
-function llFic(k){const f=LL_FIC[k];return f.src?`<img class="llFic" src="${f.src}" alt="">`:`<i class="llFic ph">${f.g}</i>`}
-function llRace(k){const r=RACE_ICON[k]||{n:k,ph:'#555',ab:'?'};return r.src?`<img class="llRc" src="${r.src}" alt="">`:`<i class="llRc ph" style="background:${r.ph}">${r.ab}</i>`}
+function llMapSt(mk){const i=llHoiOf(mk);if(!llHoiOpen(i))return 'lock';return ROUTE_MAPS.includes(mk)&&llHoiReady(i)?'play':'build'}
+function llLockTxt(mk){const i=llHoiOf(mk),h=LL_HOI[i];if(llMapSt(mk)==='build')return 'Đang khai phá'+(h.need&&!llHoiReady(i)?' · cần '+h.need.charAt(0).toLowerCase()+h.need.slice(1):'');return h.lockAlpha?'Mở sau Alpha':(h.need||'Chưa mở')}
+function llFic(k){const f=LL_FIC[k];return f.src?`<img class="llFic" src="${f.src}" alt="" decoding="async">`:`<i class="llFic ph">${f.g}</i>`}
+function llRcPx(){const m=document.getElementById('menu'),w=m?m.getBoundingClientRect().width:900,d=Math.max(1,window.devicePixelRatio||1),k=Math.max(1,Math.round(Math.max(18,w*32/1672)*d/32));return k*32/d}/* cỡ CSS sao cho 1 pixel ảnh = k pixel màn hình */
+function llRace(k){const r=RACE_ICON[k]||{n:k,ph:'#555',ab:'?'};return r.src?`<img class="llRc px" src="${r.src}" alt="" style="width:${llRcPx()}px;height:${llRcPx()}px">`:`<i class="llRc ph" style="background:${r.ph}">${r.ab}</i>`}
 function llDropIc(k){const d=LL_DROP[k];if(!d)return '';const ic=d.set!=null?`<i class="llDi gear" style="background-position:0 ${(d.set/6*100).toFixed(3)}%"></i>`:`<img class="llDi" src="${d.img}" alt="">`;return `<span class="llDrop" title="${d.n}">${ic}<small>${d.n}</small></span>`}
 
 function buildMenu(){try{popNav('vNav','inv',false,'vuotai')}catch(er){}
@@ -15887,8 +15900,9 @@ function buildMenu(){try{popNav('vNav','inv',false,'vuotai')}catch(er){}
 
  // Banner + mô tả
  const bsrc=LL_BANNER[vaView]||'',bim=$('#llBanImg'),bcv=$('#mapArt');
- if(bim){bim.hidden=!bsrc;if(bsrc&&bim.getAttribute('src')!==bsrc)bim.src=bsrc}
- if(bcv)bcv.hidden=!!bsrc;
+ const mvis=!$('#menu').hidden;/* lazy: chỉ tải banner khi màn Lịch Luyện đang hiện */
+ if(bim){bim.hidden=!bsrc||!mvis&&bim.getAttribute('src')!==bsrc;if(bsrc&&mvis&&bim.getAttribute('src')!==bsrc){bim.decoding='async';bim.src=bsrc}}
+ if(bcv)bcv.hidden=!!bsrc&&!(bim&&bim.hidden);
  $('#llBanW').classList.toggle('lk',vSt!=='play');
  $('#mapDesc').textContent=LM.d||'Vùng đất này chưa có ghi chép.';
 
@@ -15914,7 +15928,7 @@ function buildMenu(){try{popNav('vNav','inv',false,'vuotai')}catch(er){}
  const intel=$('#vaIntelPane');
  intel.innerHTML=`
   <div class="llSec"><div class="llH">${llFic('thuquan')}<span>Thủ quan</span></div>
-   <div class="llBoss">${bimg?`<img src="${bimg}" alt="">`:'<i class="llBossPh">☠</i>'}<div><b>${LM.boss}</b><small>${LM.br?(RACE_ICON[LM.br]||{}).n+' · ':''}Trùm ải 5</small></div></div></div>
+   <div class="llBoss">${bimg?`<img src="${bimg}" alt="">`:'<i class="llBossPh">☠</i>'}<div><b>${LM.boss}</b><small>Trùm ải 5</small></div></div></div>
   <div class="llSec"><div class="llH">${llFic('giaochien')}<span>Yêu ma giao chiến</span><small>tỉ lệ thiết kế</small></div>
    ${LM.race?`<div class="llRaces">${LM.race.map(([k,p])=>`<span class="llRace">${llRace(k)}<b>${(RACE_ICON[k]||{n:k}).n}</b><em>${p}%</em></span>`).join('')}</div>`:'<p class="llNo">Chưa có ghi chép.</p>'}</div>
   <div class="llSec"><div class="llH">${llFic('chinhphat')}<span>Chiến lợi phẩm</span></div>

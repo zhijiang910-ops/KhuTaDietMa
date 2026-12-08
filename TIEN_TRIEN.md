@@ -6,6 +6,7 @@
 - Dị Sự (07/12, mục 17): xuất hiện 2 lớp, ~24% lượt có 1 Dị Sự, chống thoát vào lại, thưởng chính đồ độc quyền/nguyên liệu/Bí Tịch, hook Dị Sự Lục; test `disu_spawn.js`.
 - Dị Sự (07/12, mục 18): mỗi Dị Sự có điều kiện tự nhiên riêng (hạ 20 quái, lặng sóng, đông quái, đi xa, túi nhiều tiền), tổng vẫn ≈24%; sửa cột Đả Tường dưới chân; `diLibView` cho Dị Sự Lục
 - Dị Sự (07/12, mục 19): Prompt 14 hoàn thành kỹ thuật; mỗi chặng định sẵn 1 Dị Sự theo seed, mỗi loại ≤30% tổng, AFK không tính giờ; cân bằng để Alpha
+- Lịch Luyện V5 (08/12): đủ 6 banner + 9 icon chính thức, xem được 6 map Alpha (Hồi II khóa Khởi Hành), REVIEW chờ chủ game.
 - P0 chỉ số/trang bị: phiên P0 đang làm (S0–S3).
 - Các mục bên dưới là lịch sử 24–25/11, có thể đã cũ.
 

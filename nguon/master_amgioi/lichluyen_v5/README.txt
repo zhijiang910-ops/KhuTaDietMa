@@ -1,0 +1,1 @@
+UI-LL V5: banner/ 6 PNG 1600x400; race/ 5 PNG 32x32 unchanged; ui/ 4 revised PNG 64x64; source/ 4 PNG 128x128. Use race nearest-neighbor, UI smooth. Source not loaded at runtime. Replace previous UI icons. Runtime visual QC required.
