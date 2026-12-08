@@ -46,3 +46,6 @@ Chi tiết triển khai: `GAME_ROADMAP.md` mục 8. Thông số baseline chưa k
 
 ## UI Lịch Luyện — điều hướng Hồi (08/12, LOCKED)
 Chủ game chọn phương án 3: bỏ chữ Sa Bàn, thay bằng thanh điều hướng Hồi với mũi tên trái/phải, tên Hồi, Hồi I–IV và sao chinh phục của Hồi đang xem (tối đa15). Giữ 3 ô map ngang mỗi Hồi, 12 map/4 Hồi theo WORLD_STORY_MASTER.md; Hồi chưa mở có khóa, không cho vào map khóa. Chuyển Trúc Cơ +HP sang chi tiết thưởng sao, không xóa quyền lợi. Giữ khung mỹ thuật ngoài và chức năng hiện tại; không đại tu UI. Alpha 2 Hồi đầu/6 map, các Hồi sau khóa. Đây là quyết định bố cục, chưa triển khai runtime; tích hợp trong nhiệm vụ UI Lịch Luyện hiện có, không tạo task trùng.
+
+## Mỹ thuật — ART DIRECTION LOCK (08/12, LOCKED)
+- Chủ game duyệt Hybrid và sáu nhóm Master theo ART_PRODUCTION_MASTER.md mục 14. Gameplay và icon vật phẩm Native Pixel Art; icon chức năng UI bán hiện thực; minh họa Dark Eastern Fantasy; sidebar ivory; giữ master UI, skill, VFX. Không redraw hàng loạt. Bộ Lịch Luyện giữ 5 icon chủng tộc, làm lại 4 icon chức năng. Chi tiết và QC tại tài liệu art; không đổi runtime.
