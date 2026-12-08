@@ -94,3 +94,6 @@ Cập nhật ngắn trong `TASK_QUEUE.md` (+ `TIEN_TRIEN.md`, `DECISIONS.md` n�
 
 ## 16. Định hướng gameplay và HUD đã khóa (08/12)
 Tuân thủ quyết định 08/12 trong `DECISIONS.md` và `GAME_ROADMAP.md` mục 8 khi thiết kế combat, map, Boss, HUD. Không chuyển sang cơ chế MMORPG; ưu tiên solo khả thi, phối hợp có lợi, mobile-first và khả năng quan sát. Không thêm icon cố định chỉ vì có chức năng mới. Combat Lab phải có trước cân bằng combat.
+
+## 17. Sản xuất art
+Khi nhận nhiệm vụ art, đọc `ART_PRODUCTION_MASTER.md` và module liên quan, đối chiếu master thực tế và `MASTER_LOCK.md`. Giữ gameplay native pixel art, minh họa UI theo master bán hiện thực; không tự đổi phong cách hoặc tạo lại asset đạt. Phân biệt baseline với khóa runtime, pilot trước sản xuất hàng loạt, QC và bàn giao theo tài liệu. Không thay đổi thứ tự Roadmap.
