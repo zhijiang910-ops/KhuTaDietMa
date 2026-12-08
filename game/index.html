@@ -4252,6 +4252,8 @@ html body #lbStage .lbdin::before{
 html body #lbStage.qmqOpen .lbdin::before{
  animation:lbCrimsonEyesAwaken 1.24s cubic-bezier(.22,.82,.26,1) forwards!important
 }
+/* 08/12: mắt đỏ bị vẽ HAI lần (::before SVG + canvas #lbDemonEyesCv ở cuối file) nên chồng lên nhau; chỉ giữ canvas */
+html body #lbStage .lbdin::before,html body #lbStage.qmqOpen .lbdin::before{display:none!important;animation:none!important}
 /* Phủ bóng tối viền khung đá vòm bên trong để 2 bàn tay xương và gương mặt chìm tự nhiên vào hốc đá cổ */
 html body #lbStage .lbdin::after{
  content:""!important;
