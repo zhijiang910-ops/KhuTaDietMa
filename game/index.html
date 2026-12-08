@@ -9219,6 +9219,7 @@ function startWave(sw){
  G.wave=n;G.waveT=0;G.ambush=0;G.waveDur=n<10?WAVE_DUR[n-1]:Infinity;G.wTarget=n<10?Math.round(WAVE_DUR[n-1]*((0.9+n*0.5)*G.diff.spawn+(5+n)/9.5)*0.62):Infinity;G.spawnAcc=0;G.packT=6;G.wK=0;G.wGear=0;G.wC=0;G.wD=0;G.wT=0;G.lvWave=0;G.waveChest=null;G.wavePortals=null;G._waveLooted=false;G._portalBusy=false;
  P.hp=S.hp;P.mp=Math.max(P.mp,S.mp*0.6);P.hidden=0;P.dash=0;P.vx=0;P.vy=0;P.inv=Math.max(P.inv||0,0.85);P.x=AW/2;P.y=AH/2;G.cam.x=P.x;G.cam.y=P.y;if(sw>1)fx({k:'ring',x:P.x,y:P.y,r0:14,r1:115,c:'#6ef5c8',T:0.42});
  if(G.route&&G.path==='ven'&&sw>=3&&sw<5)G.wTarget=Math.round(G.wTarget*0.72);
+ caiInitWave(G.wTarget);
  G.eliteT=[];const ne=ELITES[n-1]+(G.route&&G.path==='trai'&&sw>=3&&sw<5?2:0);for(let i=0;i<ne;i++)G.eliteT.push(Math.round(G.wTarget*(0.25+0.6*i/Math.max(1,ne))));G.eliteMarks=G.eliteT.slice();
  spawnBrk(true);G.heal=null;if(G.danNext){const k=G.danNext;G.danNext=null;later(0.6,()=>useDan(k,true))}
  if(G.route){const rp=rprog();rp.best[G.star]=Math.max(rp.best[G.star]||0,sw);persist();
@@ -9231,6 +9232,104 @@ function startWave(sw){
 function routePool(map,sw,n){
  {const r=ROUTE_MOBS[map]?.[sw-1];if(r){const f=r.map(rmFix).filter(Boolean);if(f.length)return f}return WAVE_TYPES[Math.max(0,Math.min(WAVE_TYPES.length-1,n-1))]}
 }
+/* ===== 08/12 COMBAT AI CORE (CAI) — P05/P06/P15/P17 + P07. Hệ số = BASELINE GAME_ROADMAP mục 7, CHƯA KHÓA (chỉnh sau Combat Lab).
+   Tái dùng: director/startWave/spawnQ/updEnemy/hurtPlayer/G.haz/enemiesIn/solidPush/Combat Lab. KHÔNG scale quái theo trang bị người chơi. Tắt: CAI_CFG.on=false hoặc window.__noCAI=1 */
+const CAI_CFG={on:true,
+ quota:[[120,160,200,240],[140,180,220,260],[160,200,240,280]],/* theo map Lịch Luyện × ải 1–4 */
+ cap:[[24,32,40,48],[26,34,42,50],[28,36,44,52]],/* tối đa quái sống đồng thời (Density Budget, đơn vị = 1 quái cỡ thường) */
+ durT:[[60,75,90,90],[70,80,90,100],[75,90,100,110]],bossAdds:[12,14,16],starQ:[1,1.08,1.16,1.24,1.32],
+ meleeTok:[3,4,5],rangedCap:[6,8,10],rangedFire:[2,3,3],bulletCap:[10,14,18],
+ pack:[4,12],chk:[0.5,1],refill:0.7,rest:[2,4],
+ aggro:{melee:640,ranged:640},Rv:235,fire:{xa:0.58,tacxa:0.58,other:0.5},wind:[0.45,0.8],rec:[0.55,0.9],
+ rangedPct:[0.10,0.14,0.18,0.22],fastPct:[0.06,0.08,0.10,0.12],powAvg:[1.0,1.08,1.16,1.24],
+ cc:{win:5,imm:2}};
+const CAI_POW={chase:1,thrust:1.3,ranged:1.5,bomber:1.2,charger:2.2,slammer:6,boss:0};
+function caiOn(){return CAI_CFG.on&&!window.__noCAI}
+function caiS(){if(!G)return null;return G.cai||(G.cai={on:false,spawned:0,q:Infinity,rest:0,chk:0,tm:0,rf:0,pow:0,powB:Infinity,rw:1,mi:0,st:0,maxTm:0,maxRf:0,whiff:0,hit:0,stuck:0,ccBlock:0,peak:0})}
+function caiMi(){const i=ROUTE_MAPS.indexOf(G.rmap||curMap());return clamp(i<0?0:i,0,2)}
+function caiCost(type){const d=ET[type];if(!d)return 1;if(d.boss)return 4;if(d.elite)return 2.5;return clamp(Math.pow((d.r||14)/16,1.4),0.7,2.5)}
+function caiCat(type){const d=ET[type];if(!d)return'melee';if(d.ai==='ranged')return'ranged';if(d.ai==='charger'||d.ai==='bomber')return'fast';return'melee'}
+function caiInitWave(oldTarget){/* gọi trong startWave sau khi G.wTarget/G.wave đã đặt */
+ const C=caiS();C.spawned=0;C.rest=0;C.chk=0;C.pow=0;C.rw=1;C.on=false;
+ if(!caiOn()||!G.route||G.training||G.am||G.arena)return;
+ const mi=caiMi(),n=G.wave,st=clamp((G.sw||1),1,5)-1;C.mi=mi;C.on=true;C.st=st;
+ if(n>=10){C.q=Infinity;C.powB=Infinity;return}
+ const q=Math.round(CAI_CFG.quota[mi][st]*(CAI_CFG.starQ[(G.star||1)-1]||1));C.q=q;C.powB=q*CAI_CFG.powAvg[st];
+ C.rw=Math.min(1,Math.max(0.05,(oldTarget||q)/q));/* giữ tổng thưởng mỗi ải: mỗi quái thường thưởng nhỏ lại theo tỉ lệ quota cũ/mới */
+ G.wTarget=q;G.waveDur=CAI_CFG.durT[mi][st]}
+function caiMiX(C){return C.on?C.mi:(G.training?1:0)}
+function caiAlive(){let c=0,n=0,r=0;for(const e of G.enemies){if(e.dead||e._di||e.dummy||e.boss)continue;n++;c+=caiCost(e.type);if(ET[e.type]&&ET[e.type].ai==='ranged')r++}for(const s of G.spawnQ){if(s.amG)continue;n++;c+=caiCost(s.type);if(ET[s.type]&&ET[s.type].ai==='ranged')r++}return{n,c,r}}
+function caiPickType(field,C,adds){/* Monster Distribution + Power Budget */
+ const st=C.st,spawnedShare=C.q===Infinity?0.5:C.spawned/C.q,over=C.pow>C.powB*Math.max(0.15,spawnedShare)*1.1;
+ const al=caiAlive();let want='melee',r=Math.random();
+ if(r<CAI_CFG.rangedPct[Math.min(3,st)])want='ranged';else if(r<CAI_CFG.rangedPct[Math.min(3,st)]+CAI_CFG.fastPct[Math.min(3,st)])want='fast';
+ if(want==='ranged'&&al.r>=CAI_CFG.rangedCap[C.mi])want='melee';
+ let pool=field.filter(t=>ET[t]&&!ET[t].elite&&!ET[t].boss&&caiCat(t)===want);if(!pool.length)pool=field.filter(t=>ET[t]&&!ET[t].elite&&!ET[t].boss&&caiCat(t)==='melee');if(!pool.length)pool=field;
+ if(over){const cheap=pool.filter(t=>(CAI_POW[ET[t].ai]||1)<=1.2);if(cheap.length)pool=cheap}
+ return pick(pool)}
+function caiDirector(dt,n,sw,field){
+ const C=caiS(),mi=C.mi,boss=n>=10;
+ const cap=boss?CAI_CFG.bossAdds[mi]:CAI_CFG.cap[mi][C.st],al=caiAlive();C.peak=Math.max(C.peak,al.c);
+ C.chk-=dt;C.rest-=dt;
+ /* quái Tinh Anh theo mốc hạ gục (cơ chế sẵn có), tính vào quota */
+ if(!boss)while(G.eliteT.length&&G.wK>=G.eliteT[0]){G.eliteT.shift();const p=edgePos();G.spawnQ.push({x:p.x,y:p.y,type:'elite',t:1.1,big:1});C.spawned++;C.pow+=CAI_POW.slammer}
+ if(C.chk<=0){C.chk=rnd(CAI_CFG.chk[0],CAI_CFG.chk[1]);
+  const left=boss?Infinity:C.q-C.spawned,empty=al.n===0;
+  if(left>0&&(empty||(C.rest<=0&&al.c<cap*CAI_CFG.refill))){
+   const lo=boss?4:CAI_CFG.pack[0],hi=boss?6:CAI_CFG.pack[1];let k=Math.floor(rnd(lo,hi+1));k=Math.min(k,left,Math.max(1,Math.floor(cap-al.c)));
+   if(k>0){const p=edgePos();for(let i=0;i<k;i++){const ty=caiPickType(field,C,boss);G.spawnQ.push({x:clamp(p.x+rnd(-70,70),30,AW-30),y:clamp(p.y+rnd(-70,70),30,AH-30),type:ty,t:0.7+i*0.05,cai:1});C.pow+=CAI_POW[ET[ty]&&ET[ty].ai]||1}
+    if(!boss)C.spawned+=k;C.rest=boss?rnd(5,8):rnd(CAI_CFG.rest[0],CAI_CFG.rest[1])}}
+ }
+ if(!boss&&C.spawned>=C.q&&al.n===0&&G.wK<G.wTarget)G.wTarget=G.wK}/* đã spawn đủ và dọn hết quái bắt buộc → kết thúc ải */
+function caiSolid(x,y,r){if(!MAPS[G.cfg.map]||!MAPS[G.cfg.map].ground)return false;for(const d of decor){if(!d.col)continue;if(Math.abs(d.x-x)>200||Math.abs(d.y-y)>140)continue;if(x>d.x+d.col[0]-r&&x<d.x+d.col[2]+r&&y>d.y+d.col[1]-r*0.6&&y<d.y+d.col[3]+r*0.6)return true}return false}
+function caiSteer(e,mx,my){/* né vật cản: thử xoay ±45°/±90° khi phía trước bị chặn */
+ const L=e.r+26,m=Math.hypot(mx,my);if(m<0.05)return[mx,my];
+ if(!caiSolid(e.x+mx/m*L,e.y+my/m*L,e.r))return[mx,my];
+ const s=e._av||(e._av=Math.random()<.5?1:-1);
+ for(const a of[0.8,1.6,-0.8,-1.6]){const aa=a*s,c=Math.cos(aa),sn=Math.sin(aa),vx=mx*c-my*sn,vy=mx*sn+my*c;if(!caiSolid(e.x+vx/m*L,e.y+vy/m*L,e.r))return[vx,vy]}
+ e._av=-s;return[-my*s,mx*s]}
+function caiTick(dt){/* mỗi khung, trước vòng updEnemy: cấp Melee/Ranged Attack Token */
+ const C=caiS();if(!C||!caiOn())return;const mi=caiMiX(C);
+ const tm=CAI_CFG.meleeTok[mi],rf=CAI_CFG.rangedFire[mi];let hm=0,hr=0;const cand=[];
+ for(const e of G.enemies){if(e.dead||!e._cai)continue;
+  if(e._tk){if(e.st==='wind'||e._tkT>0){hm++;if(e.st!=='wind'){e._tkT-=dt;if(e._tkT<=0)e._tk=false}}else e._tk=false}
+  if(e._tr){if(e.st==='wind')hr++;else e._tr=false}
+  if(e._caiM&&!e._tk&&e.st==='move'&&e.stun<=0&&!(e.rec>0)&&e.cd<=0){const d=Math.hypot(P.x-e.x,P.y-e.y);if(d<e.r+P.r+100)cand.push([d,e])}}
+ if(hm<tm&&cand.length){cand.sort((a,b)=>a[0]-b[0]);for(let i=0;i<cand.length&&hm<tm;i++){cand[i][1]._tk=true;cand[i][1]._tkT=2.2;hm++}}
+ C.tm=hm;C.rf=hr;C.maxTm=Math.max(C.maxTm,hm);C.maxRf=Math.max(C.maxRf,hr);C.rfMax=rf;C.tmMax=tm}
+function caiMelee(e,dt,d,ux,uy,dx,dy,art){/* trả [mx,my]; Aggro ≠ Attack Range; windup → hit-check hình học → recovery */
+ const C=caiS(),atkR=e.r+P.r+18;let mx=0,my=0;
+ if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){/* đòn có thể HỤT nếu người chơi đã rời vùng/hướng trúng */
+   const reach=e.r+P.r+26,a=Math.atan2(P.y-e.y,P.x-e.x),ok=Math.hypot(P.x-e.x,P.y-e.y)<=reach&&Math.abs(angDiff(a,e.aAng))<1.15;
+   e.st='move';e.rec=rnd(CAI_CFG.rec[0],CAI_CFG.rec[1]);e.cd=rnd(0.9,1.6);e._tk=true;e._tkT=e.rec;/* giữ token hết hồi chiêu để tránh đòn nối đòn */
+   if(ok){hurtPlayer(e.dmg,e);C.hit++;e.contact=0.6}else{C.whiff++;if(!LOWFX)burst(e.x+Math.cos(e.aAng)*e.r,e.y-6,'#8a8a8a',3)}}
+  return[0,0]}
+ if(e.rec>0){e.rec-=dt;return[-ux*0.25,-uy*0.25]}
+ if(e._tk&&d<=atkR+8&&e.cd<=0){e.st='wind';e.stT=art?Math.max(CAI_CFG.wind[0],art.anims.attack.impact/1000):rnd(CAI_CFG.wind[0],CAI_CFG.wind[1]);e.aAng=Math.atan2(dy,dx);return[0,0]}
+ if(e._tk){mx=ux;my=uy}else{/* chờ lượt: Surround — giữ vòng quanh người chơi theo slot riêng, không chồng lên nhau */
+  const ring=e.r+P.r+54+(e._sl%3)*24;e._sa+=e.side*dt*0.22;
+  if(d>ring+40){const tx=P.x+Math.cos(e._sa)*ring-e.x,ty=P.y+Math.sin(e._sa)*ring-e.y,td=Math.hypot(tx,ty)||1;mx=tx/td;my=ty/td;if(d>ring*3){mx=ux;my=uy}}
+  else if(d<ring-18){mx=-ux*0.5;my=-uy*0.5}else{mx=-uy*0.3*e.side;my=ux*0.3*e.side}}
+ /* Separation mềm: đẩy ra khỏi quái lân cận (tái dùng lưới enemiesIn) */
+ {let sx=0,sy=0;for(const o of enemiesIn(e.x,e.y,e.r*1.7)){if(o===e||o.boss)continue;const ox=e.x-o.x,oy=e.y-o.y,od=Math.hypot(ox,oy)||0.1;const w=(e.r+o.r)*1.7-od;if(w>0){sx+=ox/od*w;sy+=oy/od*w}}
+  mx+=sx*0.06;my+=sy*0.06;const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}}
+ return caiSteer(e,mx,my)}
+function caiStuck(e,mx,my,sp,dt){/* chống kẹt: ít dịch chuyển dù đang muốn đi → đi vòng cạnh 0,8 s */
+ if(e._sk>0){e._sk-=dt;return}
+ if(!e._tk&&Math.hypot(P.x-e.x,P.y-e.y)<e.r+P.r+150){e._pt=0;e._px=e.x;e._py=e.y;return}/* đang chờ lượt trong vòng vây: đứng yên là bình thường */
+ e._pt=(e._pt||0)+dt;if(e._pt<0.7)return;const moved=Math.hypot(e.x-(e._px||e.x),e.y-(e._py||e.y)),want=Math.hypot(mx,my)*sp*e._pt;e._px=e.x;e._py=e.y;e._pt=0;
+ if(want>8&&moved<want*0.2){e._sk=0.8;e._av=-(e._av||1);e.kx+=-my*e._av*90;e.ky+=mx*e._av*90;caiS().stuck++}}
+function caiCC(k,T){/* Chống khống chế liên tục: lần 1 đủ, lần 2 trong cửa sổ 5 s còn 50%, sau đó miễn 2 s */
+ if(k!=='choang'||!caiOn()||!G)return T;const c=P._cc||(P._cc={t0:-99,n:0,imm:0});
+ if(G.t<c.imm){caiS().ccBlock++;return 0}
+ if(G.t-c.t0>CAI_CFG.cc.win){c.t0=G.t;c.n=0}c.n++;
+ if(c.n===1)return T;if(c.n===2)return T*0.5;c.imm=G.t+CAI_CFG.cc.imm;c.n=0;c.t0=G.t;caiS().ccBlock++;return 0}
+function caiRanged(e,dt,d,ux,uy,dx,dy){/* Aggro ≠ tầm bắn: chỉ khai hỏa khi trong tầm hữu dụng + thấy trong khung nhìn + có Ranged Token + chưa quá trần đạn */
+ const C=caiS(),mi=caiMiX(C),fr=CAI_CFG.Rv*(CAI_CFG.fire[e.type]||CAI_CFG.fire.other);let mx=0,my=0;
+ if(d>fr*0.95){mx=ux;my=uy}else if(d<fr*0.6){mx=-ux;my=-uy}else{mx=-uy*0.5*e.side;my=ux*0.5*e.side}
+ const vis=Math.abs(dx)<VW/ZOOM/2*0.95&&Math.abs(dy)<VH/ZOOM/2*0.95;
+ if(d<=fr&&vis&&e.cd<=0&&C.rf<CAI_CFG.rangedFire[mi]&&G.eproj.length<CAI_CFG.bulletCap[mi]){e.st='wind';e.stT=rnd(CAI_CFG.wind[0],CAI_CFG.wind[1]);e._tr=true;C.rf++}
+ return caiSteer(e,mx,my)}
 function director(dt){
  if(G.training)return;
  if(G.am){amTick(dt);return}
@@ -9243,6 +9342,7 @@ function director(dt){
  const field=routePool(map,sw,n),pack=routePool(map,sw?1:0,1);
  let rate=(0.9+n*0.5)*G.diff.spawn;if(n===10)rate*=0.45;if(G.path==='ven'&&G.sw>=3&&G.sw<5)rate*=0.8;
  if(G.heal){const h=G.heal;h.t+=dt;if(Math.hypot(P.x-h.x,P.y-h.y)<h.r&&P.hp<S.hp){P.hp=Math.min(S.hp,P.hp+S.hp*0.06*dt);if(Math.random()<dt*10)part(P.x+rnd(-14,14),P.y-rnd(0,30),0,rnd(-70,-30),rnd(.4,.7),rnd(2,4),'#9fffd0',1,0)}}
+ if(G.cai&&G.cai.on){caiDirector(dt,n,sw,field);brkDirector(dt);if(G.wK>=G.wTarget)endWave();return}/* CAI */
  const cap=Math.min(150,40+n*11);
  G.spawnAcc+=rate*dt;
  while(G.spawnAcc>=1){G.spawnAcc--;if(alive<cap){const p=edgePos();G.spawnQ.push({x:p.x,y:p.y,type:pick(field),t:0.7})}}
@@ -9265,6 +9365,7 @@ function spawnEnemy(type,x,y){
  const d=ET[type],n=G.wave,sg=G.stage||1,hpM=(d.boss?G.diff.hp*(1+0.9*(sg-1)):(1+0.32*(n-1))*G.diff.hp*(1+0.45*(sg-1))),dmM=(1+0.11*(n-1))*G.diff.dmg*(1+0.2*(sg-1));
  const e={type,ai:d.ai,x,y,r:d.r,hp:d.hp*hpM,spd:d.spd*rnd(.9,1.1),dmg:d.dmg*dmM,armor:d.armor||0,xp:d.xp,elite:!!d.elite,boss:!!d.boss,kx:0,ky:0,stun:0,slowT:0,slowF:0,brk:0,brkT:0,vuln:0,burnT:0,burnD:0,burnAcc:0,flash:0,contact:0,st:'move',stT:0,cd:rnd(1,2.5),ph:rnd(0,TAU),dead:false,side:Math.random()<.5?1:-1,aAng:0,f:1};
  if(G.route&&G.star>=3&&e.elite&&!e.boss){e.shMax=e.shield=d.hp*hpM*0.35;e.shT=0}
+ if(caiOn()&&!e.boss&&(e.ai==='chase'||e.ai==='thrust'||e.ai==='ranged')){e._cai=1;e._sl=(Math.random()*6)|0;e._sa=Math.atan2(y-P.y,x-P.x);if(e.ai!=='ranged')e._caiM=1;if(G.cai&&G.cai.on&&G.cai.rw<1&&!e.elite){e._rw=G.cai.rw;e.xp*=G.cai.rw}}
  e.mhp=e.hp;if(G.arena&&type===G.arena.bossT){e.hp*=1.5;e.mhp=e.hp;e.nm=d.name}G.enemies.push(e);
  if(e.boss){G.boss=e;{const bn=document.querySelector('#bossbar .bn');if(bn)bn.textContent=d.name}$('#bossbar').hidden=false;G.shake=16;burst(x,y,'#ff6a2a',40)}
  return e;
@@ -9485,9 +9586,9 @@ function kill(e){
  if(e.boss){if(G.route)recordBossVictory();G.boss=null;notice('Ngưu Ma Vương bại trận!');G.slow=1.6;burst(e.x,e.y-40,'#ffcf4a',60);G.shake=20;const bx=e.x,by=e.y;later(1.2,()=>{for(const o of G.enemies)if(!o.dead){burst(o.x,o.y-10,'#553322',4);o.dead=true}G.spawnQ=[];G.eproj=[];G.haz=[];dropChest(bx,by)});return}
  const L=S.luck;
  dropOrb(e.x,e.y,'xp',e.xp);
- if(Math.random()<0.22+L*0.004||e.elite)dropOrb(e.x+rnd(-8,8),e.y+rnd(-8,8),'coin',Math.round((e.elite?12:1+(Math.random()<.3))*(1+0.4*((G.stage||1)-1))));
- if(Math.random()<0.05+L*0.001||e.elite)dropOrb(e.x+rnd(-10,10),e.y,'hp',1);
- if(Math.random()<0.06+L*0.001)dropOrb(e.x+rnd(-10,10),e.y,'mp',1);
+ if(Math.random()<(0.22+L*0.004)*(e._rw||1)||e.elite)dropOrb(e.x+rnd(-8,8),e.y+rnd(-8,8),'coin',Math.round((e.elite?12:1+(Math.random()<.3))*(1+0.4*((G.stage||1)-1))));
+ if(Math.random()<(0.05+L*0.001)*(e._rw||1)||e.elite)dropOrb(e.x+rnd(-10,10),e.y,'hp',1);
+ if(Math.random()<(0.06+L*0.001)*(e._rw||1))dropOrb(e.x+rnd(-10,10),e.y,'mp',1);
  addRage(e.elite?10:1.6);
  if(S.lifeKill)heal(S.lifeKill,true);
  if(S.boom&&Math.random()<0.1*S.boom&&P.form==='human'){const x=e.x,y=e.y;later(0.05,()=>{circ(x,y,62,14*pw(),H({kb:60}),'#ff8a3a');fireBurst(x,y,50)},'h')}
@@ -9500,8 +9601,8 @@ const COIN={norm:[0.15,1],elite:3,boss:10};
 function vdrop(e,k,n){if(!G)return;G.vd=G.vd||[];const m=k==='soul'?Math.min(3,n):Math.min(3,Math.max(1,n));for(let i=0;i<m;i++){if(G.vd.length>=(LOWFX?8:20))G.vd.shift();G.vd.push({k,v:k==='soul'?n/m:0,x:e.x,y:e.y,vx:rnd(-60,60),vy:rnd(-40,40),t:0,lt:G.t,hop:0,ph:rnd(0,6.28),mag:0})}}
 const _vdI={};function imgFor(n){let i=_vdI[n];if(!i){i=_vdI[n]=new Image();i.src='assets/drops/'+n+'.png?v=3011huddrops2'}return i}
 function drawVDrops(c){/* 04/12 đồng hồ trận: bỏ nhấp nháy đỏ (không bật lớp warn nữa) */const L=G.vd;if(!L||!L.length)return;const si=curIconImg('hon'),ci=curIconImg('dong');const keep=[];for(const d of L){const dt=Math.min(0.1,Math.max(0,G.t-d.lt));d.lt=G.t;d.t+=dt;const hop=d.t<0.32?Math.sin(Math.PI*d.t/0.32)*14:0;if(d.t<0.32){d.x+=d.vx*dt;d.y+=d.vy*dt}else{const dx=P.x-d.x,dy=P.y-14-d.y,dist=Math.hypot(dx,dy);if(d.t>0.55&&(d.mag||dist<130)){d.mag=Math.min(1,(d.mag||0)+dt*3);const sp=(120+520*d.mag)*dt;d.x+=dx/Math.max(1,dist)*Math.min(sp,dist);d.y+=dy/Math.max(1,dist)*Math.min(sp,dist)}if(dist<16){if(!LOWFX)for(let i=0;i<5;i++)part(d.x,d.y-6,rnd(-60,60),rnd(-70,-10),rnd(0.25,0.4),rnd(2,3.5),d.k==='soul'?'#78E2C2':'#F5DFB0',1);{const cc=document.getElementById(d.k==='coin'?'coins':d.k==='soul'?'souls':'');if(cc){cc.classList.remove('pop');void cc.offsetWidth;cc.classList.add('pop')}}continue}}keep.push(d);const bob=Math.sin(G.t*4.5+d.ph)*3,y=d.y-hop-8+(d.t>=0.32?bob:0);c.save();c.imageSmoothingEnabled=true;if(d.k==='soul'){c.globalCompositeOperation='lighter';c.globalAlpha=0.35;const g=hdSpr('#78E2C2');c.drawImage(g,d.x-22,y-22,44,44);c.globalCompositeOperation='source-over';c.globalAlpha=1;if(imgOk(si))c.drawImage(si,d.x-13,y-13,26,26)}else{const sx=0.72+0.28*Math.abs(Math.cos(G.t*5+d.ph));if(imgOk(ci))c.drawImage(ci,d.x-11*sx,y-11,22*sx,22)}c.restore()}G.vd=keep}
-function coinDrop(e){if(!G||G.training)return;let n=e.boss?COIN.boss:e.elite?COIN.elite:(Math.random()<COIN.norm[0]?COIN.norm[1]:0);if(!n)return;if(diModOn('quyloc')){const x=n*0.15;n+=Math.floor(x)+(Math.random()<x%1?1:0)}save.ngoc=(save.ngoc||0)+n;persist();vdrop(e,'coin',n);num(e.x,e.y-(e.r||20)-12,'+'+n+' Đồng Tệ','mpn')}
-function ltDrop(e){if(!G||G.training)return;skcMap();let n=e.boss?6:e.elite?2:(Math.random()<0.08?1:0);if(n){save.linhthach=(save.linhthach||0)+n;num(e.x,e.y-(e.r||20)-46,'+'+n+' Linh Thạch','mpn')}if(e.boss){const t=save.tv||(save.tv={}),k=skcSectK();t[k]=(t[k]||0)+1;num(e.x,e.y-(e.r||20)-62,'+1 Tín Vật Môn Phái','mpn')}if(n||e.boss)persist()}
+function coinDrop(e){if(!G||G.training)return;let n=e.boss?COIN.boss:e.elite?COIN.elite:(Math.random()<COIN.norm[0]*(e._rw||1)?COIN.norm[1]:0);if(!n)return;if(diModOn('quyloc')){const x=n*0.15;n+=Math.floor(x)+(Math.random()<x%1?1:0)}save.ngoc=(save.ngoc||0)+n;persist();vdrop(e,'coin',n);num(e.x,e.y-(e.r||20)-12,'+'+n+' Đồng Tệ','mpn')}
+function ltDrop(e){if(!G||G.training)return;skcMap();let n=e.boss?6:e.elite?2:(Math.random()<0.08*(e._rw||1)?1:0);if(n){save.linhthach=(save.linhthach||0)+n;num(e.x,e.y-(e.r||20)-46,'+'+n+' Linh Thạch','mpn')}if(e.boss){const t=save.tv||(save.tv={}),k=skcSectK();t[k]=(t[k]||0)+1;num(e.x,e.y-(e.r||20)-62,'+1 Tín Vật Môn Phái','mpn')}if(n||e.boss)persist()}
 function soulDrop(e){if(!G||G.training||!(e.elite||e.boss))return;let n=e.boss?SOUL.boss:SOUL.elite;n=ttSoul(n);save.linhhon=(save.linhhon||0)+n;persist();vdrop(e,'soul',n);num(e.x,e.y-(e.r||20)-30,'+'+n+' Linh Hồn','mpn')}
 function dropOrb(x,y,k,v){if(G.orbs.length>320){const o=G.orbs.find(o=>o.k===k);if(o){o.v+=v;return}}G.orbs.push({x,y,k,v,vx:rnd(-60,60),vy:rnd(-60,60),mag:0,t:0})}
 function collect(o){
@@ -9572,6 +9673,7 @@ function update(dt){if(G&&G._qSnd&&!G.paused){G._qSnd=0;sfx('taiji_open',0.45,0.
  if(G.state==='play')director(dt);
  for(let i=G.spawnQ.length-1;i>=0;i--){const s=G.spawnQ[i];s.t-=dt;if(s.t<=0){G.spawnQ.splice(i,1);{const e_=spawnEnemy(s.type,s.x,s.y);if(s.amG&&G.am)amTagGuard(e_,s)}}}
  updPlayer(dt,false);
+ caiTick(dt);
  for(const e of G.enemies)if(!e.dead)updEnemy(e,dt);
  for(const a of G.allies)updAlly(a,dt);G.allies=G.allies.filter(a=>a.t<a.T);
  updProj(dt);updZones(dt);updHaz(dt);updMapTraps(dt);
@@ -9857,17 +9959,17 @@ function updEnemy(e,dt){
  else{
   const sup=e.supT>G.t?0.75:e.s20T>G.t?0.8:1,sp=e.spd*(e.slowT>0?1-e.slowF:1)*(e.enr?1.3:1)*((e.rootT>0||e._cg)?0:1)*sup;e.cd-=dt*sup;
   switch(e.ai){
-   case'chase':mx=ux;my=uy;break;
+   case'chase':if(e._cai&&!e._di){const m=caiMelee(e,dt,d,ux,uy,dx,dy,art);mx=m[0];my=m[1]}else{mx=ux;my=uy}break;
    case'bomber':
     if(e.st==='fuse'){e.stT-=dt;if(e.stT<=0){e.dead=true;if(art&&G.corpses.length<60)G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f,t:0,blast:true});if(Math.hypot(P.x-e.x,P.y-e.y)<82)hurtPlayer(e.dmg,null);fireBurst(e.x,e.y,70);fx({k:'ring',x:e.x,y:e.y,r0:10,r1:80,c:'#ff7a2a',T:0.3})}}
     else{const a=Math.atan2(dy,dx)+Math.sin(G.t*4+e.ph)*0.6;mx=Math.cos(a);my=Math.sin(a);if(d<62){e.st='fuse';e.stT=0.75}}break;
    case'thrust':
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=1.8;e.kx+=Math.cos(e.aAng)*220;e.ky+=Math.sin(e.aAng)*220}}
-    else if(d<125&&e.cd<=0){e.st='wind';e.stT=0.6;e.aAng=Math.atan2(dy,dx);G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:140,w:36,T:0.6,t:0,dmg:e.dmg,src:e})}
+    else if(d<125&&e.cd<=0&&(!e._cai||e._di||e._tk)){e.st='wind';e.stT=0.6;e.aAng=Math.atan2(dy,dx);G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:140,w:36,T:0.6,t:0,dmg:e.dmg,src:e})}
     else if(d>66){mx=ux;my=uy}break;
    case'ranged':
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rnd(2,2.8);const a=Math.atan2(P.y-(e.y-18),dx);G.eproj.push({x:e.x,y:e.y-18,vx:Math.cos(a)*235,vy:Math.sin(a)*235,r:8,dmg:e.dmg,life:3,pt:e.type==='xa',src:e});if(e.type==='xa')sfx('zanghua_scatter',0.18,0.3)}}
-    else{if(d>320){mx=ux;my=uy}else if(d<220){mx=-ux;my=-uy}else{mx=-uy*0.5*e.side;my=ux*0.5*e.side}if(d<430&&e.cd<=0){e.st='wind';e.stT=0.45}}break;
+    else if(e._cai&&!e._di){const m=caiRanged(e,dt,d,ux,uy,dx,dy);mx=m[0];my=m[1]}else{if(d>320){mx=ux;my=uy}else if(d<220){mx=-ux;my=-uy}else{mx=-uy*0.5*e.side;my=ux*0.5*e.side}if(d<430&&e.cd<=0){e.st='wind';e.stT=0.45}}break;
    case'charger':
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='dash';e.stT=0.55}}
     else if(e.st==='dash'){e.stT-=dt;e.x+=Math.cos(e.aAng)*560*dt;e.y+=Math.sin(e.aAng)*560*dt;if(e.stT<=0){e.st='move';e.cd=rnd(2.5,3.5)}}
@@ -9881,7 +9983,7 @@ function updEnemy(e,dt){
   }
   if(G.lure&&G.lure.until>G.t&&e.ai==='chase'&&!e.boss){const lx=G.lure.x-e.x,ly=G.lure.y-e.y,ld=Math.hypot(lx,ly);if(ld<130&&ld>8){mx=lx/ld;my=ly/ld}}/* 04/12 ảnh nhử Truy Nguyệt kéo quái cận chiến trong 130 */
   if(e.tauntT>G.t&&!e.boss&&e.ai!=='bomber'&&e.st!=='wind'&&e.st!=='dash'&&d>e.r+P.r){mx=ux;my=uy}
-  e.x+=mx*sp*dt;e.y+=my*sp*dt;
+  e.x+=mx*sp*dt;e.y+=my*sp*dt;if(e._cai&&!e._di&&e.st==='move')caiStuck(e,mx,my,sp,dt);
   if(Math.abs(mx)>0.1)e.f=mx>0?1:-1;
  }
  e.x+=e.kx*dt;e.y+=e.ky*dt;const dk=Math.max(0,1-7*dt);e.kx*=dk;e.ky*=dk;
@@ -9893,14 +9995,14 @@ function updEnemy(e,dt){
    e.artStart=G.t;e.artLead=e.stT;e.artImpact=null;if(Math.abs(dx)>1)e.f=dx<0?-1:1;
   }else if((oldState==='wind'&&e.st==='move')||((oldState==='dash'||oldState==='charge')&&e.st==='move'&&e.artStart!=null)){
    mobImpact(e);
-  }else if(e.ai==='chase'){
+  }else if(e.ai==='chase'&&!(e._cai&&!e._di)){
    if(d<e.r+P.r+38&&e.contact<=0.18&&e.stun<=0&&e.artStart==null&&(e.artImpact==null||G.t-e.artImpact>=0.35)){
     e.artStart=G.t;e.artLead=art.anims.attack.impact/1000;e.artImpact=null;if(Math.abs(dx)>1)e.f=dx<0?-1:1;
    }
    if(e.artStart!=null&&(d>e.r+P.r+55||G.t-e.artStart>0.7))e.artStart=null;
   }
  }
- if(!e.dead&&e.ai!=='bomber'&&e.contact<=0&&Math.hypot(P.x-e.x,P.y-e.y)<e.r+P.r){
+ if(!e.dead&&e.ai!=='bomber'&&!(e._cai&&!e._di&&e.ai==='chase')&&e.contact<=0&&Math.hypot(P.x-e.x,P.y-e.y)<e.r+P.r){
   const big=(e.ai==='charger'&&e.st==='dash')||(e.boss&&e.st==='charge');
   if(art&&(e.ai==='chase'||(e.st==='dash'||e.st==='charge')&&e.artStart!=null))mobImpact(e);
   hurtPlayer(e.dmg*(big?1.5:1),e);e.contact=0.9;if(big&&!(P.ward&&P.ward.kbi)&&!(psOn()&&psBanner())&&!(dhOn()&&P.pf.ty_pas4&&tyVOn())&&!tcFort()){P.kx+=ux*-400;P.ky+=uy*-400}
@@ -13846,6 +13948,7 @@ const STX={
 /* addStatus('doc',4,8) = 8 máu/giây trong 4s · ('cham',3,0.4) = chậm 40% · ('choang',1) */
 function addStatus(k,T,v){if(!P||!STX[k]||STX[k].b)return;if(k!=='doc'&&P.saUntil>G.t)return;/* 05/12 Bá Thể Cấp 3+ */if(k!=='doc'&&P.ward&&P.ward.ba>G.t)return;if(k!=='doc'&&P.dhImm>G.t)return;if(k!=='doc'&&P.pf&&P.pf.ty_pas4&&tyVOn())return;if(k!=='doc'&&P.psBuffT>G.t)return;if(bfOn('hothe'))return;P.st=P.st||{};const o=P.st[k];
  if(k==='choang'&&(P.form==='god'||P.hidden>0))return;
+ if(k==='choang'){T=caiCC(k,T);if(!(T>0))return}/* CAI: chống khống chế liên tục */
  {const pc=S&&(S.CS||getComputedCharacterStats(S));if(pc){if(k==='choang'||k==='cham')T*=1-Math.min(0.65,pc.ccResist/100);else if(k==='doc'){const r=1-Math.min(0.65,pc.cursePoisonResist/100);T*=r;v=(v||0)*r}}}
  if(o){o.t=Math.max(o.t,T);o.T=Math.max(o.T,o.t);o.v=Math.max(o.v||0,v||0)}else P.st[k]={t:T,T,v:v||0}}
 function stOn(k){return !!(P&&P.st&&P.st[k]&&P.st[k].t>0)}
