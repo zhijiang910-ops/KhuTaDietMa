@@ -6527,6 +6527,23 @@ html body #hud #avaFx{display:none!important}
 #labP small{display:block;color:#b8a080;font-size:9px;margin-top:3px}
 @media (max-height:300px){#labP{top:58px;width:200px;font-size:10px}#labP button{min-height:22px;padding:3px 5px}}
 </style>
+<style id="sanh6">
+/* 08/12 SẢNH 6 KHUNG (chủ game): chỉ 3 khung tiền tệ + 3 biển Lịch Luyện/Thỉnh Thần/Bí Cảnh. Không đụng nền, logo, hồ sơ, thanh dưới.
+   Tiền tệ: cao x1,12, rộng cố định = cao x3,7 (~+44% so bản cũ), icon/chữ theo cao (+12%); 9-slice cũ (::before border-image) giữ nguyên.
+   Vị trí do curFit(): hàng trên cạnh Cài Đặt nếu đủ chỗ (không chạm logo), không đủ thì xuống ngay dưới Cài Đặt, mép phải thẳng Cài Đặt. */
+html body #lobby #lbRes .lbcur.lbcur{--ch:clamp(27px,5.5vh,38px);--cw:calc(var(--ch)*3.7);width:var(--cw)!important;min-width:var(--cw)!important;max-width:var(--cw)!important;flex:none!important;overflow:visible}
+html body #lobby #lbRes.lbcurs{gap:clamp(4px,.6vw,6px)!important}
+html body #lobby #lbRes .lbcur.lbcur>b{font-size:calc(var(--ch)*.42)!important;margin-left:auto;line-height:1}
+html body #lobby #lbRes.lbcurs.r2{top:var(--r2top)!important;right:var(--lbTop)!important}
+/* Biển: thân +18%, chữ +15%, đệm ngang thêm để rộng ~+22%; icon nằm ở lát trái nên to theo thân. Vùng chạm = cả biển. */
+html body #lobby:not(.sgOld) #lbStage #lbBridge .lbtag.lbtag,html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag{--P:max(calc(var(--sh,700px)*.044*1.18),28px)!important}
+html body #lobby:not(.sgOld) #lbStage #lbDoor .lbtag.lbtag{--P:max(calc(var(--sh,700px)*.053*1.18),34px)!important}
+html body #lobby:not(.sgOld) #lbStage #lbBridge .lbtag.lbtag,html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag,html body #lobby:not(.sgOld) #lbStage #lbDoor .lbtag.lbtag{font-size:max(calc(var(--sh,700px)*.0176*1.15),12px)!important;padding-left:calc(var(--h)*.26)!important;padding-right:calc(var(--h)*.26)!important}
+/* biển to ra nên dời Thỉnh Thần sang trái 1,5% để không chạm nhân vật (vẫn trước đàn tế) */
+html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag{left:33%!important}
+/* màn thấp (≤300px cao): nền sân khấu nhỏ nên giữ mức tăng ~+12-15%, dịch Thỉnh Thần lên/trái để không chạm Lịch Luyện và nhân vật */
+@media (max-height:300px){html body #lobby:not(.sgOld) #lbStage #lbBridge .lbtag.lbtag,html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag{--P:max(calc(var(--sh,700px)*.044*1.1),26px)!important}html body #lobby:not(.sgOld) #lbStage #lbDoor .lbtag.lbtag{--P:max(calc(var(--sh,700px)*.053*1.1),32px)!important}html body #lobby:not(.sgOld) #lbStage #lbBridge .lbtag.lbtag,html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag,html body #lobby:not(.sgOld) #lbStage #lbDoor .lbtag.lbtag{font-size:11.5px!important;padding-left:calc(var(--h)*.2)!important;padding-right:calc(var(--h)*.2)!important}html body #lobby:not(.sgOld) #lbStage #lbAltar .lbtag.lbtag{left:31%!important;top:55.6%!important}}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -6805,7 +6822,7 @@ let VW=0,VH=0,DPR=1,ZOOM=1,vign=null;
 let save={};try{save=JSON.parse(localStorage.getItem('tdst')||'{}')}catch(e){}
 /* 28/11 cụm 3 tiền tệ sảnh: Đồng Tệ = save.ngoc (tên cũ Tiên ngọc, giữ số dư), Linh Hồn = save.linhhon, tiền nạp = save.ngoctt (chưa có nguồn) */
 const CUR_NAP='Ngọc Trấn Tà';
-function curSync(){try{const f=v=>Number(v||0).toLocaleString('vi-VN'),M={dong:['Đồng Tệ',save.ngoc],hon:['Linh Hồn',save.linhhon],nap:[CUR_NAP,save.ngoctt]};for(const el of document.querySelectorAll('#lbRes .lbcur')){const [n,v]=M[el.dataset.c];el.querySelector('b').textContent=f(v);el.title=n+': '+f(v);el.setAttribute('aria-label',n+': '+f(v))}}catch(e){}}
+function curSync(){try{const f=v=>Number(v||0).toLocaleString('vi-VN'),M={dong:['Đồng Tệ',save.ngoc],hon:['Linh Hồn',save.linhhon],nap:[CUR_NAP,save.ngoctt]};for(const el of document.querySelectorAll('#lbRes .lbcur')){const [n,v]=M[el.dataset.c];el.querySelector('b').textContent=f(v);el.querySelector('b').dataset.v=Number(v||0);el.title=n+': '+f(v);el.setAttribute('aria-label',n+': '+f(v))}try{curFit()}catch(e){}}catch(e){}}
 const persist=()=>{setTimeout(curSync,0);try{const P0=save.prof,g0=window.__trG0,cur=P0&&P0.gender;if(P0&&g0!=null)P0.gender=g0;/* đang thử giới tính khác ở Luyện Công: không lưu giới tính tạm */try{localStorage.setItem('tdst',JSON.stringify(save))}finally{if(P0&&g0!=null)P0.gender=cur}}catch(e){}};
 let LOWFX=!!save.lowfx;
 
@@ -11428,7 +11445,7 @@ function tutRender(){
  }else action.textContent=d.action;
  if(wasHidden)target.focus({preventScroll:true});
 }
-document.addEventListener('click',e=>{const cu=e.target.closest&&e.target.closest('.lbcur');if(cu&&cu.dataset.tip){try{notice(cu.dataset.tip.split(': ')[0],cu.dataset.tip.split(': ').slice(1).join(': '))}catch(x){}}});
+document.addEventListener('click',e=>{const cu=e.target.closest&&e.target.closest('.lbcur');if(cu&&cu.dataset.tip){try{const b=cu.querySelector('b'),v=b&&b.dataset.v!=null?' · Hiện có: '+Number(b.dataset.v).toLocaleString('vi-VN'):'';const nm=cu.dataset.tip.split(': ')[0],ds=cu.dataset.tip.split(': ').slice(1).join(': ');if(typeof lobbyToast==='function'&&!$('#lobby').hidden)lobbyToast(nm+v+' · '+ds);else notice(nm,ds+v)}catch(x){}}});
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#tutSkip'))return;if(!G||!G.tut)return;G.tut.step=TUT.length;tutSave();G.tut=null;try{tutRender()}catch(x){}const p=$('#tut'),sh=$('#tutShade'),fo=$('#tutFocus');if(p)p.hidden=true;if(sh)sh.hidden=true;if(fo)fo.hidden=true});
 function tutSave(){
  const {step,started}=G.tut;
@@ -12727,10 +12744,23 @@ function lobbyTick(){const P0=prof();if(!P0)return;if(!$('#lbm').hidden&&lbmK===
  $('#lbStaN').textContent=s0.v>=STA.max?'Thể lực đầy':'+1 thể lực sau '+mmss(nx)}
 /* ===== SẢNH SÂN KHẤU (26/11): ảnh nền, nhân vật, 2 vùng bấm CÙNG hệ tọa độ ảnh 1672x941, co giãn/dịch chuyển cùng nhau ===== */
 const LB_AR=1672/941;
-function profFit(){/* 29/11 chủ game: ô hồ sơ sát trái, rộng hết mức miễn không đè biển Thần Giáng Đàn (và tiêu đề) */const pr=$('#lobby .lbprof'),al=$('#lbAltar .lbtag')||$('#lbAltar'),ti=$('#lobby .lbtitle');if(!pr||!al)return;
+function profFit(){/* 29/11 chủ game: ô hồ sơ sát trái, rộng hết mức miễn không đè biển Thần Giáng Đàn (và tiêu đề) */const pr=$('#lobby .lbprof'),al=$('#lbAltar .lbtag')||$('#lbAltar'),ti=$('#lobby .lbtitle');if(!pr||!al)return;const LBo=$('#lobby');LBo&&LBo.classList.add('sgOld');
  const AR=1789/699,GAP=6,top=pr.getBoundingClientRect().top,left=Math.round(top)/* 07/12: mép trái = mép trên (--lbTop) */,TOUCH=matchMedia('(pointer:coarse)').matches||innerHeight<=520,K=TOUCH?0.81:0.89,A=al.getBoundingClientRect(),T=ti?ti.getBoundingClientRect():null;
  let w=Math.min(560,innerWidth*0.42);const L0=2;/* cỡ gốc tính như bản cũ (mép 2px) rồi mới nhân hệ số nhóm */if(T&&T.width)w=Math.min(w,T.left-GAP-L0);/* chạm biển nếu bề ngang vượt mép trái biển VÀ đáy vượt đỉnh biển */if(L0+w>A.left-GAP&&top+w/AR>A.top-GAP)w=Math.max(A.left-GAP-L0,(A.top-GAP-top)*AR);w=Math.max(160,Math.floor(Math.min(w,Math.min(560,innerWidth*0.42))*K));
- pr.style.setProperty('left',left+'px','important');pr.style.setProperty('width',w+'px','important')}
+ pr.style.setProperty('left',left+'px','important');pr.style.setProperty('width',w+'px','important');LBo&&LBo.classList.remove('sgOld');try{curFit()}catch(e){}}
+/* 08/12 curFit: cụm tiền tệ hàng trên nếu đủ chỗ trước logo, không thì xuống dưới Cài Đặt; vẫn thiếu thì co bề rộng và rút gọn số (bấm xem đủ) */
+function curNum(v){v=Number(v||0);return v.toLocaleString('vi-VN')}
+function curShort(v){v=Number(v||0);if(v>=1e9)return (Math.floor(v/1e8)/10+'').replace('.',',')+'B';if(v>=1e6)return (Math.floor(v/1e5)/10+'').replace('.',',')+'M';if(v>=1e4)return Math.floor(v/1e3)+'K';return curNum(v)}
+function curFit(){const R=$('#lbRes'),G=$('#lbGear'),T=$('#lobby .lbtitle'),P=$('#lobby .lbprof');if(!R||!G||$('#lobby').hidden)return;const cs=[...R.querySelectorAll('.lbcur')];if(!cs.length)return;
+ R.classList.remove('r2');for(const c of cs)c.style.removeProperty('--cw');
+ const g=G.getBoundingClientRect(),cw=cs[0].getBoundingClientRect().width,gap=parseFloat(getComputedStyle(R).columnGap)||5,need=cw*3+gap*2;
+ let lr=0;if(T){const t=T.getBoundingClientRect(),ink=Math.min(t.width,t.height*1100/255);lr=t.left+t.width/2+ink/2}
+ const availTop=g.left-8-(lr+6);
+ if(innerWidth>700&&availTop>=need){}else{R.classList.add('r2');R.style.setProperty('--r2top',Math.round(g.bottom+6)+'px');
+  const pr=P?P.getBoundingClientRect().right:0,avail=g.right-(pr+8);if(avail<need){const w=Math.max(60,Math.floor((avail-gap*2)/3));for(const c of cs)c.style.setProperty('--cw',w+'px')}}
+ for(const c of cs){const b=c.querySelector('b'),i=c.querySelector('i');if(!b)continue;const full=b.dataset.v!=null?Number(b.dataset.v):null;if(full==null)continue;b.textContent=curNum(full);
+  const room=c.getBoundingClientRect().right-i.getBoundingClientRect().right-4;if(b.getBoundingClientRect().width>room)b.textContent=curShort(full)}}
+
 function lbStageFit(){const L=$('#lobby'),st=$('#lbStage');if(!L||!st||L.hidden||lbCovered())return;const vw=L.clientWidth,vh=L.clientHeight;if(!vw||!vh)return;requestAnimationFrame(profFit);
  const W=Math.max(vw,vh*LB_AR),H=W/LB_AR,bar=$('#lbGrid'),barH=bar?bar.offsetHeight:0;
  /* chân nhân vật (72% cao ảnh) phải nằm trên thanh chức năng, chừa 8% chiều cao màn */
