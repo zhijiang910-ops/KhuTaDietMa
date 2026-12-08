@@ -1,0 +1,20 @@
+// UI V5.2: chụp + đo Resource Bar ở sảnh, Lịch Luyện, combat. NODE_PATH=$(npm root -g) node res52.js <ra> [WxH,..] [big]
+const path=require('path'),fs=require('fs');const ROOT=process.env.GAME||path.resolve(__dirname,'../../../game');const L=require('../rec_lib');const OUT=process.argv[2]||'.';
+const VS=(process.argv[3]||'1920x1080,1280x720,956x440,852x393,550x278').split(',');const BIG=process.argv[4]==='big';
+const meas=sel=>[...document.querySelectorAll(sel)].map(e=>{const r=e.getBoundingClientRect(),i=e.querySelector('i'),b=e.querySelector('b');const ri=i&&i.getBoundingClientRect(),rb=b&&b.getBoundingClientRect();
+ return{c:e.dataset.c||e.id,x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height),iw:ri&&Math.round(ri.width),bfs:b&&getComputedStyle(b).fontSize,txt:b&&b.textContent,over:b&&rb.right>r.right+1}});
+(async()=>{fs.mkdirSync(OUT,{recursive:true});for(const v of VS){const [W,H]=v.split('x').map(Number);const mob=H<=520;
+ const {b,pg,errs}=await L.open(ROOT,{gender:'nam',w:W,h:H,forge:6,mobile:mob,dsf:mob?3:1});
+ if(BIG)await pg.addInitScript(()=>{try{const s=JSON.parse(localStorage.tdst||'{}');s.ngoc=98765432;s.linhhon=1234567;s.ngoctt=88888;localStorage.tdst=JSON.stringify(s)}catch(e){}});
+ await pg.goto('http://game.test/');await pg.waitForTimeout(2500);await pg.evaluate(()=>document.querySelector('#gpuTip')?.remove());
+ if(BIG)await pg.evaluate(()=>{TDST.save.ngoc=98765432;TDST.save.linhhon=1234567;TDST.save.ngoctt=88888;TDST.persist&&TDST.persist();window.curSync&&curSync();window.curFit&&curFit()});await pg.waitForTimeout(300);
+ const lb=await pg.evaluate(m=>{const f=eval(m);const g=document.querySelector('#lbGear').getBoundingClientRect();return{cur:f('#lbRes .lbcur'),gear:[Math.round(g.left),Math.round(g.top),Math.round(g.width),Math.round(g.height)]}},meas.toString());
+ await pg.screenshot({path:`${OUT}/sanh_${v}.png`});
+ await pg.evaluate(()=>document.querySelector('#lbGo').click());await pg.waitForTimeout(1500);await pg.evaluate(()=>document.querySelectorAll('#gpuTip').forEach(e=>e.remove()));
+ const ll=await pg.evaluate(m=>{const f=eval(m);const bk=document.querySelector('#menu #vX')||document.querySelector('#menu .vaX');const r=bk&&bk.getBoundingClientRect();const ft=document.querySelector('#menu .llFoot');return{cur:f('#menu .llRes .lbcur'),back:r&&[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)],foot:ft&&ft.innerText.replace(/\s+/g,' ').slice(0,120)}},meas.toString());
+ await pg.screenshot({path:`${OUT}/ll_${v}.png`});
+ await pg.evaluate(()=>{document.querySelector('#menu').hidden=true;TDST.newRun()});await pg.waitForTimeout(2200);
+ await pg.evaluate(()=>{for(let i=0;i<30;i++)__step(1000/60)});
+ const cb=await pg.evaluate(m=>{const f=eval(m);return{cur:f('#curRow>*'),pause:(()=>{const r=document.querySelector('#pauseBtn').getBoundingClientRect();return[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]})(),hb:(()=>{const e=document.querySelector('#hb5');if(!e)return null;const r=e.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height)]})()}},meas.toString());
+ await pg.screenshot({path:`${OUT}/combat_${v}.png`});
+ console.log(v,JSON.stringify({lb,ll,cb}));const E=[...new Set(errs.map(String))].filter(e=>!/404|Failed/.test(e));if(E.length)console.log('LỖI',E.slice(0,3));await b.close()}})();

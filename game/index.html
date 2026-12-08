@@ -6911,7 +6911,87 @@ html body #hud #topRow #curRow{flex:none!important}html body #hud #topRow #curRo
 html body #hud #topRow #top{min-width:0!important;flex:1 1 auto!important}
 @media (max-width:700px){html body #hud #topRow #curRow #coins,html body #hud #topRow #curRow #souls{min-width:calc(var(--ch)*2.5)!important;padding:0 calc(var(--ch)*.36) 0 calc(var(--ch)*.98)!important}html body #hud #topRow #curRow #coinv,html body #hud #topRow #curRow #soulv{font-size:11px!important}}
 @media (max-width:600px){#hb5{--H:32px}#hb5 .c5{gap:4px;padding:0 calc(var(--H) + 2px)}#hb5 .n5,#hb5 .p5{font-size:10px}#hb5 .p5{min-width:2.2em}html body #hud #topRow #curRow #coins,html body #hud #topRow #curRow #souls{min-width:calc(var(--ch)*2.05)!important;padding:0 calc(var(--ch)*.3) 0 calc(var(--ch)*.9)!important}html body #hud #topRow #curRow #coins::before,html body #hud #topRow #curRow #souls::before{width:calc(var(--ch)*.95)!important;height:calc(var(--ch)*.95)!important;left:calc(var(--ch)*-.05)!important}}
-html body #hud #quests:not(.min){border-image:url(assets/ui/hud_v5/v5_quest_panel_9slice_2x.webp) 72 40 36 40 fill/32px 19px 18px 19px stretch!important}
+</style>
+<style id="resBar52">
+/* 08/12 UI V5.2 · RESOURCE BAR COMPONENT (.rb52): khung tiền tệ Sảnh V5 (hắc ngọc viền đồng cổ, 3-slice bằng border-image theo % ảnh: trái 20/136, phải 28/136 → hai đầu giữ tỉ lệ, chỉ thân giữa giãn) + icon V5 (Đồng Tệ xâu tiền Ngũ Đế, Linh Hồn Lân Hỏa U Lam, Ngọc tinh thể lục).
+   Dùng lại: thêm class rb52 (+ rb52l cho bản sảnh) vào hàng chứa các <span class="lbcur" data-c="dong|hon|nap|sta"><i></i><b>số</b></span>, đặt --ch (cao khung) ở hàng. Rộng khung = --ch × --rbw. Không scale CSS. */
+.rb52{--rbw:4.32;display:flex;align-items:center}
+html body :is(#lobby,#menu,#rbHost) :is(#lbRes,#llRes,.rb52).rb52 .lbcur.lbcur{position:relative!important;flex:none!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;height:var(--ch)!important;width:calc(var(--ch)*var(--rbw))!important;min-width:0!important;max-width:none!important;padding:0 calc(var(--ch)*.62) 0 calc(var(--ch)*1.16)!important;margin:0!important;background:none!important;overflow:visible!important}
+html body :is(#lobby,#menu,#rbHost) :is(#lbRes,#llRes,.rb52).rb52 .lbcur.lbcur::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;box-sizing:border-box;border-style:solid!important;border-color:transparent!important;border-width:0 calc(var(--ch)*.7778) 0 calc(var(--ch)*.5556)!important;border-image-source:url(assets/ui/hud_v5/v5_currency_frame_lobby_3slice_2x.webp?v=0812rb)!important;border-image-source:-webkit-image-set(url(assets/ui/hud_v5/v5_currency_frame_lobby_3slice_2x.webp?v=0812rb) 1x,url(assets/ui/hud_v5/v5_currency_frame_lobby_3slice_4x.webp?v=0812rb) 2x)!important;border-image-source:image-set(url(assets/ui/hud_v5/v5_currency_frame_lobby_3slice_2x.webp?v=0812rb) 1x,url(assets/ui/hud_v5/v5_currency_frame_lobby_3slice_4x.webp?v=0812rb) 2x)!important;border-image-slice:0 20.59% 0 14.71% fill!important;border-image-width:0 calc(var(--ch)*.7778) 0 calc(var(--ch)*.5556)!important;border-image-repeat:stretch!important;border-image-outset:0!important;background:none!important;pointer-events:none;z-index:0}
+html body :is(#lobby,#menu,#rbHost) :is(#lbRes,#llRes,.rb52).rb52 .lbcur.lbcur::after{display:none!important}
+html body :is(#lobby,#menu,#rbHost) :is(#lbRes,#llRes,.rb52).rb52 .lbcur.lbcur>i{position:absolute!important;z-index:2!important;left:calc(var(--ch)*.62)!important;top:50%!important;width:calc(var(--ch)*.9)!important;height:calc(var(--ch)*.9)!important;transform:translate(-50%,-50%)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.8))!important;margin:0!important}
+html body :is(#lobby,#menu,#rbHost) :is(#lbRes,#llRes,.rb52).rb52 .lbcur[data-c=dong]>i{background-image:url(assets/ui/hud_v5/v5_icon_dong_te_2x.webp?v=0812rb);background-image:-webkit-image-set(url(assets/ui/hud_v5/v5_icon_dong_te_2x.webp?v=0812rb) 1x,url(assets/ui/hud_v5/v5_icon_dong_te_4x.webp?v=0812rb) 2x);background-image:image-set(url(assets/ui/hud_v5/v5_icon_dong_te_2x.webp?v=0812rb) 1x,url(assets/ui/hud_v5/v5_icon_dong_te_4x.webp?v=0812rb) 2x)!important}
+html body :is(#lobby,#menu,#rbHost) :is(#lbRes,#llRes,.rb52).rb52 .lbcur[data-c=hon]>i{background-image:url(assets/ui/hud_v5/v5_icon_linh_hon_2x.webp?v=0812rb);background-image:-webkit-image-set(url(assets/ui/hud_v5/v5_icon_linh_hon_2x.webp?v=0812rb) 1x,url(assets/ui/hud_v5/v5_icon_linh_hon_4x.webp?v=0812rb) 2x);background-image:image-set(url(assets/ui/hud_v5/v5_icon_linh_hon_2x.webp?v=0812rb) 1x,url(assets/ui/hud_v5/v5_icon_linh_hon_4x.webp?v=0812rb) 2x)!important}
+html body :is(#lobby,#menu,#rbHost) :is(#lbRes,#llRes,.rb52).rb52 .lbcur[data-c=nap]>i{background-image:url(assets/ui/hud_v5/v5_icon_ngoc_2x.webp?v=0812rb);background-image:-webkit-image-set(url(assets/ui/hud_v5/v5_icon_ngoc_2x.webp?v=0812rb) 1x,url(assets/ui/hud_v5/v5_icon_ngoc_4x.webp?v=0812rb) 2x);background-image:image-set(url(assets/ui/hud_v5/v5_icon_ngoc_2x.webp?v=0812rb) 1x,url(assets/ui/hud_v5/v5_icon_ngoc_4x.webp?v=0812rb) 2x)!important}
+html body :is(#lobby,#menu,#rbHost) :is(#lbRes,#llRes,.rb52).rb52 .lbcur>b{position:relative!important;z-index:1!important;flex:none!important;margin:0 0 0 auto!important;text-align:right!important;font:700 calc(var(--ch)*.42)/1 "Noto Serif",Georgia,serif!important;letter-spacing:.01em;color:#f3e6c8!important;text-shadow:0 1px 0 #000,0 0 3px rgba(0,0,0,.85)!important;font-variant-numeric:lining-nums tabular-nums!important;white-space:nowrap!important}
+/* SẢNH: cao +20% (clamp 27–38 → 32–46), rộng +40% (3,7×27–38 → 4,32×32–46), khe 8–12 px desktop. Cài Đặt cao bằng khung tiền +6%. */
+html body #lobby{--rch:clamp(32px,6.6vh,46px);--gz:calc(var(--rch)*1.06)}
+html body #lobby #lbRes.rb52{--ch:var(--rch);gap:clamp(8px,.62vw,12px)!important}
+html body #lobby #lbRes.rb52.rb52 .lbcur.lbcur{--ch:var(--rch)!important;--cw:calc(var(--ch)*var(--rbw))!important;width:var(--cw)!important;min-width:0!important;max-width:none!important;height:var(--ch)!important;padding:0 calc(var(--ch)*.62) 0 calc(var(--ch)*1.16)!important}
+html body #lobby #lbRes.rb52.rb52 .lbcur.lbcur>b{font-size:calc(var(--ch)*.42)!important;margin-left:auto!important}
+html body #lobby #lbRes.rb52.rb52 .lbcur.lbcur>i{width:calc(var(--ch)*.9)!important;height:calc(var(--ch)*.9)!important;left:calc(var(--ch)*.62)!important;top:50%!important}
+html body #lobby #lbGear.lbgear{width:var(--gz)!important;height:var(--gz)!important}
+html body #lobby #lbRes.lbcurs.rb52,html body #lobby #lbRes.lbcurs.rb52.r2{right:calc(var(--lbTop) + var(--gz) + clamp(8px,.62vw,12px))!important}
+@media (max-height:520px){html body #lobby{--rch:clamp(32px,7.4vh,40px)}html body #lobby #lbRes.rb52{gap:6px!important}}
+/* LỊCH LUYỆN: cùng bộ khung/icon sảnh, cỡ gọn hơn sảnh, hàng ngay dưới nút Trở lại. Thể lực: icon tia sét (chưa có asset chính thức), số hiện tại/tối đa. */
+html body #menu.vaf .llRes.rb52{--ch:clamp(26px,calc(var(--u)*37),42px);--rbw:4.1;gap:clamp(6px,calc(var(--u)*10),12px)!important}
+@media (max-width:760px),(max-height:300px){html body #menu.vaf .llRes.rb52{--ch:clamp(22px,calc(var(--u)*32),36px);--rbw:3.9}}
+html body #menu.vaf .llRes.rb52 .lbcur[data-c=sta]>i{width:calc(var(--ch)*.78)!important;height:calc(var(--ch)*.78)!important}
+/* COMBAT (V5.2): Đồng Tệ — Linh Hồn — Pause, icon +15%, số +15%, đệm/rộng theo; vẫn gọn hơn bản sảnh, không có Ngọc. */
+html body #hud #topRow #curRow #coins,html body #hud #topRow #curRow #souls{padding:0 calc(var(--ch)*.42) 0 calc(var(--ch)*1.22)!important;min-width:calc(var(--ch)*2.9)!important}
+html body #hud #topRow #curRow #coins::before,html body #hud #topRow #curRow #souls::before{width:calc(var(--ch)*1.29)!important;height:calc(var(--ch)*1.29)!important;left:calc(var(--ch)*-.18)!important}
+html body #hud #topRow #curRow #coinv,html body #hud #topRow #curRow #soulv{font-size:max(12.5px,calc(var(--ch)*.53))!important}
+@media (max-width:700px){html body #hud #topRow #curRow #coins,html body #hud #topRow #curRow #souls{min-width:calc(var(--ch)*2.4)!important;padding:0 calc(var(--ch)*.34) 0 calc(var(--ch)*1.1)!important}html body #hud #topRow #curRow #coinv,html body #hud #topRow #curRow #soulv{font-size:12.5px!important}}
+@media (max-width:600px){html body #hud #topRow #curRow #coins,html body #hud #topRow #curRow #souls{min-width:calc(var(--ch)*2.1)!important;padding:0 calc(var(--ch)*.3) 0 calc(var(--ch)*1.02)!important}html body #hud #topRow #curRow #coins::before,html body #hud #topRow #curRow #souls::before{width:calc(var(--ch)*1.09)!important;height:calc(var(--ch)*1.09)!important;left:calc(var(--ch)*-.12)!important}}
+/* V5.2 · Bát Quái / Dark Wuxia: cao +12% (bề ngang tổng giữ nguyên 100%), chữ số theo --H (+12%); hai đầu vuông theo --H nên không méo. Tên Boss/Thủ Lĩnh không cắt "…": vùng tên rộng hơn, JS tự co chữ (tối thiểu 8,5px). */
+html body #hb5{--H:clamp(40px,7.85vh,65px)}
+@media (min-width:1000px) and (max-width:1199px) and (min-height:521px){html body #hud #topRow{left:max(272px,calc(env(safe-area-inset-left) + 272px))!important}}/* PC hẹp: giữ cao cũ để đầu Thái Cực không chạm khối avatar/EXP */
+@media (max-width:600px){html body #hb5{--H:36px}html body #hb5 .n5,html body #hb5 .p5{font-size:11.2px}}
+html body #hb5 .n5 u{text-overflow:clip}
+html body #hb5.dw .n5{max-width:46%}
+/* V5.3 · PHÙ VĂN: ký tự phù văn tách khỏi nền (lớp riêng cắt từ chính asset V5, cong_cu/claude/phuvan_split.py), cụm [phù văn | chữ | phù văn] căn giữa, khe 12–16px PC / 8–12px mobile,
+   phù văn nhỏ hơn chữ ~15%, độ đục 36%; chữ 100%; nền tự co theo nội dung, hai đầu mờ dần (lát L/R sạch). Không thêm glow/hoa văn. */
+html body #hud #topRow #top #wtime{--pg:clamp(12px,1.05vw,16px);padding:0 calc(var(--nh)*1.32)!important;gap:var(--pg)!important;background:-webkit-image-set(url(assets/ui/hud_v5/v5_notice_banner_brass_guide_L_clean_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_banner_brass_guide_L_clean_2x.webp?v=0812pv) 2x) left center/min(calc(var(--nh)*2.867),50%) 100% no-repeat,-webkit-image-set(url(assets/ui/hud_v5/v5_notice_banner_brass_guide_R_clean_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_banner_brass_guide_R_clean_2x.webp?v=0812pv) 2x) right center/min(calc(var(--nh)*2.867),50%) 100% no-repeat,-webkit-image-set(url(assets/ui/hud_v5/v5_notice_banner_brass_guide_M_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_banner_brass_guide_M_2x.webp?v=0812pv) 2x) center/max(0px,calc(100% - 2*min(calc(var(--nh)*2.867),50%) + 2px)) 100% no-repeat!important}
+html body #hud #topRow #top #wtime.dg{background:-webkit-image-set(url(assets/ui/hud_v5/v5_notice_banner_cinnabar_warn_L_clean_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_banner_cinnabar_warn_L_clean_2x.webp?v=0812pv) 2x) left center/min(calc(var(--nh)*2.867),50%) 100% no-repeat,-webkit-image-set(url(assets/ui/hud_v5/v5_notice_banner_cinnabar_warn_R_clean_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_banner_cinnabar_warn_R_clean_2x.webp?v=0812pv) 2x) right center/min(calc(var(--nh)*2.867),50%) 100% no-repeat,-webkit-image-set(url(assets/ui/hud_v5/v5_notice_banner_cinnabar_warn_M_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_banner_cinnabar_warn_M_2x.webp?v=0812pv) 2x) center/max(0px,calc(100% - 2*min(calc(var(--nh)*2.867),50%) + 2px)) 100% no-repeat!important}
+html body #hud #topRow #top #wtime.ok{background:-webkit-image-set(url(assets/ui/hud_v5/v5_notice_banner_jade_clear_L_clean_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_banner_jade_clear_L_clean_2x.webp?v=0812pv) 2x) left center/min(calc(var(--nh)*2.867),50%) 100% no-repeat,-webkit-image-set(url(assets/ui/hud_v5/v5_notice_banner_jade_clear_R_clean_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_banner_jade_clear_R_clean_2x.webp?v=0812pv) 2x) right center/min(calc(var(--nh)*2.867),50%) 100% no-repeat,-webkit-image-set(url(assets/ui/hud_v5/v5_notice_banner_jade_clear_M_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_banner_jade_clear_M_2x.webp?v=0812pv) 2x) center/max(0px,calc(100% - 2*min(calc(var(--nh)*2.867),50%) + 2px)) 100% no-repeat!important}
+@media (max-height:520px),(max-width:760px){html body #hud #topRow #top #wtime{--pg:clamp(8px,1.3vw,12px)}}
+html body #hud #topRow #top #wtime.pv3::before,html body #hud #topRow #top #wtime.pv3::after{content:""!important;display:block!important;position:static!important;flex:none!important;height:calc(max(10.5px,calc(var(--nh)*.5))*1.06)!important;aspect-ratio:29/46;width:auto!important;opacity:.36!important;background:-webkit-image-set(url(assets/ui/hud_v5/v5_notice_rune_brass_guide_L_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_rune_brass_guide_L_2x.webp?v=0812pv) 2x) center/contain no-repeat!important;border:0!important;margin:0!important;transform:none!important;animation:none!important;box-shadow:none!important;filter:none!important}
+html body #hud #topRow #top #wtime.pv3::after{background-image:-webkit-image-set(url(assets/ui/hud_v5/v5_notice_rune_brass_guide_R_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_rune_brass_guide_R_2x.webp?v=0812pv) 2x)!important;order:3}
+html body #hud #topRow #top #wtime.pv3{max-width:min(92vw,560px)!important}
+html body #hud #topRow #top #wtime.pv3 #wtimeT{order:2;flex:0 1 auto;min-width:0}
+html body #hud #topRow #top #wtime.pv3 .st5{order:4}
+html body #hud #topRow #top #wtime.pv3.dg::before{background-image:-webkit-image-set(url(assets/ui/hud_v5/v5_notice_rune_cinnabar_warn_L_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_rune_cinnabar_warn_L_2x.webp?v=0812pv) 2x)!important}
+html body #hud #topRow #top #wtime.pv3.dg::after{background-image:-webkit-image-set(url(assets/ui/hud_v5/v5_notice_rune_cinnabar_warn_R_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_rune_cinnabar_warn_R_2x.webp?v=0812pv) 2x)!important}
+html body #hud #topRow #top #wtime.pv3.ok::before{background-image:-webkit-image-set(url(assets/ui/hud_v5/v5_notice_rune_jade_clear_L_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_rune_jade_clear_L_2x.webp?v=0812pv) 2x)!important}
+html body #hud #topRow #top #wtime.pv3.ok::after{background-image:-webkit-image-set(url(assets/ui/hud_v5/v5_notice_rune_jade_clear_R_1x.webp?v=0812pv) 1x,url(assets/ui/hud_v5/v5_notice_rune_jade_clear_R_2x.webp?v=0812pv) 2x)!important}
+/* V5.2 · thấp máu: phủ đỏ rìa màn nhẹ hơn (đỉnh .30 → .14, nhịp hẹp hơn) */
+html body #hud #lowVig{background:radial-gradient(ellipse 125% 125% at 50% 50%,rgba(170,16,16,0) 82%,rgba(170,16,16,.14) 100%)!important}
+html body #hud:has(#vbars.low) #lowVig{animation:lowVig52 1.3s ease-in-out infinite alternate!important}
+@keyframes lowVig52{from{opacity:.55}to{opacity:.9}}
+/* V5.2/5.3 · Cáo Thị (khung Ngọc Giản cũ): chữ nội dung +15%, dòng thoáng hơn, khung không đổi bề rộng */
+html body #hud #qList .qi .qi-txt{font-size:13.2px!important;line-height:21px!important}
+html body #hud #qList .qi em.qi-cnt{font-size:12.6px!important;line-height:21px!important}
+html body #hud #qList .qi .qi-track{top:21px!important}
+html body #hud #quests #qList{gap:4px!important}
+/* V5.2 · LỊCH LUYỆN PC: chữ nội dung +12%, khoảng cách nhóm +25%, nút Khởi Hành rộng −45% / cao −30% (chữ vẫn ≥13px). Mobile giữ nguyên. */
+@media (min-width:1000px) and (min-height:560px){
+ html body #menu.vaf.vaf .llFoot.llFoot .llGoW #startBtn{width:clamp(110px,calc(var(--u)*150),176px)!important;height:clamp(26px,calc(var(--u)*32),40px)!important;font-size:clamp(13px,calc(var(--u)*18),22px)!important;padding:0 calc(var(--u)*10)!important}
+ html body #menu.vaf.vaf .llFoot.llFoot .llGoW #vaContBtn{height:clamp(26px,calc(var(--u)*32),40px)!important;font-size:clamp(12px,calc(var(--u)*16),20px)!important}
+ html body #menu.vaf.vaf .llDesc{font-size:clamp(12.5px,calc(var(--u)*17),21px)!important;line-height:1.3!important}
+ html body #menu.vaf.vaf .llMap b{font-size:clamp(13.5px,calc(var(--u)*20.6),26px);line-height:1.12}
+ html body #menu.vaf.vaf .llMap small,html body #menu.vaf.vaf .llMap em{font-size:clamp(12px,calc(var(--u)*15.7),18px)}
+ html body #menu.vaf.vaf .llNote,html body #menu.vaf.vaf .llH small,html body #menu.vaf.vaf .llBoss small,html body #menu.vaf.vaf .llDrop small,html body #menu.vaf.vaf .llMs small{font-size:clamp(12px,calc(var(--u)*15),18px)}
+ html body #menu.vaf.vaf .llRace b,html body #menu.vaf.vaf .llRace em{font-size:clamp(13px,calc(var(--u)*17.4),21px)}
+ html body #menu.vaf.vaf .llMs b{font-size:clamp(13px,calc(var(--u)*18),21px)}
+ html body #menu.vaf.vaf .llNo{font-size:clamp(12px,calc(var(--u)*15.7),18px)}
+ html body #menu.vaf.vaf .llSec{padding:calc(var(--u)*12.5) 0}
+ html body #menu.vaf.vaf .llSec:first-child{padding-top:0}
+ html body #menu.vaf.vaf .llLB{gap:calc(var(--u)*8.4)!important}
+ html body #menu.vaf.vaf .llMap{padding:calc(var(--u)*5) calc(var(--u)*12)!important;row-gap:calc(var(--u)*2)!important;min-height:calc(var(--u)*82)!important}
+}
+/* Sảnh ô hẹp (màn nhỏ, curFit co bề rộng): icon nhỏ hơn và sát mép, đệm phải gọn để số không bị icon đè */
+html body #lobby #lbRes.rb52.rb52 .lbcur.lbcur.rbT{padding:0 calc(var(--ch)*.36) 0 calc(var(--ch)*.98)!important}
+html body #lobby #lbRes.rb52.rb52 .lbcur.lbcur.rbT>i{width:calc(var(--ch)*.82)!important;height:calc(var(--ch)*.82)!important;left:calc(var(--ch)*.5)!important}
 </style>
 </head>
 <body>
@@ -7021,7 +7101,7 @@ html body #hud #quests:not(.min){border-image:url(assets/ui/hud_v5/v5_quest_pane
    <div class="lbgrid" id="lbGrid"></div>
   </div>
   <div id="lbm" class="lbm" hidden><div class="lbmp"><div class="lbmh"><b id="lbmT"></b><button id="lbmX" class="btn">Trở lại</button></div><div id="lbmB" class="lbmb"></div></div></div>
-  <span id="lbRes" class="lbcurs"><span class="lbcur" data-c="dong" role="img" tabindex="0" title="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp" aria-label="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp" data-tip="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp"><i></i><b>0</b></span><span class="lbcur" data-c="hon" role="img" tabindex="0" title="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi" aria-label="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi" data-tip="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi"><i></i><b>0</b></span><span class="lbcur" data-c="nap" role="img" tabindex="0" title="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận" aria-label="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận" data-tip="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận"><i></i><b>0</b></span></span><button id="lbGear" class="lbgear" type="button" aria-label="Cài đặt" title="Cài đặt">⚙</button>
+  <span id="lbRes" class="lbcurs rb52 rb52l"><span class="lbcur" data-c="dong" role="img" tabindex="0" title="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp" aria-label="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp" data-tip="Đồng Tệ: tiền chính: nhận khi chơi, dùng để chiêu mộ, mua và nâng cấp"><i></i><b>0</b></span><span class="lbcur" data-c="hon" role="img" tabindex="0" title="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi" aria-label="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi" data-tip="Linh Hồn: rơi từ Tinh Anh và Trùm, dùng khi đổi thẻ tu luyện lần 4 trở đi"><i></i><b>0</b></span><span class="lbcur" data-c="nap" role="img" tabindex="0" title="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận" aria-label="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận" data-tip="Ngọc Trấn Tà: tiền nạp, hiện chưa có nguồn nhận"><i></i><b>0</b></span></span><button id="lbGear" class="lbgear" type="button" aria-label="Cài đặt" title="Cài đặt">⚙</button>
   <footer class="lbfoot"><button id="lbSwap" class="lbswap" type="button" title="Đổi giới tính, tên, kiểu tóc">⇄ Đổi nhân vật</button><span class="seglb">Tầm nhìn</span><div class="seg" data-seg="view"><button data-v="gan">Gần</button><button data-v="vua">Vừa</button><button data-v="xa">Xa</button></div><span class="seglb lbrow">Độ nét</span><div class="seg" data-seg="res"><button data-v="cao">Cao</button><button data-v="vua">Vừa</button><button data-v="thap">Thấp</button></div><label class="toggle"><input type="checkbox" id="lowfx3"> Giảm hiệu ứng</label><label class="toggle"><input type="checkbox" id="perf3"> Đo hiệu năng</label><small class="credit" id="buildv"></small><small class="credit">Nhân vật NPC: HOANTDZ · Đồ họa, âm thanh: Wuxia Pixel Assets (DQYYY) · VFX: KanaWorks_AI (@KanaWorks_AI)</small></footer>
  </div>
 </section>
@@ -7051,7 +7131,7 @@ html body #hud #quests:not(.min){border-image:url(assets/ui/hud_v5/v5_quest_pane
     </div>
    </div>
   </section>
-  <div class="llRes" id="llRes"></div>
+  <div class="llRes rb52 rb52l" id="llRes"></div>
   <footer class="vaFoot llFoot" style="left:14.0%;top:80.8%;width:82.8%;height:8.2%">
    <div id="best" class="vaFootRes" hidden></div>
    <div class="llGodF" id="llGodF"></div>
@@ -9461,7 +9541,7 @@ function revert(silent){
 function purge(src){G.pproj=G.pproj.filter(p=>p.src!==src);G.zones=G.zones.filter(z=>z.src!==src);G.later=G.later.filter(l=>l.src!==src)}
 
 /* ================= UPDATE ================= */
-function update(dt){
+function update(dt){if(G&&G._qPend&&!G.paused){G._qPend=0;try{renderQuests()}catch(e){}}
  if(G.slow>0){G.slow-=dt;dt*=0.35}
  if(P.skillAim)limitSkillAim(P.skillAim);
  G.t+=dt;P.t+=dt;
@@ -10015,7 +10095,7 @@ function raceIcon(fam){const d=RACE_ICON[fam];if(!d)return null;
 function raceIconSrc(fam){const im=raceIcon(fam);if(!im)return '';return im.src||(im.toDataURL?(im._url||(im._url=im.toDataURL())):'')}
 /* --- dòng thông báo + đồng hồ --- */
 const HN={txt:'',pr:0,t:0,obj:'',elite:false};
-function hudNote(txt,pr,T){if(!txt)return;pr=pr||1;if(HN.t>0&&pr<HN.pr)return;HN.txt=txt;HN.pr=pr;HN.t=T||3.5;HN.ok=false}
+function hudNote(txt,pr,T,ok){if(!txt)return;pr=pr||1;if(HN.t>0&&pr<HN.pr)return;HN.txt=txt;HN.pr=pr;HN.t=T||3.5;HN.ok=!!ok}
 function hudTimer(label,sec,o){if(!G)return;G.hudTm={label:String(label||''),end:G.t+Math.max(0,+sec||0),T:+sec||0,dg:!!(o&&o.danger)}}
 function hudTimerClear(){if(G)G.hudTm=null}
 function hudNoteTick(wTimeLbl,dt,eliteUp){const wt=el.wtimeEl||(el.wtimeEl=$('#wtime')),tt=el.wtimeT||(el.wtimeT=$('#wtimeT'));if(!wt||!tt)return;
@@ -10025,7 +10105,7 @@ function hudNoteTick(wTimeLbl,dt,eliteUp){const wt=el.wtimeEl||(el.wtimeEl=$('#w
  if(eliteUp&&!HN.elite)hudNote('Tinh Anh xuất hiện',3);HN.elite=!!eliteUp;
  let txt='',cls='';
  const tm=G.hudTm;if(tm){const r=tm.end-G.t;if(r<=0)G.hudTm=null;else{const s=Math.ceil(r);txt=(tm.label?tm.label+' · ':'')+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');cls=tm.dg||r<=5?'tm dg':'tm';const rr=tm.T>0?clamp(r/tm.T,0,1).toFixed(3):'1';if(last.hnR!==rr){last.hnR=rr;wt.style.setProperty('--r',rr)}}}
- if(!txt&&HN.t>0){HN.t-=dt;txt=HN.txt;cls=HN.pr>=3?'dg':HN.ok?'ok':HN.pr===2?'mc':''}
+ if(!txt&&HN.t>0){HN.t-=dt;txt=HN.txt;cls=HN.ok?'ok':HN.pr>=3?'dg':HN.pr===2?'mc':''}
  const show=!!txt;if(last.hnS!==show){last.hnS=show;wt.classList.toggle('wtfade',!show)}
  if(txt&&last.hnT!==txt){last.hnT=txt;tt.textContent=txt}
  if(last.hnC!==cls){last.hnC=cls;wt.classList.remove('tm','dg','mc','ok');for(const c of cls.split(' '))if(c)wt.classList.add(c)}}
@@ -10077,7 +10157,7 @@ function hv5Init(){if(HV5.E)return HV5.E;const top=document.getElementById('top'
   h.innerHTML='<i class="r5"></i><i class="r5l"></i><i class="pl5"></i><i class="e5L"></i><i class="e5Ll"></i><i class="e5R"></i><i class="e5Rl"></i><span class="c5"><b class="n5"><img class="rc5" alt="" hidden><u></u></b><span class="t5"><span class="tr5"><i class="g5"></i><i class="f5"></i></span><i class="tl5"></i><b class="x5"></b></span><em class="p5"></em><span class="fl5"><i class="f1"></i><i class="f2"></i></span></span>';
   top.insertBefore(h,top.firstChild)}
  const q=s=>h.querySelector(s);
- {const w=document.getElementById('wtime');if(w&&!w.querySelector('.st5')){const s=document.createElement('i');s.className='st5';s.innerHTML='<i></i>';w.appendChild(s)}}
+ {const w=document.getElementById('wtime');if(w)w.classList.add('pv3');if(w&&!w.querySelector('.st5')){const s=document.createElement('i');s.className='st5';s.innerHTML='<i></i>';w.appendChild(s)}}
  {const a=document.getElementById('avaBtn');if(a&&!a.querySelector('.af5')){const i=document.createElement('i');i.className='af5';a.appendChild(i)}}
  {const g=document.getElementById('godBtn');if(g&&!g.querySelector('.g5')){for(const c of['gl','tk','rg','fu','fr']){const i=document.createElement('i');i.className='g5 '+c;i.setAttribute('aria-hidden','true');g.appendChild(i)}}}
  for(const [k,c] of [['hp','crit'],['hp','heal'],['mp','nomp']]){const vt=document.querySelector('#vbars .vr.'+k+' .vt');if(vt&&!vt.querySelector('.v5o.'+c)){const i=document.createElement('i');i.className='v5o '+c;vt.appendChild(i)}}
@@ -10097,7 +10177,7 @@ function hv5Tick(o){const E=hv5Init();if(!E)return;window.__hv5=1;const h=E.h,hu
  const rk=dw?hv5Rank(o.boss):'';
  const cls=(dw?'dw':'bq')+(lit?' clr':'');if(E.c.cls!==cls){E.c.cls=cls;h.className=cls}
  if(E.c.rk!==rk){E.c.rk=rk;if(rk)h.dataset.rk=rk;else delete h.dataset.rk}
- hv5Set(E,'n',E.n,o.label||'');hv5Set(E,'x',E.x,o.center||'');hv5Set(E,'p',E.p,o.pct||'');
+ hv5Set(E,'n',E.n,o.label||'');{const fk=(o.label||'')+'|'+(dw?1:0)+'|'+innerWidth;if(E.c.fk!==fk){E.c.fk=fk;E.n.style.fontSize='';E.n.style.letterSpacing='';let fs=parseFloat(getComputedStyle(E.n).fontSize)||12,k=0;while(E.n.scrollWidth>E.n.clientWidth+.5&&fs>8.5&&k<14){fs-=.5;k++;E.n.style.fontSize=fs+'px'}if(E.n.scrollWidth>E.n.clientWidth+.5)E.n.style.letterSpacing='-.02em'}}hv5Set(E,'x',E.x,o.center||'');hv5Set(E,'p',E.p,o.pct||'');
  {let src='';if(dw&&o.boss){const fam=typeof monFam==='function'?monFam(o.boss.type):'';src=fam?raceIconSrc(fam):''}if(E.c.rc!==src){E.c.rc=src;if(src){E.rc.src=src;E.rc.hidden=false}else E.rc.hidden=true}}
  /* tiến độ hiển thị: trong 0,35 s đầu của hoạt ảnh hoàn thành, ruột + Linh Hỏa chạy nốt tới cuối ống */
  let p=clamp(o.ratio,0,1);if(an&&e<.35){const k=e/.35;p=an.from+(1-an.from)*(1-(1-k)*(1-k))}else if(an&&e<.62)p=1;
@@ -13200,7 +13280,7 @@ function profFit(){/* 29/11 chủ game: ô hồ sơ sát trái, rộng hết m�
 function curNum(v){v=Number(v||0);return v.toLocaleString('vi-VN')}
 function curShort(v){v=Number(v||0);if(v>=1e9)return (Math.floor(v/1e8)/10+'').replace('.',',')+'B';if(v>=1e6)return (Math.floor(v/1e5)/10+'').replace('.',',')+'M';if(v>=1e4)return Math.floor(v/1e3)+'K';return curNum(v)}
 function curFit(){const R=$('#lbRes'),G=$('#lbGear'),T=$('#lobby .lbtitle'),P=$('#lobby .lbprof');if(!R||!G||$('#lobby').hidden)return;const cs=[...R.querySelectorAll('.lbcur')];if(!cs.length)return;
- R.classList.remove('r2');for(const c of cs)c.style.removeProperty('--cw');
+ R.classList.remove('r2');for(const c of cs){c.style.removeProperty('--cw');c.classList.remove('rbT')}
  const g=G.getBoundingClientRect(),cw=cs[0].getBoundingClientRect().width,gap=parseFloat(getComputedStyle(R).columnGap)||5,need=cw*3+gap*2;
  let lr=0;if(T){const t=T.getBoundingClientRect(),ink=Math.min(t.width,t.height*1100/255);lr=t.left+t.width/2+ink/2}
  const availTop=g.left-8-(lr+6);
@@ -13210,9 +13290,9 @@ function curFit(){const R=$('#lbRes'),G=$('#lbGear'),T=$('#lobby .lbtitle'),P=$(
  if(innerWidth>700&&availTop>=need){const cy=lt+gh/2;R.style.setProperty('top',Math.round(cy-rh/2)+'px','important')}
  else{R.classList.add('r2');const tb=T?T.getBoundingClientRect().bottom:lt+gh,rowC=Math.round(Math.max(lt+gh/2,tb+4+gh/2));
   G.style.setProperty('top',Math.round(rowC-gh/2)+'px','important');R.style.setProperty('--r2top',Math.round(rowC-rh/2)+'px');
-  const pr=P?P.getBoundingClientRect().right:0,avail=g.left-(pr+10);if(avail<need){const w=Math.max(60,Math.floor((avail-gap*2)/3));for(const c of cs)c.style.setProperty('--cw',w+'px')}}
+  const pr=P?P.getBoundingClientRect().right:0,avail=g.left-(pr+10);if(avail<need){const w=Math.max(60,Math.floor((avail-gap*2)/3));for(const c of cs){c.style.setProperty('--cw',w+'px','important');c.classList.toggle('rbT',w<c.getBoundingClientRect().height*3.5)}}}
  for(const c of cs){const b=c.querySelector('b'),i=c.querySelector('i');if(!b)continue;const full=b.dataset.v!=null?Number(b.dataset.v):null;if(full==null)continue;b.textContent=curNum(full);
-  const room=c.getBoundingClientRect().right-i.getBoundingClientRect().right-4;if(b.getBoundingClientRect().width>room)b.textContent=curShort(full)}}
+  const room=c.getBoundingClientRect().right-(parseFloat(getComputedStyle(c).paddingRight)||0)-i.getBoundingClientRect().right-3;if(b.getBoundingClientRect().width>room)b.textContent=curShort(full)}}
 
 function lbStageFit(){const L=$('#lobby'),st=$('#lbStage');if(!L||!st||L.hidden||lbCovered())return;const vw=L.clientWidth,vh=L.clientHeight;if(!vw||!vh)return;requestAnimationFrame(profFit);
  const W=Math.max(vw,vh*LB_AR),H=W/LB_AR,bar=$('#lbGrid'),barH=bar?bar.offsetHeight:0;
@@ -13651,7 +13731,7 @@ function amEnterFloor(f){const F=amFloor(f),A=G.am;
   for(let i=0;i<n;i++){const a=rnd(0,TAU),d=rnd(330,560);G.spawnQ.push({x:clamp(P.x+Math.cos(a)*d,80,AW-80),y:clamp(P.y+Math.sin(a)*d*0.8,120,AH-80),type:pick(F.pool),t:0.8+i*0.12})}
   for(let i=0;i<F.elites;i++){const a=rnd(0,TAU);G.spawnQ.push({x:clamp(P.x+Math.cos(a)*460,80,AW-80),y:clamp(P.y+Math.sin(a)*360,120,AH-80),type:F.eliteT[i%F.eliteT.length],t:1.4+i*0.5,big:1})}
   hudSkills();document.body.classList.add('playing');
-  notice('Bí Cảnh · tầng '+f,MAPS[F.map].name+' · hạ '+amGuardName(f)+' để mở lối lên');renderQuests()})}
+  hudNote('Tầng '+f+' · '+MAPS[F.map].name,2,3.5);/* V5.2: chuyển tầng vào dải Phù Văn; mục tiêu "hạ …" đã có ở Cáo Thị */renderQuests()})}
 function amSpawnGuards(){const A=G.am,F=amFloor(A.floor);const types=F.guards;
  types.forEach((t,i)=>{const a=rnd(0,TAU)+i*Math.PI;G.spawnQ.push({x:clamp(P.x+Math.cos(a)*360,120,AW-120),y:clamp(P.y+Math.sin(a)*280,160,AH-120),type:t,t:1.2+i*0.3,big:1,amG:1,amName:t==='elite'?'Quỷ Sai Gác Tầng':null})});
  notice(amGuardName(A.floor),'xuất hiện!');G.shake=12}
@@ -13659,7 +13739,7 @@ function amTagGuard(e,s){e.amG=1;e.nm=s.amName||ET[s.type].name;if(!ET[s.type].a
 function amGuardKill(e){const A=G.am;sfx('rulai_fall',0.7,0);G.slow=1.2;G.shake=18;burst(e.x,e.y-40,'#c88cff',50);dropOrb(e.x,e.y,'xp',e.xp);
  G.boss=G.enemies.find(o=>o.boss&&!o.dead&&o!==e)||null;
  const left=G.enemies.filter(o=>o.amG&&!o.dead&&o!==e).length+G.spawnQ.filter(s=>s.amG).length;if(left>0)return;
- A.phase='loot';notice(amGuardName(A.floor)+' bại trận!','');const x=e.x,y=e.y;
+ A.phase='loot';hudNote(amGuardName(A.floor)+' bại trận',3,3.5,true);/* V5.2: vào dải Phù Văn (ngọc) thay chữ lớn giữa màn */const x=e.x,y=e.y;
  later(1.2,()=>{if(!G.am||G.am!==A)return;for(const o of G.enemies)if(!o.dead){burst(o.x,o.y-10,'#553322',4);o.dead=true}G.spawnQ=[];G.eproj=[];G.haz=[];
   A.chest={x:clamp(x,80,AW-80),y:clamp(y,80,AH-80),t:0,born:G.t,open:false};chestSpawnFx(A.chest.x,A.chest.y);notice('Rương báu','Đi tới rương để mở');renderQuests()})}
 /* 25/11: phẩm cho phép của 2 món y phục có hình nhân vật; phẩm rơi = phẩm rương kẹp vào khoảng này, không vượt phẩm theo cấp nhân vật (chưa đủ cấp thì không rơi). */
@@ -15220,9 +15300,21 @@ function createHudV2RewardVfx(options) {
       const tb = targetEl ? localBox(targetEl) : { left: (cvEl.clientWidth || 960) * 0.72, top: 24, width: 88, height: 28, right: (cvEl.clientWidth || 960) * 0.72 + 88, bottom: 52 };
 
       // Aim directly at the currency icon on the left side of the pill
-      const tx = tb.left + Math.min(22, Math.max(12, tb.width * 0.24));
-      const ty = tb.top + tb.height * 0.5;
+      let tx = tb.left + Math.min(22, Math.max(12, tb.width * 0.24));
+      let ty = tb.top + tb.height * 0.5;
+      /* V5.3: đích = tâm icon thật của ô tiền (icon là ::before, vị trí đọc từ CSS hiện hành), không hardcode theo HUD cũ */
+      try {
+        if (targetEl) {
+          const ps = getComputedStyle(targetEl, '::before');
+          const w = parseFloat(ps.width), l = parseFloat(ps.left);
+          if (ps.content && ps.content !== 'none' && ps.display !== 'none' && w > 0 && isFinite(l)) {
+            const k = targetEl.offsetWidth > 0 ? tb.width / targetEl.offsetWidth : 1;
+            tx = tb.left + (l + w / 2) * k;
+          }
+        }
+      } catch (e) {}
 
+      try { const c = cvEl.getBoundingClientRect(); window.__qfxLast = { kind: kind, x: c.left + tx, y: c.top + ty }; } catch (e) {}
       const low = (typeof LOWFX!=='undefined'&&LOWFX);
       const defaultCount = kind === 'soul' ? (low ? 4 : 7) : (low ? 5 : 9);
       const room = MAX_FLY - projectiles.length;
@@ -15424,7 +15516,13 @@ function createHudV2RewardVfx(options) {
       if (!ensureCv() || !rowEl) return;
       ensureSheets();
       const rb = localBox(rowEl);
-      if (!rb || rb.width <= 0) return;
+      if (!rb || rb.width <= 0) {
+        /* V5.3: Cáo Thị đang thu gọn (dòng ẩn): vẫn cho xu/Linh Hồn bay từ thanh Cáo Thị về đúng ô tiền (chỉ hình, thưởng đã cộng ở completeQuest) */
+        const qEl = document.querySelector('#quests');
+        const qb = qEl ? localBox(qEl) : null;
+        if (qb && qb.width > 0) { if (coinAmt > 0) flyCoins(qEl, coinAmt); if (soulAmt > 0) flySouls(qEl, soulAmt); wake(); }
+        return;
+      }
 
       const stampEl = rowEl.querySelector('.qi-stamp');
       const sb = stampEl ? localBox(stampEl) : null;
@@ -15511,7 +15609,9 @@ function createHudV2RewardVfx(options) {
 
     /* ---------------- 60 FPS Render Loop ---------------- */
     function step(now) {
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+      /* V5.3: Pause/Tạm dừng thì đóng băng mọi hạt thưởng (đồng hồ hiệu ứng không trôi), Resume chạy tiếp đúng chỗ */
+      const _pz = (typeof G !== 'undefined' && G && G.paused);
+      const dt = _pz ? 0 : Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
       lastT = now;
       if (!ensureCv()) { rafId = 0; return; }
       const cw = cvEl.clientWidth || window.innerWidth || 960;
@@ -15794,11 +15894,11 @@ function completeQuest(q){
  G.coins+=q.r;
  sfx('taiji_open',0.45,0.04);
  renderQuests();
- setTimeout(()=>{
-  if(!G||!G.qs)return;
+ const _g=G;later(2.75,()=>{/* V5.3: theo đồng hồ trận (Pause thì dòng 敕成 đứng yên) */
+  if(!G||G!==_g||!G.qs)return;
   const i=G.qs.indexOf(q);
   if(i>=0){G.qs[i]=newQuest();renderQuests()}
- },2750);
+ });
 }
 
 function _parseEvPct(cntStr){
@@ -15982,7 +16082,9 @@ function renderQuests(){
     st.textContent='敕成';
     row.appendChild(st);
    }
-   if(it.ref&&!it.ref._vfxDone){
+   if(isNew&&it.ref)it.ref._vfxDone=true;
+  if(it.ref&&!it.ref._vfxDone&&G.paused)G._qPend=1;
+  if(it.ref&&!it.ref._vfxDone&&!G.paused){/* V5.3: xong lúc đang Pause thì để dành, Resume mới diễn (không mất hiệu ứng, không diễn 2 lần) */
     it.ref._vfxDone=true;
     /* chỉ diễn khi nhiệm vụ VỪA hoàn thành trên dòng đang có; dòng mới dựng đã xong (tải lại, chuyển ải, dựng lại) thì bỏ qua */
     if(!isNew&&!G.paused)requestAnimationFrame(()=>__questVfx.completeRow(row,{coins:it.rew,souls:0}));
