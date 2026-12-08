@@ -9312,11 +9312,13 @@ function caiMelee(e,dt,d,ux,uy,dx,dy,art){/* trả [mx,my]; Aggro ≠ Attack Ran
   else if(d<ring-18){mx=-ux*0.5;my=-uy*0.5}else{mx=-uy*0.3*e.side;my=ux*0.3*e.side}}
  /* Separation mềm: đẩy ra khỏi quái lân cận (tái dùng lưới enemiesIn) */
  {let sx=0,sy=0;for(const o of enemiesIn(e.x,e.y,e.r*1.7)){if(o===e||o.boss)continue;const ox=e.x-o.x,oy=e.y-o.y,od=Math.hypot(ox,oy)||0.1;const w=(e.r+o.r)*1.7-od;if(w>0){sx+=ox/od*w;sy+=oy/od*w}}
-  mx+=sx*0.06;my+=sy*0.06;const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}}
+  const k=d>260?0.35:1,sm=Math.hypot(sx,sy)*0.035*k,sc=sm>0.8?0.8/sm:1;/* tách nhẹ, không lấn át hướng tiến (tránh cụm spawn đứng im) */mx+=sx*0.035*k*sc;my+=sy*0.035*k*sc;const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}}
  return caiSteer(e,mx,my)}
 function caiStuck(e,mx,my,sp,dt){/* chống kẹt: ít dịch chuyển dù đang muốn đi → đi vòng cạnh 0,8 s */
  if(e._sk>0){e._sk-=dt;return}
+ if(e.rec>0||e.slowT>0){e._pt=0;e._px=e.x;e._py=e.y;return}
  if(!e._tk&&Math.hypot(P.x-e.x,P.y-e.y)<e.r+P.r+150){e._pt=0;e._px=e.x;e._py=e.y;return}/* đang chờ lượt trong vòng vây: đứng yên là bình thường */
+ if(e._px==null){e._px=e.x;e._py=e.y;e._pt=0;return}
  e._pt=(e._pt||0)+dt;if(e._pt<0.7)return;const moved=Math.hypot(e.x-(e._px||e.x),e.y-(e._py||e.y)),want=Math.hypot(mx,my)*sp*e._pt;e._px=e.x;e._py=e.y;e._pt=0;
  if(want>8&&moved<want*0.2){e._sk=0.8;e._av=-(e._av||1);e.kx+=-my*e._av*90;e.ky+=mx*e._av*90;caiS().stuck++}}
 function caiCC(k,T){/* Chống khống chế liên tục: lần 1 đủ, lần 2 trong cửa sổ 5 s còn 50%, sau đó miễn 2 s */
