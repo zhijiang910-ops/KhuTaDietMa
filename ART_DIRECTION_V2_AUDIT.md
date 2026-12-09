@@ -1,6 +1,8 @@
 # ART DIRECTION V2 · BÁO CÁO KIỂM KÊ (09/12)
 > **TRẠNG THÁI (cập nhật 09/12, chủ game chốt): V2 = hướng chính thức, đang THỬ NGHIỆM qua `?art=v2` (V1 vẫn mặc định). Quy chuẩn đầy đủ: `AI_RULES.md` mục 9.** Phần kiểm kê bên dưới là bản ghi lúc bắt đầu, chưa thay đổi mỹ thuật tại thời điểm đó.
 
+> **Cập nhật hiệu năng 09/12 (điều tra DOM + stress 30 phút):** số "DOM 5711" là bộ đếm CDP gồm node đã tách chờ GC (dao động 3000–5100 ở cả V1 và V2), không phải rò rỉ; DOM thật V1 ≈1280, V2 ≈1313. Stress 30 phút song song V1/V2 (21 chu kỳ Lịch Luyện + Pause/Resume + Bỏ trận + Combat Lab Boss): FPS tương đương trong nhiễu, heap/DOM/listener/timer/animation phẳng sau khởi động, 0 lỗi JS. Bảng hiệu năng DEV `?perf=1` có 1% low, P95/P99, DOM, heap để chủ game tự đo trên iPhone. Chưa kiểm GPU/iPhone thật nên chưa chuyển V2 mặc định. Chi tiết: `TASK_QUEUE.md`, `nguon/tham_chieu/art_v2_stress/`.
+
 
 Phạm vi: chỉ đo và đề xuất. Không đổi mỹ thuật, gameplay, công thức, UI, Cáo Thị, Dị Sự. Asset V1 nguyên vẹn.
 Công cụ mới (chỉ đo, không đụng game): `cong_cu/claude/test30/art_audit.js`. Số liệu thô: `docs/art_audit_956x440_09-12.json`.
