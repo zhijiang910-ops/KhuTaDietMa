@@ -15,8 +15,11 @@ if(matchMedia('(any-pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.te
  document.documentElement.classList.add('touch-device');
 }
 </script>
-<script>/* ART V2 (thử nghiệm): chỉ bật khi link có ?art=v2; V1 không đổi */(function(){try{if(/[?&]art=v2(&|$)/.test(location.search)){window.ART2={};document.documentElement.dataset.art="v2";var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/art_v2.css?v=0912";document.head.appendChild(l);var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0912";s.async=false;document.head.appendChild(s)}}catch(e){}})();</script>
-<script>/* COMBAT HUD V2 (thử nghiệm): chỉ bật khi link có ?hud=v2 */(function(){try{if(/[?&]hud=v2(&|$)/.test(location.search)){document.documentElement.dataset.hud="v2";window.ART2={};document.documentElement.dataset.art="v2";var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/combat_hud/hud_v2.css?v=0912d";document.head.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="assets_v2/art_v2.css?v=0912";document.head.appendChild(l2);var s2=document.createElement("script");s2.src="assets_v2/art_v2.js?v=0912";s2.async=false;document.head.appendChild(s2)}}catch(e){}})();</script>
+
+
+<script>/* ART DIRECTION V2 (thử nghiệm, V1 vẫn mặc định): MỘT tham số ?art=v2 bật tất cả hạng mục V2 (nhân vật Huyền Mặc 120 px, thanh tiến độ, thanh Boss, HP/MP, joystick, nút). ?artoff=bar,hp,joy,btn,hm chỉ để chẩn đoán hiệu năng. */(function(){try{var q=location.search;if(!/[?&](art|hud)=v2(&|$)/.test(q))return;var off=((/[?&]artoff=([a-z,]+)/.exec(q)||[])[1]||'').split(','),D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+"?v=0912e";document.head.appendChild(l)}
+if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0912e";s.async=false;document.head.appendChild(s)}
+if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)css("combat_hud/hud_v2_joy.css");if(off.indexOf("btn")<0)css("combat_hud/hud_v2_btn.css")}catch(e){}})();</script>
 <link rel="preload" as="image" href="assets/ui/creation/nen-a.webp">
 <link rel="preload" as="image" href="assets/ui/loading/cong.webp"><link rel="preload" as="image" href="assets/ui/loading/tieude.webp"><link rel="preload" as="image" href="assets/ui/loading/ranh_da.webp">
 <script>
@@ -8012,7 +8015,7 @@ function openWardrobe(){let d=document.getElementById('wdrb');if(d)d.remove();d=
  d.addEventListener('click',e=>{if(e.target===d||e.target.id==='wdX'){d.remove();return}if(e.target.id==='wdCr'){d.remove();clearInterval(window.__nvT);$('#lbm').hidden=true;$('#lbm').classList.remove('fr3');openCreate();return}const b=e.target.closest('[data-sk]');if(!b)return;const k=b.dataset.sk;if(k!=='auto'&&!pupUnlocked(k)){pupToast('Chưa mở khóa bộ này');return}save.skin=k;persist();openWardrobe()});
  d.querySelector('#wdGL').onchange=e=>{save.gearLook=e.target.checked;persist();openWardrobe()}}
 /* ===== 09/12 TEST HUYỀN MẶC V2 MASTER (CHỈ THỬ, mở link ?hm=A|B|C; không có tham số = game như cũ). Sprite idle 256×256 (cao 200, chân y=237) giữ nguyên PNG gốc, vẽ bằng renderer theo neo chân P.x,P.y; không đổi hitbox/tốc độ/camera/HUD. A/B/C = chiều cao hiển thị trong world 104/120/140 px. ===== */
-const HM=(()=>{const m=/[?&]hm=([abc])(&|$)/i.exec(location.search),o={on:!!m,H:m?({a:104,b:120,c:140})[m[1].toLowerCase()]:0,k:m?m[1].toUpperCase():'',img:null,ok:false,bk:{}};
+const HM=(()=>{let m=/[?&]hm=([abc])(&|$)/i.exec(location.search);if(!m&&window.ART2&&window.ART2.off.indexOf('hm')<0)m=[0,'B'];const o={on:!!m,H:m?({a:104,b:120,c:140})[m[1].toLowerCase()]:0,k:m?m[1].toUpperCase():'',img:null,ok:false,bk:{}};
  if(o.on){const i=new Image();i.onload=()=>{o.ok=true};i.src='assets_v2/huyen_mac/huyen_mac_v2_master_idle.png';o.img=i}return o})();
 function hmBake(tw){let b=HM.bk[tw];if(b)return b;let src=HM.img,w=256;/* thu nhỏ từng bậc ≤2× để không răng cưa */while(w/2>=tw){const t=document.createElement('canvas');t.width=t.height=w=w/2;const g=t.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(src,0,0,w,w);src=t}
  const t=document.createElement('canvas');t.width=t.height=tw;const g=t.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(src,0,0,tw,tw);return HM.bk[tw]=t}

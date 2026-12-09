@@ -1,4 +1,6 @@
-# ART DIRECTION V2 · BÁO CÁO KIỂM KÊ (09/12) — CHƯA THAY ĐỔI GÌ TRONG GAME
+# ART DIRECTION V2 · BÁO CÁO KIỂM KÊ (09/12)
+> **TRẠNG THÁI (cập nhật 09/12, chủ game chốt): V2 = hướng chính thức, đang THỬ NGHIỆM qua `?art=v2` (V1 vẫn mặc định). Quy chuẩn đầy đủ: `AI_RULES.md` mục 9.** Phần kiểm kê bên dưới là bản ghi lúc bắt đầu, chưa thay đổi mỹ thuật tại thời điểm đó.
+
 
 Phạm vi: chỉ đo và đề xuất. Không đổi mỹ thuật, gameplay, công thức, UI, Cáo Thị, Dị Sự. Asset V1 nguyên vẹn.
 Công cụ mới (chỉ đo, không đụng game): `cong_cu/claude/test30/art_audit.js`. Số liệu thô: `docs/art_audit_956x440_09-12.json`.

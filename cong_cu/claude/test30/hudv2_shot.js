@@ -3,7 +3,7 @@ const path=require('path'),fs=require('fs');const ROOT=process.env.GAME||path.re
 const step=(pg,n)=>pg.evaluate(n=>{for(let i=0;i<n;i++)__step(1000/60)},n);
 (async()=>{fs.mkdirSync(OUT,{recursive:true});
  const {b,pg,errs}=await L.open(ROOT,{w:W,h:H,dsf:3,mobile:true});await pg.evaluate(()=>clearInterval(__auto));
- const q=['dev=1'];if(HUD==='v2')q.push('hud=v2');if(HM!=='none')q.push('hm='+HM);
+ const q=['dev=1'];if(HUD==='v2')q.push('art=v2');if(HM!=='none'&&HUD!=='v2')q.push('hm='+HM);
  await pg.goto('http://game.test/?'+q.join('&'));await pg.waitForTimeout(3500);await pg.evaluate(()=>{clearInterval(window.__auto);document.querySelector('#gpuTip')?.remove()});
  await pg.evaluate(()=>TDST.EV("document.querySelector('#lbGo').click()"));await pg.waitForTimeout(600);await pg.evaluate(()=>document.querySelector('#startBtn').click());
  for(let i=0;i<200;i++){await step(pg,6);await pg.waitForTimeout(40);if(await pg.evaluate(()=>TDST.G&&TDST.G.t>2&&TDST.G.state==='play'))break}
