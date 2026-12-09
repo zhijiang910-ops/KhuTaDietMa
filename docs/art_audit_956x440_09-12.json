@@ -1,0 +1,527 @@
+{
+ "maoson": {
+  "out": {
+   "(nền: đứng yên)": {
+    "frames": 120,
+    "occH_p95": 17.4,
+    "occH_max": 18.6,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 8.7,
+    "clutter_max": 9,
+    "draws_max": 23
+   },
+   "Q": {
+    "frames": 260,
+    "occH_p95": 27.9,
+    "occH_max": 35,
+    "occE_p95": null,
+    "occHz_p95": 1.7,
+    "clutter_p95": 9.7,
+    "clutter_max": 10.2,
+    "draws_max": 33
+   },
+   "F": {
+    "frames": 300,
+    "occH_p95": 66.5,
+    "occH_max": 86,
+    "occE_p95": null,
+    "occHz_p95": 50,
+    "clutter_p95": 11,
+    "clutter_max": 12.5,
+    "draws_max": 28
+   },
+   "C": {
+    "frames": 300,
+    "occH_p95": 30.3,
+    "occH_max": 34.3,
+    "occE_p95": null,
+    "occHz_p95": 1.5,
+    "clutter_p95": 9.8,
+    "clutter_max": 10.4,
+    "draws_max": 47
+   },
+   "X": {
+    "frames": 330,
+    "occH_p95": 39.9,
+    "occH_max": 66.2,
+    "occE_p95": null,
+    "occHz_p95": 2,
+    "clutter_p95": 12.7,
+    "clutter_max": 16.1,
+    "draws_max": 41
+   },
+   "V": {
+    "frames": 300,
+    "occH_p95": 18.5,
+    "occH_max": 32.5,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 9.2,
+    "clutter_max": 10.3,
+    "draws_max": 29
+   },
+   "TẤT CẢ (Q F C X V trong 0,8 s)": {
+    "frames": 360,
+    "occH_p95": 87.6,
+    "occH_max": 93.9,
+    "occE_p95": null,
+    "occHz_p95": 76.9,
+    "clutter_p95": 21.2,
+    "clutter_max": 23.8,
+    "draws_max": 61
+   }
+  },
+  "errs": 79
+ },
+ "thiencuong": {
+  "out": {
+   "(nền: đứng yên)": {
+    "frames": 120,
+    "occH_p95": 62.8,
+    "occH_max": 69.5,
+    "occE_p95": null,
+    "occHz_p95": 24,
+    "clutter_p95": 7,
+    "clutter_max": 7.2,
+    "draws_max": 25
+   },
+   "Q": {
+    "frames": 260,
+    "occH_p95": 60,
+    "occH_max": 64.7,
+    "occE_p95": null,
+    "occHz_p95": 46,
+    "clutter_p95": 8,
+    "clutter_max": 15,
+    "draws_max": 33
+   },
+   "F": {
+    "frames": 300,
+    "occH_p95": 71.8,
+    "occH_max": 89.8,
+    "occE_p95": null,
+    "occHz_p95": 32.6,
+    "clutter_p95": 9.6,
+    "clutter_max": 11.8,
+    "draws_max": 32
+   },
+   "C": {
+    "frames": 300,
+    "occH_p95": 60.1,
+    "occH_max": 65.4,
+    "occE_p95": null,
+    "occHz_p95": 13.9,
+    "clutter_p95": 7.4,
+    "clutter_max": 7.8,
+    "draws_max": 27
+   },
+   "X": {
+    "frames": 330,
+    "occH_p95": 94.1,
+    "occH_max": 100,
+    "occE_p95": null,
+    "occHz_p95": 40,
+    "clutter_p95": 11.6,
+    "clutter_max": 14.9,
+    "draws_max": 27
+   },
+   "V": {
+    "frames": 300,
+    "occH_p95": 68.4,
+    "occH_max": 75.8,
+    "occE_p95": null,
+    "occHz_p95": 29.6,
+    "clutter_p95": 8,
+    "clutter_max": 8.5,
+    "draws_max": 28
+   },
+   "TẤT CẢ (Q F C X V trong 0,8 s)": {
+    "frames": 360,
+    "occH_p95": 95.7,
+    "occH_max": 100,
+    "occE_p95": null,
+    "occHz_p95": 40,
+    "clutter_p95": 14.3,
+    "clutter_max": 22.6,
+    "draws_max": 36
+   }
+  },
+  "errs": 78
+ },
+ "tramyeu": {
+  "out": {
+   "(nền: đứng yên)": {
+    "frames": 120,
+    "occH_p95": 31.1,
+    "occH_max": 33.2,
+    "occE_p95": null,
+    "occHz_p95": 12,
+    "clutter_p95": 7.8,
+    "clutter_max": 7.9,
+    "draws_max": 22
+   },
+   "Q": {
+    "frames": 260,
+    "occH_p95": 57.2,
+    "occH_max": 67.4,
+    "occE_p95": null,
+    "occHz_p95": 16,
+    "clutter_p95": 9.9,
+    "clutter_max": 13.6,
+    "draws_max": 24
+   },
+   "F": {
+    "frames": 300,
+    "occH_p95": 72.6,
+    "occH_max": 85,
+    "occE_p95": null,
+    "occHz_p95": 85,
+    "clutter_p95": 13.3,
+    "clutter_max": 14.6,
+    "draws_max": 25
+   },
+   "C": {
+    "frames": 300,
+    "occH_p95": 56,
+    "occH_max": 82.8,
+    "occE_p95": null,
+    "occHz_p95": 34,
+    "clutter_p95": 12.6,
+    "clutter_max": 14.6,
+    "draws_max": 39
+   },
+   "X": {
+    "frames": 330,
+    "occH_p95": 73.1,
+    "occH_max": 78.7,
+    "occE_p95": null,
+    "occHz_p95": 22,
+    "clutter_p95": 17.8,
+    "clutter_max": 25.6,
+    "draws_max": 34
+   },
+   "V": {
+    "frames": 300,
+    "occH_p95": 35.6,
+    "occH_max": 41.3,
+    "occE_p95": null,
+    "occHz_p95": 8,
+    "clutter_p95": 8.1,
+    "clutter_max": 8.8,
+    "draws_max": 23
+   },
+   "TẤT CẢ (Q F C X V trong 0,8 s)": {
+    "frames": 360,
+    "occH_p95": 100,
+    "occH_max": 100,
+    "occE_p95": null,
+    "occHz_p95": 90.8,
+    "clutter_p95": 21.3,
+    "clutter_max": 25.4,
+    "draws_max": 49
+   }
+  },
+  "errs": 78
+ },
+ "phucma": {
+  "out": {
+   "(nền: đứng yên)": {
+    "frames": 120,
+    "occH_p95": 30.9,
+    "occH_max": 34.4,
+    "occE_p95": null,
+    "occHz_p95": 19,
+    "clutter_p95": 6.4,
+    "clutter_max": 6.8,
+    "draws_max": 22
+   },
+   "Q": {
+    "frames": 260,
+    "occH_p95": 44.2,
+    "occH_max": 50.4,
+    "occE_p95": null,
+    "occHz_p95": 1.7,
+    "clutter_p95": 8.1,
+    "clutter_max": 10.6,
+    "draws_max": 30
+   },
+   "F": {
+    "frames": 300,
+    "occH_p95": 28.9,
+    "occH_max": 40.2,
+    "occE_p95": null,
+    "occHz_p95": 22.5,
+    "clutter_p95": 7.5,
+    "clutter_max": 9.6,
+    "draws_max": 27
+   },
+   "C": {
+    "frames": 300,
+    "occH_p95": 25.7,
+    "occH_max": 32.7,
+    "occE_p95": null,
+    "occHz_p95": 6.6,
+    "clutter_p95": 8.5,
+    "clutter_max": 8.9,
+    "draws_max": 31
+   },
+   "X": {
+    "frames": 330,
+    "occH_p95": 45.5,
+    "occH_max": 68.2,
+    "occE_p95": null,
+    "occHz_p95": 100,
+    "clutter_p95": 13.2,
+    "clutter_max": 14.5,
+    "draws_max": 32
+   },
+   "V": {
+    "frames": 300,
+    "occH_p95": 32.6,
+    "occH_max": 36.2,
+    "occE_p95": null,
+    "occHz_p95": 7.5,
+    "clutter_p95": 8.7,
+    "clutter_max": 9.7,
+    "draws_max": 29
+   },
+   "TẤT CẢ (Q F C X V trong 0,8 s)": {
+    "frames": 360,
+    "occH_p95": 20,
+    "occH_max": 55.9,
+    "occE_p95": null,
+    "occHz_p95": 15,
+    "clutter_p95": 13,
+    "clutter_max": 14.6,
+    "draws_max": 23
+   }
+  },
+  "errs": 78
+ },
+ "huyenlinh": {
+  "out": {
+   "(nền: đứng yên)": {
+    "frames": 120,
+    "occH_p95": 56,
+    "occH_max": 56,
+    "occE_p95": null,
+    "occHz_p95": 81,
+    "clutter_p95": 8,
+    "clutter_max": 8.4,
+    "draws_max": 20
+   },
+   "Q": {
+    "frames": 260,
+    "occH_p95": 38,
+    "occH_max": 50.6,
+    "occE_p95": null,
+    "occHz_p95": 24,
+    "clutter_p95": 7.5,
+    "clutter_max": 8.4,
+    "draws_max": 20
+   },
+   "F": {
+    "frames": 300,
+    "occH_p95": 32,
+    "occH_max": 32,
+    "occE_p95": null,
+    "occHz_p95": 42,
+    "clutter_p95": 7.2,
+    "clutter_max": 8.4,
+    "draws_max": 20
+   },
+   "C": {
+    "frames": 300,
+    "occH_p95": 32,
+    "occH_max": 52,
+    "occE_p95": null,
+    "occHz_p95": 58,
+    "clutter_p95": 7.5,
+    "clutter_max": 9.4,
+    "draws_max": 23
+   },
+   "X": {
+    "frames": 330,
+    "occH_p95": 43.7,
+    "occH_max": 51.8,
+    "occE_p95": null,
+    "occHz_p95": 50,
+    "clutter_p95": 9.6,
+    "clutter_max": 11.6,
+    "draws_max": 22
+   },
+   "V": {
+    "frames": 300,
+    "occH_p95": 36.9,
+    "occH_max": 55.2,
+    "occE_p95": null,
+    "occHz_p95": 24,
+    "clutter_p95": 7.3,
+    "clutter_max": 8.9,
+    "draws_max": 20
+   },
+   "TẤT CẢ (Q F C X V trong 0,8 s)": {
+    "frames": 360,
+    "occH_p95": 32,
+    "occH_max": 46,
+    "occE_p95": null,
+    "occHz_p95": 49.4,
+    "clutter_p95": 9.4,
+    "clutter_max": 10.7,
+    "draws_max": 22
+   }
+  },
+  "errs": 78
+ },
+ "truyhon": {
+  "out": {
+   "(nền: đứng yên)": {
+    "frames": 120,
+    "occH_p95": 7,
+    "occH_max": 11.6,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 5.8,
+    "clutter_max": 5.8,
+    "draws_max": 20
+   },
+   "Q": {
+    "frames": 260,
+    "occH_p95": 13.1,
+    "occH_max": 21.8,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 6.6,
+    "clutter_max": 7,
+    "draws_max": 27
+   },
+   "F": {
+    "frames": 300,
+    "occH_p95": 27.9,
+    "occH_max": 34.6,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 7.3,
+    "clutter_max": 8.7,
+    "draws_max": 30
+   },
+   "C": {
+    "frames": 300,
+    "occH_p95": 26.9,
+    "occH_max": 38.7,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 9.2,
+    "clutter_max": 10.3,
+    "draws_max": 27
+   },
+   "X": {
+    "frames": 330,
+    "occH_p95": 48.5,
+    "occH_max": 50.5,
+    "occE_p95": null,
+    "occHz_p95": 87.1,
+    "clutter_p95": 10.3,
+    "clutter_max": 11,
+    "draws_max": 30
+   },
+   "V": {
+    "frames": 300,
+    "occH_p95": 23.7,
+    "occH_max": 30.6,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 7.2,
+    "clutter_max": 8.2,
+    "draws_max": 24
+   },
+   "TẤT CẢ (Q F C X V trong 0,8 s)": {
+    "frames": 360,
+    "occH_p95": 46.5,
+    "occH_max": 64,
+    "occE_p95": null,
+    "occHz_p95": 56,
+    "clutter_p95": 10.4,
+    "clutter_max": 10.7,
+    "draws_max": 31
+   }
+  },
+  "errs": 78
+ },
+ "cauhon": {
+  "out": {
+   "(nền: đứng yên)": {
+    "frames": 120,
+    "occH_p95": 6,
+    "occH_max": 10.3,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 6.4,
+    "clutter_max": 6.5,
+    "draws_max": 19
+   },
+   "Q": {
+    "frames": 260,
+    "occH_p95": 18.2,
+    "occH_max": 28.2,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 11.4,
+    "clutter_max": 11.4,
+    "draws_max": 22
+   },
+   "F": {
+    "frames": 300,
+    "occH_p95": 24,
+    "occH_max": 34.8,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 11.4,
+    "clutter_max": 12.9,
+    "draws_max": 22
+   },
+   "C": {
+    "frames": 300,
+    "occH_p95": 31.3,
+    "occH_max": 38.3,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 11.4,
+    "clutter_max": 12.1,
+    "draws_max": 22
+   },
+   "X": {
+    "frames": 330,
+    "occH_p95": 18.2,
+    "occH_max": 34.8,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 11.4,
+    "clutter_max": 11.4,
+    "draws_max": 21
+   },
+   "V": {
+    "frames": 300,
+    "occH_p95": 21.2,
+    "occH_max": 34.8,
+    "occE_p95": null,
+    "occHz_p95": 0,
+    "clutter_p95": 11.4,
+    "clutter_max": 11.4,
+    "draws_max": 21
+   },
+   "TẤT CẢ (Q F C X V trong 0,8 s)": {
+    "frames": 360,
+    "occH_p95": 55.4,
+    "occH_max": 71,
+    "occE_p95": null,
+    "occHz_p95": 19,
+    "clutter_p95": 10.8,
+    "clutter_max": 12.5,
+    "draws_max": 21
+   }
+  },
+  "errs": 78
+ }
+}
