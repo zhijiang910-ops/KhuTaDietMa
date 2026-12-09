@@ -4,7 +4,7 @@ const path=require('path'),fs=require('fs');const ROOT=process.env.GAME||path.re
 const SEC=+(process.argv[3]||10),ROUNDS=+(process.argv[4]||2);const W=852,H=393;
 const CFG={V1:'',V2:'art=v2','V2-bar':'art=v2&artoff=bar','V2-hp':'art=v2&artoff=hp','V2-joy':'art=v2&artoff=joy','V2-btn':'art=v2&artoff=btn','V2-hm':'art=v2&artoff=hm'};
 (async()=>{const out={};
- for(let r=0;r<ROUNDS;r++)for(const k of Object.keys(CFG)){
+ const ONLY=(process.env.CFGS||'').split(',').filter(Boolean);for(let r=0;r<ROUNDS;r++)for(const k of Object.keys(CFG).filter(x=>!ONLY.length||ONLY.includes(x))){
   const {b,pg}=await L.open(ROOT,{w:W,h:H,dsf:2,mobile:true,real:true});const cdp=await pg.context().newCDPSession(pg);await cdp.send('Performance.enable');
   await pg.goto('http://game.test/?dev=1'+(CFG[k]?'&'+CFG[k]:''));await pg.waitForTimeout(3500);await pg.evaluate(()=>document.querySelector('#gpuTip')?.remove());
   await pg.evaluate(()=>TDST.EV('startTraining()'));await pg.waitForTimeout(2500);

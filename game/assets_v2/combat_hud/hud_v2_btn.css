@@ -10,5 +10,5 @@ html[data-hud="v2"] #hud #skills .sk.ult5{animation:none!important}
 html[data-hud="v2"] #hud #skills .sk.ult5:not(.emp)::before{background-image:url(btn_ultimate_ready.webp?v=0912)!important}
 html[data-hud="v2"] #hud #skills .sk.ult5.cooling:not(.emp)::before{background-image:url(btn_ultimate_cooldown.webp?v=0912)!important}
 /* Lướt: icon là nền của nút → khung đặt TRÊN với lỗ khoét tròn (mask tĩnh) */
-html[data-hud="v2"] #hud #dashBtn::after{inset:-14%!important;background:url(btn_secondary_frame.webp?v=0912) center/100% 100% no-repeat!important;-webkit-mask:radial-gradient(circle at 50% 50%,transparent 0 48%,#000 50%);mask:radial-gradient(circle at 50% 50%,transparent 0 48%,#000 50%)}
+html[data-hud="v2"] #hud #dashBtn::after{inset:-14%!important;background:url(btn_secondary_ring.webp?v=0912) center/100% 100% no-repeat!important}
 html[data-hud="v2"] #hud #skills .sk.ult5:not(.emp)::before{inset:-7.5%!important}

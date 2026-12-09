@@ -29,7 +29,8 @@
   C.mkn=list.filter(function(m){return m.d}).length}
  window.ART2.tick=function(o,G){if(!T){T=build();if(!T)return}
   var r=T.r,boss=!!o.isBoss,m=boss?'b':'p';if(C.m!==m){C.m=m;r.dataset.m=m}
-  layout();
+  if(!C.ro){C.ro=1;var h5=document.getElementById('hb5');try{new ResizeObserver(function(){C.lay=''}).observe(h5.parentNode)}catch(e){}addEventListener('resize',function(){C.lay=''})}
+ if(C.lay===undefined||C.lay==='')layout();
   var p=Math.max(0,Math.min(1,o.ratio||0)),pw=Math.round(p*1000)/10;
   if(!boss){
    var f=sk('p im fl'),cl='inset(0 '+(100-pw)+'% 0 0)';if(C.fl!==cl){C.fl=cl;f.style.clipPath=cl}
