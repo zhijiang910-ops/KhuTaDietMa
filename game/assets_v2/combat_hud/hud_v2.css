@@ -1,0 +1,16 @@
+/* COMBAT HUD V2 · THỬ NGHIỆM (chỉ nạp khi link có ?hud=v2). Nguồn: COMBAT_HUD_MASTER_V5_3D_PBR/08_controls (2x, webp lossless, không sửa mỹ thuật).
+   Khung nút trong gói là ĐẾ ĐẶC (tâm đen, không phải vòng viền trong suốt như V1), nên đặt PHÍA SAU icon và thu icon vào lỗ khung (~71% đường kính); bố cục, vị trí, kích thước nút, vùng chạm giữ nguyên.
+   HP/MP, EXP, avatar, Vòng Nộ, Pause trong gói đã trùng từng pixel với bản đang dùng; gói không có joystick: giữ joystick hiện tại. */
+html[data-hud="v2"] #hud #skills .sk:not(.emp)::after{background:none!important}
+html[data-hud="v2"] #hud #skills .sk:not(.emp)::before{content:""!important;display:block!important;position:absolute;inset:0;z-index:0;pointer-events:none;background:url(btn_skill_normal_2x.webp?v=0912) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;animation:none!important;transform:none!important}
+html[data-hud="v2"] #hud #skills .sk.ult5:not(.emp)::before{background-image:url(btn_skill_ultimate_2x.webp?v=0912)!important}
+html[data-hud="v2"] #hud #skills .sk:not(.emp)>b{transform:scale(.86)!important}
+html[data-hud="v2"] #hud #skills .sk.ult5:not(.emp)>b{transform:scale(.78)!important}
+/* Ultimate: CHỈ nổi bật khi sẵn sàng (không có lớp .cooling); đang hồi chiêu đứng yên, mờ nhẹ */
+html[data-hud="v2"] #hud #skills .sk.ult5{animation:none!important}
+html[data-hud="v2"] #hud #skills .sk.ult5:not(.cooling){animation:arcBreath 2.2s ease-in-out infinite!important}
+html[data-hud="v2"] #hud #skills .sk.ult5.cooling::before{opacity:.85}
+/* Lướt: icon là nền của chính nút nên khung đặt PHÍA TRÊN với lỗ khoét tròn (mask tĩnh) để lộ icon */
+html[data-hud="v2"] #hud #dashBtn::after{background:url(btn_dash_2x.webp?v=0912) center/100% 100% no-repeat!important;-webkit-mask:radial-gradient(circle at 50% 50%,transparent 0 34%,#000 35.5%);mask:radial-gradient(circle at 50% 50%,transparent 0 34%,#000 35.5%)}
+/* Hai ô icon HP/MP (Huyết/Linh Châu) tạm để TRỐNG theo yêu cầu: giữ chỗ, bỏ hình */
+html[data-hud="v2"] #hud #vbars .vr .ve{background:none!important}
