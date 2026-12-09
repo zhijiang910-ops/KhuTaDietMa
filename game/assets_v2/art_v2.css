@@ -1,0 +1,50 @@
+/* ART DIRECTION V2 · THỬ NGHIỆM (chỉ nạp khi mở link ?art=v2). Combat HUD: thanh tiến độ + thanh Boss (asset Gemini "Huyền Thiết Trấn Ma", layout_spec.json).
+   V1 không đụng: #hb5 giữ nguyên chỗ trong bố cục nhưng ẩn; #hb2 vẽ đè đúng chỗ. Gỡ: bỏ ?art=v2. */
+html[data-art="v2"] #hb5{visibility:hidden!important;height:var(--h2,64px)!important}
+#hb2{position:absolute;left:0;top:0;width:100%;height:var(--h2,64px);pointer-events:none;z-index:6;contain:layout style}
+#hb2 .st{position:absolute;left:0;top:0;width:1197px;height:230px;transform-origin:0 0;transform:scale(var(--k,.4))}
+#hb2 .st>*{position:absolute;display:block;margin:0;padding:0;box-sizing:border-box}
+#hb2 .im{background:0 0/100% 100% no-repeat}
+#hb2 .tx{font-family:"Noto Serif","Be Vietnam Pro",serif;font-weight:800;color:#F2E2BC;white-space:nowrap;text-align:center;font-size:var(--fs,34px);line-height:1;text-shadow:0 0 4px #000,0 2px 2px #000,0 0 10px rgba(0,0,0,.8)}
+/* --- chế độ tiến độ (p) --- */
+#hb2 .p,#hb2 .b{display:none}
+#hb2[data-m="p"] .p{display:block}
+#hb2[data-m="b"] .b{display:block}
+#hb2 .p.if{left:42px;top:2px;width:1113px;height:89px;background-image:url(hud/progress_info_frame.webp)}
+#hb2 .p.tf{left:451px;top:0;width:294px;height:92px;background-image:url(hud/progress_timer_frame.webp)}
+#hb2[data-m="p"] .p.tl{left:451px;top:0;width:294px;height:92px;display:flex!important;align-items:center;justify-content:center;font-size:var(--fs2,30px)}
+#hb2[data-m="p"] .p.pc{left:840px;top:2px;width:230px;height:89px;display:flex!important;align-items:center;justify-content:center;font-size:var(--fs2,30px);color:#E7C98A}
+#hb2 .p.bm{left:1000px;top:-4px;width:104px;height:105px;background-image:url(hud/progress_boss_marker.webp);display:none}
+#hb2[data-bm="1"] .p.bm{display:block}
+#hb2 .p.fr{left:0;top:62px;width:1197px;height:146px;background-image:url(hud/progress_frame.webp);z-index:3}
+#hb2 .p.bg{left:51px;top:96px;width:1096px;height:56px;background-image:url(hud/progress_background.webp);z-index:1}
+#hb2 .p.fl{left:51px;top:96px;width:1096px;height:56px;background-image:url(hud/progress_fill.webp);z-index:2;clip-path:inset(0 100% 0 0)}
+#hb2 .p.mk{width:78px;height:34px;background-image:url(hud/progress_milestone.webp);z-index:4;margin-left:-39px;top:88px}
+#hb2 .p.mk.dn{top:150px;transform:scaleY(-1)}
+#hb2 .p.mk.on{filter:none;opacity:1}
+#hb2 .p.mk.off{opacity:.55}
+#hb2 .p.ru{width:89px;height:139px;background-image:url(hud/progress_rune.webp);z-index:5;margin-left:-44px;top:58px;opacity:0;transition:opacity .35s}
+#hb2 .p.ru.on{opacity:1}
+#hb2 .p.sl{left:1070px;top:79px;width:112px;height:112px;background-image:url(hud/progress_seal.webp);z-index:5}
+#hb2[data-m="p"] .p.ct{left:51px;top:96px;width:1096px;height:56px;display:flex!important;align-items:center;justify-content:center;z-index:4;font-size:var(--fs,34px)}
+#hb2 .p.fm{left:0;top:0;width:120px;height:161px;background-image:url(hud/progress_flame.webp);z-index:6;will-change:transform;margin:-100px 0 0 -60px;animation:hb2f 1.1s ease-in-out infinite alternate}
+@keyframes hb2f{from{filter:none;opacity:.92}to{opacity:1}}
+/* --- chế độ Boss (b) --- */
+#hb2 .b.if{left:49px;top:2px;width:1098px;height:81px;background-image:url(hud/boss_info_frame.webp)}
+#hb2 .b.fr{left:0;top:66px;width:1196px;height:144px;background-image:url(hud/boss_frame.webp);z-index:3}
+#hb2 .b.bg{left:51px;top:99px;width:1097px;height:58px;background-image:url(hud/boss_background.webp);z-index:1}
+#hb2 .b.gh{left:51px;top:99px;width:1097px;height:58px;background-image:url(hud/boss_hp_fill.webp);z-index:1;opacity:.35;clip-path:inset(0 100% 0 0)}
+#hb2 .b.fl{left:51px;top:99px;width:1097px;height:58px;background-image:url(hud/boss_hp_fill.webp);z-index:2;clip-path:inset(0 100% 0 0)}
+#hb2 .b.ru{left:60px;top:99px;width:444px;height:58px;background:url(hud/boss_rune.webp) left center/auto 100% no-repeat;z-index:2;opacity:.5}
+#hb2 .b.sL{left:0;top:68px;width:140px;height:140px;background-image:url(hud/boss_seal.webp);z-index:5}
+#hb2 .b.sR{left:1056px;top:68px;width:140px;height:140px;background-image:url(hud/boss_seal.webp);z-index:5}
+#hb2 .b.em{left:100px;top:-14px;width:138px;height:152px;background-image:url(hud/boss_emblem.webp);z-index:6;display:none}
+#hb2[data-m="b"] .b.em{display:block}
+#hb2 .b.fm{left:215px;top:150px;width:118px;height:167px;background-image:url(hud/boss_flame.webp);z-index:6;margin:-110px 0 0 -30px;animation:hb2f 1.1s ease-in-out infinite alternate}
+#hb2[data-m="b"] .b.nm{left:290px;top:2px;width:620px;height:81px;display:flex!important;align-items:center;justify-content:center;font-size:var(--fs2,30px);color:#F2D79A;overflow:hidden}
+#hb2[data-m="b"] .b.pc{left:930px;top:2px;width:190px;height:81px;display:flex!important;align-items:center;justify-content:center;font-size:var(--fs2,30px);color:#E7C98A}
+#hb2 .b.rc{left:250px;top:18px;width:46px;height:46px;display:none;z-index:6}
+#hb2[data-m="b"] .b.rc[src]{display:block}
+#hb2[data-m="b"] .b.ct{left:51px;top:99px;width:1097px;height:58px;display:flex!important;align-items:center;justify-content:center;z-index:4;font-size:var(--fs,34px)}
+/* tạm dừng/ngoài màn: dừng animation */
+#hud.pz5 #hb2 .fm,#hud.pz5 #hb2 .b.fm{animation-play-state:paused}

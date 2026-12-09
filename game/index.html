@@ -15,6 +15,7 @@ if(matchMedia('(any-pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.te
  document.documentElement.classList.add('touch-device');
 }
 </script>
+<script>/* ART V2 (thử nghiệm): chỉ bật khi link có ?art=v2; V1 không đổi */(function(){try{if(/[?&]art=v2(&|$)/.test(location.search)){window.ART2={};document.documentElement.dataset.art="v2";var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/art_v2.css?v=0912";document.head.appendChild(l);var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0912";s.async=false;document.head.appendChild(s)}}catch(e){}})();</script>
 <link rel="preload" as="image" href="assets/ui/creation/nen-a.webp">
 <link rel="preload" as="image" href="assets/ui/loading/cong.webp"><link rel="preload" as="image" href="assets/ui/loading/tieude.webp"><link rel="preload" as="image" href="assets/ui/loading/ranh_da.webp">
 <script>
@@ -14106,7 +14107,7 @@ function hud(dt){if(P&&!Number.isFinite(P.hp)&&!window.__hpNaN){window.__hpNaN={
  setW('wf',el.wfill,wRatio);
  if(el.wfill)el.wfill.classList.toggle('full',wRatio>=0.999);
  ghost('wb',isBossUi?wRatio:0,dt);
- hv5Tick({ratio:wRatio,center:wCenter,pct:wPctTxt,label:wWaveLbl,boss,isBoss:isBossUi,isClear:isClearUi,dt});
+ {const hv5o={ratio:wRatio,center:wCenter,pct:wPctTxt,label:wWaveLbl,boss,isBoss:isBossUi,isClear:isClearUi,dt};hv5Tick(hv5o);if(window.ART2&&window.ART2.tick)window.ART2.tick(hv5o,G)}
  /* 08/12: dòng dưới thanh tiến độ = thông báo ngắn / đồng hồ có điều kiện (hudNoteTick); đồng hồ trận chạy ngầm, không hiện */
  hudNoteTick(wTimeLbl,dt,!isBossUi&&!isClearUi&&!G.training&&G.enemies.some(e=>!e.dead&&e.elite&&!e.boss));bossRaceTick(isBossUi?boss:null);
  if(el.wmarks){

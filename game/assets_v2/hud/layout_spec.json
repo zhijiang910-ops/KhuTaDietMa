@@ -1,0 +1,130 @@
+{
+  "project": "Khử Tà Diệt Ma — Combat HUD Master V2.2",
+  "reference_design_scale": "2x Retina (recommend render scale 0.50x at 956x440, 0.30x at 550x278)",
+  "progress_frame_inner_window_px": {
+    "x0": 51,
+    "y0": 33,
+    "x1": 1145,
+    "y1": 92
+  },
+  "boss_frame_inner_window_px": {
+    "x0": 51,
+    "y0": 33,
+    "x1": 1146,
+    "y1": 90
+  },
+  "assets": {
+    "progress_frame.png": {
+      "width": 1197,
+      "height": 146,
+      "size_kb": 134.2
+    },
+    "progress_background.png": {
+      "width": 1096,
+      "height": 56,
+      "size_kb": 81.4
+    },
+    "progress_fill.png": {
+      "width": 1096,
+      "height": 56,
+      "size_kb": 100.9
+    },
+    "progress_info_frame.png": {
+      "width": 1113,
+      "height": 89,
+      "size_kb": 126.4
+    },
+    "progress_timer_frame.png": {
+      "width": 294,
+      "height": 92,
+      "size_kb": 39.7
+    },
+    "progress_milestone.png": {
+      "width": 78,
+      "height": 34,
+      "size_kb": 4.6
+    },
+    "progress_boss_marker.png": {
+      "width": 104,
+      "height": 105,
+      "size_kb": 23.4
+    },
+    "progress_seal.png": {
+      "width": 112,
+      "height": 112,
+      "size_kb": 24.9
+    },
+    "progress_flame.png": {
+      "width": 120,
+      "height": 161,
+      "size_kb": 31.4
+    },
+    "progress_rune.png": {
+      "width": 89,
+      "height": 139,
+      "size_kb": 24.4
+    },
+    "boss_frame.png": {
+      "width": 1196,
+      "height": 144,
+      "size_kb": 128.1
+    },
+    "boss_background.png": {
+      "width": 1097,
+      "height": 58,
+      "size_kb": 83.5
+    },
+    "boss_hp_fill.png": {
+      "width": 1097,
+      "height": 58,
+      "size_kb": 99.0
+    },
+    "boss_info_frame.png": {
+      "width": 1098,
+      "height": 81,
+      "size_kb": 114.8
+    },
+    "boss_emblem.png": {
+      "width": 138,
+      "height": 152,
+      "size_kb": 33.3
+    },
+    "boss_seal.png": {
+      "width": 140,
+      "height": 140,
+      "size_kb": 37.7
+    },
+    "boss_flame.png": {
+      "width": 118,
+      "height": 167,
+      "size_kb": 31.3
+    },
+    "boss_rune.png": {
+      "width": 444,
+      "height": 65,
+      "size_kb": 63.6
+    }
+  },
+  "z_order_progress": [
+    "1. progress_info_frame.png (top info bar)",
+    "2. progress_background.png (aligned inside progress_frame inner window)",
+    "3. progress_fill.png (horizontal clip 0..100% at exact same xy as progress_background)",
+    "4. progress_frame.png (outer frame on top of bg/fill)",
+    "5. progress_milestone.png (optional extra milestone notches along track)",
+    "6. progress_timer_frame.png (centered on progress_info_frame)",
+    "7. progress_boss_marker.png (right side of progress_info_frame next to Boss countdown)",
+    "8. progress_rune.png (additive/alpha glow at active milestone)",
+    "9. progress_flame.png (dynamic x = fill_right_edge, anchored at fill tip)",
+    "10. progress_seal.png (anchored on right end of progress_frame)"
+  ],
+  "z_order_boss": [
+    "1. boss_info_frame.png (top Boss name & timer bar)",
+    "2. boss_background.png (aligned inside boss_frame inner window)",
+    "3. boss_hp_fill.png (horizontal clip 0..100% at exact same xy as boss_background)",
+    "4. boss_rune.png (optional animated glow pulse over boss_hp_fill)",
+    "5. boss_frame.png (outer frame on top of bg/fill)",
+    "6. boss_seal.png (anchored symmetrically on left & right ends of boss_frame)",
+    "7. boss_emblem.png (anchored on top-left of boss_info_frame)",
+    "8. boss_flame.png (anchored beside left boss_seal)"
+  ]
+}
