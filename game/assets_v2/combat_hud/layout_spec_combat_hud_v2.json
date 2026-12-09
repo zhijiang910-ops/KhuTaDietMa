@@ -1,0 +1,352 @@
+{
+  "package": "Combat_HUD_V2",
+  "project": "Khử Tà Diệt Ma",
+  "art_style": "Huyền Thiết Trấn Ma (Dark Oriental Fantasy 2.5D Hand-Painted Stylized UI)",
+  "note": "Asset-local structure, internal alignment windows, and z-order only. Screen-space HUD positioning is controlled strictly by the game renderer.",
+  "groups": {
+    "progress": {
+      "inner_window_relative_to_frame_px": {
+        "x0": 51,
+        "y0": 33,
+        "x1": 1145,
+        "y1": 92
+      },
+      "z_order": [
+        "1. progress_info_frame.png (top info bar)",
+        "2. progress_background.png (aligned inside progress_frame inner window)",
+        "3. progress_fill.png (horizontal clip 0..100% at exact same xy as progress_background)",
+        "4. progress_frame.png (outer frame on top of bg/fill)",
+        "5. progress_milestone.png (optional extra milestone notches along track)",
+        "6. progress_timer_frame.png (centered on progress_info_frame)",
+        "7. progress_boss_marker.png (right side of progress_info_frame next to Boss countdown)",
+        "8. progress_rune.png (additive/alpha glow at active milestone)",
+        "9. progress_flame.png (dynamic x = fill_right_edge, anchored at fill tip)",
+        "10. progress_seal.png (anchored on right end of progress_frame)"
+      ],
+      "files": {
+        "progress_background.png": {
+          "path": "progress/progress_background.png",
+          "width": 1096,
+          "height": 56,
+          "mode": "RGBA",
+          "size_kb": 81.4
+        },
+        "progress_boss_marker.png": {
+          "path": "progress/progress_boss_marker.png",
+          "width": 104,
+          "height": 105,
+          "mode": "RGBA",
+          "size_kb": 23.4
+        },
+        "progress_fill.png": {
+          "path": "progress/progress_fill.png",
+          "width": 1096,
+          "height": 56,
+          "mode": "RGBA",
+          "size_kb": 100.9
+        },
+        "progress_flame.png": {
+          "path": "progress/progress_flame.png",
+          "width": 120,
+          "height": 161,
+          "mode": "RGBA",
+          "size_kb": 31.4
+        },
+        "progress_frame.png": {
+          "path": "progress/progress_frame.png",
+          "width": 1197,
+          "height": 146,
+          "mode": "RGBA",
+          "size_kb": 134.2
+        },
+        "progress_info_frame.png": {
+          "path": "progress/progress_info_frame.png",
+          "width": 1113,
+          "height": 89,
+          "mode": "RGBA",
+          "size_kb": 126.4
+        },
+        "progress_milestone.png": {
+          "path": "progress/progress_milestone.png",
+          "width": 78,
+          "height": 34,
+          "mode": "RGBA",
+          "size_kb": 4.6
+        },
+        "progress_rune.png": {
+          "path": "progress/progress_rune.png",
+          "width": 89,
+          "height": 139,
+          "mode": "RGBA",
+          "size_kb": 24.4
+        },
+        "progress_seal.png": {
+          "path": "progress/progress_seal.png",
+          "width": 112,
+          "height": 112,
+          "mode": "RGBA",
+          "size_kb": 24.9
+        },
+        "progress_timer_frame.png": {
+          "path": "progress/progress_timer_frame.png",
+          "width": 294,
+          "height": 92,
+          "mode": "RGBA",
+          "size_kb": 39.7
+        }
+      }
+    },
+    "boss": {
+      "inner_window_relative_to_frame_px": {
+        "x0": 51,
+        "y0": 33,
+        "x1": 1146,
+        "y1": 90
+      },
+      "z_order": [
+        "1. boss_info_frame.png (top Boss name & timer bar)",
+        "2. boss_background.png (aligned inside boss_frame inner window)",
+        "3. boss_hp_fill.png (horizontal clip 0..100% at exact same xy as boss_background)",
+        "4. boss_rune.png (optional animated glow pulse over boss_hp_fill)",
+        "5. boss_frame.png (outer frame on top of bg/fill)",
+        "6. boss_seal.png (anchored symmetrically on left & right ends of boss_frame)",
+        "7. boss_emblem.png (anchored on top-left of boss_info_frame)",
+        "8. boss_flame.png (anchored beside left boss_seal)"
+      ],
+      "files": {
+        "boss_background.png": {
+          "path": "boss/boss_background.png",
+          "width": 1097,
+          "height": 58,
+          "mode": "RGBA",
+          "size_kb": 83.5
+        },
+        "boss_emblem.png": {
+          "path": "boss/boss_emblem.png",
+          "width": 138,
+          "height": 152,
+          "mode": "RGBA",
+          "size_kb": 33.3
+        },
+        "boss_flame.png": {
+          "path": "boss/boss_flame.png",
+          "width": 118,
+          "height": 167,
+          "mode": "RGBA",
+          "size_kb": 31.3
+        },
+        "boss_frame.png": {
+          "path": "boss/boss_frame.png",
+          "width": 1196,
+          "height": 144,
+          "mode": "RGBA",
+          "size_kb": 128.1
+        },
+        "boss_hp_fill.png": {
+          "path": "boss/boss_hp_fill.png",
+          "width": 1097,
+          "height": 58,
+          "mode": "RGBA",
+          "size_kb": 99.0
+        },
+        "boss_info_frame.png": {
+          "path": "boss/boss_info_frame.png",
+          "width": 1098,
+          "height": 81,
+          "mode": "RGBA",
+          "size_kb": 114.8
+        },
+        "boss_rune.png": {
+          "path": "boss/boss_rune.png",
+          "width": 444,
+          "height": 65,
+          "mode": "RGBA",
+          "size_kb": 63.6
+        },
+        "boss_seal.png": {
+          "path": "boss/boss_seal.png",
+          "width": 140,
+          "height": 140,
+          "mode": "RGBA",
+          "size_kb": 37.7
+        }
+      }
+    },
+    "hp_mp": {
+      "hp_inner_window_relative_to_hp_frame_px": {
+        "x0": 96,
+        "y0": 15,
+        "x1": 985,
+        "y1": 69
+      },
+      "mp_inner_window_relative_to_mp_frame_px": {
+        "x0": 85,
+        "y0": 12,
+        "x1": 867,
+        "y1": 61
+      },
+      "hp_left_icon_socket_note": "Empty octagonal socket on left of hp_frame.png; render dynamic icon centered inside socket.",
+      "mp_left_icon_socket_note": "Empty octagonal socket on left of mp_frame.png; render dynamic icon centered inside socket.",
+      "z_order_hp": [
+        "1. hp_background.png (aligned inside hp_frame inner window)",
+        "2. hp_fill.png (horizontal clip 0..100% at exact same xy as hp_background)",
+        "3. hp_critical_edge.png (shown at hp_fill right edge when HP <= 20%)",
+        "4. hp_frame.png (outer frame with empty left icon socket on top)",
+        "5. [Dynamic HP Icon slot inside left octagonal socket] + [Dynamic HP Text centered]"
+      ],
+      "z_order_mp": [
+        "1. mp_background.png (aligned inside mp_frame inner window)",
+        "2. mp_fill.png or mp_low_fill.png (horizontal clip 0..100% at exact same xy as mp_background)",
+        "3. mp_frame.png (outer frame with empty left icon socket on top)",
+        "4. [Dynamic MP Icon slot inside left octagonal socket] + [Dynamic MP Text centered]"
+      ],
+      "files": {
+        "hp_background.png": {
+          "path": "hp_mp/hp_background.png",
+          "width": 870,
+          "height": 58,
+          "mode": "RGBA",
+          "size_kb": 68.7
+        },
+        "hp_critical_edge.png": {
+          "path": "hp_mp/hp_critical_edge.png",
+          "width": 28,
+          "height": 58,
+          "mode": "RGBA",
+          "size_kb": 1.6
+        },
+        "hp_fill.png": {
+          "path": "hp_mp/hp_fill.png",
+          "width": 870,
+          "height": 58,
+          "mode": "RGBA",
+          "size_kb": 70.3
+        },
+        "hp_frame.png": {
+          "path": "hp_mp/hp_frame.png",
+          "width": 1012,
+          "height": 84,
+          "mode": "RGBA",
+          "size_kb": 52.2
+        },
+        "mp_background.png": {
+          "path": "hp_mp/mp_background.png",
+          "width": 765,
+          "height": 51,
+          "mode": "RGBA",
+          "size_kb": 56.1
+        },
+        "mp_fill.png": {
+          "path": "hp_mp/mp_fill.png",
+          "width": 765,
+          "height": 51,
+          "mode": "RGBA",
+          "size_kb": 45.3
+        },
+        "mp_frame.png": {
+          "path": "hp_mp/mp_frame.png",
+          "width": 890,
+          "height": 73,
+          "mode": "RGBA",
+          "size_kb": 40.8
+        },
+        "mp_low_fill.png": {
+          "path": "hp_mp/mp_low_fill.png",
+          "width": 765,
+          "height": 51,
+          "mode": "RGBA",
+          "size_kb": 32.5
+        }
+      }
+    },
+    "joystick": {
+      "usage": "Render joystick_base.png (outer ring opaque + inner disc true RGBA semi-transparent alpha ~72/255), then render joystick_knob.png centered and offset by player input vector clamped within inner movement radius (~36% of base diameter). Static 60 FPS assets, no shaders required.",
+      "z_order": [
+        "1. joystick/joystick_base.png",
+        "2. joystick/joystick_knob.png"
+      ],
+      "files": {
+        "joystick_base.png": {
+          "path": "joystick/joystick_base.png",
+          "width": 501,
+          "height": 508,
+          "mode": "RGBA",
+          "size_kb": 195.1
+        },
+        "joystick_knob.png": {
+          "path": "joystick/joystick_knob.png",
+          "width": 212,
+          "height": 212,
+          "mode": "RGBA",
+          "size_kb": 66.5
+        }
+      }
+    },
+    "buttons": {
+      "usage": "All frames have empty dark concave interiors. Render frame first, then draw skill/action icon masked to ~76-82% of button diameter centered inside, then apply code-driven radial dark cooldown overlay and cooldown timer text on top. For Ultimate: swap btn_ultimate_cooldown.png -> btn_ultimate_ready.png when charge == 100%.",
+      "z_order": [
+        "1. buttons/btn_*_frame.png (or state variant: pressed / low_mana / disabled / ultimate_cooldown / ultimate_ready)",
+        "2. [Game Skill / Action Icon clipped to inner circle]",
+        "3. [Code-driven radial dark cooldown overlay & timer text]"
+      ],
+      "files": {
+        "btn_attack_frame.png": {
+          "path": "buttons/btn_attack_frame.png",
+          "width": 256,
+          "height": 256,
+          "mode": "RGBA",
+          "size_kb": 93.6
+        },
+        "btn_secondary_frame.png": {
+          "path": "buttons/btn_secondary_frame.png",
+          "width": 160,
+          "height": 160,
+          "mode": "RGBA",
+          "size_kb": 39.6
+        },
+        "btn_skill_disabled.png": {
+          "path": "buttons/btn_skill_disabled.png",
+          "width": 240,
+          "height": 242,
+          "mode": "RGBA",
+          "size_kb": 77.5
+        },
+        "btn_skill_frame.png": {
+          "path": "buttons/btn_skill_frame.png",
+          "width": 228,
+          "height": 228,
+          "mode": "RGBA",
+          "size_kb": 75.7
+        },
+        "btn_skill_low_mana.png": {
+          "path": "buttons/btn_skill_low_mana.png",
+          "width": 241,
+          "height": 242,
+          "mode": "RGBA",
+          "size_kb": 83.4
+        },
+        "btn_skill_pressed.png": {
+          "path": "buttons/btn_skill_pressed.png",
+          "width": 238,
+          "height": 240,
+          "mode": "RGBA",
+          "size_kb": 81.8
+        },
+        "btn_ultimate_cooldown.png": {
+          "path": "buttons/btn_ultimate_cooldown.png",
+          "width": 243,
+          "height": 243,
+          "mode": "RGBA",
+          "size_kb": 83.9
+        },
+        "btn_ultimate_ready.png": {
+          "path": "buttons/btn_ultimate_ready.png",
+          "width": 247,
+          "height": 250,
+          "mode": "RGBA",
+          "size_kb": 92.8
+        }
+      }
+    }
+  }
+}
