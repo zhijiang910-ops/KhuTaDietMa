@@ -8010,9 +8010,17 @@ function openWardrobe(){let d=document.getElementById('wdrb');if(d)d.remove();d=
  document.body.appendChild(d);
  d.addEventListener('click',e=>{if(e.target===d||e.target.id==='wdX'){d.remove();return}if(e.target.id==='wdCr'){d.remove();clearInterval(window.__nvT);$('#lbm').hidden=true;$('#lbm').classList.remove('fr3');openCreate();return}const b=e.target.closest('[data-sk]');if(!b)return;const k=b.dataset.sk;if(k!=='auto'&&!pupUnlocked(k)){pupToast('Chưa mở khóa bộ này');return}save.skin=k;persist();openWardrobe()});
  d.querySelector('#wdGL').onchange=e=>{save.gearLook=e.target.checked;persist();openWardrobe()}}
+/* ===== 09/12 TEST HUYỀN MẶC V2 MASTER (CHỈ THỬ, mở link ?hm=A|B|C; không có tham số = game như cũ). Sprite idle 256×256 (cao 200, chân y=237) giữ nguyên PNG gốc, vẽ bằng renderer theo neo chân P.x,P.y; không đổi hitbox/tốc độ/camera/HUD. A/B/C = chiều cao hiển thị trong world 104/120/140 px. ===== */
+const HM=(()=>{const m=/[?&]hm=([abc])(&|$)/i.exec(location.search),o={on:!!m,H:m?({a:104,b:120,c:140})[m[1].toLowerCase()]:0,k:m?m[1].toUpperCase():'',img:null,ok:false,bk:{}};
+ if(o.on){const i=new Image();i.onload=()=>{o.ok=true};i.src='assets_v2/huyen_mac/huyen_mac_v2_master_idle.png';o.img=i}return o})();
+function hmBake(tw){let b=HM.bk[tw];if(b)return b;let src=HM.img,w=256;/* thu nhỏ từng bậc ≤2× để không răng cưa */while(w/2>=tw){const t=document.createElement('canvas');t.width=t.height=w=w/2;const g=t.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(src,0,0,w,w);src=t}
+ const t=document.createElement('canvas');t.width=t.height=tw;const g=t.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(src,0,0,tw,tw);return HM.bk[tw]=t}
+function hmDraw(c,x,y,f,sc,alpha){if(!HM.on||!HM.ok)return false;const m=c.getTransform(),dev=Math.hypot(m.a,m.b),s=HM.H/200*(sc/(HERO.SC||1)),tw=Math.max(16,Math.round(256*s*dev)),b=hmBake(tw),ga=c.globalAlpha;
+ c.save();if(alpha!=null)c.globalAlpha=ga*alpha;c.translate(x,y);if(f>=0)c.scale(-1,1);/* sprite gốc quay mặt sang TRÁI; mặt phải = lật */c.drawImage(b,-119.5*s,-237*s,256*s,256*s);c.restore();return true}
 function drawHeroFrame(c,an,fi,x,y,f,sc,flash,alpha,tf){
  const hurtFl=flash;flash=false;/* 29/11 (8) chủ game: chớp trắng toàn thân của nhân vật khi bị đánh quá chói; nay vẽ sprite bình thường rồi phủ lớp trắng mờ 28% */
  if(c===X&&!flash&&vkPoseOn()){const M=HERO.meta,i=vkPoseFi();c.save();c.imageSmoothingEnabled=false;c.translate(Math.round(x),Math.round(y));c.scale(P._vkp2.f*sc,sc);if(alpha!=null)c.globalAlpha=alpha;const V=vkSheet(HERO.id);c.drawImage(hairSheet(V.h)||V.img,i*160,0,160,128,-M.ax,-M.ay-V.dy,160,128);c.restore();return}
+ if(HM.on&&!tf&&an!=='death'&&hmDraw(c,x,y,f,sc,alpha))return;/* 09/12 test Huyền Mặc V2 */
  if(!tf&&!window.__noPup&&an!=='death'&&an!=='cutC'&&HERO&&pupDraw(c,an,fi,x,y,f,sc,alpha,hurtFl&&!flash))return;/* 06/12 con rối 12 bộ */
  const M=HERO.meta,A=M.anims[an],fr=A.f[fi];if(fr[2])f=-f;c.save();c.imageSmoothingEnabled=false;
  /* chạy = động tác đi bộ của gói + ngả người, nhún theo bước (không vẽ lại pixel) */
