@@ -1,0 +1,103 @@
+{
+ "rows": [
+  {
+   "tag": "lần đầu",
+   "nodes": 2915,
+   "lis": 1176,
+   "live": 1231,
+   "imgs": 35,
+   "canv": 24,
+   "heap": 12.7,
+   "brk": 6,
+   "occ": 2,
+   "pts": 649,
+   "ready": true,
+   "res": 250
+  },
+  {
+   "tag": "chu kỳ 1",
+   "nodes": 2894,
+   "lis": 1181,
+   "live": 1212,
+   "imgs": 28,
+   "canv": 24,
+   "heap": 12.7,
+   "brk": null,
+   "occ": 2,
+   "pts": 649,
+   "ready": true,
+   "res": 250
+  },
+  {
+   "tag": "chu kỳ 2",
+   "nodes": 2868,
+   "lis": 1181,
+   "live": 1201,
+   "imgs": 28,
+   "canv": 24,
+   "heap": 12.7,
+   "brk": null,
+   "occ": 2,
+   "pts": 731,
+   "ready": true,
+   "res": 250
+  },
+  {
+   "tag": "chu kỳ 3",
+   "nodes": 2895,
+   "lis": 1181,
+   "live": 1212,
+   "imgs": 28,
+   "canv": 24,
+   "heap": 12.7,
+   "brk": null,
+   "occ": 2,
+   "pts": 649,
+   "ready": true,
+   "res": 250
+  },
+  {
+   "tag": "chu kỳ 4",
+   "nodes": 2881,
+   "lis": 1181,
+   "live": 1212,
+   "imgs": 28,
+   "canv": 24,
+   "heap": 12.7,
+   "brk": null,
+   "occ": 2,
+   "pts": 731,
+   "ready": true,
+   "res": 250
+  },
+  {
+   "tag": "chu kỳ 5",
+   "nodes": 2883,
+   "lis": 1181,
+   "live": 1212,
+   "imgs": 28,
+   "canv": 24,
+   "heap": 12.7,
+   "brk": null,
+   "occ": 2,
+   "pts": 649,
+   "ready": true,
+   "res": 250
+  },
+  {
+   "tag": "chu kỳ 6",
+   "nodes": 2895,
+   "lis": 1181,
+   "live": 1212,
+   "imgs": 28,
+   "canv": 24,
+   "heap": 12.7,
+   "brk": null,
+   "occ": 2,
+   "pts": 731,
+   "ready": true,
+   "res": 250
+  }
+ ],
+ "errs": []
+}
