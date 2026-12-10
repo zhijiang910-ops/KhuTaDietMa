@@ -1,0 +1,1 @@
+Manual collision draft. White=walkable in static mask, white=blocked in dynamic mask. Props reused from A2, crate placeholders. Original baked props remain decorative. No runtime or occlusion validation.

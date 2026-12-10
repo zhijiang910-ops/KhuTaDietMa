@@ -2,7 +2,7 @@
 const path=require('path'),fs=require('fs');const ROOT=path.resolve(__dirname,'../../../game');const L=require('../rec_lib');
 const OUT=process.argv[2]||'.';const [W,H]=(process.argv[3]||'852x393').split('x').map(Number);fs.mkdirSync(OUT,{recursive:true});
 (async()=>{const {b,pg,errs}=await L.open(ROOT,{gender:'nam',w:W,h:H,dsf:2,mobile:true});
- await pg.goto('http://game.test/?dev=1&ht2=1');await pg.waitForTimeout(9000);
+ await pg.goto('http://game.test/?dev=1&ht2='+(process.env.HTQ||'1'));await pg.waitForTimeout(9000);
  await pg.evaluate(()=>{clearInterval(__auto);window.__stp=n=>{for(let i=0;i<n;i++)__step(1000/60)}});
  
  const cam=()=>pg.evaluate(()=>{const c=TDST.EV('[G.cam.x,G.cam.y,ZOOM,VW,VH]');return c});

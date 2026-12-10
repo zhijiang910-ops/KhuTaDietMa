@@ -1,0 +1,250 @@
+{
+ "id": "ht_a1",
+ "status": "DEV_TEST",
+ "world": [
+  1670,
+  942
+ ],
+ "entry": [
+  812,
+  883
+ ],
+ "portal": [
+  1299,
+  325
+ ],
+ "master": "master.webp",
+ "mask": "mask.png",
+ "occlusion": {
+  "gate_roof": {
+   "authored": true,
+   "al": 0.5,
+   "sortY": 400,
+   "poly": [
+    [
+     1128,
+     112
+    ],
+    [
+     1190,
+     70
+    ],
+    [
+     1240,
+     32
+    ],
+    [
+     1330,
+     40
+    ],
+    [
+     1440,
+     52
+    ],
+    [
+     1540,
+     100
+    ],
+    [
+     1572,
+     165
+    ],
+    [
+     1560,
+     215
+    ],
+    [
+     1500,
+     235
+    ],
+    [
+     1440,
+     215
+    ],
+    [
+     1400,
+     265
+    ],
+    [
+     1330,
+     262
+    ],
+    [
+     1290,
+     232
+    ],
+    [
+     1250,
+     262
+    ],
+    [
+     1175,
+     250
+    ],
+    [
+     1130,
+     190
+    ]
+   ]
+  },
+  "watch_tower": {
+   "authored": true,
+   "al": 0.45,
+   "sortY": 390,
+   "poly": [
+    [
+     465,
+     100
+    ],
+    [
+     520,
+     72
+    ],
+    [
+     600,
+     84
+    ],
+    [
+     652,
+     128
+    ],
+    [
+     648,
+     205
+    ],
+    [
+     640,
+     300
+    ],
+    [
+     600,
+     334
+    ],
+    [
+     560,
+     338
+    ],
+    [
+     500,
+     336
+    ],
+    [
+     470,
+     300
+    ],
+    [
+     456,
+     200
+    ]
+   ]
+  }
+ },
+ "stats": {
+  "walkable_pct": 37.199486377563346
+ },
+ "package_status": "manual draft; no runtime test; crate placeholders; occlusion not separated",
+ "destructibles": [
+  {
+   "id": "D01",
+   "type": "thung_go",
+   "anchor": [
+    563,
+    386
+   ],
+   "ellipse": [
+    551,
+    377,
+    575,
+    395
+   ],
+   "intact": "sprites/D01_intact.webp",
+   "broken": "sprites/D01_broken.webp",
+   "placeholder": false
+  },
+  {
+   "id": "D02",
+   "type": "thung_go",
+   "anchor": [
+    1513,
+    457
+   ],
+   "ellipse": [
+    1501,
+    448,
+    1525,
+    466
+   ],
+   "intact": "sprites/D02_intact.webp",
+   "broken": "sprites/D02_broken.webp",
+   "placeholder": false
+  },
+  {
+   "id": "D03",
+   "type": "kien_hang_placeholder",
+   "anchor": [
+    700,
+    355
+   ],
+   "ellipse": [
+    688,
+    346,
+    712,
+    364
+   ],
+   "intact": "sprites/D03_intact.webp",
+   "broken": "sprites/D03_broken.webp",
+   "placeholder": true
+  },
+  {
+   "id": "D04",
+   "type": "kien_hang_placeholder",
+   "anchor": [
+    1188,
+    660
+   ],
+   "ellipse": [
+    1176,
+    651,
+    1200,
+    669
+   ],
+   "intact": "sprites/D04_intact.webp",
+   "broken": "sprites/D04_broken.webp",
+   "placeholder": true
+  },
+  {
+   "id": "D05",
+   "type": "chum",
+   "anchor": [
+    355,
+    604
+   ],
+   "ellipse": [
+    343,
+    595,
+    367,
+    613
+   ],
+   "intact": "sprites/D05_intact.webp",
+   "broken": "sprites/D05_broken.webp",
+   "placeholder": false
+  },
+  {
+   "id": "D06",
+   "type": "vai",
+   "anchor": [
+    1015,
+    731
+   ],
+   "ellipse": [
+    1003,
+    722,
+    1027,
+    740
+   ],
+   "intact": "sprites/D06_intact.webp",
+   "broken": "sprites/D06_broken.webp",
+   "placeholder": false
+  }
+ ]
+}

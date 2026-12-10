@@ -1,0 +1,78 @@
+{
+ "start": {
+  "map": "ht_a1",
+  "route": true,
+  "sw": 1,
+  "wave": 1,
+  "P": [
+   812,
+   883
+  ],
+  "portal": null,
+  "target": 120,
+  "rmap": "ht_a1"
+ },
+ "chest": [
+  927,
+  797
+ ],
+ "chestSdf": 185.3008270263672,
+ "portal": [
+  [
+   1299,
+   325
+  ]
+ ],
+ "portalState": {
+  "wave": 1,
+  "sw": 1,
+  "kills": 118,
+  "wK": 118,
+  "target": 118
+ },
+ "spawn": {
+  "n": 113,
+  "badSdf": 0,
+  "nearPlayer": 8,
+  "minDist": 64.85183506392924,
+  "ex": []
+ },
+ "endWaveAtSec": 37,
+ "portalAtSec": 41,
+ "brkPanel": true,
+ "timeline": [
+  [
+   0,
+   1,
+   1,
+   17,
+   120,
+   "play",
+   false
+  ],
+  [
+   30,
+   1,
+   1,
+   98,
+   120,
+   "play",
+   false
+  ],
+  [
+   44,
+   1,
+   1,
+   118,
+   118,
+   "play",
+   true
+  ]
+ ],
+ "chestOpened": true,
+ "portalWalk": {
+  "sdfPortal": 59.8,
+  "min": null
+ },
+ "errs": []
+}

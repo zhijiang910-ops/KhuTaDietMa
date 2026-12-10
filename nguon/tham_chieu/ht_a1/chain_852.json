@@ -1,0 +1,87 @@
+{
+ "a1": {
+  "map": "ht_a1",
+  "rmap": "ht_a1",
+  "aw": [
+   1670,
+   942
+  ],
+  "sw": 1,
+  "wave": 1,
+  "P": [
+   812,
+   883
+  ],
+  "sdf": 225.6,
+  "brk": 6,
+  "portals": null,
+  "cam": [
+   812,
+   746
+  ],
+  "mapOf": "ht_a1"
+ },
+ "portalAtSec": 34,
+ "portalState": {
+  "po": [
+   [
+    1299,
+    325
+   ]
+  ],
+  "kills": 111,
+  "target": 111,
+  "sw": 1,
+  "wK": 111
+ },
+ "a1End": {
+  "map": "ht_a1",
+  "rmap": "ht_a1",
+  "aw": [
+   1670,
+   942
+  ],
+  "sw": 1,
+  "wave": 1,
+  "P": [
+   897,
+   827
+  ],
+  "sdf": 194.8,
+  "brk": 6,
+  "portals": [
+   [
+    1299,
+    325
+   ]
+  ],
+  "cam": [
+   897,
+   746
+  ],
+  "mapOf": "ht_a1"
+ },
+ "a2Start": {
+  "map": "ht_a2",
+  "rmap": "ht_a2",
+  "aw": [
+   1672,
+   941
+  ],
+  "sw": 2,
+  "wave": 2,
+  "P": [
+   166,
+   882
+  ],
+  "sdf": 56.1,
+  "brk": 6,
+  "portals": null,
+  "cam": [
+   426,
+   745
+  ],
+  "mapOf": "ht_a2"
+ },
+ "errs": []
+}

@@ -1,12 +1,12 @@
 // Benchmark Ải 2 DEV (ht_a2) vs map cũ (amdia), Combat Lab N quái, rAF thật, các cỡ màn. Headless phần mềm: KHÔNG đại diện iPhone/GPU.
 // NODE_PATH=... node ht2_bench.js <ra.json> [giây] [vòng] [N quái] [WxH,...]
-const path=require('path'),fs=require('fs');const ROOT=path.resolve(__dirname,'../../../game');const L=require('../rec_lib');
+const NEW=process.env.NEWMAP||'ht_a2';const path=require('path'),fs=require('fs');const ROOT=path.resolve(__dirname,'../../../game');const L=require('../rec_lib');
 const OUT=process.argv[2]||'ht2_bench.json',SEC=+(process.argv[3]||12),ROUNDS=+(process.argv[4]||2),N=process.argv[5]||'50',SIZES=(process.argv[6]||'956x440,852x393,550x278').split(',');
 (async()=>{const res={};
- for(let r=0;r<ROUNDS;r++)for(const sz of SIZES)for(const map of['amdia','ht_a2']){const [W,H]=sz.split('x').map(Number);
+ for(let r=0;r<ROUNDS;r++)for(const sz of SIZES)for(const map of['amdia',NEW]){const [W,H]=sz.split('x').map(Number);
   const {b,pg}=await L.open(ROOT,{w:W,h:H,dsf:2,mobile:true,real:true});
-  await pg.goto('http://game.test/?dev=1'+(map==='ht_a2'?'&ht2=1':'')+'&hm=B');await pg.waitForTimeout(map==='ht_a2'?9000:4500);await pg.evaluate(()=>document.querySelector('#gpuTip')?.remove());
-  if(map!=='ht_a2'){await pg.evaluate(()=>TDST.EV('startTraining()'));await pg.waitForTimeout(2500)}
+  await pg.goto('http://game.test/?dev=1'+(map===NEW?'&ht2='+(NEW==='ht_a1'?'a1':'1'):'')+'&hm=B');await pg.waitForTimeout(map===NEW?9000:4500);await pg.evaluate(()=>document.querySelector('#gpuTip')?.remove());
+  if(map!==NEW){await pg.evaluate(()=>TDST.EV('startTraining()'));await pg.waitForTimeout(2500)}
   await pg.evaluate(()=>{const f=document.querySelector('#trP [data-t=fold]');if(f&&!/Mở bảng/.test(f.textContent))f.click()});
   await pg.evaluate(n=>{document.querySelector('#labP [data-lab="'+n+'"]').click();document.querySelector('#labP [data-lab=start]').click()},N);await pg.waitForTimeout(2500);
   await pg.evaluate(()=>{window.__bft=[];let l=performance.now();const f=t=>{window.__bft.push(t-l);l=t;window.__rf=requestAnimationFrame(f)};window.__rf=requestAnimationFrame(f)});

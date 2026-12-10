@@ -3,7 +3,7 @@ const path=require('path'),fs=require('fs');const ROOT=path.resolve(__dirname,'.
 const OUT=process.argv[2]||'ht2_collision.json';const [W,H]=(process.argv[3]||'852x393').split('x').map(Number);
 const R={};
 (async()=>{const {b,pg,errs}=await L.open(ROOT,{gender:'nam',w:W,h:H,dsf:1,mobile:true});
- await pg.goto('http://game.test/?dev=1&ht2=1');await pg.waitForTimeout(8000);
+ await pg.goto('http://game.test/?dev=1&ht2='+(process.env.HTQ||'1'));await pg.waitForTimeout(8000);
  await pg.evaluate(()=>{clearInterval(__auto);window.__stp=n=>{for(let i=0;i<n;i++)__step(1000/60)}});
  const st=(n)=>pg.evaluate(n=>__stp(n),n);
  await pg.addStyleTag({content:'#trP,#labP{display:none!important}'});
