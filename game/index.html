@@ -7693,7 +7693,7 @@ function hitDst(b){if(b.dead||b.iv>0)return;b.iv=0.14;b.hp--;b.fl=0.22;const sh=
 function drawDst(b){const im=HT2.spr[b.id+(b.dead?'b':'i')];if(!im||!im.complete||!im.naturalWidth)return;const c=X,w=im.naturalWidth,h=im.naturalHeight,x=Math.round(b.x-w/2),y=Math.round(b.y-h);c.save();c.imageSmoothingEnabled=false;c.drawImage(im,x,y);
  if(!b.dead&&b.fl>0){c.globalCompositeOperation='lighter';c.globalAlpha=Math.min(.45,b.fl*2.2);c.drawImage(im,x,y)}c.restore()}
 /* che khuất (occlusion): cắt từ chính master theo đa giác, vẽ ĐÈ lên thực thể có chân phía sau chân công trình */
-function ht2Occ(c){if(!HT2.occ.length||!G)return;for(const o of HT2.occ){let hit=false;const t=e=>e&&!e.dead&&e.x>o.x-45&&e.x<o.x+o.w+45&&e.y>o.y&&e.y-130<o.y+o.h&&e.y<o.sortY;if(t(P))hit=true;else for(const e of G.enemies){if(t(e)){hit=true;break}}if(!hit)for(const a of G.allies||[])if(t(a)){hit=true;break}if(hit){c.save();c.imageSmoothingEnabled=false;c.drawImage(o.cv,o.x,o.y);c.restore()}}}
+function ht2Occ(c){if(!HT2.occ.length||!G)return;for(const o of HT2.occ){let hit=false;const t=e=>e&&!e.dead&&e.x>o.x-45&&e.x<o.x+o.w+45&&e.y>o.y&&e.y-130<o.y+o.h&&e.y<o.sortY;if(t(P))hit=true;else for(const e of G.enemies){if(t(e)){hit=true;break}}if(!hit)for(const a of G.allies||[])if(t(a)){hit=true;break}o.a=(o.a||0)+((hit?o.al:0)-(o.a||0))*0.25;if(o.a>0.02){c.save();c.imageSmoothingEnabled=false;c.globalAlpha=o.a;c.drawImage(o.cv,o.x,o.y);c.restore()}}}/* độ đục tối đa o.al: đa giác thô, không có alpha từng điểm ảnh → để nhân vật vẫn đọc được dưới mái cổng/tán cây (xem báo cáo) */
 function ht2DbgDraw(c){if(!HT2.dbg||!G||!ht2On())return;if(!HT2.dbgCv&&HT2.mimg){const W=HT2.W,H=HT2.H,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(HT2.mimg,0,0);const id=g.getImageData(0,0,W,H),d=id.data;for(let i=0;i<d.length;i+=4){const w=d[i]>127;d[i]=w?0:230;d[i+1]=w?200:40;d[i+2]=w?80:40;d[i+3]=w?0:105}g.putImageData(id,0,0);HT2.dbgCv=cv}
  c.save();if(HT2.dbgCv)c.drawImage(HT2.dbgCv,0,0);c.lineWidth=2;for(const b of G.brk||[]){if(!b.dst)continue;const e=b.ell;c.strokeStyle=b.dead?'rgba(150,150,150,.6)':'#40e0ff';c.beginPath();c.ellipse((e[0]+e[2])/2,(e[1]+e[3])/2,(e[2]-e[0])/2,(e[3]-e[1])/2,0,0,TAU);c.stroke();c.fillStyle='#fff';c.font='10px monospace';c.textAlign='center';c.fillText(b.id+(b.ph?' PLACEHOLDER':'')+(b.dead?' (vỡ)':' hp'+b.hp),b.x,b.y-(b.dead?12:b.id==='D06'?78:70))}
  c.strokeStyle='#ffe040';c.beginPath();c.arc(P.x,P.y,ht2Clr(P.r),0,TAU);c.stroke();c.strokeStyle='#ff9040';for(const e of G.enemies){if(e.dead)continue;c.beginPath();c.arc(e.x,e.y,ht2Clr(e.r*0.8),0,TAU);c.stroke()}
@@ -7704,7 +7704,7 @@ async function ht2Load(){if(HT2.ready||HT2.loading)return;HT2.loading=true;try{c
   for(const o of man.destructibles){HT2.spr[o.id+'i']=await ld('assets/map/ht_a2/'+o.intact);HT2.spr[o.id+'b']=await ld('assets/map/ht_a2/'+o.broken)}
   ht2BuildSdf(mask);const OB={gate_roof:['gate_left','gate_right'],tree_canopy:['tree_base']};HT2.occ=[];
   for(const k in man.occlusion){const poly=man.occlusion[k].poly,xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]),bx=Math.max(0,Math.min(...xs)),by=Math.max(0,Math.min(...ys)),bw=Math.min(HT2.W,Math.max(...xs))-bx,bh=Math.min(HT2.H,Math.max(...ys))-by,cv=document.createElement('canvas');cv.width=bw;cv.height=bh;const g=cv.getContext('2d');g.beginPath();poly.forEach((p,i)=>i?g.lineTo(p[0]-bx,p[1]-by):g.moveTo(p[0]-bx,p[1]-by));g.closePath();g.clip();g.imageSmoothingEnabled=false;g.drawImage(master,-bx,-by);
-   HT2.occ.push({k,poly,x:bx,y:by,w:bw,h:bh,cv,sortY:Math.max(...(OB[k]||[]).map(n=>man.obstacle_bottoms[n].bottom))})}
+   HT2.occ.push({k,poly,x:bx,y:by,w:bw,h:bh,cv,al:k==='gate_roof'?0.5:0.35,a:0,sortY:Math.max(...(OB[k]||[]).map(n=>man.obstacle_bottoms[n].bottom))})}
   HT2.ready=true}catch(e){HT2.err=String(e);console.error('[HT2]',e)}HT2.loading=false}
 function ht2Panel(){let p=document.getElementById('ht2P');if(!p){p=document.createElement('div');p.id='ht2P';p.style.cssText='position:fixed;left:4px;top:98px;z-index:9000;background:rgba(0,0,0,.78);color:#cfe;font:10px/1.35 monospace;padding:4px 6px;border:1px solid #4a8;border-radius:4px;max-width:210px;pointer-events:auto';
    p.innerHTML='<b>ẢI 2 · HOANG THÔN NỘI VI · DEV</b><div id="ht2S"></div><div id="ht2B"></div>';document.body.appendChild(p);const B=p.querySelector('#ht2B'),btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='margin:2px 2px 0 0;font:10px monospace;padding:2px 4px;background:#183;color:#fff;border:1px solid #4a8;border-radius:3px';b.addEventListener('click',e=>{e.stopPropagation();f()});B.appendChild(b)};
@@ -9576,10 +9576,10 @@ function routeStageTick(dt){
 function spawnWavePortals(){
  G.state='play';$('#brk').hidden=true;$('#hud').hidden=false;
  if(G.route&&G.sw===ROUTE.tuyet.fork&&!G.path&&G.wave<10){
-  const py=clamp(P.y-88,165,AH-165),lx=clamp(P.x-150,155,AW-330),rx=clamp(lx+300,330,AW-155);
+  let py=clamp(P.y-88,165,AH-165),lx=clamp(P.x-150,155,AW-330),rx=clamp(lx+300,330,AW-155),py2=py;{const _mp=MAPS[G.cfg.map];if(_mp&&_mp.mask&&_mp.portal){/* 10/12 Ải 2 DEV: 2 cổng rẽ nhánh đặt quanh điểm Portal của map, trong vùng đi được */const a1=ht2Fix(_mp.portal[0]-62,_mp.portal[1]+48,40),b1=ht2Fix(_mp.portal[0]+62,_mp.portal[1]+48,40);lx=a1[0];py=a1[1];rx=b1[0];py2=b1[1]}}
   G.wavePortals=[
    {x:lx,y:py,t:0,born:G.t,path:'ven',lb:'【Cổng Ven Núi】',sub:'Ít quái · Có Suối Linh Tuyền',c:'#6ef5c8'},
-   {x:rx,y:py,t:0,born:G.t,path:'trai',lb:'【Cổng Quỷ Trại】',sub:'Thêm Tinh Anh · Rơi Tuyết Sâm',c:'#ff8a78'}
+   {x:rx,y:py2,t:0,born:G.t,path:'trai',lb:'【Cổng Quỷ Trại】',sub:'Thêm Tinh Anh · Rơi Tuyết Sâm',c:'#ff8a78'}
   ];
   G.wavePortals.forEach(p=>{[p.x,p.y]=htPt(p.x,p.y,40);portalSpawnFx(p.x,p.y)});
   notice('Lưỡng Giới Môn Khai Mở','Chạy nhân vật bước vào Cổng Ven Núi hoặc Cổng Quỷ Trại!');
@@ -9596,7 +9596,7 @@ function finishWave(){
  G.clearing=0;$('#clearBan').classList.remove('on');try{diDeckClear()}catch(_){}
  if(!G._waveLooted&&!G.chest&&!G.am&&!G.arena&&!G.training){
   for(const o of G.orbs)collect(o);G.orbs=[];
-  let cx=clamp(P.x+(P.facing>=0?115:-115),145,AW-145),cy=clamp(P.y,145,AH-145);[cx,cy]=htPt(cx,cy,40);
+  let cx=clamp(P.x+(P.facing>=0?115:-115),145,AW-145),cy=clamp(P.y,145,AH-145);[cx,cy]=htPt(cx,cy,40);if(ht2On())[cx,cy]=ht2Fix(cx,cy,40);
   G.waveChest={x:cx,y:cy,t:0,openT:0,born:G.t,open:false};
   fx({k:'ring',x:cx,y:cy,r0:12,r1:88,c:'#6ef5c8',T:0.42});sfx('taiji_open',0.55,0);
   notice('Bảo Rương Trấn Tà xuất hiện','Tiến lại mở rương thưởng trước khi lĩnh ngộ Linh Phù!');

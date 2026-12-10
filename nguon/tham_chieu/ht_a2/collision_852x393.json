@@ -192,13 +192,51 @@
   }
  ],
  "D": {
-  "samples": 20,
-  "maxAlive": 101,
-  "bad": 0,
-  "out": 0,
-  "worstMargin": 0.04,
-  "worst": null,
-  "boss": true
+  "20": {
+   "samples": 20,
+   "maxAlive": 21,
+   "bad": 0,
+   "out": 0,
+   "worstMargin": 0.26,
+   "worst": null,
+   "boss": true
+  },
+  "35": {
+   "samples": 20,
+   "maxAlive": 36,
+   "bad": 0,
+   "out": 0,
+   "worstMargin": 13.79,
+   "worst": null,
+   "boss": true
+  },
+  "50": {
+   "samples": 20,
+   "maxAlive": 51,
+   "bad": 0,
+   "out": 0,
+   "worstMargin": 0.28,
+   "worst": null,
+   "boss": true
+  },
+  "70": {
+   "samples": 20,
+   "maxAlive": 71,
+   "bad": 0,
+   "out": 0,
+   "worstMargin": 6.14,
+   "worst": null,
+   "boss": true
+  },
+  "100": {
+   "samples": 20,
+   "maxAlive": 101,
+   "bad": 0,
+   "out": 0,
+   "worstMargin": 0.01,
+   "worst": null,
+   "boss": true
+  }
  },
  "errs": []
 }

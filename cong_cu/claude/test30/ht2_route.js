@@ -12,7 +12,7 @@ const OUT=process.argv[2]||'ht2_route.json';const [W,H]=(process.argv[3]||'852x3
   const s=await pg.evaluate(()=>{const G=TDST.G,P=TDST.P;P.hp=Math.max(P.hp,1e9);let nw=0,bad=0,near=0,md=1e9;const ex=[];for(const e of G.enemies){if(e.dead||__seen.has(e))continue;__seen.add(e);nw++;const c=ht2Clr(e.r*0.8),sd=ht2Sdf(e.x,e.y),d=Math.hypot(e.x-P.x,e.y-P.y);if(sd<c-1.5){bad++;if(ex.length<3)ex.push([e.type,+e.x.toFixed(0),+e.y.toFixed(0),+sd.toFixed(1)])}if(d<180)near++;md=Math.min(md,d)}
    for(const e of G.enemies)if(!e.dead&&Math.random()<.85)TDST.kill(e);
    const po=G.wavePortals&&G.wavePortals.map(p=>[p.x,p.y]);const ch=G.waveChest?[G.waveChest.x,G.waveChest.y]:null;
-   const brk=!document.querySelector('#brk').hidden;if(brk){G.picks=0;const c=document.querySelector('#contBtn');if(c){c.disabled=false;c.click()}}
+   if(G.waveChest&&!G.waveChest.open){P.x=G.waveChest.x-30;P.y=G.waveChest.y+30;P._hx=null}const brk=!document.querySelector('#brk').hidden;if(brk){G.picks=0;const f=document.querySelector('#bbody [data-path=ven]');if(f)f.click();const c=document.querySelector('#contBtn');if(c){c.disabled=false;c.click()}}
    return{nw,bad,near,md,ex,po,ch,state:G.state,clear:G.clearing,wave:G.wave,sw:G.sw,kills:G.kills,target:G.wTarget,wK:G.wK,brk,pP:[+P.x.toFixed(0),+P.y.toFixed(0)]}});
   spawnLog.n+=s.nw;spawnLog.badSdf+=s.bad;spawnLog.nearPlayer+=s.near;spawnLog.minDist=Math.min(spawnLog.minDist,s.md);if(s.ex.length&&spawnLog.ex.length<4)spawnLog.ex.push(...s.ex);
   if(s.po&&s.po.length&&portalAt==null){portalAt=sec;R.portal=s.po;R.portalState={wave:s.wave,sw:s.sw,kills:s.kills,wK:s.wK,target:s.target}}
@@ -23,6 +23,6 @@ const OUT=process.argv[2]||'ht2_route.json';const [W,H]=(process.argv[3]||'852x3
   await pg.evaluate(()=>__stp(60));
  }
  R.spawn=spawnLog;R.endWaveAtSec=endAt;R.portalAtSec=portalAt;R.brkPanel=brkSeen;R.timeline=events.filter((_,i)=>i%30===0||i===events.length-1);
- R.portalWalk=await pg.evaluate(()=>{const G=TDST.G,P=TDST.P,p=G.wavePortals&&G.wavePortals[0];if(!p)return null;P.x=p.x-60;P.y=p.y+70;P._hx=null;return{sdfPortal:+ht2Sdf(p.x,p.y).toFixed(1),min:null}});
+ R.chestOpened=!!events.length;R.portalWalk=await pg.evaluate(()=>{const G=TDST.G,P=TDST.P,p=G.wavePortals&&G.wavePortals[0];if(!p)return null;P.x=p.x-60;P.y=p.y+70;P._hx=null;return{sdfPortal:+ht2Sdf(p.x,p.y).toFixed(1),min:null}});
  R.errs=errs.filter(e=>!/404|Failed to load|net::/.test(String(e))).slice(0,6).map(String);
  fs.writeFileSync(OUT,JSON.stringify(R,null,1));console.log(JSON.stringify(R,null,1).slice(0,3500));await b.close()})();

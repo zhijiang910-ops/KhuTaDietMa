@@ -50,11 +50,12 @@ const R={};
  // vật thể còn nguyên: chặn thật
  await pg.evaluate(()=>TDST.EV('ht2Dst()'));
  R.E3=await pg.evaluate(()=>{const G=TDST.G,P=TDST.P,out=[];for(const b of G.brk.filter(x=>x.dst)){P.x=b.x;P.y=b.y-4;P._hx=null;TDST.EV('solidPush(P,P.r)');const e=b.ell,cx=(e[0]+e[2])/2,cy=(e[1]+e[3])/2,a=(e[2]-e[0])/2,bb=(e[3]-e[1])/2;out.push({id:b.id,pushedOut:+Math.hypot(P.x-b.x,P.y-(b.y-4)).toFixed(1),q:+(((P.x-cx)/a)**2+((P.y-cy)/bb)**2).toFixed(2)})}return out});
- // ---- D: 100 quái + Boss, 20 s mô phỏng, quái không nằm trong vùng chặn
- await pg.evaluate(()=>{TDST.G.enemies.length=0;TDST.P.x=836;TDST.P.y=470;TDST.P._hx=null;TDST.EV('LAB.cur&&labStop(false);labStart(100)')});
- R.D={samples:0,maxAlive:0,bad:0,out:0,worstMargin:1e9,worst:null,boss:false};
- for(let t=0;t<20;t++){await st(60);const d=await pg.evaluate(()=>{const G=TDST.G,es=G.enemies.filter(e=>!e.dead);let bad=0,out=0,mm=1e9,worst=null;for(const e of es){const c=ht2Clr(e.r*0.8),s=ht2Sdf(e.x,e.y);if(s<c-1.5){bad++;if(!worst||s<worst.s)worst={t:e.type,x:+e.x.toFixed(0),y:+e.y.toFixed(0),s:+s.toFixed(1),c:+c.toFixed(1),boss:!!e.boss}}mm=Math.min(mm,s-c);if(e.x<0||e.y<0||e.x>__HT2.W||e.y>__HT2.H)out++}return{alive:es.length,bad,out,mm,worst,boss:es.some(e=>e.boss)}});
-  R.D.samples++;R.D.maxAlive=Math.max(R.D.maxAlive,d.alive);R.D.bad+=d.bad;R.D.out+=d.out;if(d.alive&&d.mm<R.D.worstMargin){R.D.worstMargin=+d.mm.toFixed(2);R.D.worst=d.worst}R.D.boss=R.D.boss||d.boss}
- await pg.evaluate(()=>{TDST.EV('LAB.cur&&labStop(false)');TDST.G.enemies.length=0;TDST.G.spawnQ=[]});
+ // ---- D: 20/35/50/70/100 quái + Boss, 20 s mô phỏng mỗi mức, quái không nằm trong vùng chặn
+ R.D={};
+ for(const N of[20,35,50,70,100]){await pg.evaluate(n=>{TDST.EV('LAB.cur&&labStop(false)');TDST.G.enemies.length=0;TDST.G.spawnQ=[];TDST.P.x=836;TDST.P.y=470;TDST.P._hx=null;TDST.EV('labStart('+n+')')},N);
+  const D={samples:0,maxAlive:0,bad:0,out:0,worstMargin:1e9,worst:null,boss:false};
+  for(let t=0;t<20;t++){await st(60);const d=await pg.evaluate(()=>{const G=TDST.G,es=G.enemies.filter(e=>!e.dead);let bad=0,out=0,mm=1e9,worst=null;for(const e of es){const c=ht2Clr(e.r*0.8),s=ht2Sdf(e.x,e.y);if(s<c-1.5){bad++;if(!worst||s<worst.s)worst={t:e.type,x:+e.x.toFixed(0),y:+e.y.toFixed(0),s:+s.toFixed(1),c:+c.toFixed(1),boss:!!e.boss}}mm=Math.min(mm,s-c);if(e.x<0||e.y<0||e.x>__HT2.W||e.y>__HT2.H)out++}return{alive:es.length,bad,out,mm,worst,boss:es.some(e=>e.boss)}});
+   D.samples++;D.maxAlive=Math.max(D.maxAlive,d.alive);D.bad+=d.bad;D.out+=d.out;if(d.alive&&d.mm<D.worstMargin){D.worstMargin=+d.mm.toFixed(2);D.worst=d.worst}D.boss=D.boss||d.boss}
+  R.D[N]=D}
  R.errs=errs.filter(e=>!/404|Failed to load|net::/.test(String(e))).slice(0,6).map(String);
  fs.writeFileSync(OUT,JSON.stringify(R,null,1));console.log(JSON.stringify(R,null,1).slice(0,3800));await b.close()})();
