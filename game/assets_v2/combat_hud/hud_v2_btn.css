@@ -1,0 +1,14 @@
+/* ---------- Nút: khung là ĐẾ ĐẶC đặt PHÍA SAU icon; icon GIỮ NGUYÊN cỡ V1, khung nở ra ngoài (pointer-events none) để lòng đĩa vừa icon; vùng chạm không đổi ---------- */
+html[data-hud="v2"] #hud #skills .sk:not(.emp)::after{background:none!important}
+html[data-hud="v2"] #hud #skills .sk:not(.emp)::before{content:""!important;display:block!important;position:absolute;inset:-5.5%;z-index:0;pointer-events:none;background:url(btn_skill_frame.webp?v=0912) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;animation:none!important;transform:none!important}
+html[data-hud="v2"] #hud #skills .sk:not(.emp):active::before{background-image:url(btn_skill_pressed.webp?v=0912)!important}
+html[data-hud="v2"] #hud #skills .sk.off:not(.emp)::before{background-image:url(btn_skill_disabled.webp?v=0912)!important}
+html[data-hud="v2"] #hud #skills .sk.au[data-i="b"]::before{background-image:url(btn_attack_frame.webp?v=0912)!important}
+html[data-hud="v2"] #hud #skills .sk.au:not([data-i="b"])::before{background-image:url(btn_secondary_frame.webp?v=0912)!important}
+/* Ultimate: đế vàng "sẵn sàng" chỉ khi không đang hồi chiêu (thay cho animation) */
+html[data-hud="v2"] #hud #skills .sk.ult5{animation:none!important}
+html[data-hud="v2"] #hud #skills .sk.ult5:not(.emp)::before{background-image:url(btn_ultimate_ready.webp?v=0912)!important}
+html[data-hud="v2"] #hud #skills .sk.ult5.cooling:not(.emp)::before{background-image:url(btn_ultimate_cooldown.webp?v=0912)!important}
+/* Lướt: icon là nền của nút → khung đặt TRÊN với lỗ khoét tròn (mask tĩnh) */
+html[data-hud="v2"] #hud #dashBtn::after{inset:-14%!important;background:url(btn_secondary_ring.webp?v=0912) center/100% 100% no-repeat!important}
+html[data-hud="v2"] #hud #skills .sk.ult5:not(.emp)::before{inset:-7.5%!important}

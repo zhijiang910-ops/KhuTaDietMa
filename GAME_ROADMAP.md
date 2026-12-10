@@ -98,5 +98,11 @@ Chủ game yêu cầu ghi nhớ mục 2 và 3 của bản rà soát, chưa tri�
 - [RAID_DESIGN_MASTER.md](RAID_DESIGN_MASTER.md): giữ tên 8 Bí Cảnh, boss, phân tầng và roster 3–4 Bí Cảnh đầu.
 Không sáng tác lại tên khi tiếp tục P16/P17. Phân biệt LOCKED với BASELINE; phần chưa khôi phục đầy đủ cần đối chiếu, không tự điền. Chỉ lưu tài liệu, không đổi thứ tự ưu tiên.
 
+
+## Ưu tiên PLAYABLE FIRST — Combat AI Core (08/12, chủ game duyệt triển khai sớm)
+- Phạm vi Alpha 0.1: Lv45, 3 map Lịch Luyện, 9 tầng Địa Ngục, Mao Sơn/Thiên Cương/Trảm Yêu Ty/Cửu U Tông; giữ roadmap dài hạn. Ba đợt: hoàn thiện sảnh/HUD; combat, trang bị/drop, quái, class, Dị Sự; 4 Thần Giáng và popup. Combat AI Core được ưu tiên tích hợp sớm song song UI nếu phạm vi code không xung đột.
+- Tái sử dụng P05/P06/P15/P17/P07, không tạo engine trùng. Spawn Director và Density Budget theo mục 7; Aggro Range tách Attack Range; kiểm tầm đánh, hitbox thực tế và đường nhìn khi cần; windup/recovery; đòn hụt nếu né khỏi vùng trúng. Ranged Attack Token theo mục 7; thêm melee token baseline 3/4/5 theo 3 map, separation, chọn hướng tiếp cận, tránh vật cản nhẹ; không khóa người chơi bằng bao vây. CC protection, Monster Power Budget và phân bổ quái theo ải; hệ số chưa khóa. Boss dùng cơ chế riêng có telegraph. Không scale sức mạnh theo trang bị người chơi hoặc giảm thưởng theo thiết bị.
+- Kiểm tra runtime hiện có trước khi sửa, giữ save/checkpoint/Pause, quota và Dị Sự riêng; Combat Lab + test gameplay thật trước cân bằng. P0 luôn ưu tiên. Không coi ghi roadmap là đã tích hợp code.
+
 ## Cách duy trì
 Mỗi phiên cập nhật đúng dòng liên quan khi nhận việc, đổi trạng thái, gặp blocker hoặc bàn giao; dùng Task ID và liên kết commit/test trong TASK_QUEUE. Không sao chép log kỹ thuật. Nếu chưa push hoặc chưa kiểm chứng, ghi UNVERIFIED/REVIEW. Khi có xung đột, đối chiếu nguồn chính thức và ghi rõ chênh lệch; không tự sửa quyết định đã khóa. Báo cáo 09:00/21:00 giờ Việt Nam đọc main, đối chiếu thay đổi, nêu việc cần duyệt và bước tiếp theo; không tự sửa code.

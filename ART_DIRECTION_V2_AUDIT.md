@@ -1,0 +1,69 @@
+# ART DIRECTION V2 · BÁO CÁO KIỂM KÊ (09/12)
+> **TRẠNG THÁI (cập nhật 09/12, chủ game chốt): V2 = hướng chính thức, đang THỬ NGHIỆM qua `?art=v2` (V1 vẫn mặc định). Quy chuẩn đầy đủ: `AI_RULES.md` mục 9.** Phần kiểm kê bên dưới là bản ghi lúc bắt đầu, chưa thay đổi mỹ thuật tại thời điểm đó.
+
+> **Cập nhật hiệu năng 09/12 (điều tra DOM + stress 30 phút):** số "DOM 5711" là bộ đếm CDP gồm node đã tách chờ GC (dao động 3000–5100 ở cả V1 và V2), không phải rò rỉ; DOM thật V1 ≈1280, V2 ≈1313. Stress 30 phút song song V1/V2 (21 chu kỳ Lịch Luyện + Pause/Resume + Bỏ trận + Combat Lab Boss): FPS tương đương trong nhiễu, heap/DOM/listener/timer/animation phẳng sau khởi động, 0 lỗi JS. Bảng hiệu năng DEV `?perf=1` có 1% low, P95/P99, DOM, heap để chủ game tự đo trên iPhone. Chưa kiểm GPU/iPhone thật nên chưa chuyển V2 mặc định. Chi tiết: `TASK_QUEUE.md`, `nguon/tham_chieu/art_v2_stress/`.
+
+
+Phạm vi: chỉ đo và đề xuất. Không đổi mỹ thuật, gameplay, công thức, UI, Cáo Thị, Dị Sự. Asset V1 nguyên vẹn.
+Công cụ mới (chỉ đo, không đụng game): `cong_cu/claude/test30/art_audit.js`. Số liệu thô: `docs/art_audit_956x440_09-12.json`.
+
+## 1. Kiểm kê VFX môn phái (file trong `game/assets`)
+| Phái | Icon (file/KB) | VFX (file/KB) |
+|---|---|---|
+| Mao Sơn | 14 / 1430 | 25 / 2418 |
+| Thiên Cương | 14 / 1558 | 24 / 3102 |
+| Trảm Yêu Ty | 14 / 1321 | 23 / 3528 |
+| Phá Sát | 14 / 1275 | 25 / 1649 |
+| Cửu U | 16 / 1708 | 15 / 3008 |
+| Truy Nguyệt | 14 / 1402 | 18 / 1009 |
+| Câu Hồn (ẩn) | 11 / 984 | 7 / 1105 |
+| Bạch Cốt (ẩn) | 11 / 239 | 9 / 1076 |
+43 VFX có cạnh ≥512 px (nặng nhất ~325 KB). Ba phái Mao Sơn/Thiên Cương/Trảm Yêu đang FINAL_LOCKED: mọi đề xuất dưới đây cho các phái này cần lệnh mở khóa của mày.
+
+## 2. Đo che khuất (956×440 DPR2, Luyện Công, 8 quái giả, mỗi chiêu đo ~4–6 s)
+occH = % diện tích hộp nhân vật bị lớp phủ trước che (p95). Trừ "nền" (đứng yên, đã gồm aura/viền của chính nhân vật).
+| Phái | nền | Q | F | C | X | V | cả 5 chiêu trong 0,8 s |
+|---|---|---|---|---|---|---|---|
+| Mao Sơn | 17 | 28 | **67** | 30 | 40 | 19 | **88** |
+| Thiên Cương | 63* | 60 | 72 | 60 | **94** | 68 | **96** |
+| Trảm Yêu | 31 | 57 | **73** | 56 | **73** | 36 | **100** |
+| Phá Sát | 31 | 44 | 29 | 26 | 46 | 33 | 20 |
+| Cửu U | 56* | 38 | 32 | 32 | 44 | 37 | 32 |
+| Truy Nguyệt | 7 | 13 | 28 | 27 | 49 | 24 | 47 |
+| Câu Hồn | 6 | 18 | 24 | 31 | 18 | 21 | 55 |
+*nền cao do chính aura/chuông của phái đứng sau/trên nhân vật; đọc theo mức tăng so với nền.
+- **Che nặng (tăng >35 điểm so với nền):** Mao Sơn F, Trảm Yêu F và X, Trảm Yêu cả 5 chiêu (100%), Thiên Cương X và cả 5 chiêu, Truy Nguyệt X, Mao Sơn cả 5 chiêu.
+- **Độ rối toàn màn** (tổng diện tích lớp phủ × độ đục / diện tích màn, nền ~6–9%): đỉnh ở Trảm Yêu X (18% p95, 26% max), cả 5 chiêu Mao Sơn/Trảm Yêu (21%); số lượt vẽ đồng thời đỉnh 61 (Mao Sơn), 49 (Trảm Yêu).
+- **Cảnh báo nguy hiểm (occHz):** số đo nhiễu (hộp cảnh báo thử đặt cạnh người, lẫn hiệu ứng nền của chính phái). Có tín hiệu lệch đáng ngờ ở Trảm Yêu F (85%), Phá Sát X (100%), Truy Nguyệt X (87%): cần đo lại bằng vùng cảnh báo thật của Boss (Telegraph Engine) trước khi kết luận.
+- **Chưa đo được:** che quái (`occE` trả null, hook chưa bắt được sprite quái); FPS máy thật.
+
+## 3. Phân loại đề xuất (chờ mày duyệt)
+- **Giữ nguyên:** Cửu U (che ≤ nền +0…), Phá Sát (trừ X vùng cảnh báo), Truy Nguyệt Q/F/C/V, Câu Hồn (đang ẩn), Mao Sơn Q/C/V, Trảm Yêu V.
+- **Cần tinh chỉnh (giảm độ đục/cỡ lớp phủ phía trước, đẩy lớp phụ ra sau nhân vật):** Mao Sơn X, Thiên Cương Q/F/C/V, Trảm Yêu Q/C, Truy Nguyệt X, Phá Sát X.
+- **Cần làm lại tổ hợp (bỏ lớp thừa):** Mao Sơn F, Trảm Yêu F + X, Thiên Cương X.
+- **Luật chung đề nghị:** vật thể 3D đặc giữ đục nhưng chỉ ở sau/cạnh nhân vật; lớp phủ trước nhân vật ≤ 25% hộp nhân vật; tối đa 3 lớp mỗi chiêu; đòn kết thúc mới được to.
+
+## 4. Combat HUD: chi tiết trang trí dư (không bỏ chức năng)
+- 69 khối `<style id=…>` chồng nhau; **4 thế hệ asset HUD cùng tồn tại**: `ui/hud` (3,4 MB/23 file), `hud_v2` (0,3), `hud_v3` (0,2), `hud_v5` (1,3, tổng 209 file ≈ 5,2 MB).
+- Ứng viên giảm trang trí (giữ nguyên bố cục và chức năng): ống + ngọn lửa + Thái Cực/Ấn trên thanh trung tâm (giữ % và tên), lớp texture/viền phát sáng vòng Nộ Thần Giáng, góc hồi văn và phù văn hai bên Phù Văn thông báo, khung đồng nhiều lớp quanh tiền tệ trong trận, quầng/bóng của orb Huyết–Linh Châu, vòng viền đôi quanh nút kỹ năng, lớp HD-2D (bụi, vignette, rim) chồng thêm trên vignette cũ.
+- Gom khối CSS và bỏ asset thế hệ cũ chỉ làm sau khi V2 chạy ổn (rollback = giữ cả hai).
+
+## 5. Phương án môi trường thử V2 (chưa triển khai)
+- **Công tắc:** `?art=v2` (hoặc `localStorage tdst_art`), mặc định V1. V1 không bị sửa file.
+- **Ảnh JS:** thư mục song song `game/assets_v2/` + `manifest.json` (danh sách ảnh bị thay). Tại chỗ gán `Image.src` có sẵn (đã có bộ chặn `__bootQ` ở đầu trang) chỉ đổi đường dẫn khi V2 bật và ảnh có trong manifest; ảnh không có thì dùng V1. Chỉ tải manifest khi V2 bật.
+- **Ảnh CSS (border-image, nền):** `assets_v2/art_v2.css` nạp khi V2 bật, ghi đè theo selector (cách `caoThiV3` đã làm).
+- **So sánh:** phím tắt dev + nút ở bảng `?dev=1` đổi V1/V2 tại chỗ; chế độ chia đôi dùng lại VFX Studio. Chạy lại `art_audit.js` cho cả hai để có số liệu trước/sau.
+- **Rollback:** tắt cờ hoặc xóa `assets_v2`; V1 không đổi.
+
+## 6. Phương án sprite nhân vật 200 px, canvas 256×256 (chưa triển khai)
+- Hiện tại: con rối `PUPPET_SPEC` canvas 128, nhân vật cao 104 px thế giới (vẽ 1:1, ghim theo 5 tọa độ), va chạm `P.r` tách riêng khỏi sprite.
+- Đề xuất: `PUPPET_SPEC_256` (CANVAS 256, chiều cao 200, các mốc đầu/cổ/hông/chân/cột sống/chốt tay nhân đôi ở hệ 256 do bên làm sprite cung cấp) chọn theo `naturalWidth` của ảnh. Vẽ với tỉ lệ 104/200 = 0,52 nên **nướng sẵn một lần** (`bakeFor`) về đúng kích thước màn hình rồi mới ghép lên canvas để không mờ/răng cưa. Chốt tay, socket vũ khí, nhún/nghiêng chạy (đang là số nguyên pixel) quy đổi sang đơn vị thế giới. Hitbox, tốc độ, tầm và công thức không đụng. Cần: mốc tọa độ + 1 ảnh mẫu 256 để thử trước khi làm cả bộ.
+
+## 7. Bảo toàn asset V1
+Không file nào bị đổi/xóa trong đợt này. Chỉ thêm: `art_audit.js`, `docs/art_audit_956x440_09-12.json`, file báo cáo này.
+
+## Câu hỏi cần mày quyết
+1. Mở khóa tạm 3 phái FINAL_LOCKED để chỉnh VFX (Mao Sơn F/X, Thiên Cương X, Trảm Yêu F/X)?
+2. Duyệt luật "lớp phủ trước nhân vật ≤ 25%, tối đa 3 lớp"?
+3. Duyệt cơ chế V2 `?art=v2` + `assets_v2/` ở mục 5 để tao dựng khung?
+4. Gửi mốc tọa độ + ảnh mẫu sprite 256 để tao làm bộ nướng.

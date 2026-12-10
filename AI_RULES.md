@@ -108,3 +108,11 @@ ART DIRECTION LOCK (08/12, chủ game duyệt): bắt buộc phân loại theo s
 - Phân biệt góp ý, giả thuyết, quyết định đã duyệt và nhiệm vụ thực thi. Ưu tiên thử nghiệm nhỏ khi chưa đủ bằng chứng; không tuyên bố đã test hoặc đạt khi chưa kiểm chứng. Không biến mọi ý tưởng thành task ngay.
 - Chủ động quyết định các chi tiết kỹ thuật/mỹ thuật nhỏ, đảo ngược được trong phạm vi được giao. Quyền phản biện không đồng nghĩa quyền tự sửa nội dung LOCKED, Master, Final, save hoặc mở rộng phạm vi; tuân thủ các mục an toàn và phối hợp ở trên. Sau khi tranh luận và chủ game chốt, thực hiện quyết định đã duyệt; chỉ mở lại khi có vấn đề mới đáng kể.
 - Mục tiêu là làm game tốt hơn, không phải làm chủ game hài lòng bằng mọi câu trả lời. Báo cáo ngắn, trung thực, có trách nhiệm với đề xuất và kết quả.
+
+## 9. ART DIRECTION V2 (chủ game chốt 09/12) — mọi AI phải theo
+- **V2 là hướng mỹ thuật CHÍNH THỨC** (phong cách Huyền Thiết Trấn Ma: nhân vật Huyền Mặc 120 px, HUD, thanh tiến độ, thanh Boss, asset mới). KHÔNG duy trì hai hệ thống song song lâu dài.
+- **Trạng thái hiện tại: THỬ NGHIỆM, V1 vẫn mặc định.** Một tham số duy nhất `?art=v2` bật TẤT CẢ hạng mục V2 đã tích hợp (không chia tham số cho người chơi thử; `?artoff=bar,hp,joy,btn,hm` chỉ để chẩn đoán hiệu năng). Asset V2 nằm `game/assets_v2/`, asset V1 giữ nguyên để rollback.
+- **Điều kiện chuyển V2 thành mặc định (cả 3 phải đạt):** (1) đạt yêu cầu mỹ thuật, (2) KHÔNG suy giảm hiệu năng so V1 (benchmark tương đương: cùng số quái, viewport, thời gian, thiết bị; báo FPS, frame time, memory, độ ổn định), (3) chủ game nghiệm thu. Sau đó đổi mặc định sang V2, giữ V1 làm rollback tạm thời rồi dọn phần triển khai dư thừa.
+- **Không đánh đổi hiệu năng lấy mỹ thuật.** Được tối ưu texture/asset HUD nhưng giữ nguyên file nguồn, thiết kế, độ sắc nét, tỷ lệ, chi tiết. Tìm nguyên nhân tụt FPS bằng đo đạc từng hạng mục, không mặc định quy cho kích thước ảnh.
+- **Không thu nhỏ icon nút** và không giảm vùng cảm ứng so V1. Không đổi gameplay, hitbox, điều khiển, dữ liệu, thông tin hiển thị đã chốt.
+- Chi tiết kỹ thuật/số đo: `ART_DIRECTION_V2_AUDIT.md`, `TASK_QUEUE.md` (mục 09/12), `CLAUDE.md`.

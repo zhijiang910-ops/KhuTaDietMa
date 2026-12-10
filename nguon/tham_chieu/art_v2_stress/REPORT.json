@@ -1,0 +1,160 @@
+{
+ "v1": {
+  "mẫu": 211,
+  "phút": 30.1,
+  "chu kỳ": 21,
+  "meta": {
+   "done": 1,
+   "cycles": 21,
+   "samples": 211,
+   "errsJS": 0,
+   "errSample": []
+  },
+  "route": {
+   "fps tb": 57.4,
+   "1%low trung vị": 29.9,
+   "1%low min": 14,
+   "P95 trung vị": 16.8,
+   "P99 trung vị": 33.4,
+   "max": 233,
+   "khựng>50ms/mẫu": 0.2,
+   "n mẫu": 63
+  },
+  "lab+boss": {
+   "fps tb": 54.5,
+   "1%low trung vị": 29.9,
+   "1%low min": 14.4,
+   "P95 trung vị": 33.3,
+   "P99 trung vị": 33.4,
+   "max": 217,
+   "khựng>50ms/mẫu": 0.2,
+   "n mẫu": 63
+  },
+  "pause": {
+   "fps tb": 59.3,
+   "1%low trung vị": 59.5,
+   "1%low min": 20,
+   "P95 trung vị": 16.7,
+   "P99 trung vị": 16.8,
+   "max": 50,
+   "khựng>50ms/mẫu": 0.0,
+   "n mẫu": 42
+  },
+  "sảnh sau GC": {
+   "heap MB đầu→cuối": [
+    10,
+    13.4
+   ],
+   "DOM live đầu→cuối": [
+    1051,
+    1319
+   ],
+   "CDP nodes đầu→cuối": [
+    2627,
+    3035
+   ],
+   "listener đầu→cuối": [
+    1008,
+    1124
+   ],
+   "timeout/interval đầu→cuối": [
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     9
+    ]
+   ],
+   "anim": [
+    18,
+    18
+   ],
+   "số mốc sảnh": 43
+  },
+  "heap max": 13.4,
+  "DOM live max": 1435,
+  "CDP nodes max": 5073,
+  "listener max": 1131
+ },
+ "v2": {
+  "mẫu": 211,
+  "phút": 30.1,
+  "chu kỳ": 21,
+  "meta": {
+   "done": 1,
+   "cycles": 21,
+   "samples": 211,
+   "errsJS": 0,
+   "errSample": []
+  },
+  "route": {
+   "fps tb": 57.1,
+   "1%low trung vị": 29.9,
+   "1%low min": 15.4,
+   "P95 trung vị": 16.8,
+   "P99 trung vị": 33.4,
+   "max": 200,
+   "khựng>50ms/mẫu": 0.3,
+   "n mẫu": 63
+  },
+  "lab+boss": {
+   "fps tb": 55.6,
+   "1%low trung vị": 29.9,
+   "1%low min": 21.1,
+   "P95 trung vị": 33.3,
+   "P99 trung vị": 33.4,
+   "max": 117,
+   "khựng>50ms/mẫu": 0.2,
+   "n mẫu": 63
+  },
+  "pause": {
+   "fps tb": 59.0,
+   "1%low trung vị": 44.8,
+   "1%low min": 24,
+   "P95 trung vị": 16.8,
+   "P99 trung vị": 16.8,
+   "max": 50,
+   "khựng>50ms/mẫu": 0,
+   "n mẫu": 42
+  },
+  "sảnh sau GC": {
+   "heap MB đầu→cuối": [
+    10,
+    11.9
+   ],
+   "DOM live đầu→cuối": [
+    1056,
+    1355
+   ],
+   "CDP nodes đầu→cuối": [
+    2634,
+    3089
+   ],
+   "listener đầu→cuối": [
+    1009,
+    1126
+   ],
+   "timeout/interval đầu→cuối": [
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     9
+    ]
+   ],
+   "anim": [
+    18,
+    18
+   ],
+   "số mốc sảnh": 43
+  },
+  "heap max": 11.9,
+  "DOM live max": 1470,
+  "CDP nodes max": 5053,
+  "listener max": 1133
+ }
+}

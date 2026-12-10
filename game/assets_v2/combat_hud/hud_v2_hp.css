@@ -1,0 +1,20 @@
+/* COMBAT HUD V2 · THỬ NGHIỆM (chỉ nạp khi link có ?hud=v2; kèm thanh tiến độ + Boss qua assets_v2/art_v2.*). Nguồn: Combat_HUD_V2.zip (PNG→webp lossless, không sửa mỹ thuật).
+   Giữ nguyên DOM/logic/bố cục: chỉ đổi hình. Ô icon HP/MP (bát giác trong khung) để TRỐNG. */
+/* ---------- HP/MP: khung 1012×84 (HP, trên) / 890×73 (MP, dưới, lệch phải) ---------- */
+html[data-hud="v2"] #hud #vbars{gap:3px!important}
+html[data-hud="v2"] #hud #vbars .vr{display:block!important;position:relative!important;gap:0!important;height:auto!important;width:100%!important;aspect-ratio:1012/84;margin:0!important;padding:0!important}
+html[data-hud="v2"] #hud #vbars .vr.mp{aspect-ratio:890/73;width:87.94%!important;margin-left:auto!important}
+html[data-hud="v2"] #hud #vbars .vr::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:4;pointer-events:none;background:url(hp_frame.webp?v=0912) 0 0/100% 100% no-repeat}
+html[data-hud="v2"] #hud #vbars .vr.mp::after{background-image:url(mp_frame.webp?v=0912)}
+html[data-hud="v2"] #hud #vbars .vr .ve{position:absolute!important;left:0;top:0;width:11%!important;height:100%!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html[data-hud="v2"] #hud #vbars .vr .vt{position:absolute!important;left:11.17%;top:14%;width:85.97%!important;height:67.5%!important;flex:none!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;--c:0}
+html[data-hud="v2"] #hud #vbars .vr.mp .vt{left:11.12%;top:15%;width:85.96%!important;height:68%!important}
+html[data-hud="v2"] #hud #vbars .vr .vt .tr{left:0!important;right:0!important;top:0!important;bottom:0!important;border-radius:0!important;box-shadow:none!important;background:url(hp_background.webp?v=0912) 0 0/100% 100% no-repeat!important}
+html[data-hud="v2"] #hud #vbars .vr.mp .vt .tr{background-image:url(mp_background.webp?v=0912)!important}
+html[data-hud="v2"] #hud #vbars .vr .vt .tr #hpfill{background:url(hp_fill.webp?v=0912) 0 0/100cqw 100% no-repeat!important}
+html[data-hud="v2"] #hud #vbars .vr .vt .tr #mpfill{background:url(mp_fill.webp?v=0912) 0 0/100cqw 100% no-repeat!important}
+html[data-hud="v2"] #hud #vbars .vr.mp .vt .tr .gh{opacity:.28!important}
+/* vệt tụt máu dùng chính texture fill (V5 cũ lệch cỡ/vị trí); overlay V5 cũ ẩn trong thử nghiệm */
+html[data-hud="v2"] #hud #vbars .vr .vt .tr .gh{background:url(hp_fill.webp?v=0912) 0 0/100cqw 100% no-repeat!important;opacity:.38!important}
+html[data-hud="v2"] #hud #vbars .vr.mp .vt .tr .gh{background-image:url(mp_fill.webp?v=0912)!important}
+html[data-hud="v2"] #hud #vbars .vr .vt .v5o{display:none!important}

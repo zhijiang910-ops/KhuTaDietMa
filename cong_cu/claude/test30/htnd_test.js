@@ -6,7 +6,7 @@ const J=JSON.parse(fs.readFileSync('/home/user/KhuTaDietMa/nguon/master_amgioi/h
  await pg.evaluate(()=>TDST.EV("sel.map='amdia'"));await pg.evaluate(()=>TDST.newRun());
  for(let i=0;i<300;i++){await pg.evaluate(()=>{for(let j=0;j<4;j++)__step(1000/60)});await pg.waitForTimeout(20);if(await pg.evaluate(()=>TDST.G&&TDST.G.state==='play'&&TDST.G.t>1))break}
  const ev=s=>pg.evaluate(s=>TDST.EV(s),s);const step=n=>pg.evaluate(n=>{for(let j=0;j<n;j++)__step(1000/60)},n);
- await ev(`window.__T=1;G.evT=1e9;P.hp=P._mh=1e9;S.hp=1e9;G.spawnQ=[];G.enemies.forEach(e=>e.dead=1);G.wTarget=1e9;window.__noKill=()=>{G.enemies.forEach(e=>{if(!e._keep)e.dead=1});G.spawnQ=[];G.pause_=0}`);
+ await ev(`window.__T=1;if(G.cai)G.cai.q=1e9;G.waveDur=1e9;G.evT=1e9;P.hp=P._mh=1e9;S.hp=1e9;G.spawnQ=[];G.enemies.forEach(e=>e.dead=1);G.wTarget=1e9;window.__noKill=()=>{G.enemies.forEach(e=>{if(!e._keep)e.dead=1});G.spawnQ=[];G.pause_=0}`);
  const R={};
  // ---- đường đi có khoảng trống (A* trên lưới 8px, SDF>=r) + nút thắt
  const plan=await ev(`(()=>{const C=8,gw=200,gh=150,ok=(x,y,r)=>htS(x*C+4,y*C+4)>=r;
@@ -39,9 +39,9 @@ const J=JSON.parse(fs.readFileSync('/home/user/KhuTaDietMa/nguon/master_amgioi/h
  // ---- D. bước dài (kỹ năng lao/teleport ngắn) không xuyên vật: nhảy 120px qua giếng
  R.sweep=JSON.parse(await ev(`(()=>{P.x=380;P.y=900;P._hx=null;htPush(P,14);const a=[P.x,P.y];P.x=480;P.y=780;htPush(P,14);return JSON.stringify({tu:a.map(Math.round),den:[P.x|0,P.y|0],S:+htS(P.x,P.y).toFixed(1)})})()`));console.log('D quét bước dài',R.sweep);
  // ---- E. AI tìm đường: 20 quái cận chiến rải ngẫu nhiên, người chơi đứng ở sân trùm 15 s
- const ai=async(px,py,lab)=>{await ev(`G.enemies.forEach(e=>e.dead=1);G.enemies=[];P.x=${px};P.y=${py};P._hx=null;G.cam.x=P.x;G.cam.y=P.y;window.__noKill=()=>{G.spawnQ=[]};Math.random=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();for(let i=0;i<20;i++){const k=HT.good[(Math.random()*HT.good.length)|0];const e=spawnEnemy('can',(k%HT.gw+.5)*HT.C,((k/HT.gw|0)+.5)*HT.C);e._keep=1;e.dmg=0}`);
+ const ai=async(px,py,lab)=>{await ev(`if(G.cai)G.cai.q=1e9;G.waveDur=1e9;G.waveT=0;G.enemies.forEach(e=>e.dead=1);G.enemies=[];P.x=${px};P.y=${py};P._hx=null;G.cam.x=P.x;G.cam.y=P.y;window.__noKill=()=>{G.spawnQ=[]};Math.random=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();for(let i=0,tr=0;i<20&&tr<5000;tr++){const k=HT.good[(Math.random()*HT.good.length)|0];const dd=Math.hypot((k%HT.gw+.5)*HT.C-P.x,((k/HT.gw|0)+.5)*HT.C-P.y);if(dd<250||dd>600)continue;i++;const e=spawnEnemy('can',(k%HT.gw+.5)*HT.C,((k/HT.gw|0)+.5)*HT.C);e._keep=1;e.dmg=0;e.hp=e.mhp=1e9}`);
   const pos=[];for(let s=0;s<15;s++){await step(60);pos.push(JSON.parse(await ev(`JSON.stringify(G.enemies.filter(e=>!e.dead&&e._keep).map(e=>[e.x|0,e.y|0,Math.hypot(e.x-P.x,e.y-P.y)|0,htS(e.x,e.y)|0]))`)))}
-  const f=pos[pos.length-1],p3=pos[pos.length-4];const reach=f.filter(e=>e[2]<120).length,stk=f.filter((e,i)=>e[2]>=120&&p3[i]&&Math.hypot(e[0]-p3[i][0],e[1]-p3[i][1])<20).length,inW=Math.min(...pos.flat().map(e=>e[3]));
-  await pg.screenshot({path:`${OUT}/ai_${lab}.png`});return {quai:f.length,toi_gan:reach,ket_xa:stk,minSDF_quai:inW}};
+  const f=pos[pos.length-1],p3=pos[pos.length-4];const reach=f.filter(e=>e[2]<260).length,stk=f.filter((e,i)=>e[2]>=300&&p3[i]&&Math.hypot(e[0]-p3[i][0],e[1]-p3[i][1])<20).length,inW=Math.min(...pos.flat().map(e=>e[3]));
+  await pg.screenshot({path:`${OUT}/ai_${lab}.png`});return {quai:f.length,vao_vong_260:reach,ket_xa_300:stk,minSDF_quai:inW}};
  R.ai_boss=await ai(920,260,'san_trum');R.ai_lang=await ai(560,800,'giua_lang');R.ai_cong=await ai(800,1160,'cong');console.log('E AI',R.ai_boss,R.ai_lang,R.ai_cong);
  R.loi=[...new Set(errs.map(String))].filter(e=>!/404|Failed to load/.test(e)).slice(0,6);console.log('lỗi',R.loi);fs.writeFileSync(OUT+'/ket_qua.json',JSON.stringify(R,null,1));await b.close()})();
