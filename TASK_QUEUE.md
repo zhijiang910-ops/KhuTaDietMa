@@ -22,6 +22,7 @@
 | BUG-PAUSE | Pause vẫn đánh tiếp | Claude | kiểm runtime | DONE 08/12 (không tái hiện; 10 s + 3 s thật không đổi trạng thái) | `test30/p0_pause_touch.js` |
 | BUG-HP | HP/MP NaN | Claude | `nanTrap(P)` ghi dòng code đầu tiên ra NaN, không đổi giá trị | DOING (chưa tái hiện; 6 phái × Lịch Luyện/Bí Cảnh 60 s) | `test30/p0_nan.js`; cần chủ game gửi dòng `HP/MP NaN` trong bảng Đo hiệu năng nếu gặp |
 | P07 | Combat Lab Stress Test (DEV, Luyện Công, `?dev=1`) | Claude | khối `08/12 P07 COMBAT LAB` (`LAB`, `labStart/labStop/labTick/labExport`), `<style id="labCss">` | TECH 08/12 (fixture mô phỏng, đo PC headless) | `test30/hud_lab.js`; cần số đo điện thoại thật |
+| MAP-HTND | Hoang Thôn Nghĩa Địa FINAL V1 · collision test (bật bằng `?htnd=1`, map cũ giữ mặc định) | Claude | `game/index.html` khối `09/12 MAP-HTND` (`HT`, `htBuild`, `htS`, `htPush`, `htPlace`, `htEdgePos`, `setWorld`, `mapStart`, `htDbgDraw`), `solidPush`, `buildDecor`, `edgePos`, `spawnEnemy`, `evSpot`, cổng/rương; asset `game/assets/map/htnd/`; nguồn `nguon/master_amgioi/htnd/` | REVIEW 10/12 | test `test30/htnd_smoke.js`, `htnd_test.js`, `htnd_bench.js`; D01–D08 chưa bật; chưa kiểm iPhone thật |
 
 
 ### Bổ sung 08/12 — quyết định chủ game
