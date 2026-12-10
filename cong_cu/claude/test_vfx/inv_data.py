@@ -95,7 +95,7 @@ dict(id='ms_v',name='V · Huyền Thiên Kim Quang Chú (khiên) + gọi Linh Ki
   C('Đĩa dưới chân','ms_ward2.webp','320×320','200 ép dọc 0,64; xoay 0,9 rad/s',BL,'0,5, hiện 0,15 s, mờ 0,25 s cuối','lớp NỀN (msWardGround)','3,5 s'),
   C('Vòng kim quang','(nét canvas)','—','elip 62×70 tại P.y−46; nét vàng #ffd86a 4,2 px + nét đứt kem + quầng cộng sáng nét 11 px','lighter cho quầng','0,62 × (0,75+0,06 sin 4t)','lớp fx trên (msWardRing)','3,5 s'),
   C('Ba bùa hộ vệ','ms_talisman.webp','256×384','cao ~19,6; quỹ đạo elip 60×28; không làm mịn',BL,'theo vòng','lớp fx trên','xoay phase t×1,6'),
-  C('Sóng sấm khi vỡ khiên','set_no_vang.webp (nếu còn) + vòng','—','vòng r20→160 #ffd45a; fx set_no_vang sc 1,3',BL,'0,85','lớp fx','0,4–0,7 s')],
+  C('Sóng sấm khi vỡ khiên','set_no_vang.png + vòng','—','vòng r20→160 #ffd45a; fx set_no_vang sc 1,3',BL,'0,85','lớp fx','0,4–0,7 s')],
  timeline=[[0.0,'Bấm V: vòng ring r16→110 (0,3 s), vòng kim quang bung, gọi 3 Linh Kiếm'],[0.2,'Hết bung'],[3.5,'Hết giờ (hoặc khiên vỡ sớm hơn): nổ sấm đẩy lùi nếu vỡ']],
  damage={'area':'khiên quanh người; nổ khi vỡ tròn r160','timing':'khi khiên vỡ','amount':'60% Công Phép, đẩy lùi mạnh, rung 6; khiên 20% Máu tối đa'},
  visual_range='vòng 124×140 hiển thị',

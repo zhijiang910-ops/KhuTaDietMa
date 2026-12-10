@@ -27,7 +27,7 @@ for sub in ['VIDEOS/GAMEPLAY','VIDEOS/ISOLATED','VIDEOS/SLOW_MOTION','VIDEOS/DEB
 used=set()
 for sk in INV:
     for c in sk['components']:
-        for m in re.findall(r'([a-z0-9_]+\.webp)',c['asset']):used.add(m)
+        for m in re.findall(r'([a-z0-9_]+\.(?:webp|png))',c['asset']):used.add(m)
 assets=[]
 for f in sorted(used):
     p=os.path.join(G,'assets/vfx',f)
