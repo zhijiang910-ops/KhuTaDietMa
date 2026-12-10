@@ -1,0 +1,204 @@
+{
+ "ready": {
+  "ready": true,
+  "aw": [
+   1672,
+   941
+  ],
+  "map": "ht_a2",
+  "walkPct": 45.30038907343634
+ },
+ "A": {
+  "total": 393756,
+  "maskPct": 45.3,
+  "perClearance": {
+   "14": {
+    "reachPct": 36.92,
+    "portalMinDist": 0
+   },
+   "20": {
+    "reachPct": 33.84,
+    "portalMinDist": 0
+   },
+   "28": {
+    "reachPct": 30.15,
+    "portalMinDist": 2
+   },
+   "0.5": {
+    "reachPct": 45.3,
+    "portalMinDist": 0
+   },
+   "9.8": {
+    "reachPct": 39.17,
+    "portalMinDist": 0
+   }
+  },
+  "pathLen": 613,
+  "portalReachDist": 0,
+  "entrySdf": 56.1,
+  "portalSdf": 26.2
+ },
+ "B": {
+  "reachedSec": 7.25,
+  "minSdfOnPath": 9.85,
+  "maxStuckSamples": 1,
+  "end": {
+   "x": 1388.5779199191072,
+   "y": 166.823678355241,
+   "man": [
+    1390,
+    160
+   ]
+  },
+  "distToPortal": 7,
+  "clearance": 9.8
+ },
+ "C": {
+  "samples": 11520,
+  "minSdf": 9.8,
+  "violations": 0,
+  "sample": [],
+  "dashViolations": 0
+ },
+ "E": [
+  {
+   "id": "D01",
+   "hp0": 3,
+   "qIntactPush": 3.92,
+   "ph": false,
+   "dead": true,
+   "hp": 0,
+   "count": 6,
+   "orbs": 0
+  },
+  {
+   "id": "D02",
+   "hp0": 3,
+   "qIntactPush": 3.92,
+   "ph": false,
+   "dead": true,
+   "hp": 0,
+   "count": 6,
+   "orbs": 0
+  },
+  {
+   "id": "D03",
+   "hp0": 0,
+   "qIntactPush": 0.11,
+   "ph": false,
+   "dead": true,
+   "hp": 0,
+   "count": 6,
+   "orbs": 0
+  },
+  {
+   "id": "D04",
+   "hp0": 0,
+   "qIntactPush": 0.11,
+   "ph": false,
+   "dead": true,
+   "hp": 0,
+   "count": 6,
+   "orbs": 0
+  },
+  {
+   "id": "D05",
+   "hp0": 2,
+   "qIntactPush": 3.92,
+   "ph": false,
+   "dead": true,
+   "hp": 0,
+   "count": 6,
+   "orbs": 0
+  },
+  {
+   "id": "D06",
+   "hp0": 3,
+   "qIntactPush": 3.92,
+   "ph": true,
+   "dead": true,
+   "hp": 0,
+   "count": 6,
+   "orbs": 0
+  }
+ ],
+ "E2": {
+  "items": [
+   {
+    "id": "D01",
+    "dead": true,
+    "moved": 0
+   },
+   {
+    "id": "D02",
+    "dead": true,
+    "moved": 0
+   },
+   {
+    "id": "D03",
+    "dead": true,
+    "moved": 0
+   },
+   {
+    "id": "D04",
+    "dead": true,
+    "moved": 0
+   },
+   {
+    "id": "D05",
+    "dead": true,
+    "moved": 0
+   },
+   {
+    "id": "D06",
+    "dead": true,
+    "moved": 0
+   }
+  ],
+  "total": 6,
+  "orbsDropped": 0,
+  "coinsGot": 0
+ },
+ "E3": [
+  {
+   "id": "D01",
+   "pushedOut": 9.9,
+   "q": 3.92
+  },
+  {
+   "id": "D02",
+   "pushedOut": 9.9,
+   "q": 3.92
+  },
+  {
+   "id": "D03",
+   "pushedOut": 9.9,
+   "q": 3.92
+  },
+  {
+   "id": "D04",
+   "pushedOut": 9.9,
+   "q": 3.92
+  },
+  {
+   "id": "D05",
+   "pushedOut": 9.9,
+   "q": 3.92
+  },
+  {
+   "id": "D06",
+   "pushedOut": 9.9,
+   "q": 3.92
+  }
+ ],
+ "D": {
+  "samples": 20,
+  "maxAlive": 101,
+  "bad": 0,
+  "out": 0,
+  "worstMargin": 0.04,
+  "worst": null,
+  "boss": true
+ },
+ "errs": []
+}

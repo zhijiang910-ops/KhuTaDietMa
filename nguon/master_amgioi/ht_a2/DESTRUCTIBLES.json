@@ -1,0 +1,121 @@
+{
+  "status": "prototype",
+  "objects": [
+    {
+      "id": "D01",
+      "type": "chum_lon",
+      "anchor": [
+        370,
+        560
+      ],
+      "anchor_rule": "bottom_center",
+      "intact": "sprites/D01_intact.png",
+      "broken": "sprites/D01_broken.png",
+      "collision_ellipse": [
+        352,
+        548,
+        388,
+        560
+      ],
+      "remove_collision_on_break": true,
+      "loot": null
+    },
+    {
+      "id": "D02",
+      "type": "chum_lon",
+      "anchor": [
+        1110,
+        295
+      ],
+      "anchor_rule": "bottom_center",
+      "intact": "sprites/D02_intact.png",
+      "broken": "sprites/D02_broken.png",
+      "collision_ellipse": [
+        1092,
+        283,
+        1128,
+        295
+      ],
+      "remove_collision_on_break": true,
+      "loot": null
+    },
+    {
+      "id": "D03",
+      "type": "vai_nho",
+      "anchor": [
+        510,
+        520
+      ],
+      "anchor_rule": "bottom_center",
+      "intact": "sprites/D03_intact.png",
+      "broken": "sprites/D03_broken.png",
+      "collision_ellipse": [
+        498,
+        508,
+        522,
+        520
+      ],
+      "remove_collision_on_break": true,
+      "loot": null
+    },
+    {
+      "id": "D04",
+      "type": "vai_nho",
+      "anchor": [
+        1190,
+        475
+      ],
+      "anchor_rule": "bottom_center",
+      "intact": "sprites/D04_intact.png",
+      "broken": "sprites/D04_broken.png",
+      "collision_ellipse": [
+        1178,
+        463,
+        1202,
+        475
+      ],
+      "remove_collision_on_break": true,
+      "loot": null
+    },
+    {
+      "id": "D05",
+      "type": "thung_go",
+      "anchor": [
+        650,
+        290
+      ],
+      "anchor_rule": "bottom_center",
+      "intact": "sprites/D05_intact.png",
+      "broken": "sprites/D05_broken.png",
+      "collision_ellipse": [
+        632,
+        278,
+        668,
+        290
+      ],
+      "remove_collision_on_break": true,
+      "loot": null
+    },
+    {
+      "id": "D06",
+      "type": "ruong_go_placeholder",
+      "anchor": [
+        1450,
+        690
+      ],
+      "anchor_rule": "bottom_center",
+      "intact": "sprites/D06_intact.png",
+      "broken": "sprites/D06_broken.png",
+      "collision_ellipse": [
+        1432,
+        678,
+        1468,
+        690
+      ],
+      "remove_collision_on_break": true,
+      "loot": null
+    }
+  ],
+  "dynamic_mask": "255 blocks while intact; 0 otherwise",
+  "note": "Existing baked scenery remains static. D06 crate placeholder for chest; D03/04 scaled jar variants."
+}

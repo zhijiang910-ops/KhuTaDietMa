@@ -1,0 +1,1 @@
+Prototype only. Reuses existing transparent prop assets, no new image generation. Six separate placements on clear ground near scenery, not over baked objects. D06 is a crate placeholder, not final chest. Existing baked scenery remains static. No loot or HP configured. Runtime hitbox and FPS not tested.
