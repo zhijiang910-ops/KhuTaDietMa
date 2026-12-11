@@ -47,6 +47,7 @@ Trạng thái: TODO chưa giao/chưa xác nhận bắt đầu; DOING đang làm;
 | ART-QUAI | Quái/Boss 51 mục | Codex · DOING | Ma Khuyển Idle đạt tĩnh, Run thử 1 chưa đạt; Khô Cốt/Vong Hồn/Quỷ Bùn chờ; không đổi atlas trước QC |
 | UI-21 | Icon và Vạn Tượng Lục | Claude · TECH | TASK_QUEUE ghi DONE; biển Thỉnh Thần/Bí Cảnh/Lịch Luyện còn icon cũ |
 | UI-HUD | Combat HUD V6 (07/12) + mở lại 08/12: tiến độ = trung tâm (Boss/Thủ Lĩnh dùng cùng thanh), 1 dòng thông báo/đồng hồ có điều kiện, Cáo Thị ≤3 dòng, Dị Sự thay Cáo Thị cùng chỗ, khung ô thuốc + vùng Buff/Debuff + icon chủng tộc (chờ ảnh) | Claude · REVIEW | Chủ game test điện thoại bằng `?dev=1` (Combat Lab) |
+| UI-TTL | Trấn Tà Lệnh V2 + Avatar HUD V4 (DEV `?ttl=1&av4=N`) | Claude · TECH REVIEW 11/12 | Chủ game thử iPhone, duyệt 4 quyết định gameplay; cần bộ Avatar Master V4 khóa + cách gán với nhân vật |
 | BUG-PAUSE | Pause vẫn nhận sát thương | P0 · DONE 08/12 | Không tái hiện: test 10 s mô phỏng + 3 s thật, trạng thái không đổi (`p0_pause_touch.js`) |
 | BUG-HP | HP NaN/102 | P0 · DOING | Chưa tái hiện (6 phái); đã gắn bẫy `nanTrap` ghi dòng code gây NaN, hiện ở bảng Đo hiệu năng |
 | UI-BAG | Hành Nang và chi tiết vật phẩm | Claude dự kiến · UNVERIFIED | Lọc đồ đang mặc, bảo toàn ID/save; render dữ liệu thật; phối hợp P09 |

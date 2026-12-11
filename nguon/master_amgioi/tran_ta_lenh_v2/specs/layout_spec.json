@@ -1,0 +1,169 @@
+{
+  "package": "KTDM_TranTaLenh_Final_Production_Pack_V2",
+  "version": "2.0.0",
+  "color_standard_locked": {
+    "huyen_thiet_body": "#212124..#292C30",
+    "dong_co_rim": "#6B5C4C..#786855 (H:31-34, S:22-31%, V:42-48%)",
+    "hac_ngoc_toi": "#161919..#222628 (H:185-205, S:8-12%, V:10-16%)",
+    "chu_sa_tram": "#5B3329..#6C2E26 (H:9-15, S:50-58%, V:35-42%)",
+    "functional_colors_locked": {
+      "hp": "#A62420",
+      "mp": "#2E5D84",
+      "progress": "#B38D52",
+      "complete": "#4B8B74"
+    }
+  },
+  "intro_nghi_thuc_linh_lenh": {
+    "canvas_2x_px": [
+      920,
+      680
+    ],
+    "canvas_1x_px": [
+      460,
+      340
+    ],
+    "anchor": "viewport_center",
+    "pivot": "center_center",
+    "contains_task_list": false,
+    "contains_rectangular_button": false,
+    "no_baked_dynamic_text": true,
+    "structural_parts_2x_px": {
+      "top_roller": {
+        "file": "01a_thanh_truc_tren.png",
+        "size": [
+          920,
+          84
+        ],
+        "offset": [
+          0,
+          6
+        ]
+      },
+      "bottom_roller": {
+        "file": "01b_thanh_truc_duoi.png",
+        "size": [
+          920,
+          48
+        ],
+        "offset": [
+          0,
+          628
+        ]
+      },
+      "jade_body": {
+        "file": "01c_than_hac_ngoc_gian.png",
+        "size": [
+          868,
+          590
+        ],
+        "offset": [
+          26,
+          62
+        ]
+      },
+      "bagua_medallion": {
+        "file": "05_huy_hieu_bat_quai_tron.png",
+        "display_size": [
+          86,
+          86
+        ],
+        "aspect_ratio": "1:1_locked",
+        "offset": [
+          417,
+          2
+        ]
+      }
+    },
+    "content_slots_norm": {
+      "calligraphy_title": {
+        "file": "02_tieu_de_thu_phap_tran_ta_lenh.png",
+        "x": 0.5,
+        "y": 0.165,
+        "width_norm": 0.456
+      },
+      "location_subtitle": {
+        "x": 0.5,
+        "y": 0.256,
+        "max_chars": 36,
+        "dynamic": true
+      },
+      "co_hoa_illustration": {
+        "mask": "06_mask_co_hoa_12maps.png",
+        "x": 0.5,
+        "y": 0.412,
+        "size_2x": [
+          816,
+          260
+        ],
+        "dynamic_per_map": true
+      },
+      "lore_and_decree_text": {
+        "x_left_norm": 0.109,
+        "y_top_norm": 0.632,
+        "max_width_norm": 0.61,
+        "dynamic_per_map": true
+      },
+      "square_cinnabar_seal": {
+        "file": "04_co_an_vuong_ban_phap_lenh.png",
+        "size_2x": [
+          152,
+          152
+        ],
+        "x_right_norm": 0.909,
+        "y_bottom_norm": 0.838,
+        "han_characters": "鎮魔 敕邪"
+      },
+      "cta_prompt": {
+        "x": 0.5,
+        "y": 0.876,
+        "text": "« Chạm để lĩnh lệnh »",
+        "button_frame": false
+      }
+    }
+  },
+  "combat_hud_tran_ta_lenh": {
+    "expanded_2x_px": [
+      520,
+      280
+    ],
+    "collapsed_2x_px": [
+      520,
+      68
+    ],
+    "anchor": "below_avatar_hud_dynamic",
+    "max_tasks": 3,
+    "header_bagua_slot_left": true,
+    "completion_stamp": {
+      "file": "reward_fx/fx_stamp_moc.png",
+      "han_characters": "敕成",
+      "shape": "rectangular_small"
+    },
+    "reopen_trigger": "tap_header_bagua_seal",
+    "toggle_trigger": "tap_chevron_button"
+  },
+  "dynamic_target_anchors": {
+    "rule": "NEVER hardcode pixel coordinates. Query live getBoundingClientRect() relative to viewport container on trigger and recompute safely on viewport resize.",
+    "coin_target_ref": "hud.topRight.coinSlot.center",
+    "soul_target_ref": "hud.topRight.soulSlot.center",
+    "exp_target_ref": "hud.topLeft.avatarCluster.expBar.fillTip",
+    "dock_header_target_ref": "hud.topLeft.tranTaLenh.headerBar.rect",
+    "dock_seal_target_ref": "hud.topLeft.tranTaLenh.headerSeal.rect"
+  },
+  "supported_test_viewports": [
+    {
+      "width": 956,
+      "height": 440,
+      "ui_scale": 1.0
+    },
+    {
+      "width": 852,
+      "height": 393,
+      "ui_scale": 0.89
+    },
+    {
+      "width": 550,
+      "height": 278,
+      "ui_scale": 0.63
+    }
+  ]
+}

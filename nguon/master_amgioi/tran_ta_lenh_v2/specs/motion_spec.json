@@ -1,0 +1,154 @@
+{
+  "version": "2.0.0",
+  "state_machine": {
+    "states": [
+      "IDLE",
+      "OPENING",
+      "READING",
+      "MORPHING",
+      "DOCKED"
+    ],
+    "valid_transitions": {
+      "IDLE": [
+        "OPENING",
+        "DOCKED"
+      ],
+      "OPENING": [
+        "READING",
+        "DOCKED"
+      ],
+      "READING": [
+        "MORPHING",
+        "DOCKED"
+      ],
+      "MORPHING": [
+        "DOCKED"
+      ],
+      "DOCKED": [
+        "OPENING"
+      ]
+    },
+    "guards": [
+      "Reject openIntro() if state is OPENING or MORPHING",
+      "Reject closeIntroToHud() unless state is READING",
+      "Reset/Cancel increments monotonic sessionId, cancels all registered timers & rAFs, recycles all pooled FX sprites, and snaps cleanly to DOCKED"
+    ]
+  },
+  "performance_policy": {
+    "fps_rule": "NO FPS REGRESSION — runtime benchmark MUST be measured in-game by Claude after integration (never hardcode '60 FPS' claims).",
+    "allowed_animated_properties": [
+      "transform (translate3d, scale)",
+      "opacity",
+      "clip-path (inset)"
+    ],
+    "forbidden": [
+      "backdrop-filter blur",
+      "animated filter/drop-shadow",
+      "video/GIF runtime",
+      "per-frame DOM creation",
+      "scaleY distortion on composite frame or Bagua medallion",
+      "idle rAF loops when no animation is active"
+    ],
+    "sprite_pool": {
+      "preallocated_fly_sprites": 24,
+      "preallocated_float_labels": 6,
+      "reuse_nodes": true,
+      "stop_raf_when_idle": true
+    }
+  },
+  "open_intro_sequence": {
+    "total_duration_ms": 980,
+    "mechanism": "Separated rollers + center-outward clip-path body reveal (ZERO scaleY distortion on metal or Bagua)",
+    "phases": [
+      {
+        "t_start_ms": 0,
+        "t_end_ms": 340,
+        "name": "rollers_separate_and_unclip_body",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "detail": "Top & bottom bronze rollers glide outward from center; jade body reveals via clip-path inset; circular Bagua medallion rides top roller at locked 1:1 aspect ratio."
+      },
+      {
+        "t_start_ms": 260,
+        "t_end_ms": 540,
+        "name": "reveal_co_hoa_and_decree",
+        "easing": "ease-out",
+        "detail": "Calligraphy, Cổ Họa illustration, and decree text fade in naturally."
+      },
+      {
+        "t_start_ms": 560,
+        "t_end_ms": 780,
+        "name": "stamp_square_cinnabar_seal",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "detail": "Square imperial seal (鎮魔 敕邪) stamps down crisply (scale 1.65 -> 1.0, opacity 0 -> 1)."
+      },
+      {
+        "t_start_ms": 800,
+        "t_end_ms": 980,
+        "name": "show_cta_and_enter_reading",
+        "easing": "ease-out",
+        "detail": "« Chạm để lĩnh lệnh » fades in; state transitions to READING."
+      }
+    ]
+  },
+  "close_intro_continuous_shared_element_transition": {
+    "total_duration_ms": 800,
+    "mechanism": "Independent #edict-actor shared element container using live start/end getBoundingClientRect(). Continuous simultaneous morph + arc flight. Zero fade-out/fade-in discontinuity, zero gap, zero duplicate edict, zero cover-up particles.",
+    "phases": [
+      {
+        "t_start_ms": 0,
+        "t_end_ms": 120,
+        "name": "retract_inner_content",
+        "easing": "ease-in",
+        "detail": "Calligraphy, Cổ Họa, decree text, square seal, and CTA fade/retract smoothly inward (opacity 1->0, scale 1->0.96). Frame, rollers, and circular Bagua stay 100% solid."
+      },
+      {
+        "t_start_ms": 80,
+        "t_end_ms": 480,
+        "name": "continuous_morph_and_arc_flight",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "detail": "Hắc Ngọc Giản simultaneously shrinks and travels along a natural curved trajectory toward live #ttl-dock header rect. Top/bottom rollers converge cleanly as jade body clips shut (no scaleY squash). Circular Bagua glides to left seal slot with locked 1:1 circular ratio."
+      },
+      {
+        "t_start_ms": 480,
+        "t_end_ms": 600,
+        "name": "align_and_atomic_hud_handoff",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "detail": "Frame, rollers, and Bagua lock pixel-accurate onto small Trấn Tà Lệnh header bar; header text crossfades in; atomic single-frame swap to real #ttl-dock at t=600ms."
+      },
+      {
+        "t_start_ms": 600,
+        "t_end_ms": 800,
+        "name": "unfold_task_rows_from_docked_bar",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "detail": "Task rows unfold directly downward from the newly landed Trấn Tà Lệnh bar; state transitions to DOCKED."
+      }
+    ]
+  },
+  "mission_complete_sequence": {
+    "data_integrity_rule": "Task status locks to 'processing' synchronously on trigger. Authoritative reward data commits once independently of animation. EXP orbs spawn ONLY if task.expRew > 0.",
+    "simultaneous_stagger_ms": 110,
+    "phases": [
+      {
+        "t_ms": 0,
+        "name": "progress_fill_100_and_rim_flash",
+        "duration_ms": 170
+      },
+      {
+        "t_ms": 170,
+        "name": "stamp_sac_thanh_and_float_reward",
+        "duration_ms": 220
+      },
+      {
+        "t_ms": 210,
+        "name": "pooled_bezier_flight_to_live_hud_targets",
+        "duration_ms": 480,
+        "detail": "Coin -> live Coin slot, Soul -> live Soul slot, EXP (if > 0) -> live EXP bar. Pooled sprites only."
+      },
+      {
+        "t_ms": 690,
+        "name": "target_impact_bounce_and_single_counter_sync",
+        "duration_ms": 240
+      }
+    ]
+  }
+}

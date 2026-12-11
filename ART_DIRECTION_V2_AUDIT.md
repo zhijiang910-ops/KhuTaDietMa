@@ -67,3 +67,9 @@ Không file nào bị đổi/xóa trong đợt này. Chỉ thêm: `art_audit.js`
 2. Duyệt luật "lớp phủ trước nhân vật ≤ 25%, tối đa 3 lớp"?
 3. Duyệt cơ chế V2 `?art=v2` + `assets_v2/` ở mục 5 để tao dựng khung?
 4. Gửi mốc tọa độ + ảnh mẫu sprite 256 để tao làm bộ nướng.
+
+## 8. Trấn Tà Lệnh V2 + Avatar HUD V4 (11/12, TECH REVIEW, DEV `?ttl=1&av4=1..6`)
+- **Asset:** chỉ bản production của gói (`intro_nghi_thuc_linh_lenh` 01a/01b/01c/02/03/04/05, `reward_fx/fx_exp_orb`), WebP lossless trùng từng pixel PNG gốc, một mật độ theo kích thước hiển thị. KHÔNG dùng `legacy_unused_runtime`, không dùng tranh placeholder Nội Vi (`03b`), không dùng mặt nạ `06` (tranh Ngoại Vi đã hòa sương sẵn). `combat_hud/compat` của gói TRÙNG từng pixel với Cáo Thị V3 đang chạy (`hud_v3`) nên giữ nguyên, không nạp lại.
+- **Code demo rà soát, không chép:** demo đo `getBoundingClientRect` mỗi khung và đổi width/height từng bộ phận; bản game dựng bố cục một lần, mỗi khung chỉ đổi transform/opacity/clip-path, đo đích MỘT lần lúc bắt đầu thu (đổi cỡ màn → chốt về trạng thái đã đáp). Demo co trục đồng 62% chiều cao (thực chất là nén); bản game giữ đúng tỉ lệ 920×84/48.
+- **Hiệu năng (headless Chromium, không đại diện iPhone/GPU thật):** nghi thức 1,8 s: 109 khung, tối đa 16,8 ms, 0 khung >20 ms, 11–14 lần dàn trang cả nghi thức. Combat 50 quái sau khi lĩnh lệnh, V1 vs TTL (FPS / 1% low): 956×440 53,4/27,5 vs 54,6/29,9; 852×393 (4 lượt) 58,8/32,0 vs 57,7/32,4; 550×278 60,1/59,5 vs 60,0/53,0 (1% low dao động 26–43 giữa các lượt cùng cấu hình). Heap sau thu gom rác: 9,54 MB cả 4 cấu hình. vòng rAF của TTL dừng khi không có hiệu ứng.
+- **Avatar V4:** repo CHƯA có bộ Master V4 khóa; chỉ thử bằng 6 ảnh tham chiếu 256 px của gói (`assets_v2/ttl/avatar_v4`). Ảnh có sẵn khung tròn + huy hiệu lục giác nên ẩn khung V5, cấp hiện trên huy hiệu.
