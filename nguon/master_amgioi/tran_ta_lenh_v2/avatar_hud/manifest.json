@@ -1,0 +1,128 @@
+{
+  "package_name": "KTDM_TranTaLenh_Final_Production_Pack_V2",
+  "version": "2.0.0-final-production",
+  "status": {
+    "art_complete": true,
+    "animation_demo_complete": true,
+    "integration_ready": true,
+    "runtime_acceptance_verified": false,
+    "note": "Hiệu năng FPS và tích hợp dữ liệu thật cần Claude nghiệm thu runtime trong game sau khi ghép."
+  },
+  "production_assets": {
+    "intro_nghi_thuc_linh_lenh": {
+      "active_in_runtime": true,
+      "scale_dirs": [
+        "assets/runtime_2x/intro_nghi_thuc_linh_lenh",
+        "assets/runtime_1x/intro_nghi_thuc_linh_lenh"
+      ],
+      "layer_order_bottom_to_top": [
+        {
+          "order": 1,
+          "file": "01c_than_hac_ngoc_gian.png",
+          "role": "Thân Hắc Ngọc Giản + viền đồng cổ (clip/reveal theo chiều dọc, KHÔNG scaleY nén kim loại)"
+        },
+        {
+          "order": 2,
+          "file": "03_tranh_map01_hoang_thon_ngoai_vi.png",
+          "role": "Cổ Họa Map 01 Ngoại Vi hòa sương tự nhiên"
+        },
+        {
+          "order": 3,
+          "file": "02_tieu_de_thu_phap_tran_ta_lenh.png",
+          "role": "Tiêu đề thư pháp cổ TRẤN TÀ LỆNH"
+        },
+        {
+          "order": 4,
+          "file": "04_co_an_vuong_ban_phap_lenh.png",
+          "role": "Cổ Ấn Vuông chu sa (chữ Hán: 鎮魔 敕邪 — Trấn Ma Sắc Tà)"
+        },
+        {
+          "order": 5,
+          "file": "01a_thanh_truc_tren.png",
+          "role": "Trục trên đồng cổ tách rời để di chuyển độc lập"
+        },
+        {
+          "order": 6,
+          "file": "01b_thanh_truc_duoi.png",
+          "role": "Trục dưới đồng cổ tách rời để di chuyển độc lập"
+        },
+        {
+          "order": 7,
+          "file": "05_huy_hieu_bat_quai_tron.png",
+          "role": "Huy hiệu Bát Quái tròn đồng cổ khảm chu sa (giữ tỷ lệ 1:1 tròn tuyệt đối ở mọi frame)"
+        }
+      ],
+      "reusable_mask_12maps": "06_mask_co_hoa_12maps.png",
+      "static_composite_fallback": "01_khung_hac_ngoc_gian_12maps.png",
+      "sample_placeholder_map02": "03b_tranh_map02_hoang_thon_noi_vi_placeholder.png"
+    },
+    "combat_hud": {
+      "active_in_runtime": true,
+      "scale_dirs": [
+        "assets/runtime_2x/combat_hud",
+        "assets/runtime_1x/combat_hud"
+      ],
+      "locked": true
+    },
+    "reward_fx": {
+      "active_in_runtime": true,
+      "scale_dirs": [
+        "assets/runtime_2x/reward_fx",
+        "assets/runtime_1x/reward_fx"
+      ],
+      "completion_stamp": {
+        "file": "fx_stamp_moc.png",
+        "han_characters": "敕成 (Sắc Thành)",
+        "shape": "small_rectangular_cinnabar",
+        "locked": true
+      }
+    },
+    "avatar_v4_ref": {
+      "active_in_runtime": false,
+      "note": "Bản tham chiếu 256x256 từ Avatar Master V4 gốc để test demo 6 nhân vật. Runtime dùng trực tiếp bộ Master V4 gốc đã khóa.",
+      "dir": "assets/avatar_v4_ref"
+    },
+    "avatar_hud": {
+      "active_in_runtime": true,
+      "scale_dirs": [
+        "assets/runtime_2x/avatar_hud",
+        "assets/runtime_1x/avatar_hud"
+      ],
+      "no_baked_text": true,
+      "files": [
+        {
+          "file": "01_khung_bang_ten_exp_huyen_thiet.png",
+          "role": "Khung bảng tên nhân vật & rãnh ống EXP Huyền Thiết + viền đồng cổ chạm khắc (trống, không chữ)"
+        },
+        {
+          "file": "02_thanh_exp_nen.png",
+          "role": "Nền rãnh ống EXP độc lập"
+        },
+        {
+          "file": "03_thanh_exp_fill.png",
+          "role": "Thanh fill EXP vàng đồng cổ (clip theo % 0..100%)"
+        },
+        {
+          "file": "04_huy_hieu_cap_do.png",
+          "role": "Huy hiệu cấp độ lục giác đồng cổ trống (đặt đáy khung Avatar V4, nạp số động 1–180)"
+        },
+        {
+          "file": "05_khung_buff.png",
+          "role": "Khung ô Buff vuông viền đồng cổ"
+        },
+        {
+          "file": "06_khung_debuff.png",
+          "role": "Khung ô Debuff tròn viền chu sa"
+        }
+      ]
+    }
+  },
+  "legacy_assets": {
+    "intro_hac_ngoc_gian_v1": {
+      "active_in_runtime": false,
+      "unused_in_runtime": true,
+      "dir": "assets/legacy_unused_runtime",
+      "reason": "Chứa khung nhiệm vụ trong pháp lệnh cũ (intro_06), nút bấm chữ nhật cũ (intro_07) và ấn bát giác cũ (intro_05). Chỉ lưu trữ làm nguồn tham chiếu, TUYỆT ĐỐI không load vào runtime."
+    }
+  }
+}

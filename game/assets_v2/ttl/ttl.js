@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var Q = location.search;
-  var V = '?v=1112ttl', BASE = 'assets_v2/ttl/';
+  var V = '?v=1112ah', BASE = 'assets_v2/ttl/';
   var CFG = {
     on: /[?&]ttl=1(&|$)/.test(Q),
     when: 'run',            /* 'run' = ải đầu mỗi lượt Lịch Luyện (DEV) */
@@ -78,7 +78,20 @@
       'html body #hud #ava.av4 #avaBtn{overflow:visible!important}',
       'html body #hud #ava.av4 .av4i{position:absolute;left:50%;top:50%;width:160%;height:160%;transform:translate(-50%,-53.5%);z-index:5;pointer-events:none}',
       'html body #hud #ava.av4 .av4lv{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + var(--av4b,0px)));z-index:6;font:800 max(9px,calc(var(--av4s,50px)*.19))/1 "Noto Serif",serif;color:#e8c983;text-shadow:0 1px 1px #000;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}',
-      'html body #hud #ava.av4 .av4lv.d3{font-size:max(7px,calc(var(--av4s,50px)*.15));letter-spacing:-.04em}'
+      'html body #hud #ava.av4 .av4lv.d3{font-size:max(7px,calc(var(--av4s,50px)*.15));letter-spacing:-.04em}',
+      /* Khung bảng tên + EXP Huyền Thiết (gói avatar_hud, thay khung tên/EXP cũ): toạ độ theo % ảnh 520x162 */
+      'html body #hud #ava.av4 .av4bd{position:absolute;left:50%;top:50%;width:calc(var(--av4s,50px)*.4);height:calc(var(--av4s,50px)*.4);transform:translate(-50%,calc(-50% + var(--av4bb,0px)));z-index:6;pointer-events:none}',
+      'html body #hud #ava.av4 .av4lv{z-index:7!important}',
+      'html body #hud #ava.av4 .avn{position:absolute!important;left:var(--plx,60px)!important;top:var(--ply,0px)!important;width:var(--plw,150px)!important;height:var(--plh,47px)!important;margin:0!important;padding:0!important;display:block!important;gap:0!important;z-index:4;pointer-events:none;background:-webkit-image-set(url('+BASE+'1x/ah_01.webp'+V+') 1x,url('+BASE+'2x/ah_01.webp'+V+') 2x) 0 0/100% 100% no-repeat}',
+      'html body #hud #ava.av4 .avn #avaName{position:absolute!important;left:var(--pnl,15%)!important;width:var(--pnw,65%)!important;top:17%!important;height:40%!important;display:block!important;margin:0!important;padding:0!important;font:700 var(--plf,12px)/calc(var(--plh,47px)*.4) "Noto Serif",serif!important;color:#f3e3bf!important;text-shadow:0 1px 2px #000!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      'html body #hud #ava.av4 .avn .axp{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;display:block!important;margin:0!important;padding:0!important;gap:0!important}',
+      'html body #hud #ava.av4 .avn #lvlv{display:none!important}',
+      'html body #hud #ava.av4 .avn .axp .axb{position:absolute!important;left:15.38%!important;top:69.75%!important;width:49.23%!important;height:8.64%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;overflow:hidden!important}',
+      'html body #hud #ava.av4 .avn .axp .axb #xpfill{left:0!important;top:0!important;bottom:0!important;height:100%!important;max-width:none!important;background:-webkit-image-set(url('+BASE+'1x/ah_03.webp'+V+') 1x,url('+BASE+'2x/ah_03.webp'+V+') 2x) 0 0/var(--axw,70px) 100% no-repeat!important}',
+      'html body #hud #ava.av4 .avn .axp #xptxt{position:absolute!important;left:66.5%!important;width:13%!important;top:62%!important;height:24%!important;margin:0!important;display:flex!important;align-items:center;justify-content:center;font:800 max(8px,calc(var(--plh,47px)*.19)) "Noto Serif",serif!important;color:#e8c983!important;white-space:nowrap}',
+      /* ô buff vuông đồng cổ / debuff tròn chu sa */
+      'html body #hud.av4h #stBar .sti{border:0!important;border-radius:0!important;box-shadow:none!important;background:-webkit-image-set(url('+BASE+'1x/ah_05.webp'+V+') 1x,url('+BASE+'2x/ah_05.webp'+V+') 2x) center/100% 100% no-repeat!important}',
+      'html body #hud.av4h #stBar .sti.db,html body #hud.av4h #stBar .sti.cc{border-radius:50%!important;background-image:-webkit-image-set(url('+BASE+'1x/ah_06.webp'+V+') 1x,url('+BASE+'2x/ah_06.webp'+V+') 2x)!important}'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -385,9 +398,23 @@
   /* ---------- Avatar HUD V4 (DEV): ?av4=1..6 — ảnh tham chiếu 256px trong gói (bản Master V4 khóa CHƯA có trong repo) ---------- */
   function av4Fit() {
     var b = $('#avaBtn'), a = $('#ava'); if (!b || !a) return;
-    var w = b.offsetWidth || 50; a.style.setProperty('--av4s', w + 'px');
-    /* tâm huy hiệu lục giác ở y≈226/256 của ảnh; ảnh rộng 160% nút, dời lên 3,5% để huy hiệu không chạm Cáo Thị, tâm ảnh = tâm nút */
-    a.style.setProperty('--av4b', ((226 - 128) / 256 * 1.6 * w - 0.035 * 1.6 * w).toFixed(1) + 'px');
+    var w = b.offsetWidth || 50, iw = 1.6 * w; a.style.setProperty('--av4s', w + 'px');
+    /* huy hiệu lục giác (ah_04) đặt đè đúng huy hiệu in sẵn của ảnh V4 (tâm y≈229/256); ảnh dời lên 3,5% */
+    var by = (229 - 128) / 256 * iw - 0.035 * iw;
+    a.style.setProperty('--av4bb', by.toFixed(1) + 'px'); a.style.setProperty('--av4b', (by + 0.012 * iw).toFixed(1) + 'px');
+    /* bảng tên: trượt sau mép phải vòng avatar (tâm vòng y≈135/256, bán kính 90/256 ảnh), không vượt thanh tiến độ trên cùng */
+    var r = iw * 90 / 256, cx = b.offsetLeft + w / 2, cy = b.offsetTop + w / 2 - 0.035 * iw + (135 - 128) / 256 * iw;
+    var px = cx + 0.47 * r, pw = 5.1 * r, tr = $('#topRow'), ar = a.getBoundingClientRect();
+    if (tr) { var t = tr.getBoundingClientRect(); if (t.width > 0) pw = Math.min(pw, t.left - ar.left - 6 - px); }
+    pw = Math.max(120, Math.round(pw)); var ph = pw * 162 / 520;
+    var nl = Math.max(0.15 * pw, 0.53 * r + 3), nr = 0.81 * pw;
+    var st = a.style;
+    st.setProperty('--plx', px.toFixed(1) + 'px'); st.setProperty('--ply', (cy - ph * 0.55).toFixed(1) + 'px');
+    st.setProperty('--plw', pw + 'px'); st.setProperty('--plh', ph.toFixed(1) + 'px');
+    st.setProperty('--plf', Math.max(10, ph * 0.26).toFixed(1) + 'px');
+    st.setProperty('--pnl', nl.toFixed(1) + 'px'); st.setProperty('--pnw', (nr - nl).toFixed(1) + 'px');
+    st.setProperty('--axw', (pw * 0.4923).toFixed(1) + 'px');
+    S.av4k = (tr && tr.getBoundingClientRect().width > 0) ? innerWidth + 'x' + innerHeight : '';
   }
   function av4Apply() {
     if (!AV4) return;
@@ -397,11 +424,16 @@
     if (!i) { i = document.createElement('img'); i.className = 'av4i'; i.alt = ''; b.appendChild(i); }
     var want = BASE + 'avatar_v4/' + AV4_FILES[AV4 - 1] + '.webp' + V;
     if (i.getAttribute('src') !== want) i.src = want;
+    var bd = b.querySelector('.av4bd');
+    if (!bd) { bd = document.createElement('img'); bd.className = 'av4bd'; bd.alt = ''; b.appendChild(bd); }
+    var wb = src('ah_04', hiDpr * b.offsetWidth * 0.4 > 48); if (bd.getAttribute('src') !== wb) bd.src = wb;
     var lv = b.querySelector('.av4lv'); if (!lv) { lv = document.createElement('b'); lv.className = 'av4lv'; b.appendChild(lv); }
+    var hud = $('#hud'); if (hud) hud.classList.add('av4h');
     av4Fit();
   }
   function av4Tick() { /* cấp lấy từ game, chỉ ghi khi đổi */
     if (!AV4) return; var g = G_(), lv = $('#avaBtn .av4lv'); if (!g || !lv) return;
+    var hud = $('#hud'); if (hud && !hud.hidden && S.av4k !== innerWidth + 'x' + innerHeight) av4Fit();
     var t = String(g.level || 1); if (lv.textContent !== t) { lv.textContent = t; lv.classList.toggle('d3', t.length > 2); }
   }
 
