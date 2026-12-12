@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var Q = location.search;
-  var V = '?v=1112ah', BASE = 'assets_v2/ttl/';
+  var V = '?v=1212av', BASE = 'assets_v2/ttl/';
   var CFG = {
     on: /[?&]ttl=1(&|$)/.test(Q),
     when: 'run',            /* 'run' = ải đầu mỗi lượt Lịch Luyện (DEV) */
@@ -77,11 +77,16 @@
       'html body #hud #ava.av4 #avaC,html body #hud #ava.av4 #avaBtn .af5{visibility:hidden!important}',
       'html body #hud #ava.av4 #avaBtn{overflow:visible!important}',
       'html body #hud #ava.av4 .av4i{position:absolute;left:50%;top:50%;width:160%;height:160%;transform:translate(-50%,-53.5%);z-index:5;pointer-events:none}',
-      'html body #hud #ava.av4 .av4lv{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + var(--av4b,0px)));z-index:6;font:800 max(9px,calc(var(--av4s,50px)*.19))/1 "Noto Serif",serif;color:#e8c983;text-shadow:0 1px 1px #000;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}',
-      'html body #hud #ava.av4 .av4lv.d3{font-size:max(7px,calc(var(--av4s,50px)*.15));letter-spacing:-.04em}',
+      /* huy hiệu cấp: chữ "Cấp" trên + số dưới, một khối căn giữa lòng lục giác (lòng tối ≈ 20–82% ngang, 18–80% dọc ảnh 96px) */
+      'html body #hud #ava.av4 .av4lv{position:absolute;left:50%;top:50%;width:calc(var(--av4s,50px)*.34);transform:translate(-50%,calc(-50% + var(--av4bb,0px) - var(--av4s,50px)*.012));z-index:7!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:800 max(8px,calc(var(--av4s,50px)*.165))/1 "Noto Serif",serif;color:#e8c983;text-shadow:0 1px 1px #000,0 0 2px #000;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap;overflow:visible}',
+      'html body #hud #ava.av4 .av4lv i{display:block;font:700 max(5.5px,calc(var(--av4s,50px)*.096))/1.12 "Noto Serif",serif;font-style:normal;color:#cdb489;letter-spacing:.02em;margin:0 0 .04em}',
+      'html body #hud #ava.av4 .av4lv b{display:block;font:inherit;line-height:1;margin:0}',
+      'html body #hud #ava.av4 .av4lv.d3{font-size:max(7px,calc(var(--av4s,50px)*.138));letter-spacing:-.03em}',
+      /* ảnh V4: giữ tóc/mũ/phụ kiện trên vai (vùng trên y<160/256) và huy hiệu in sẵn; phần thân dưới vai chỉ hiện trong vòng ngoài (tâm 128,141.4; r 93/256) */
+      'html body #hud #ava.av4 #avaBtn{box-shadow:none!important;background:none!important}',
+      'html body #hud #ava.av4 .av4i{-webkit-mask:radial-gradient(ellipse 36.33% 36.33% at 50% 55.23%,#000 98.6%,transparent 100%) 0 0/100% 100% no-repeat,linear-gradient(#000 96%,transparent) 0 0/100% 62.5% no-repeat,linear-gradient(#000,#000) 50% 100%/21.9% 20% no-repeat;mask:radial-gradient(ellipse 36.33% 36.33% at 50% 55.23%,#000 98.6%,transparent 100%) 0 0/100% 100% no-repeat,linear-gradient(#000 96%,transparent) 0 0/100% 62.5% no-repeat,linear-gradient(#000,#000) 50% 100%/21.9% 20% no-repeat}',
       /* Khung bảng tên + EXP Huyền Thiết (gói avatar_hud, thay khung tên/EXP cũ): toạ độ theo % ảnh 520x162 */
-      'html body #hud #ava.av4 .av4bd{position:absolute;left:50%;top:50%;width:calc(var(--av4s,50px)*.4);height:calc(var(--av4s,50px)*.4);transform:translate(-50%,calc(-50% + var(--av4bb,0px)));z-index:6;pointer-events:none}',
-      'html body #hud #ava.av4 .av4lv{z-index:7!important}',
+      'html body #hud #ava.av4 .av4bd{position:absolute;left:50%;top:50%;width:calc(var(--av4s,50px)*.5);height:calc(var(--av4s,50px)*.5);transform:translate(-50%,calc(-50% + var(--av4bb,0px)));z-index:6;pointer-events:none}',
       'html body #hud #ava.av4 .avn{position:absolute!important;left:var(--plx,60px)!important;top:var(--ply,0px)!important;width:var(--plw,150px)!important;height:var(--plh,47px)!important;margin:0!important;padding:0!important;display:block!important;gap:0!important;z-index:4;pointer-events:none;background:-webkit-image-set(url('+BASE+'1x/ah_01.webp'+V+') 1x,url('+BASE+'2x/ah_01.webp'+V+') 2x) 0 0/100% 100% no-repeat}',
       'html body #hud #ava.av4 .avn #avaName{position:absolute!important;left:var(--pnl,15%)!important;width:var(--pnw,65%)!important;top:17%!important;height:40%!important;display:block!important;margin:0!important;padding:0!important;font:700 var(--plf,12px)/calc(var(--plh,47px)*.4) "Noto Serif",serif!important;color:#f3e3bf!important;text-shadow:0 1px 2px #000!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       'html body #hud #ava.av4 .avn .axp{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;display:block!important;margin:0!important;padding:0!important;gap:0!important}',
@@ -426,15 +431,15 @@
     if (i.getAttribute('src') !== want) i.src = want;
     var bd = b.querySelector('.av4bd');
     if (!bd) { bd = document.createElement('img'); bd.className = 'av4bd'; bd.alt = ''; b.appendChild(bd); }
-    var wb = src('ah_04', hiDpr * b.offsetWidth * 0.4 > 48); if (bd.getAttribute('src') !== wb) bd.src = wb;
-    var lv = b.querySelector('.av4lv'); if (!lv) { lv = document.createElement('b'); lv.className = 'av4lv'; b.appendChild(lv); }
+    var wb = src('ah_04', hiDpr * b.offsetWidth * 0.5 > 48); if (bd.getAttribute('src') !== wb) bd.src = wb;
+    var lv = b.querySelector('.av4lv'); if (!lv) { lv = document.createElement('span'); lv.className = 'av4lv'; lv.innerHTML = '<i>Cấp</i><b></b>'; b.appendChild(lv); }
     var hud = $('#hud'); if (hud) hud.classList.add('av4h');
     av4Fit();
   }
   function av4Tick() { /* cấp lấy từ game, chỉ ghi khi đổi */
     if (!AV4) return; var g = G_(), lv = $('#avaBtn .av4lv'); if (!g || !lv) return;
     var hud = $('#hud'); if (hud && !hud.hidden && S.av4k !== innerWidth + 'x' + innerHeight) av4Fit();
-    var t = String(g.level || 1); if (lv.textContent !== t) { lv.textContent = t; lv.classList.toggle('d3', t.length > 2); }
+    var t = String(g.level || 1), n = lv.lastChild; if (n && n.textContent !== t) { n.textContent = t; lv.classList.toggle('d3', t.length > 2); }
   }
 
   /* ---------- khởi động ---------- */

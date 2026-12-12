@@ -78,3 +78,6 @@ Không file nào bị đổi/xóa trong đợt này. Chỉ thêm: `art_audit.js`
 - Thay khung tên/EXP cũ khi bật `?av4=N`: bảng 01 trượt sau mép phải vòng avatar (bán kính vòng đo trên ảnh V4: 90/256, tâm y 135/256), rộng tối đa 5,1×bán kính và dừng trước thanh tiến độ trên cùng 6 px; tên căn giữa (dài thì "…"), ống EXP fill 03 cắt theo % đúng rãnh (x 80, y 113, 256×14 trên ảnh 2x), % bên phải rãnh; huy hiệu 04 đè huy hiệu in sẵn trong ảnh V4; buff vuông 05 / debuff tròn 06 cho `#stBar` (vị trí giữ như Combat HUD).
 - Đo lại vị trí chỉ khi đổi cỡ màn (không đo mỗi khung). Test `ttl_test.js` 21/21 và `ttl_avatar.js` ở 956×440, 852×393, 550×278.
 - Lỗi asset: khung 01 còn bóng chữ "Tiêu Dao Đạo Sĩ", "EXP", "72%" mờ và vạch fill cũ ~72% trong rãnh; cần bản sạch để thay file cùng tên `ah_01.webp`.
+
+### 8.y Sửa hiển thị Avatar V4 (12/12)
+- (12/12) Sửa hiển thị Avatar V4: mask chỉ phần thân dưới vai (ngoài vòng r 93/256, tâm 128,141.4) để giữ tóc/mũ/phụ kiện pop-out, bỏ box-shadow tím cũ của #avaBtn lọt qua vòng; huy hiệu cấp to .5×nút, chữ 'Cấp' trên số, cấp 1/9/10/90/100/180 nằm trong lòng lục giác 6 avatar × 3 cỡ. Đo: 6 avatar × 6 cấp × 3 cỡ = 108/108 trong lòng huy hiệu, không chồng; ttl_test 21/21, ttl_avatar 12/12 mỗi cỡ; FPS headless 956×440 (50 quái) bản cũ 48,4 / bản mới 51,5 (nhiễu).

@@ -31,7 +31,7 @@ const bg=pg=>pg.evaluate(()=>{const b=document.getElementById('ttlBg').getBoundi
  await shot(pg,'4_dock');
  await step(pg,60);chk('Sau khi lĩnh lệnh trận chạy lại',await pg.evaluate(()=>TDST.G.t)>t1);
  // avatar V4
- const av=await pg.evaluate(()=>{const i=document.querySelector('#avaBtn .av4i');if(!i)return null;const b=i.getBoundingClientRect();return {w:b.width,h:b.height,src:i.src.split('/').pop(),lv:document.querySelector('#avaBtn .av4lv').textContent,ok:i.complete&&i.naturalWidth===256}});
+ const av=await pg.evaluate(()=>{const i=document.querySelector('#avaBtn .av4i');if(!i)return null;const b=i.getBoundingClientRect();return {w:b.width,h:b.height,src:i.src.split('/').pop(),lv:(document.querySelector('#avaBtn .av4lv b')||document.querySelector('#avaBtn .av4lv')).textContent,ok:i.complete&&i.naturalWidth===256}});
  chk('Avatar V4 1:1, nạp đúng ảnh',av&&Math.abs(av.w-av.h)<0.5&&av.ok,av);
  // Dị Sự thay Cáo Thị
  const ds=await pg.evaluate(()=>{const G=TDST.G;G.ev=null;const e=TDST.diStart&&TDST.diStart('ambinh');if(!e)return 'no';TDST.EV('evBegin(G.ev)');return 'ok'});await step(pg,30);await pg.waitForTimeout(300);
