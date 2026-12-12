@@ -1,0 +1,90 @@
+{
+ "a01": {
+  "src": "01_ATTACK_A_KIEM/a01_kiem_khi_head.png",
+  "runtime": [
+   512,
+   154
+  ],
+  "bytes": 101220
+ },
+ "a02": {
+  "src": "01_ATTACK_A_KIEM/a02_kiem_khi_trail.png",
+  "runtime": [
+   512,
+   118
+  ],
+  "bytes": 83394
+ },
+ "a03": {
+  "src": "01_ATTACK_A_KIEM/a03_kiem_khi_impact.png",
+  "runtime": [
+   320,
+   136
+  ],
+  "bytes": 40986
+ },
+ "b01": {
+  "src": "02_ATTACK_B_BUA/b01_talisman_simple_base.png",
+  "runtime": [
+   152,
+   355
+  ],
+  "bytes": 64308
+ },
+ "b02": {
+  "src": "02_ATTACK_B_BUA/b02_talisman_flight_aura.png",
+  "runtime": [
+   512,
+   92
+  ],
+  "bytes": 56198
+ },
+ "b03": {
+  "src": "02_ATTACK_B_BUA/b03_rune_burst_impact.png",
+  "runtime": [
+   360,
+   534
+  ],
+  "bytes": 110456
+ },
+ "c01": {
+  "src": "03_ATTACK_C_NGU_KIEM_THIEN_GIANG/c01_hand_seal_command_v4_kept.png",
+  "runtime": [
+   256,
+   254
+  ],
+  "bytes": 70400
+ },
+ "c02": {
+  "src": "03_ATTACK_C_NGU_KIEM_THIEN_GIANG/c02_sword_gather_aura.png",
+  "runtime": [
+   160,
+   488
+  ],
+  "bytes": 58356
+ },
+ "c03": {
+  "src": "03_ATTACK_C_NGU_KIEM_THIEN_GIANG/c03_descent_energy_streak.png",
+  "runtime": [
+   112,
+   682
+  ],
+  "bytes": 95972
+ },
+ "c04": {
+  "src": "03_ATTACK_C_NGU_KIEM_THIEN_GIANG/c04_descent_impact.png",
+  "runtime": [
+   420,
+   475
+  ],
+  "bytes": 77520
+ },
+ "c05": {
+  "src": "03_ATTACK_C_NGU_KIEM_THIEN_GIANG/c05_residual_energy.png",
+  "runtime": [
+   320,
+   312
+  ],
+  "bytes": 83088
+ }
+}

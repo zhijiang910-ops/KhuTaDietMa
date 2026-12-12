@@ -81,3 +81,11 @@ Không file nào bị đổi/xóa trong đợt này. Chỉ thêm: `art_audit.js`
 
 ### 8.y Sửa hiển thị Avatar V4 (12/12)
 - (12/12) Sửa hiển thị Avatar V4: mask chỉ phần thân dưới vai (ngoài vòng r 93/256, tâm 128,141.4) để giữ tóc/mũ/phụ kiện pop-out, bỏ box-shadow tím cũ của #avaBtn lọt qua vòng; huy hiệu cấp to .5×nút, chữ 'Cấp' trên số, cấp 1/9/10/90/100/180 nằm trong lòng lục giác 6 avatar × 3 cỡ. Đo: 6 avatar × 6 cấp × 3 cỡ = 108/108 trong lòng huy hiệu, không chồng; ttl_test 21/21, ttl_avatar 12/12 mỗi cỡ; FPS headless 956×440 (50 quái) bản cũ 48,4 / bản mới 51,5 (nhiễu).
+
+## 9. Mao Sơn VFX V7 (12/12, TECH REVIEW)
+
+- Phạm vi thực tế: chỉ phần mỹ thuật hiển thị của ABC Mao Sơn, bật bằng `?msv7=1`, hướng East. Không mở khóa gameplay (sát thương, hitbox, tốc độ đánh, timing, hoạt ảnh).
+- 11 asset V7 (nguồn giữ nguyên trong `nguon/master_amgioi/ms_vfx_v7/`), texture runtime webp lossless nhẹ (tổng ~0,85 MB, chỉ tải khi có cờ). VFX cũ không đụng, rollback bằng tắt cờ.
+- Chưa có: Huyền Mặc V3.18, Đào Mộc Kiếm V1, 15 frame ABC (không có trong repo). Thử nghiệm dùng Huyền Mặc V2 120 px và kiếm mặc định. Kết luận phụ thuộc các asset này chưa thể chốt.
+- Benchmark (Combat Lab 50 quái, nền Hoang Thôn Ải 2, V1 so V7): xem TASK_QUEUE. Headless phần mềm, chưa kiểm GPU/iPhone thật.
+- Điểm cần chủ game duyệt riêng: chuỗi A→B→C chỉ là mô phỏng hình ảnh trên gameplay hiện tại (B vốn là kiếm, C vốn là đạn ngang).
