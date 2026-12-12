@@ -9317,10 +9317,14 @@ const keys={};const joy={on:false,id:null,x:0,y:0,dx:0,dy:0};
 let grid=new Map();
 
 function warmGPU(){const c=ctx;c.save();c.globalAlpha=0.003;const L=[...Object.values(VFX)];for(const h of Object.values(CH)){L.push(h.img);if(h._flash)L.push(h._flash)}const M=MAPS[sel.map];if(M&&M.ground)for(const k in MIMG)if(k.startsWith(M.houses?'City':M.ground==='g_snow'?'Snow':'Forest')||k===M.ground||k===M.patch)L.push(MIMG[k]);for(const im of L){try{if(im.width||im.naturalWidth)c.drawImage(im,0,0,4,4)}catch(e){}}c.restore()}
-function newRun(skip){
+/* 12/12 HOANG THÔN NGOẠI VI → NỘI VI làm 2 ải đầu của Lịch Luyện "Hoang Thôn Nghĩa Địa" (map amdia): ải 1 = Ngoại Vi, ải 2 = Nội Vi, ải 3–5 = Nghĩa Địa cũ. KHÔNG đổi tiến độ/save: G.rmap giữ 'amdia', chỉ G.cfg.map (thế giới) đổi theo ải. Chỉ chạy khi dữ liệu 2 map đã nạp xong (nạp nền ở sảnh); chưa nạp kịp thì chơi bản Nghĩa Địa như cũ. */
+const htChainReady=()=>!!(HT2.D&&HT2.D.ht_a1&&HT2.D.ht_a2);
+async function ht2Ensure(){for(const id of['ht_a1','ht_a2'])await ht2Load(id);for(const id of['ht_a1','ht_a2'])ROUTE_MOBS[id]=ROUTE_MOBS.amdia}
+function newRun(skip){if(!HT2_ON&&sel.map==='amdia'&&window.__monKind!=='none'&&htChainReady()){const m0=sel.map;sel.map='ht_a1';HT2.chain=true;try{newRun0(skip)}finally{sel.map=m0}if(G&&G.route){G.cfg.map='ht_a1';G.rmap=m0;G.htc=1}return}HT2.chain=false;return newRun0(skip)}
+function newRun0(skip){
  G=null;
  for(const k of['lobby','create','menu','inv'])$('#'+k).hidden=true;
- if(!ROUTE_MAPS.includes(sel.map)&&!(HT2_ON&&/^ht_a\d$/.test(sel.map)))sel.map='amdia';sel.weapon=profWeapon();packWant({weapon:sel.weapon,god:sel.god});if(!godOwned(sel.god))sel.god=CM.start;{const P0=prof();if(P0)sel.gender=P0.gender}sel.star=Math.max(1,Math.min(sel.star||1,rprog().star));
+ if(!ROUTE_MAPS.includes(sel.map)&&!((HT2_ON||HT2.chain)&&/^ht_a\d$/.test(sel.map)))sel.map='amdia';sel.weapon=profWeapon();packWant({weapon:sel.weapon,god:sel.god});if(!godOwned(sel.god))sel.god=CM.start;{const P0=prof();if(P0)sel.gender=P0.gender}sel.star=Math.max(1,Math.min(sel.star||1,rprog().star));
  const W=WEAPONS[sel.weapon],Gd=GODS[sel.god];buildDecor(sel.map);warmGPU();{const mk=window.__monKind;window.__monKind=null;loadGate('Đang mở lối: '+((MAPS[sel.map]&&MAPS[sel.map].name)||'chiến trường')+'…',mk||'route')}
  const useKeo=!!sel.keo;G={cfg:{...sel},diff:STARS[sel.star],route:'tuyet',rmap:sel.map,star:sel.star,keo:useKeo,keoN:0,keoDone:false,path:null,matRun:{duoc:0,hiem:0},wave:0,t:0,waveT:0,waveDur:0,enemies:[],corpses:[],decals:[],stage:sel.star,sw:1,chest:null,nextStage:false,eproj:[],pproj:[],zones:[],haz:[],fx:[],nums:[],orbs:[],allies:[],spawnQ:[],later:[],parts:[],
   kills:0,coins:0,dmgDealt:0,level:1,xp:0,picks:0,lvWave:0,reroll:3,shake:0,freeze:0,slow:0,paused:false,over:false,cam:{x:mapStart(1)[0],y:mapStart(1)[1]},spawnAcc:0,packT:6,eliteT:[],clearing:0,qs:[],ev:null,evT:DISU_CFG.first,diRun:null,noHit:0,mk:[],mkRe:0,brk:[],brkT:4,wTarget:30,wK:0,wC:0,wD:0,wT:0,flash:0};
@@ -9377,6 +9381,7 @@ function gp(){const h=1+S.atk/ATK_BASE+S.atkPct/100;return P.god.def.mult*(1+0.7
 function startWave(sw){
  cancelSkillAim();P.manualQueue=null;P.swordGuard=null;if(P.cutC)endCutC();
  if(G.nextStage){G.stage++;G.nextStage=false;sw=1}
+ if(G.htc&&G.route&&htChainReady()){const id=sw===1?'ht_a1':sw===2?'ht_a2':'amdia';if(G.cfg.map!==id){G.cfg.map=id;buildDecor(id)}}/* 12/12 chuỗi sản xuất: map theo ải, giữ G.rmap */
  if(HT2_ON&&G.route&&(sw===1||sw===2)&&HT2.D.ht_a2){const id=sw===1?'ht_a1':'ht_a2';if(G.cfg.map!==id){G.cfg.map=id;G.rmap=id;sel.map=id;buildDecor(id)}}/* DEV chuỗi: ải 1 Ngoại Vi → Portal → ải 2 Nội Vi (hai khu độc lập, không ghép map) */
  G.sw=sw;const n=sw===5?10:Math.min(9,(G.stage-1)*2+sw);
  G.wave=n;G.waveT=0;G.ambush=0;G.waveDur=n<10?WAVE_DUR[n-1]:Infinity;G.wTarget=n<10?Math.round(WAVE_DUR[n-1]*((0.9+n*0.5)*G.diff.spawn+(5+n)/9.5)*0.62):Infinity;G.spawnAcc=0;G.packT=6;G.wK=0;G.wGear=0;G.wC=0;G.wD=0;G.wT=0;G.lvWave=0;G.waveChest=null;G.wavePortals=null;G._waveLooted=false;G._portalBusy=false;
@@ -13547,7 +13552,7 @@ const LBT=[
 function giveStarterSword(){if(save.starterKiem)return;save.starterKiem=1;const L=invList();if(L.some(x=>x.slot==='vk'))return persist();
  const it={id:'kiem0_'+Date.now().toString(36),slot:'vk',tier:0,st:1,name:'Thanh Phong Kiếm',base:{dmgW:6,dmgM:6},aff:[]};L.push(it);const E=eqMap();if(!E.vk)E.vk=it.id;persist()}
 let lbTimer=null,invFrom='menu';
-function showLobby(){setWorld(null);if(window.TTL)TTL.reset();try{if(LAB.cur)labStop(false);const _lb=document.getElementById('labP');if(_lb)_lb.remove()}catch(e){}const P0=prof();if(!P0)return openCreate();try{const im=window.__smkPre||(window.__smkPre=Object.assign(new Image(),{src:'assets/ui/lobby/khoi_cong.webp'}));window.__puffPre=window.__puffPre||Object.assign(new Image(),{src:'assets/ui/lobby/khoi_hat.webp'});im.decode&&im.decode().catch(()=>{})}catch(e){}/* 28/11 nạp sẵn khói cổng khi vào sảnh */try{needVfxFor(profWeapon(),'icons')}catch(e){}setTimeout(()=>{try{const A0=amSave(),F0=amFloor(A0.cp||1);packWant({map:sel.map,mons:monsForRoute(sel.map),weapon:profWeapon(),god:sel.god});if(F0)packWant({map:F0.map,mons:monsForFloor(A0.cp||1)})}catch(e){}},1500);/* tải sẵn map của trận kế trong lúc đứng ở sảnh */if(window.__trG0!=null){P0.gender=window.__trG0;window.__trG0=null;TR.gender=null;try{persist()}catch(e){}}try{__questVfx.clear()}catch(e){}G=null;document.body.classList.remove('playing');$('#hud').hidden=true;showOnly('lobby');
+function showLobby(){setWorld(null);if(typeof htPrefetch==="function")htPrefetch();if(window.TTL)TTL.reset();try{if(LAB.cur)labStop(false);const _lb=document.getElementById('labP');if(_lb)_lb.remove()}catch(e){}const P0=prof();if(!P0)return openCreate();try{const im=window.__smkPre||(window.__smkPre=Object.assign(new Image(),{src:'assets/ui/lobby/khoi_cong.webp'}));window.__puffPre=window.__puffPre||Object.assign(new Image(),{src:'assets/ui/lobby/khoi_hat.webp'});im.decode&&im.decode().catch(()=>{})}catch(e){}/* 28/11 nạp sẵn khói cổng khi vào sảnh */try{needVfxFor(profWeapon(),'icons')}catch(e){}setTimeout(()=>{try{const A0=amSave(),F0=amFloor(A0.cp||1);packWant({map:sel.map,mons:monsForRoute(sel.map),weapon:profWeapon(),god:sel.god});if(F0)packWant({map:F0.map,mons:monsForFloor(A0.cp||1)})}catch(e){}},1500);/* tải sẵn map của trận kế trong lúc đứng ở sảnh */if(window.__trG0!=null){P0.gender=window.__trG0;window.__trG0=null;TR.gender=null;try{persist()}catch(e){}}try{__questVfx.clear()}catch(e){}G=null;document.body.classList.remove('playing');$('#hud').hidden=true;showOnly('lobby');
  sel.gender=P0.gender;sel.weapon=P0.weapon||'kiem';
  $('#lbName').textContent=P0.name;paintLobbyAvatar(P0);
  const MP=MAPS.amdia;try{const cn=$('#lbBg');paintMapPack(cn,cn.getContext('2d'),640,400,MP,1)}catch(e){}
@@ -16997,6 +17002,7 @@ const assetsBusy=()=>PENDING.size>0||!!(HERO&&!HERO.ok);
 function packMapNames(id){const out=new Set();try{const M=MAPS[id];if(!M)return[];const t=n=>{if(n&&MM[n])out.add(n)};
  for(const k of [M.bg,M.tile,M.ground,M.patch])t(k);(M.bgq||[]).forEach(q=>t(q[0]));(M.border||[]).forEach(t);(M.houses||[]).forEach(t);(M.inner||[]).forEach(e=>t(e[0]));(M.floor||[]).forEach(f=>t(f.n));(M.rim||[]).forEach(f=>t(f.n));
  if(M.layout)M.layout(n=>t(n))}catch(e){}return[...out]}
+let __htPre=0;function htPrefetch(){if(__htPre||HT2_ON)return;__htPre=1;setTimeout(()=>{ht2Ensure().catch(()=>{__htPre=0})},3500)}
 function prefetchMap(id){for(const n of packMapNames(id))MIMG[n]}
 /* một cửa duy nhất để yêu cầu tải: packWant({map,mons,weapon,god}) */
 loadSharedAssets();/* mở game: chỉ tải SHARED_ASSETS; ảnh riêng từng phái đợi loadSectAssets */
