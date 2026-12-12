@@ -19,7 +19,8 @@
     /* Chỉ map có Cổ Họa ĐÃ DUYỆT. Nội Vi chỉ có tranh placeholder nên KHÔNG hiện nghi thức. */
     maps: {
       amdia: 'hoangthon_ngoai',
-      ht_a1: 'hoangthon_ngoai'
+      ht_a1: 'hoangthon_ngoai',
+      ht_mod1: 'hoangthon_ngoai'
     },
     text: {
       hoangthon_ngoai: {
