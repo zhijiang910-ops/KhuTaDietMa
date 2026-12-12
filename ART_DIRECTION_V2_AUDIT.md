@@ -89,3 +89,5 @@ Không file nào bị đổi/xóa trong đợt này. Chỉ thêm: `art_audit.js`
 - Chưa có: Huyền Mặc V3.18, Đào Mộc Kiếm V1, 15 frame ABC (không có trong repo). Thử nghiệm dùng Huyền Mặc V2 120 px và kiếm mặc định. Kết luận phụ thuộc các asset này chưa thể chốt.
 - Benchmark (Combat Lab 50 quái, nền Hoang Thôn Ải 2, V1 so V7): xem TASK_QUEUE. Headless phần mềm, chưa kiểm GPU/iPhone thật.
 - Điểm cần chủ game duyệt riêng: chuỗi A→B→C chỉ là mô phỏng hình ảnh trên gameplay hiện tại (B vốn là kiếm, C vốn là đạn ngang).
+
+> (12/12) Mục 9 (Mao Sơn VFX V7) thuộc pipeline mới đã **CANCELLED**; mã đã gỡ khỏi game, tài nguyên lưu ở `nguon/pipeline_huy_tham_khao/` chỉ để tham khảo.

@@ -1,0 +1,2 @@
+# PIPELINE SẢN XUẤT ANIMATION/VFX MỚI — CANCELLED (12/12, quyết định chủ game)
+Thư mục này chỉ LƯU THAM KHẢO. Không tích hợp vào game chính, không phát triển tiếp. Gồm: Spine R&D (`SPINE_RND.md`), Q Prototype (`MAO_SON_Q_ANIMATION_BRIEF.md`, `ms_q_brief/`), Mao Sơn VFX V7 + VFX Editor (`ms_v7_*`, `cong_cu/ms_v7*`), công cụ quay/đóng gói tham chiếu VFX (`cong_cu/test_vfx`). Game dùng pipeline Sprite Sheet như trước.

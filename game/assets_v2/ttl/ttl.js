@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var Q = location.search;
-  var V = '?v=1212av', BASE = 'assets_v2/ttl/';
+  var V = '?v=1212av2', BASE = 'assets_v2/ttl/';
   var CFG = {
     on: /[?&]ttl=1(&|$)/.test(Q),
     when: 'run',            /* 'run' = ải đầu mỗi lượt Lịch Luyện (DEV) */
@@ -75,18 +75,16 @@
       '#ttlFx b{font:800 11px/1 "Noto Serif",serif;color:#9ff0cf;text-shadow:0 1px 2px #000;white-space:nowrap}',
       /* Avatar HUD V4 (DEV): ảnh V4 đã có khung tròn + huy hiệu lục giác; ẩn khung V5 và canvas chân dung */
       'html body #hud #ava.av4 #avaC,html body #hud #ava.av4 #avaBtn .af5{visibility:hidden!important}',
-      'html body #hud #ava.av4 #avaBtn{overflow:visible!important}',
-      'html body #hud #ava.av4 .av4i{position:absolute;left:50%;top:50%;width:160%;height:160%;transform:translate(-50%,-53.5%);z-index:5;pointer-events:none}',
-      /* huy hiệu cấp: chữ "Cấp" trên + số dưới, một khối căn giữa lòng lục giác (lòng tối ≈ 20–82% ngang, 18–80% dọc ảnh 96px) */
-      'html body #hud #ava.av4 .av4lv{position:absolute;left:50%;top:50%;width:calc(var(--av4s,50px)*.34);transform:translate(-50%,calc(-50% + var(--av4bb,0px) - var(--av4s,50px)*.012));z-index:7!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:800 max(8px,calc(var(--av4s,50px)*.165))/1 "Noto Serif",serif;color:#e8c983;text-shadow:0 1px 1px #000,0 0 2px #000;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap;overflow:visible}',
-      'html body #hud #ava.av4 .av4lv i{display:block;font:700 max(5.5px,calc(var(--av4s,50px)*.096))/1.12 "Noto Serif",serif;font-style:normal;color:#cdb489;letter-spacing:.02em;margin:0 0 .04em}',
-      'html body #hud #ava.av4 .av4lv b{display:block;font:inherit;line-height:1;margin:0}',
-      'html body #hud #ava.av4 .av4lv.d3{font-size:max(7px,calc(var(--av4s,50px)*.138));letter-spacing:-.03em}',
+      'html body #hud #ava.av4 #avaBtn{overflow:visible!important;aspect-ratio:1/1!important;flex-shrink:0!important}',
+      'html body #hud #ava.av4 .av4i{position:absolute;left:50%;top:50%;width:160%;height:160%;object-fit:contain;transform:translate(-50%,-53.5%);z-index:5;pointer-events:none}',
+      /* 12/12 cấp độ: CHỈ số (không chữ "Cấp", không chồng huy hiệu ah_04 vì ảnh composite V4 đã có ổ lục giác in sẵn); tâm = 50% / 88,5% của ảnh (ảnh = 160% khung, dời -53,5%) */
+      'html body #hud #ava.av4 .av4lv{position:absolute;left:50%;top:50%;width:auto;transform:translate(-50%,calc(-50% + var(--av4bb,0px)));z-index:7!important;display:block;margin:0;padding:0;font:800 max(7px,calc(var(--av4s,50px)*.115))/1 "Noto Serif",serif;color:#e8c983;text-shadow:0 1px 1px #000,0 0 2px #000;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap;overflow:visible;text-align:center}',
+      'html body #hud #ava.av4 .av4lv.d3{font-size:max(4.8px,calc(var(--av4s,50px)*.083));letter-spacing:-.075em}',
+      'html body #hud #ava.av4 .av4bd{display:none!important}',
       /* ảnh V4: giữ tóc/mũ/phụ kiện trên vai (vùng trên y<160/256) và huy hiệu in sẵn; phần thân dưới vai chỉ hiện trong vòng ngoài (tâm 128,141.4; r 93/256) */
       'html body #hud #ava.av4 #avaBtn{box-shadow:none!important;background:none!important}',
       'html body #hud #ava.av4 .av4i{-webkit-mask:radial-gradient(ellipse 36.33% 36.33% at 50% 55.23%,#000 98.6%,transparent 100%) 0 0/100% 100% no-repeat,linear-gradient(#000 96%,transparent) 0 0/100% 62.5% no-repeat,linear-gradient(#000,#000) 50% 100%/21.9% 20% no-repeat;mask:radial-gradient(ellipse 36.33% 36.33% at 50% 55.23%,#000 98.6%,transparent 100%) 0 0/100% 100% no-repeat,linear-gradient(#000 96%,transparent) 0 0/100% 62.5% no-repeat,linear-gradient(#000,#000) 50% 100%/21.9% 20% no-repeat}',
       /* Khung bảng tên + EXP Huyền Thiết (gói avatar_hud, thay khung tên/EXP cũ): toạ độ theo % ảnh 520x162 */
-      'html body #hud #ava.av4 .av4bd{position:absolute;left:50%;top:50%;width:calc(var(--av4s,50px)*.5);height:calc(var(--av4s,50px)*.5);transform:translate(-50%,calc(-50% + var(--av4bb,0px)));z-index:6;pointer-events:none}',
       'html body #hud #ava.av4 .avn{position:absolute!important;left:var(--plx,60px)!important;top:var(--ply,0px)!important;width:var(--plw,150px)!important;height:var(--plh,47px)!important;margin:0!important;padding:0!important;display:block!important;gap:0!important;z-index:4;pointer-events:none;background:-webkit-image-set(url('+BASE+'1x/ah_01.webp'+V+') 1x,url('+BASE+'2x/ah_01.webp'+V+') 2x) 0 0/100% 100% no-repeat}',
       'html body #hud #ava.av4 .avn #avaName{position:absolute!important;left:var(--pnl,15%)!important;width:var(--pnw,65%)!important;top:17%!important;height:40%!important;display:block!important;margin:0!important;padding:0!important;font:700 var(--plf,12px)/calc(var(--plh,47px)*.4) "Noto Serif",serif!important;color:#f3e3bf!important;text-shadow:0 1px 2px #000!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       'html body #hud #ava.av4 .avn .axp{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;display:block!important;margin:0!important;padding:0!important;gap:0!important}',
@@ -405,7 +403,7 @@
     var b = $('#avaBtn'), a = $('#ava'); if (!b || !a) return;
     var w = b.offsetWidth || 50, iw = 1.6 * w; a.style.setProperty('--av4s', w + 'px');
     /* huy hiệu lục giác (ah_04) đặt đè đúng huy hiệu in sẵn của ảnh V4 (tâm y≈229/256); ảnh dời lên 3,5% */
-    var by = (229 - 128) / 256 * iw - 0.035 * iw;
+    var by = (0.885 - 0.5 + 0.035) * iw - 0.035 * iw + 0 * iw; /* 88,5% ảnh: ảnh cao 1,6w, tâm dời -53,5% => tâm chữ = w/2 + (0,885-0,535)*iw */ by = (0.885 - 0.535) * iw;
     a.style.setProperty('--av4bb', by.toFixed(1) + 'px'); a.style.setProperty('--av4b', (by + 0.012 * iw).toFixed(1) + 'px');
     /* bảng tên: trượt sau mép phải vòng avatar (tâm vòng y≈135/256, bán kính 90/256 ảnh), không vượt thanh tiến độ trên cùng */
     var r = iw * 90 / 256, cx = b.offsetLeft + w / 2, cy = b.offsetTop + w / 2 - 0.035 * iw + (135 - 128) / 256 * iw;
@@ -429,17 +427,15 @@
     if (!i) { i = document.createElement('img'); i.className = 'av4i'; i.alt = ''; b.appendChild(i); }
     var want = BASE + 'avatar_v4/' + AV4_FILES[AV4 - 1] + '.webp' + V;
     if (i.getAttribute('src') !== want) i.src = want;
-    var bd = b.querySelector('.av4bd');
-    if (!bd) { bd = document.createElement('img'); bd.className = 'av4bd'; bd.alt = ''; b.appendChild(bd); }
-    var wb = src('ah_04', hiDpr * b.offsetWidth * 0.5 > 48); if (bd.getAttribute('src') !== wb) bd.src = wb;
-    var lv = b.querySelector('.av4lv'); if (!lv) { lv = document.createElement('span'); lv.className = 'av4lv'; lv.innerHTML = '<i>Cấp</i><b></b>'; b.appendChild(lv); }
+    var bd = b.querySelector('.av4bd'); if (bd) bd.remove(); /* ổ cấp đã in sẵn trong ảnh composite */
+    var lv = b.querySelector('.av4lv'); if (!lv) { lv = document.createElement('span'); lv.className = 'av4lv'; lv.innerHTML = '<b></b>'; b.appendChild(lv); }
     var hud = $('#hud'); if (hud) hud.classList.add('av4h');
     av4Fit();
   }
   function av4Tick() { /* cấp lấy từ game, chỉ ghi khi đổi */
     if (!AV4) return; var g = G_(), lv = $('#avaBtn .av4lv'); if (!g || !lv) return;
     var hud = $('#hud'); if (hud && !hud.hidden && S.av4k !== innerWidth + 'x' + innerHeight) av4Fit();
-    var t = String(g.level || 1), n = lv.lastChild; if (n && n.textContent !== t) { n.textContent = t; lv.classList.toggle('d3', t.length > 2); }
+    var t = String(g.level || 1), n = lv.firstElementChild || lv; if (n.textContent !== t) { n.textContent = t; } lv.classList.toggle('d3', t.length > 2);
   }
 
   /* ---------- khởi động ---------- */
