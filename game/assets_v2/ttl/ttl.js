@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var Q = location.search;
-  var V = '?v=1212av2', BASE = 'assets_v2/ttl/';
+  var V = '?v=1212av3', BASE = 'assets_v2/ttl/';
   var CFG = {
     on: /[?&]ttl=1(&|$)/.test(Q),
     when: 'run',            /* 'run' = ải đầu mỗi lượt Lịch Luyện (DEV) */
