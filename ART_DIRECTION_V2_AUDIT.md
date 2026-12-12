@@ -78,3 +78,12 @@ Không file nào bị đổi/xóa trong đợt này. Chỉ thêm: `art_audit.js`
 - Thay khung tên/EXP cũ khi bật `?av4=N`: bảng 01 trượt sau mép phải vòng avatar (bán kính vòng đo trên ảnh V4: 90/256, tâm y 135/256), rộng tối đa 5,1×bán kính và dừng trước thanh tiến độ trên cùng 6 px; tên căn giữa (dài thì "…"), ống EXP fill 03 cắt theo % đúng rãnh (x 80, y 113, 256×14 trên ảnh 2x), % bên phải rãnh; huy hiệu 04 đè huy hiệu in sẵn trong ảnh V4; buff vuông 05 / debuff tròn 06 cho `#stBar` (vị trí giữ như Combat HUD).
 - Đo lại vị trí chỉ khi đổi cỡ màn (không đo mỗi khung). Test `ttl_test.js` 21/21 và `ttl_avatar.js` ở 956×440, 852×393, 550×278.
 - Lỗi asset: khung 01 còn bóng chữ "Tiêu Dao Đạo Sĩ", "EXP", "72%" mờ và vạch fill cũ ~72% trong rãnh; cần bản sạch để thay file cùng tên `ah_01.webp`.
+
+
+## 9. Mao Sơn VFX V7 (12/12, TECH REVIEW)
+
+- Phạm vi thực tế: chỉ phần mỹ thuật hiển thị của ABC Mao Sơn, bật bằng `?msv7=1`, hướng East. Không mở khóa gameplay (sát thương, hitbox, tốc độ đánh, timing, hoạt ảnh).
+- 11 asset V7 (nguồn giữ nguyên trong `nguon/master_amgioi/ms_vfx_v7/`), texture runtime webp lossless nhẹ (tổng ~0,85 MB, chỉ tải khi có cờ). VFX cũ không đụng, rollback bằng tắt cờ.
+- Chưa có: Huyền Mặc V3.18, Đào Mộc Kiếm V1, 15 frame ABC (không có trong repo). Thử nghiệm dùng Huyền Mặc V2 120 px và kiếm mặc định. Kết luận phụ thuộc các asset này chưa thể chốt.
+- Benchmark (Combat Lab 50 quái, nền Hoang Thôn Ải 2, V1 so V7): xem TASK_QUEUE. Headless phần mềm, chưa kiểm GPU/iPhone thật.
+- Điểm cần chủ game duyệt riêng: chuỗi A→B→C chỉ là mô phỏng hình ảnh trên gameplay hiện tại (B vốn là kiếm, C vốn là đạn ngang).
