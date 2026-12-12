@@ -1,10 +1,10 @@
-/* BẢN TEST TỔNG THỂ 12/12: Q "Ngự Kiếm Quyết" VFX V1.3 Polish (preset ABAA). Chỉ nạp khi ?test=1 hoặc ?qn=1|3|5. Tắt: ?qn=0.
+/* Q "Ngự Kiếm Quyết" VFX V1.3 Polish (preset ABAA) — bản chính thức (12/12 hợp nhất), nạp luôn. DEV: ?qn=3|5 chỉ để thử nhiều kiếm; ?qn=0 dùng Q cũ (Du Long) để đối chiếu gameplay.
  * DEV: qn = số kiếm (1, 3, 5). Hình ảnh theo studio V1.3 (vòng Bát Quái Cổ Đồng, tụ khí, vệt, va chạm); sát thương dùng công thức Q hiện có (qcP(80)*lv*pw mỗi kiếm, mỗi quái 1 lần trên đường ĐI; đường thu hồi không sát thương).
  * KHÁC Q hiện tại (cần chủ game duyệt riêng): không còn xoáy giữ 1,6 s và Q2 thuấn di; kiếm bay ra - xuyên - thu hồi trong ~1,5 s. */
 (function () {
   'use strict';
   var m = /[?&]qn=([0135])(&|$)/.exec(location.search), BASE = 'assets_v2/q_nkq/', V = '?v=1212q';
-  var S = { on: !!(m && m[1] !== '0') || /[?&]test=1(&|$)/.test(location.search), N: m ? +m[1] || 1 : 1, ok: false, IM: {}, cur: null, imp: [] };
+  var S = { on: !(m && m[1] === '0'), N: m ? +m[1] || 1 : 1, ok: false, IM: {}, cur: null, imp: [] };
   if (m && m[1] === '0') S.on = false;
   window.NKQ = S;
   var SEQ = { prep: 130, gather: 160, hand: 540, launch: 585, ringfade: 710 };

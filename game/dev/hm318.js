@@ -1,5 +1,5 @@
-/* BẢN TEST TỔNG THỂ 12/12: Huyền Mặc V3.18 (idle/run/ATK1-3) + Đào Mộc Kiếm V1 vẽ bằng renderer theo neo chân (root [129,235]) và socket từng khung.
- * CHỈ nạp khi link có ?test=1 (hoặc ?hm318=1). Không đổi hitbox, tốc độ, camera, sát thương. Tắt: ?hm318=0. */
+/* Huyền Mặc V3.18 (idle/run/ATK1-3) + Đào Mộc Kiếm V1 vẽ bằng renderer theo neo chân (root [129,235]) và socket từng khung.
+ * Bản chính thức (12/12 hợp nhất), nạp luôn; chỉ áp cho Mao Sơn (kiếm). Không đổi hitbox, tốc độ, camera, sát thương. */
 (function () {
   'use strict';
   var BASE = 'assets_v2/huyen_mac_v318/', V = '?v=1212hm318';

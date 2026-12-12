@@ -1,4 +1,4 @@
-/* Mao Sơn VFX V7 (TECH REVIEW) + VFX Editor. Chỉ nạp khi ?msv7=1. CHỈ đổi hình ảnh (kích thước, xoay, độ đục, neo, quỹ đạo, thời điểm hiển thị).
+/* Mao Sơn VFX V7 (TECH REVIEW) + VFX Editor. Bản chính thức (12/12 hợp nhất), nạp luôn; bảng VFX Editor chỉ hiện khi ?dev=1. CHỈ đổi hình ảnh (kích thước, xoay, độ đục, neo, quỹ đạo, thời điểm hiển thị).
  * KHÔNG đổi sát thương, tốc độ đánh, hitbox, hồi chiêu, số khung hoạt ảnh. Tắt = trả về VFX cũ (V1) ngay. */
 (function () {
   'use strict';

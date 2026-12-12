@@ -1,4 +1,4 @@
-/* 11/12 TRẤN TÀ LỆNH V2 + AVATAR HUD V4 (DEV, chỉ nạp khi link có ?ttl=1 hoặc ?av4=N; không tham số = game như cũ).
+/* 11/12 TRẤN TÀ LỆNH V2 + AVATAR HUD V4 (bản chính thức, nạp luôn).
  * Gói nguồn: KTDM_TranTaLenh_Final_Production_Pack_V2 (nguon/master_amgioi/tran_ta_lenh_v2/).
  * - Nghi thức lĩnh lệnh: Hắc Ngọc Giản tách 2 trục + mở thân bằng clip-path (không scaleY kim loại), Cổ Ấn Vuông đóng xuống.
  * - Thu giản liên tục: cả cuộn thu nhỏ ĐỀU (scale một hệ số) + bay cong về thanh Cáo Thị dưới Avatar; 2 trục khép lại;
@@ -12,7 +12,7 @@
   var Q = location.search;
   var V = '?v=1212av3', BASE = 'assets_v2/ttl/';
   var CFG = {
-    on: /[?&]ttl=1(&|$)/.test(Q),
+    on: true,
     when: 'run',            /* 'run' = ải đầu mỗi lượt Lịch Luyện (DEV) */
     hold: true,             /* giữ mô phỏng trận khi đang đọc lệnh (DEV) */
     reopen: /[?&]ttlre=1/.test(Q), /* chạm huy hiệu Bát Quái để xem lại (DEV, mặc định tắt) */
@@ -30,7 +30,7 @@
       }
     }
   };
-  var AV4 = (function () { var m = /[?&]av4=([1-6])/.exec(Q); return m ? +m[1] : 0; })();
+  var AV4 = (function () { var m = /[?&]av4=([1-6])/.exec(Q); if (m) return +m[1]; try { var o = JSON.parse(localStorage.getItem('tdst') || 'null'), av = o && o.prof && +o.prof.avatar; if (av > 0) return ((av - 1) % 6) + 1; } catch (e) {} return 1; })();/* mặc định: theo avatar trong hồ sơ (1..6, avatar >6 quay vòng); ?av4=N chỉ để thử */
   var AV4_FILES = ['av01_dao_si_tru_ta', 'av02_bach_phat_cam_dao', 'av03_vo_muc_kiem_khach', 'av04_huyen_thiet_vo_gia', 'av05_dao_y_duoc_su', 'av06_truc_lap_hiep_khach'];
 
   /* ---------- tiện ích ---------- */

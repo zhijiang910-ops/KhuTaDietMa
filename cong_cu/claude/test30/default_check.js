@@ -1,0 +1,10 @@
+// Kiểm bản chính thức duy nhất (URL không tham số): module nào đã nạp + chụp. NODE_PATH=$(npm root -g) node default_check.js <ra> [WxH]
+const path=require('path');const ROOT=path.resolve(__dirname,'../../../game');const L=require('../rec_lib');const OUT=process.argv[2]||'.';const [W,H]=(process.argv[3]||'852x393').split('x').map(Number);
+(async()=>{const {b,pg,errs}=await L.open(ROOT,{gender:'nam',w:W,h:H,dsf:2,mobile:true,forge:6});
+ await pg.addInitScript(()=>{try{const o=JSON.parse(localStorage.getItem('tdst'));if(o&&o.prof){o.prof.sect='maoson';o.prof.weapon='kiem';localStorage.setItem('tdst',JSON.stringify(o))}}catch(e){}});
+ await pg.goto('http://game.test/');await pg.waitForTimeout(5000);await pg.evaluate(()=>{clearInterval(window.__auto);document.querySelector('#gpuTip')?.remove()});
+ await pg.screenshot({path:OUT+'/d0_sanh.png'});
+ await pg.evaluate(()=>document.querySelector('#lbGo').click());await pg.waitForTimeout(1500);await pg.evaluate(()=>document.querySelector('#startBtn')?.click());await pg.waitForFunction(()=>!window.__LOADING&&document.querySelector('#ldg')&&getComputedStyle(document.querySelector('#ldg')).display==='none',null,{timeout:60000}).catch(()=>console.log('còn màn chờ'));await pg.waitForTimeout(1500);
+ const f=await pg.evaluate(()=>({url:location.search,art2:!!window.ART2,hud:document.documentElement.dataset.hud,hm318:!!(window.HM318&&HM318.ok),nkq:!!(window.NKQ&&NKQ.ok&&NKQ.on),msv7:!!window.MSV7,ttl:!!window.TTL,av4:!!document.querySelector('#ava.av4'),kit:TDST.P.kit.w}));f.ldg=await pg.evaluate(()=>{const l=document.querySelector('#ldg');return l?l.className+'|'+getComputedStyle(l).display+'|'+getComputedStyle(l).opacity:'none'});f.load=await pg.evaluate(()=>!!window.__LOADING);f.state=await pg.evaluate(()=>TDST.G.state);console.log(JSON.stringify(f));
+ await pg.evaluate(()=>{if(window.TTL&&TTL.snap)TTL.snap()});await pg.evaluate(()=>{for(let i=0;i<900;i++){TDST.P.hp=1e9;__step(1000/60)}});await pg.screenshot({path:OUT+'/d1_tran.png'});
+ console.log('errs',[...new Set(errs.map(String))].filter(e=>!/Failed to load resource/.test(e)).slice(0,5));await b.close()})();

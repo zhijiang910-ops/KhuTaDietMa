@@ -91,3 +91,5 @@ Không file nào bị đổi/xóa trong đợt này. Chỉ thêm: `art_audit.js`
 - Điểm cần chủ game duyệt riêng: chuỗi A→B→C chỉ là mô phỏng hình ảnh trên gameplay hiện tại (B vốn là kiếm, C vốn là đạn ngang).
 
 > (12/12) Mục 9 (Mao Sơn VFX V7) thuộc pipeline mới đã **CANCELLED**; mã đã gỡ khỏi game, tài nguyên lưu ở `nguon/pipeline_huy_tham_khao/` chỉ để tham khảo.
+
+> (12/12) Art V2 đã là bản chính thức duy nhất trên `main` (không còn tham số kích hoạt); xem `AI_RULES.md` mục 9.
