@@ -1,4 +1,6 @@
-# SPINE PROTOTYPE · R&D (12/12) — trạng thái: R&D, CHỜ BỘ RIG-READY CỦA GEMINI
+# SPINE PROTOTYPE · R&D (12/12) — trạng thái: TẠM DỪNG THEO QUYẾT ĐỊNH CHỦ GAME (12/12), CHỈ LƯU THAM KHẢO
+
+> **QUYẾT ĐỊNH CHỦ GAME (12/12): TẠM DỪNG SPINE R&D.** Tiếp tục dùng pipeline HD Pixel Art Sprite Sheet hiện tại. Không mua Spine Editor, không dựng rig, không chuyển renderer, không thay Huyền Mặc V3.18, không sản xuất Master HD Illustration V4. Tài liệu này chỉ lưu để tham khảo tương lai (pipeline B "rig → bake sprite sheet" là hướng nên thử đầu tiên nếu mở lại). Nguồn `spine-vn.pages.dev/?game=heroes_all` chỉ dùng làm tham chiếu kỹ thuật và mỹ thuật VFX khi truy cập được. Mục 6 bên dưới KHÔNG còn là việc chờ xử lý.
 
 Phạm vi: chỉ nghiên cứu và xác minh công cụ. Không sửa renderer, không thay V3.18, không đụng gameplay/HUD/map/VFX, không dựng công cụ rig sơ cấp, không mua bản quyền.
 
