@@ -41,3 +41,10 @@ Công cụ: `cong_cu/claude/test30/eq_mig_report.js` (2000 bộ 8 món ngẫu nh
 
 ## 7. Giới hạn
 Không có save thật nên phân bố `it.lv` trong kho người chơi chưa biết (trong lượt `G.level` thường thấp hơn 90, nên tỉ lệ đồ cấp cao có thể ít hơn mô phỏng đều 1–90). Số B/C/D vì thế là **cận trên**; PA A không phụ thuộc.
+
+## 8. KẾT QUẢ TRIỂN KHAI PA A (14/12, chủ game duyệt; CHƯA áp dụng lên save chính)
+Hàm trong `game/index.html` (khối `14/12 P02 MIGRATION PHƯƠNG ÁN A`): `eqMigItem`, `eqMigrate(sv,opt)`, `eqMigRollback(sv)`, `eqMigBackupSave`. Nhận **đối tượng save bất kỳ** (bản sao giả lập khi test), **không được game tự gọi**; áp dụng cho save chính khi chủ game duyệt sẽ chỉ là một lệnh gọi `eqMigrate(save)` có sao lưu.
+- **Cấp gốc / mốc / chỉ số thực:** `it.lv` giữ nguyên (cấp tính chỉ số), thêm `lvOrig` (cấp gốc), `itemLevel` (mốc P02 ≤ cấp gốc, chỉ là nhãn), `setId`, `appearanceId`, `baseLv`, `eqm` (cờ). `mainStats/subStats/base/aff/forge/tt/tier` không bị đụng. **Không tính lại chỉ số theo mốc.** Điều kiện mặc đồ vẫn `TIER_LV[phẩm]`.
+- **An toàn:** thử trên bản sao sâu trước, xác minh bất biến (khóa 14 trường/món trước = sau, mốc hợp lệ) rồi mới cam kết; sai thì HỦY và `sv` nguyên vẹn; sao lưu `tdst_eqbak_*` tối đa 3; cờ `eqMigV`; idempotent; `eqMigRollback` gỡ trường nhãn → về nguyên trạng byte.
+- **Test save giả lập (`test30/eq_mig_test.js`, ĐẠT 14/14):** 108 món (100 + 3 món dữ liệu hỏng + 5 pend) gán nhãn 100%; 18 khóa chỉ số/lực chiến TRƯỚC = SAU tuyệt đối (lực chiến 6829 = 6829); `it.lv` giữ; chạy lại bỏ qua, ép chạy lại đổi 0 món; backup ≤3; rollback byte-for-byte (cả sau migrate lại); tháo 8/8 ô, mặc lại 8 ô; JSON lưu/tải giữ nhãn; cường hóa +1 thành công và lực chiến món đã migrate = món chưa migrate; bán/gỡ khỏi túi bình thường; lỗi giữa chừng (đổi phẩm 1 món) → hủy, save nguyên; migrate/rollback không ghi `tdst` thật.
+- **Cờ DEV `?eq=p02`** (không ghi save): 13 mốc P02, ≤Lv90 dùng 7 mốc; `eqValidate()` rỗng; 800/800 món có `setId/appearanceId/baseLv`; test `eq_dev_flag.js` ĐẠT.

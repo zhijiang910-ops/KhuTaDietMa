@@ -1,0 +1,1751 @@
+{
+ "ghi_chu": "BASELINE S4 14/12/2026 (chưa phải golden chính thức): Combat Lab Đo DPS, Thiên Phẩm Lv90 đồ giống nhau 6 phái, chiêu cấp 1, seed 777/LAB.seed, đồng hồ ảo, headless",
+ "ket_qua": [
+  {
+   "thoi_diem": "2026-12-14T02:44:58.471Z",
+   "seed": 20251208,
+   "phai": "maoson",
+   "vu_khi": "kiem",
+   "chi_so": {
+    "hp": 100,
+    "atk": 0,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "critD": 150,
+    "luc_chien": 2790
+   },
+   "kich_ban": {
+    "single": {
+     "dps_dong_thuong": 29,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 287,
+       "hoi_chieu": 5.5,
+       "dps_ly_thuyet": 52.2,
+       "mp_moi_lan": 14
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 82,
+       "hoi_chieu": 7.5,
+       "dps_ly_thuyet": 10.9,
+       "mp_moi_lan": 18
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 134,
+       "hoi_chieu": 9.5,
+       "dps_ly_thuyet": 14.1,
+       "mp_moi_lan": 20
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 150,
+       "hoi_chieu": 24,
+       "dps_ly_thuyet": 6.3,
+       "mp_moi_lan": 35
+      }
+     ],
+     "dps_ly_thuyet_tong": 112.5,
+     "dps_thuc_te_vong_xoay": 117,
+     "ty_le_thuc_te_tren_ly_thuyet": 1.04,
+     "mp_moi_giay": 11.27
+    },
+    "multi": {
+     "dps_dong_thuong": 159,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 1168,
+       "hoi_chieu": 5.5,
+       "dps_ly_thuyet": 212.4,
+       "mp_moi_lan": 14
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 541,
+       "hoi_chieu": 7.5,
+       "dps_ly_thuyet": 72.1,
+       "mp_moi_lan": 18
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 605,
+       "hoi_chieu": 9.5,
+       "dps_ly_thuyet": 63.7,
+       "mp_moi_lan": 20
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 527,
+       "hoi_chieu": 24,
+       "dps_ly_thuyet": 22,
+       "mp_moi_lan": 34
+      }
+     ],
+     "dps_ly_thuyet_tong": 529.2,
+     "dps_thuc_te_vong_xoay": 775,
+     "ty_le_thuc_te_tren_ly_thuyet": 1.46,
+     "mp_moi_giay": 18.45
+    },
+    "boss": {
+     "dps": 90,
+     "ttk_giay": 81.1,
+     "boss_chet": true,
+     "boss_mau_con_pct": 0,
+     "mat_mau_moi_giay": 16.85,
+     "mp_moi_giay": 9.15
+    },
+    "sinh_ton": {
+     "giay_toi_10pct_mau": null,
+     "con_lai_pct": 90,
+     "quai_con": 0,
+     "mat_mau_moi_giay": 0.4,
+     "dps": 55
+    }
+   },
+   "chi_tiet": [
+    {
+     "scn": "single",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 290,
+     "dps": 29,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 287,
+     "dps": 48,
+     "mp_tieu": 14,
+     "mp_moi_giay": 2.26,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 5.5
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 82,
+     "dps": 14,
+     "mp_tieu": 18,
+     "mp_moi_giay": 2.99,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 7.5
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 134,
+     "dps": 22,
+     "mp_tieu": 20,
+     "mp_moi_giay": 3.32,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 9.5
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 150,
+     "dps": 25,
+     "mp_tieu": 35,
+     "mp_moi_giay": 5.82,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 24
+    },
+    {
+     "scn": "single",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 2335,
+     "dps": 117,
+     "mp_tieu": 225,
+     "mp_moi_giay": 11.27,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 1595,
+     "dps": 159,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 1168,
+     "dps": 194,
+     "mp_tieu": 14,
+     "mp_moi_giay": 2.26,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 5.5
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 541,
+     "dps": 90,
+     "mp_tieu": 18,
+     "mp_moi_giay": 2.93,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 7.5
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 605,
+     "dps": 101,
+     "mp_tieu": 20,
+     "mp_moi_giay": 3.26,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 9.5
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 527,
+     "dps": 88,
+     "mp_tieu": 34,
+     "mp_moi_giay": 5.7,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 24
+    },
+    {
+     "scn": "multi",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 15507,
+     "dps": 775,
+     "mp_tieu": 369,
+     "mp_moi_giay": 18.45,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "boss",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 81.07,
+     "sat_thuong": 7286,
+     "dps": 90,
+     "mp_tieu": 742,
+     "mp_moi_giay": 9.15,
+     "mat_mau": 1366,
+     "mat_mau_moi_giay": 16.85,
+     "boss_chet": true,
+     "ttk_giay": 81.1,
+     "boss_mau_con_pct": 0
+    },
+    {
+     "scn": "surv",
+     "pha": "surv",
+     "chieu": null,
+     "giay": 25.02,
+     "sat_thuong": 1364,
+     "dps": 55,
+     "mp_tieu": 130,
+     "mp_moi_giay": 5.21,
+     "mat_mau": 10,
+     "mat_mau_moi_giay": 0.4,
+     "giay_toi_10pct_mau": null,
+     "con_lai_pct": 90,
+     "quai_con": 0
+    }
+   ],
+   "loi_trang": 0
+  },
+  {
+   "thoi_diem": "2026-12-14T02:45:08.933Z",
+   "seed": 20251208,
+   "phai": "thiencuong",
+   "vu_khi": "quyen",
+   "chi_so": {
+    "hp": 115,
+    "atk": 0,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "critD": 150,
+    "luc_chien": 2790
+   },
+   "kich_ban": {
+    "single": {
+     "dps_dong_thuong": 24,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 29,
+       "hoi_chieu": 5,
+       "dps_ly_thuyet": 5.8,
+       "mp_moi_lan": 15
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 80,
+       "hoi_chieu": 9,
+       "dps_ly_thuyet": 8.9,
+       "mp_moi_lan": 20
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 31,
+       "hoi_chieu": 12,
+       "dps_ly_thuyet": 2.6,
+       "mp_moi_lan": 22
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 136,
+       "hoi_chieu": 26,
+       "dps_ly_thuyet": 5.2,
+       "mp_moi_lan": 35
+      }
+     ],
+     "dps_ly_thuyet_tong": 46.5,
+     "dps_thuc_te_vong_xoay": 42,
+     "ty_le_thuc_te_tren_ly_thuyet": 0.9,
+     "mp_moi_giay": 9.9
+    },
+    "multi": {
+     "dps_dong_thuong": 72,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 293,
+       "hoi_chieu": 5,
+       "dps_ly_thuyet": 58.6,
+       "mp_moi_lan": 15
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 693,
+       "hoi_chieu": 9,
+       "dps_ly_thuyet": 77,
+       "mp_moi_lan": 20
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 261,
+       "hoi_chieu": 12,
+       "dps_ly_thuyet": 21.8,
+       "mp_moi_lan": 22
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 1128,
+       "hoi_chieu": 26,
+       "dps_ly_thuyet": 43.4,
+       "mp_moi_lan": 35
+      }
+     ],
+     "dps_ly_thuyet_tong": 272.8,
+     "dps_thuc_te_vong_xoay": 374,
+     "ty_le_thuc_te_tren_ly_thuyet": 1.37,
+     "mp_moi_giay": 9.93
+    },
+    "boss": {
+     "dps": 53,
+     "ttk_giay": null,
+     "boss_chet": false,
+     "boss_mau_con_pct": 14.7,
+     "mat_mau_moi_giay": 16.22,
+     "mp_moi_giay": 8.21
+    },
+    "sinh_ton": {
+     "giay_toi_10pct_mau": null,
+     "con_lai_pct": 58.8,
+     "quai_con": 0,
+     "mat_mau_moi_giay": 2.14,
+     "dps": 172
+    }
+   },
+   "chi_tiet": [
+    {
+     "scn": "single",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 245,
+     "dps": 24,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 29,
+     "dps": 5,
+     "mp_tieu": 15,
+     "mp_moi_giay": 2.49,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 5
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 80,
+     "dps": 13,
+     "mp_tieu": 20,
+     "mp_moi_giay": 3.32,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 9
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 31,
+     "dps": 5,
+     "mp_tieu": 22,
+     "mp_moi_giay": 3.66,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 12
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 136,
+     "dps": 23,
+     "mp_tieu": 35,
+     "mp_moi_giay": 5.82,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 26
+    },
+    {
+     "scn": "single",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 840,
+     "dps": 42,
+     "mp_tieu": 198,
+     "mp_moi_giay": 9.9,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 718,
+     "dps": 72,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 293,
+     "dps": 49,
+     "mp_tieu": 15,
+     "mp_moi_giay": 2.49,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 5
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 693,
+     "dps": 115,
+     "mp_tieu": 20,
+     "mp_moi_giay": 3.32,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 9
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 261,
+     "dps": 43,
+     "mp_tieu": 22,
+     "mp_moi_giay": 3.66,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 12
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 1128,
+     "dps": 187,
+     "mp_tieu": 35,
+     "mp_moi_giay": 5.82,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 26
+    },
+    {
+     "scn": "multi",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 7489,
+     "dps": 374,
+     "mp_tieu": 199,
+     "mp_moi_giay": 9.93,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "boss",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 120.02,
+     "sat_thuong": 6323,
+     "dps": 53,
+     "mp_tieu": 986,
+     "mp_moi_giay": 8.21,
+     "mat_mau": 1947,
+     "mat_mau_moi_giay": 16.22,
+     "boss_chet": false,
+     "ttk_giay": null,
+     "boss_mau_con_pct": 14.7
+    },
+    {
+     "scn": "surv",
+     "pha": "surv",
+     "chieu": null,
+     "giay": 25.02,
+     "sat_thuong": 4308,
+     "dps": 172,
+     "mp_tieu": 201,
+     "mp_moi_giay": 8.05,
+     "mat_mau": 53,
+     "mat_mau_moi_giay": 2.14,
+     "giay_toi_10pct_mau": null,
+     "con_lai_pct": 58.8,
+     "quai_con": 0
+    }
+   ],
+   "loi_trang": 0
+  },
+  {
+   "thoi_diem": "2026-12-14T02:45:19.418Z",
+   "seed": 20251208,
+   "phai": "tramyeu",
+   "vu_khi": "dao",
+   "chi_so": {
+    "hp": 100,
+    "atk": 0,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "critD": 150,
+    "luc_chien": 2790
+   },
+   "kich_ban": {
+    "single": {
+     "dps_dong_thuong": 51,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 204,
+       "hoi_chieu": 7,
+       "dps_ly_thuyet": 29.1,
+       "mp_moi_lan": 14
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 315,
+       "hoi_chieu": 20,
+       "dps_ly_thuyet": 15.8,
+       "mp_moi_lan": 24
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 216,
+       "hoi_chieu": 9,
+       "dps_ly_thuyet": 24,
+       "mp_moi_lan": 18
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 208,
+       "hoi_chieu": 24,
+       "dps_ly_thuyet": 8.7,
+       "mp_moi_lan": 35
+      }
+     ],
+     "dps_ly_thuyet_tong": 128.6,
+     "dps_thuc_te_vong_xoay": 104,
+     "ty_le_thuc_te_tren_ly_thuyet": 0.81,
+     "mp_moi_giay": 8.9
+    },
+    "multi": {
+     "dps_dong_thuong": 108,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 1522,
+       "hoi_chieu": 7,
+       "dps_ly_thuyet": 217.4,
+       "mp_moi_lan": 14
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 1128,
+       "hoi_chieu": 20,
+       "dps_ly_thuyet": 56.4,
+       "mp_moi_lan": 24
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 987,
+       "hoi_chieu": 9,
+       "dps_ly_thuyet": 109.7,
+       "mp_moi_lan": 18
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 1419,
+       "hoi_chieu": 24,
+       "dps_ly_thuyet": 59.1,
+       "mp_moi_lan": 35
+      }
+     ],
+     "dps_ly_thuyet_tong": 550.6,
+     "dps_thuc_te_vong_xoay": 527,
+     "ty_le_thuc_te_tren_ly_thuyet": 0.96,
+     "mp_moi_giay": 8.73
+    },
+    "boss": {
+     "dps": 86,
+     "ttk_giay": 85,
+     "boss_chet": true,
+     "boss_mau_con_pct": 0,
+     "mat_mau_moi_giay": 22.46,
+     "mp_moi_giay": 7.07
+    },
+    "sinh_ton": {
+     "giay_toi_10pct_mau": null,
+     "con_lai_pct": 77.4,
+     "quai_con": 0,
+     "mat_mau_moi_giay": 1.14,
+     "dps": 58
+    }
+   },
+   "chi_tiet": [
+    {
+     "scn": "single",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 514,
+     "dps": 51,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 204,
+     "dps": 34,
+     "mp_tieu": 14,
+     "mp_moi_giay": 2.33,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 7
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 315,
+     "dps": 52,
+     "mp_tieu": 24,
+     "mp_moi_giay": 3.99,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 20
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 216,
+     "dps": 36,
+     "mp_tieu": 18,
+     "mp_moi_giay": 2.99,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 9
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 208,
+     "dps": 34,
+     "mp_tieu": 35,
+     "mp_moi_giay": 5.82,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 24
+    },
+    {
+     "scn": "single",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 2076,
+     "dps": 104,
+     "mp_tieu": 178,
+     "mp_moi_giay": 8.9,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 1084,
+     "dps": 108,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 1522,
+     "dps": 253,
+     "mp_tieu": 14,
+     "mp_moi_giay": 2.33,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 7
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 1128,
+     "dps": 187,
+     "mp_tieu": 24,
+     "mp_moi_giay": 3.99,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 20
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 987,
+     "dps": 164,
+     "mp_tieu": 18,
+     "mp_moi_giay": 2.99,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 9
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 1419,
+     "dps": 236,
+     "mp_tieu": 35,
+     "mp_moi_giay": 5.82,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 24
+    },
+    {
+     "scn": "multi",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 10549,
+     "dps": 527,
+     "mp_tieu": 175,
+     "mp_moi_giay": 8.73,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "boss",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 85,
+     "sat_thuong": 7271,
+     "dps": 86,
+     "mp_tieu": 601,
+     "mp_moi_giay": 7.07,
+     "mat_mau": 1909,
+     "mat_mau_moi_giay": 22.46,
+     "boss_chet": true,
+     "ttk_giay": 85,
+     "boss_mau_con_pct": 0
+    },
+    {
+     "scn": "surv",
+     "pha": "surv",
+     "chieu": null,
+     "giay": 25.02,
+     "sat_thuong": 1441,
+     "dps": 58,
+     "mp_tieu": 87,
+     "mp_moi_giay": 3.49,
+     "mat_mau": 29,
+     "mat_mau_moi_giay": 1.14,
+     "giay_toi_10pct_mau": null,
+     "con_lai_pct": 77.4,
+     "quai_con": 0
+    }
+   ],
+   "loi_trang": 0
+  },
+  {
+   "thoi_diem": "2026-12-14T02:45:29.956Z",
+   "seed": 20251208,
+   "phai": "phucma",
+   "vu_khi": "truong",
+   "chi_so": {
+    "hp": 100,
+    "atk": 0,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "critD": 150,
+    "luc_chien": 2790
+   },
+   "kich_ban": {
+    "single": {
+     "dps_dong_thuong": 32,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 115,
+       "hoi_chieu": 7,
+       "dps_ly_thuyet": 16.4,
+       "mp_moi_lan": 16
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 133,
+       "hoi_chieu": 9,
+       "dps_ly_thuyet": 14.8,
+       "mp_moi_lan": 18
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 118,
+       "hoi_chieu": 10,
+       "dps_ly_thuyet": 11.8,
+       "mp_moi_lan": 20
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 269,
+       "hoi_chieu": 22,
+       "dps_ly_thuyet": 12.2,
+       "mp_moi_lan": 40
+      }
+     ],
+     "dps_ly_thuyet_tong": 87.2,
+     "dps_thuc_te_vong_xoay": 80,
+     "ty_le_thuc_te_tren_ly_thuyet": 0.92,
+     "mp_moi_giay": 9.06
+    },
+    "multi": {
+     "dps_dong_thuong": 47,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 220,
+       "hoi_chieu": 7,
+       "dps_ly_thuyet": 31.4,
+       "mp_moi_lan": 16
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 363,
+       "hoi_chieu": 9,
+       "dps_ly_thuyet": 40.3,
+       "mp_moi_lan": 18
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 298,
+       "hoi_chieu": 10,
+       "dps_ly_thuyet": 29.8,
+       "mp_moi_lan": 20
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 1517,
+       "hoi_chieu": 22,
+       "dps_ly_thuyet": 69,
+       "mp_moi_lan": 40
+      }
+     ],
+     "dps_ly_thuyet_tong": 217.5,
+     "dps_thuc_te_vong_xoay": 182,
+     "ty_le_thuc_te_tren_ly_thuyet": 0.84,
+     "mp_moi_giay": 9.06
+    },
+    "boss": {
+     "dps": 54,
+     "ttk_giay": null,
+     "boss_chet": false,
+     "boss_mau_con_pct": 9.8,
+     "mat_mau_moi_giay": 12.24,
+     "mp_moi_giay": 6.71
+    },
+    "sinh_ton": {
+     "giay_toi_10pct_mau": 6.8,
+     "con_lai_pct": 5.6,
+     "quai_con": 11,
+     "mat_mau_moi_giay": 14.35,
+     "dps": 450
+    }
+   },
+   "chi_tiet": [
+    {
+     "scn": "single",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 319,
+     "dps": 32,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 115,
+     "dps": 19,
+     "mp_tieu": 16,
+     "mp_moi_giay": 2.66,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 7
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 133,
+     "dps": 22,
+     "mp_tieu": 18,
+     "mp_moi_giay": 2.99,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 9
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 118,
+     "dps": 20,
+     "mp_tieu": 20,
+     "mp_moi_giay": 3.32,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 10
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 269,
+     "dps": 45,
+     "mp_tieu": 40,
+     "mp_moi_giay": 6.65,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 22
+    },
+    {
+     "scn": "single",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 1602,
+     "dps": 80,
+     "mp_tieu": 181,
+     "mp_moi_giay": 9.06,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 471,
+     "dps": 47,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 220,
+     "dps": 36,
+     "mp_tieu": 16,
+     "mp_moi_giay": 2.66,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 7
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 363,
+     "dps": 60,
+     "mp_tieu": 18,
+     "mp_moi_giay": 2.99,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 9
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 298,
+     "dps": 49,
+     "mp_tieu": 20,
+     "mp_moi_giay": 3.32,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 10
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 1517,
+     "dps": 252,
+     "mp_tieu": 40,
+     "mp_moi_giay": 6.65,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 22
+    },
+    {
+     "scn": "multi",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 3645,
+     "dps": 182,
+     "mp_tieu": 181,
+     "mp_moi_giay": 9.06,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "boss",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 120.02,
+     "sat_thuong": 6538,
+     "dps": 54,
+     "mp_tieu": 806,
+     "mp_moi_giay": 6.71,
+     "mat_mau": 1469,
+     "mat_mau_moi_giay": 12.24,
+     "boss_chet": false,
+     "ttk_giay": null,
+     "boss_mau_con_pct": 9.8
+    },
+    {
+     "scn": "surv",
+     "pha": "surv",
+     "chieu": null,
+     "giay": 6.85,
+     "sat_thuong": 3085,
+     "dps": 450,
+     "mp_tieu": 111,
+     "mp_moi_giay": 16.25,
+     "mat_mau": 98,
+     "mat_mau_moi_giay": 14.35,
+     "giay_toi_10pct_mau": 6.8,
+     "con_lai_pct": 5.6,
+     "quai_con": 11
+    }
+   ],
+   "loi_trang": 0
+  },
+  {
+   "thoi_diem": "2026-12-14T02:45:40.466Z",
+   "seed": 20251208,
+   "phai": "huyenlinh",
+   "vu_khi": "quat",
+   "chi_so": {
+    "hp": 100,
+    "atk": 0,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "critD": 150,
+    "luc_chien": 2790
+   },
+   "kich_ban": {
+    "single": {
+     "dps_dong_thuong": 28,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 88,
+       "hoi_chieu": 6,
+       "dps_ly_thuyet": 14.7,
+       "mp_moi_lan": 16
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 191,
+       "hoi_chieu": 12,
+       "dps_ly_thuyet": 15.9,
+       "mp_moi_lan": 20
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 151,
+       "hoi_chieu": 9,
+       "dps_ly_thuyet": 16.8,
+       "mp_moi_lan": 22
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 119,
+       "hoi_chieu": 24,
+       "dps_ly_thuyet": 5,
+       "mp_moi_lan": 35
+      }
+     ],
+     "dps_ly_thuyet_tong": 80.4,
+     "dps_thuc_te_vong_xoay": 85,
+     "ty_le_thuc_te_tren_ly_thuyet": 1.06,
+     "mp_moi_giay": 10.2
+    },
+    "multi": {
+     "dps_dong_thuong": 140,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 600,
+       "hoi_chieu": 6,
+       "dps_ly_thuyet": 100,
+       "mp_moi_lan": 16
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 1109,
+       "hoi_chieu": 12,
+       "dps_ly_thuyet": 92.4,
+       "mp_moi_lan": 20
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 1199,
+       "hoi_chieu": 9,
+       "dps_ly_thuyet": 133.2,
+       "mp_moi_lan": 22
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 1031,
+       "hoi_chieu": 24,
+       "dps_ly_thuyet": 43,
+       "mp_moi_lan": 35
+      }
+     ],
+     "dps_ly_thuyet_tong": 508.6,
+     "dps_thuc_te_vong_xoay": 697,
+     "ty_le_thuc_te_tren_ly_thuyet": 1.37,
+     "mp_moi_giay": 10.11
+    },
+    "boss": {
+     "dps": 75,
+     "ttk_giay": 96.7,
+     "boss_chet": true,
+     "boss_mau_con_pct": 0,
+     "mat_mau_moi_giay": 15.01,
+     "mp_moi_giay": 6.8
+    },
+    "sinh_ton": {
+     "giay_toi_10pct_mau": null,
+     "con_lai_pct": 74.2,
+     "quai_con": 0,
+     "mat_mau_moi_giay": 1.72,
+     "dps": 136
+    }
+   },
+   "chi_tiet": [
+    {
+     "scn": "single",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 282,
+     "dps": 28,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 88,
+     "dps": 15,
+     "mp_tieu": 16,
+     "mp_moi_giay": 2.66,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 6
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 191,
+     "dps": 32,
+     "mp_tieu": 20,
+     "mp_moi_giay": 3.32,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 12
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 151,
+     "dps": 25,
+     "mp_tieu": 22,
+     "mp_moi_giay": 3.66,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 9
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 119,
+     "dps": 20,
+     "mp_tieu": 35,
+     "mp_moi_giay": 5.82,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 24
+    },
+    {
+     "scn": "single",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 1695,
+     "dps": 85,
+     "mp_tieu": 204,
+     "mp_moi_giay": 10.2,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 1401,
+     "dps": 140,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 600,
+     "dps": 100,
+     "mp_tieu": 16,
+     "mp_moi_giay": 2.66,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 6
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 1109,
+     "dps": 184,
+     "mp_tieu": 20,
+     "mp_moi_giay": 3.32,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 12
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 1199,
+     "dps": 199,
+     "mp_tieu": 22,
+     "mp_moi_giay": 3.66,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 9
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 1031,
+     "dps": 171,
+     "mp_tieu": 35,
+     "mp_moi_giay": 5.82,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 24
+    },
+    {
+     "scn": "multi",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 13934,
+     "dps": 697,
+     "mp_tieu": 202,
+     "mp_moi_giay": 10.11,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "boss",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 96.73,
+     "sat_thuong": 7286,
+     "dps": 75,
+     "mp_tieu": 657,
+     "mp_moi_giay": 6.8,
+     "mat_mau": 1452,
+     "mat_mau_moi_giay": 15.01,
+     "boss_chet": true,
+     "ttk_giay": 96.7,
+     "boss_mau_con_pct": 0
+    },
+    {
+     "scn": "surv",
+     "pha": "surv",
+     "chieu": null,
+     "giay": 25.02,
+     "sat_thuong": 3393,
+     "dps": 136,
+     "mp_tieu": 160,
+     "mp_moi_giay": 6.39,
+     "mat_mau": 43,
+     "mat_mau_moi_giay": 1.72,
+     "giay_toi_10pct_mau": null,
+     "con_lai_pct": 74.2,
+     "quai_con": 0
+    }
+   ],
+   "loi_trang": 0
+  },
+  {
+   "thoi_diem": "2026-12-14T02:45:50.873Z",
+   "seed": 20251208,
+   "phai": "truyhon",
+   "vu_khi": "cung",
+   "chi_so": {
+    "hp": 100,
+    "atk": 0,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "critD": 150,
+    "luc_chien": 2790
+   },
+   "kich_ban": {
+    "single": {
+     "dps_dong_thuong": 33,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 124,
+       "hoi_chieu": 6,
+       "dps_ly_thuyet": 20.7,
+       "mp_moi_lan": 16
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 0,
+       "hoi_chieu": 10,
+       "dps_ly_thuyet": 0,
+       "mp_moi_lan": 18
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 66,
+       "hoi_chieu": 8,
+       "dps_ly_thuyet": 8.3,
+       "mp_moi_lan": 20
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 183,
+       "hoi_chieu": 22,
+       "dps_ly_thuyet": 8.3,
+       "mp_moi_lan": 40
+      }
+     ],
+     "dps_ly_thuyet_tong": 70.3,
+     "dps_thuc_te_vong_xoay": 111,
+     "ty_le_thuc_te_tren_ly_thuyet": 1.58,
+     "mp_moi_giay": 9.95
+    },
+    "multi": {
+     "dps_dong_thuong": 33,
+     "chieu": [
+      {
+       "k": "Q",
+       "sat_thuong_moi_lan": 122,
+       "hoi_chieu": 6,
+       "dps_ly_thuyet": 20.3,
+       "mp_moi_lan": 16
+      },
+      {
+       "k": "F",
+       "sat_thuong_moi_lan": 0,
+       "hoi_chieu": 10,
+       "dps_ly_thuyet": 0,
+       "mp_moi_lan": 18
+      },
+      {
+       "k": "C",
+       "sat_thuong_moi_lan": 41,
+       "hoi_chieu": 8,
+       "dps_ly_thuyet": 5.1,
+       "mp_moi_lan": 20
+      },
+      {
+       "k": "X",
+       "sat_thuong_moi_lan": 496,
+       "hoi_chieu": 22,
+       "dps_ly_thuyet": 22.5,
+       "mp_moi_lan": 40
+      }
+     ],
+     "dps_ly_thuyet_tong": 80.9,
+     "dps_thuc_te_vong_xoay": 123,
+     "ty_le_thuc_te_tren_ly_thuyet": 1.52,
+     "mp_moi_giay": 9.95
+    },
+    "boss": {
+     "dps": 79,
+     "ttk_giay": 92.6,
+     "boss_chet": true,
+     "boss_mau_con_pct": 0,
+     "mat_mau_moi_giay": 13.81,
+     "mp_moi_giay": 7.05
+    },
+    "sinh_ton": {
+     "giay_toi_10pct_mau": null,
+     "con_lai_pct": 100,
+     "quai_con": 0,
+     "mat_mau_moi_giay": 0,
+     "dps": 38
+    }
+   },
+   "chi_tiet": [
+    {
+     "scn": "single",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 334,
+     "dps": 33,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 124,
+     "dps": 21,
+     "mp_tieu": 16,
+     "mp_moi_giay": 2.66,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 6
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 0,
+     "dps": 0,
+     "mp_tieu": 18,
+     "mp_moi_giay": 2.99,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 10
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 66,
+     "dps": 11,
+     "mp_tieu": 20,
+     "mp_moi_giay": 3.32,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 8
+    },
+    {
+     "scn": "single",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 183,
+     "dps": 30,
+     "mp_tieu": 40,
+     "mp_moi_giay": 6.65,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 22
+    },
+    {
+     "scn": "single",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 2219,
+     "dps": 111,
+     "mp_tieu": 199,
+     "mp_moi_giay": 9.95,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "basic",
+     "chieu": null,
+     "giay": 10,
+     "sat_thuong": 331,
+     "dps": 33,
+     "mp_tieu": 0,
+     "mp_moi_giay": 0,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "Q",
+     "giay": 6.02,
+     "sat_thuong": 122,
+     "dps": 20,
+     "mp_tieu": 16,
+     "mp_moi_giay": 2.66,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 6
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "F",
+     "giay": 6.02,
+     "sat_thuong": 0,
+     "dps": 0,
+     "mp_tieu": 18,
+     "mp_moi_giay": 2.99,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 10
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "C",
+     "giay": 6.02,
+     "sat_thuong": 41,
+     "dps": 7,
+     "mp_tieu": 20,
+     "mp_moi_giay": 3.32,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 8
+    },
+    {
+     "scn": "multi",
+     "pha": "sk",
+     "chieu": "X",
+     "giay": 6.02,
+     "sat_thuong": 496,
+     "dps": 83,
+     "mp_tieu": 40,
+     "mp_moi_giay": 6.65,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "hoi_chieu": 22
+    },
+    {
+     "scn": "multi",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 20,
+     "sat_thuong": 2453,
+     "dps": 123,
+     "mp_tieu": 199,
+     "mp_moi_giay": 9.95,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0
+    },
+    {
+     "scn": "boss",
+     "pha": "rot",
+     "chieu": null,
+     "giay": 92.58,
+     "sat_thuong": 7284,
+     "dps": 79,
+     "mp_tieu": 652,
+     "mp_moi_giay": 7.05,
+     "mat_mau": 1278,
+     "mat_mau_moi_giay": 13.81,
+     "boss_chet": true,
+     "ttk_giay": 92.6,
+     "boss_mau_con_pct": 0
+    },
+    {
+     "scn": "surv",
+     "pha": "surv",
+     "chieu": null,
+     "giay": 25.02,
+     "sat_thuong": 959,
+     "dps": 38,
+     "mp_tieu": 161,
+     "mp_moi_giay": 6.42,
+     "mat_mau": 0,
+     "mat_mau_moi_giay": 0,
+     "giay_toi_10pct_mau": null,
+     "con_lai_pct": 100,
+     "quai_con": 0
+    }
+   ],
+   "loi_trang": 0
+  }
+ ]
+}

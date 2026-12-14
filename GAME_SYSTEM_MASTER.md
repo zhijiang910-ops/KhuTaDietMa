@@ -1053,3 +1053,9 @@ Sách cơ bản tối đa `BOOKMAX=10` tầng; nội tại (`PAS_TOMES`) và chi
 | Bang Hội, Raid, PvP, đấu giá, online | ĐÃ LÊN KẾ HOẠCH |
 | Nhiệm vụ ngày, thành tựu, bảng xếp hạng | CHƯA CÓ |
 | Cân bằng toàn game | CHƯA LÀM (chủ game dặn làm sau) |
+
+## Cập nhật 14/12/2026 (phiên Gameplay)
+- **Công Kích hiển thị** = `atkEff` = `100·(1+atk/100+atkPct/100)` (đúng hệ số của `pw()`), thẻ Nhân Vật dùng số này.
+- **Cấp món P02:** runtime vẫn liên tục (`itemLv()=G.level` trong lượt); 13 mốc chỉ ở cờ DEV `?eq=p02`; migration PA A đã viết (`eqMigrate`) nhưng chưa áp save chính; điều kiện mặc đồ vẫn theo phẩm `TIER_LV`.
+- **Combat Lab:** ngoài Stress Test có "Đo DPS (S4)" (runtime thật). Luyện Công mặc định bất tử (`G.trGod`). `requestHumanSkill` chỉ nhận `a0..a3/u`, dùng `labKey(letter)` trong LAB.
+- **Baseline sát thương (chưa phải golden chính thức):** `cong_cu/claude/test30/golden_baseline_2026-12-13/`. Golden chính thức `golden/` chưa đổi, chỉ khóa sau khi chốt nhịp đánh + S5. Phân tích DPS: `S5_BALANCE_PREP.md`.
