@@ -16,7 +16,8 @@ let fails=0;const ok=(c,m)=>{if(!c){fails++;console.log('  FAIL',m)}else console
    for(const k in LS){const a=LS[k],b=S1[k];if(typeof a==='number'&&!Number.isFinite(a))out.bad.push('lobby.'+k+'='+a);if(typeof b==='number'&&!Number.isFinite(b))out.bad.push('S.'+k+'='+b);
     if(typeof a==='number'&&typeof b==='number'&&Math.abs(a-b)>1e-6){out.diff[k]=(out.diff[k]||0)+1;if(!out.ex)out.ex={};if(!out.ex[k])out.ex[k]=[a,b]}}
    for(const k in CS){const v=CS[k];if(typeof v==='number'&&!Number.isFinite(v))out.badCS.push(k+'='+v)}
-   const pw=powerOf(LS,lv);if(!Number.isFinite(pw)||pw<0)out.bad.push('power '+pw);out.maxPower=Math.max(out.maxPower,pw);out.minPower=Math.min(out.minPower,pw);
+   {const eff=S1.CS.atkEff/100,m=1+S1.atk/100+S1.atkPct/100;if(Math.abs(eff-m)>1e-9)out.bad.push('atkEff '+eff+' vs '+m);const pwv=pw();if(!P.pf||true){/* pw() = hệ số đòn: (1+atk/100+atkPct/100) khi không có buff */}if(Math.abs(pwv-m)>1e-9&&!out.pwNote)out.pwNote='pw()='+pwv+' vs hệ số hiển thị '+m}
+   const pw0=powerOf(LS,lv);if(!Number.isFinite(pw0)||pw0<0)out.bad.push('power '+pw0);out.maxPower=Math.max(out.maxPower,pw0);out.minPower=Math.min(out.minPower,pw0);
    if(LS.crit>100)out.capViol.push('lobby crit '+LS.crit.toFixed(1));if(LS.dodge>50)out.capViol.push('lobby dodge '+LS.dodge.toFixed(1));
    if(S1.crit>100||S1.dodge>50)out.capViol.push('S vượt trần');
   }

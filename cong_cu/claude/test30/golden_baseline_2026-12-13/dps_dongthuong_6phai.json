@@ -1,0 +1,204 @@
+{
+ "ghi_chu": "BASELINE 13/12/2026 (chưa phải golden chính thức): DPS đòn thường runtime, Luyện Công, cọc, 12 giây, đồng hồ ảo, Lv hồ sơ 90",
+ "commit": "3a99130",
+ "rows": [
+  {
+   "sect": "maoson",
+   "trần": {
+    "dps": 28,
+    "hp": 100,
+    "atk": 0,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "power": 2790,
+    "fin": true
+   },
+   "Phàm Lv30": {
+    "dps": 35,
+    "hp": 250,
+    "atk": 26,
+    "atkPct": 2,
+    "aspd": 0,
+    "crit": 5,
+    "power": 4240,
+    "fin": true
+   },
+   "Thiên Lv90": {
+    "dps": 68,
+    "hp": 1011,
+    "atk": 60,
+    "atkPct": 2,
+    "aspd": 37.7,
+    "crit": 21.7,
+    "power": 11062,
+    "fin": true
+   }
+  },
+  {
+   "sect": "thiencuong",
+   "trần": {
+    "dps": 75,
+    "hp": 115,
+    "atk": 0,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "power": 2790,
+    "fin": true
+   },
+   "Phàm Lv30": {
+    "dps": 89,
+    "hp": 288,
+    "atk": 26,
+    "atkPct": 2,
+    "aspd": 0,
+    "crit": 5,
+    "power": 4240,
+    "fin": true
+   },
+   "Thiên Lv90": {
+    "dps": 236,
+    "hp": 1163,
+    "atk": 60,
+    "atkPct": 2,
+    "aspd": 37.7,
+    "crit": 21.7,
+    "power": 11062,
+    "fin": true
+   }
+  },
+  {
+   "sect": "tramyeu",
+   "trần": {
+    "dps": 184,
+    "hp": 100,
+    "atk": 0,
+    "atkPct": 2,
+    "aspd": 0,
+    "crit": 5,
+    "power": 2790,
+    "fin": true
+   },
+   "Phàm Lv30": {
+    "dps": 224,
+    "hp": 250,
+    "atk": 26,
+    "atkPct": 2,
+    "aspd": 0,
+    "crit": 5,
+    "power": 4240,
+    "fin": true
+   },
+   "Thiên Lv90": {
+    "dps": 393,
+    "hp": 1011,
+    "atk": 60,
+    "atkPct": 4,
+    "aspd": 37.7,
+    "crit": 21.7,
+    "power": 11062,
+    "fin": true
+   }
+  },
+  {
+   "sect": "phucma",
+   "trần": {
+    "dps": 123,
+    "hp": 100,
+    "atk": 0,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "power": 2790,
+    "fin": true
+   },
+   "Phàm Lv30": {
+    "dps": 154,
+    "hp": 250,
+    "atk": 26,
+    "atkPct": 2,
+    "aspd": 0,
+    "crit": 5,
+    "power": 4240,
+    "fin": true
+   },
+   "Thiên Lv90": {
+    "dps": 330,
+    "hp": 1011,
+    "atk": 60,
+    "atkPct": 2,
+    "aspd": 37.7,
+    "crit": 21.7,
+    "power": 11062,
+    "fin": true
+   }
+  },
+  {
+   "sect": "huyenlinh",
+   "trần": {
+    "dps": 116,
+    "hp": 100,
+    "atk": 0,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "power": 2790,
+    "fin": true
+   },
+   "Phàm Lv30": {
+    "dps": 153,
+    "hp": 250,
+    "atk": 26,
+    "atkPct": 2,
+    "aspd": 0,
+    "crit": 5,
+    "power": 4240,
+    "fin": true
+   },
+   "Thiên Lv90": {
+    "dps": 320,
+    "hp": 1011,
+    "atk": 60,
+    "atkPct": 2,
+    "aspd": 37.7,
+    "crit": 21.7,
+    "power": 11062,
+    "fin": true
+   }
+  },
+  {
+   "sect": "truyhon",
+   "trần": {
+    "dps": 60,
+    "hp": 100,
+    "atk": 0,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "power": 2790,
+    "fin": true
+   },
+   "Phàm Lv30": {
+    "dps": 66,
+    "hp": 250,
+    "atk": 26,
+    "atkPct": 0,
+    "aspd": 0,
+    "crit": 5,
+    "power": 4240,
+    "fin": true
+   },
+   "Thiên Lv90": {
+    "dps": 167,
+    "hp": 1011,
+    "atk": 60,
+    "atkPct": 2,
+    "aspd": 37.7,
+    "crit": 21.7,
+    "power": 11062,
+    "fin": true
+   }
+  }
+ ]
+}

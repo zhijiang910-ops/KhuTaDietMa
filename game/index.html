@@ -7303,7 +7303,9 @@ let save={};try{save=JSON.parse(localStorage.getItem('tdst')||'{}')}catch(e){}
 /* 28/11 cụm 3 tiền tệ sảnh: Đồng Tệ = save.ngoc (tên cũ Tiên ngọc, giữ số dư), Linh Hồn = save.linhhon, tiền nạp = save.ngoctt (chưa có nguồn) */
 const CUR_NAP='Ngọc Trấn Tà';
 function curSync(){try{const f=v=>Number(v||0).toLocaleString('vi-VN'),M={dong:['Đồng Tệ',save.ngoc],hon:['Linh Hồn',save.linhhon],nap:[CUR_NAP,save.ngoctt]};for(const el of document.querySelectorAll('#lbRes .lbcur')){const [n,v]=M[el.dataset.c];el.querySelector('b').textContent=f(v);el.querySelector('b').dataset.v=Number(v||0);el.title=n+': '+f(v);el.setAttribute('aria-label',n+': '+f(v))}try{curFit()}catch(e){}}catch(e){}}
-const persist=()=>{setTimeout(curSync,0);if(HT2_ON)return;/* 10/12 DEV Ải 2: không ghi save */try{const P0=save.prof,g0=window.__trG0,cur=P0&&P0.gender;if(P0&&g0!=null)P0.gender=g0;/* đang thử giới tính khác ở Luyện Công: không lưu giới tính tạm */try{localStorage.setItem('tdst',JSON.stringify(save))}finally{if(P0&&g0!=null)P0.gender=cur}}catch(e){}};
+/* 13/12 P02 DEV: ?eq=p02 nối mốc cấp món 13 mốc vào makeItem để THỬ; bật thì KHÔNG ghi save (giữ save chính nguyên vẹn), tắt thì hệ cũ như trước */
+const EQP_ON=/[?&]eq=p02\b/.test(location.search);
+const persist=()=>{setTimeout(curSync,0);if(HT2_ON||EQP_ON)return;/* 10/12 DEV Ải 2: không ghi save */try{const P0=save.prof,g0=window.__trG0,cur=P0&&P0.gender;if(P0&&g0!=null)P0.gender=g0;/* đang thử giới tính khác ở Luyện Công: không lưu giới tính tạm */try{localStorage.setItem('tdst',JSON.stringify(save))}finally{if(P0&&g0!=null)P0.gender=cur}}catch(e){}};
 let LOWFX=!!save.lowfx;
 
 /* ================= DATA ================= */
@@ -9383,7 +9385,7 @@ function getComputedCharacterStats(ent,w){
  if(ent&&ent.mhp!=null&&ent!==P){/* quái: Tinh Anh 18% / Trùm 40% kháng khống chế nền; còn lại 0 (chưa có chỉ số riêng) */return{accuracy:ent.acc||100,evasion:ent.eva||0,critRate:ent.crit||0,critDmg:ent.critD||150,critResist:ent.crRes||0,ccResist:ent.ccRes!=null?ent.ccRes:ent.boss?40:ent.elite?18:0,cursePoisonResist:ent.cpRes||0,armorPen:0,def:ent.armor||0}}
  const s=ent||S||{},wp=w||csWeapon(),agile=wp==='cung'||wp==='truong',vang=wp==='quyen'||wp==='dao';
  const atkB=s.atk||0;
- return{maxHp:s.hp||0,hpRegen:s.regen||0,maxMp:s.mp||0,mpRegen:s.mpR||0,atk:ATK_BASE+atkB,atkB,def:s.armor||0,defPct:(s.armor||0)/((s.armor||0)+15)*100,
+ return{maxHp:s.hp||0,hpRegen:s.regen||0,maxMp:s.mp||0,mpRegen:s.mpR||0,atk:ATK_BASE+atkB,atkB,atkEff:ATK_BASE*(1+atkB/ATK_BASE+(s.atkPct||0)/100),def:s.armor||0,defPct:(s.armor||0)/((s.armor||0)+15)*100,
   accuracy:100+(s.acc||0),evasion:Math.min(CS_CAP.eva,5+(s.dodge||0)+(agile?3:0)),aspdPct:100+(s.aspd||0),bSpd:s.bSpd||0,mspeedPct:100+(s.speed||0),
   critRate:s.crit||0,critDmg:s.critD||150,armorPen:s.apen||0,cdr:Math.min(CS_CAP.cdr,s.cdr||0),lifesteal:s.lsteal||0,critResist:s.crRes||0,
   ccResist:Math.min(CS_CAP.cc,(s.ccRes||0)+(vang?10:0)),cursePoisonResist:Math.min(CS_CAP.cp,s.cpRes||0),gearBonus:(()=>{try{return gearBonus()}catch(e){return{}}})()}}
@@ -12618,7 +12620,7 @@ function nvStatsHTML(){{const sc=document.querySelector('.nvp16');if(sc)sc.class
  const g1=[
   card('hp','Sinh Lực',nvFmt(C.maxHp),'maxHp','',`Hồi ${nvFmt(C.hpRegen,1)} mỗi 5 giây`+(full.hpPct?` · +${nvFmt(full.hpPct,1)}%`:'')),
   card('mp','Nội Lực',nvFmt(C.maxMp),'maxMp','',`Hồi ${nvFmt(C.mpRegen,1)} mỗi giây`),
-  card('atk','Công Kích',nvFmt(C.atk),'atk','','Mỗi điểm trên 100: +1% sát thương.'+pct),
+  card('atk','Công Kích',nvFmt(C.atkEff),'atkEff','','Đã gồm Công kích % (hệ số sát thương ×'+nvFmt(C.atkEff/ATK_BASE,2)+'): mỗi điểm trên 100 = +1% sát thương.'+pct),
   card('def','Phòng Thủ',nvFmt(C.def,1),'def','',`Giảm ${nvFmt(C.defPct,1)}% sát thương nhận.`,1),
   card('eva','Né Tránh',nvFmt(C.evasion,1),'evasion','%',`Gốc 5%${agile?' +3% phái':''}, tối đa 50%.`,1),
   card('aspd','Tốc Đánh',nvFmt(C.aspdPct),'aspdPct','%','Nhịp đòn thường; còn ảnh hưởng hồi chiêu kỹ năng (xem chi tiết).'),
@@ -14481,11 +14483,11 @@ const fmtv=(k,v)=>{const u=sn(k)[1],a=Math.abs(v);return (v<0?'\u2212':'+')+(a<1
 function rollTier(st,boss){const w=[60,28,9,2.5,.4,.08,.02].map((b,i)=>b*Math.pow(1+0.55*(st-1),i));if(boss&&st>=2)w[0]=0;let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<7;i++){if((r-=w[i])<=0)return Math.min(i,4)}return 0}
 /* 25/11: tên món theo PHẨM: danh sách names xếp từ thấp lên cao, phẩm t (0..6) ứng vị trí t*(n-1)/6, chọn ngẫu nhiên trong khoảng ±1 vị trí quanh đó (Huyền Giáp rơi ở phẩm 2-3, Bát Quái Bào ở 5-6). */
 function nameForTier(names,t){const n=names.length,c=t*(n-1)/6,L=names.filter((_,i)=>Math.abs(i-c)<=1);return pick(L.length?L:[names[Math.round(c)]])}
-function makeItem(st,tier,lv,o){tier=Math.max(0,Math.min(tier,tierOfLv(heroLv()),TIER_OPEN-1,4));lv=lv||(G?itemLv():0)||Math.max(1,heroLv());let sk=(o&&o.slot)||pick(GEAR_SLOTS);sk=LEGACY_SLOT[sk]||sk;const S0=SLOTS[sk];
+function makeItem(st,tier,lv,o){tier=Math.max(0,Math.min(tier,tierOfLv(heroLv()),TIER_OPEN-1,4));lv=lv||(G?itemLv():0)||Math.max(1,heroLv());if(EQP_ON)lv=eqSnapLv(lv);let sk=(o&&o.slot)||pick(GEAR_SLOTS);sk=LEGACY_SLOT[sk]||sk;const S0=SLOTS[sk];
  let name=(o&&o.name);if(!name&&GSLOT.some(g=>g[1]===sk)){const si=gearSetOf(heroLv()),cis=GSLOT.map((g,i)=>g[1]===sk?i:-1).filter(i=>i>=0),ci=pick(cis);for(const nm in GNAME)if(GNAME[nm][0]===si&&GNAME[nm][1]===ci)name=nm}
  if(!name)name=nameForTier(S0.names.filter(n=>!GNAME[n]).length?S0.names.filter(n=>!GNAME[n]):S0.names,tier);
  const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),slot:sk,tier,st,name,lv};
- gearApply(it,gearRoll(sk,tier,lv,Math.random,(sk==='boi'||sk==='nhan')?{main:Math.random()<.5?1:0}:null));const tt=ttRoll(sk,tier,Math.random);if(tt)it.tt=tt;return it}
+ gearApply(it,gearRoll(sk,tier,lv,Math.random,(sk==='boi'||sk==='nhan')?{main:Math.random()<.5?1:0}:null));const tt=ttRoll(sk,tier,Math.random);if(tt)it.tt=tt;if(EQP_ON){const m=eqMeta(it);it.setId=m.setId;it.appearanceId=m.appearanceId;it.baseLv=eqBaseLv(lv)}return it}
 /* đổi phẩm/cấp của món đã có (nút TEST, hợp nhất): tung lại toàn bộ chỉ số */
 function gearReroll(it,tier,lv){it.tier=Math.max(0,Math.min(4,tier|0));if(lv)it.lv=lv;return gearApply(it,gearRoll(it.slot,it.tier,it.lv||1,Math.random))}
 /* ===== 05/12 TRANG BỊ 16 CHỈ SỐ (chủ game): 5 ô cốt lõi Vũ Khí · Áo · Giày · Nhẫn · Ngọc Bội. Mỗi món: mainStats (dòng chính cố định theo ô) + subStats (dòng phụ lấy KHÔNG LẶP từ bể riêng của ô, bỏ khóa trùng dòng chính) + specialEffect (chỉ Thiên Phẩm).
@@ -14523,6 +14525,8 @@ const EQ_SETS=[
  {setId:'hanhgia',n:'Hành Giả',levels:[1,15],base:[1],mid:[15]},{setId:'huyetsa',n:'Huyết Sa',levels:[30,45],base:[30],mid:[45]},{setId:'hanthiet',n:'Hàn Thiết',levels:[60,75],base:[60],mid:[75]},
  {setId:'hacvu',n:'Hắc Vũ',levels:[90,105],base:[90],mid:[105]},{setId:'vongxuyen',n:'Vong Xuyên',levels:[120,135],base:[120],mid:[135]},{setId:'bachcot',n:'Bạch Cốt',levels:[150,165],base:[150],mid:[165]},{setId:'diemla',n:'Diêm La',levels:[180],base:[180],mid:[]}];
 const EQ_MILESTONES=EQ_SETS.flatMap(s=>s.levels);/* 13 mốc */
+/* 13/12: cấp món chỉ nhận một trong 13 mốc (mốc lớn nhất ≤ cấp rơi). Chỉ dùng khi bật DEV ?eq=p02 */
+const eqSnapLv=lv=>{let r=1;for(const m of EQ_MILESTONES)if(m<=lv)r=m;return r};
 const eqSetOfLv=lv=>{let r=EQ_SETS[0];for(const s of EQ_SETS)if(lv>=s.levels[0])r=s;return r};
 const eqBaseLv=lv=>{let b=1;for(const m of EQ_SETS.flatMap(s=>s.base))if(m<=lv)b=m;return b};
 const eqAppearanceId=(setId,slot,lv)=>setId+'.'+slot+'@'+eqBaseLv(lv);

@@ -69,3 +69,9 @@ Nhận xét (chưa phải kết luận cân bằng): DPS đòn thường chênh 
 
 ## H. File/commit
 Thêm: `GAMEPLAY_AUDIT_P01_P02_P07.md`, `cong_cu/claude/test30/p01_audit.js`, `p07_dps.js`, cập nhật `TASK_QUEUE.md`, `TIEN_TRIEN.md`, mới `GEMINI_PROMPT_Q_V28.md` (yêu cầu chen ngang của chủ game). Không sửa `game/`.
+
+## I. Cập nhật 14/12: chủ game duyệt D1–D6
+- D1 giữ nguyên (cấp chỉ mở khóa). D2 đã sửa: thẻ Công Kích dùng `atkEff` (hệ số thật, không cộng trùng; `p01_audit` kiểm 400 bộ 0 lệch với `1+atk/100+atkPct/100`; hệ số tạm của buff không tính).
+- D3: báo cáo `EQUIP_MIGRATION_REPORT.md`, chưa migration. D4: cờ `?eq=p02` (DEV, không ghi save). D5: S5. D6: baseline đã ghi ở `golden_baseline_2026-12-13/`, golden chính thức chưa đổi.
+- Lỗi phát hiện thêm khi làm: (a) điều kiện mặc đồ theo PHẨM (`TIER_LV[tier]`), không theo `it.lv` (ghi trong báo cáo migration); (b) `stat_s0 --record` ghi thẳng đè `golden/` nếu không đặt `GOLDEN_DIR` → đã thêm biến môi trường để ghi baseline không đụng golden chính thức.
+- Baseline DPS đòn thường ĐÃ TÁI LẬP được (hạt giống đặt trước khi tung đồ, cùng bộ đồ cho cả 6 phái: Phàm Lv30 lực chiến 4240, Thiên Lv90 11062): Mao Sơn 28/35/68, Thiên Cương 75/89/236, Trảm Yêu 184/224/393, Phá Sát 123/154/330, Cửu U 116/153/320, Truy Nguyệt 60/66/167 (trần/Phàm Lv30/Thiên Lv90). Bảng ở mục D dùng đồ ngẫu nhiên nên dao động giữa các lần chạy; **số baseline chính thức nằm ở `golden_baseline_2026-12-13/dps_dongthuong_6phai.json`.**

@@ -159,7 +159,7 @@ async function trace(sect,wp){
  const fin=await ev(pg,()=>localStorage.getItem('tdst'));ok(before===fin,'save thật không đổi sau toàn bộ kiểm thử');
  await b.close();}
  console.log('H. Golden sát thương 3 phái Final (seed cố định, 20 giây, cọc Luyện Công)');
- const gdir=path.join(__dirname,'golden');
+ const gdir=process.env.GOLDEN_DIR?path.resolve(process.env.GOLDEN_DIR):path.join(__dirname,'golden');if(REC)fs.mkdirSync(gdir,{recursive:true});
  for(const [sect,wp] of SECTS){const f=path.join(gdir,'stat_'+sect+'.json');const t1=await trace(sect,wp);
   ok(t1.errs===0,sect+': 0 lỗi trang '+(t1.e||[]).join(' | '));ok(t1.trace[t1.trace.length-1]>0,sect+': có sát thương ('+t1.trace[t1.trace.length-1]+')');
   const sf=path.join(gdir,'snap_'+sect+'.json');
