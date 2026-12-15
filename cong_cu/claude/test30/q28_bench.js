@@ -1,0 +1,14 @@
+// Benchmark Q Ngự Kiếm Quyết (rAF thật, headless phần mềm: KHÔNG đại diện iPhone/GPU). NODE_PATH=$(npm root -g) node q28_bench.js <ra.json> <nhãn> [giây] [WxH,...] [qn,...]
+const path=require('path'),fs=require('fs');const ROOT=path.resolve(__dirname,'../../../game');const L=require('../rec_lib');
+const OUT=process.argv[2],TAG=process.argv[3]||'x',SEC=+(process.argv[4]||10),SIZES=(process.argv[5]||'956x440,852x393,550x278').split(','),QNS=(process.argv[6]||'1,5').split(',');
+(async()=>{const res={};for(const sz of SIZES)for(const qn of QNS){const [W,H]=sz.split('x').map(Number);
+ const {b,pg,errs}=await L.open(ROOT,{gender:'nam',w:W,h:H,dsf:2,mobile:true,real:true,forge:6});
+ await pg.addInitScript(()=>{try{const o=JSON.parse(localStorage.getItem('tdst'));o.prof.sect='maoson';o.prof.weapon='kiem';localStorage.setItem('tdst',JSON.stringify(o))}catch(e){}});
+ await pg.goto('http://game.test/?hw=1&qn='+qn);await pg.waitForTimeout(6000);await pg.evaluate(()=>document.querySelector('#gpuTip')?.remove());
+ const ev=s=>pg.evaluate(x=>TDST.EV(x),s);await ev('startTraining()');await pg.waitForTimeout(1500);await pg.evaluate(()=>clearInterval(window.__auto));
+ await ev(`(()=>{trPanel=function(){};{const p=document.getElementById('trP');if(p)p.remove()}for(const e of G.enemies)e.dead=true;G.enemies.length=0;G.spawnQ=[];P.x=1600;P.y=1140;G.cam.x=1600;G.cam.y=1140;P.facing=1;P.hp=1e9;P.mp=999;for(const dx of [180,260,340,420,500]){spawnEnemy('coc',1600+dx,1140+(dx%2?20:-20))}for(const e of G.enemies){e.hp=1e12;e.maxHp=1e12}})()`);
+ await pg.evaluate(()=>{window.__bft=[];window.__long=0;let l=performance.now();const f=t=>{const d=t-l;window.__bft.push(d);l=t;window.__rf=requestAnimationFrame(f)};window.__rf=requestAnimationFrame(f);window.__qs=setInterval(()=>{try{TDST.P.mp=999;for(const s of TDST.P.kit.act)s.cd=0;window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyQ',key:'q'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyQ',key:'q'})),40)}catch(e){}},700)});
+ await pg.waitForTimeout(SEC*1000);
+ const m=await pg.evaluate(()=>{const f=window.__bft.slice(2).sort((a,b)=>a-b),n=f.length,avg=f.reduce((a,b)=>a+b,0)/n,q=p=>f[Math.min(n-1,Math.floor(n*p))],w=f.slice(Math.floor(n*.99));const G=TDST.G;return{n,fps:+(1000/avg).toFixed(1),avgMs:+avg.toFixed(2),low1:+(1000/(w.reduce((a,b)=>a+b,0)/Math.max(1,w.length))).toFixed(1),p95:+q(.95).toFixed(1),p99:+q(.99).toFixed(1),max:+f[n-1].toFixed(0),heap:performance.memory?+(performance.memory.usedJSHeapSize/1e6).toFixed(1):null,dom:document.getElementsByTagName('*').length,fx:G.fx.length}});
+ res[sz+' qn'+qn]=m;console.log(TAG,sz,'qn',qn,JSON.stringify(m),'errs',[...new Set(errs.map(String))].filter(e=>!/404|Failed/.test(e)).length);await b.close()}
+ fs.writeFileSync(OUT,JSON.stringify(res,null,1))})();

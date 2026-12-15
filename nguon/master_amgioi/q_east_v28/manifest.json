@@ -1,0 +1,127 @@
+{
+  "package_name": "KTDM_MAOSON_Q_EAST_V2_8_CLAUDE_HANDOVER_FINAL",
+  "status": "OWNER_APPROVED_FOR_CLAUDE_INTEGRATION",
+  "direction": "East",
+  "character_version": "Q_East_V2.8",
+  "vfx_version": "VFX_Q_V1.3_ABAA",
+  "locked_timing": "Timing A — 540ms (90/100/130/110/110)",
+  "locked_ring_evolution": "1->1.00, 2->1.10, 3->1.20, 4->1.30, 5->1.40",
+  "total_files": 23,
+  "files": [
+    {
+      "path": "01_CHARACTER_Q_EAST_V2_8/Q-F01.png",
+      "size_bytes": 9037,
+      "sha256": "c6d42f25b9b3de0e5a3d863afa83713e5999cef0659daeabd2abef0e1ceb8825"
+    },
+    {
+      "path": "01_CHARACTER_Q_EAST_V2_8/Q-F02.png",
+      "size_bytes": 9261,
+      "sha256": "8830961c7276e9747a32440904ed0d365169c81c323aa0a5f9a7471635daec3e"
+    },
+    {
+      "path": "01_CHARACTER_Q_EAST_V2_8/Q-F03.png",
+      "size_bytes": 10479,
+      "sha256": "aacf22a90e0d0146d5f69bf3a1c5e6d545178ca2b7628d691187483fe38e4233"
+    },
+    {
+      "path": "01_CHARACTER_Q_EAST_V2_8/Q-F04.png",
+      "size_bytes": 9422,
+      "sha256": "340d93e0da7a111811f7b63d238fe1fe44ce948b087b4fd5b72071d6990d82ac"
+    },
+    {
+      "path": "01_CHARACTER_Q_EAST_V2_8/Q-F05.png",
+      "size_bytes": 9082,
+      "sha256": "108d8abc7384841012ac3bb70b8502a0706d597f9bb56ab457112c3239e6c168"
+    },
+    {
+      "path": "01_CHARACTER_Q_EAST_V2_8/huyen_mac_q_east_v2_8_spritesheet.png",
+      "size_bytes": 42273,
+      "sha256": "569083e3c0d2810fd2888fd1667e7630ed33d21532e9107801b33ae7326d8de8"
+    },
+    {
+      "path": "01_CHARACTER_Q_EAST_V2_8/huyen_mac_v3_18_master_final_e1_e7.png",
+      "size_bytes": 7768,
+      "sha256": "f865d2bb4c21c5953a10a2de24379b6caf5570d660ea73a24380e8cc1c2e1a76"
+    },
+    {
+      "path": "02_WEAPON_DAO_MOC_KIEM/dao_moc_kiem_v1_master_112x31.png",
+      "size_bytes": 802,
+      "sha256": "0495470e4a411f9db1149f861a9e75fe3f1e890d38372b6644308ccac98039b7"
+    },
+    {
+      "path": "03_VFX_Q_V1_3_ABAA/q_optA_m1_summon_ring_512.png",
+      "size_bytes": 330615,
+      "sha256": "054e1f46898fd5c161f3848999a38ac67ede990920f62e1a6f7a40e12fa7e304"
+    },
+    {
+      "path": "03_VFX_Q_V1_3_ABAA/q_optA_m3_flying_sword_wake_640x360.png",
+      "size_bytes": 150085,
+      "sha256": "be345868a5e466a6636f4e86d36a8b6d680575d22af93dca40a86e82af84e96b"
+    },
+    {
+      "path": "03_VFX_Q_V1_3_ABAA/q_optA_m4_pierce_impact_512.png",
+      "size_bytes": 135489,
+      "sha256": "db1b44d966271e8b59fdc67c39afd7e5614bc293d1f55e761b35deb2333f953d"
+    },
+    {
+      "path": "03_VFX_Q_V1_3_ABAA/q_optB_m2_sword_gather_512.png",
+      "size_bytes": 343630,
+      "sha256": "7a7e445d54ee4c3cc94d0e8a09a563a8be834d0a6b79fc820b5cb65fd2af46d0"
+    },
+    {
+      "path": "04_ICON_SKILL_Q/icon_q_concept01_thanh_dong_pha_khi_512.png",
+      "size_bytes": 427119,
+      "sha256": "c29b5b41a01cd654d714b32c2d2bc063650a0405000cacec26141a059494f4ea"
+    },
+    {
+      "path": "05_CONFIG_JSON/maoson_q_east_v2_8_runtime_config.json",
+      "size_bytes": 9398,
+      "sha256": "e727eb1263638d880d7417e4f0881c1e49a497af6a966489dfbbdd502b889816"
+    },
+    {
+      "path": "06_REFERENCE_PREVIEWS/01_contact_sheet_master_vs_Q_V2_8_1x_and_2x_NN.png",
+      "size_bytes": 242787,
+      "sha256": "2c3905a1cd103a9a2b937790d81f9461881a7c09e4a79995edbe6963d350f935"
+    },
+    {
+      "path": "06_REFERENCE_PREVIEWS/02_ring_scale_100_to_140_1to1_native_png.png",
+      "size_bytes": 638263,
+      "sha256": "73d0ed1655ce2729e25f95bf6fb692f759f8be9968cf158e11370239258a5109"
+    },
+    {
+      "path": "06_REFERENCE_PREVIEWS/T01_1sword_540ms_ring100_1x.gif",
+      "size_bytes": 15323526,
+      "sha256": "51b371d868f313d5844c6638c77754d05459b7cd0b1eac01c03f6973b9a9c948"
+    },
+    {
+      "path": "06_REFERENCE_PREVIEWS/T01_1sword_540ms_ring100_1x.mp4",
+      "size_bytes": 368339,
+      "sha256": "a4e570a23f3fa4b9fd2aedb997a83c790a0a154978f7c6ebf8a8969624ad5d89"
+    },
+    {
+      "path": "06_REFERENCE_PREVIEWS/T03_3swords_540ms_ring120_1x.gif",
+      "size_bytes": 17760760,
+      "sha256": "e66dc75cd74cd5776e0da1524b5a237427f656926cd050159ff32d1e687c26d2"
+    },
+    {
+      "path": "06_REFERENCE_PREVIEWS/T03_3swords_540ms_ring120_1x.mp4",
+      "size_bytes": 467847,
+      "sha256": "4b79a059b68f642a7a26116cfd10ec18a91552617d48e040174b97b75bd26d6c"
+    },
+    {
+      "path": "06_REFERENCE_PREVIEWS/T05_5swords_540ms_ring140_1x.gif",
+      "size_bytes": 20318447,
+      "sha256": "e6a9ec6b61e8caf08226ead42164447d06abdd3b2e981b394d053f92381d8631"
+    },
+    {
+      "path": "06_REFERENCE_PREVIEWS/T05_5swords_540ms_ring140_1x.mp4",
+      "size_bytes": 619938,
+      "sha256": "ba392856e04690afadd465382e0e2b19d078e0047d5ff6af5474804426621e88"
+    },
+    {
+      "path": "CLAUDE_INTEGRATION_GUIDE.md",
+      "size_bytes": 3295,
+      "sha256": "b290ee0e5a134dabdaac833d219f8a1f8bd5ca80bbf29b2e71d32462d0379ce4"
+    }
+  ]
+}

@@ -3,8 +3,16 @@
  * KHÁC Q hiện tại (cần chủ game duyệt riêng): không còn xoáy giữ 1,6 s và Q2 thuấn di; kiếm bay ra - xuyên - thu hồi trong ~1,5 s. */
 (function () {
   'use strict';
-  var m = /[?&]qn=([0135])(&|$)/.exec(location.search), BASE = 'assets_v2/q_nkq/', V = '?v=1212q';
-  var S = { on: !(m && m[1] === '0'), N: m ? +m[1] || 1 : 1, ok: false, IM: {}, cur: null, imp: [] };
+  var m = /[?&]qn=([0-5])(&|$)/.exec(location.search), BASE = 'assets_v2/q_nkq/', V = '?v=1512q28';
+  var S = { on: !(m && m[1] === '0'), N: m ? +m[1] || 1 : 1, ok: false, IM: {}, cur: null, imp: [], dbg: null };
+  /* 15/12 Q East V2.8 (Timing A 540 ms, bản duyệt của chủ game): cấu hình khóa từ maoson_q_east_v2_8_runtime_config.json (đơn vị = px runtime 120 px). */
+  var Q28 = {
+    frames: [90, 100, 130, 110, 110], total: 540, launch: 340, ringOpen: 190, gatherAt: 110, emerge: 67.5, ready: 235, ringFade0: 430, ringFade1: 620,
+    ringC: [104, -68], ringScale: [1, 1, 1.1, 1.2, 1.3, 1.4], stagger: [0, 0, 34, 34, 28, 28], impCap: [1, 1, 0.75, 0.64, 0.52, 0.46], over: 58,
+    offs: { 1: [[0, 0]], 2: [[-4, -15], [-4, 15]], 3: [[8, 0], [-6, -24], [-6, 24]], 4: [[6, -11], [6, 11], [-8, -32], [-8, 32]], 5: [[10, 0], [0, -19], [0, 19], [-10, -38], [-10, 38]] }
+  };
+  S.Q28 = Q28;
+  S.setN = function (n) { S.N = Math.max(1, Math.min(5, n | 0 || 1)); };
   if (m && m[1] === '0') S.on = false;
   window.NKQ = S;
   var SEQ = { prep: 130, gather: 160, hand: 540, launch: 585, ringfade: 710 };
@@ -24,92 +32,134 @@
     g.drawImage(im, 0, 0); g.globalCompositeOperation = 'destination-in'; g.beginPath(); g.moveTo(w * .08, h * .5); g.quadraticCurveTo(w * .44, h * .41, w * .8, h * .06); g.lineTo(w * .98, h * .34); g.lineTo(w, h * .5); g.lineTo(w * .98, h * .66); g.lineTo(w * .8, h * .94); g.quadraticCurveTo(w * .44, h * .59, w * .08, h * .5); g.closePath();
     var gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.28, 'rgba(255,255,255,.16)'); gr.addColorStop(.58, 'rgba(255,255,255,.72)'); gr.addColorStop(.85, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,.95)'); g.fillStyle = gr; g.fill(); return wakeC = oc;
   }
-  /* biến hình kiếm: 1 kiếm giữa; 3/5 kiếm song song (khoảng 30 px nguồn), phóng so le 80 ms, trung tâm trước */
-  function build(n) { var off = n === 1 ? [0] : n === 3 ? [0, -1, 1] : [0, -1, 1, -2, 2], r = []; for (var i = 0; i < off.length; i++) r.push({ slot: off[i], i: i, yOff: off[i] * 30, xOff: -Math.abs(off[i]) * 22, delay: i * 80, hit: new Set() }); return r; }
-  var ARC = { '0': { s: -1, amp: 76, ext: 56 }, '-1': { s: -1, amp: 116, ext: 78 }, '1': { s: 1, amp: 84, ext: 68 }, '-2': { s: -1, amp: 152, ext: 98 }, '2': { s: 1, amp: 124, ext: 90 } };
-  var OUT = 235, OVER = 65, RET = 410, MAXD = 445;
+  /* biến hình kiếm theo cấu hình V2.8: offsets (dx tiến, dy ngang) px runtime, so le theo bảng; sword_scale luôn 1.00 */
+  function build(n) {
+    n = Math.max(1, Math.min(5, n | 0)); var o = Q28.offs[n], r = [], stg = Q28.stagger[n];
+    for (var i = 0; i < o.length; i++) r.push({ i: i, dx: o[i][0], dy: o[i][1], delay: i * stg, hit: new Set(), n: 0 });
+    return r;
+  }
+  /* mốc thời gian đã khóa (ms) */
+  var OUT = 235, OVER = 65, RET = 410, MAXD = 445, H0 = 68;
   S.cast = function (tg, l, sk) {
     var e = E(), P = e.P, G = e.G, rs = window.HM318 ? window.HM318.RS : 0.6154;
     var a = e.angTo(tg); if (Math.abs(Math.cos(a)) > 0.15) P.facing = Math.cos(a) >= 0 ? 1 : -1; var f = P.facing >= 0 ? 1 : -1;
     P.avAnim = 'attack'; e.swing(a, 1); P.av = P.avTotal = 0.24; e.sfx('sword_wave', 0.45, 0.1);
-    var k = e.lv(l) * e.pw(), dmg = e.qcP(80) * k, sw = build(S.N), ux = Math.cos(a), uy = Math.sin(a), vx = -uy, vy = ux;
-    var st = { t0: G.t, a: a, f: f, sw: sw, ux: ux, uy: uy, vx: vx, vy: vy, rs: rs, hit: [] };
-    S.cur = st; P._nkq = { t0: G.t, f: f }; P._qHide = G.t + (SEQ.launch + (S.N - 1) * 80 + OUT + OVER + RET + 60) / 1000;
-    /* gốc đường bay: tay (210,114) nguồn, cao h0 trên mặt đất; đường bay mặt đất theo hướng ngắm */
-    st.ox = P.x + ux * 81 * rs; st.oy = P.y + uy * 81 * rs; st.h0 = 121 * rs;
+    var k = e.lv(l) * e.pw(), dmg = e.qcP(80) * k, N = S.N, sw = build(N), ux = Math.cos(a), uy = Math.sin(a), vx = -uy, vy = ux, rr = rs / 0.6154;
+    var st = { t0: G.t, a: a, f: f, sw: sw, ux: ux, uy: uy, vx: vx, vy: vy, rs: rs, rr: rr, N: N, hit: [], ev: [] };
+    S.cur = st; P._nkq = { t0: G.t, f: f };
+    var lastL = Q28.launch + sw[sw.length - 1].delay; P._qHide = G.t + (Q28.launch + OUT + OVER + RET) / 1000;/* kiếm chính (so le 0) về tới ổ lưng thì kiếm Idle hiện lại; kiếm phụ đã tan trước đó */
+    /* gốc đường bay LOGIC (không đổi so với bản cũ: 81 px nguồn trước nhân vật), độ cao h0 */
+    st.ox = P.x + ux * 81 * rs; st.oy = P.y + uy * 81 * rs; st.h0 = H0 * rr;
+    st.cx = P.x + f * Q28.ringC[0] * rr; st.cy = P.y + Q28.ringC[1] * rr; /* tâm pháp trận (cố định theo tay phải, runtime) */
     sw.forEach(function (s) {
-      /* sát thương: chỉ chặng ĐI 0..235 ms, mỗi quái 1 lần; thời điểm = khi mũi kiếm tới quái (đảo hàm easing) */
-      var tl = (SEQ.launch + s.delay) / 1000;
-      var cx = st.ox + vx * s.yOff * rs + ux * s.xOff * rs, cy = st.oy + vy * s.yOff * rs + uy * s.xOff * rs;
-      e.later(tl, function () {
+      /* vị trí xuất phát hình ảnh: tâm pháp trận + offset (dx dọc hướng ngắm, dy ngang) */
+      s.lx = s.dx * rr; s.ly = s.dy * rr;
+      s.bx = st.ox + vx * s.ly + ux * s.lx; s.by = st.oy + vy * s.ly + uy * s.lx; /* gốc logic (hitbox cũ) */
+      s.sx = st.cx + ux * s.lx + vx * s.ly; s.sy = st.cy + uy * s.lx + vy * s.ly;/* điểm sẵn sàng trong pháp trận (mặt phẳng nhìn) */
+      s.Bx = (s.sx - s.bx); s.By = s.sy - (s.by - st.h0); /* chênh lệch cần hòa dần về đường logic */
+      s.Bs = (s.sx - s.bx) * ux + (s.sy + st.h0 - s.by) * uy;/* chỉ phần dọc mặt đất */
+      s.tL = Q28.launch + s.delay;
+      /* sát thương: chỉ chặng ĐI; tập mục tiêu và hình học trúng KHÔNG đổi, chỉ thời điểm = khi MŨI kiếm (hình ảnh) chạm quái */
+      e.later(s.tL / 1000, function () {
         if (P.deadAt || G.state !== 'play') return;
         for (var i = 0; i < G.enemies.length; i++) {
           var q = G.enemies[i]; if (q.dead) continue;
-          var dx = q.x - cx, dy = q.y - cy, al = dx * ux + dy * uy, pe = Math.abs(dx * vx + dy * vy);
+          var dx = q.x - s.bx, dy = q.y - s.by, al = dx * ux + dy * uy, pe = Math.abs(dx * vx + dy * vy);
           var tip = al - 51 * rs; if (tip < -10 || tip > MAXD * rs + 12 || pe > (q.r || 16) + 18 * rs) continue;
-          var uF = clamp(tip / (MAXD * rs), 0, 1), u = 1 - Math.pow(1 - uF, 1 / 2.35), tt = Math.max(0, u * OUT / 1000);
-          (function (q) { e.later(tt, function () { if (q.dead || s.hit.has(q)) return; s.hit.add(q); e.hit(q, dmg, e.H({ kb: 20, nofx: 1, noflash: 1 }), q.x, q.y); S.imp.push({ x: q.x, y: q.y - Math.min(36, (q.r || 16) * 1.1), a: a, t: G.t, s: s.i * 13 + (q.x | 0) }); }); })(q);
+          /* tìm uf: vị trí tâm kiếm hình ảnh dọc trục = d(uf) + Bs·(1-uf)^2 chạm tip */
+          var u = 1, d, vis, j;
+          for (j = 0; j <= 1000; j++) { var uf = j / 1000; d = uf * MAXD * rs; vis = d + s.Bs * (1 - uf) * (1 - uf); if (vis >= tip) { u = 1 - Math.pow(1 - uf, 1 / 2.35); u = Math.min(1, Math.max(0, u)); break; } }
+          var tt = Math.max(0, (u === 1 && vis < tip ? 1 : u) * OUT / 1000);
+          (function (q) { e.later(tt, function () {
+            if (q.dead || s.hit.has(q)) return; s.hit.add(q); e.hit(q, dmg, e.H({ kb: 20, nofx: 1, noflash: 1 }), q.x, q.y);
+            S.imp.push({ x: q.x, y: q.y - Math.min(36, (q.r || 16) * 1.1), a: a, t: G.t, s: s.i * 13 + (q.x | 0), cap: Q28.impCap[N] });
+            if (S.dbg) S.dbg.push({ ev: 'impact', sw: s.i, t: Math.round((G.t - st.t0) * 1000), qx: q.x, qy: q.y, tipX: (function () { var c = flightPos(st, s, (G.t - st.t0) * 1000 - s.tL); return c[0] + st.ux * 51 * rs; })(), tipY: (function () { var c = flightPos(st, s, (G.t - st.t0) * 1000 - s.tL); return c[1]; })(), tF: Math.round((G.t - st.t0) * 1000 - s.tL), dmg: dmg });
+          }); })(q);
         }
       }, 'h');
     });
-    e.fx({ k: 'nkq', T: (SEQ.launch + (S.N - 1) * 80 + OUT + OVER + RET) / 1000 + 0.12 });
+    e.fx({ k: 'nkq', T: (lastL + OUT + OVER + RET) / 1000 + 0.12 });
     return true;
   };
   function swd(c, x, y, rot, rs, al, flip) { var H = window.HM318; if (H && H.swDraw) H.swDraw(c, x, y, rot, rs, al, flip); }
+  function bez(p0, p1, p2, p3, u) { var o = 1 - u; return o * o * o * p0 + 3 * o * o * u * p1 + 3 * o * u * u * p2 + u * u * u * p3; }
+  function dbez(p0, p1, p2, p3, u) { var o = 1 - u; return 3 * o * o * (p1 - p0) + 6 * o * u * (p2 - p1) + 3 * u * u * (p3 - p2); }
+  function flightPos(st, s, tF) { var uF = clamp(tF / OUT, 0, 1), uf = 1 - Math.pow(1 - uF, 2.35), d = uf * MAXD * st.rs, bl = (1 - uf) * (1 - uf), hh = lerp(st.h0, 40, uf); return [s.bx + st.ux * d + s.Bx * bl, s.by + st.uy * d - hh + s.By * bl]; }
+  var HANDOFF = 0.62;/* kiếm chính chuyển sang lớp "sau nhân vật" (hm318) từ đây; trước đó tuyệt đối không chạm thân */
+  S.hand = null;/* trạng thái giao kiếm chính cho renderer nhân vật (lớp sau lưng) */
   S.draw = function (c, f) {
-    var st = S.cur; if (!st || !S.ok) return; var e = E(), G = e.G, P = e.P, rs = st.rs, t = (G.t - st.t0) * 1000, fa = st.f, i, k;
-    var tpos = function (px, py) { return [P.x + (px - 129) * rs * fa, P.y + (py - 235) * rs]; };
+    var st = S.cur; S.hand = null; if (!st || !S.ok) return; var e = E(), G = e.G, P = e.P, rs = st.rs, rr = st.rr, t = (G.t - st.t0) * 1000, fa = st.f, i, k;
+    if (S.dbg) st._tip = st._tip || [];
+    var hm = window.HM318, rest = (hm && hm.A) ? hm.A.anims.idle[0] : null, rw = rest ? rest.wr : -52;
     c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium';
-    /* 1. vòng triệu hồi Bát Quái Cổ Đồng tại ổ tay (226,114) */
-    var R = L.ring, sw0 = st.sw, stag = (sw0.length - 1) * 80, ringLife = SEQ.launch + stag - R.delay + 55 + 220, tR = t - R.delay;
-    if (S.IM.ring && tR >= 0 && tR <= ringLife) {
-      var a = la(tR, { fi: R.fi, fo: 220, op: R.op }, ringLife), pop = tR < R.fi ? lerp(0.42, 1, eo(tR / R.fi)) : (tR > ringLife - 220 ? lerp(1, 1.08, eo((tR - (ringLife - 220)) / 220)) : 1);
-      var W = 148 * rs * R.sx * pop, Hh = 148 * rs * R.sy * pop, p = tpos(R.sock[0], R.sock[1]), gp = clamp((t - SEQ.gather) / (SEQ.launch - SEQ.gather), 0, 1);
-      var glow = (t >= SEQ.gather && t <= SEQ.launch + stag + 40) ? (0.12 + 0.22 * Math.sin(gp * Math.PI * 0.85)) * a : 0;
-      c.save(); c.translate(p[0], p[1]); c.scale(0.68, 1); c.rotate((tR / 1000) * R.rotS * Math.PI / 180); c.globalAlpha = a; c.drawImage(S.IM.ring, -W * .5, -Hh * .5, W, Hh);
-      if (glow > 0.01) { c.globalCompositeOperation = 'screen'; c.globalAlpha = glow; c.drawImage(S.IM.ring, -W * .5, -Hh * .5, W, Hh); } c.restore();
+    var N = st.N, sw0 = st.sw, stag = sw0[sw0.length - 1].delay;
+    /* 1. pháp trận Bát Quái: tâm cố định (104,-68) từ gốc chân, scale 1.00→1.40 theo số kiếm, mở 0→190 ms, giữ, mờ 430→620 ms (đẩy mờ lùi nếu kiếm cuối phóng sau 430) */
+    var fade0 = Math.max(Q28.ringFade0, Q28.launch + stag + 20), fade1 = fade0 + (Q28.ringFade1 - Q28.ringFade0);
+    if (S.IM.ring && t >= 0 && t <= fade1) {
+      var a = t < Q28.ringOpen ? eo(t / Q28.ringOpen) : (t > fade0 ? 1 - clamp((t - fade0) / (fade1 - fade0), 0, 1) : 1) * 1, op = 0.95 * a;
+      var pop = t < Q28.ringOpen ? lerp(0.42, 1, eo(t / Q28.ringOpen)) : 1, sc = Q28.ringScale[N] * pop, D = 96 * rr * sc;
+      var glow = (t >= Q28.gatherAt && t <= Q28.launch + stag + 40) ? (0.12 + 0.22 * Math.sin(clamp((t - Q28.gatherAt) / (Q28.launch - Q28.gatherAt), 0, 1) * Math.PI * 0.85)) * a : 0;
+      c.save(); c.translate(st.cx, st.cy); c.scale(1, 0.9); c.rotate((t / 1000) * L.ring.rotS * Math.PI / 180); c.globalAlpha = op; c.drawImage(S.IM.ring, -D * .5, -D * .5, D, D);
+      if (glow > 0.01) { c.globalCompositeOperation = 'screen'; c.globalAlpha = glow; c.drawImage(S.IM.ring, -D * .5, -D * .5, D, D); } c.restore();
     }
-    /* 2. kiếm: tụ khí → phóng xuyên → vượt → thu hồi vòng cung */
-    var rot0 = st.a, flipV = Math.cos(st.a) < -0.01;
+    /* 2. tụ khí VFX (m2) tại tâm pháp trận từ 110 ms */
+    if (S.IM.gather && t >= Q28.gatherAt && t <= Q28.gatherAt + L.gather.life) {
+      var ga = la(t - Q28.gatherAt, { fi: L.gather.fi, fo: L.gather.fo, op: L.gather.op }, L.gather.life) * (N === 1 ? 1 : (N >= 5 ? .5 : .62)), gs = lerp(1.16, .8, clamp((t - Q28.gatherAt) / (Q28.launch - Q28.gatherAt), 0, 1)) * Q28.ringScale[N], gW = 132 * rr * L.gather.sx * gs;
+      c.save(); c.translate(st.cx, st.cy); c.rotate((t / 1000) * L.gather.rotS * Math.PI / 180); c.globalAlpha = ga; c.drawImage(S.IM.gather, -gW * .5, -gW * .5, gW, gW); c.restore();
+    }
+    /* 3. kiếm: hiện 67.5→235 trong pháp trận → chờ → phóng đồng bộ F04 (340 ms + so le) → xuyên → vượt 58 px → thu hồi vòng cung cao qua đầu */
     for (i = 0; i < sw0.length; i++) {
-      var s = sw0[i], tG = L.gather.delay + s.delay * 0.4, tL = SEQ.launch + s.delay, tF = t - tL;
-      if (t >= tG && t < tL) {
-        var uG = clamp((t - tG) / Math.max(1, tL - tG), 0, 1), us = uG * uG * (3 - 2 * uG), pb = uG > 0.76 ? Math.sin(((uG - 0.76) / 0.24) * Math.PI) * -7.5 : 0;
-        var sx = lerp(176 + s.xOff, 206 + s.xOff, us) + pb, sy = 114 + s.yOff, pp = tpos(sx, sy);
-        if (S.IM.gather) { var a2 = la(t - tG, { fi: L.gather.fi, fo: L.gather.fo, op: L.gather.op }, L.gather.life) * (i === 0 ? 1 : (sw0.length >= 5 ? .5 : .62)), gW = 132 * rs * L.gather.sx * lerp(1.16, .8, us), gH = 132 * rs * L.gather.sy * lerp(1.16, .8, us), g2 = tpos(sx + 10, sy);
-          c.save(); c.translate(g2[0], g2[1]); c.rotate((t / 1000) * L.gather.rotS * Math.PI / 180); c.globalAlpha = a2; c.drawImage(S.IM.gather, -gW * .5, -gH * .5, gW, gH); c.restore(); }
-        swd(c, pp[0], pp[1], 0, rs, clamp(uG * 1.85, 0, 1), fa < 0);
+      var s = sw0[i], tL = s.tL, tF = t - tL, rot0 = st.a;
+      if (t >= Q28.emerge && t < tL) {
+        var uE = clamp((t - Q28.emerge) / (Q28.ready - Q28.emerge), 0, 1), ue = eo(uE), pull = t > Q28.ready ? Math.sin(clamp((t - Q28.ready) / Math.max(1, tL - Q28.ready), 0, 1) * Math.PI) * -3 * rr : 0;
+        var gx = s.sx + st.ux * (lerp(-10 * rr, 0, ue) + pull), gy = s.sy + st.uy * (lerp(-10 * rr, 0, ue) + pull);
+        swd(c, gx, gy, rot0, rs, clamp(uE * 1.6, 0, 1), fa < 0);
+        if (S.dbg) st._tip[i] = [gx + st.ux * 51 * rs, gy + st.uy * 51 * rs];
       } else if (tF >= 0 && tF <= OUT + OVER + RET) {
-        var arc = ARC[String(s.slot)] || ARC['0'], px, py, ang, al = 1, wA = 0, wW = 0, wH = 0, multiA = i === 0 ? .94 : (sw0.length >= 5 ? .48 : .6), thin = sw0.length >= 5 ? .64 : (sw0.length >= 3 ? .76 : 1);
-        var bx = st.ox + st.vx * s.yOff * rs + st.ux * s.xOff * rs, by = st.oy + st.vy * s.yOff * rs + st.uy * s.xOff * rs;
+        var px, py, ang, al = 1, wA = 0, wW = 0, wH = 0, multiA = i === 0 ? .94 : (N >= 5 ? .48 : .6), thin = N >= 5 ? .64 : (N >= 3 ? .76 : 1), over = Q28.over * rr;
+        var Hc = 40;
         if (tF <= OUT) {
-          var uF = clamp(tF / OUT, 0, 1), uf = 1 - Math.pow(1 - uF, 2.35), d = uf * MAXD * rs, hh = lerp(st.h0, 40, uf);
-          px = bx + st.ux * d; py = by + st.uy * d - hh; ang = st.a; var vf = lerp(.72, 1.06, Math.sin(clamp(uF * 1.4, 0, 1) * Math.PI * .5));
+          var uF = clamp(tF / OUT, 0, 1), uf = 1 - Math.pow(1 - uF, 2.35), d = uf * MAXD * rs, bl = (1 - uf) * (1 - uf), hh = lerp(st.h0, Hc, uf);
+          px = s.bx + st.ux * d + s.Bx * bl; py = s.by + st.uy * d - hh + s.By * bl; ang = st.a;/* hòa dần từ điểm sẵn sàng trong pháp trận về đường logic (hitbox cũ) */
+          var vf = lerp(.72, 1.06, Math.sin(clamp(uF * 1.4, 0, 1) * Math.PI * .5));
           wA = clamp(tF / L.wake.fi, 0, 1) * L.wake.op * multiA; wW = 224 * rs * L.wake.sx * vf; wH = 100 * rs * L.wake.sy * thin;
+          st['_e' + i] = [px, py];
         } else if (tF <= OUT + OVER) {
-          var uO = clamp((tF - OUT) / OVER, 0, 1), d2 = MAXD * rs + arc.ext * rs * (1 - Math.pow(1 - uO, 1.8));
-          px = bx + st.ux * d2; py = by + st.uy * d2 - 40 + arc.s * uO * uO * 8 * rs; ang = st.a + arc.s * uO * uO * 16 * Math.PI / 180;
+          var uO = clamp((tF - OUT) / OVER, 0, 1), d2 = MAXD * rs + over * (1 - Math.pow(1 - uO, 1.8));
+          px = s.bx + st.ux * d2; py = s.by + st.uy * d2 - Hc; ang = st.a;
           wA = L.wake.op * lerp(.86, .56, uO) * multiA; wW = 196 * rs * L.wake.sx * lerp(.95, .72, uO); wH = 92 * rs * L.wake.sy * thin;
+          st['_e' + i] = [px, py];
         } else {
-          var uR = clamp((tF - OUT - OVER) / RET, 0, 1), usm = uR * uR * (3 - 2 * uR), usl = 1 - Math.pow(1 - uR, 2.35), uE = .35 * usm + .65 * usl;
-          var d0 = MAXD * rs + arc.ext * rs, x0 = bx + st.ux * d0, y0 = by + st.uy * d0 - 40 + arc.s * 8 * rs, bk = tpos(92 + (s.slot > 0 ? 4 : s.slot < 0 ? -4 : 0), 89 + s.slot * 7);
-          var x1 = x0 + st.ux * 78 * rs, y1 = y0 + arc.s * arc.amp * .94 * rs, x2 = (x0 + bk[0]) / 2, y2 = Math.min(y0, bk[1]) + arc.s * arc.amp * 1.14 * rs * .6, om = 1 - uE;
-          px = om * om * om * x0 + 3 * om * om * uE * x1 + 3 * om * uE * uE * x2 + uE * uE * uE * bk[0]; py = om * om * om * y0 + 3 * om * om * uE * y1 + 3 * om * uE * uE * y2 + uE * uE * uE * bk[1];
-          var dvx = 3 * om * om * (x1 - x0) + 6 * om * uE * (x2 - x1) + 3 * uE * uE * (bk[0] - x2), dvy = 3 * om * om * (y1 - y0) + 6 * om * uE * (y2 - y1) + 3 * uE * uE * (bk[1] - y2);
-          ang = Math.atan2(dvy, dvx); if (i === 0 && uR > 0.84) { var u5 = (uR - 0.84) / 0.16, tgt = fa >= 0 ? -50 * Math.PI / 180 : (180 + 50) * Math.PI / 180, df = ((tgt - ang + 3 * Math.PI) % (2 * Math.PI)) - Math.PI; ang += df * eo(u5); }
-          al = i === 0 ? 1 : (uR > .78 ? clamp((1 - uR) / .22, 0, 1) : .92); wA = L.wake.op * .5 * Math.sin(uR * Math.PI) * (i === 0 ? .95 : (sw0.length >= 5 ? .42 : .55)); wW = 178 * rs * L.wake.sx * lerp(.84, .44, uR); wH = 78 * rs * L.wake.sy * thin;
+          /* thu hồi: Bezier cao qua đỉnh đầu; điểm đích bám động theo P + ổ lưng (khung idle hiện tại) */
+          var uR = clamp((tF - OUT - OVER) / RET, 0, 1), usm = uR * uR * (3 - 2 * uR), usl = 1 - Math.pow(1 - uR, 2.35), uE2 = .35 * usm + .65 * usl;
+          var p0 = st['_e' + i] || [s.bx + st.ux * (MAXD * rs + over), s.by + st.uy * (MAXD * rs + over) - Hc], x0 = p0[0], y0 = p0[1];
+          var cur = (hm && hm.state && hm.A && hm.A.anims[hm.state.k]) ? hm.A.anims[hm.state.k][hm.state.i] : null, wp = (cur && cur.wp) ? cur.wp : (rest ? rest.wp : [89.5, 90.7]), wk = (cur && cur.wp) ? cur.wr : rw;
+          var bk0 = [P.x + (wp[0] - 129) * rs * fa, P.y + (wp[1] - 235) * rs];
+          var lane = i === 0 ? 0 : (i % 2 ? 1 : -1) * Math.ceil(i / 2);
+          var apexY = P.y - (150 + 16 * Math.ceil(i / 2)) * rr, bk = [bk0[0] + lane * 3 * rr, bk0[1] + lane * 5 * rr];
+          var x1 = x0 + st.ux * 70 * rr, y1 = Math.min(y0, apexY) - 34 * rr, x2 = P.x - fa * 30 * rr, y2 = apexY - 22 * rr;
+          px = bez(x0, x1, x2, bk[0], uE2); py = bez(y0, y1, y2, bk[1], uE2);
+          ang = Math.atan2(dbez(y0, y1, y2, bk[1], uE2), dbez(x0, x1, x2, bk[0], uE2));
+          var tgA = (fa >= 0 ? wk : 180 - wk) * Math.PI / 180, uA = clamp((uR - 0.5) / 0.5, 0, 1), dfA = ((tgA - ang + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
+          if (i === 0) {
+            ang += dfA * eo(uA);
+            if (uR >= HANDOFF) { var w = eo((uR - HANDOFF) / (1 - HANDOFF)); S.hand = { dx: px - P.x, dy: py - P.y, rot: ang, w: w, fa: fa }; al = 0; }
+            else al = 1;
+          } else al = clamp((0.56 - uR) / 0.12, 0, 1);/* kiếm phụ tan biến trên cao, trước khi tới vùng thân */
+          wA = L.wake.op * .5 * Math.sin(uR * Math.PI) * (i === 0 ? .95 : (N >= 5 ? .42 : .55)) * (i === 0 ? (uR < HANDOFF ? 1 : 0) : al); wW = 178 * rs * L.wake.sx * lerp(.84, .44, uR); wH = 78 * rs * L.wake.sy * thin;
         }
-        var wk = wakeImg(); if (wk && wA > 0.01) { c.save(); c.translate(px, py); c.rotate(ang); if (Math.cos(ang) < -0.01) c.scale(1, -1); c.globalAlpha = wA; c.drawImage(wk, -wW * .84, -wH * L.wake.py, wW, wH); c.restore(); }
-        swd(c, px, py, ang, rs, al, false);
+        var wk2 = wakeImg(); if (wk2 && wA > 0.01) { c.save(); c.translate(px, py); c.rotate(ang); if (Math.cos(ang) < -0.01) c.scale(1, -1); c.globalAlpha = wA; c.drawImage(wk2, -wW * .84, -wH * L.wake.py, wW, wH); c.restore(); }
+        if (al > 0.01) swd(c, px, py, ang, rs, al, false);
+        if (S.dbg) { st._tip[i] = [px + Math.cos(ang) * 51 * rs, py + Math.sin(ang) * 51 * rs]; if (tF > OUT + OVER) S.dbg.push({ ev: 'ret', sw: i, t: Math.round(t), cx: px, cy: py, ang: ang, al: al, hand: i === 0 && al === 0 ? 1 : 0, px0: P.x, py0: P.y, f: fa, hk: hm && hm.state ? hm.state.k : null, hi: hm && hm.state ? hm.state.i : null }); }
       }
     }
-    /* 3. va chạm xuyên (m4) + tia lửa mảnh tại mũi kiếm */
+    /* 4. va chạm xuyên (m4): CHỈ chặng đi; alpha giới hạn theo số kiếm chống chồng lớp */
     for (k = S.imp.length - 1; k >= 0; k--) {
       var im = S.imp[k], age = (G.t - im.t) * 1000; if (age > L.imp.life + L.imp.fo) { S.imp.splice(k, 1); continue; }
-      if (!S.IM.impact) continue; var life = L.imp.life, a4 = la(age, { fi: L.imp.fi, fo: L.imp.fo, op: L.imp.op }, life + L.imp.fo), u4 = clamp(age / life, 0, 1), sp = lerp(.84, 1.06, eo(u4)), iW = 148 * rs * L.imp.sx * sp, iH = 142 * rs * L.imp.sy * sp;
+      if (!S.IM.impact) continue; var life = L.imp.life, a4 = la(age, { fi: L.imp.fi, fo: L.imp.fo, op: L.imp.op * (im.cap || 1) }, life + L.imp.fo), u4 = clamp(age / life, 0, 1), sp = lerp(.84, 1.06, eo(u4)), iW = 148 * rs * L.imp.sx * sp, iH = 142 * rs * L.imp.sy * sp;
       c.save(); c.translate(im.x, im.y); c.rotate(im.a); if (Math.cos(im.a) < -0.01) c.scale(1, -1); c.globalAlpha = a4; c.drawImage(S.IM.impact, -iW * L.imp.px, -iH * L.imp.py, iW, iH);
       var cols = ['#EDE6D2', '#6E9E8F', '#DF5A34', '#EDE6D2', '#C6A15B', '#6E9E8F'], offs = [-13, -6, 2, 11, -2, 7], lens = [24, 30, 28, 22, 20, 17], spd = [1.12, 1.32, 1.26, 1.08, 1.42, 1.22], lf = [115, 135, 125, 110, 100, 105];
-      c.lineCap = 'round'; for (var j = 0; j < 6; j++) { if (age < lf[j]) { var us2 = age / lf[j], sr = offs[j] * Math.PI / 180, d1 = (6 + eo(us2) * 34 * spd[j]) * rs, ln = lens[j] * (1 - us2 * .65) * rs; c.globalAlpha = (1 - us2) * .9; c.strokeStyle = cols[j]; c.lineWidth = Math.max(1.1, 1.9 * rs * (1 - us2 * .45)); c.beginPath(); c.moveTo(Math.cos(sr) * d1, Math.sin(sr) * d1); c.lineTo(Math.cos(sr) * (d1 + ln), Math.sin(sr) * (d1 + ln)); c.stroke(); } }
+      c.lineCap = 'round'; for (var j = 0; j < 6; j++) { if (age < lf[j]) { var us2 = age / lf[j], sr = offs[j] * Math.PI / 180, d1 = (6 + eo(us2) * 34 * spd[j]) * rs, ln = lens[j] * (1 - us2 * .65) * rs; c.globalAlpha = (1 - us2) * .9 * (im.cap || 1); c.strokeStyle = cols[j]; c.lineWidth = Math.max(1.1, 1.9 * rs * (1 - us2 * .45)); c.beginPath(); c.moveTo(Math.cos(sr) * d1, Math.sin(sr) * d1); c.lineTo(Math.cos(sr) * (d1 + ln), Math.sin(sr) * (d1 + ln)); c.stroke(); } }
       c.restore();
     }
     c.restore();

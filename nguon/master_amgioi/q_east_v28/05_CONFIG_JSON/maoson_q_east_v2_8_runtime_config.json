@@ -1,0 +1,462 @@
+{
+  "schema_version": "1.0.0",
+  "status": "OWNER_APPROVED_FOR_CLAUDE_INTEGRATION",
+  "skill_id": "maoson_q_ngu_kiem_quyet",
+  "direction": "East",
+  "character_asset": {
+    "version": "Q_East_V2.8",
+    "spritesheet": "01_CHARACTER_Q_EAST_V2_8/huyen_mac_q_east_v2_8_spritesheet.png",
+    "frames": [
+      "01_CHARACTER_Q_EAST_V2_8/Q-F01.png",
+      "01_CHARACTER_Q_EAST_V2_8/Q-F02.png",
+      "01_CHARACTER_Q_EAST_V2_8/Q-F03.png",
+      "01_CHARACTER_Q_EAST_V2_8/Q-F04.png",
+      "01_CHARACTER_Q_EAST_V2_8/Q-F05.png"
+    ],
+    "frame_size_px": [
+      256,
+      256
+    ],
+    "root_anchor_source_px": [
+      129,
+      235
+    ],
+    "runtime_display_height_px": 120,
+    "runtime_canvas_px": [
+      157,
+      157
+    ],
+    "runtime_anchor_px": [
+      79,
+      144
+    ],
+    "rendering": {
+      "imageSmoothingEnabled": false,
+      "resample": "NEAREST",
+      "binary_alpha": true,
+      "palette_colors_master": 25
+    }
+  },
+  "locked_timing_A_540ms": {
+    "total_duration_ms": 540,
+    "frames": [
+      {
+        "frame_id": "Q-F01",
+        "duration_ms": 90,
+        "start_ms": 0,
+        "end_ms": 90
+      },
+      {
+        "frame_id": "Q-F02",
+        "duration_ms": 100,
+        "start_ms": 90,
+        "end_ms": 190
+      },
+      {
+        "frame_id": "Q-F03",
+        "duration_ms": 130,
+        "start_ms": 190,
+        "end_ms": 320
+      },
+      {
+        "frame_id": "Q-F04",
+        "duration_ms": 110,
+        "start_ms": 320,
+        "end_ms": 430
+      },
+      {
+        "frame_id": "Q-F05",
+        "duration_ms": 110,
+        "start_ms": 430,
+        "end_ms": 540
+      }
+    ],
+    "character_control_regained_ms": 540,
+    "vfx_sync_events_ms": {
+      "summon_ring_start_ms": 0,
+      "summon_ring_full_open_ms": 190,
+      "gather_vfx_start_ms": 110,
+      "sword_emerge_start_ms": 67.5,
+      "sword_ready_in_ring_ms": 235.0,
+      "sword_launch_sync_f04_ms": 340.0,
+      "ring_fade_start_ms": 430.0,
+      "ring_fade_end_ms": 620.0
+    },
+    "note": "Character transitions to Idle/Run at 540ms; flying swords run as independent projectile entities."
+  },
+  "locked_ring_evolution_by_sword_count": {
+    "texture": "03_VFX_Q_V1_3_ABAA/q_optA_m1_summon_ring_512.png",
+    "pivot_frac": [
+      0.5,
+      0.5
+    ],
+    "ring_center_offset_from_root_runtime_px": [
+      104.0,
+      -68.0
+    ],
+    "rules": [
+      "Reuse single texture q_optA_m1_summon_ring_512.png for all levels",
+      "Scale uniformly around pivot (0.5, 0.5) only",
+      "Keep sword_scale = 1.00, opacity, color, brightness, cast time, and damage hitbox unchanged"
+    ],
+    "levels": {
+      "1": {
+        "ring_scale": 1.0,
+        "sword_scale": 1.0,
+        "relative_sword_offsets_dx_dy": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "2": {
+        "ring_scale": 1.1,
+        "sword_scale": 1.0,
+        "relative_sword_offsets_dx_dy": [
+          [
+            -4.0,
+            -15.0
+          ],
+          [
+            -4.0,
+            15.0
+          ]
+        ]
+      },
+      "3": {
+        "ring_scale": 1.2,
+        "sword_scale": 1.0,
+        "relative_sword_offsets_dx_dy": [
+          [
+            8.0,
+            0.0
+          ],
+          [
+            -6.0,
+            -24.0
+          ],
+          [
+            -6.0,
+            24.0
+          ]
+        ]
+      },
+      "4": {
+        "ring_scale": 1.3,
+        "sword_scale": 1.0,
+        "relative_sword_offsets_dx_dy": [
+          [
+            6.0,
+            -11.0
+          ],
+          [
+            6.0,
+            11.0
+          ],
+          [
+            -8.0,
+            -32.0
+          ],
+          [
+            -8.0,
+            32.0
+          ]
+        ]
+      },
+      "5": {
+        "ring_scale": 1.4,
+        "sword_scale": 1.0,
+        "relative_sword_offsets_dx_dy": [
+          [
+            10.0,
+            0.0
+          ],
+          [
+            0.0,
+            -19.0
+          ],
+          [
+            0.0,
+            19.0
+          ],
+          [
+            -10.0,
+            -38.0
+          ],
+          [
+            -10.0,
+            38.0
+          ]
+        ]
+      }
+    }
+  },
+  "measured_right_hand_sockets": {
+    "Q-F01": {
+      "classification": "verified_from_source_png",
+      "source_canvas_256": {
+        "center": [
+          127,
+          128
+        ],
+        "fingertip": [
+          137,
+          120
+        ]
+      },
+      "runtime_120px_sprite_157": {
+        "center": [
+          77.9,
+          78.5
+        ],
+        "fingertip": [
+          84.0,
+          73.6
+        ]
+      },
+      "world_960x540_at_cast_anchor": {
+        "center": [
+          213.9,
+          272.5
+        ],
+        "fingertip": [
+          220.0,
+          267.6
+        ]
+      }
+    },
+    "Q-F02": {
+      "classification": "verified_from_source_png",
+      "source_canvas_256": {
+        "center": [
+          135,
+          116
+        ],
+        "fingertip": [
+          141,
+          104
+        ]
+      },
+      "runtime_120px_sprite_157": {
+        "center": [
+          82.8,
+          71.1
+        ],
+        "fingertip": [
+          86.5,
+          63.8
+        ]
+      },
+      "world_960x540_at_cast_anchor": {
+        "center": [
+          218.8,
+          265.1
+        ],
+        "fingertip": [
+          222.5,
+          257.8
+        ]
+      }
+    },
+    "Q-F03": {
+      "classification": "verified_from_source_png",
+      "source_canvas_256": {
+        "center": [
+          108,
+          119
+        ],
+        "fingertip": [
+          114,
+          113
+        ]
+      },
+      "runtime_120px_sprite_157": {
+        "center": [
+          66.2,
+          73.0
+        ],
+        "fingertip": [
+          69.9,
+          69.3
+        ]
+      },
+      "world_960x540_at_cast_anchor": {
+        "center": [
+          202.2,
+          267.0
+        ],
+        "fingertip": [
+          205.9,
+          263.3
+        ]
+      }
+    },
+    "Q-F04": {
+      "classification": "verified_from_source_png",
+      "source_canvas_256": {
+        "center": [
+          179,
+          109
+        ],
+        "fingertip": [
+          190,
+          99
+        ]
+      },
+      "runtime_120px_sprite_157": {
+        "center": [
+          109.8,
+          66.8
+        ],
+        "fingertip": [
+          116.5,
+          60.7
+        ]
+      },
+      "world_960x540_at_cast_anchor": {
+        "center": [
+          245.8,
+          260.8
+        ],
+        "fingertip": [
+          252.5,
+          254.7
+        ]
+      }
+    },
+    "Q-F05": {
+      "classification": "verified_from_source_png",
+      "source_canvas_256": {
+        "center": [
+          118,
+          157
+        ],
+        "fingertip": [
+          126,
+          150
+        ]
+      },
+      "runtime_120px_sprite_157": {
+        "center": [
+          72.4,
+          96.3
+        ],
+        "fingertip": [
+          77.3,
+          92.0
+        ]
+      },
+      "world_960x540_at_cast_anchor": {
+        "center": [
+          208.4,
+          290.3
+        ],
+        "fingertip": [
+          213.3,
+          286.0
+        ]
+      }
+    }
+  },
+  "weapon_and_vfx_pivots": {
+    "weapon": {
+      "classification": "verified_from_source_png",
+      "source_size": [
+        112,
+        31
+      ],
+      "source_pivot_center": [
+        56,
+        15
+      ],
+      "source_tip": [
+        111,
+        15
+      ],
+      "runtime_size": [
+        72,
+        20
+      ],
+      "runtime_tip_offset_px": 36.0
+    },
+    "vfx": {
+      "classification": "verified_from_vfx_v1_3",
+      "m1_summon_ring_512": {
+        "pivot_frac": [
+          0.5,
+          0.5
+        ],
+        "world_center": [
+          319.0,
+          270.0
+        ]
+      },
+      "m2_sword_gather_512": {
+        "pivot_frac": [
+          0.5,
+          0.5
+        ],
+        "world_center": [
+          319.0,
+          270.0
+        ]
+      },
+      "m3_flying_sword_wake_640x360": {
+        "pivot_frac": [
+          0.82,
+          0.49
+        ]
+      },
+      "m4_pierce_impact_512": {
+        "pivot_frac": [
+          0.55,
+          0.42
+        ]
+      }
+    },
+    "back_sword_socket_offset_runtime_px": [
+      -70.0,
+      -82.0
+    ],
+    "back_sword_idle_angle_deg": -68.0
+  },
+  "projectile_motion_and_safety_rules": {
+    "launch_strictly_after_f04_start_ms": 320,
+    "recommended_launch_ms": 340,
+    "multi_sword_stagger_ms": {
+      "1": 0,
+      "2": 34,
+      "3": 34,
+      "4": 28,
+      "5": 28
+    },
+    "pierce_behavior": "Continue through all targets without stopping; trigger M4 impact strictly on forward tip contact only.",
+    "multi_sword_impact_alpha_cap": {
+      "1": 1.0,
+      "2": 0.75,
+      "3": 0.64,
+      "4": 0.52,
+      "5": 0.46
+    },
+    "return_arc_rules": {
+      "trigger_after_final_pierce_overshoot_px": 58,
+      "return_damage_or_impact": false,
+      "clear_head_and_body_full_blade_72px": true,
+      "dynamic_follow_moving_player_back_socket": true
+    }
+  },
+  "render_layer_order_back_to_front": [
+    "1_map_background",
+    "2_ground_contact_shadows",
+    "3_sword_behind_character_idle_back",
+    "4_character_layer_nearest_neighbor_120px",
+    "5_enemy_layer_nearest_neighbor_120px",
+    "6_vfx_m1_summon_ring",
+    "7_vfx_m2_sword_gather",
+    "8_vfx_m3_flying_sword_wake",
+    "9_active_flying_swords_nearest_neighbor",
+    "10_vfx_m4_pierce_impact",
+    "11_hud_overlay"
+  ]
+}
