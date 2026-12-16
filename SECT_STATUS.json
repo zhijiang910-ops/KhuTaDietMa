@@ -1,15 +1,16 @@
 {
   "maoson": {
     "status": "FINAL_LOCKED",
-    "version": "2026.12.05-mark-telegraph",
-    "last_updated": "2026-12-05",
-    "notes": "05/12: chống che nhân vật (Linh Kiếm r110, vòng Kim Quang dưới đất, ABC đẩy +72), 42 icon mới.",
+    "version": "2026.12.16-f-east-r50",
+    "last_updated": "2026-12-16",
+    "notes": "05/12: chống che nhân vật (Linh Kiếm r110, vòng Kim Quang dưới đất, ABC đẩy +72), 42 icon mới. | 16/12: Skill F Tam Thanh Linh Phù East R50 (chủ game ra lệnh tích hợp; gameplay giữ nguyên): nhân vật TEST02, Timing A 600 ms, phù xuất 370 ms, A06 33 px; icon ms_f_tslp; VFX/nhân vật ở assets_v2/f_east. Chưa FINAL LOCK kỹ năng F.",
     "active_assets": [
       "assets/ui/maoson/ms_auto_guard.webp",
       "assets/ui/maoson/ms_basic.webp",
       "assets/ui/maoson/ms_c.webp",
       "assets/ui/maoson/ms_dash.webp",
       "assets/ui/maoson/ms_f.webp",
+      "assets/ui/maoson/ms_f_tslp.webp",
       "assets/ui/maoson/ms_ic_q.webp",
       "assets/ui/maoson/ms_ic_q2.webp",
       "assets/ui/maoson/ms_ic_ward2.webp",

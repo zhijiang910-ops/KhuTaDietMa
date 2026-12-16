@@ -20,9 +20,9 @@
   /* khung đòn theo tiến độ u (0..1) của tổng thời lượng thật của đòn (không đổi nhịp gameplay) */
   function idxProg(k, u) { var a = S.A.anims[k], T = dur(k), t = Math.max(0, Math.min(0.9999, u)) * T; for (var i = 0; i < a.length; i++) { if (t < a[i].d) return i; t -= a[i].d; } return a.length - 1; }
   function bake(idx, tw, q) {
-    var key = (q ? 'q' : '') + idx + '|' + tw, b = S.bk[key]; if (b) return b;
+    var key = (q ? (q === 'f' ? 'f' : 'q') : '') + idx + '|' + tw, b = S.bk[key]; if (b) return b;
     var cv = document.createElement('canvas'); cv.width = cv.height = tw; var g = cv.getContext('2d'); g.imageSmoothingEnabled = !S.nn; g.imageSmoothingQuality = 'high';
-    var C = S.A.cols; if (q) g.drawImage(S.qimg, idx * 256, 0, 256, 256, 0, 0, tw, tw); else g.drawImage(S.atlas, (idx % C) * 256, ((idx / C) | 0) * 256, 256, 256, 0, 0, tw, tw);
+    var C = S.A.cols; if (q) g.drawImage(q === 'f' ? window.FEAST.chr : S.qimg, idx * 256, 0, 256, 256, 0, 0, tw, tw); else g.drawImage(S.atlas, (idx % C) * 256, ((idx / C) | 0) * 256, 256, 256, 0, 0, tw, tw);
     var n = 0; for (var k in S.bk) n++; if (n > 160) S.bk = {};
     return S.bk[key] = cv;
   }
@@ -50,9 +50,11 @@
     if (!S.on || !S.ok) return false;
     var E = env(); if (!E) return false; var P = E.P, G = E.G, HERO = E.HERO; if (!P || !G) return false;
     var k, fi, ms = G.t * 1000, rs = S.RS * (sc / ((HERO && HERO.SC) || 1));
-    var inAtk = /^attack/.test(an) && P.avTotal > 0, qt = P._nkq ? (G.t - P._nkq.t0) * 1000 : -1, qf = false;
+    var ft, inAtk = /^attack/.test(an) && P.avTotal > 0, qt = P._nkq ? (G.t - P._nkq.t0) * 1000 : -1, qf = false;
     if (qt >= 0 && qt < QT && S.qimg) {/* Q East V2.8: 540 ms rồi trả điều khiển (Idle/Run) ngay; kiếm bay là entity độc lập (q_nkq.js) */
       k = 'q'; fi = qIdx(qt); qf = true;
+    } else if (!qf && (ft = P._msF ? (G.t - P._msF.t0) * 1000 : -1) >= 0 && ft < window.FEAST.T && window.FEAST.ok && !(an === 'run' && ft >= window.FEAST.REL)) {/* 16/12 F East TEST02: 600 ms (100/120/150/110/120); sau mốc phát phù 370 ms mà người chơi chạy thì trả về Run */
+      k = 'f'; fi = window.FEAST.idx(ft); qf = 'f';
     } else if (inAtk) {
       if (P._msS != null && G.t - P._msS <= P.avTotal + 0.06 && P._msStep != null) { k = ['attack1_kiem_chi', 'attack2_phu_tien', 'attack3_ngu_kiem'][P._msStep]; fi = idxProg(k, (G.t - P._msS) / P.avTotal); }
       else { k = 'attack1_kiem_chi'; fi = idxProg(k, 1 - P.av / P.avTotal); }/* chiêu khác dùng tạm khung kiếm chỉ (placeholder) */

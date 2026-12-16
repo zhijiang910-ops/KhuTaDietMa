@@ -1,0 +1,99 @@
+{
+  "package": "KTDM_MAOSON_F_EAST_RUNTIME_R50.zip",
+  "source_package": "KTDM_MAOSON_F_EAST_CLAUDE_HANDOVER_FINAL.zip",
+  "status": "APPROVED FOR RUNTIME INTEGRATION",
+  "final_locked": false,
+  "all_media_assets_sha256_matched_final": true,
+  "files": {
+    "CLAUDE_INTEGRATION_GUIDE.md": {
+      "sha256": "1c62590019efa3fbcda475c6da676d8ff21129b4385ab9b54c126e4420b87fd3",
+      "bytes": 2537,
+      "verified_identical_to_final": false
+    },
+    "QA_SUMMARY_REPORT.md": {
+      "sha256": "6c9cc164de86a22fc5eb8e39c9f7db81e681e8023e1330410fc4df9d1a701c32",
+      "bytes": 1016,
+      "verified_identical_to_final": false
+    },
+    "01_CHARACTER_F_EAST_TEST02/F01.png": {
+      "sha256": "75689fac4e6800577855413e31611538d4cec97923a5ff372e18a1ec913d052d",
+      "bytes": 13303,
+      "verified_identical_to_final": true
+    },
+    "01_CHARACTER_F_EAST_TEST02/F02.png": {
+      "sha256": "147eebac1742530f929d64488280d6789e58cd0a6a00c0d66bd5a0d3db37efd0",
+      "bytes": 13407,
+      "verified_identical_to_final": true
+    },
+    "01_CHARACTER_F_EAST_TEST02/F03.png": {
+      "sha256": "65f03f1b140d3032b6483a591d77210bf3562e7d5d788daeee01868281bac2bf",
+      "bytes": 13526,
+      "verified_identical_to_final": true
+    },
+    "01_CHARACTER_F_EAST_TEST02/F04.png": {
+      "sha256": "17a4001da83a3ab2153adb7ed735b446d53d059b68d55f495644146c3735c451",
+      "bytes": 14408,
+      "verified_identical_to_final": true
+    },
+    "01_CHARACTER_F_EAST_TEST02/F05.png": {
+      "sha256": "e1439cd96f3808aadb4d4d5823b5c45a21a86711615e025ada36a0509d451382",
+      "bytes": 10502,
+      "verified_identical_to_final": true
+    },
+    "01_CHARACTER_F_EAST_TEST02/huyen_mac_f_east_test02_spritesheet_1280x256.png": {
+      "sha256": "7426fc9ccefd8ff7184db3e8407a041b65aae0bacbd3f6708ed71e6d0ff5ee73",
+      "bytes": 39194,
+      "verified_identical_to_final": true
+    },
+    "02_VFX_R50_SPRITESHEETS/a01_8f_256x256_r50_spritesheet.png": {
+      "sha256": "aa0d907501504801c47ac46971095279f6f88146c79f0b5cdb8db6e5f2c6a953",
+      "bytes": 509494,
+      "verified_identical_to_final": true
+    },
+    "02_VFX_R50_SPRITESHEETS/a02_8f_256x256_r50_spritesheet.png": {
+      "sha256": "780e68a45f1d01f0fbec33da39ca61dbc9107aea300ae330816fb66936ea21ce",
+      "bytes": 469539,
+      "verified_identical_to_final": true
+    },
+    "02_VFX_R50_SPRITESHEETS/a03_6f_256x256_r50_spritesheet.png": {
+      "sha256": "4a409545d371055ced1279f26ec000a230008063be152eb4b74f51bf6712b484",
+      "bytes": 233892,
+      "verified_identical_to_final": true
+    },
+    "02_VFX_R50_SPRITESHEETS/a04_8f_320x180_r50_spritesheet.png": {
+      "sha256": "de8006bb77713790c061cf2462fd90ccffe8c66447805dbd369b762963510be2",
+      "bytes": 177680,
+      "verified_identical_to_final": true
+    },
+    "02_VFX_R50_SPRITESHEETS/a05_12f_256x256_r50_spritesheet.png": {
+      "sha256": "fbc3aca538011c96c291e51108034f2fcd80a4031ff1e50ceb4e646953f52a47",
+      "bytes": 666701,
+      "verified_identical_to_final": true
+    },
+    "02_VFX_R50_SPRITESHEETS/a06_8f_256x256_r50_spritesheet.png": {
+      "sha256": "ae022765543ddd59522c03d0a16bc8a31abe27c69c6d7cb094a863ce16def817",
+      "bytes": 701095,
+      "verified_identical_to_final": true
+    },
+    "03_ICON_SKILL_F/07_icon_f_tam_thanh_linh_phu_512.png": {
+      "sha256": "40f43daf84d186063974d0689a173e7ec26b3ade6417b627baf41b9dc3add5cb",
+      "bytes": 452971,
+      "verified_identical_to_final": true
+    },
+    "03_ICON_SKILL_F/07b_icon_f_tam_thanh_linh_phu_circular_transparent_512.png": {
+      "sha256": "fc6fdde8a8da2dff43829081a5d0a4c7f94ddc2034eba4b80da04f4c3a5aa470",
+      "bytes": 397801,
+      "verified_identical_to_final": true
+    },
+    "04_CONFIG_JSON/skill_f_tam_thanh_linh_phu_runtime_config.json": {
+      "sha256": "173ac7b4b67a2fbd8944b2340c8644b5cecdb8cadd13415b1f24201ff65cc155",
+      "bytes": 1520,
+      "verified_identical_to_final": false
+    },
+    "04_CONFIG_JSON/timeline_socket_pivot.json": {
+      "sha256": "a56915e760c5b7a4604d116e0c02b176149635ce24f5715e5d90bffc66af82a3",
+      "bytes": 3445,
+      "verified_identical_to_final": false
+    }
+  }
+}

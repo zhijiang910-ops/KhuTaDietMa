@@ -1,0 +1,70 @@
+{
+  "skill_id": "maoson_skill_f_tam_thanh_linh_phu",
+  "direction": "east",
+  "status": "APPROVED FOR RUNTIME INTEGRATION",
+  "final_locked": false,
+  "final_lock_condition": "Pending owner live gameplay acceptance and iPhone runtime benchmark",
+  "gameplay_unchanged": true,
+  "character": {
+    "source_version": "TEST02",
+    "canvas_px": [
+      256,
+      256
+    ],
+    "root_anchor_px": [
+      129,
+      235
+    ],
+    "runtime_display_height_px": 120,
+    "runtime_canvas_px": [
+      157,
+      157
+    ],
+    "runtime_anchor_px": [
+      79,
+      144
+    ],
+    "filtering": "NearestNeighbor",
+    "frames": [
+      "F01.png",
+      "F02.png",
+      "F03.png",
+      "F04.png",
+      "F05.png"
+    ],
+    "spritesheet": "01_CHARACTER_F_EAST_TEST02/huyen_mac_f_east_test02_spritesheet_1280x256.png"
+  },
+  "vfx_runtime_default": {
+    "texture_tier": "R50",
+    "filtering": "Linear",
+    "backup_tiers_excluded_from_default_runtime": [
+      "SOURCE_100",
+      "R75"
+    ],
+    "a06_linh_an_scale_pct": 75,
+    "a06_linh_an_display_px": 33,
+    "talisman_count": 3
+  },
+  "timing_a_600ms": {
+    "total_cast_ms": 600,
+    "frame_durations_ms": [
+      100,
+      120,
+      150,
+      110,
+      120
+    ],
+    "frame_starts_ms": [
+      0,
+      100,
+      220,
+      370,
+      480
+    ],
+    "release_ms": 370,
+    "return_control_ms": 600,
+    "projectile_timeline_decoupled": true
+  },
+  "package": "KTDM_MAOSON_F_EAST_RUNTIME_R50.zip",
+  "split_from": "KTDM_MAOSON_F_EAST_CLAUDE_HANDOVER_FINAL.zip"
+}
