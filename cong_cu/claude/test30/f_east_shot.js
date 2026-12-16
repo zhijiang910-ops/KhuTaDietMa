@@ -8,7 +8,7 @@ const OUT=process.argv[2]||'/tmp/f_east';fs.mkdirSync(OUT,{recursive:true});cons
  const g=await ev(pg,()=>document.querySelector('#lbGrid .lbt[data-s="6"]').getBoundingClientRect());await pg.mouse.click(g.x+g.width/2,g.y+g.height/2);await pg.waitForTimeout(3000);await ev(pg,()=>{clearInterval(__auto)});
  await pg.addStyleTag({content:'#trP,#trPanel,#labP,#killbox,#wtime,#quests,#diBar{display:none!important}'});await pg.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>/Kiểm quái/.test(x.textContent));if(b){let n=b;while(n&&n.parentElement&&n.parentElement!==document.body)n=n.parentElement;if(n)n.style.display='none'}});
  const info=await ev(pg,()=>{for(const e of G.enemies)e.dead=true;G.enemies=[];const mk=(dx,dy)=>{const e=spawnEnemy('can',P.x+dx,P.y+dy);e.hp=e.mhp=1e9;e.trFreeze=1;return e};const fc=+window.__FACE,NT=window.__NOTGT;if(!NT){mk(170*fc,-30);mk(200*fc,10);mk(150*fc,50)}P.facing=fc;P.hp=S.hp;P.mp=S.mp;for(const s of P.kit.act)s.lvl=Math.max(1,s.lvl||0);
-  const sk=P.kit.act.find(s=>s.def.hotkey==='F');sk.cd=0;P.kit.basic.cd=1e9;for(const s of P.kit.act)if(s.def.kind==='auto')s.cd=1e9;P._lkOff=1;const key='a'+P.kit.act.indexOf(sk);return{key,feast:!!(window.FEAST&&FEAST.ok),px:P.x,py:P.y,msF:typeof msBindCast}});
+  const sk=P.kit.act.find(s=>s.def.hotkey==='F');sk.cd=0;P.kit.basic.cd=1e9;const key='a'+P.kit.act.indexOf(sk);return{key,feast:!!(window.FEAST&&FEAST.ok),px:P.x,py:P.y,msF:typeof msBindCast}});
  console.log(JSON.stringify(info));
  await ev(pg,k=>{requestHumanSkill(k)},info.key);
  const marks=(process.env.MARKS||'0,100,220,370,480,600,700,850,1100,1500,2000').split(',').map(Number);let t=0;const cl=await ev(pg,()=>{const m=document.querySelector('canvas');return 0});
