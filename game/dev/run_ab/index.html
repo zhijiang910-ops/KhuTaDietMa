@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>KTDM · RUN EAST A/B (DEV TEST, không phải bản chơi)</title><meta name="claude:search" content="Trang thử nghiệm so sánh hoạt ảnh chạy của một nhân vật pixel art hai phiên bản, A và B, chạy cạnh nhau trên nền làng hoang. Người xem bật chia đôi màn hình, đổi tốc độ, kéo cần điều khiển hoặc để chạy tự động. Có bảng đo FPS. Giống công cụ so sánh sprite trong game 2D."> 
+<style>html,body{margin:0;height:100%;background:#0b0a0e;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font:12px/1.3 system-ui,sans-serif;color:#eadfc8}
+canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+#ui{position:fixed;left:max(6px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:4px;max-width:70vw;z-index:3}
+#ui button{font:inherit;color:#eadfc8;background:#2a2230cc;border:1px solid #8a6a3a;border-radius:6px;padding:6px 9px;min-height:34px}
+#ui button.on{background:#7a2e2ecc;border-color:#ffd078;color:#fff}
+#hud{position:fixed;right:max(6px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));background:#000a;padding:5px 8px;border-radius:6px;white-space:pre;font:11px/1.35 ui-monospace,monospace;z-index:3;pointer-events:none}
+#tag{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);font-weight:700;background:#000a;padding:3px 10px;border-radius:6px;z-index:3;pointer-events:none}
+#stick{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:14px;width:96px;height:96px;border-radius:50%;border:2px solid #8a6a3a88;z-index:3;touch-action:none}
+#knob{position:absolute;left:30px;top:30px;width:36px;height:36px;border-radius:50%;background:#d8b46a99}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="ui"><button id="bA">A · Gemini</button><button id="bB">B · PixelLab</button><button id="bS" class="on">Chia đôi A|B</button><button id="bAuto" class="on">Tự động Idle→Run→Idle</button><button id="bT">B: 90 ms/khung</button><button id="bX">Tốc độ 1x</button><button id="bG">Vạch đất</button></div>
+<div id="hud"></div><div id="tag"></div><div id="stick"><div id="knob"></div></div>
+<script>
+'use strict';
+const RS=120/195, ROOT=[129,235], SPEED=210/*px thế giới/giây, như game*/, WW=1600, WH=1200;
+const S={mode:'split',auto:true,bms:90,slow:1,grid:true};
+const cv=document.getElementById('cv'),c=cv.getContext('2d',{alpha:false});
+const img=(s)=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
+let A,Aatl,Bsh,bg;
+Promise.all([fetch('A_anim.json').then(r=>r.json()),img('A_atlas.webp'),img('B_run.png'),img('bg.webp')]).then(v=>{A=v[0];Aatl=v[1];Bsh=v[2];bg=v[3];requestAnimationFrame(loop)});
+/* thời gian clip */
+function aDur(k){return A.anims[k].reduce((t,f)=>t+f.d,0)}
+function aIdx(k,ms){const a=A.anims[k];let t=ms%aDur(k);for(let i=0;i<a.length;i++){if(t<a[i].d)return a[i].i;t-=a[i].d}return a[a.length-1].i}
+const bake={};
+function frame(src,sx,sy,tw,key){const k=key+'|'+tw;let b=bake[k];if(b)return b;b=document.createElement('canvas');b.width=b.height=tw;const g=b.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(src,sx,sy,256,256,0,0,tw,tw);return bake[k]=b}
+function getFrame(side,state,ms,tw){
+  if(side==='A'){const k=state==='run'?'run':'idle';const i=aIdx(k,ms);return frame(Aatl,(i%A.cols)*256,((i/A.cols)|0)*256,tw,'A'+i)}
+  if(state==='run'){const i=Math.floor(ms/S.bms)%8;return {f:frame(Bsh,i*256,0,tw,'B'+i),i}}
+  const i=aIdx('idle',ms);return frame(Aatl,(i%A.cols)*256,((i/A.cols)|0)*256,tw,'A'+i)}
+/* trạng thái người chơi (chung cho A và B: cùng vận tốc, cùng camera) */
+const P={x:300,y:930,state:'idle',t0:0,f:1};let clock=0,kx=0,ky=0;
+const key={};addEventListener('keydown',e=>key[e.code]=1);addEventListener('keyup',e=>key[e.code]=0);
+let sx=0,sy=0;const st=document.getElementById('stick'),kn=document.getElementById('knob');
+function sm(e){const r=st.getBoundingClientRect(),t=e.touches?e.touches[0]:e;let dx=t.clientX-(r.left+48),dy=t.clientY-(r.top+48);const d=Math.hypot(dx,dy),m=40;if(d>m){dx*=m/d;dy*=m/d}kn.style.left=30+dx+'px';kn.style.top=30+dy+'px';sx=dx/m;sy=dy/m;if(Math.hypot(sx,sy)<.25){sx=sy=0}}
+['touchstart','touchmove'].forEach(n=>st.addEventListener(n,e=>{e.preventDefault();S.auto=false;bAuto.classList.remove('on');sm(e)},{passive:false}));
+['touchend','touchcancel'].forEach(n=>st.addEventListener(n,e=>{sx=sy=0;kn.style.left=kn.style.top='30px'}));
+function setState(s){if(P.state!==s){P.state=s;P.t0=clock}}
+const AUTO=[[1500,'idle'],[3000,'run'],[1500,'idle']];
+function update(dt){
+  clock+=dt*1000;let mx=0,my=0;
+  if(S.auto){const T=AUTO.reduce((a,b)=>a+b[0],0);let t=clock%T,k=0;while(t>=AUTO[k][0]){t-=AUTO[k][0];k++}setState(AUTO[k][1]);if(P.state==='run'){mx=1}
+    if(k===0&&t<dt*1000+1&&P.x>1250){P.x=300}}/* quay lại điểm xuất phát lúc đang Idle */
+  else{mx=(key.KeyD||key.ArrowRight?1:0)-(key.KeyA||key.ArrowLeft?1:0)+sx;my=(key.KeyS||key.ArrowDown?1:0)-(key.KeyW||key.ArrowUp?1:0)+sy;const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}setState(l>0.05?'run':'idle')}
+  if(mx){P.f=mx<0?-1:1}
+  P.x+=mx*SPEED*dt;P.y+=my*SPEED*dt;P.x=Math.max(120,Math.min(WW-120,P.x));P.y=Math.max(300,Math.min(WH-80,P.y));
+  if(S.auto&&P.x>1300&&P.state==='run')P.x=1300;
+}
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(devicePixelRatio||1,3);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)}
+addEventListener('resize',resize);resize();
+/* một khung nhìn: camera bám người, NN, tọa độ pixel màn hình nguyên (như hm318.js) */
+function view(side,x0,w){
+  const dev=DPR*Math.max(.5,H/480),tw=Math.max(16,Math.round(256*RS*dev));
+  const vx=Math.round(x0*DPR),vw=Math.round(w*DPR),vh=cv.height;
+  c.save();c.beginPath();c.rect(vx,0,vw,vh);c.clip();
+  const camX=Math.round(P.x*dev-vw/2),camY=Math.round(P.y*dev-vh*.62);
+  c.imageSmoothingEnabled=false;
+  const bw=Math.round(WW*dev),bh=Math.round(WH*dev);c.fillStyle='#1c1917';c.fillRect(vx,0,vw,vh);
+  c.drawImage(bg,0,0,bg.width,bg.height,vx-camX,-camY,bw,bh);
+  if(S.grid){c.fillStyle='#ffd078';const gy=Math.round(P.y*dev-camY);for(let wx=0;wx<=WW;wx+=40){const X=vx+Math.round(wx*dev)-camX;if(X<vx||X>vx+vw)continue;c.fillRect(X,gy+2,Math.max(1,Math.round(DPR)),(wx%200?6:14)*DPR)}c.fillRect(vx,gy+2,vw,1)}
+  const ms=(clock-P.t0)*1; const fr=getFrame(side,P.state,ms,tw);const b=fr.f||fr;
+  const Xd=vx+Math.round(P.x*dev-camX),Yd=Math.round(P.y*dev-camY),rx=Math.round(ROOT[0]*RS*dev),ry=Math.round(ROOT[1]*RS*dev);
+  c.save();c.setTransform(P.f,0,0,1,Xd,Yd);c.drawImage(b,-rx,-ry);c.restore();
+  c.restore();
+}
+const bA=document.getElementById('bA'),bB=document.getElementById('bB'),bS=document.getElementById('bS'),bAuto=document.getElementById('bAuto'),bT=document.getElementById('bT'),bX=document.getElementById('bX'),bG=document.getElementById('bG');
+function mode(m){S.mode=m;[[bA,'A'],[bB,'B'],[bS,'split']].forEach(([b,k])=>b.classList.toggle('on',k===m))}
+bA.onclick=()=>mode('A');bB.onclick=()=>mode('B');bS.onclick=()=>mode('split');
+bAuto.onclick=()=>{S.auto=!S.auto;bAuto.classList.toggle('on',S.auto)};
+bT.onclick=()=>{S.bms=S.bms===90?80:90;bT.textContent='B: '+S.bms+' ms/khung ('+(S.bms*8)+' ms/chu kỳ)'};
+bX.onclick=()=>{S.slow=S.slow===1?.5:1;bX.textContent='Tốc độ '+S.slow+'x'};
+bG.onclick=()=>{S.grid=!S.grid;bG.classList.toggle('on',S.grid)};bG.classList.add('on');
+const hud=document.getElementById('hud'),tag=document.getElementById('tag');
+let last=performance.now(),fa=[],acc=0,fpsT=last,fpsN=0,fps=0,mxF=0;
+function loop(t){
+  const raw=(t-last)/1000;last=t;const dt=Math.min(raw,.05)*S.slow;
+  update(dt);
+  c.fillStyle='#000';c.fillRect(0,0,cv.width,cv.height);
+  if(S.mode==='split'){view('A',0,W/2);view('B',W/2,W/2);c.fillStyle='#ffd078';c.fillRect(Math.round(W/2*DPR)-1,0,2,cv.height)}
+  else view(S.mode,0,W);
+  fa.push(raw*1000);if(fa.length>120)fa.shift();mxF=Math.max(mxF*.995,raw*1000);fpsN++;if(t-fpsT>500){fps=fpsN*1000/(t-fpsT);fpsN=0;fpsT=t}
+  const avg=fa.reduce((a,b)=>a+b,0)/fa.length,mem=performance.memory?(performance.memory.usedJSHeapSize/1048576).toFixed(1)+' MB':'n/a (Safari)';
+  hud.textContent='FPS '+fps.toFixed(1)+'\nframe '+avg.toFixed(1)+' ms (max '+Math.max(...fa).toFixed(0)+')\nheap '+mem+'\n'+P.state+' x='+P.x.toFixed(0)+'\nDPR '+DPR+'  '+cv.width+'x'+cv.height;
+  tag.textContent=S.mode==='split'?'TRÁI = A (Gemini 6f/720 ms) · PHẢI = B (PixelLab TEST01 8f/'+S.bms*8+' ms)':(S.mode==='A'?'A · Gemini hiện hành':'B · PixelLab TEST01')+(S.slow<1?' · 0.5x':'');
+  requestAnimationFrame(loop);
+}
+window.RUNAB={S,P,get fps(){return fps}};
+</script></body></html>

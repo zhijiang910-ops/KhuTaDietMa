@@ -69,3 +69,4 @@
 - (16/12) **Bỏ 3 thanh kiếm xanh xoay quanh người (Mao Sơn, chủ game khoanh ảnh):** là Linh Kiếm Hộ Pháp CŨ (`hpSummon`/zone `blades` passive, vẽ bằng hình dự phòng vì `hp_guard` đã xóa; `dmg`=power của k3=0 nên chỉ là hình + đẩy lùi 20), bị gọi lại từ khi Auto 2 `k3` được thêm 05/12. `hpSummon` nay `return` ngay. Auto 2 MỚI (Linh Kiếm Hộ Thân, 3 `ms_fly` vàng, `msLk*`) giữ nguyên và vẫn hiện; ẩn bằng `MS_LK_HIDE=true` nếu cần. `sect_smoke` 7 phái 0 lỗi.
 
 | REMAKE-RUN-E | Claude | Huyền Mặc Remake Phase 00–01: Run East 8f bằng PixelLab (TEST01) | REVIEW | `nguon/master_amgioi/remake_run_east_test01/` (REPORT.md); credit 3,5 gen (còn 36,5/40); chờ chủ game + ChatGPT nghiệm thu; chưa vào runtime |
+| REMAKE-RUN-E-AB | Claude | Run East TEST01 so sánh A/B độc lập (link iPhone + video 1x/0.5x) | REVIEW | nguon/master_amgioi/remake_run_east_test01/runtime_ab/ |
