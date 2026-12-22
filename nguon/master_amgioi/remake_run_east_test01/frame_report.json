@@ -1,0 +1,178 @@
+[
+ {
+  "frame": 1,
+  "size": [
+   256,
+   256
+  ],
+  "alpha_values": [
+   0,
+   255
+  ],
+  "colors": 24,
+  "extra_colors_vs_master": 0,
+  "bbox": [
+   65,
+   44,
+   180,
+   234
+  ],
+  "foot_bottom_y": 233,
+  "root_anchor_y_master": 235,
+  "height": 190
+ },
+ {
+  "frame": 2,
+  "size": [
+   256,
+   256
+  ],
+  "alpha_values": [
+   0,
+   255
+  ],
+  "colors": 24,
+  "extra_colors_vs_master": 0,
+  "bbox": [
+   56,
+   46,
+   181,
+   236
+  ],
+  "foot_bottom_y": 235,
+  "root_anchor_y_master": 235,
+  "height": 190
+ },
+ {
+  "frame": 3,
+  "size": [
+   256,
+   256
+  ],
+  "alpha_values": [
+   0,
+   255
+  ],
+  "colors": 23,
+  "extra_colors_vs_master": 0,
+  "bbox": [
+   72,
+   44,
+   157,
+   237
+  ],
+  "foot_bottom_y": 236,
+  "root_anchor_y_master": 235,
+  "height": 193
+ },
+ {
+  "frame": 4,
+  "size": [
+   256,
+   256
+  ],
+  "alpha_values": [
+   0,
+   255
+  ],
+  "colors": 24,
+  "extra_colors_vs_master": 0,
+  "bbox": [
+   67,
+   45,
+   164,
+   236
+  ],
+  "foot_bottom_y": 235,
+  "root_anchor_y_master": 235,
+  "height": 191
+ },
+ {
+  "frame": 5,
+  "size": [
+   256,
+   256
+  ],
+  "alpha_values": [
+   0,
+   255
+  ],
+  "colors": 24,
+  "extra_colors_vs_master": 0,
+  "bbox": [
+   56,
+   45,
+   178,
+   236
+  ],
+  "foot_bottom_y": 235,
+  "root_anchor_y_master": 235,
+  "height": 191
+ },
+ {
+  "frame": 6,
+  "size": [
+   256,
+   256
+  ],
+  "alpha_values": [
+   0,
+   255
+  ],
+  "colors": 24,
+  "extra_colors_vs_master": 0,
+  "bbox": [
+   69,
+   45,
+   157,
+   234
+  ],
+  "foot_bottom_y": 233,
+  "root_anchor_y_master": 235,
+  "height": 189
+ },
+ {
+  "frame": 7,
+  "size": [
+   256,
+   256
+  ],
+  "alpha_values": [
+   0,
+   255
+  ],
+  "colors": 23,
+  "extra_colors_vs_master": 0,
+  "bbox": [
+   70,
+   46,
+   174,
+   234
+  ],
+  "foot_bottom_y": 233,
+  "root_anchor_y_master": 235,
+  "height": 188
+ },
+ {
+  "frame": 8,
+  "size": [
+   256,
+   256
+  ],
+  "alpha_values": [
+   0,
+   255
+  ],
+  "colors": 24,
+  "extra_colors_vs_master": 0,
+  "bbox": [
+   60,
+   47,
+   181,
+   230
+  ],
+  "foot_bottom_y": 229,
+  "root_anchor_y_master": 235,
+  "height": 183
+ }
+]
