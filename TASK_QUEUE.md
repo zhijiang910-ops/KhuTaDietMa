@@ -70,3 +70,4 @@
 
 | REMAKE-RUN-E | Claude | Huyền Mặc Remake Phase 00–01: Run East 8f bằng PixelLab (TEST01) | REVIEW | `nguon/master_amgioi/remake_run_east_test01/` (REPORT.md); credit 3,5 gen (còn 36,5/40); chờ chủ game + ChatGPT nghiệm thu; chưa vào runtime |
 | REMAKE-RUN-E-AB | Claude | Run East TEST01 so sánh A/B độc lập (link iPhone + video 1x/0.5x) | REVIEW | nguon/master_amgioi/remake_run_east_test01/runtime_ab/ |
+| REMAKE-RUN-E-FQA | Claude | Run East TEST01 final QA + timing 600/640/720 + thiet ke Start/Stop (chua generation) | REVIEW | nguon/master_amgioi/remake_run_east_test01/final_qa/ |

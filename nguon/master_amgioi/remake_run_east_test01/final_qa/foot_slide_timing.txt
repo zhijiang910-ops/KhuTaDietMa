@@ -1,0 +1,30 @@
+
+T=600 ms (75 ms/khung): đất chạy lùi 25.6 px sprite/khung
+  chân A F1→F2: chân dịch +3 px, trượt +28.6 px sprite = +235 px/s thế giới
+  chân A F2→F3: chân dịch -31 px, trượt -5.4 px sprite = -44 px/s thế giới
+  chân A F3→F4: chân dịch -33 px, trượt -7.4 px sprite = -61 px/s thế giới
+  chân A F4→F5: chân dịch -30 px, trượt -4.4 px sprite = -36 px/s thế giới
+  chân B F5→F6: chân dịch -15 px, trượt +10.6 px sprite = +87 px/s thế giới
+  chân B F6→F7: chân dịch -28 px, trượt -2.4 px sprite = -20 px/s thế giới
+  chân B F7→F8: chân dịch -32 px, trượt -6.4 px sprite = -53 px/s thế giới
+  trượt trung bình (|.|) 76 px/s, lớn nhất 235 px/s
+
+T=640 ms (80 ms/khung): đất chạy lùi 27.3 px sprite/khung
+  chân A F1→F2: chân dịch +3 px, trượt +30.3 px sprite = +233 px/s thế giới
+  chân A F2→F3: chân dịch -31 px, trượt -3.7 px sprite = -28 px/s thế giới
+  chân A F3→F4: chân dịch -33 px, trượt -5.7 px sprite = -44 px/s thế giới
+  chân A F4→F5: chân dịch -30 px, trượt -2.7 px sprite = -21 px/s thế giới
+  chân B F5→F6: chân dịch -15 px, trượt +12.3 px sprite = +95 px/s thế giới
+  chân B F6→F7: chân dịch -28 px, trượt -0.7 px sprite = -5 px/s thế giới
+  chân B F7→F8: chân dịch -32 px, trượt -4.7 px sprite = -36 px/s thế giới
+  trượt trung bình (|.|) 66 px/s, lớn nhất 233 px/s
+
+T=720 ms (90 ms/khung): đất chạy lùi 30.7 px sprite/khung
+  chân A F1→F2: chân dịch +3 px, trượt +33.7 px sprite = +231 px/s thế giới
+  chân A F2→F3: chân dịch -31 px, trượt -0.3 px sprite = -2 px/s thế giới
+  chân A F3→F4: chân dịch -33 px, trượt -2.3 px sprite = -16 px/s thế giới
+  chân A F4→F5: chân dịch -30 px, trượt +0.7 px sprite = +5 px/s thế giới
+  chân B F5→F6: chân dịch -15 px, trượt +15.7 px sprite = +107 px/s thế giới
+  chân B F6→F7: chân dịch -28 px, trượt +2.7 px sprite = +19 px/s thế giới
+  chân B F7→F8: chân dịch -32 px, trượt -1.3 px sprite = -9 px/s thế giới
+  trượt trung bình (|.|) 55 px/s, lớn nhất 231 px/s
