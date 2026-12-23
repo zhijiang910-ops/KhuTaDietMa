@@ -1,0 +1,15 @@
+{
+ "F03_hands": "far (140-150,132-146) + near (116-132,126-142)",
+ "F05_front_hand": "fist (145-162,111-128)",
+ "F07_hands": "fist front (158-174,120-136) + rear (88-108,136-154)",
+ "F04_bagua_denoise": 0,
+ "F05_bagua_denoise": 0,
+ "F01_changed_px": 0,
+ "F02_changed_px": 0,
+ "F03_changed_px": 164,
+ "F04_changed_px": 0,
+ "F05_changed_px": 71,
+ "F06_changed_px": 0,
+ "F07_changed_px": 213,
+ "F08_changed_px": 0
+}

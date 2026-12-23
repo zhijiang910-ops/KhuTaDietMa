@@ -73,3 +73,4 @@
 | REMAKE-RUN-E-FQA | Claude | Run East TEST01 final QA + timing 600/640/720 + thiet ke Start/Stop (chua generation) | REVIEW | nguon/master_amgioi/remake_run_east_test01/final_qa/ |
 | REMAKE-RUN-E-T02 | Claude | Run East TEST02 Phase 01: khao sat cong cu inpaint/mask PixelLab (chua generation) | REVIEW | nguon/master_amgioi/remake_run_east_test01/test02_phase01/ |
 | REMAKE-RUN-E-T02P | Claude | Run East TEST02 Inpaint POC F06 (1 lan, 5 gen) | REVIEW | nguon/master_amgioi/remake_run_east_test01/test02_inpaint_poc/ |
+| REMAKE-RUN-E-T03 | Claude | Run East TEST03 chinh pixel cuc bo (0 credit) | REVIEW | nguon/master_amgioi/remake_run_east_test01/test03_pixel_retouch/ |
