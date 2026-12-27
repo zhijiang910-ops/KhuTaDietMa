@@ -27,8 +27,11 @@ html[data-art="v2"] #hb5{visibility:hidden!important;height:var(--h2,64px)!impor
 #hb2 .p.ru.on{opacity:1}
 #hb2 .p.sl{left:1070px;top:79px;width:112px;height:112px;background-image:url(hud/progress_seal.webp);z-index:5}
 #hb2[data-m="p"] .p.ct{left:51px;top:96px;width:1096px;height:56px;display:flex!important;align-items:center;justify-content:center;z-index:4;font-size:var(--fs,34px)}
-#hb2 .p.fm{left:0;top:0;width:120px;height:161px;background-image:url(hud/progress_flame.webp);z-index:6;margin:-100px 0 0 -60px;animation:hb2f 1.2s steps(2,end) infinite alternate}
-@keyframes hb2f{from{filter:none;opacity:.92}to{opacity:1}}
+/* 28/12 linh hỏa nhỏ hơn ~20% (giữ tâm) và SỐNG ĐỘNG: trước chỉ nháy 2 nấc (steps(2)) nên như ảnh tĩnh. Nay đung đưa từ chân lửa (scale+rotate riêng, không đụng transform inline định vị) + một lớp bóng lửa lệch pha mờ hơn. Chỉ opacity/transform nên không tốn render. */
+#hb2 .p.fm{left:0;top:0;width:96px;height:129px;background-image:url(hud/progress_flame.webp);z-index:6;margin:-84px 0 0 -48px;transform-origin:50% 86%;animation:hb2f .85s ease-in-out infinite}
+#hb2 .p.fm::after{content:"";position:absolute;inset:0;background:inherit;background-size:100% 100%;opacity:.5;transform-origin:50% 90%;animation:hb2g 1.15s ease-in-out infinite}
+@keyframes hb2f{0%{scale:1 1;rotate:-2deg;opacity:.92}22%{scale:1.05 1.09;rotate:1.5deg;opacity:1}48%{scale:.96 .95;rotate:-1deg;opacity:.9}74%{scale:1.04 1.06;rotate:2.2deg;opacity:1}100%{scale:1 1;rotate:-2deg;opacity:.92}}
+@keyframes hb2g{0%{scale:1.1 1.04;rotate:2.5deg;translate:0 -2px;opacity:.3}35%{scale:.96 1.12;rotate:-2.5deg;translate:1px -4px;opacity:.55}70%{scale:1.06 .98;rotate:1.5deg;translate:-1px -1px;opacity:.4}100%{scale:1.1 1.04;rotate:2.5deg;translate:0 -2px;opacity:.3}}
 /* --- chế độ Boss (b) --- */
 #hb2 .b.if{left:49px;top:2px;width:1098px;height:81px;background-image:url(hud/boss_info_frame.webp)}
 #hb2 .b.fr{left:0;top:66px;width:1196px;height:144px;background-image:url(hud/boss_frame.webp);z-index:3}
@@ -40,11 +43,13 @@ html[data-art="v2"] #hb5{visibility:hidden!important;height:var(--h2,64px)!impor
 #hb2 .b.sR{left:1056px;top:68px;width:140px;height:140px;background-image:url(hud/boss_seal.webp);z-index:5}
 #hb2 .b.em{left:100px;top:-14px;width:138px;height:152px;background-image:url(hud/boss_emblem.webp);z-index:6;display:none}
 #hb2[data-m="b"] .b.em{display:block}
-#hb2 .b.fm{left:215px;top:150px;width:118px;height:167px;background-image:url(hud/boss_flame.webp);z-index:6;margin:-110px 0 0 -30px;animation:hb2f 1.2s steps(2,end) infinite alternate}
+#hb2 .b.fm{left:215px;top:150px;width:96px;height:136px;background-image:url(hud/boss_flame.webp);z-index:6;margin:-92px 0 0 -24px;transform-origin:50% 86%;animation:hb2f .85s ease-in-out infinite}
+#hb2 .b.fm::after{content:"";position:absolute;inset:0;background:inherit;background-size:100% 100%;opacity:.5;transform-origin:50% 90%;animation:hb2g 1.15s ease-in-out infinite}
 #hb2[data-m="b"] .b.nm{left:290px;top:2px;width:620px;height:81px;display:flex!important;align-items:center;justify-content:center;font-size:var(--fs2,30px);color:#F2D79A;overflow:hidden}
 #hb2[data-m="b"] .b.pc{left:930px;top:2px;width:190px;height:81px;display:flex!important;align-items:center;justify-content:center;font-size:var(--fs2,30px);color:#E7C98A}
 #hb2 .b.rc{left:250px;top:18px;width:46px;height:46px;display:none;z-index:6}
 #hb2[data-m="b"] .b.rc[src]{display:block}
 #hb2[data-m="b"] .b.ct{left:51px;top:99px;width:1097px;height:58px;display:flex!important;align-items:center;justify-content:center;z-index:4;font-size:var(--fs,34px)}
 /* tạm dừng/ngoài màn: dừng animation */
-#hud.pz5 #hb2 .fm,#hud.pz5 #hb2 .b.fm{animation-play-state:paused}
+#hud.pz5 #hb2 .fm,#hud.pz5 #hb2 .b.fm,#hud.pz5 #hb2 .fm::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#hb2 .fm,#hb2 .fm::after{animation:none!important}}

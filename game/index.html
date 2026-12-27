@@ -17,8 +17,8 @@ if(matchMedia('(any-pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.te
 </script>
 
 
-<script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+"?v=0912f";document.head.appendChild(l)}
-if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0912f";s.async=false;document.head.appendChild(s)}
+<script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+"?v=0912g";document.head.appendChild(l)}
+if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0912g";s.async=false;document.head.appendChild(s)}
 if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)css("combat_hud/hud_v2_joy.css");if(off.indexOf("btn")<0)css("combat_hud/hud_v2_btn.css")}catch(e){}})();</script>
 <script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=1212av3";s.async=false;document.head.appendChild(s)})();</script>
 <link rel="preload" as="image" href="assets/ui/creation/nen-a.webp">
@@ -6562,7 +6562,11 @@ html body #hud #quests.min{border-width:0 70px 0 43px!important;border-image:url
 html body #hud #quests::before,html body #hud #quests::after{display:none!important}
 html body #hud #quests #qHead{position:absolute!important;left:-19px!important;top:-32px!important;width:260px!important;height:32px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;display:block!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html body #hud #quests.min #qHead{left:-43px!important;top:0!important;height:37px!important}
-html body #hud #quests #qHead::before,html body #hud #quests #qHead::after,html body #hud #quests #qHead .qh-seal,html body #hud #quests #qHead i{display:none!important}
+html body #hud #quests #qHead::before,html body #hud #quests #qHead::after,html body #hud #quests #qHead .qh-seal{display:none!important}
+/* 28/12 nút thu gọn Trấn Tà Lệnh hiện lại (trước bị ẩn, người chơi không thấy chỗ bấm): mũi tên CSS ở đầu phải thẻ tiêu đề; mở = chỉ xuống, thu gọn = chỉ phải */
+html body #hud #quests #qHead i{display:block!important;position:absolute!important;left:230px!important;top:0!important;width:26px!important;height:100%!important;margin:0!important;font-size:0!important;line-height:0!important;color:transparent!important;transform:none!important;pointer-events:none}
+html body #hud #quests #qHead i::after{content:"";position:absolute;left:8px;top:calc(50% - 6px);width:7px;height:7px;border-right:2.5px solid #FFE2A4;border-bottom:2.5px solid #FFE2A4;transform:rotate(45deg);filter:none;transition:transform .2s}
+html body #hud #quests.min #qHead i::after{top:calc(50% - 3px);left:8px;transform:rotate(45deg)}
 html body #hud #quests #qHead b{position:absolute!important;left:40px!important;top:0!important;right:70px!important;line-height:32px!important;height:32px!important;font:800 12px/32px "Noto Serif","Be Vietnam Pro",serif!important;color:#F5DFB0!important;text-shadow:0 1px 1px #000!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left!important;margin:0!important;padding:0!important;letter-spacing:0!important}
 html body #hud #quests.min #qHead b{line-height:37px!important;height:37px!important}
 html body #hud #quests #qHead .qh-cnt{position:absolute!important;left:198px!important;width:28px!important;top:0!important;line-height:32px!important;height:32px!important;font:800 11px/32px "Noto Serif",serif!important;color:#FFE2A4!important;text-align:center!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}

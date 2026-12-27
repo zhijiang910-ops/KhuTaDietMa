@@ -6,8 +6,8 @@ html[data-hud="v2"] #hud #vbars .vr{display:block!important;position:relative!im
 html[data-hud="v2"] #hud #vbars .vr.mp{aspect-ratio:890/73;width:87.94%!important;margin-left:auto!important}
 html[data-hud="v2"] #hud #vbars .vr::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:4;pointer-events:none;background:url(hp_frame.webp?v=0912) 0 0/100% 100% no-repeat}
 html[data-hud="v2"] #hud #vbars .vr.mp::after{background-image:url(mp_frame.webp?v=0912)}
-html[data-hud="v2"] #hud #vbars .vr .ve{position:absolute!important;left:0;top:0;width:11%!important;height:100%!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
-html[data-hud="v2"] #hud #vbars .vr .vt{position:absolute!important;left:11.17%;top:14%;width:85.97%!important;height:67.5%!important;flex:none!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;--c:0}
+html[data-hud="v2"] #hud #vbars .vr .ve,html[data-hud="v2"] #hud #vbars .vr.hp .ve,html[data-hud="v2"] #hud #vbars .vr.mp .ve{position:absolute!important;left:0;top:0;width:11%!important;height:100%!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html[data-hud="v2"] #hud #vbars .vr .vt,html[data-hud="v2"] #hud #vbars .vr.hp .vt,html[data-hud="v2"] #hud #vbars .vr.mp .vt{position:absolute!important;left:11.17%;top:14%;width:85.97%!important;height:67.5%!important;flex:none!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;--c:0}
 html[data-hud="v2"] #hud #vbars .vr.mp .vt{left:11.12%;top:15%;width:85.96%!important;height:68%!important}
 html[data-hud="v2"] #hud #vbars .vr .vt .tr{left:0!important;right:0!important;top:0!important;bottom:0!important;border-radius:0!important;box-shadow:none!important;background:url(hp_background.webp?v=0912) 0 0/100% 100% no-repeat!important}
 html[data-hud="v2"] #hud #vbars .vr.mp .vt .tr{background-image:url(mp_background.webp?v=0912)!important}
