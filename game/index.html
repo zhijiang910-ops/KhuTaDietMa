@@ -6427,6 +6427,14 @@ html body #menu.vaf.vaf .llDesc{line-height:1.3!important}
 @media (max-width:760px),(max-height:300px){#menu.vaf .llHt{display:none}#menu.vaf .llRaces{grid-template-columns:1fr}#menu.vaf .llH small{display:none}}
 #menu.vaf .llGodPick #gods{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*6)}
 </style>
+<style id="lbAv4">/* 28/12 Avatar V4 ở sảnh: wrapper vuông 160% khung avatar (canvas: tâm 24,594% × 47,5% của khung hồ sơ, rộng 19,229%), neo giống HUD (translate -50%,-53,5%) */
+html body #lobby .lbprof .lbav4w{display:none;position:absolute;left:24.594%;top:47.5%;width:30.766%;aspect-ratio:1/1;transform:translate(-50%,-53.5%);z-index:4;pointer-events:none;container-type:inline-size}
+html body #lobby .lbprof.av4 .lbav4w{display:block}
+html body #lobby .lbprof.av4 #lbAva{visibility:hidden}
+html body #lobby .lbprof.av4 .lblv{display:none!important}
+html body #lobby .lbprof .lbav4{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto;-webkit-mask:radial-gradient(ellipse 36.33% 36.33% at 50% 55.23%,#000 98.6%,transparent 100%) 0 0/100% 100% no-repeat,linear-gradient(#000 96%,transparent) 0 0/100% 62.5% no-repeat,linear-gradient(#000,#000) 50% 100%/21.9% 20% no-repeat;mask:radial-gradient(ellipse 36.33% 36.33% at 50% 55.23%,#000 98.6%,transparent 100%) 0 0/100% 100% no-repeat,linear-gradient(#000 96%,transparent) 0 0/100% 62.5% no-repeat,linear-gradient(#000,#000) 50% 100%/21.9% 20% no-repeat}
+html body #lobby .lbprof .lbav4n{position:absolute;left:50%;top:88.5%;transform:translate(-50%,-50%);margin:0;padding:0;font:800 max(4.8px,5.2cqw)/1 "Noto Serif",serif;font-variant-numeric:tabular-nums;color:#F5E6C0;white-space:nowrap}
+</style>
 <style id="lbLiveCss">
 /* Living Lobby — chỉ transform/opacity */
 #lbLive{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
@@ -7134,7 +7142,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  <canvas id="lbBg" width="640" height="400"></canvas>
  <div class="lb">
   <div class="lbl">
-   <div class="lbprof"><canvas id="lbAva" width="160" height="160"></canvas><div class="lbinfo"><div class="lbnr"><b id="lbName"></b><span class="lblv">Cấp <i id="lbLv">1</i></span></div>
+   <div class="lbprof"><canvas id="lbAva" width="160" height="160"></canvas><span class="lbav4w" aria-hidden="true"><img class="lbav4" alt=""><b class="lbav4n"></b></span><div class="lbinfo"><div class="lbnr"><b id="lbName"></b><span class="lblv">Cấp <i id="lbLv">1</i></span></div>
     <div class="lbbar xp" title="Kinh nghiệm nhân vật"><i id="lbXp"></i><em id="lbXpT"></em></div>
     <div class="lbcp" title="Lực chiến: sức mạnh tổng từ chỉ số, trang bị và cấp"><i class="cpi" aria-hidden="true"></i><small>Lực chiến</small><b id="lbCp">0</b></div>
     <div class="lbbar sta" title="Thể lực: nhận rương trùm tốn thể lực"><i id="lbSta"></i><em id="lbStaT"></em></div><small id="lbStaN"></small></div></div>
@@ -13550,7 +13558,10 @@ function drawPlayerAvatar(g,gender,value,size){
 function paintLobbyAvatar(profile){
  const cn=$('#lbAva');
  if(!drawPlayerAvatar(cn.getContext('2d'),profile.gender,profile.avatar,160))portrait(cn,profile.gender,profile.weapon||'kiem','#22403a');
-}
+ lobbyAvatarV4(profile)}
+/* 28/12 AVATAR V4 Ở SẢNH: cùng composite 512 với HUD trận (`assets_v2/ttl/avatar_v4`, chọn theo avatar hồ sơ, 7+ quay vòng như HUD), vẽ 160% khung avatar căn như HUD, mask cắt giống HUD; ô cấp in sẵn trong ảnh nên số cấp nằm trong ô, bỏ huy hiệu "Cấp" cũ. Ảnh lỗi/chưa tải thì giữ chân dung canvas cũ. */
+const AV4_LB=['av01_dao_si_tru_ta','av02_bach_phat_cam_dao','av03_vo_muc_kiem_khach','av04_huyen_thiet_vo_gia','av05_dao_y_duoc_su','av06_truc_lap_hiep_khach'];
+function lobbyAvatarV4(profile){const pf=document.querySelector('#lobby .lbprof'),im=pf&&pf.querySelector('.lbav4');if(!im)return;const av=Math.max(1,+profile.avatar||1),src='assets_v2/ttl/avatar_v4/'+AV4_LB[(av-1)%6]+'.webp?v=1212av3';if(im.dataset.s!==src){im.dataset.s=src;pf.classList.remove('av4');im.onload=()=>pf.classList.add('av4');im.onerror=()=>pf.classList.remove('av4');im.src=src}else if(im.complete&&im.naturalWidth)pf.classList.add('av4')}
 const cr={name:'',gender:'nam',weapon:'kiem',view:'kiem',hair:'duoi',hairI:0,hairC:'den',sk:0,avatars:{nam:1,nu:1},sect:'maoson',outC:'goc'};
 
 /* 25/11: ảnh nền CHUNG (không còn tranh minh họa theo phái). Muốn đổi: thay file assets/ui/nen_tao_nhan_vat.jpg (cùng tên), không cần sửa code. */
@@ -13681,7 +13692,7 @@ let lbHeroT=0;function lobbyHero(){if(lbCovered())return;const P0=prof(),cn=$('#
  /* 26/11 sảnh mới: nhân vật theo hồ sơ (lớp vũ khí của phái, vũ khí + trang phục đang mặc), canvas 480x400, chân tại (240,372) */
  const prev=HERO;window.__lbW=profWeapon();try{if(useHero(P0.gender,profWeapon())){const A=HERO.meta.anims.idle,fi=Math.floor(lbHeroT*(A.fps||6))%A.f.length;g.save();g.scale(2,2);g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(120,186,46,10,0,0,TAU);g.fill();if(!LOWFX){g.save();g.globalAlpha=.15;g.translate(0,372);g.scale(1,-1);hmIdle(g,fi,120,186,1,1.55,profWeapon());g.restore()}/* 29/11 phản chiếu chân trên sân mưa */hmIdle(g,fi,120,186,1,1.55,profWeapon());g.restore();HERO=prev}}finally{window.__lbW=null}lbHeroT+=0.125}
 function lobbyTick(){const P0=prof();if(!P0)return;if(!$('#lbm').hidden&&lbmK==='diemtam')renderDT(true);{const t=document.querySelector('[data-lb="sukien"] small');if(t)t.textContent=dtShort();const b=document.querySelector('[data-lb="sukien"]');if(b){const i=dtInfo();b.classList.toggle('dtok',!!(i.open&&i.rem>0))}const bnv=document.querySelector('[data-lb="nhanvat"]');if(bnv)bnv.classList.toggle('lbdot',!!((typeof canCraftAnyDan==='function'&&canCraftAnyDan())||(typeof canForgeSafe==='function'&&canForgeSafe())||(typeof canUpgradeAnyTome==='function'&&canUpgradeAnyTome())));const binv=document.querySelector('[data-lb="inv"]');if(binv)binv.classList.toggle('lbdot',!!((save.pend||[]).length>0))}if(!$('#lbm').hidden&&lbmK==='sukien'){const e=$('#skDT');if(e)e.textContent=dtStatus()}const need=profNeed(P0.lv),s0=staTick(),nx=staNextMs();
- $('#lbLv').textContent=P0.lv;{const c=$('#lbCp');if(c)c.textContent=lobbyPower().toLocaleString('vi-VN')}$('#lbXp').style.width=Math.min(100,P0.exp/need*100)+'%';$('#lbXpT').textContent=P0.exp+'/'+need;
+ $('#lbLv').textContent=P0.lv;{const n=document.querySelector('.lbav4n');if(n&&n.textContent!==String(P0.lv))n.textContent=P0.lv}{const c=$('#lbCp');if(c)c.textContent=lobbyPower().toLocaleString('vi-VN')}$('#lbXp').style.width=Math.min(100,P0.exp/need*100)+'%';$('#lbXpT').textContent=P0.exp+'/'+need;
  $('#lbSta').style.width=Math.min(100,s0.v/STA.max*100)+'%';$('#lbStaT').textContent=s0.v+'/'+STA.max;
  const chest=save.bossChest;
  $('#lbBossChest').hidden=!chest;
