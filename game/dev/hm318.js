@@ -78,6 +78,19 @@
     if (!hideSw && fr.wo !== 'behind_character') drawSword(c, x, y, f, rs, fr);
     c.restore(); return true;
   };
+  /* 28/12 sảnh/Nhân Vật/Tạo nhân vật: vẽ dáng Idle V3.18 + Đào Mộc Kiếm không cần trạng thái trận (G/P). rs = hệ số thu sprite 256 (cao thật 195*rs px), ms = đồng hồ idle. Không đổi sprite/atlas gốc. */
+  S.drawIdle = function (c, x, y, f, rs, ms) {
+    if (!S.on || !S.ok) return false;
+    var fr = S.A.anims.idle[idxAt('idle', ms || 0)], m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, tw = Math.max(16, Math.round(256 * rs * dev)), b = bake(fr.i, tw, false);
+    c.save();
+    if (fr.wo === 'behind_character') drawSword(c, x, y, f, rs, fr);
+    if (S.nn) {
+      var Xd = Math.round(m.a * x + m.e), Yd = Math.round(m.d * y + m.f), rx = Math.round(S.root[0] * rs * dev), ry = Math.round(S.root[1] * rs * dev);
+      c.setTransform(f < 0 ? -1 : 1, 0, 0, m.d < 0 ? -1 : 1, Xd, Yd); c.imageSmoothingEnabled = false; c.drawImage(b, -rx, -ry); c.setTransform(m.a, m.b, m.c, m.d, m.e, m.f); c.imageSmoothingEnabled = true;
+    } else { c.save(); c.translate(x, y); c.scale(f < 0 ? -1 : 1, 1); c.drawImage(b, -S.root[0] * rs, -S.root[1] * rs, 256 * rs, 256 * rs); c.restore(); }
+    if (fr.wo !== 'behind_character') drawSword(c, x, y, f, rs, fr);
+    c.restore(); return true;
+  };
   /* tọa độ thế giới của một điểm trong không gian sprite 256 (gốc root [129,235]) cho nhân vật đang quay mặt f */
   S.toWorld = function (px, py, f) { var E = env(), P = E.P, rs = S.RS; return [P.x + (px - S.root[0]) * rs * f, P.y + (py - S.root[1]) * rs]; };
 })();

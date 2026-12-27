@@ -2897,7 +2897,8 @@ html body #hud #skills .sk:not(.emp)::before{content:"";position:absolute;inset:
 html body #hud #skills .sk.off::before{display:none}
 html body #hud #skills .sk-ring{display:none!important}
 html body #hud #skills .sk-remaining{position:absolute!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%);z-index:7;background:none!important;padding:0;font:800 14px/1 "Noto Serif",Georgia,serif;color:#F5E6C0;text-shadow:0 1px 3px #000,0 0 4px #000}
-html body #hud #skills .sk.manual .sk-key{display:grid!important;place-items:center;position:absolute;left:-2px!important;right:auto!important;bottom:-2px!important;top:auto;z-index:8;width:15px;height:15px;border-radius:50%;background:#14100a;box-shadow:0 0 0 1px #c9a45e;font:800 9px/1 "Noto Serif",serif;color:#F5E6C0!important;padding:0;text-shadow:none}
+html body #hud #skills .sk.manual .sk-key{display:grid!important;place-items:center;position:absolute;left:-2px!important;right:auto!important;bottom:-2px!important;top:auto;z-index:8;width:17px;height:17px;border-radius:50%;background:#14100a;box-shadow:0 0 0 1px #c9a45e;font:800 11px/1 "Noto Serif",serif!important;color:#F5E6C0!important;padding:0;text-shadow:none}/* 28/12: nhãn phím to hơn (7px bị luật .sk small ép) mà KHÔNG đổi cỡ nút */
+@media (max-height:300px){html body #hud #skills .sk.manual .sk-key{width:15px;height:15px;font-size:9.5px!important}}
 html body #hud #skills .sk-slot{position:relative}
 html body #hud #skills .sk-info{top:-3px!important;right:-3px!important;z-index:9;opacity:.5}
 html body .vt{background:none!important;clip-path:none!important;filter:none!important;padding:0!important;position:relative}
@@ -3904,21 +3905,22 @@ html body #brk .bfoot{flex:none!important;display:flex!important;align-items:cen
 html body #end{background:radial-gradient(ellipse at 50% 78%,rgba(52,196,164,.22),rgba(12,8,9,.96) 62%,#050304 100%)!important;padding:10px 14px!important}
 html body #end.winMode{background:radial-gradient(ellipse at 50% 65%,rgba(198,64,34,.28),rgba(16,9,7,.96) 64%,#070403 100%)!important}
 html body #end .endWrap{max-width:860px;width:100%;max-height:96dvh;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;text-align:center}
-html body #end .endCallig{font:900 clamp(24px,4.4vw,44px)/1.08 "Noto Serif",serif;letter-spacing:2px;color:#e83838;text-shadow:0 2px 0 #260505,0 0 22px rgba(232,48,48,.62);margin:0}
-html body #end.winMode .endCallig{color:#ffd878;text-shadow:0 2px 0 #3a1408,0 0 24px rgba(255,196,82,.65)}
+html body #end .endCallig{font:900 clamp(24px,4.4vw,44px)/1.1 "Noto Serif Display","Noto Serif",serif;letter-spacing:3px;color:#f2dfb8;text-shadow:0 2px 0 #2a0808,0 0 18px rgba(196,48,40,.6);margin:0}
+html body #end.winMode .endCallig{color:#ffe29a;text-shadow:0 2px 0 #3a1408,0 0 22px rgba(255,196,82,.62)}
 html body #end .endSubTxt{font:600 clamp(11px,1.5vw,13.5px)/1.35 "Be Vietnam Pro",sans-serif;color:#dfd0b4;max-width:680px;margin:0}
 html body #end .endShrineBox{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(108px,28dvh,205px)}
 html body #end .endShrineImg{height:100%;width:auto;object-fit:contain;pointer-events:none}
-html body #end .endTally{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:9px 12px;border:1.5px solid #8c6c40;border-radius:8px;background:linear-gradient(180deg,rgba(26,18,13,.92),rgba(12,8,7,.95));box-shadow:inset 0 0 0 1px rgba(255,224,164,.14),0 8px 22px rgba(0,0,0,.8)}
+html body #end .endTally{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:9px 12px;border:2px solid #8c6c40;border-radius:6px;background:linear-gradient(180deg,rgba(26,18,13,.94),rgba(12,8,7,.96));box-shadow:inset 0 0 0 1px rgba(255,224,164,.16),inset 0 0 18px rgba(0,0,0,.6),0 8px 22px rgba(0,0,0,.8)}
 html body #end .endCell{display:flex;flex-direction:column;gap:2px;padding:4px 6px;border-right:1px solid rgba(154,120,72,.25)}
 html body #end .endCell:last-child{border-right:0}
-html body #end .endCell span{font:600 10.5px/1.15 "Be Vietnam Pro",sans-serif;color:#b8a484}
-html body #end .endCell b{font:800 clamp(13px,1.9vw,18px)/1.2 "Noto Serif",serif;color:#fff0cc}
-html body #end .endHintBar{width:100%;padding:5px 14px;border-radius:99px;border:1px solid rgba(94,196,164,.42);background:rgba(10,22,20,.82);color:#b8f5e0;font:600 11.5px/1.25 "Be Vietnam Pro",sans-serif}
+html body #end .endCell span{font:600 11.5px/1.15 "Be Vietnam Pro",sans-serif;color:#b8a484}
+html body #end .endCell b{font:800 clamp(14px,2vw,19px)/1.2 "Noto Serif Display","Noto Serif",serif;color:#fff0cc}
+html body #end .endHintBar{width:100%;padding:5px 14px;border-radius:6px;border:1px solid rgba(94,196,164,.42);background:rgba(10,22,20,.82);color:#b8f5e0;font:600 12px/1.25 "Be Vietnam Pro",sans-serif}
 html body #end.winMode .endHintBar{border-color:rgba(232,178,84,.5);background:rgba(46,20,12,.82);color:#ffe8b4}
-html body #end .endBtns{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
-html body #end .endBtns .btn{min-width:136px;padding:8px 16px!important;border:1.5px solid #9c7844!important;background:linear-gradient(180deg,#2b1c13,#140c08)!important;color:#f3e2c0!important;font:700 12.5px/1.15 "Noto Serif",serif!important}
-html body #end .endBtns .btn.gold{border-color:#e6b45c!important;background:linear-gradient(180deg,#7c1d18,#380a08)!important;color:#fff2cc!important}
+html body #end .endBtns{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;width:100%}
+html body #end .endBtns .btn{min-width:136px;height:clamp(34px,10dvh,42px);padding:0 16px!important;border:2px solid #8c6c40!important;border-radius:4px!important;background:linear-gradient(180deg,#2e1f15,#150d09)!important;box-shadow:inset 0 0 0 1px rgba(255,224,164,.14)!important;color:#f3e2c0!important;font:800 13px/1.15 "Noto Serif",serif!important}
+html body #end .endBtns .btn.gold{min-width:0;width:auto;aspect-ratio:900/229;padding:0 22px!important;border:0!important;border-radius:0!important;background:url(assets/ui/khung/nut_vai_do.webp) center/100% 100% no-repeat!important;box-shadow:none!important;color:#F4DDB0!important;font:800 14px/1 "Noto Serif",serif!important;text-shadow:0 1px 0 #2a0505,0 0 5px rgba(20,0,0,.95)}
+html body #end .endBtns .btn:active{transform:translateY(1px);filter:brightness(.82)}
 
 
 /* 8. PASS 6: CHỐNG TRÀN TUYỆT ĐỐI TRÊN IPHONE NGANG (KỸ NĂNG · LUYỆN KHÍ · LUYỆN ĐAN · TÀNG BẢO CÁC · LỊCH LUYỆN · TỬ TRẬN) */
@@ -3967,7 +3969,15 @@ html body #menu.vaf #godInfo .gik{margin-top:0!important;padding:calc(var(--u)*4
  html body #end .endCallig{font-size:clamp(20px,3.8vw,32px)!important}
  html body #end .endShrineBox{height:clamp(84px,24dvh,140px)!important}
  html body #end .endTally{padding:6px 10px!important}
- html body #end .endBtns .btn{padding:6px 13px!important;min-width:112px!important;font-size:11.5px!important}
+ html body #end .endBtns .btn{padding:0 13px!important;min-width:112px!important;font-size:11.5px!important}
+}
+@media (max-height:340px){/* iPhone ngang thấp (vd 550x278): gọn hàng để nút luôn nằm trong khung */
+ html body #end{padding:6px 10px!important}html body #end .endWrap{gap:4px!important;max-height:100dvh!important}
+ html body #end .endCallig{font-size:clamp(18px,5.2vh,24px)!important}html body #end .endSubTxt{font-size:10px!important;line-height:1.2!important}
+ html body #end .endShrineBox{height:clamp(40px,13dvh,52px)!important}
+ html body #end .endTally{padding:4px 8px!important;gap:3px!important}html body #end .endCell{padding:1px 4px!important}html body #end .endCell span{font-size:10px!important;white-space:nowrap!important}html body #end .endCell b{font-size:13px!important}
+ html body #end .endHintBar{padding:2px 10px!important;font-size:10px!important;line-height:1.2!important}
+ html body #end .endBtns .btn{min-width:104px!important;height:30px!important;font-size:11.5px!important}html body #end .endBtns .btn.gold{min-width:0!important;font-size:12px!important;padding:0 14px!important}
 }
 
 
@@ -8072,7 +8082,15 @@ function htBgBlit(c,im){/* 09/12 MAP-HTND hiệu năng: dựng sẵn MỘT lần
  const T=c.getTransform(),a=T.a,pre=HT.pre,cw=c.canvas.width,ch=c.canvas.height;c.save();c.setTransform(1,0,0,1,0,0);
  if(Math.abs(a-k)<0.005){const dx=Math.round(T.e),dy=Math.round(T.f),sx=Math.max(0,-dx),sy=Math.max(0,-dy),w=Math.min(pre.width-sx,cw-Math.max(0,dx)),h=Math.min(pre.height-sy,ch-Math.max(0,dy));if(w>0&&h>0)c.drawImage(pre,sx,sy,w,h,Math.max(0,dx),Math.max(0,dy),w,h)}
  else{c.imageSmoothingEnabled=true;c.drawImage(pre,T.e,T.f,pre.width*a/k,pre.height*a/k)}c.restore();return true}
-function drawGroundMap(M,cx,cy,hw,hh){const c=X,pat=gPat(M.ground),bgOk=(M.bg&&mok(M.bg))||(M.bgq&&M.bgq.some(q=>mok(q[0])));
+/* 28/12 NỀN HOANG THÔN BỚT LẶP/PHẲNG: ghép 3x3 tile nền gốc (399 px) thành MỘT mẫu 1197 px kèm các mảng tông đất (sẫm, ám rêu, ám gỉ; vẽ cuộn vòng nên liền mạch khi lặp) nướng một lần theo seed map. Mỗi khung vẫn chỉ MỘT lần fillRect bằng pattern như cũ (không thêm lớp phủ toàn màn), chu kỳ lặp dài gấp 3. Không đổi va chạm/gameplay. */
+let HTM_PAT=null;
+function htmPat(M){if(HTM_PAT&&HTM_PAT.k===M.mod)return HTM_PAT.p;const im=MIMG[M.ground];if(!im||!mok(M.ground)||!(im.naturalWidth>0))return null;const T=im.naturalWidth,N=3,Z=T*N,cv=document.createElement('canvas');cv.width=cv.height=Z;const g=cv.getContext('2d');
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++)g.drawImage(im,i*T,j*T);
+ const R=htmRng((M.mod|0)*104729+7),n=Math.round(Z*Z/24500);
+ for(let i=0;i<n;i++){const x=R()*Z,y=R()*Z,r=80+R()*210,k=R(),col=k<.42?'6,4,6':k<.7?'96,104,76':'150,92,66',al=k<.42?.12:k<.7?.17:.16;
+  for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const cx=x+ox*Z,cy=y+oy*Z;if(cx+r<0||cy+r<0||cx-r>Z||cy-r>Z)continue;const gr=g.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,'rgba('+col+','+al+')');gr.addColorStop(1,'rgba('+col+',0)');g.fillStyle=gr;g.fillRect(cx-r,cy-r,r*2,r*2)}}
+ const pt=ctx.createPattern(cv,'repeat');HTM_PAT={k:M.mod,p:pt};return pt}
+function drawGroundMap(M,cx,cy,hw,hh){const c=X,pat=(M.mod&&!window.__mapLite&&htmPat(M))||gPat(M.ground),bgOk=(M.bg&&mok(M.bg))||(M.bgq&&M.bgq.some(q=>mok(q[0])));
  c.fillStyle=(pat||bgOk)?M.edge:'#3a3531';/* 02/12 chưa tải/lỗi ảnh nền thì đổ đá tối thay vì màu rìa (gần đen) */c.fillRect(cx-hw,cy-hh,hw*2,hh*2);
  if(pat){c.fillStyle=pat;c.fillRect(cx-hw,cy-hh,hw*2,hh*2)}
  if(M.htnd&&mok(M.bg)&&htBgBlit(c,MIMG[M.bg])){}else if(M.bg&&mok(M.bg)){/* 26/11 lag: trước vẽ CẢ ảnh 1600x1140 phóng ×2 (3200x2280 đơn vị thế giới, hàng chục Mpx trên màn DPR cao) mỗi khung rồi mới cắt; nay chỉ cắt đúng vùng đang thấy (nguồn nguyên pixel, đích ×2) */const im=MIMG[M.bg],S=AW/im.naturalWidth,sx0=Math.max(0,Math.floor((cx-hw)/S)-1),sy0=Math.max(0,Math.floor((cy-hh)/S)-1),sx1=Math.min(im.naturalWidth,Math.ceil((cx+hw)/S)+1),sy1=Math.min(im.naturalHeight,Math.ceil((cy+hh)/S)+1);if(sx1>sx0&&sy1>sy0){c.save();c.imageSmoothingEnabled=!!(M.bgSmooth||M.bgSm);c.drawImage(im,sx0,sy0,sx1-sx0,sy1-sy0,sx0*S,sy0*S,(sx1-sx0)*S,(sy1-sy0)*S);c.restore()}}
@@ -12626,12 +12644,14 @@ let amOpener=null;
 $('#lbmX').addEventListener('click',()=>{clearInterval(window.__nvT);if(lbmK==='amraid'){openLbm('amgioi',amOpener);return}if(lbmBack==='inv'){$('#lbm').hidden=true;$('#lbm').classList.remove('fr3');invFrom='lobby';$('#inv').hidden=false;renderInv();return}if(lbmBack){openLbm(lbmBack);return}$('#lbm').hidden=true;$('#lbm').classList.remove('fr3');showLobby()});
 /* 04/12 Nhân Vật: cache tâm sprite 1 lần theo giới/vũ khí/màu áo (bỏ getImageData lặp 24 khung tránh giật trên Safari), thêm nút Ngoại Hình cân xứng cạnh Kỹ Năng, khử dòng chỉ số trùng */
 window.__nvOffCache=window.__nvOffCache||{};
-function nvHeroDraw(){const P0=prof(),cn=$('#nvHero');if(!P0||!cn)return;const R_=cn.getBoundingClientRect(),dp_=window.devicePixelRatio||1,nw_=Math.max(80,Math.round(R_.width*dp_)),nh_=Math.max(80,Math.round(R_.height*dp_));if(cn.width!==nw_||cn.height!==nh_){cn.width=nw_;cn.height=nh_}const g=cn.getContext('2d'),W=cn.width,H=cn.height,S=Math.max(1,Math.floor(Math.min(H*.95/106,W*.95/100)));g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);const prev=HERO,wp=profWeapon();window.__lbW=wp;try{if(useHero(P0.gender,wp)){const A=HERO.meta.anims.idle,ck=P0.gender+'_'+wp+'_'+outKey()+'_'+S+'_'+W+'_'+H;
- if(!window.__nvOffCache[ck]&&HERO.ok){const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tg=tmp.getContext('2d'),o0=[W/2-60*S,H/2-52*S];tg.save();tg.translate(o0[0],o0[1]);tg.scale(S,S);tg.imageSmoothingEnabled=false;drawHeroFrame(tg,'idle',0,60,104,1,1.25,false);tg.restore();
+/* 28/12 V3.18 vào sảnh/Nhân Vật/Tạo nhân vật (Mao Sơn = Kiếm): cùng sprite với trong trận, chiều cao khớp dáng cũ (106*sc px). Không có V3.18 hoặc phái khác thì vẽ như cũ. */
+function hmIdle(g,fi,x,y,f,sc,wp){if(wp==='kiem'&&window.HM318&&HM318.on&&HM318.ok&&HM318.drawIdle&&HM318.drawIdle(g,x,y,f,106*sc/195,performance.now()))return;drawHeroFrame(g,'idle',fi,x,y,f,sc,false)}
+function nvHeroDraw(){const P0=prof(),cn=$('#nvHero');if(!P0||!cn)return;const R_=cn.getBoundingClientRect(),dp_=window.devicePixelRatio||1,nw_=Math.max(80,Math.round(R_.width*dp_)),nh_=Math.max(80,Math.round(R_.height*dp_));if(cn.width!==nw_||cn.height!==nh_){cn.width=nw_;cn.height=nh_}const g=cn.getContext('2d'),W=cn.width,H=cn.height,S=Math.max(1,Math.floor(Math.min(H*.95/106,W*.95/100)));g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);const prev=HERO,wp=profWeapon();window.__lbW=wp;try{if(useHero(P0.gender,wp)){const A=HERO.meta.anims.idle,ck=P0.gender+'_'+wp+'_'+outKey()+'_'+S+'_'+W+'_'+H+(window.HM318&&HM318.ok?'h':'');
+ if(!window.__nvOffCache[ck]&&HERO.ok){const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tg=tmp.getContext('2d'),o0=[W/2-60*S,H/2-52*S];tg.save();tg.translate(o0[0],o0[1]);tg.scale(S,S);tg.imageSmoothingEnabled=false;hmIdle(tg,0,60,104,1,1.25,wp);tg.restore();
   try{const d=tg.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
    if(x1>x0)window.__nvOffCache[ck]=[Math.round(o0[0]+(W-(x1-x0+1))/2-x0),Math.round(o0[1]+(H-(y1-y0+1))/2-y0)]}catch(e){window.__nvOffCache[ck]=o0}}
  const fi=Math.floor((window.__nvF=(window.__nvF||0)+0.125)*(A.fps||6))%A.f.length,o=window.__nvOffCache[ck]||[W/2-60*S,H/2-52*S];
- g.save();g.translate(o[0],o[1]);g.scale(S,S);g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(60,104,34,8,0,0,TAU);g.fill();drawHeroFrame(g,'idle',fi,60,104,1,1.25,false);g.restore();HERO=prev}}catch(e){}finally{window.__lbW=null}}
+ g.save();g.translate(o[0],o[1]);g.scale(S,S);g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(60,104,34,8,0,0,TAU);g.fill();hmIdle(g,fi,60,104,1,1.25,wp);g.restore();HERO=prev}}catch(e){}finally{window.__lbW=null}}
 const STAT_MAIN=[['hp','Sinh lực'],['armor','Phòng thủ'],['atk','Cộng Công kích'],['crit','Chí mạng'],['bSpd','Cộng Tốc đánh']];
 const STAT_MORE=['critD','aspd','speed','dodge','regen','mp','mpR','area','cdr','luck','lifeKill','pickup','dashCdr','godDmg','xp'];
 function fStat(k,v){const u=sn(k)[1],a=Math.abs(v);return (v<0?'−':(['atk','bSpd'].includes(k)?'+':''))+(a<100&&a%1?a.toFixed(1).replace('.',','):Math.round(a).toLocaleString('vi-VN'))+u}
@@ -13582,7 +13602,7 @@ function crHero(t){const cn=$('#crPic');if(!cn)return;const g=cn.getContext('2d'
   const scale=(cn.height-18)/M.ay;
   const x=cn.width/2,y=cn.height-9;
   g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(x,y+2,24,6,0,0,TAU);g.fill();
-  drawHeroFrame(g,'idle',fi,x,y,1,scale,false);
+  hmIdle(g,fi,x,y,1,scale,crW);
   HERO=prev;
  }}
 function renderCreate(){const SC=SECTS[cr.sect]||SECTS.maoson,open=sectOpen(cr.sect),W=open?WEAPONS[SECT_WEAPON[cr.sect]]:null,H0=HAIR[cr.gender][cr.hairI];
@@ -13659,7 +13679,7 @@ function lobbyPics(){const P0=prof();if(!$('#create').hidden)renderCreate();if(!
 function lbCovered(){const i=$('#inv'),m=$('#lbm'),c=!!((i&&!i.hidden)||(m&&!m.hidden));const L=$('#lobby');if(L)L.classList.toggle('lbpause',c);return c}
 let lbHeroT=0;function lobbyHero(){if(lbCovered())return;const P0=prof(),cn=$('#lbHero');if(!P0||!cn||$('#lobby').hidden)return;const g=cn.getContext('2d');g.clearRect(0,0,cn.width,cn.height);
  /* 26/11 sảnh mới: nhân vật theo hồ sơ (lớp vũ khí của phái, vũ khí + trang phục đang mặc), canvas 480x400, chân tại (240,372) */
- const prev=HERO;window.__lbW=profWeapon();try{if(useHero(P0.gender,profWeapon())){const A=HERO.meta.anims.idle,fi=Math.floor(lbHeroT*(A.fps||6))%A.f.length;g.save();g.scale(2,2);g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(120,186,46,10,0,0,TAU);g.fill();if(!LOWFX){g.save();g.globalAlpha=.15;g.translate(0,372);g.scale(1,-1);drawHeroFrame(g,'idle',fi,120,186,1,1.55,false);g.restore()}/* 29/11 phản chiếu chân trên sân mưa */drawHeroFrame(g,'idle',fi,120,186,1,1.55,false);g.restore();HERO=prev}}finally{window.__lbW=null}lbHeroT+=0.125}
+ const prev=HERO;window.__lbW=profWeapon();try{if(useHero(P0.gender,profWeapon())){const A=HERO.meta.anims.idle,fi=Math.floor(lbHeroT*(A.fps||6))%A.f.length;g.save();g.scale(2,2);g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(120,186,46,10,0,0,TAU);g.fill();if(!LOWFX){g.save();g.globalAlpha=.15;g.translate(0,372);g.scale(1,-1);hmIdle(g,fi,120,186,1,1.55,profWeapon());g.restore()}/* 29/11 phản chiếu chân trên sân mưa */hmIdle(g,fi,120,186,1,1.55,profWeapon());g.restore();HERO=prev}}finally{window.__lbW=null}lbHeroT+=0.125}
 function lobbyTick(){const P0=prof();if(!P0)return;if(!$('#lbm').hidden&&lbmK==='diemtam')renderDT(true);{const t=document.querySelector('[data-lb="sukien"] small');if(t)t.textContent=dtShort();const b=document.querySelector('[data-lb="sukien"]');if(b){const i=dtInfo();b.classList.toggle('dtok',!!(i.open&&i.rem>0))}const bnv=document.querySelector('[data-lb="nhanvat"]');if(bnv)bnv.classList.toggle('lbdot',!!((typeof canCraftAnyDan==='function'&&canCraftAnyDan())||(typeof canForgeSafe==='function'&&canForgeSafe())||(typeof canUpgradeAnyTome==='function'&&canUpgradeAnyTome())));const binv=document.querySelector('[data-lb="inv"]');if(binv)binv.classList.toggle('lbdot',!!((save.pend||[]).length>0))}if(!$('#lbm').hidden&&lbmK==='sukien'){const e=$('#skDT');if(e)e.textContent=dtStatus()}const need=profNeed(P0.lv),s0=staTick(),nx=staNextMs();
  $('#lbLv').textContent=P0.lv;{const c=$('#lbCp');if(c)c.textContent=lobbyPower().toLocaleString('vi-VN')}$('#lbXp').style.width=Math.min(100,P0.exp/need*100)+'%';$('#lbXpT').textContent=P0.exp+'/'+need;
  $('#lbSta').style.width=Math.min(100,s0.v/STA.max*100)+'%';$('#lbStaT').textContent=s0.v+'/'+STA.max;
@@ -18862,7 +18882,7 @@ window.TDST={diDesig,diList,diSpawnTry,diLibView,diDeck,diElig,diDeckClear,diLog
 </script>
 <script>(function(){var e=document.getElementById("buildv");if(e)e.textContent="Phiên bản: "+(window.__BUILD.indexOf("__")===0?"bản thử cục bộ":window.__BUILD);})();</script>
 <script>/* Q Ngự Kiếm Quyết V1.3: bản chính thức */(function(){try{var q=location.search;var s=document.createElement('script');s.src='dev/q_nkq.js?v=1512a';document.head.appendChild(s)}catch(e){}})();</script>
-<script>/* Huyền Mặc V3.18 + Đào Mộc Kiếm: bản chính thức */(function(){try{var q=location.search;var s=document.createElement('script');s.src='dev/hm318.js?v=1512a';document.head.appendChild(s)}catch(e){}})();</script>
+<script>/* Huyền Mặc V3.18 + Đào Mộc Kiếm: bản chính thức */(function(){try{var q=location.search;var s=document.createElement('script');s.src='dev/hm318.js?v=2812a';document.head.appendChild(s)}catch(e){}})();</script>
 <script>/* 16/12 Mao Sơn Skill F East R50 (Tam Thanh Linh Phù): ?feast=0 tắt */(function(){try{var s=document.createElement('script');s.src='dev/f_east.js?v=1612a';document.head.appendChild(s)}catch(e){}})();</script>
 <script>/* Mao Sơn VFX V7: bản chính thức */(function(){try{var s=document.createElement('script');s.src='dev/ms_v7.js?v=0512v7';document.head.appendChild(s)}catch(e){}})();</script>
 <script>/* 05/12 VFX Studio Dev Mode: ?dev=1 bật, ?dev=0 tắt; người chơi thường không tải gì thêm */(function(){var on=false;try{var q=new URLSearchParams(location.search);if(q.get('dev')==='1')localStorage.setItem('tdst_dev','1');if(q.get('dev')==='0')localStorage.removeItem('tdst_dev');on=localStorage.getItem('tdst_dev')==='1'}catch(e){}if(!on)return;var b=document.createElement('button');b.id='vrcBtn';b.textContent='VFX Studio';b.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:10000;font:600 11px/1 sans-serif;padding:5px 9px;border-radius:6px;border:1px solid #b8955a;background:#140f0c;color:#f2d79a;opacity:.85;pointer-events:auto';var ld=false;b.onclick=function(){if(window.VRCStudio){window.VRCStudio.toggle();return}if(ld)return;ld=true;var s1=document.createElement('script');s1.src='dev/vfx_render_controller.js?v=0512vrc';s1.onload=function(){var s2=document.createElement('script');s2.src='dev/vfx_studio.js?v=0512vrc';document.body.appendChild(s2)};document.body.appendChild(s1)};document.body.appendChild(b)})();</script>

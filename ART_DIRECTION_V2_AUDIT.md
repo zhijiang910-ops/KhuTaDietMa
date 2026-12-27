@@ -93,3 +93,23 @@ Không file nào bị đổi/xóa trong đợt này. Chỉ thêm: `art_audit.js`
 > (12/12) Mục 9 (Mao Sơn VFX V7) thuộc pipeline mới đã **CANCELLED**; mã đã gỡ khỏi game, tài nguyên lưu ở `nguon/pipeline_huy_tham_khao/` chỉ để tham khảo.
 
 > (12/12) Art V2 đã là bản chính thức duy nhất trên `main` (không còn tham số kích hoạt); xem `AI_RULES.md` mục 9.
+
+## 10. Đồng bộ mỹ thuật 28/12 (TECH REVIEW) và danh sách CẦN VẼ LẠI
+
+Đã làm bằng tài nguyên có sẵn + mã (xem dòng `ART-POLISH` trong `TASK_QUEUE.md`): màn thua/thắng đồng bộ với Lịch Luyện, V3.18 vào sảnh/Nhân Vật/Tạo nhân vật (Mao Sơn), nền Hoang Thôn bớt lặp bằng mẫu nền 3×3 tile + mảng tông đất nướng một lần, nhãn phím kỹ năng to hơn.
+
+**Chưa giải quyết được bằng mã, cần tài nguyên mới (phía Gemini/ChatGPT; PixelLab bị cấm):**
+1. **Nền đất Hoang Thôn không lặp:** 3–4 biến thể tile liền mạch (đất khô, đất ẩm, rêu, nền gạch vỡ) + tile chuyển tiếp. Mã hiện chỉ trộn tông, không tạo chi tiết mới.
+2. **Biến thể decal xương/sọ/đèn cột:** hiện 1 sọ + 1 cột đèn lặp nhiều lần trong cùng khung hình. Cần 4–6 biến thể mỗi loại (cùng cỡ, hướng khác nhau).
+3. **Sprite V3.18 cho 5 phái còn lại** (sảnh/Nhân Vật vẫn dùng sprite cũ cho phái không phải Mao Sơn).
+4. **Tiêu đề màn thua/thắng dạng ảnh chữ bút lông (tuỳ chọn):** hiện dùng chữ serif để khớp các tiêu đề menu; nếu muốn giống logo/Trấn Tà Lệnh thì cần 2 ảnh (HỒN PHI PHÁCH TÁN, TRẢM TÀ ĐẠI THẮNG).
+5. **Avatar góc trái sảnh:** vẫn là chân dung pixel, trong khi trong trận dùng Avatar V4 (tranh vẽ). Cần quyết định dùng Avatar V4 cho sảnh (mã làm được, chưa làm vì ngoài phạm vi đã duyệt).
+
+**Kiểm thử 28/12 (headless phần mềm, chưa GPU/iPhone thật):** `map_bench.js` Hoang Thôn Lịch Luyện, ~45–50 quái, 3 vòng xen kẽ bản trước (`61cf1b0`) và sau:
+| Viewport | FPS trước (3 vòng) | FPS sau (3 vòng) |
+|---|---|---|
+| 956×440 | 59,6 / 59,7 / 58,5 | 57,6 / 60,0 / 59,2 |
+| 852×393 | 59,3 / 60,0 / 60,0 | 59,9 / 59,8 / 60,0 |
+| 550×278 | 60 / 60 / 60 | 60 / 60 / 60 |
+Không thấy suy giảm vượt nhiễu. Lưu ý: bản đầu của nền (một lớp phủ tông toàn màn vẽ mỗi khung) làm 956×440 tụt 5–8 FPS ở cả 2 vòng đo, nên đã thay bằng mẫu pattern nướng sẵn (không thêm lớp phủ). `sect_smoke` 7 phái: 0 lỗi, 0 ảnh tải muộn; `audit_404`: 395 request, 0 lỗi 404, 0 lỗi JS. Số liệu thô: `nguon/tham_chieu/art_polish_28_12/bench_fps.json`.
+
