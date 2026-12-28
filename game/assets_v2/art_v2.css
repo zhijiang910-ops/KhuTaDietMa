@@ -25,13 +25,16 @@ html[data-art="v2"] #hb5{visibility:hidden!important;height:var(--h2,64px)!impor
 #hb2 .p.mk.off{opacity:.55}
 #hb2 .p.ru{width:89px;height:139px;background-image:url(hud/progress_rune.webp);z-index:5;margin-left:-44px;top:58px;opacity:0;transition:opacity .35s}
 #hb2 .p.ru.on{opacity:1}
-#hb2 .p.sl{left:1070px;top:79px;width:112px;height:112px;background-image:url(hud/progress_seal.webp);z-index:5}
+/* 28/12 bát quái phủ kín đầu thanh: 140px như seal thanh Boss (trước 112px để lòi thanh kim loại ở góc trên-phải và mũi nhọn bên phải) */
+#hb2 .p.sl{left:1057px;top:62px;width:140px;height:140px;background-image:url(hud/progress_seal.webp);z-index:5}
 #hb2[data-m="p"] .p.ct{left:51px;top:96px;width:1096px;height:56px;display:flex!important;align-items:center;justify-content:center;z-index:4;font-size:var(--fs,34px)}
-/* 28/12 linh hỏa nhỏ hơn ~20% (giữ tâm) và SỐNG ĐỘNG: trước chỉ nháy 2 nấc (steps(2)) nên như ảnh tĩnh. Nay đung đưa từ chân lửa (scale+rotate riêng, không đụng transform inline định vị) + một lớp bóng lửa lệch pha mờ hơn. Chỉ opacity/transform nên không tốn render. */
-#hb2 .p.fm{left:0;top:0;width:96px;height:129px;background-image:url(hud/progress_flame.webp);z-index:6;margin:-84px 0 0 -48px;transform-origin:50% 86%;animation:hb2f .85s ease-in-out infinite}
-#hb2 .p.fm::after{content:"";position:absolute;inset:0;background:inherit;background-size:100% 100%;opacity:.5;transform-origin:50% 90%;animation:hb2g 1.15s ease-in-out infinite}
-@keyframes hb2f{0%{scale:1 1;rotate:-2deg;opacity:.92}22%{scale:1.05 1.09;rotate:1.5deg;opacity:1}48%{scale:.96 .95;rotate:-1deg;opacity:.9}74%{scale:1.04 1.06;rotate:2.2deg;opacity:1}100%{scale:1 1;rotate:-2deg;opacity:.92}}
-@keyframes hb2g{0%{scale:1.1 1.04;rotate:2.5deg;translate:0 -2px;opacity:.3}35%{scale:.96 1.12;rotate:-2.5deg;translate:1px -4px;opacity:.55}70%{scale:1.06 .98;rotate:1.5deg;translate:-1px -1px;opacity:.4}100%{scale:1.1 1.04;rotate:2.5deg;translate:0 -2px;opacity:.3}}
+/* 28/12 linh hỏa nhỏ hơn ~17% (giữ tâm) và động như lửa thật: ảnh đứng yên ở chân, NGỌN lệch qua lại (skewX neo ở đáy), phình xẹp rất nhẹ; KHÔNG kéo cao/dài (bản trước kéo dọc nên nhìn dài ngoằng). 2 lớp cùng hình lệch pha cho bóng lửa chập chờn. Chỉ transform/opacity. */
+#hb2 .p.fm{left:0;top:0;width:100px;height:134px;background:none;z-index:6;margin:-88px 0 0 -50px}
+#hb2 .p.fm::before,#hb2 .p.fm::after,#hb2 .b.fm::before,#hb2 .b.fm::after{content:"";position:absolute;inset:0;background:url(hud/progress_flame.webp) 0 0/100% 100% no-repeat;transform-origin:50% 93%}
+#hb2 .p.fm::before,#hb2 .b.fm::before{animation:hb2s .95s ease-in-out infinite}
+#hb2 .p.fm::after,#hb2 .b.fm::after{opacity:.5;animation:hb2t 1.4s ease-in-out infinite}
+@keyframes hb2s{0%{transform:skewX(-4deg) scale(1,1);opacity:.94}28%{transform:skewX(3.5deg) scale(1.02,1.02);opacity:1}58%{transform:skewX(-2deg) scale(.985,.985);opacity:.9}100%{transform:skewX(-4deg) scale(1,1);opacity:.94}}
+@keyframes hb2t{0%{transform:skewX(4.5deg) scale(1.03,1)}38%{transform:skewX(-3.5deg) scale(1,1.02)}72%{transform:skewX(2.5deg) scale(1.02,.99)}100%{transform:skewX(4.5deg) scale(1.03,1)}}
 /* --- chế độ Boss (b) --- */
 #hb2 .b.if{left:49px;top:2px;width:1098px;height:81px;background-image:url(hud/boss_info_frame.webp)}
 #hb2 .b.fr{left:0;top:66px;width:1196px;height:144px;background-image:url(hud/boss_frame.webp);z-index:3}
@@ -43,13 +46,16 @@ html[data-art="v2"] #hb5{visibility:hidden!important;height:var(--h2,64px)!impor
 #hb2 .b.sR{left:1056px;top:68px;width:140px;height:140px;background-image:url(hud/boss_seal.webp);z-index:5}
 #hb2 .b.em{left:100px;top:-14px;width:138px;height:152px;background-image:url(hud/boss_emblem.webp);z-index:6;display:none}
 #hb2[data-m="b"] .b.em{display:block}
-#hb2 .b.fm{left:215px;top:150px;width:96px;height:136px;background-image:url(hud/boss_flame.webp);z-index:6;margin:-92px 0 0 -24px;transform-origin:50% 86%;animation:hb2f .85s ease-in-out infinite}
-#hb2 .b.fm::after{content:"";position:absolute;inset:0;background:inherit;background-size:100% 100%;opacity:.5;transform-origin:50% 90%;animation:hb2g 1.15s ease-in-out infinite}
+#hb2 .b.fm{left:215px;top:150px;width:98px;height:138px;background:none;z-index:6;margin:-94px 0 0 -26px}
+#hb2 .b.fm::before,#hb2 .b.fm::after{background-image:url(hud/boss_flame.webp)}
 #hb2[data-m="b"] .b.nm{left:290px;top:2px;width:620px;height:81px;display:flex!important;align-items:center;justify-content:center;font-size:var(--fs2,30px);color:#F2D79A;overflow:hidden}
 #hb2[data-m="b"] .b.pc{left:930px;top:2px;width:190px;height:81px;display:flex!important;align-items:center;justify-content:center;font-size:var(--fs2,30px);color:#E7C98A}
 #hb2 .b.rc{left:250px;top:18px;width:46px;height:46px;display:none;z-index:6}
 #hb2[data-m="b"] .b.rc[src]{display:block}
 #hb2[data-m="b"] .b.ct{left:51px;top:99px;width:1097px;height:58px;display:flex!important;align-items:center;justify-content:center;z-index:4;font-size:var(--fs,34px)}
 /* tạm dừng/ngoài màn: dừng animation */
-#hud.pz5 #hb2 .fm,#hud.pz5 #hb2 .b.fm,#hud.pz5 #hb2 .fm::after{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){#hb2 .fm,#hb2 .fm::after{animation:none!important}}
+#hud.pz5 #hb2 .fm::before,#hud.pz5 #hb2 .fm::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#hb2 .fm::before,#hb2 .fm::after{animation:none!important}}
+
+/* 28/12 icon đồng xu / Linh Hồn không được to hơn bát quái thanh tiến độ: tối đa 78% cỡ bát quái (--seal = 140px × --k do art_v2.js đặt). Chỉ có tác dụng ở màn hẹp (≤811 px) nơi thanh tiến độ bị nén; màn lớn giữ cỡ cũ. */
+html body #hud #topRow #curRow #coins#coins::before,html body #hud #topRow #curRow #souls#souls::before{width:min(calc(var(--ch)*1.29),calc(var(--seal,999px)*.78))!important;height:min(calc(var(--ch)*1.29),calc(var(--seal,999px)*.78))!important}

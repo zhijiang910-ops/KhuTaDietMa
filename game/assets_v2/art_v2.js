@@ -16,7 +16,7 @@
  function layout(){var h5=document.getElementById('hb5');if(!h5)return;var W=h5.parentNode.clientWidth||h5.offsetWidth||400;
   var Hmax=Math.max(50,Math.min(96,innerHeight*.17)),k=Math.min(W/1197,Hmax/208);k=Math.max(.12,k);
   var key=W+'|'+Hmax;if(C.lay===key)return;C.lay=key;
-  T.r.style.setProperty('--k',k.toFixed(4));var hh=Math.round(208*k);T.r.style.setProperty('--h2',hh+'px');h5.style.setProperty('--h2',hh+'px');
+  T.r.style.setProperty('--k',k.toFixed(4));document.documentElement.style.setProperty('--seal',(140*k).toFixed(1)+'px');var hh=Math.round(208*k);T.r.style.setProperty('--h2',hh+'px');h5.style.setProperty('--h2',hh+'px');
   T.r.style.width=Math.round(1197*k)+'px';T.r.style.left=Math.round((W-1197*k)/2)+'px';
   /* chữ: cỡ hiệu dụng ≥10px ở mọi màn */
   var fs=Math.max(34,Math.round(MIN_FS*1.3/k)),fs2=Math.max(30,Math.round(MIN_FS*1.15/k));T.r.style.setProperty('--fs',fs+'px');T.r.style.setProperty('--fs2',fs2+'px')}
