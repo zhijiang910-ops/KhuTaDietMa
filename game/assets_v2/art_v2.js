@@ -13,8 +13,11 @@
   return {r:r,st:st,q:q,mk:[],ru:[]}}
  function sk(cls){return T.q[cls]}
  function setTxt(k,el,v){if(C[k]!==v){C[k]=v;el.textContent=v}}
+/* 28/12 RESPONSIVE: máy tính (chuột, ≥1000×640) co giãn CẢ HUD theo chiều cao màn: --hz = clamp(1, cao/720, 1.75). Màn 1280×720 giữ nguyên (hz=1); 1920×1080 → 1,5. Điện thoại không đổi hệ số (giữ cỡ nút chạm), chỉ thu thanh tiến độ còn ~13,5% chiều cao. */
+ function hzUpd(){var d=innerWidth>=1000&&innerHeight>=640&&window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches,z=d?Math.min(1.75,Math.max(1,innerHeight/720)):1;z=Math.round(z*100)/100;var r=document.documentElement.style;if(r.getPropertyValue('--hz')!==String(z)){r.setProperty('--hz',String(z));C.lay=null}}
+ hzUpd();addEventListener('resize',function(){hzUpd()});
  function layout(){var h5=document.getElementById('hb5');if(!h5)return;var W=h5.parentNode.clientWidth||h5.offsetWidth||400;
-  var Hmax=Math.max(50,Math.min(96,innerHeight*.17)),k=Math.min(W/1197,Hmax/208);k=Math.max(.12,k);
+  var hz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz'))||1,vh=innerHeight/hz,Hmax=Math.max(46,Math.min(96,vh*(vh<=520?.135:.17))),k=Math.min(W/1197,Hmax/208);k=Math.max(.12,k);
   var key=W+'|'+Hmax;if(C.lay===key)return;C.lay=key;
   T.r.style.setProperty('--k',k.toFixed(4));document.documentElement.style.setProperty('--seal',(140*k).toFixed(1)+'px');var hh=Math.round(208*k);T.r.style.setProperty('--h2',hh+'px');h5.style.setProperty('--h2',hh+'px');
   T.r.style.width=Math.round(1197*k)+'px';T.r.style.left=Math.round((W-1197*k)/2)+'px';
