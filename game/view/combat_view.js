@@ -1,0 +1,93 @@
+/* KTDM 2.0 · view/combat_view.js — nghe sự kiện của Combat Core rồi vẽ số, hiệu ứng, âm thanh, rung màn hình.
+ * Bỏ cả file này thì trận vẫn mô phỏng đúng (test: parity.js với __noView). Hình ở đây còn là hình legacy; Mốc 2 thay từng khối. */
+(function (root) {
+'use strict';
+const KT = root.KT || (root.KT = {});
+KT.createCombatView = function (V, bus) {
+  if (root.__noView) return;
+  const on = bus.on, shake = v => { V.G.shake = Math.max(V.G.shake || 0, v); }, top = (e, k) => e.y - e.r * 1.6 - k, room = n => V.G.fx.length < n;
+  const cap = () => V.MOBILE ? 60 : 150, capS = () => V.MOBILE ? 50 : 140, rnd = (a, b) => V.rnd(a, b);
+
+  on('dodge', p => p.who === 'enemy' ? V.num(p.e.x, top(p.e, 14), 'NÉ!', 'ne') : V.num(V.P.x, V.P.y - 60, 'NÉ!', 'ne'));
+  on('block', () => V.num(V.P.x, V.P.y - 60, 'Chặn', 'd'));
+  on('guard.save', () => V.num(V.P.x, V.P.y - 80, 'Hộ Thể!', 'ne'));
+  on('heal', p => { if (!p.quiet && p.amount >= 1) V.num(V.P.x, V.P.y - 60, '+' + Math.round(p.amount), 'h'); });
+  on('dot', p => V.num(p.e.x, top(p.e, 10), Math.round(p.amount), 'b'));
+  on('player.hurt', p => { shake(5); V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'); });
+  on('player.dot', p => V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'));
+  on('shield.hit', p => V.num(p.e.x, top(p.e, 14), Math.round(p.amount), 'b'));
+  on('shield.break', ({ e }) => { shake(6); V.burst(e.x, e.y - e.r, '#9fe8ff', 18); V.notice('Phá Cương Khí', 'Tinh anh choáng 1,6 giây'); });
+  on('mark.pop', ({ e }) => {
+    if (!room(capS())) return;
+    V.fx({ k: 'ring', x: e.x, y: e.y - e.r * 0.4, r0: 6, r1: 34, c: '#ffe08a', T: 0.25 });
+    if (V.vok('bagua_vang')) V.fx({ k: 'img', n: 'bagua_vang', x: e.x, y: e.y + 2, s0: 0.2, s1: 0.4, sy: 0.55, spin: 4, T: 0.3, add: 1, al: 0.9, gr: 1 });
+  });
+
+  on('hit.impact', ({ e, o, sx, sy }) => {
+    const P = V.P, G = V.G;
+    if (o.src === 'g' && P.form === 'god' && P.god.def.look === 'wukong' && !V.LOWFX && G.t - (e._wkh || 0) > 0.18 && room(capS()) && V.vok('wk_hit')) { e._wkh = G.t; V.fx({ k: 'sp', s: 'wk_hit', x: e.x + rnd(-5, 5), y: e.y - e.r * 1.3, sc: e.boss ? 1 : 0.6, T: 0.45 }); }
+    if (o.src !== 'h') return;
+    V.sfx('sword_hit', 0.2, 0.07);
+    /* chớp trăng vàng chung: không dùng cho Trảm Yêu, Quyền, Mao Sơn */
+    if (!V.LOWFX && !o.swordBasic && P.form !== 'god' && !V.dhOn() && !(P.kit && (P.kit.w === 'quyen' || P.kit.w === 'kiem')) && room(capS()) && Math.random() < (V.MOBILE ? 0.25 : 0.55)) V.hitFx(e.x, e.y - e.r * 1.3, Math.atan2(e.y - sy, e.x - sx), 0.7);
+  });
+  on('hit.resolved', ({ e, o, amount: d, crit }) => {
+    V.num(e.x, top(e, 14), Math.round(d), crit || o.detn ? 'c' : o.t === 'm' ? 'm' : 'w', o.swordBasic ? 1 + Math.min(0.45, (V.P.combo || 0) / 120) + (o.numUp || 0) : 1, !!o.big || d >= V.qcP(240) * V.pw());
+    if (!o.swordBasic || V.LOWFX || !o.cutFx) return;
+    if (o.cutFx.n < 1 && V.vok('wx_slash')) o.cutFx.n++;
+    else if (o.cutFx.n++ < 3) {
+      V.fx({ k: 'ccut', x: e.x, y: e.y - e.r * 1.5, ang: o.cutFx.ang + rnd(-0.35, 0.35), T: 0.13, wh: 1 });
+      for (let i = 0; i < 4; i++) { const a = o.cutFx.ang + rnd(-0.9, 0.9), v = rnd(90, 200); V.part(e.x, e.y - e.r * 1.5, Math.cos(a) * v, Math.sin(a) * v - 40, rnd(0.15, 0.3), rnd(2, 4), i % 2 ? '#fff6d8' : '#ffd27a', 1); }
+    }
+  });
+
+  on('kill', ({ e }) => { if (e.elite) { V.sfx('moying_impact', 0.5, 0.1); V.fx({ k: 'ink', x: e.x, y: e.y - 30, T: 0.45 }); } if (e.boss) V.sfx('rulai_fall', 0.7, 0); });
+  on('kill.end', ({ e }) => V.burst(e.x, e.y - 10, e.type === 'hoa' ? '#ff8a2a' : '#8a2a1a', e.elite ? 24 : 6));
+  on('boss.down', ({ e }) => { V.notice('Ngưu Ma Vương bại trận!'); V.burst(e.x, e.y - 40, '#ffcf4a', 60); V.G.shake = 20; });
+  on('dismiss', ({ e }) => V.burst(e.x, e.y - 10, '#553322', 4));
+  on('blast', p => V.fireBurst(p.x, p.y, p.r));
+  on('wager.done', p => V.notice(p.ok ? 'Kèo săn trùm thành công' : 'Kèo săn trùm thất bại', p.ok ? 'Rương trùm thêm 1 lượt roll dược liệu' : 'Chưa phá đủ cột băng trước khi trùm ngã'));
+
+  on('area.arc', ({ x, y, ang, r, sp, o, c, dir }) => {
+    if (o && o.nofx) return;
+    if (o && o.sarc && V.P.form !== 'god') V.fx({ k: 'sarc', x, y, ang, r, sp, dir: dir || 1, lv: o.sarc, T: 0.22 });
+    else V.fx({ k: 'arc', x, y, ang, r, sp, c, T: 0.26, dir: dir || 1, spr: V.P.kit && V.P.kit.w === 'kiem' && V.P.form !== 'god' });
+  });
+  on('area.circ', ({ x, y, r, c }) => V.fx({ k: 'ring', x, y, r0: r * 0.3, r1: r, c, T: 0.35 }));
+  on('area.line', ({ x, y, ang, len, w, c }) => V.fx({ k: 'line', x, y, ang, len, w, c, T: 0.18 }));
+
+  on('haz.land', ({ h }) => {
+    if (h.slam) {
+      V.sfx('rulai_impact', 0.45, 0.15); if (V.G.decals.length < 40) V.G.decals.push({ img: 'rulai_crater', x: h.x, y: h.y, w: h.r * 2.1, h: h.r * 1.7, t: 0, T: 2.2 });
+      V.fx({ k: 'ring', x: h.x, y: h.y, r0: h.ring || 10, r1: h.r, c: '#ff8a3a', T: 0.35 }); V.cracks(h.x, h.y, h.r); shake(6);
+    } else if (h.fire) V.fireBurst(h.x, h.y, h.r);
+    else if (h.kind === 'cone') V.fx({ k: 'arc', x: h.x, y: h.y, ang: h.ang, r: h.r, sp: h.sp, c: '#ff6a3a', T: 0.25, dir: 1 });
+    else if (h.kind === 'line' && !(h.src && V.mobArt(h.src))) V.fx({ k: 'line', x: h.x, y: h.y, ang: h.ang, len: h.len, w: h.w, c: '#ff6a3a', T: 0.18 });
+  });
+  on('eshot.hit', ({ p }) => V.burst(p.x, p.y, '#ff8a2a', 5));
+  on('eshot.fly', ({ p }) => { if (!V.LOWFX && Math.random() < .4) V.part(p.x, p.y, 0, 0, 0.3, 4, '#ff6a1a', 1); });
+
+  on('shot', p => { if (p.kind === 'crescent') V.sfx('sword_wave', 0.35, 0.12); });
+  on('shot.fly', ({ p }) => { if (!V.LOWFX && Math.random() < .5) V.part(p.x, p.y, 0, 0, 0.25, p.kind === 'fire' ? 6 : 3, p.c, 1); });
+  on('shot.touch', ({ p, e }) => {
+    if (p.kind !== 'qcfist') return;
+    if (p._lh && !p._lh.dead) V.fx({ k: 'htlink', a: p._lh, b: e, T: 0.25 }); p._lh = e;
+    if (V.vok('tc_q_burst') && room(cap())) V.fx({ k: 'qimg', n: 'tc_q_burst', x: p.x, y: p.y - 52, h: 110, s0: 0.5, s1: 1.2, T: 0.22, fo: 0.14, al: 1 });
+    if (V.vok('qc_mark')) V.fx({ k: 'qimg', n: 'qc_mark', x: e.x, y: e.y, h: 44, s0: 0.7, s1: 1, T: 0.5, fo: 0.25, al: 0.9, sy: 0.64, gr: 1 });
+    if (V.vok('tc_hit_burst') && room(cap())) V.fx({ k: 'qimg', n: 'tc_hit_burst', x: e.x, y: e.y - (e.r || 16) * 0.7, h: 84, s0: 0.5, s1: 1, T: 0.24, fo: 0.14, al: 0.9, px: 1 });
+  });
+  on('shot.hit', ({ p, e }) => {
+    const V7 = root.MSV7 && root.MSV7.on;
+    if (V7 && p.msb) root.MSV7.hit(p, e);
+    if (p.msb === 2 && !V7 && V.vok('ms_burst') && room(cap())) V.fx({ k: 'qimg', n: 'ms_burst', x: e.x, y: e.y - 36, h: 115, s0: 1, s1: 1, T: 0.22, fo: 0.077, al: 1, px: 1 });
+    if (p.kind === 'mstal') { V.burst(e.x, e.y - 36, '#ff7040', 4); if (V.vok('ms_burst') && room(cap())) V.fx({ k: 'qimg', n: 'ms_burst', x: e.x, y: e.y - 40, h: 44, s0: 0.5, s1: 1, T: 0.25, fo: 0.15, al: 0.9 }); }
+  });
+  on('shot.stick', ({ p, e }) => {
+    if ((root.MSV7 && root.MSV7.on) || !V.vok('ms_sword')) return;
+    const a = Math.atan2(p.vy, p.vx); V.fx({ k: 'msfly', n: 'ms_sword', x0: p.x, y0: p.y - 36, x1: e.x - Math.cos(a) * 6, y1: e.y - 36 - Math.sin(a) * 6, rot: a, w: p.w || 95, T: 0.32, tf: 0.04, fo: 0.2, ax: 0.75 });
+  });
+
+  on('save.error', p => { console.error('[SAVE]', p.why); try { if (V.G) V.notice('Lưu game gặp lỗi', p.why); } catch (e) {} });
+  on('error.nan', p => console.error('[NaN bị chặn]', p.at, p.value, p.skill || p.origin || ''));
+};
+})(window);

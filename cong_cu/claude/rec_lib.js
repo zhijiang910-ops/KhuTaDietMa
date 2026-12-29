@@ -1,6 +1,6 @@
 // Thư viện dựng trang game với đồng hồ ảo để chụp từng khung
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
-exports.open=async(ROOT,{gender='nam',forge=6,w=1280,h=720,mobile=false,seed=true,dsf=1,real=false,video=null}={})=>{
+exports.open=async(ROOT,{gender='nam',forge=6,w=1280,h=720,mobile=false,seed=true,dsf=1,real=false,video=null,saveKey='tdst'}={})=>{
  const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:dsf,...(video?{recordVideo:{dir:video,size:{width:w,height:h}}}:{})});const pg=await ctx.newPage();
  const errs=[];pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>{if(m.type()==='error')errs.push('console:'+m.text())});
  await pg.route('http://game.test/**',r=>{const u=new URL(r.request().url());let f=path.join(ROOT,decodeURIComponent(u.pathname));if(u.pathname==='/')f=path.join(ROOT,'index.html');
@@ -8,6 +8,7 @@ exports.open=async(ROOT,{gender='nam',forge=6,w=1280,h=720,mobile=false,seed=tru
   r.fulfill({body,contentType:{'.html':'text/html','.png':'image/png','.jpg':'image/jpeg','.mp3':'audio/mpeg','.ogg':'audio/ogg','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.json':'application/json'}[ext]||'application/octet-stream'})});
  if(!real)await pg.addInitScript(()=>{let vt=0;const q=[];performance.now=()=>vt;window.requestAnimationFrame=cb=>{q.push(cb);return q.length};window.cancelAnimationFrame=()=>{};
   window.__step=ms=>{vt+=ms;const cbs=q.splice(0);for(const cb of cbs)cb(vt)};window.__auto=setInterval(()=>__step(1000/60),16)});
+ /* 2.0: test cũ gieo save vào `tdst` rồi đọc lại; saveKey=null để chạy đúng khóa thật `ktdm2` */if(saveKey)await pg.addInitScript(k=>{window.__KT_SAVE_KEY=k},saveKey);
  if(seed)await pg.addInitScript(([g,f])=>{localStorage.setItem('tdst',JSON.stringify({prof:{name:'Thu',gender:g,weapon:'kiem',hair:0,hairC:0,lv:5,exp:0,created:1},inv:[{id:'sw6',slot:'vk',tier:1,st:1,name:'Kiếm',base:{dmgW:5},aff:[],forge:f}],eq:{vk:'sw6'},forgeSeen:{6:1,9:1},tut:1}))},[gender,forge]);
  await pg.goto('http://game.test/');await pg.waitForTimeout(2500);
  return {b,pg,errs};
