@@ -13,14 +13,14 @@ env:
   LEGACY: 6418e6fd01ed0669e769ba88cc722e389277e823
 jobs:
   unit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "game/core\ngame/view\ngame/index.html\ncong_cu/claude/remake", sparse-checkout-cone-mode: false, persist-credentials: false }
       - run: node cong_cu/claude/remake/unit.js
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
