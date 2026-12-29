@@ -1,0 +1,33 @@
+# Remake 2.0 · CHANGELOG
+Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
+
+## Mốc 0 + Mốc 1 (12/2026)
+**Kiến trúc**
+- `game/core/base.js`: RNG 4 luồng (combat, ai, loot, event), bus sự kiện (id, tick, giờ, payload), đồng hồ bước cố định 1/60 giây, sổ thưởng.
+- `game/core/combat.js`: hit, rawDmg, kill, hurtPlayer, heal, addStatus, later, đạn, vùng đòn, dò mục tiêu. `game/core/ai.js`: AI quái, sinh quái, trùm.
+- `game/view/combat_view.js`: nghe sự kiện rồi mới vẽ số, hiệu ứng, âm thanh, rung. Gỡ cả file thì trận vẫn ra y hệt.
+- `game/core/registry.js`: ID phái ổn định + bảng chuyển tường minh. `game/core/telemetry.js`: FPS, P95/P99, trễ nhập, số quái, bộ nhớ (`KT.telemetry.report()`, bảng "Đo hiệu năng").
+
+**Lưu game** (`game/core/save_store.js`)
+- Hồ sơ mới ở khóa `ktdm2`; không bao giờ ghi vào `tdst`. Lần đầu chép nguyên văn sang `ktdm2_legacy_backup`.
+- Chuyển phiên bản chạy 2 lần cho kết quả giống hệt. Hồ sơ hỏng phục hồi từ `ktdm2_prev`. Số NaN lấy lại giá trị tốt gần nhất.
+- Cài đặt máy (âm lượng, độ nét: `tdst_set`, `tdst_mute`...) vẫn dùng chung với bản cũ nếu chạy cùng địa chỉ.
+
+**Lỗi P0 đã sửa (đều tái hiện được trên legacy)**
+- Bấm Tạm dừng lúc chuyển cảnh: legacy chạy tiếp trận sau menu.
+- NaN lọt vào máu, nội lực, máu quái, tổng sát thương.
+- Rương ải trả đồ vĩnh viễn lại mỗi lần tải lại mốc (legacy 13/13 lần).
+
+**Thay đổi hành vi có chủ đích** (công thức và hệ số không đổi)
+- Mô phỏng 60 bước/giây cố định. Legacy dùng dt biến thiên nên máy 30 Hz và 144 Hz ra trận khác nhau.
+- Rương ải: mỗi lượt + ải chỉ trả dược liệu/đồ/phôi một lần. Gục rồi chơi lại ải vẫn nhận xu và hồi máu, không nhận lại đồ.
+- Tải lại mốc: bố cục map và kết quả rơi giữ theo seed của lượt, không tung lại được.
+
+## Cách kiểm
+```
+export NODE_PATH=$(npm root -g)
+node cong_cu/claude/remake/unit.js
+node cong_cu/claude/remake/p0_core.js                       # thêm <thư mục game legacy> để thấy lỗi gốc
+node cong_cu/claude/remake/parity.js <game legacy> game     # so từng tick, mã 1 nếu lệch
+```
+Test cũ ở `test30/` chạy ở chế độ tương thích của `rec_lib.js` (khóa `tdst`, RNG gộp về `Math.random`, bỏ màn Trấn Tà Lệnh; `KT_TTL=1` để giữ màn đó).

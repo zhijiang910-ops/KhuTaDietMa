@@ -87,6 +87,20 @@ KT.createCombatView = function (V, bus) {
     const a = Math.atan2(p.vy, p.vx); V.fx({ k: 'msfly', n: 'ms_sword', x0: p.x, y0: p.y - 36, x1: e.x - Math.cos(a) * 6, y1: e.y - 36 - Math.sin(a) * 6, rot: a, w: p.w || 95, T: 0.32, tf: 0.04, fo: 0.2, ax: 0.75 });
   });
 
+  /* ---------- quái ---------- */
+  on('foe.need', p => V.needSprite(p.type));
+  on('foe.whiff', ({ e }) => { if (!V.LOWFX) V.burst(e.x + Math.cos(e.aAng) * e.r, e.y - 6, '#8a8a8a', 3); });
+  on('foe.soulless', ({ e, dt }) => { if (!V.LOWFX && Math.random() < dt * 7) V.part(e.x + rnd(-e.r, e.r), e.y - 2, rnd(-8, 8), rnd(-34, -14), rnd(0.5, 0.85), rnd(4, 7), 'rgba(176,190,204,.42)', 0); });
+  on('foe.poison', ({ e }) => { if (!V.LOWFX && Math.random() < .5) V.part(e.x + rnd(-8, 8), e.y - e.r * 1.2, 0, -40, 0.5, 4, '#7dff6a', 1); });
+  on('foe.bleed', ({ e }) => { if (!V.LOWFX && Math.random() < .5) V.part(e.x + rnd(-6, 6), e.y - e.r, rnd(-30, 30), -20, 0.5, 3, '#c01818', 0); });
+  on('foe.burn', ({ e }) => { if (Math.random() < .5) V.part(e.x + rnd(-8, 8), e.y - e.r, 0, -60, 0.5, 4, '#ff7a2a', 1); });
+  on('foe.explode', ({ e }) => { V.fireBurst(e.x, e.y, 70); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 10, r1: 80, c: '#ff7a2a', T: 0.3 }); });
+  on('foe.shoot', ({ e }) => { if (e.type === 'xa') V.sfx('zanghua_scatter', 0.18, 0.3); });
+  on('boss.enter', ({ e }) => { V.bossBar(e.type); V.G.shake = 16; V.burst(e.x, e.y, '#ff6a2a', 40); });
+  on('boss.enrage', p => { V.notice(p.name + ' cuồng nộ!', 'Tốc độ và nhịp tấn công tăng'); V.G.shake = 14; });
+  on('boss.charge', ({ e }) => { if (Math.random() < .6) V.part(e.x, e.y, rnd(-40, 40), rnd(-60, -10), 0.5, 6, 'rgba(120,80,60,.6)', 0); });
+  on('boss.crash', () => { V.G.shake = 8; });
+
   on('save.error', p => { console.error('[SAVE]', p.why); try { if (V.G) V.notice('Lưu game gặp lỗi', p.why); } catch (e) {} });
   on('error.nan', p => console.error('[NaN bị chặn]', p.at, p.value, p.skill || p.origin || ''));
 };

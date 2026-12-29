@@ -1,0 +1,40 @@
+name: Remake 2.0 CI
+on:
+  push:
+    branches: [remake-2.0]
+    paths: ['game/**', 'cong_cu/claude/remake/**', 'cong_cu/claude/rec_lib.js', '.github/workflows/remake-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: remake-ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  LEGACY: 6418e6fd01ed0669e769ba88cc722e389277e823
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "game/core\ngame/view\ngame/index.html\ncong_cu/claude/remake", sparse-checkout-cone-mode: false, persist-credentials: false }
+      - run: node cong_cu/claude/remake/unit.js
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        run:
+          - p0_core.js new/game
+          - parity.js old/game new/game ms_basic,ms_q,ms_kit,quyen_kit
+          - parity.js old/game new/game thuong_kit,cung_kit,ms_boss,ms_chet
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: new, sparse-checkout: "game\ncong_cu/claude", persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { path: old, ref: "${{ env.LEGACY }}", sparse-checkout: game, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - run: NODE_PATH=$PWD/node_modules node new/cong_cu/claude/remake/${{ matrix.run }}
