@@ -9,7 +9,7 @@ VERIFIED = đã đo/test · TECH = chạy được, chưa duyệt hoặc chưa �
 | R1-3 | Bước cố định, RNG theo seed, xác định ở mọi tần số quét | 1 | VERIFIED |
 | R1-4 | Save riêng, sao lưu, chuyển phiên bản, phục hồi | 1 | VERIFIED |
 | R1-5 | P0: tạm dừng, NaN, thưởng đôi, mốc ải, nhập liệu | 1 | VERIFIED |
-| R1-6 | CI: unit, P0, parity | 1 | xem Actions của nhánh |
+| R1-6 | CI: unit 20/20, P0 14/14, parity 8/8 | 1 | VERIFIED (GitHub Actions xanh) |
 | R1-7 | Telemetry FPS/trễ nhập/bộ nhớ/số quái | 1 | TECH (chưa đo máy thật) |
 | R1-8 | Di chuyển + lướt của người chơi (`updPlayer`, `dash`) còn trong index.html, trộn hạt bụi và móc từng phái | 1→2 | TODO, tách cùng animator mới ở mốc 2 |
 | R1-9 | Code chiêu từng phái (`WEAPONS.*.cast`) còn gọi fx/sfx trực tiếp | 2/3 | TODO, chuyển theo từng phái |
