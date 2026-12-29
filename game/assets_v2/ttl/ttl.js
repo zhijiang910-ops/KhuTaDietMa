@@ -31,7 +31,7 @@
       }
     }
   };
-  var AV4 = (function () { var m = /[?&]av4=([1-6])/.exec(Q); if (m) return +m[1]; try { var o = JSON.parse(localStorage.getItem('tdst') || 'null'), av = o && o.prof && +o.prof.avatar; if (av > 0) return ((av - 1) % 6) + 1; } catch (e) {} return 1; })();/* mặc định: theo avatar trong hồ sơ (1..6, avatar >6 quay vòng); ?av4=N chỉ để thử */
+  var AV4 = (function () { var m = /[?&]av4=([1-6])/.exec(Q); if (m) return +m[1]; try { var o = JSON.parse(localStorage.getItem(window.__KT_SAVE_KEY || 'ktdm2') || localStorage.getItem('tdst') || 'null'), av = o && o.prof && +o.prof.avatar; if (av > 0) return ((av - 1) % 6) + 1; } catch (e) {} return 1; })();/* mặc định: theo avatar trong hồ sơ (1..6, avatar >6 quay vòng); ?av4=N chỉ để thử */
   var AV4_FILES = ['av01_dao_si_tru_ta', 'av02_bach_phat_cam_dao', 'av03_vo_muc_kiem_khach', 'av04_huyen_thiet_vo_gia', 'av05_dao_y_duoc_su', 'av06_truc_lap_hiep_khach'];
 
   /* ---------- tiện ích ---------- */

@@ -19,5 +19,6 @@ t('Save: NaN không ghi đè tiền',()=>{const m=mem({tdst:old('maoson')}),st=K
 t('Save: hết dung lượng thì báo lỗi, không mất bản cũ',()=>{let full=false;const m=mem({tdst:old('maoson')},()=>full),st=KT.createSaveStore(m),s=st.load();let msg='';st.onError=w=>msg=w;full=true;s.ngoc=1;A.equal(st.write(s),false);A(/không ghi được/.test(msg));A.equal(JSON.parse(m.getItem('ktdm2')).ngoc,777)});
 t('Save: không sao lưu được thì không nhập, không ghi',()=>{const m=mem({tdst:old('maoson')},k=>/backup/.test(k)),st=KT.createSaveStore(m);st.load();A.equal(st.status,'import-failed');A.equal(st.write({ngoc:0}),false);A.equal(m.getItem('ktdm2'),null)});
 t('Save: phiên bản mới hơn game thì chỉ đọc',()=>{const raw=JSON.stringify({_schema:99,ngoc:5}),m=mem({ktdm2:raw}),st=KT.createSaveStore(m);A.equal(st.load().ngoc,5);A.equal(st.write({ngoc:0}),false);A.equal(m.getItem('ktdm2'),raw)});
+t('Save: save cũ hỏng sẵn → giữ nguyên văn, vẫn chơi mới được',()=>{const m=mem({tdst:'{hỏng'}),st=KT.createSaveStore(m);A.deepEqual(st.load(),{_schema:1});A.equal(m.getItem('ktdm2_legacy_backup'),'{hỏng');A.equal(m.getItem('tdst'),'{hỏng');A(st.write({ngoc:3}))});
 t('Save: người mới bắt đầu từ hồ sơ trống',()=>{const m=mem(),st=KT.createSaveStore(m);A.deepEqual(st.load(),{_schema:1});A.equal(m.getItem('tdst'),null)});
 console.log((n-bad)+'/'+n+' đạt');process.exit(bad?1:0);

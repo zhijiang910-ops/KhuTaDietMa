@@ -33,7 +33,8 @@
         catch (e) { if (/mới hơn/.test(e.message)) { S.readOnly = true; S.status = 'newer'; fail(e.message); return JSON.parse(r.raw); } fail(k + ': ' + e.message); try { st.setItem(key + '_hong', st.getItem(k)); } catch (_) {} }
       }
       try {
-        var L = read(opt.legacyKey || 'tdst');
+        var L = null, raw0 = st.getItem(opt.legacyKey || 'tdst');
+        try { L = read(opt.legacyKey || 'tdst'); } catch (e) { /* save cũ đã hỏng từ trước: giữ nguyên văn, cho chơi hồ sơ mới */ st.setItem(key + '_legacy_backup', raw0); fail('save cũ hỏng, đã giữ bản nguyên văn: ' + e.message); }
         if (L) {
           var bk = key + '_legacy_backup';
           if (st.getItem(bk) == null) st.setItem(bk, L.raw);
