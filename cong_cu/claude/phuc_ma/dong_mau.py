@@ -33,3 +33,21 @@ def keo(a,G,yt=117,gang=False):   # gang: khung có găng, không kéo nhóm sá
         D*=np.clip(L[...,:1]/10,0,1);r[...,:3]=np.clip(cv2.cvtColor((L+D).astype('float32'),cv2.COLOR_LAB2RGB),0,1)*255
     r[a[...,3]==0]=a[a[...,3]==0];return np.round(r).astype('uint8')
 def ranh(n,i):return None if n=='death' and i>1 else 117   # khung ngã: tóc không còn nằm trên áo
+# --- KHUNG CÓ GĂNG: 5 nhóm (thêm đồng), chuẩn = master/MASTER_GANG.png. G=tk5(master,yt); keo5(khung,G,yt), yt = 38% chiều cao người ---
+def nhom(L,yt):
+  W=lop(L,yt);l,a,b=L[...,0],L[...,1],L[...,2];h=np.degrees(np.arctan2(b,a));s=lambda x:1/(1+np.exp(-np.clip(x,-40,40)))
+  dong=s((h-70)/1.5)*s((b-24)/1.5)*s((l-30)/2)*s((72-l)/2)   # dong cua gang
+  W=W*(1-dong[...,None]);return np.concatenate([W,dong[...,None]],-1)
+def tk5(a,yt):
+  L=lab(a);W=nhom(L,yt);ok=(a[...,3]>200)&(L[...,0]>7);return [do_nhom(L,W[...,k]*ok) for k in range(5)]
+def keo5(a,G,yt):
+  a=a.astype(float);r=a.copy()
+  for _ in range(3):
+    L=lab(r);W=nhom(L,yt);ok=(a[...,3]>200)&(L[...,0]>7);DD=np.zeros_like(L)
+    for k in range(5):
+      t=do_nhom(L,W[...,k]*ok)
+      if t is None:continue
+      X=t[0]+np.arange(41)*1e-4;f=lambda y:np.interp(L[...,0],X[2:39],y[2:39]);g=G[k]
+      DD+=W[...,k:k+1]*np.stack([f(np.clip(g[0]-t[0],-10,10)) if k!=3 else 0*L[...,0],f(g[1]-t[1]),f(g[2]-t[2])],-1)
+    DD*=np.clip(L[...,:1]/10,0,1);r[...,:3]=np.clip(cv2.cvtColor((L+DD).astype('float32'),cv2.COLOR_LAB2RGB),0,1)*255
+  r[a[...,3]==0]=a[a[...,3]==0];return np.round(r).astype('uint8')

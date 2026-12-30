@@ -11,3 +11,7 @@
 - B4 đấm tay xa lần 2 (`B4_dam_xa.png`): dáng 1 và 3 ĐẠT (chân khít 327 px cả 3 dáng). Dáng 2 đúng hướng nắm đấm nhưng ngón trỏ, ngón cái chưa bọc đồng và nắm đấm nhỏ hơn dáng 3: chờ sửa riêng dáng 2.
 - B5 đấm tay gần: ĐẠT 30/12 (`B5_dam_gan.png`, thu 2,95; chân 332/336/333 px). Nắm đấm dáng 2 là mẫu cho mọi cú đấm úp.
 - B4 dáng 2 lần 3 (`B4_dam_xa_dang2.png`): CHƯA nhận. Hướng và cỡ nắm đấm đúng, nhưng ngón cái thành thanh đồng dán sát cổ tay. Yêu cầu chép y nắm đấm B5 dáng 2, không thêm ngón cái bọc đồng.
+- **SOÁT LẠI GĂNG VÀ MÀU 30/12 (chủ game chê, các dòng ĐẠT ở trên chỉ còn giá trị về dáng):** xem `goi_gpt/9_SO_GANG.png`. Găng to hơn master: chạy 4, 5, 6. Tấm mu tay thành bát giác thay vì hình khiên: chạy 1, 2. Găng nhỏ hơn: đấm gần 1 (cả hai tay), đấm xa 1 (tay xa). Khác kiểu: đấm gần 2, đấm xa 2 (chỉ 3 đốt đồng). Còn đúng: đứng, chạy 3; đấm xa 3 và đấm gần 3 gần đúng. Phải khóa bảng găng 5 góc trước (`goi_gpt/PROMPT_GANG.md`), rồi mới vẽ tiếp.
+- Đấm tay XA nhìn từ phía NGÓN CÁI nên phải thấy ngón cái gập dưới ngón trỏ; yêu cầu cũ "chép y B5 dáng 2, không ngón cái" là SAI. Tay GẦN nhìn từ phía ngón út, không thấy ngón cái.
+- Màu: kéo bằng `keo5` trong `dong_mau.py` (có nhóm đồng riêng, chuẩn là MASTER_GANG), thay `keo(gang=True)`.
+- `goi_gpt/1_NHAN_VAT.png` trước 30/12 tối là master bản 2 (sai ngón), đã thay bằng bản 3.
