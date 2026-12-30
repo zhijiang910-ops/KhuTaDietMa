@@ -16,7 +16,7 @@
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
     if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; i.onerror = function () { S.fail = true; end(); };
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm10';
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm11';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
   function bake(n, s, kind) {
@@ -59,7 +59,7 @@
     if (st.G !== G) { st.G = G; st.atk = null; st.face = 0; st.hitT0 = st.movT0 = st.brkT0 = -9; st.av = st.hurt = st.brk = 0; st.mov = false; }
     var t = G.t, pose = P.attackPose, n;
     if (P.deadAt) return set('death', byMs('death', performance.now() - P.deadAt));
-    if (P._xp) { st.atk = null; return set('punch_right', fi <= 1 ? (t - P._xp.t0 < 0.2 ? 0 : 1) : fi <= 3 ? 2 : fi === 4 ? 3 : 4); }
+    if (P._xp) { st.atk = null; n = t - P._xp.t0; return n < 0.06 ? set('punch_right', 0) : n < 0.42 ? set('slam', 0) : n < 0.84 ? set('slam', 1) : set('punch_right', 4); }/* giơ tay, đè chưởng xuống trước lúc bàn tay lớn chạm đất (0,48 s) */
     if (P.av > st.av + 1e-6) {/* vừa bắt đầu một đòn */
       var kick = pose === 'tc_risingkick_c2' || pose === 'tc_sidekick_c1', a = kick ? 'attack3' : /^attack/.test(an) ? an : P.avAnim && TL[P.avAnim] ? P.avAnim : 'attack';
       st.atk = { t0: t, a: a, k: Math.max(0.6, Math.min(2.2, (P.avTotal || 0.2) * 1000 / TL[a].D)) };

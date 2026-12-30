@@ -1,10 +1,16 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## Phục Ma: khung ChatGPT vẽ, chạy 6 khung + đá + chưởng (30/12/2026)
+- 7 khung vẽ mới của chủ game, ảnh gốc `nguon/phuc_ma_v8/chatgpt_30_12/` (dùng bản 2 của mỗi bộ). `khung_chatgpt.py` chỉ tách nền xanh, thu cả hình, đặt vị trí; không cắt ghép.
+- `run_6x1` = 3 khung v8 + 3 khung mới (nửa nhịp ngược); `kick_v9_5x1` thay 2 khung duỗi chân; `slam_2x1` (giơ tay, đè chưởng) cho chiêu X, trước mượn khung đấm.
+- Chỉ đổi hình, không đổi sát thương hay nhịp. Unit 20/20, P0 14/14, parity quyen_kit khớp. Clip `phuc_ma_chay_da_chuong.mp4`. CHỜ DUYỆT; chưa thử iPhone thật.
+- Còn lệch: tóc 3 khung chạy mới ngả nâu đỏ hơn khoảng 8/255 so với 3 khung cũ.
+
 ## Phục Ma: gỡ bản chạy 6 khung ghép tay (30/12/2026)
 - Chủ game chốt: làm SPRITESHEET, KHÔNG dùng rig xương. `nguon/master_rig` chỉ để tham khảo.
 - Bản 6 khung (`1fd010e`) cắt ghép tay, chủ game chê "như dị tật", phạm luật "không ghép, vá frame": đã gỡ, game về 4 khung vẽ gốc v8.
-- 2 khung mới do ChatGPT vẽ, chờ chủ game gửi ảnh: `nguon/phuc_ma_v8/cho_chatgpt_ve/PROMPT.md`.
+- Đã thay bằng khung vẽ mới, xem mục trên.
 
 ## Chỉ còn nhân vật nam (30/12/2026, chủ game chốt)
 - Bỏ nút Nam/Nữ ở màn tạo nhân vật và Luyện Công; hồ sơ nữ đã có tự đổi sang nam, tiến độ giữ nguyên; không tải ảnh đại diện nữ. File ảnh nữ còn trong repo, không dùng.
