@@ -26,8 +26,9 @@ def ghi(f,L):
     for i,m in enumerate(L):S.paste(m,(i*320,0))
     S.save(I+f);print(f,len(L))
 c=[thu(q,2.71) for q in key('chay_ban2.png')]
-c[0]=thu(trong('chay_cham_xa.png'),4.9)   # chay_dap_gan.png để dành: cần thêm khung đạp chân xa, tay xa ra trước thì mới thay được cả cặp
-ghi('run_6x1.png',[o('run_4x1.png',k) for k in(0,1,2)]+[dat(m,x) for m,x in zip(c,(92,103,91))])      # x: khớp vị trí đầu với 3 khung nửa nhịp đầu
+c[0]=thu(trong('chay_cham_xa.png'),4.9);g=thu(trong('chay_dap_gan.png'),4.92);x=thu(trong('chay_dap_xa.png'),4.92)
+# hai khung đạp là một cặp đối xứng, cùng khổ vẽ nên cùng vị trí đầu: lệch x theo mép trái hộp bao (315 và 298 px)
+ghi('run_6x1.png',[o('run_4x1.png',0),o('run_4x1.png',1),dat(g,94),dat(c[0],92),dat(c[1],103),dat(x,91)])
 d=[thu(q,2.83) for q in key('da_ban2.png')]
 ghi('kick_v9_5x1.png',[o('kick_5x1.png',0)]+[dat(m,round(chan(o('kick_5x1.png',k))-chan(m))) for m,k in zip(d,(1,2))]+[o('kick_5x1.png',k) for k in(3,4)])
 p=[thu(q,3.05) for q in key('chuong_ban2.png')]
