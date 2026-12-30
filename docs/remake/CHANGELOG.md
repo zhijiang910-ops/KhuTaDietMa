@@ -1,6 +1,12 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## 30/12 · Phục Ma: hổ đòn C mới, lửa đúng nhịp trúng, nắm đấm trước quái · WIP, chờ chủ game duyệt
+- Đòn C dùng `T3_don_c2_gpt.png` (ChatGPT): bờm kéo dọc chân, đớp nổ ở miệng; bỏ tia trúng đòn chung cho cú đá để không có hai chùm nổ.
+- Hiệu ứng A, B, C bùng hết cỡ sau 18-28 ms (trước 60-66 ms), trùng lúc quái chớp. Lúc ra đòn, người vẽ sau quái đứng cùng hàng (`PM8.reach`) nên thấy găng, bàn chân.
+- Số sát thương mọi phái: lệch sang cạnh đỉnh đầu quái, chỉ dời lúc vẽ (`ox, oy` của `num`) nên không đổi thứ tự số ngẫu nhiên. Vòng ấn trên đầu quái của phái quyền nhỏ còn 72%.
+- Còn chờ: đòn A vẽ lại hai vòng dày hơn.
+
 ## 30/12 · Phục Ma: sửa đòn C ra hai đầu hổ, hổ nhỏ lại
 - Nguyên nhân: lớp hiệu ứng sau người bị nghiêng, co giãn theo dáng đá (`tcPoseXf`), lớp trước người thì không, nên hai lớp lệch nhau. Nay cả hai dùng chung hệ tọa độ (`PM8.base`). Đòn A, B cũng dùng cách vẽ này nên khớp theo.
 - Hổ nhỏ đi khoảng 13%, hai lớp không còn vẽ chồng lên nhau. Không đổi sát thương, vùng đánh.

@@ -18,9 +18,9 @@
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
     if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; i.onerror = function () { S.fail = true; end(); };
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm23';
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm26';
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
-    v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_abc' + (CU ? '_cu' : '') + '.webp?v=3012pm23';
+    v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_abc' + (CU ? '_cu' : '') + '.webp?v=3012pm26';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
   function bake(n, s, kind) {
@@ -59,11 +59,11 @@
     return r < 0 || r == null ? null : set(L.an, r);
   }
   /* hiệu ứng đấm A (hai vòng ôm tay), B (đấm lửa), đá C (hổ lửa): gắn vào đầu nắm đấm, mũi bàn chân lúc duỗi hết, đứng yên tại đó rồi tan. Lớp 0 sau người, lớp 1 trước người */
-  var VT = { attack: ['va', [0, 33, 66, 133, 190, 235], 285], attack2: ['vb', [0, 33, 66, 150, 205, 250], 300], attack3: ['vc', [0, 30, 60, 165, 225, 270], 320, 16], hit: ['vd', [0, 25, 50, 105, 155, 195], 220] };
+  var VT = { attack: ['va', [0, 8, 18, 95, 160, 215], 270], attack2: ['vb', [0, 8, 18, 115, 180, 232], 285], attack3: ['vc', [0, 10, 28, 135, 205, 262], 315, 14], hit: ['vd', [0, 8, 18, 85, 140, 182], 210] };
   S.vx = [];
   S.vfx = function (HERO, P) { return !!S.vok && S.active(HERO, P); };
   /* tia trúng đòn đặt giữa thân quái; trả false nếu không phải Phục Ma nam để game dùng tia cũ */
-  S.hit = function (HERO, P, G, x, y, f, sc) { if (CU || !S.vfx(HERO, P)) return false; S.vx.push({ G: G, a: 'hit', t0: G.t, x: x, y: y, d: f < 0 ? -1 : 1, sc: sc || 1 }); return true; };
+  S.hit = function (HERO, P, G, x, y, f, sc) { if (CU || !S.vfx(HERO, P)) return false; if (st.atk && st.atk.a === 'attack3') return true;/* đòn đá: hổ đã có chùm nổ ở miệng */ S.vx.push({ G: G, a: 'hit', t0: G.t, x: x, y: y, d: f < 0 ? -1 : 1, sc: sc || 1 }); return true; };
   function vdraw(c, G, k) {
     for (var i = S.vx.length; i--;) {
       var e = S.vx[i], ms = (G.t - e.t0) * 1000, T = VT[e.a], j = 0, r;
@@ -108,6 +108,8 @@
     else if (P.moving) st.face = g;
     return st.face || (st.face = g);
   }
+  /* đang ra đòn: vẽ người sau quái đứng cùng hàng để nắm đấm, bàn chân nằm trước thân quái */
+  S.reach = function (HERO, P) { return S.ok && !!st.atk && !P.deadAt && S.active(HERO, P) ? 22 : 0; };
   /* nắm tay của khung đang vẽ, tính theo px thế giới từ chân (cho ánh sáng, hiệu ứng) */
   S.fist = function () { var r = D && D.f[S.cur]; return r && r.length > 6 ? [r[6] * RS, r[7] * RS] : null; };
   S.active = function (HERO, P) { return S.on && !S.fail && !!HERO && HERO.id === 'hero_nam_qy' && !(P && P.form === 'god'); };

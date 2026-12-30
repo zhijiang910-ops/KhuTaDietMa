@@ -31,8 +31,10 @@ KT.createCombatView = function (V, bus) {
     /* chớp trăng vàng chung: không dùng cho Trảm Yêu, Quyền, Mao Sơn */
     if (!V.LOWFX && !o.swordBasic && P.form !== 'god' && !V.dhOn() && !(P.kit && (P.kit.w === 'quyen' || P.kit.w === 'kiem')) && room(capS()) && Math.random() < (V.MOBILE ? 0.25 : 0.55)) V.hitFx(e.x, e.y - e.r * 1.3, Math.atan2(e.y - sy, e.x - sx), 0.7);
   });
+  /* số sát thương: cạnh đỉnh đầu quái, phía xa người đánh, không đè chỗ va chạm;   chỉ dời lúc vẽ (ox, oy) nên không đổi thứ tự số ngẫu nhiên của trận */
+  const side = e => (e.x < V.P.x ? -1 : 1) * Math.min(30, 12 + e.r * 0.8), crown = e => Math.min(0, Math.max(V.eTopY(e) - 10, e.y - 170) - top(e, 14));
   on('hit.resolved', ({ e, o, amount: d, crit }) => {
-    V.num(e.x, top(e, 14), Math.round(d), crit || o.detn ? 'c' : o.t === 'm' ? 'm' : 'w', o.swordBasic ? 1 + Math.min(0.45, (V.P.combo || 0) / 120) + (o.numUp || 0) : 1, !!o.big || d >= V.qcP(240) * V.pw());
+    V.num(e.x, top(e, 14), Math.round(d), crit || o.detn ? 'c' : o.t === 'm' ? 'm' : 'w', o.swordBasic ? 1 + Math.min(0.45, (V.P.combo || 0) / 120) + (o.numUp || 0) : 1, !!o.big || d >= V.qcP(240) * V.pw(), side(e), crown(e));
     if (!o.swordBasic || V.LOWFX || !o.cutFx) return;
     if (o.cutFx.n < 1 && V.vok('wx_slash')) o.cutFx.n++;
     else if (o.cutFx.n++ < 3) {
