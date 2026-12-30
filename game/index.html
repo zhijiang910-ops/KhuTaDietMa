@@ -7298,7 +7298,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  </div>
 </section>
 
-<script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm1"></script><script src="core/ai.js?v=rm1"></script><script src="view/combat_view.js?v=rm1"></script>
+<script src="view/hero_pm_data.js?v=3012pm8"></script><script src="view/hero_pm.js?v=3012pm8"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm1"></script><script src="core/ai.js?v=rm1"></script><script src="view/combat_view.js?v=rm1"></script>
 <script src="quai-thuong-atlas.js?v=roster-final-native-1"></script>
 <script src="quai-cap-cao-atlas.js"></script>
 <script src="quai-thu-linh-atlas.js?v=px-weapons-1"></script>
@@ -7422,7 +7422,7 @@ for(const id in CHM){const m=CHM[id];m.ay-=2;if(!m.anims.dash&&m.anims.run){cons
 for(const[nm,fill,op]of[['flash','#fff','source-in'],['dark','rgba(14,20,30,.85)','source-in'],['tint','rgba(255,214,120,.62)','source-atop']]){let cache=null;Object.defineProperty(h,nm,{configurable:true,enumerable:false,get(){if(!cache){const c=document.createElement('canvas');c.width=h.img.width;c.height=h.img.height;const g=c.getContext('2d');g.drawImage(h.img,0,0);g.globalCompositeOperation=op;g.fillStyle=fill;g.fillRect(0,0,c.width,c.height);cache=c}return cache}});Object.defineProperty(h,'_'+nm,{configurable:true,enumerable:false,get(){return cache}})}h.ok=true;if(!G&&id.startsWith('hero')){buildMenu();paintMap();lobbyPics()}};
  h.img.addEventListener('error',()=>{h.failed=true});h._src=m.src;if(!LZ){h.img.src=m.src;setTimeout(()=>preDecode(h.img),0)}CH[id]=h}
 /* 25/11: mỗi sheet nhân vật khi tải còn tạo thêm 3 canvas cùng cỡ (trắng/tối/vàng) nên tốn gấp 4 bộ nhớ; chỉ tải sheet đúng giới/bộ áo/thần tướng đang dùng (chủ game: tối ưu cho iPhone X). */
-function chEnsure(h){if(!h||h._ld||!h.lazy)return;h._ld=1;const w=i=>{PENDING.add(i);const dn=()=>PENDING.delete(i);i.addEventListener('load',dn);i.addEventListener('error',dn)};w(h.img);h.img.src=h._src;setTimeout(()=>preDecode(h.img),0);if(h.hand&&h._hsrc){w(h.hand);h.hand.src=h._hsrc}}
+function chEnsure(h){if(!h||h._ld||!h.lazy)return;h._ld=1;const w=i=>{PENDING.add(i);const dn=()=>PENDING.delete(i);i.addEventListener('load',dn);i.addEventListener('error',dn)};w(h.img);if(h.id==='hero_nam_qy'&&window.PM8)PM8.load(PENDING);h.img.src=h._src;setTimeout(()=>preDecode(h.img),0);if(h.hand&&h._hsrc){w(h.hand);h.hand.src=h._hsrc}}
 /* 25/11: quái tải theo map/tầng (chủ game "làm quái tải theo map trước"): mỗi sheet quái tốn bộ nhớ gấp 4 nên chỉ tải loại sẽ xuất hiện */
 function needMons(types){for(const t of types){const m=ESPR[t];if(m)chEnsure(CH[m[0]])}}
 function monPending(t){const m=ESPR[t];if(!m)return false;const h=CH[m[0]];if(!h||h.failed)return false;if(!h.ok){chEnsure(h);return true}return false}
@@ -8211,6 +8211,7 @@ function hmBake(tw){let b=HM.bk[tw];if(b)return b;let src=HM.img,w=256;/* thu nh
 function hmDraw(c,x,y,f,sc,alpha){if(!HM.on||!HM.ok)return false;const m=c.getTransform(),dev=Math.hypot(m.a,m.b),s=HM.H/200*(sc/(HERO.SC||1)),tw=Math.max(16,Math.round(256*s*dev)),b=hmBake(tw),ga=c.globalAlpha;
  c.save();if(alpha!=null)c.globalAlpha=ga*alpha;c.translate(x,y);if(f>=0)c.scale(-1,1);/* sprite gốc quay mặt sang TRÁI; mặt phải = lật */c.drawImage(b,-119.5*s,-237*s,256*s,256*s);c.restore();return true}
 function drawHeroFrame(c,an,fi,x,y,f,sc,flash,alpha,tf){
+ if(!tf&&window.PM8&&PM8.draw(c,c===X,an,fi,x,y,f,sc,alpha,flash,HERO,P,G))return;/* 30/12 Phục Ma: phái quyền nam dùng sprite sheet v8 (view/hero_pm.js) */
  const hurtFl=flash;flash=false;/* 29/11 (8) chủ game: chớp trắng toàn thân của nhân vật khi bị đánh quá chói; nay vẽ sprite bình thường rồi phủ lớp trắng mờ 28% */
  if(c===X&&!flash&&vkPoseOn()){const M=HERO.meta,i=vkPoseFi();c.save();c.imageSmoothingEnabled=false;c.translate(Math.round(x),Math.round(y));c.scale(P._vkp2.f*sc,sc);if(alpha!=null)c.globalAlpha=alpha;const V=vkSheet(HERO.id);c.drawImage(hairSheet(V.h)||V.img,i*160,0,160,128,-M.ax,-M.ay-V.dy,160,128);c.restore();return}
  if(window.HM318&&HM318.on&&!tf&&an!=='death'&&!(c!==X)&&P&&P.kit&&P.kit.w==='kiem'&&HM318.draw(c,an,x,y,f,sc,alpha))return;/* 12/12 test tổng thể: Huyền Mặc V3.18 + Đào Mộc Kiếm */
@@ -10904,7 +10905,7 @@ function tcPoseXf(){const p=tcPoseP();let dx=0,dy=0,tilt=0,sx=1,sy=1,any=false;
  return any?{dx,dy,tilt,sx,sy,p}:null}
 /* lớp phủ pose: ánh đồng-vàng ở nắm đấm (A, B) và VFX đá móc C2 gắn mũi chân */
 function tcPoseOverlay(c,xf,fac){if(!xf||xf.p<0)return;const n=P.attackPose,p=xf.p;
- if((n==='tc_punch_a'||n==='tc_punch_b')&&p>=0.2&&p<=0.78){const B=n==='tc_punch_b',reach=(B?10:8)*Math.min(1,(p-0.2)/0.12)*(p>0.65?Math.max(0,1-(p-0.65)/0.13):1),sz=B?30:22,hs=hdSpr('#E2A746');c.save();c.globalCompositeOperation='lighter';c.globalAlpha=0.8;c.imageSmoothingEnabled=true;c.drawImage(hs,P.x+fac*(xf.dx+20+reach)-sz/2,P.y+xf.dy-(B?50:56)-sz/2,sz,sz);c.restore()}
+ if((n==='tc_punch_a'||n==='tc_punch_b')&&p>=0.2&&p<=0.78){const B=n==='tc_punch_b',reach=(B?10:8)*Math.min(1,(p-0.2)/0.12)*(p>0.65?Math.max(0,1-(p-0.65)/0.13):1),sz=B?30:22,hs=hdSpr('#E2A746');c.save();c.globalCompositeOperation='lighter';c.globalAlpha=0.8;c.imageSmoothingEnabled=true;const pf=window.PM8&&PM8.active(HERO,P)&&PM8.ok?PM8.fist():null;if(pf||!(window.PM8&&PM8.active(HERO,P)))c.drawImage(hs,P.x+fac*(xf.dx+(pf?pf[0]:20+reach))-sz/2,P.y+xf.dy+(pf?pf[1]:-(B?50:56))-sz/2,sz,sz);c.restore()}
 }
 function drawPlayer(){const b=P._msBl;if(b&&msOn()&&P.form!=='god'){const s=G.t-b.t0;if(s<0.09)return;if(s<0.15){const k=(s-0.09)/0.06;X.save();X.globalAlpha=k;X.translate(P.x,P.y);X.scale(0.86+0.14*k,1.12-0.12*k);X.translate(-P.x,-P.y);drawPlayer0();X.restore();return}else P._msBl=null}drawPlayer0()}
 function drawPlayer0(){
