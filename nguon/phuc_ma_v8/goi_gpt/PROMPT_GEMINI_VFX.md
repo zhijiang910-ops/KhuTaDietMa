@@ -1,28 +1,32 @@
-> ĐÃ BỎ 30/12: chủ game không chọn kiểu hoạt hình. Dùng PROMPT_GEMINI_ABC.md (art tả thực bản cũ).
-
-# Gemini: vẽ lại hiệu ứng đòn đánh Phục Ma (GPT lo nhân vật, không giao nhân vật cho Gemini)
-Lý do: VFX cũ `tc_*` là ảnh tĩnh kiểu tả thực, còn dính găng kiểu cũ (hpk_a, hpk_b, q_wave, x_palm) nên lệch với nhân vật toon và găng đã khóa.
-Đính kèm: `1_NHAN_VAT.png`, `11_BANG_GANG.png`. Ảnh nhận về là bản nháp, chưa vào game khi chủ game chưa duyệt.
+# Gemini: vẽ MỚI toàn bộ VFX Phục Ma theo phong cách tả thực của bản cũ (chủ game chốt 30/12)
+Đính kèm: `15_PHONG_CACH_VFX.png`, `11_BANG_GANG.png`. Mở chat mới.
 
 ```
-Bạn vẽ hiệu ứng đòn đánh cho game 2D. Ảnh 1 là nhân vật, dùng để lấy PHONG CÁCH: viền đen dày, mảng màu gọn, tô bóng ít. Ảnh 2 là đôi găng của nhân vật. TUYỆT ĐỐI KHÔNG vẽ nhân vật, tay hay găng, trừ ảnh 3 và ảnh 6 có ghi rõ.
+Ảnh 1 là PHONG CÁCH hiệu ứng tôi muốn. Ảnh 2 là đôi găng đồng của nhân vật, chỉ dùng cho ảnh có ghi "vẽ găng". Hãy thiết kế MỚI toàn bộ hiệu ứng cho nhân vật võ tăng trừ tà. Bám sát phong cách ảnh 1, nhưng KHÔNG chép lại hình trong ảnh 1.
 
-Làm 6 ảnh, MỖI LẦN MỘT ẢNH. Xong thì dừng, tôi gõ "tiếp" mới vẽ ảnh kế.
+PHONG CÁCH BẮT BUỘC
+- Tả thực kiểu game hành động cao cấp: lửa nhiều lớp với sợi lửa mảnh, đồng cổ chạm khắc có chiều sâu và ánh phản chiếu, tàn lửa nhỏ, tương phản mạnh.
+- KHÔNG hoạt hình: không viền đen bao quanh, không mảng màu phẳng, không nét vẽ tranh.
+- Màu: lõi trắng vàng, vàng đồng, cam, rìa đỏ thẫm. Không xanh, tím, hồng.
+- Chất liệu chủ đề: đồng cổ, lửa bùa, tràng hạt, chữ triện khắc nổi. U tối, linh thiêng, không lòe loẹt.
 
 LUẬT CHUNG
-- Ảnh ngang tỉ lệ 3:2, nền một màu xanh lá thuần #00FF00, không gradient, không bóng đổ, không chữ, không số, không kẻ khung.
-- Mỗi ảnh là 6 khung liên tiếp của MỘT hiệu ứng, xếp lưới 3 cột 2 hàng, đọc trái sang phải, trên xuống dưới. Các ô bằng nhau. Tâm hiệu ứng nằm đúng cùng một điểm trong mọi ô. Không tràn sang ô bên.
-- Diễn biến: khung 1 lóe nhỏ, khung 2 bùng nhanh, khung 3 to và sáng nhất, khung 4 đến 5 rách ra và tan dần, khung 6 chỉ còn vài mảnh nhỏ. Hình các khung phải khác nhau thật, không chỉ phóng to thu nhỏ.
-- Phong cách toon vẽ tay: hình khối rõ, 3 đến 4 mảng màu, mép nhọn dứt khoát, viền ngoài đỏ nâu sẫm. KHÔNG tả thực, không khói mờ, không quầng sáng nhòe, không hạt li ti.
-- Màu từ trong ra ngoài: kem #FFF3C4, vàng đồng #E8B84B, cam đất #C8642D, đỏ chu sa #A33A2A, viền #3A1712. Không xanh, không tím, không hồng.
-- Chủ đề trừ tà: lửa bùa, mảnh đồng, tàn tro. Không sao nhiều cánh lòe loẹt, không hoa văn phương Tây.
+- Ảnh ngang tỉ lệ 3:2, nền ĐEN TUYỀN #000000 phẳng, không khói nền, không chữ chú thích, không kẻ khung.
+- Mỗi ảnh là 6 khung liên tiếp của một hiệu ứng, lưới 3 cột 2 hàng, ô bằng nhau, tâm cùng một điểm trong mọi ô, chừa trống quanh mép ô, không lấn ô bên. Hướng sang phải.
+- Khung 1 lóe, khung 2 bùng, khung 3 mạnh nhất, khung 4 đến 6 rách và tan từ chính hình khung 3. Sáu khung đều vẽ mới, không chép khung từ ảnh khác.
+- KHÔNG vẽ người, tay, găng, trừ ảnh ghi "vẽ găng". Chỗ nắm đấm hoặc bàn chân thì để đen trống.
 
-ẢNH 1: TRÚNG ĐÒN. Cú đấm chạm mục tiêu, nhìn ngang. Chớp nhọn tỏa không đều, dài hơn về bên phải, kèm 4 đến 6 mảnh đồng văng ra.
-ẢNH 2: VỆT ĐẤM THẲNG. Luồng khí nén nằm ngang phóng từ trái sang phải, đầu phải bẹt và sáng, đuôi trái nhọn dần. Giữa trống, không có nắm đấm.
-ẢNH 3: QUYỀN KHÍ BAY. Một nắm đấm đồng giống hệt hình G3 trong ảnh 2 (chỉ nắm đấm, bỏ cẳng tay, đủ 4 ngón) bay sang phải, bọc lửa, đuôi lửa kéo về trái. Riêng ảnh này là vòng lặp: nắm đấm giống hệt nhau ở cả 6 khung, chỉ lửa thay đổi, khung 6 nối liền khung 1.
-ẢNH 4: VỆT ĐÁ QUÉT. Vệt lưỡi liềm lửa, quét từ dưới bên trái lên trên bên phải. Khung 1 mới có đoạn đầu, khung 3 đủ lưỡi liềm dày ở giữa nhọn hai đầu, khung 4 đến 6 tan từ đuôi.
-ẢNH 5: DẬM NỨT ĐẤT. Nhìn chếch từ trên, hình elip dẹt, bề ngang gấp đôi bề cao. Vết nứt đen lan từ tâm, khe phát sáng cam, vài tảng đá nảy lên, khung cuối còn vết nứt nguội.
-ẢNH 6: CHƯỞNG TRỜI. Một bàn tay găng đồng khổng lồ úp xuống, thấy mu tay có tấm bát quái như ảnh 2, đúng 4 ngón cộng 1 ngón cái, các ngón khép chỉ xuống dưới, bọc lửa. Khung 1 mới hiện, khung 2 rơi có vệt tốc độ, khung 3 chạm đất tóe lửa, khung 4 đến 6 tan thành tàn lửa.
+LÀM 10 ẢNH, MỖI LẦN MỘT ẢNH, xong dừng chờ tôi gõ "tiếp":
+1. ĐÒN A, đấm nhanh: hai vòng chấn động bằng đồng nung dựng đứng nhìn nghiêng, vòng trước to hơn, xoáy lửa mảnh giữa hai vòng, chớp trắng vàng ở tâm vòng trước. Gọn nhất bộ.
+2. ĐÒN B, đấm mạnh: lửa cuộn quanh chỗ nắm đấm trống, đầu phải nổ thành quạt tia nhọn, đuôi lửa dài kéo về trái.
+3. ĐÒN C, đá: đầu hổ linh hồn kết bằng lửa, chỉ mắt, nanh và viền mặt bằng đồng rực, thân tan vào lửa. Khung 2 miệng khép, khung 3 há miệng gầm, khung 4 vỡ. Khung 2 đến 4 cùng một con hổ.
+4. TRÚNG ĐÒN: chớp nổ nhỏ sắc, tia lửa và mảnh đồng văng. Nhỏ, tan nhanh.
+5. QUYỀN KHÍ BAY, vẽ găng: nắm đấm đồng giống hình G3 trong ảnh 2, bỏ cẳng tay, đủ 4 ngón, bọc lửa, một vòng tràng hạt xoay quanh. Vòng lặp: nắm đấm giống hệt nhau 6 khung, chỉ lửa và tràng hạt chuyển động.
+6. DẬM ĐẤT: nhìn chếch từ trên, elip dẹt ngang gấp đôi cao. Đất đen nứt toác, dung nham trong khe, đá bật lên, khung cuối nguội dần.
+7. VỆT LAO: luồng lửa dài nằm ngang, đầu phải sáng, đuôi trái xé sợi.
+8. VỆT ĐÁ MÓC: lưỡi liềm lửa quét từ dưới trái lên trên phải, có bóng rồng lửa mờ chạy theo.
+9. CHUÔNG HỘ THỂ: chuông đồng cổ khắc chữ triện, thân trong suốt như ánh vàng để thấy người đứng bên trong, vành và quai chuông đặc. Khung 1 đến 2 úp xuống, khung 3 đến 4 rung sáng, khung 5 đến 6 vỡ tan.
+10. CHƯỞNG TRỜI, vẽ găng: bàn tay găng đồng khổng lồ úp xuống, mu tay có tấm bát quái, đúng 4 ngón và 1 ngón cái, ngón chỉ xuống. Khung 1 hiện, khung 2 rơi, khung 3 chạm đất nổ lửa, khung 4 đến 6 tan.
 
 Bắt đầu với ẢNH 1.
 ```
