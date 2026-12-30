@@ -17,3 +17,4 @@
 - `goi_gpt/1_NHAN_VAT.png` trước 30/12 tối là master bản 2 (sai ngón), đã thay bằng bản 3.
 - B6 đá (`B6_da.png`): CHƯA nhận. Dáng chân, thân, cỡ, màu dùng được; cả hai bàn tay ở cả 3 dáng chỉ có 3 ngón (master 4), tấm mu tay bị tròn, dải viền đỏ vai gần bị nhòe. Chờ sửa riêng tay (`goi_gpt/10_SUA_TAY_DA.png`).
 - **BẢNG GĂNG ĐÃ KHÓA 30/12: `master/BANG_GANG.png`** (G1 gần thủ, G2 xa thủ, G3 gần đấm, G4 xa đấm, G5 gần buông). Mọi khung soi găng theo bảng này. Prompt gộp 7 ảnh còn lại: `goi_gpt/PROMPT_GPT.md` (đấm nay 2 dáng mỗi tay: lấy đà, phóng; thu về dùng lại lấy đà và đứng). B6 đá chờ sửa ngón riêng.
+- **C1 đấm tay xa (`C1_dam_xa.png`, 2 dáng A1 lấy đà, A2 phóng): ĐẠT 30/12**, thu 3,76. Soi phóng to: tay gần 4 ngón, tay xa 4 ngón + 1 cái ở cả 2 dáng, đúng bảng găng; đầu lao tới ~50 px so với bàn chân sau (cỡ nguồn/3); khoảng cách hai chân lệch 4% (402/420). Thay hẳn `B4_*`.
