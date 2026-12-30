@@ -9,3 +9,4 @@
 - B4 đấm tay xa: lần 1 (ảnh chụp màn hình) TRẢ LẠI: dáng 2 chỉ 3 ngón, nắm đấm dựng nghiêng; dáng 1 ngón cái màu da, không ra lấy đà. **Luật nắm đấm (chủ game 30/12): lúc duỗi hết tay, mu tay ngửa lên TRÊN, ngón gập xuống DƯỚI** (mẫu `goi_gpt/6_NAM_DAM.png`); áp cho cả B5. Lúc thủ vẫn dựng nắm đấm như master.
 - **B2 dáng 1, 2: ĐẠT 30/12**, dùng `B2_dang12_v2.png` (thu 3,44). Tay sau lưng buông xuống, cổ tay thẳng, nắm tay khuất sau hông; màu đã siết. `B2_chay_b_dang12.png` không dùng nữa. Đủ 6 khung chạy: B1 (3) + v2 (2) + `B2_chay_b_dang3.png` (1). Tỉ lệ khung 6: 2,88.
 - B4 đấm tay xa lần 2 (`B4_dam_xa.png`): dáng 1 và 3 ĐẠT (chân khít 327 px cả 3 dáng). Dáng 2 đúng hướng nắm đấm nhưng ngón trỏ, ngón cái chưa bọc đồng và nắm đấm nhỏ hơn dáng 3: chờ sửa riêng dáng 2.
+- B5 đấm tay gần: ĐẠT 30/12 (`B5_dam_gan.png`, thu 2,95; chân 332/336/333 px). Nắm đấm dáng 2 là mẫu cho mọi cú đấm úp.
