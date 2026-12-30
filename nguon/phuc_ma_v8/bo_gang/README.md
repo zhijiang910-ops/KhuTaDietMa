@@ -5,3 +5,4 @@
 - B2 chạy nửa sau: ĐẠT 30/12 (thay dòng trả lại ở trên). Dáng 1, 2 lấy `B2_chay_b_dang12.png` (dáng 3 của file này thừa ngón, KHÔNG dùng); dáng 3 lấy `B2_chay_b_dang3.png` (dáng 1, 2 của file này sọc đỏ sai chân, KHÔNG dùng). Tỉ lệ thu: B1 2,80; B2 2,88.
 - Màu khung GPT ngả đỏ và sáng hơn gốc: khi ráp dùng `keo(..., gang=True)` trong dong_mau.py. Nửa sau nhịp chạy (B2) còn sáng hơn ở vệt tóc và đỏ, phải siết thêm lúc ráp.
 - Ảnh mẫu gửi GPT cho các lượt còn lại: `goi_gpt/4_MAU_GANG_VA_MAU.png` (góc găng + mã màu).
+- **B2 dáng 1, 2: RÚT DUYỆT 30/12** (chủ game bắt lỗi): tay xa vung ra sau bị bẻ cổ tay 90 độ, ngón chỉ ngược ra sau. Phải như B1 dáng 3: cẳng tay buông xuống, nắm đấm thẳng theo cẳng tay, một phần khuất sau hông. Khi soi phải kiểm cả HƯỚNG CỔ TAY, không chỉ đếm ngón. Dáng 3 (`B2_chay_b_dang3.png`) vẫn đạt.
