@@ -1,6 +1,8 @@
 # PHỤC MA NAM — ART RULER / CHUẨN KIỂM SPRITE
 Ngày 30/12/2026. Áp dụng cho Phục Ma nam, góc 3/4 nhìn sang phải, pipeline sprite sheet. Tài liệu đo trên tư liệu hiện có; không phải master mới và không tự duyệt asset. Tất cả AI phải dùng cùng mốc, không tự vẽ lại thiết kế.
 
+> **CẬP NHẬT (chủ game chốt 30/12/2026):** Phục Ma nam ĐEO GĂNG GIÁP cỡ lớn, thay băng vải cổ tay. Câu "không thêm giáp, găng" ở mục 4 và số đo cẳng tay, nắm tay ở mục 3 không còn áp cho phần từ khuỷu trở ra. Mọi mốc khác (đầu, thân, chân, màu, mặt đất) giữ nguyên. Sau khi duyệt master có găng phải đo găng và bổ sung vào đây. Prompt: `nguon/phuc_ma_v8/goi_gpt/PROMPT_GPT.md`.
+
 ## 1. Nguồn khóa
 Bộ ảnh người dùng gửi `phuc_ma_2_khung_chatgpt.zip`, chứa PNG RGBA 1024×1024. A là mốc chính cho tỉ lệ, màu, mặt và tư thế chạy; B tham chiếu sải chân tiếp đất; C chỉ tham chiếu giải phẫu vai/tay gần khi đấm (không dùng để khóa chiều cao chạy).
 - A_khung_dap.png SHA-256: e14bdec4b8111fc972022621eb8b26381e6154a52d4d3c1112141f2c1fc715eb

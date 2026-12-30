@@ -1,16 +1,32 @@
 # Phục Ma nam: bộ prompt cho ChatGPT
-Theo chuẩn `docs/remake/PHUC_MA_ART_RULER.md`: mẫu khóa là ảnh A, KHÔNG thêm găng, giữ băng vải cổ tay. Không cần vẽ master mới.
-Làm trong MỘT cuộc chat. Mỗi lượt đính kèm 2 ảnh: `MAU_A.png` (luôn là ảnh 1) và ảnh dáng của lượt đó, dán KHUNG CHUNG rồi dán đoạn của lượt.
-Không dùng ảnh GPT vẽ ra làm mẫu cho lượt sau.
+Chủ game chốt 30/12: Phục Ma đeo găng giáp cỡ lớn (ý tưởng cỡ găng từ ảnh tham khảo, thiết kế riêng, KHÔNG gửi ảnh nhân vật game khác cho GPT để khỏi chép hình).
+Phần còn lại theo `docs/remake/PHUC_MA_ART_RULER.md`.
+Làm trong MỘT cuộc chat. Lượt 1 ra master, chủ game duyệt rồi mới sang lượt 2. Từ lượt 2 đính kèm 2 ảnh: MASTER đã duyệt (luôn là ảnh 1) và ảnh dáng của lượt đó, dán KHUNG CHUNG rồi dán đoạn của lượt.
+Luôn dùng lại đúng ảnh master đã duyệt, không lấy khung vừa vẽ làm mẫu.
+
+## LƯỢT 1: master có găng (đính kèm `01_nhan_vat_hien_tai.png`)
+```
+Đây là nhân vật game của tôi. Vẽ lại ĐÚNG nhân vật ở ảnh 1, cùng dáng đứng thủ thế, chỉ thêm đôi GĂNG GIÁP HẠNG NẶNG cỡ lớn ở hai tay.
+Giữ y nguyên: mặt, tóc đuôi ngựa buộc dây đỏ, áo không tay nâu đen viền đỏ, đai đỏ khóa vàng, quần sọc đỏ, dép, nét viền đen dày, kiểu tô bóng, tỉ lệ đầu và thân, thế chân.
+GĂNG: giáp tay cổ xưa phương Đông trấn tà, che kín từ gần khuỷu tới đầu ngón.
+- Cỡ: nắm đấm có găng rộng khoảng 65% bề ngang đầu, tức hơn gấp đôi nắm tay cũ. Bắp tay trần giữ cỡ cũ.
+- Chất: đồng cổ xỉn và sắt đen, mép viền đồng sáng hơn, vài vết xước. Không vàng chóe, không máy móc, không ống dẫn, không đá quý phát sáng, không gai.
+- Mu bàn tay: một tấm đồng lớn đúc mặt sư tử trấn tà đơn giản, ít nét.
+- Cẳng tay: 3 bản giáp xếp lớp, buộc dây vải đỏ chu sa cùng màu đai.
+- Ngón: 4 ngón to và ngón cái bọc khớp giáp, tách rõ từng ngón, mở và nắm được.
+- Hai găng giống hệt nhau, thay cho băng vải cổ tay. Ít chi tiết, khối lớn, nhìn thu nhỏ còn 120 px vẫn rõ.
+Hai nắm đấm không che mặt.
+Ảnh 1536×1024, một nhân vật ở giữa, cả người trong khung, nền xanh lá thuần #00FF00, không bóng đổ, không chữ, không hiệu ứng.
+```
 
 ## KHUNG CHUNG (dán đầu mọi lượt)
 ```
-Ảnh 1 là MẪU KHÓA: lấy đúng mặt, tóc, màu, áo, băng vải cổ tay, dép, nét viền và tỉ lệ từ ảnh này.
+Ảnh 1 là MẪU KHÓA: lấy đúng mặt, tóc, màu, áo, găng giáp, dép, nét viền và tỉ lệ từ ảnh này.
 Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, không lấy màu hay chi tiết. Chỗ nào chữ mô tả khác ảnh 2 thì làm theo chữ.
 Vẽ một ảnh 1536×1024, nền xanh lá thuần #00FF00, các dáng xếp hàng ngang từ trái sang phải, cách nhau rõ, không chạm nhau.
 Mọi dáng cùng cỡ đầu, cùng cỡ người, cùng màu, quay mặt sang phải, chân chạm cùng một đường mặt đất.
 Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN nằm phía người xem, vẽ đè lên thân; tay XA bị thân che một phần.
-Mỗi dáng đúng 2 tay 2 chân, tay liền vai, 5 ngón, băng vải kem ở hai cổ tay, không găng, dép đủ đế nâu đen.
+Mỗi dáng đúng 2 tay 2 chân, tay liền vai, 5 ngón, đủ hai găng giáp đúng cỡ và hoa văn của ảnh 1 (ảnh 2 chưa có găng), dép đủ đế nâu đen.
 Không bóng đổ, không vệt chuyển động, không hiệu ứng, không chữ.
 ```
 
