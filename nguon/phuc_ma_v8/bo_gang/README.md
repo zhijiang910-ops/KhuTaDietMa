@@ -29,3 +29,4 @@
 - C7 gục (`C7_guc.png`): CHƯA nhận. Dáng ngã đúng cả 3. Tay sai: tay xa dáng 1, 2 có 3 ngón; tay gần dáng 1 thò ngón cái, dáng 2, 3 có 3 ngón; tấm mu tay vuông bo tròn thay vì hình khiên. Ảnh sửa: `goi_gpt/16_SUA_TAY_GUC.png`.
 - **C7 gục: ĐẠT 30/12** (bản sửa): tay gần 4 ngón cả 3 dáng, tay xa 4 + cái, hình khiên. Lệch nhỏ chấp nhận: dáng 1 cổ tay gần có thêm một vành đồng, khung này chỉ hiện khoảng 0,1 giây.
 - Đo màu 20 khung đã nhận (`do_mau_gang.py <thư mục tạm>`, 30/12): áo, tóc, đồng lệch master khoảng 0-3 độ sáng; đỏ lệch nhiều nhất ở a (tới 5,5 đơn vị, C7 dáng 2), riêng khung nằm C7 dáng 3 lệch hơn (áo tối hơn 5,5, đỏ kém 9) vì ranh tóc/áo không áp được: đặt riêng lúc đóng gói.
+- **C8 đá: ĐẠT 30/12** (`C8_da.png`), đủ 4 ngón cả hai tay. **ĐỦ 24 KHUNG, đã vào game** (cache `3012pm19`): `dong_goi_gang.py`.

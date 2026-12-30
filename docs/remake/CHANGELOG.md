@@ -1,6 +1,13 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## Phục Ma đeo găng: 24 khung mới + hiệu ứng đấm A, B (30/12/2026) · WIP, chờ chủ game duyệt trong game
+- Thay cả bộ 48 khung cũ bằng 24 khung ChatGPT vẽ từ `master/MASTER_GANG.png` và `BANG_GANG.png`; ảnh gốc `nguon/phuc_ma_v8/bo_gang/` (B3, C1-C8). Đóng gói `cong_cu/claude/phuc_ma/dong_goi_gang.py`; `dong_goi.py` là bản không găng cũ, đừng chạy lại. Atlas 798 KB (trước 1.363 KB).
+- `hero_pm.js`: duỗi tay sớm hơn mốc sát thương khoảng 20 ms, giữ 175-190 ms rồi thu. Bỏ `run_start`.
+- Hiệu ứng A (hai vòng ôm tay), B (đấm lửa) tả thực: `vfx_ab.webp`, `PM8.vfx`, `PM8.front`; lớp sau vẽ sau người, lớp trước vẽ trên mọi quái. Thay `tc_hpk_a_shock`, `tc_hpk_b_arc` chỉ khi là Phục Ma nam.
+- Test: unit 20/20, P0 14/14, parity quyen_kit khớp (sát thương không đổi), 0 lỗi trang. Quay: `quay_game.js <ra> chay|danh|guc`. Chưa thử iPhone/Safari thật.
+- Còn dùng VFX cũ: C hổ, Q, F, C1/C2, V, X, vệt lướt. Điểm yếu đã thấy: khói tròn mờ lúc X chạm đất; quái chớp trắng đặc che bớt hiệu ứng đấm.
+
 ## Phục Ma: đồng màu mọi khung (30/12/2026)
 - `dong_mau.py` (chạy trong `dong_goi.py`) kéo màu 48 khung về khung đứng gốc, tách riêng tóc · áo quần · đỏ · sáng, khớp theo từng mức sáng; ảnh nguồn không đổi. Bản đầu gộp tóc với áo quần rồi lấy trung bình nên số đẹp mà mắt vẫn thấy tóc nâu, chủ game trả lại.
 - Lệch lớn nhất (Lab, mức sáng xấu nhất): tóc 10,2 còn 1,8; da/kem/vàng 15 còn 1,6; đỏ 10,1 còn 6,9; vùng sáng nhất của áo quần gần như giữ nguyên (11,7 và 11,4) vì lẫn viền vàng.

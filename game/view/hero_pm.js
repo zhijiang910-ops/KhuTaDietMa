@@ -1,5 +1,5 @@
 /* Phục Ma (phái quyền, nam): vẽ nhân vật bằng sprite sheet v8. Chỉ ĐỌC trạng thái trận, không đổi hitbox, tốc độ, sát thương, nhịp đánh.
- * Tắt để so với bản cũ: ?pm8=0. Neo chân tại (P.x,P.y). Sheet: nguon/phuc_ma_v8, đóng gói: cong_cu/claude/phuc_ma/dong_goi.py */
+ * Tắt để so với bản cũ: ?pm8=0. Neo chân tại (P.x,P.y). Khung đeo găng + hiệu ứng đấm A, B: nguon/phuc_ma_v8/bo_gang, đóng gói: cong_cu/claude/phuc_ma/dong_goi_gang.py */
 (function () {
   'use strict';
   var D = window.PM8_DATA, RS = 120 / 203;/* cao 203 px nguồn -> 120 px trong thế giới, bằng Huyền Mặc */
@@ -7,16 +7,18 @@
   window.PM8 = S;
   var SINK = 3;/* hạ người để đế giày nằm trên mặt bóng, không đứng ở mép trên */
   var st = { k: '', t0: 0, av: 0, hurt: 0, hitT0: -9, mov: false, movT0: -9, brk: 0, brkT0: -9, atk: null, G: null, face: 0 }, bk = {}, nb = 0;
-  /* mốc bắt đầu từng khung (ms). Dáng duỗi hết rơi đúng lúc game gây sát thương: A 82, B 77, C 163 ms */
+  /* mốc bắt đầu từng khung (ms). Dáng duỗi hết hiện trước lúc game gây sát thương (A 82, B 77, C 163 ms) một khung */
   var TL = {
-    attack: { an: 'punch_left', D: 190, m: [[1, 0], [2, 40], [3, 75], [4, 200], [5, 255], [6, 320], [-1, 390]] },
-    attack2: { an: 'punch_right', D: 180, m: [[0, 0], [1, 22], [2, 68], [3, 215], [4, 285], [-1, 370]] },
-    attack3: { an: 'kick', D: 340, m: [[0, 0], [1, 95], [2, 145], [3, 320], [4, 395], [-1, 480]] }
+    attack: { an: 'punch_left', D: 190, m: [[0, 0], [1, 60], [0, 235], [-1, 310]] },
+    attack2: { an: 'punch_right', D: 180, m: [[0, 0], [1, 55], [0, 245], [-1, 320]] },
+    attack3: { an: 'kick', D: 340, m: [[0, 0], [1, 125], [2, 335], [-1, 430]] }
   };
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
     if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; i.onerror = function () { S.fail = true; end(); };
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm18';
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm19';
+    var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
+    v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_ab.webp?v=3012pm19';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
   function bake(n, s, kind) {
@@ -54,12 +56,27 @@
     var L = TL[st.atk.a], k = st.atk.k, r = null; for (var i = 0; i < L.m.length; i++) if (ms >= L.m[i][1] * k) r = L.m[i][0];
     return r < 0 || r == null ? null : set(L.an, r);
   }
+  /* hiệu ứng đấm A (hai vòng ôm tay), B (đấm lửa): gắn vào đầu nắm đấm lúc duỗi hết tay, đứng yên tại đó rồi tan. Lớp 0 sau người, lớp 1 trước người */
+  var VT = { attack: ['va', [0, 33, 66, 150, 215], 275], attack2: ['vb', [0, 33, 66, 165, 215], 280] };
+  S.vx = [];
+  S.vfx = function (HERO, P) { return !!S.vok && S.active(HERO, P); };
+  function vdraw(c, G, k) {
+    for (var i = S.vx.length; i--;) {
+      var e = S.vx[i], ms = (G.t - e.t0) * 1000, T = VT[e.a], j = 0, r;
+      if (e.G !== G || ms < 0 || ms >= T[2]) { S.vx.splice(i, 1); continue; }
+      while (j < T[1].length - 1 && ms >= T[1][j + 1]) j++;
+      r = D.v[D[T[0]][j][k]]; if (!r) continue;
+      var s = RS / D.vk, q = T[2] - ms; c.save(); c.translate(e.x, e.y); c.scale(e.d, 1); if (q < 45) c.globalAlpha *= q / 45;
+      c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(S.vimg, r[0], r[1], r[2], r[3], r[4] * s, r[5] * s, r[2] * s, r[3] * s); c.restore();
+    }
+  }
+  S.front = function (c, G) { if (S.vx.length && S.vok) vdraw(c, G, 1); };/* lớp trước vẽ sau mọi quái (index.html gọi trước drawFx) để quái đứng sát không che */
   /* chọn khung cho nhân vật trong trận */
   function pick(an, P, G, fi) {
-    if (st.G !== G) { st.G = G; st.atk = null; st.face = 0; st.hitT0 = st.movT0 = st.brkT0 = -9; st.av = st.hurt = st.brk = 0; st.mov = false; }
+    if (st.G !== G) { st.G = G; S.vx = []; st.atk = null; st.face = 0; st.hitT0 = st.movT0 = st.brkT0 = -9; st.av = st.hurt = st.brk = 0; st.mov = false; }
     var t = G.t, pose = P.attackPose, n;
     if (P.deadAt) return set('death', byMs('death', performance.now() - P.deadAt));
-    if (P._xp) { st.atk = null; n = t - P._xp.t0; return n < 0.1 ? set('punch_right', 0) : n < 0.42 ? set('slam', 0) : n < 0.8 ? set('slam', 1) : n < 0.9 ? set('punch_right', 3) : set('punch_right', 4); }/* lấy đà, bước chân trước lên giơ tay, đè chưởng xuống trước lúc bàn tay lớn chạm đất (0,48 s) */
+    if (P._xp) { st.atk = null; n = t - P._xp.t0; S.vx = []; return n < 0.42 ? set('slam', 0) : n < 0.85 ? set('slam', 1) : set('idle', 3); }/* giơ tay, đè chưởng xuống trước lúc bàn tay lớn chạm đất (0,48 s) */
     if (P.av > st.av + 1e-6) {/* vừa bắt đầu một đòn */
       var kick = pose === 'tc_risingkick_c2' || pose === 'tc_sidekick_c1', a = kick ? 'attack3' : /^attack/.test(an) ? an : P.avAnim && TL[P.avAnim] ? P.avAnim : 'attack';
       st.atk = { t0: t, a: a, k: Math.max(0.6, Math.min(2.2, (P.avTotal || 0.2) * 1000 / TL[a].D)) };
@@ -73,7 +90,7 @@
       if (P.moving && !(P.av > 0) || an === 'run') { if (t - st.atk.t0 > 0.02) st.atk = null; }
       if (st.atk && (n = atkFrame((t - st.atk.t0) * 1000)) != null) return n; st.atk = null;
     }
-    if (P.moving) return t - st.movT0 < 0.1 ? set('run_start', t - st.movT0 < 0.05 ? 1 : 2) : set('run', Math.floor((P.runPh || 0) / 24) % D.an.run.f.length);
+    if (P.moving) return set('run', Math.floor((P.runPh || 0) / 24) % D.an.run.f.length);
     if (t - st.hitT0 < 0.42) return set('hit', byMs('hit', (t - st.hitT0) * 1000));
     if (t - st.brkT0 < 0.29) return set('run_stop', byMs('run_stop', (t - st.brkT0) * 1000));
     return set('idle', byMs('idle', t * 1000, true));
@@ -97,9 +114,10 @@
     if (main && P && G) { f = faceOf(an, P, f); if (P.deadAt) { alpha = 1; hurt = false; } }/* gục: thời gian trận đứng lại nên chớp bất tử bị kẹt, vẽ đặc */
     var r = D.f[n], m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, rs = RS * sc / (HERO.SC || 1), s = rs * dev, ga = c.globalAlpha, b;
     if (main && P) y += (P._xLift || 0) + SINK;
+    if (main && P && G && st.atk && S.vok && !st.atk.v && VT[st.atk.a] && r.length > 6) { st.atk.v = 1; S.vx.push({ G: G, a: st.atk.a, t0: G.t, x: x + r[6] * rs * (f < 0 ? -1 : 1), y: y + r[7] * rs, d: f < 0 ? -1 : 1 }); }
     c.save();
     if (main && P) {/* bóng đổ ôm hai bàn chân, luôn nằm dưới đất dù người nhấc lên */
-      var lie = S.clip === 'death' && S.i > 2, F = feet(n), dir = f < 0 ? -1 : 1, up = -(P._xLift || 0), k = up > 0 ? Math.max(0.35, 1 - up / 90) : 1;
+      var lie = S.clip === 'death' && S.i > 0, F = feet(n), dir = f < 0 ? -1 : 1, up = -(P._xLift || 0), k = up > 0 ? Math.max(0.35, 1 - up / 90) : 1;
       var E = function (x, y, a, b, o) { c.fillStyle = 'rgba(0,0,0,' + o * k + ')'; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 6.2832); c.fill(); };
       E(P.x + (lie ? -18 * dir : 0), P.y, lie ? 52 : 34, lie ? 9 : 8, 0.34);/* bóng loang của thân */
       if (!lie) {
@@ -107,6 +125,7 @@
       }
     }
     if (alpha != null) c.globalAlpha = ga * alpha;
+    if (main && G && S.vok) vdraw(c, G, 0);
     c.translate(x, y); c.scale(f < 0 ? -1 : 1, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     b = bake(n, s); c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev);
     if (hurt) { c.globalAlpha *= 0.28; b = bake(n, s, 'w'); c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev); }
