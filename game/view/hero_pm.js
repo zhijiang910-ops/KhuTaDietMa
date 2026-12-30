@@ -17,11 +17,11 @@
   };
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
-    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; i.onerror = function () { S.fail = true; end(); };
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm30';
+    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm31&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm31';
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
-    v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_abc' + (CU ? '_cu' : '') + '.webp?v=3012pm30';
-    var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3012pm30';
+    v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_abc' + (CU ? '_cu' : '') + '.webp?v=3012pm31';
+    var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3012pm31';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
   function bake(n, s, kind) {
@@ -74,7 +74,9 @@
     else if (t < 0.60) { u = (t - 0.48) / 0.12; k = 1.08 - 0.08 * u; }
     if (t > XE - 0.12) a = (XE - t) / 0.12;
     c.save(); c.translate(x, y - up); c.scale(k, k); c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-    c.drawImage(S.ximg, j % 3 * 512, (j / 3 | 0) * 512, 512, 512, -XW * 0.5, -XW * 0.62, XW, XW); c.restore(); return true;
+    c.drawImage(S.ximg, j % 3 * 512, (j / 3 | 0) * 512, 512, 512, -XW * 0.5, -XW * 0.62, XW, XW); c.restore();
+    var q = S.last; if (q && t > 0.3) { c.save(); c.setTransform(q.m); c.globalAlpha = q.a; c.imageSmoothingEnabled = true; c.drawImage(q.b, q.x, q.y, q.w, q.h); c.restore(); }/* người đứng trước bàn tay, không bao giờ bị che */
+    return true;
   };
   S.vx = [];
   S.vfx = function (HERO, P) { return !!S.vok && S.active(HERO, P); };
@@ -133,7 +135,7 @@
   S.active = function (HERO, P) { return S.on && !S.fail && !!HERO && HERO.id === 'hero_nam_qy' && !(P && P.form === 'god'); };
   /* main: vẽ nhân vật trong trận; ngoài ra là sảnh, ảnh đại diện, tàn ảnh. Trả false để game dùng cách vẽ cũ. */
   S.draw = function (c, main, an, fi, x, y, f, sc, alpha, hurt, HERO, P, G) {
-    if (!S.active(HERO, main ? P : null)) return false; if (!S.ok) { S.load(); return true; }
+    if (!S.active(HERO, main ? P : null)) return false; if (!S.ok) { S.load(); return Date.now() - S.t0 < 2500; }/* quá 2,5 giây chưa có ảnh thì tạm vẽ hình cũ, không để nhân vật tàng hình */
     var n = main && P && G ? (S.cur = pick(an, P, G, fi)) : an === 'idle' || !G ? D.an.idle.f[byMs('idle', performance.now(), true)] : S.cur;
     if (main && P && G) { f = faceOf(an, P, f); if (P.deadAt) { alpha = 1; hurt = false; } }/* gục: thời gian trận đứng lại nên chớp bất tử bị kẹt, vẽ đặc */
     var r = D.f[n], m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, rs = RS * sc / (HERO.SC || 1), s = rs * dev, ga = c.globalAlpha, b;
@@ -151,7 +153,8 @@
     if (alpha != null) c.globalAlpha = ga * alpha;
     if (main && G && S.vok) { c.save(); if (S.base) c.setTransform(S.base); vdraw(c, G, 0); c.restore(); }/* lớp sau dùng hệ tọa độ chưa nghiêng theo dáng, nếu không sẽ lệch lớp trước thành hình kép */
     c.translate(x, y); c.scale(f < 0 ? -1 : 1, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-    b = bake(n, s); c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev);
+    b = bake(n, s); if (main && P && G) S.last = { G: G, t: G.t, m: c.getTransform(), a: c.globalAlpha, b: b, x: r[4] * rs - 2 / dev, y: r[5] * rs - 2 / dev, w: b.width / dev, h: b.height / dev };
+    c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev);
     if (hurt) { c.globalAlpha *= 0.28; b = bake(n, s, 'w'); c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev); }
     c.restore(); return true;
   };

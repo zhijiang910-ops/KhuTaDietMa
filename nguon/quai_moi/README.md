@@ -1,0 +1,4 @@
+# Quái mới cho Remake 2.0
+- `Y_TUONG_1_gemini.png` (30/12, Gemini): 4 ý tưởng quái làng hoang: vại ma, ván quan tài, xác đeo chuông, mầm cây đội nón. CHỜ chủ game chọn. Thử trên map Hoang Thôn cỡ 852x393: vại ma đọc rõ nhất.
+- Khi vẽ lại: bỏ chữ Hán sai và chữ giả trên bùa, bỏ dấu sao Gemini, thêm điểm sáng riêng cho ván quan tài và nón để không chìm vào nền nâu.
+- `VAI_MA_mau.png`: ảnh mẫu gửi ChatGPT vẽ khung.

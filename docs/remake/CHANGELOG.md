@@ -1,6 +1,11 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## 30/12 · Phục Ma: không còn cảnh mất nhân vật
+- Chưởng X: vẽ lại người trước bàn tay (`S.last`), không bị che lúc tay chạm đất.
+- Ảnh nhân vật tải lỗi: thử lại 3 lần; quá 2,5 giây hoặc lỗi hẳn thì tạm dùng hình cũ, không để trống. Đã thử 3 kiểu mạng xấu (lỗi 2 lần, lỗi hẳn, treo).
+- Kiểm: unit 20/20, P0 14/14, parity quyen_kit lệch 0. Chưa thử iPhone thật.
+
 ## 30/12 · Phục Ma: chưởng trời X bàn tay mới · WIP, đĩa bát quái trên tay là hình tạm
 - `T5_chuong_x2_gpt.png` đóng gói bằng `dong_goi_x.py` ra `vfx_x.webp` (kim loại tối giữ đặc). `PM8.palm`: hiện trên cao, giáng, chạm đúng 0,48 giây như cũ, đè, vỡ tàn lửa. Bỏ cột lửa cũ với Phục Ma nam.
 - Quái đứng sát: dời hình tay và hố ra xa người tối đa 62 px (`PM8.palmDx`), vùng sát thương giữ nguyên.
