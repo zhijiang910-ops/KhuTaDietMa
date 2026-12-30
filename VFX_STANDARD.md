@@ -15,3 +15,17 @@
 | Rung màn hình | make-pro `camera/ShakingCamera.gd` | Biên độ 6, tắt dần 0,8 giây | Có tùy chọn tắt |
 
 Thứ tự một đòn: lấy đà, vệt chém, khung va chạm trùng `hit`, tia và mảnh vụn, tan.
+
+## Hướng VFX Remake 2.0 (30/12)
+**Chủ game chọn:** nhân vật toon viền đen, VFX tả thực (lửa nhiều lớp, đồng cổ, không viền đen). Ảnh mẫu `nguon/phuc_ma_v8/goi_gpt/15_PHONG_CACH_VFX.png`. Nền map vẽ chi tiết nên VFX tả thực hợp map; đã thử đè lên map Hoang Thôn.
+
+Các luật dưới đây do Claude ĐỀ XUẤT, chờ chủ game duyệt:
+1. Một phong cách cho mọi phái, quái, trùm. Không trộn VFX hoạt hình.
+2. Không vẽ tay, chân, người trong VFX. Ngoại lệ: quyền khí bay và chưởng trời, găng phải đúng `BANG_GANG`.
+3. Không che mặt nhân vật; phần ôm tay phải tách trước/sau.
+4. Cỡ so với chiều cao nhân vật: đánh thường tối đa 0,7 lần; chiêu thường 1,2; đại chiêu 2,5.
+5. Thời gian: đánh thường tối đa 0,3 giây, trúng đòn 0,2 giây.
+6. Mỗi phái một dải màu. Phục Ma: trắng vàng, đồng, cam, đỏ thẫm. Vùng cảnh báo của quái không dùng dải màu của phái.
+7. Không chữ giả. Chỉ quẻ bát quái hoặc chữ Hán có thật.
+8. Kiểm ở cỡ thật trên điện thoại 852x393 và trên nền tối lẫn nền sáng trước khi nhận.
+9. Nguồn nền đen, lưới 3x2; khung 6 thường dính dấu Gemini nên thiết kế để dùng 5 khung.
