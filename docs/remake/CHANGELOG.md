@@ -1,6 +1,9 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## 30/12 · Bỏ vòng vàng Hổ Khiếu (chủ game: chướng mắt)
+- Phục Ma nam: `tc_auto_roar` không còn vẽ, thay bằng bụi thấp và vài tàn lửa (`pmgam`, 1/3 giây). Sát thương, tầm, kéo quái giữ nguyên. unit 20/20, P0 14/14, parity quyen_kit lệch 0.
+
 ## 30/12 · Quái mới đầu tiên (Vại Ma) và ánh nến quanh Phục Ma · chờ chủ game duyệt
 - `game/view/quai_moi.js`: Vại Ma 12 khung thay hình Ma Trơi (`hoa`), không đổi chỉ số hay cách đánh. `?quaicu=1` xem hình cũ. Đóng gói `dong_goi_quai.py`.
 - `anhNen`: vũng sáng ấm lập lòe dưới chân nhân vật, tắt khi Giảm hiệu ứng, `?nen=0` để so.
