@@ -23,3 +23,4 @@
 - **C2 đấm tay gần: ĐẠT 30/12** (bản sửa, tay xa khuất sau lưng; nguồn webp). Ráp thử combo: `cong_cu/claude/phuc_ma/thu_dam_gang.py`. Còn phải chỉnh lúc ráp: dáng lấy đà B1 cao hơn đứng ~10 px nguồn nên đầu hơi nhô, chân trước B2 xa hơn B1.
 - **C4 chạy 4, 5, 6: ĐẠT 30/12** (`C4_chay_b.png`, webp), thu 3,0. Tay gần 4 ngón, tay xa 4 + cái, cỡ găng đã về bằng master. Lệch nhỏ chấp nhận: tay sau lưng ở chạy 4, 5 không có dây đỏ, chạy 3 thì có. Đủ 6 khung chạy (C3 + C4), ráp thử: `thu_chay_gang.py`.
 - V1 VFX trúng đòn: xem `../vfx_gemini/README.md`.
+- C5 chưởng (`C5_chuong.png`): CHƯA nhận. Dáng 1 tay mở đúng (4 ngón + cái bên phải), dáng 2 tay đè đúng 4 ngón, chân đứng yên một chỗ. Hai chỗ sửa: dáng 1 nắm tay xa ngón út không bọc đồng (nhìn thành 3 ngón); dáng 2 người đứng thẳng như dáng 1, chỉ cánh tay đổi, không có lực đè (lỗi giống cú đấm bản cũ).
