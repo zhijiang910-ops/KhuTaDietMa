@@ -27,15 +27,13 @@
    "loop": false
   },
   "run": {
-   "file": "run_6x1.png",
-   "frames": 6,
+   "file": "run_4x1.png",
+   "frames": 4,
    "ms": [
-    80,
-    80,
-    80,
-    80,
-    80,
-    80
+    85,
+    75,
+    85,
+    75
    ],
    "loop": true
   },
@@ -115,6 +113,5 @@
    ],
    "loop": false
   }
- },
- "ghi_chu_run": "run_6x1 dung tu run_4x1 bang cong_cu/claude/phuc_ma/chay_v9.py"
+ }
 }

@@ -1,9 +1,10 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
-## Phục Ma: chạy 6 khung, tay đánh ngược chân (30/12/2026)
+## Phục Ma: gỡ bản chạy 6 khung ghép tay (30/12/2026)
 - Chủ game chốt: làm SPRITESHEET, KHÔNG dùng rig xương. `nguon/master_rig` chỉ để tham khảo.
-- `run_6x1.png` dựng từ `run_4x1.png` bằng `cong_cu/claude/phuc_ma/chay_v9.py`; 24 px đường chạy mỗi khung. Clip: `phuc_ma_chay_6_khung.mp4`. Chờ chủ game duyệt.
+- Bản 6 khung (`1fd010e`) cắt ghép tay, chủ game chê "như dị tật", phạm luật "không ghép, vá frame": đã gỡ, game về 4 khung vẽ gốc v8.
+- 2 khung mới do ChatGPT vẽ, chờ chủ game gửi ảnh: `nguon/phuc_ma_v8/cho_chatgpt_ve/PROMPT.md`.
 
 ## Chỉ còn nhân vật nam (30/12/2026, chủ game chốt)
 - Bỏ nút Nam/Nữ ở màn tạo nhân vật và Luyện Công; hồ sơ nữ đã có tự đổi sang nam, tiến độ giữ nguyên; không tải ảnh đại diện nữ. File ảnh nữ còn trong repo, không dùng.
