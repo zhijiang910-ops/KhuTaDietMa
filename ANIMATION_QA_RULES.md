@@ -14,7 +14,7 @@
 | Lưới lật | ≤ 3,5 % diện tích lớp trong clip, 6 % ở dáng thử |
 | Tự chồng lưới | ≤ 6 % |
 | Mảnh rời, lỗ thủng trong một nhóm bộ phận | ≤ 60, ≤ 30 điểm (chân 90) |
-| Trượt chân trụ | ≤ 3 px (run_stop miết có chủ ý ≤ 46) |
+| Trượt chân trụ | ≤ 3 px (chỉ `hit` được miễn: hai chân bị đẩy lùi, ≤ 22) |
 | Lún đất | ≤ 8 px dưới vạch 731, tức 3 px dưới đế giày master; nằm gục ≤ 24 |
 | Clip nối về idle | ≤ 1 px |
 | Lệch với spine-core | < 0,5 px |
@@ -34,3 +34,7 @@ Ngoại lệ phải ghi trong `MIEN` kèm lý do. Không nới ngưỡng chung �
 - Vai A nâng quá -130° còn lộ góc vai áo.
 - Phần vải dựng bù trơn hơn bản gốc, ít nếp.
 **Chưa kiểm:** engine game, máy thật, Unity, Spine Editor, bộ đồ và nhân vật thứ hai.
+
+## Ba lỗi phải xác nhận mỗi lần bàn giao
+`qa_rig.py` in sẵn một dòng: hở cổ chân (≤ 3 px), tay lệch tỉ lệ (≤ 5 %, chỉ 1-2 khung lúc ra đòn), ống tay rời cẳng tay (≤ 1,5 px).
+Chạy trong game: `node tools/qa_runtime.cjs` đo trượt chân ở 300 / 500 / 770 / 1000 px mỗi giây (≤ 4 px).

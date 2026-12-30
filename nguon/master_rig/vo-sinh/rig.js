@@ -6,7 +6,7 @@ const CORE = [ // [tên, cha, gốc x y, ngọn x y, lò xo [Hz, hãm]]
   ['root', null, 215, 725, 215, 690], ['hip', 'root', 215, 500, 215, 440], ['chest', 'hip', 220, 435, 222, 300], ['head', 'chest', 222, 278, 222, 120],
   ['pony1', 'head', 165, 72, 95, 95, [2.4, .3]], ['pony2', 'pony1', 95, 95, 70, 160, [2, .26]], ['pony3', 'pony2', 70, 160, 62, 230, [1.8, .24]],
   ['clA', 'chest', 143, 322, 180, 300], ['armA1', 'clA', 143, 322, 114, 396], ['armA2', 'armA1', 114, 396, 106, 452], ['haA', 'armA2', 106, 452, 102, 505], ['wpA', 'haA', 102, 492, 182, 492],
-  ['clB', 'chest', 285, 318, 250, 300], ['armB1', 'clB', 285, 318, 306, 398], ['armB2', 'armB1', 306, 398, 325, 452], ['haB', 'armB2', 325, 452, 337, 505], ['wpB', 'haB', 336, 490, 416, 490],
+  ['clB', 'chest', 272, 330, 245, 305], ['armB1', 'clB', 272, 330, 306, 398], ['armB2', 'armB1', 306, 398, 325, 452], ['haB', 'armB2', 325, 452, 337, 505], ['wpB', 'haB', 336, 490, 416, 490],
   ['peA', 'hip', 170, 500, 215, 480], ['thA', 'peA', 170, 500, 158, 612], ['shA', 'thA', 158, 612, 148, 690], ['ftA', 'shA', 148, 690, 148, 725],
   ['peB', 'hip', 262, 500, 215, 480], ['thB', 'peB', 262, 500, 278, 612], ['shB', 'thB', 278, 612, 287, 690], ['ftB', 'shB', 287, 690, 287, 725],
   ['skA', 'hip', 195, 440, 191, 482, [4.2, .5]], ['skA2', 'skA', 191, 482, 187, 522, [3.6, .42]], ['skA3', 'skA2', 187, 522, 183, 562, [3, .36]],
@@ -17,7 +17,7 @@ const CORE = [ // [tên, cha, gốc x y, ngọn x y, lò xo [Hz, hãm]]
 const JOINTS = {
   waist: { a: 'hip', b: 'chest', n: 2, up: [215, 520], in: 24, out: 24 }, neck: { a: 'chest', b: 'head', n: 2, up: [221, 420], in: 24, end: 74 },
   shoA: { a: 'clA', b: 'armA1', n: 4, up: [205, 285], in: 24, out: 12, min: .42 }, elA: { a: 'armA1', b: 'armA2', n: 5, up: [143, 322], in: 12, out: 12 }, wrA: { a: 'armA2', b: 'haA', n: 2, up: [114, 396], in: 44, out: 16 },
-  shoB: { a: 'clB', b: 'armB1', n: 4, up: [235, 285], in: 24, out: 12, min: .42 }, elB: { a: 'armB1', b: 'armB2', n: 5, up: [285, 318], in: 12, out: 12 }, wrB: { a: 'armB2', b: 'haB', n: 2, up: [306, 398], in: 44, out: 16 },
+  shoB: { a: 'clB', b: 'armB1', n: 4, up: [235, 285], in: 24, out: 12, min: .42 }, elB: { a: 'armB1', b: 'armB2', n: 5, up: [272, 330], in: 12, out: 12 }, wrB: { a: 'armB2', b: 'haB', n: 2, up: [306, 398], in: 44, out: 16 },
   hiA: { a: 'peA', b: 'thA', n: 4, up: [170, 420], in: 24, out: 16 }, knA: { a: 'thA', b: 'shA', n: 5, up: [170, 500], in: 10, out: 10 }, anA: { a: 'shA', b: 'ftA', n: 2, up: [158, 612], in: 30, out: 20 },
   hiB: { a: 'peB', b: 'thB', n: 4, up: [262, 420], in: 24, out: 16 }, knB: { a: 'thB', b: 'shB', n: 5, up: [262, 500], in: 10, out: 10 }, anB: { a: 'shB', b: 'ftB', n: 2, up: [278, 612], in: 30, out: 20 }
 };
@@ -28,8 +28,8 @@ const REGIONS = {
   hair: { chain: ['pony1', 'pony2', 'pony3'] }, skirtA: { drape: [['hip', 432], ['skA', 470], ['skA2', 512], ['skA3', 556]] }, skirtB: { drape: [['hip', 432], ['skB', 468], ['skB2', 506], ['skB3', 544]] }
 };
 // Giới hạn khớp (độ). Vượt là rig tự chặn, QA báo clip nào chạm trần.
-const LIMITS = { hr: [-24, 26], ch: [-24, 24], hd: [-30, 30], a1: [-145, 80], a2: [-108, 18], wa: [-45, 45], b1: [-105, 95], b2: [-112, 10], wb: [-45, 45], fa: [.94, 1.06], sa: [-20, 56], sb: [-32, 20], la: [-20, 66], lb: [-44, 20] };
-const GOI_MAX = 122; // gối gập tối đa (độ), chặn ngay trong IK
+const LIMITS = { hr: [-24, 26], ch: [-24, 24], hd: [-30, 30], a1: [-145, 80], a2: [-108, 18], wa: [-45, 45], b1: [-105, 95], b2: [-128, 10], wb: [-45, 45], fa: [.96, 1.05], sa: [-20, 56], sb: [-32, 20], la: [-20, 66], lb: [-44, 20] };
+const GOI_MAX = 135, CO_CHAN = [-45, 46]; // độ: gối gập tối đa; cổ chân gập mu / duỗi mũi so với cẳng chân. Cả hai chặn ngay trong IK
 const BONES = CORE.map(([id, parent, x, y, tx, ty, p]) => ({ id, name: id, parent, x, y, tx, ty, phys: !!p, freq: p ? p[0] : 0, damp: p ? p[1] : 0 }));
 const CB = Object.fromEntries(BONES.map(b => [b.id, b]));
 for (const j in JOINTS) { const J = JOINTS[j], b = CB[J.b], i = BONES.indexOf(b); J.x = b.x; J.y = b.y; J.id = [J.a]; // chèn ngay sau xương con để góc của con đã tính xong

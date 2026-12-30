@@ -27,7 +27,10 @@ if 'game' in sys.argv[5]:
     big=N.resize((int(N.width*1.0),N.height))
     for i,(x,t) in enumerate(zip(m['x'],m['ten'])):
         a=im(f'{moi}/chuoi_{i:03}.png');b=a.resize((int(640*s),int(420*s)),Image.LANCZOS);o=big.copy();fx=690+x*.5*s;fy=740;d=ImageDraw.Draw(o,'RGBA')
-        cx=fx-(70 if t=='death' and i>len(m['x'])-40 else 0);d.ellipse((cx-32,fy-8,cx+32,fy+8),fill=(0,0,0,110));o.paste(b,(int(round(fx-(300+107)*s)),int(round(fy-(45+365)*s))),b)
+        e=Image.new('RGBA',(o.width*3,240),(0,0,0,0))
+        for q in m['bong'][i]:
+            l=Image.new('RGBA',e.size,(0,0,0,0));k=.5*s*3;X=fx*3+(q[0]-215)*k;ImageDraw.Draw(l).ellipse((X-q[1]*k,120-q[2]*k,X+q[1]*k,120+q[2]*k),fill=(8,6,10,int(255*min(1,q[3]*1.45))));e.alpha_composite(l)
+        e=e.resize((o.width,80),Image.LANCZOS);o.paste(e,(0,int(fy)-41),e);o.paste(b,(int(round(fx-(300+107)*s)),int(round(fy-(45+365)*s))),b)
         w=640;L=o.crop((int(min(max(0,fx-320),N.width-w)),200+0,int(min(max(0,fx-320),N.width-w))+w,560)).resize((1280,720),Image.LANCZOS) if False else o.crop((int(fx-320),470,int(fx+320),830)).resize((1280,720),Image.LANCZOS)
         d=ImageDraw.Draw(L);d.text((20,16),T[t],fill=(240,236,220),font=F(28),stroke_width=2,stroke_fill=(0,0,0));v.stdin.write(L.tobytes())
     v.stdin.close();v.wait()

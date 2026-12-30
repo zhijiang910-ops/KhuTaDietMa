@@ -17,6 +17,11 @@ function keyed(keys) { // mỗi tham số chỉ nội suy qua các khóa có ghi
 }
 // Nhón gót: cổ chân lệch bao nhiêu khi bàn chân xoay r độ quanh mũi giày, để mũi giày đứng yên
 const toe = r => { const c = Math.cos(r*RAD), n = Math.sin(r*RAD); return [47 - 47*c + 38*n, 38 - 47*n - 38*c]; };
+const heelB = P => { if (P.Br < 0) { const [x, y] = heel(P.Br); P.Bx += x; P.By += y; } return P; };
+// Đổi dáng viết theo mặt đất sang tham số rig: hông ở (hx, hy), bàn chân ở (Ax Ay Ar) đều là tọa độ thật dù cả người đang xoay rr
+const nam = P => { for (const s of ['A', 'B']) { const [x, y] = P[s+'r'] < 0 ? heel(P[s+'r']) : toe(P[s+'r']); P[s+'x'] += x; P[s+'y'] += y; }
+  const c = Math.cos(P.rr*RAD), n = Math.sin(P.rr*RAD); P.rx = P.hx - 225*n; P.ry = P.hy - 225 + 225*c; P.hx = P.hy = 0;
+  for (const s of ['A', 'B']) { const f = CB['ft'+s], u = f.x + P[s+'x'] - 215 - P.rx, v = f.y + P[s+'y'] - 725 - P.ry; P[s+'x'] = c*u + n*v + 215 - f.x; P[s+'y'] = -n*u + c*v + 725 - f.y; P[s+'r'] -= P.rr; } return P; };
 const onToe = P => { const [x, y] = toe(Math.max(0, P.Ar)); P.Ax += x; P.Ay += y; return P; };
 
 // ---- Đứng thở ----
@@ -44,38 +49,41 @@ const start = t => {
   P.Ax = (x - startX(Math.min(t, START_OFF)))*(1-e) + r.Ax*e; P.Ay = y*(1-e) + r.Ay*e - 12*Math.sin(Math.PI*clamp((t-START_OFF)/(START_T-START_OFF), 0, 1)); P.Ar = c.Ar*(1-e) + r.Ar*e; P.la = r.la*e;
   const g = ease((t-.155)/(START_T-.155)); P.Bx = -startX(Math.min(t, .15))*(1-g) + r.Bx*g; P.By = r.By*g - (t > .13 ? 17*Math.sin(Math.PI*Math.min(1, (t-.13)/.2)) : 0); P.Br = r.Br*g; return P;
 };
-// ---- Phanh: ghì gót ngả sau, hông lún tiếp, ngực và tay văng tới theo quán tính, bật về thế đứng ----
-const STOP_T = .84, brake = keyed([[0, { hx: -4, hy: 28, hr: 2, ch: 0, hd: 0, a1: 10, a2: -60, b1: -30, b2: -70, Bx: 30, By: 0, Br: -14, Ax: 0, Ay: 0, Ar: 20, side: 1 }],
-  [.14, { hx: -22, hy: 34, hr: -12, ch: -12, hd: 13, a1: 40, a2: -46, b1: -40, b2: -58, Bx: 44, Br: -14, Ar: 12 }], [.2, { Br: 0 }], [.25, { hx: -18, hy: 45, hr: -5, ch: 1, hd: 4, a1: 22, a2: -40, b1: -58, b2: -44, Ar: 4 }],
-  [.37, { hx: -5, hy: 42, hr: 5, ch: 12, hd: -10, a1: -26, a2: -48, b1: -50, b2: -30, Bx: 44, By: 0, Ar: 0 }], [.47, { a1: -34, a2: -62, Bx: 24, By: -13 }], [.55, { hx: 3, hy: 8, hr: 1, ch: -4, hd: 5, b1: 4, b2: -34, Bx: 0, By: 0, side: 0 }],
-  [.67, { hx: 0, hy: 4, hr: 0, ch: 2, hd: -2, a1: 7, a2: -8, b1: 8, b2: -4 }], [STOP_T, idle(0)]]);
-const stop = t => mix(run(t), onToe(brake(t)), ease(t/.15));
-// ---- Đấm thẳng: lực đi từ chân trước chạm đất, tới hông, vai rồi nắm tay ----
-const PUNCH_T = .54, punchK = keyed([[0, idle(0)], [.06, { Bx: 0, By: 0 }], [.09, { hx: -20, hy: 18, hr: -6, ch: -11, hd: 11, sa: -9, sb: 0, sd: 0, a1: 54, a2: -90, b1: -44, b2: -84, fa: 1, side: 1 }], [.1, { Bx: 30, By: -14, Br: -8 }],
-  [.12, { ch: -13, hd: 12, sa: -10, sb: 0, sd: 0 }], [.13, { Bx: 54, By: 0, Br: 0, Ar: 0, a1: 58, a2: -94, b1: -46, b2: -84, fa: 1 }], [.155, { hx: 38, hy: 25, hr: 9 }], [.175, { ch: 14, hd: -16, sa: 54, sb: -30, sd: 26, Ar: 26 }],
-  [.195, { a1: -132, a2: 18, fa: 1.06, b1: 36, b2: -104, shout: 1 }], [.235, { hx: 46, hy: 22, hr: 8, ch: 11, hd: -13, a1: -126, a2: 12, fa: 1.05, b1: 33, b2: -99 }], [.295, { hx: 45, hy: 22, hr: 7, ch: 12, hd: -13, sa: 55, sb: -30, sd: 26, a1: -127, a2: 11, fa: 1.04, b1: 33, b2: -99, Bx: 54, By: 0, Ar: 26 }],
-  [.39, { hx: 18, hy: 15, hr: 1, ch: 1, hd: 0, sa: 12, sb: -5, sd: 5, a1: -26, a2: -78, fa: 1, b1: 2, b2: -48, Bx: 24, By: -11, Ar: 0, shout: 0 }], [.46, { hx: 3, hy: 8, hr: 0, ch: -2, hd: 2, sa: 0, sb: 0, sd: 0, a1: 9, a2: -26, b1: -6, b2: -16, Bx: 0, By: 0, side: 0 }], [PUNCH_T, idle(0)]]);
+// ---- Phanh: hạ trọng tâm, gót trước đạp ghì, thân trên chúi nhẹ theo quán tính, đứng thẳng lên. Không có lúc nào ngả ra sau ----
+const STOP_T = .8, brake = keyed([[0, { hx: 0, hy: 26, hr: 7, ch: 7, hd: -9, a1: 14, a2: -66, b1: -16, b2: -76, Bx: 40, By: 0, Br: -16, Ax: 0, Ay: 0, Ar: 18, lb: 8, side: 1 }],
+  [.11, { hx: -12, hy: 40, hr: 3, ch: 5, hd: -5, a1: 26, a2: -56, b1: -18, b2: -78, Bx: 50, Br: -16, Ar: 16 }], [.17, { Br: 0 }], [.22, { hx: -8, hy: 47, hr: 6, ch: 10, hd: -8, a1: 12, a2: -52, b1: -26, b2: -66, Ar: 14 }],
+  [.33, { hx: 0, hy: 42, hr: 7, ch: 12, hd: -11, a1: -16, a2: -50, b1: -30, b2: -56, Bx: 50, By: 0, Ax: 0, Ar: 12, lb: 8 }], [.44, { hx: 6, hy: 28, hr: 4, ch: 7, hd: -7, a1: -18, a2: -40, b1: -18, b2: -44, Bx: 34, By: -14 }],
+  [.55, { hx: 3, hy: 12, hr: 1, ch: 1, hd: -1, a1: -4, a2: -22, b1: -4, b2: -24, Bx: 0, By: 0, Ax: 0, Ar: 0, lb: 0, side: 0 }], [.66, { hx: 0, hy: 5, hr: 0, ch: -1, hd: 1, a1: 4, a2: -8, b1: 2, b2: -8 }], [STOP_T, idle(0)]]);
+const BRAKE_T = .3, PLANT = .11, stopV = t => RUN_V*Math.pow(1-clamp(t/BRAKE_T, 0, 1), 1.7), left = t => RUN_V*BRAKE_T/2.7*Math.pow(1-clamp(t/BRAKE_T, 0, 1), 2.7); // left: quãng đường còn trượt tới
+const stop = t => { const b = onToe(heelB(brake(t))), d = left(Math.max(t, PLANT)); b.Ax += d; b.Bx += d; const P = mix(run(t), b, ease(t/PLANT)); P.By -= 24*Math.sin(Math.PI*clamp(t/PLANT, 0, 1)); return P; };
+// ---- Đấm thẳng: chân sau đạp -> hông -> ngực, vai -> nắm tay; tay kia về thủ trước cằm; thu tay qua thế thủ rồi mới về đứng ----
+const PUNCH_T = .66, punchK = keyed([[0, idle(0)], [.06, { Bx: 0, By: 0 }], [.09, { hx: -18, hy: 20, hr: -5, ch: -9, hd: 10, sa: -8, sb: 0, sd: 0, a1: 48, a2: -92, b1: -22, b2: -100, fa: 1, Ar: 0, side: 1 }], [.1, { Bx: 30, By: -14, Br: -8 }],
+  [.12, { ch: -11, hd: 11, sa: -10, sb: 0, sd: 0, Ar: 4 }], [.13, { hx: -10, hr: -2, Bx: 54, By: 0, Br: 0, a1: 52, a2: -96, b1: -24, b2: -102, fa: 1 }], [.15, { Ar: 24 }], [.165, { hx: 40, hy: 25, hr: 11 }], [.18, { fa: 1, ch: 15, hd: -18, sa: 50, sb: -32, sd: 22, Ar: 26 }],
+  [.2, { a1: -128, a2: 16, fa: 1.04, b1: -58, b2: -124, shout: 1 }], [.225, { fa: 1 }], [.24, { hx: 48, hy: 23, hr: 9, ch: 12, hd: -15, a1: -121, a2: 9, fa: 1, b1: -60, b2: -124 }], [.29, { hx: 47, hy: 23, hr: 8, ch: 13, hd: -14, sa: 50, sb: -32, sd: 22, a1: -119, a2: 6, b1: -60, b2: -124, Bx: 54, By: 0, Ar: 25 }],
+  [.36, { hx: 38, hy: 23, hr: 5, ch: 8, hd: -8, sa: 36, sb: -17, sd: 15, a1: -88, a2: -46, b1: -44, b2: -120, Ar: 16, shout: 0 }], [.44, { hx: 24, hy: 20, hr: 2, ch: 3, hd: -3, sa: 14, sb: -6, sd: 6, a1: -32, a2: -92, b1: -20, b2: -108, Bx: 54, By: 0, Ar: 0 }],
+  [.51, { Bx: 26, By: -11 }], [.55, { hx: 6, hy: 13, hr: 0, ch: -1, hd: 1, sa: 2, sb: 0, sd: 0, a1: 0, a2: -48, b1: -8, b2: -44 }], [.58, { Bx: 0, By: 0, side: 0 }], [PUNCH_T, idle(0)]]);
 const punch = t => onToe(punchK(t));
-// ---- Đá ngang: co gối, hông đẩy tới, bật thẳng gối, rụt nhanh ----
-const KICK_T = .7, kick = keyed([[0, idle(0)], [.1, { hx: 8, hy: 24, hr: 7, ch: 9, hd: -7, a1: -18, a2: -80, b1: -26, b2: -88, Ax: 10, Ay: -16, Ar: 26, la: 0, lb: 0, side: 1 }],
-  [.2, { hx: 38, hy: 13, hr: -5, ch: -4, hd: 7, a1: 20, a2: -96, b1: -12, b2: -98, la: 34, lb: -8, Ax: 118, Ay: -98, Ar: 6 }],
-  [.255, { hx: 60, hy: 12, hr: -17, ch: -12, hd: 25, a1: 64, a2: -34, b1: -40, b2: -62, Ax: 332, Ay: -234, Ar: -80, la: 66, shout: 1 }], [.3, { hx: 64, hy: 13, hr: -15, ch: -9, hd: 20, a1: 58, a2: -42, b1: -33, b2: -72, Ax: 338, Ay: -230, Ar: -74 }],
-  [.35, { hx: 64, hy: 13, hr: -14, ch: -9, hd: 19, a1: 54, a2: -46, b1: -33, b2: -72, Ax: 336, Ay: -229, Ar: -74, la: 66, lb: -8 }],
-  [.43, { hx: 50, hy: 14, hr: -5, ch: -3, hd: 7, a1: 16, a2: -80, b1: -16, b2: -74, la: 42, Ax: 150, Ay: -104, Ar: -6, shout: 0 }], [.55, { hx: 14, hy: 22, hr: 4, ch: 6, hd: -5, a1: -8, a2: -34, b1: 2, b2: -30, la: 0, lb: 0, Ax: 0, Ay: 0, Ar: 0 }], [.62, { hx: 4, hy: 9, hr: 0, ch: -1, hd: 1, a1: 6, a2: -10, b1: -6, b2: -10, side: 0 }], [KICK_T, idle(0)]]);
-// ---- Trúng đòn: đầu và ngực bật ngửa, tay chân văng theo quán tính, lùi một bước ghì lại, hồi thế ----
-const HIT_T = .44, hitK = keyed([[0, idle(0)], [.045, { hx: -10, hy: 6, hr: -7, ch: -15, hd: -10, a1: -30, a2: -30, b1: -34, b2: -36, eye: 1, shout: 1, side: 1 }], [.05, { Ax: 0, Ay: 0, Ar: 8 }],
-  [.09, { hx: -30, hy: 14, hr: -10, ch: -17, hd: -20, a1: -46, a2: -52, b1: -52, b2: -58 }], [.1, { Ax: -34, Ay: -20, Ar: 14 }], [.15, { Ax: -62, Ay: 0, Ar: 0 }], [.17, { hx: -42, hy: 27, hr: -2, ch: 1, hd: 3, a1: 6, a2: -56, b1: -30, b2: -66, shout: 0 }],
-  [.23, { hx: -38, hy: 29, hr: 3, ch: 10, hd: -6, a1: 24, a2: -48, b1: -14, b2: -60, eye: 0 }], [.27, { Ax: -62, Ay: 0, Ar: 0 }], [.31, { hx: -20, hy: 19, hr: 2, ch: 4, hd: -3, a1: 14, a2: -30 }], [.33, { Ax: -28, Ay: -13, Ar: 6 }],
-  [.38, { hx: -4, hy: 6, hr: 0, ch: -2, hd: 2, b1: -6, b2: -18, Ax: 0, Ay: 0, Ar: 0, side: 0 }], [HIT_T, idle(0)]]);
-// ---- Gục: bật ngửa, lùi khuỵu gối, đổ lưng, chạm đất nảy nhẹ, tay chân rơi sau, nằm yên ----
-const DEATH_T = 1.4, death = keyed([[0, idle(0)], [.06, { hx: -12, hy: 6, hr: -8, ch: -16, hd: -14, a1: -40, a2: -30, b1: -44, b2: -36, eye: 1, shout: 1, side: 1, Ax: 0, Ay: 0, Ar: 0, Bx: 0, By: 0, Br: 0, rr: 0, rx: 0, ry: 0, pg: 0, la: 0, lb: 0 }],
-  [.13, { hx: -30, hy: 16, hr: -10, ch: -15, hd: -20, a1: -56, a2: -50, b1: -60, b2: -52, Ax: -32, Ay: -20, Ar: 10 }], [.2, { Ax: -60, Ay: 0, Ar: 0 }], [.3, { hx: -44, hy: 48, hr: 3, ch: 11, hd: 10, a1: 8, a2: -40, b1: -18, b2: -50, rr: 0, ry: 0, Ax: -60, Ay: 0, Bx: 0, By: 0, Br: 0, shout: 0 }],
-  [.4, { hx: -52, hy: 60, hr: -3, ch: 2, hd: 2, a1: -20, a2: -34, b1: -44, b2: -36, rr: -10, rx: 0, ry: 0, Ax: -58, Bx: -4, By: 0, pg: 0 }],
-  [.56, { hx: -40, hy: 40, hr: -4, ch: -7, hd: 14, a1: -66, a2: -26, b1: -80, b2: -24, rr: -62, rx: -6, ry: -40, Ax: -34, Ay: -30, Bx: -50, By: -50, Br: -14, lb: -20, pg: 0 }],
-  [.64, { hx: -12, hy: 18, hr: -2, ch: 2, hd: 4, rr: -89, rx: -10, ry: -95, Ax: -6, Ay: -24, Bx: -84, By: -76, Br: -18, a1: -62, b1: -92, lb: -42, pg: 30 }],
-  [.72, { hy: 16, ch: 7, hd: 16, rr: -84, ry: -108, a1: -48, a2: -26, b1: -70, b2: -40, Ay: -32, By: -70, pg: 40 }],
-  [.83, { hx: -12, hy: 18, hr: -2, ch: 1, hd: 1, rr: -89, rx: -10, ry: -95, a1: -33, a2: -8, b1: -4, b2: -10, Ax: -6, Ay: -8, Ar: -8, Bx: -104, By: -34, Br: -22, pg: 50 }],
-  [.93, { hd: 6, ry: -98, a1: -40, a2: -15, b1: 0, b2: -8, By: -38 }], [1.05, { hd: 3, ry: -95, a1: -36, a2: -11, b1: 10, b2: 8, By: -34 }], [DEATH_T, { hx: -12, hy: 18, hr: -2, ch: 1, hd: 3, rr: -89, rx: -10, ry: -95, a1: -36, a2: -11, b1: 9, b2: 6, Ax: -6, Ay: -8, Ar: -8, Bx: -104, By: -34, Br: -22, lb: -42, pg: 50, eye: 1, side: 1 }]]);
+// ---- Đá: co gối nạp lực -> duỗi thẳng cẳng chân, thân ngả đối trọng -> co lại, đặt chân xuống, dồn trọng lượng, đứng lên ----
+const KICK_T = .84, kick = keyed([[0, idle(0)], [.09, { hx: 10, hy: 25, hr: 7, ch: 8, hd: -7, a1: -14, a2: -78, b1: -18, b2: -98, Ax: 8, Ay: -12, Ar: 26, la: 0, lb: 0, side: 1 }],
+  [.17, { hx: 36, hy: 14, hr: -3, ch: -1, hd: 3, a1: 14, a2: -92, b1: -16, b2: -104, la: 30, lb: -8, Ax: 138, Ay: -112, Ar: 10 }], [.225, { hx: 42, hy: 12, hr: -9, ch: -4, hd: 9, a1: 24, a2: -92, b1: -14, b2: -106, la: 42, Ax: 158, Ay: -126, Ar: 2 }],
+  [.285, { hx: 62, hy: 12, hr: -20, ch: -12, hd: 25, a1: 58, a2: -44, b1: -10, b2: -106, Ax: 356, Ay: -240, Ar: -78, la: 66, shout: 1 }], [.33, { hx: 66, hy: 13, hr: -19, ch: -11, hd: 23, a1: 54, a2: -48, b1: -10, b2: -104 }],
+  [.38, { hx: 65, hy: 13, hr: -17, ch: -10, hd: 21, a1: 48, a2: -54, b1: -10, b2: -102, Ax: 352, Ay: -236, Ar: -76, la: 66, lb: -8 }],
+  [.47, { hx: 50, hy: 14, hr: -7, ch: -4, hd: 8, a1: 18, a2: -84, b1: -12, b2: -96, la: 40, Ax: 158, Ay: -118, Ar: -4, shout: 0 }], [.61, { hx: 20, hy: 17, hr: 3, ch: 4, hd: -4, a1: -8, a2: -56, b1: -8, b2: -64, la: 0, lb: 0, Ax: 0, Ay: 0, Ar: 0 }],
+  [.68, { hx: 9, hy: 22, hr: 3, ch: 4, hd: -4, a1: -8, a2: -34, b1: -4, b2: -36, side: 1 }], [.76, { hx: 2, hy: 9, hr: 0, ch: 0, hd: 0, a1: 2, a2: -12, b1: -2, b2: -10, Ax: 0, Ay: 0, side: 0 }], [KICK_T, idle(0)]]);
+// ---- Trúng đòn: ngực bị đẩy trước, đầu quất trễ, lưng cong, hai chân miết lùi, ghì lại hai nhịp ----
+const HIT_T = .54, hitK = keyed([[0, idle(0)], [.035, { hx: -8, hy: 7, hr: 2, ch: -10, hd: 9, a1: -18, a2: -26, b1: -14, b2: -34, eye: 1, shout: 1, side: 1 }], [.05, { Ax: 0, Ay: 0, Ar: 6, Bx: 0 }],
+  [.075, { hx: -26, hy: 13, hr: 3, ch: -19, hd: -8, a1: -36, a2: -46, b1: -26, b2: -58 }], [.1, { hd: -28, Ax: -34, Ay: -18, Ar: 12 }], [.12, { hx: -40, hy: 20, hr: 0, ch: -17, hd: -25, a1: -30, a2: -58, b1: -28, b2: -66 }], [.15, { Ax: -58, Ay: 0, Ar: 0 }],
+  [.19, { hx: -46, hy: 30, hr: 2, ch: 2, hd: -4, a1: 8, a2: -58, b1: -14, b2: -72, Ax: -66, Bx: -18, shout: 0 }], [.25, { hx: -42, hy: 32, hr: 5, ch: 12, hd: 5, a1: 20, a2: -50, b1: -8, b2: -68, Ax: -68, Bx: -20, eye: 0 }],
+  [.32, { hx: -36, hy: 27, hr: 4, ch: 7, hd: -8, a1: 12, a2: -40, b1: -10, b2: -54, Ax: -68, Ay: 0, Ar: 0, Bx: -20, By: 0 }], [.385, { Ax: -34, Ay: -13, Ar: 5 }], [.4, { hx: -16, hy: 18, hr: 1, ch: 0, hd: -1, a1: 4, a2: -24, b1: -8, b2: -30, Bx: -20, By: 0 }],
+  [.44, { Ax: 0, Ay: 0, Ar: 0 }], [.45, { Bx: -10, By: -6 }], [.49, { hx: -2, hy: 8, hr: 0, ch: -1, hd: 1, Bx: 0, By: 0, side: 0 }], [HIT_T, idle(0)]]);
+// ---- Gục: tọa độ hông (hx hy) và hai bàn chân viết theo MẶT ĐẤT, rr là góc xương chậu. Gót chân A ghim tại chỗ làm trục đổ. Rơi trễ: hông -> ngực -> đầu -> tay chân ----
+const DEATH_T = 1.5, death = keyed([[0, idle(0)], [.03, { ch: -9, hd: 6 }], [.07, { hx: -16, hy: 9, hr: 0, ch: -19, hd: -14, a1: -30, a2: -34, b1: -22, b2: -44, eye: 1, shout: 1, side: 1, rr: 0, Ar: 0, Bx: 0, By: 0, Br: 0, lb: 0, pg: 0 }],
+  [.12, { hd: -27 }], [.16, { hx: -48, hy: 24, ch: -17, hd: -22, a1: -44, a2: -46, b1: -36, b2: -54, rr: -5, Bx: -6, By: -10, Br: -6 }], [.27, { hx: -96, hy: 72, ch: -6, hd: -2, a1: -40, a2: -40, b1: -44, b2: -46, rr: -22, Ar: -12, Bx: -44, By: -34, Br: -26, shout: 0 }],
+  [.38, { hx: -158, hy: 124, ch: 3, hd: 9, a1: -46, a2: -34, b1: -34, b2: -44, rr: -46, Ar: -36, Bx: -84, By: -70, Br: -52, lb: -16, pg: 12 }], [.46, { hx: -196, hy: 141, ch: 8, hd: 14, a1: -52, a2: -28, b1: -20, b2: -42, rr: -66, Ar: -56, Bx: -112, By: -84, Br: -70, lb: -30, pg: 28 }],
+  [.54, { hx: -214, hy: 134, ch: 1, hd: 17, a1: -50, a2: -30, b1: -8, b2: -36, rr: -86, Ar: -70, Bx: -130, By: -72, pg: 40 }], [.61, { hx: -218, hy: 128, ch: 0, hd: -3, a1: -38, a2: -34, b1: 0, b2: -26, rr: -86, Bx: -138, By: -50 }],
+  [.69, { hx: -220, hy: 125, ch: 5, hd: 7, a1: -26, a2: -26, b1: 0, b2: -20, rr: -83, Ar: -74, Bx: -142, By: -26, Br: -80, pg: 40 }], [.79, { hx: -221, hy: 138, ch: 0, hd: 0, a1: -30, a2: -10, b1: 8, b2: -4, rr: -88, Bx: -144, By: -10 }],
+  [.88, { hy: 135, ch: 1, hd: 4, a1: -36, a2: -16, b1: 3, b2: -9, rr: -87, By: -15 }], [1, { hy: 138, ch: 0, hd: 1, a1: -32, a2: -12, b1: 8, b2: -4, rr: -88, By: -10 }],
+  [DEATH_T, { hx: -221, hy: 138, hr: 0, ch: 0, hd: 2, a1: -33, a2: -13, b1: 8, b2: -4, rr: -88, Ax: 0, Ay: 0, Ar: -74, Bx: -144, By: -10, Br: -80, lb: -30, pg: 40, eye: 1, side: 1 }]]);
 // Neo đất: khi cả người xoay, tính 4 điểm gót/mũi giày rồi nhấc người vừa đủ để điểm thấp nhất nằm đúng mặt đất
 const SOLE = { A: [[118, 728], [195, 728]], B: [[262, 728], [345, 728]] };
 const onGround = P => { if (!P.rr) return P; const c = Math.cos(P.rr*RAD), n = Math.sin(P.rr*RAD); let y = -1e9; for (const s of ['A', 'B']) { const f = BONES[BI['ft'+s]], q = P[s+'r']*RAD, qc = Math.cos(q), qn = Math.sin(q); for (const [u, v] of SOLE[s]) { const x = f.x + P[s+'x'] + qc*(u-f.x) - qn*(v-f.y), z = f.y + P[s+'y'] + qn*(u-f.x) + qc*(v-f.y); y = Math.max(y, 725 + P.ry + n*(x-215) + c*(z-725)); } } P.ry -= Math.max(0, y-729); return P; };
@@ -84,11 +92,11 @@ const CLIPS = {
   idle: { name: 'Đứng thở', T: IDLE_T, loop: 1, f: idle, v: VZ },
   run_start: { name: 'Lấy đà', T: START_T, f: start, v: startV },
   run_loop: { name: 'Chạy', T: RUN_T, loop: 1, f: run, v: () => RUN_V },
-  run_stop: { name: 'Phanh', T: STOP_T, f: stop, v: t => RUN_V*Math.pow(1-clamp(t/.42, 0, 1), 1.6) },
-  punch: { name: 'Đấm', T: PUNCH_T, f: punch, v: VZ, hit: [.18, .3] },
-  kick: { name: 'Đá', T: KICK_T, f: kick, v: VZ, hit: [.25, .36] },
+  run_stop: { name: 'Phanh', T: STOP_T, f: stop, v: stopV },
+  punch: { name: 'Đấm', T: PUNCH_T, f: punch, v: VZ, hit: [.19, .3] },
+  kick: { name: 'Đá', T: KICK_T, f: kick, v: VZ, hit: [.28, .39] },
   hit: { name: 'Trúng đòn', T: HIT_T, f: t => onToe(hitK(t)), v: VZ },
-  death: { name: 'Gục', T: DEATH_T, f: t => onGround(onToe(death(t))), v: VZ, stay: 1 }
+  death: { name: 'Gục', T: DEATH_T, f: t => nam(death(t)), v: VZ, stay: 1 }
 };
 
 // IK mềm: gần duỗi thẳng thì chậm dần, gối không bật cái 'tách' (ý tưởng softness trong IkConstraint của Spine, công thức viết lại)
@@ -98,26 +106,30 @@ class Hero {
   constructor() { this.st = {}; this.M = []; this.loc = []; this.wx = 0; this.on = {}; }
   step(P0, dt, vx = 0) { const P = { ...P0 }; for (const k in LIMITS) if (k in P) P[k] = clamp(P[k], ...LIMITS[k]); // chặn khớp ở một chỗ duy nhất; vx: tốc độ thật trên mặt đất, dùng cho gió và quán tính
     this.wx += vx*dt; const rot = [], M = this.M, L = this.loc, hipM = () => M[BI.hip];
-    const rr = P.rr*RAD, leg = {}, solve = s => { // IK hai đốt, gối luôn hướng tới trước
-      const t = BONES[BI['th'+s]], k = BONES[BI['sh'+s]], f = BONES[BI['ft'+s]], sh = s === 'A' ? P.la : P.lb, H = ap(hipM(), t.x + sh, t.y), [gx, gy] = ap(M[BI.root], f.x + P[s+'x'], f.y + P[s+'y']);
-      const l1 = Math.hypot(k.x-t.x, k.y-t.y), l2 = Math.hypot(f.x-k.x, f.y-k.y), d0 = Math.hypot(gx-H[0], gy-H[1]), dn = Math.sqrt(l1*l1 + l2*l2 + 2*l1*l2*Math.cos(GOI_MAX*RAD)), d = Math.max(dn, softReach(d0, l1+l2, 12*clamp(-P[s+'y']/60, 0, 1))), dir = Math.atan2(gy-H[1], gx-H[0]);
+    const rr = P.rr*RAD, leg = {}, solve1 = (s, X, Y, R) => { // IK hai đốt, gối luôn hướng tới trước
+      const t = BONES[BI['th'+s]], k = BONES[BI['sh'+s]], f = BONES[BI['ft'+s]], sh = s === 'A' ? P.la : P.lb, H = ap(hipM(), t.x + sh, t.y), [gx, gy] = ap(M[BI.root], f.x + X, f.y + Y), air = clamp((GROUND - 38 - gy)/60, 0, 1);
+      const l1 = Math.hypot(k.x-t.x, k.y-t.y), l2 = Math.hypot(f.x-k.x, f.y-k.y), dn = Math.sqrt(l1*l1 + l2*l2 + 2*l1*l2*Math.cos(GOI_MAX*RAD)), d = Math.max(dn, softReach(Math.hypot(gx-H[0], gy-H[1]), l1+l2, 12*air)), dir = Math.atan2(gy-H[1], gx-H[0]);
       const A = Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d), -1, 1)), a1 = dir - A, kx = H[0] + l1*Math.cos(a1), ky = H[1] + l1*Math.sin(a1), gx2 = H[0] + d*Math.cos(dir), gy2 = H[1] + d*Math.sin(dir), a2 = Math.atan2(gy2-ky, gx2-kx);
-      const w = q => Math.atan2(Math.sin(q), Math.cos(q)); leg[s] = { t: w(a1 - Math.atan2(k.y-t.y, k.x-t.x)), s: w(a2 - Math.atan2(f.y-k.y, f.x-k.x)), f: P[s+'r']*RAD + rr, sh, gap: d === dn && P[s+'y'] < -20 ? [0, 0] : [gx-gx2, gy-gy2] };
+      const w = q => Math.atan2(Math.sin(q), Math.cos(q)), gr = 1 - clamp(air*4, 0, 1); return { t: w(a1 - Math.atan2(k.y-t.y, k.x-t.x)), s: w(a2 - Math.atan2(f.y-k.y, f.x-k.x)), f: R*RAD + rr, sh, air, gap: [(gx-gx2)*gr, (gy-gy2)*gr] }; // chân đang nhấc: bàn chân theo cẳng chân, không bao giờ tách cổ chân
+    }, solve = s => {
+      let X = P[s+'x'], Y = P[s+'y'], R = P[s+'r'], g = solve1(s, X, Y, R); const lo = CO_CHAN[0]*RAD, hi = CO_CHAN[1]*RAD, up = P.rr ? 1 : clamp(((R < 0 ? heel(R) : toe(R))[1] - Y)/12, 0, 1), bend = () => Math.atan2(Math.sin(g.f-g.s), Math.cos(g.f-g.s));
+      if (!up) for (let i = 0; i < 6 && R >= 0 && R < 24 && bend() < lo - .002; i++) { const R2 = Math.min(24, R + (lo - bend())/RAD*.8), a = toe(R), b = toe(R2); X += b[0]-a[0]; Y += b[1]-a[1]; R = R2; g = solve1(s, X, Y, R); }
+      const e = bend(), k = up; if (e < lo || e > hi) g.f = g.s + e + (clamp(e, lo, hi) - e)*k; leg[s] = g; // còn chạm đất thì đế giày phải nằm trên mặt đất, không ép xoay
     };
     BONES.forEach((b, i) => {
       if (b.help) { const q = L[BI[b.help]], pi = BI[b.parent], r = Math.atan2(Math.sin(q.r), Math.cos(q.r))*b.k, c = Math.cos(r), n = Math.sin(r), hx = b.x + q.x, hy = b.y + q.y; M[i] = mul(M[pi], [c, n, -n, c, hx - c*b.x + n*b.y, hy - n*b.x - c*b.y]); rot[i] = rot[pi] + r; L[i] = { r, x: q.x, y: q.y, sx: 1, sy: 1 }; return; }
       const pi = b.parent ? BI[b.parent] : -1, PM = pi < 0 ? I6() : M[pi], pr = pi < 0 ? 0 : rot[pi]; let r = 0, x = 0, y = 0, sx = 1, sy = 1; const s = b.id.slice(-1);
       if (b.id === 'root') { r = rr; x = P.rx; y = P.ry; } else if (b.id === 'hip') { r = P.hr*RAD; x = P.hx; y = P.hy; }
-      else if (b.id === 'chest') { r = P.ch*RAD; sy = 1 - .012*P.br; sx = 1 + .008*P.br; } else if (b.id === 'head') { r = P.hd*RAD; y = 1.5*P.br; }
+      else if (b.id === 'chest') { r = P.ch*RAD; y = 1.3*P.br; } else if (b.id === 'head') { r = P.hd*RAD; y = .5*P.br; }
       else if (b.id === 'clA') { x = P.sa; y = P.sd; } else if (b.id === 'clB') x = P.sb - .24*Math.max(0, P.b1);
       else if (b.id === 'armA1') r = P.a1*RAD; else if (b.id === 'armA2') { r = P.a2*RAD; sy = P.fa; } else if (b.id === 'haA') r = P.wa*RAD; else if (b.id === 'armB1') r = P.b1*RAD; else if (b.id === 'armB2') r = P.b2*RAD; else if (b.id === 'haB') r = P.wb*RAD;
       else if (b.id === 'peA' || b.id === 'peB') { if (!leg[s]) solve(s); x = leg[s].sh; }
       else if (/^th/.test(b.id)) { if (!leg[s]) solve(s); r = leg[s].t - pr; } else if (/^sh/.test(b.id)) r = leg[s].s - pr;
       else if (/^ft/.test(b.id)) { r = leg[s].f - pr; const g = leg[s].gap, c = Math.cos(-pr), n = Math.sin(-pr); x = clamp(c*g[0]-n*g[1], -9, 9); y = clamp(n*g[0]+c*g[1], -9, 9); }
       else if (/^sk/.test(b.id)) { // vạt áo: mỗi đốt gánh một phần ba góc nên vải cong đều, không gãy ở thắt lưng
-        const la = leg.A.t - rr, lb = leg.B.t - rr, B = b.id[2] === 'B', g = (B ? clamp(.5*lb + .28*Math.min(0, la), -1, .6) : clamp(.55*la + .1*lb, -.62, .7)) - .7*P.hr*RAD, n = +b.id[3] || 1;
+        const la = leg.A.t - rr, lb = leg.B.t - rr, B = b.id[2] === 'B', g = (B ? clamp(.5*lb + .28*Math.min(0, la), -1, .6) : clamp(.55*la + .1*lb, -.62, .7)) - .7*P.hr*RAD - .16*rr, n = +b.id[3] || 1;
         r = g*SKG[n-1];
-      } else if (b.id === 'pouch' || b.id === 'tail') r = -(pr-rr)*.8 + (b.id === 'pouch' ? .35 : .4)*Math.min(0, leg[b.id === 'pouch' ? 'A' : 'B'].t - rr); else if (/^pony/.test(b.id)) r = (b.id === 'pony1' ? -(pr-rr)*.35 : 0) + P.pg*RAD*[1.7, 1.3, .5][b.id[4]-1];
+      } else if (b.id === 'pouch' || b.id === 'tail') r = -(pr-rr)*.45 - (b.id === 'pouch' ? .8 : .62)*rr + (b.id === 'pouch' ? .35 : .4)*Math.min(0, leg[b.id === 'pouch' ? 'A' : 'B'].t - rr); else if (/^pony/.test(b.id)) r = (b.id === 'pony1' ? -(pr-rr)*.35 : 0) + P.pg*RAD*[1.7, 1.3, .5][b.id[4]-1];
       const hx = b.x + x, hy = b.y + y, H = ap(PM, hx, hy); let world = pr + r;
       if (b.phys) {
         const X = H[0] + this.wx, q = this.st[b.id] || (this.st[b.id] = { a: world, v: 0, x: X, y: H[1], vx, vy: 0 }), phi = Math.atan2(b.ty-b.y, b.tx-b.x);
@@ -128,7 +140,7 @@ class Hero {
           q.v = clamp(q.v + (-w0*w0*(q.a-world) - 2*b.damp*w0*q.v - .3*(c*ay-n*ax)/l + drag)*dt, -30, 30); q.a += q.v*dt;
           const lim = pony ? .95 : .55, e = clamp(q.a-world, -lim, lim); if (e !== q.a-world) { q.a = world+e; q.v *= .5; }
         }
-        const len = Math.hypot(b.tx-b.x, b.ty-b.y), pad = b.id[0] === 'p' && b.id[1] === 'o' && b.id[2] === 'n' ? 46 : 6, fl = GROUND - pad - H[1]; // đất chặn tóc và vải: nằm dài trên mặt đất, không xuyên xuống
+        const len = Math.hypot(b.tx-b.x, b.ty-b.y), pad = b.id[0] === 'p' && b.id[1] === 'o' && b.id[2] === 'n' ? 46 : b.id === 'pouch' ? 30 : 6, fl = GROUND - pad - H[1]; // đất chặn tóc và vải: nằm dài trên mặt đất, không xuyên xuống
         if (len*Math.sin(phi+q.a) > fl) { const g = Math.asin(clamp(fl/len, -1, 1)), an = phi + q.a, e1 = Math.cos(an) >= 0 ? g : Math.PI - g; q.a += Math.atan2(Math.sin(e1-an), Math.cos(e1-an)); q.v *= .4; }
         world = q.a; r = world - pr;
       }
@@ -138,6 +150,16 @@ class Hero {
     this.on = { eyeShut: !!P.eye, shout: !!P.shout, footA: !P.side, footAs: !!P.side };
   }
   snap() { return { M: this.M.map(m => m.slice()), loc: this.loc.map(l => ({ ...l })), on: { ...this.on } }; }
+}
+// ---- Dùng lúc chạy game ----
+// Nhịp chạy theo tốc độ thật: mỗi khung cộng dt*runRate(v) vào thời gian của clip run_loop thì chân không trượt ở mọi tốc độ. scale: cỡ nhân vật trong game (1 = 420 x 750)
+const runRate = (v, scale = 1) => Math.abs(v)/(RUN_V*scale);
+// Bóng tiếp đất: [x, bán kính ngang, bán kính dọc, độ đậm], x theo tọa độ ảnh gốc, tâm ở y = 729, TRƯỚC khi vẽ nhân vật. Một bóng chung bám thân, hai bóng nhỏ bám đế giày, chân nhấc càng cao càng nhỏ và nhạt
+function contactShadow(M) {
+  const G = 729, at = (id, x, y) => ap(M[BI[id]], x, y), low = [['head', 215, 170, 95], ['chest', 215, 340, 60], ['hip', 215, 470, 60], ['ftA', 156, 715, 48], ['ftB', 300, 715, 48]].map(([i, x, y, r]) => { const p = at(i, x, y); return { x: p[0], r, w: Math.pow(clamp(1 - (G-p[1])/170, 0, 1), 1.5), h: G-p[1] }; });
+  const hip = at('hip', 215, 470)[0]; let W = .25, X = .25*hip; for (const q of low) { W += q.w; X += q.x*q.w; } const c = X/W; let e = 98; for (const q of low) e = Math.max(e, q.w*(Math.abs(q.x-c) + q.r));
+  const o = [[c, e, 20 + e*.07, .42]]; for (const q of low.slice(3)) { const k = clamp(1 - (q.h-14)/110, 0, 1); if (k > .02) o.push([q.x + 6, 36 + 26*k, 8 + 6*k, .46*k]); }
+  for (const q of low.slice(0, 2)) { const k = clamp(1 - (q.h-70)/90, 0, 1); if (k > .02) o.push([q.x, q.r*(.7 + .5*k), 14 + 6*k, .4*k]); } return o; // đầu, lưng khi nằm
 }
 const vis = (n, on) => !(n in on) || on[n];
 // Lấy khung hình của một clip. pre: các clip chạy trước để tóc, áo vào đúng đà.

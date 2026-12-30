@@ -8,8 +8,8 @@ from PIL import Image
 from scipy import ndimage as nd
 from playwright.sync_api import sync_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));VS=os.environ.get('VS',R+'/vo-sinh');MOC=R+'/tools/qa_moc.json'
-N=dict(bong=.999,mau25=.1,trong_so=1e-6,chi=1.5,lat=.06,chong=.06,gian=3.2,vun=60,lo_kim=30,lun=8,truot=3,noi=1,lap=6) # ngưỡng
-MIEN={'truot':{'run_stop':46}, # phanh: chân sau cố ý miết đất
+N=dict(bong=.999,mau25=.1,trong_so=1e-6,chi=1.5,lat=.06,chong=.06,gian=3.2,vun=60,lo_kim=30,lun=8,truot=3,ti_le=.0501,tay_ao=1.5,noi=1,lap=6) # ngưỡng
+MIEN={'truot':{'hit':22}, # trúng đòn: hai chân cố ý bị đẩy miết lùi 20 px. Phanh không còn được miễn
  'lun':{'death':24,'nga':24,'nối→nga':24}, # nằm nhìn 3/4: đầu, tay và tóc phía gần nằm thấp hơn vạch chân 19-23 px (đã xem bằng mắt), là phối cảnh chứ không phải xuyên đất
  'lat':{'nối→chay_cuc_dai_1':.16}} # GIỚI HẠN ĐÃ BIẾT: đi thẳng từ đá vòng sang chạy cực đại làm hông và gối cùng gập hết cỡ, quần gấp nếp ở bẹn. Clip không được đi đường này
 LAT_CLIP=.035
@@ -26,8 +26,12 @@ window.tinh=()=>{const o={W:[],vung:{},n:FF.length,lim:{},chi:[0,''],lop:{}};
  for(const id in CLIPS){const c=CLIPS[id];for(let i=0;i<=120;i++){const P=c.f(c.T*i/120);for(const k in LIMITS)if(k in P){const [a,b]=LIMITS[k],e=Math.max(a-P[k],P[k]-b);if(e>.01)o.lim[id+'.'+k]=Math.max(o.lim[id+'.'+k]||0,+e.toFixed(1))}}}
  return o};
 const CHI=[['armA1','armA2'],['armA2','haA'],['armB1','armB2'],['armB2','haB'],['thA','shA'],['thB','shB'],['shA','ftA'],['shB','ftB'],['chest','head'],['hip','chest']];
-window.do1=(i)=>{const [t,f]=FF[i],o={t,lat:[0,''],gian:[0,''],chong:[0,''],chi:[0,''],lun:-1e9,on:[]};
+// ống tay và cẳng tay: cùng một điểm ở dáng gốc thì khi gập phải còn trùng nhau (px)
+const CAP=()=>window.CP||(window.CP=[['armA1','armA2'],['cuffA','armA2'],['armB1','armB2']].map(([u,v])=>{const a=L.find(l=>l.n===u),b=L.find(l=>l.n===v),o=[];b.V.forEach((p,i)=>{for(let k=0;k<a.T.length;k+=3){const [A,B,C]=[0,1,2].map(j=>a.V[a.T[k+j]]),D=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]),x=((B[1]-C[1])*(p[0]-C[0])+(C[0]-B[0])*(p[1]-C[1]))/D,y=((C[1]-A[1])*(p[0]-C[0])+(A[0]-C[0])*(p[1]-C[1]))/D;if(x>=0&&y>=0&&x+y<=1){o.push([i,k,x,y]);break}}});return [a,b,o]}));
+window.do1=(i)=>{const [t,f]=FF[i],o={t,ti_le:[0,''],tay_ao:[0,''],lat:[0,''],gian:[0,''],chong:[0,''],chi:[0,''],lun:-1e9,on:[]};
  const J=b=>ap(f.M[BI[b]],CB[b].x,CB[b].y);for(const [a,b] of CHI){const p=J(a),q=J(b),d=Math.hypot(p[0]-q[0],p[1]-q[1])-Math.hypot(CB[a].x-CB[b].x,CB[a].y-CB[b].y),lim=/^arm/.test(a)?5:/^sh/.test(a)?5:b==='head'?2:0,e=Math.max(0,Math.abs(d)-lim);if(e>o.chi[0])o.chi=[e,a+'-'+b]}
+ for(const b of BONES)if(/^(arm|ha|cl|wp)|^(sho|el|wr)[AB]/.test(b.id)){const m=f.M[BI[b.id]],e=Math.max(Math.abs(Math.hypot(m[0],m[1])-1),Math.abs(Math.hypot(m[2],m[3])-1));if(e>o.ti_le[0])o.ti_le=[e,b.id]}
+ for(const [a,b,P] of CAP()){const qa=Float32Array.from(skin(a,f.M,a.pos)),qb=Float32Array.from(skin(b,f.M,b.pos));for(const [i,k,x,y] of P){const g=z=>qa[a.T[k]*2+z]*x+qa[a.T[k+1]*2+z]*y+qa[a.T[k+2]*2+z]*(1-x-y),e=Math.hypot(g(0)-qb[i*2],g(1)-qb[i*2+1]);if(e>o.tay_ao[0])o.tay_ao=[e,a.n+'/'+b.n]}}
  for(const l of L){if(!vis(l.n,f.on))continue;o.on.push(l.n);const q=skin(l,f.M,l.pos),T=l.T;let A=0,neg=0,g=0;const m=new Uint8Array(200*200);let cov=0,ov=0;
   for(let k=0;k<T.length;k+=3){const a=T[k]*2,b=T[k+1]*2,c=T[k+2]*2,va=l.V[T[k]],vb=l.V[T[k+1]],vc=l.V[T[k+2]];const s0=(vb[0]-va[0])*(vc[1]-va[1])-(vb[1]-va[1])*(vc[0]-va[0]),s1=(q[b]-q[a])*(q[c+1]-q[a+1])-(q[b+1]-q[a+1])*(q[c]-q[a]),r=s1/s0;A+=Math.abs(s0);if(r<0)neg+=Math.abs(s0);
    for(const [x,y,u,v] of [[a,b,va,vb],[b,c,vb,vc],[c,a,vc,va]]){const e=Math.hypot(q[x]-q[y],q[x+1]-q[y+1])/Math.hypot(u[0]-v[0],u[1]-v[1]);if(e>g)g=e}
@@ -67,7 +71,7 @@ def phan(a):
     s.shutdown();return o
 HONG={'trọng số thiếu':"()=>{const l=L.find(l=>l.n==='armA1');l.W[5]=[[l.W[5][0][0],.6]]}",'gán nhầm xương':"()=>{const l=L.find(l=>l.n==='armA1');l.W[9]=[[BI.head,1]]}",
  'lưới lật':"()=>{for(const j of ['elA','knA'])for(const q of JOINTS[j].id.slice(1,-1))BONES[BI[q]].k*=-2}",'mất bộ phận':"()=>{const s=Hero.prototype.snap;Hero.prototype.snap=function(){const f=s.call(this);f.on={...f.on,armB2:false};return f}}",
- 'bộ phận rời':"()=>{const s=Hero.prototype.snap;Hero.prototype.snap=function(){const f=s.call(this);f.M[BI.head]=f.M[BI.head].slice();f.M[BI.head][5]-=260;return f}}",'chi dài ra':"()=>{const s=Hero.prototype.snap;Hero.prototype.snap=function(){const f=s.call(this);f.M[BI.shA]=f.M[BI.shA].slice();f.M[BI.shA][4]+=25;return f}}",'lún đất':"()=>{const s=Hero.prototype.snap;Hero.prototype.snap=function(){const f=s.call(this);f.M=f.M.map(m=>{m=m.slice();m[5]+=14;return m});return f}}"}
+ 'bộ phận rời':"()=>{const s=Hero.prototype.snap;Hero.prototype.snap=function(){const f=s.call(this);f.M[BI.head]=f.M[BI.head].slice();f.M[BI.head][5]-=260;return f}}",'tay phình':"()=>{const s=Hero.prototype.snap;Hero.prototype.snap=function(){const f=s.call(this);f.M[BI.armA2]=f.M[BI.armA2].map((v,i)=>i<4?v*1.12:v);return f}}",'chi dài ra':"()=>{const s=Hero.prototype.snap;Hero.prototype.snap=function(){const f=s.call(this);f.M[BI.shA]=f.M[BI.shA].slice();f.M[BI.shA][4]+=25;return f}}",'lún đất':"()=>{const s=Hero.prototype.snap;Hero.prototype.snap=function(){const f=s.call(this);f.M=f.M.map(m=>{m=m.slice();m[5]+=14;return m});return f}}"}
 def chay(hong=None,W=4):
     with cf.ProcessPoolExecutor(W) as ex:
         J=[ex.submit(phan,(k,W,hong)) for k in range(W)];Q=None if hong else ex.submit(subprocess.run,[sys.executable,R+'/tools/qa_clip.py'],capture_output=True,env={**os.environ,'RA':R+'/out/qa_clip.json'});r=[j.result() for j in J]
@@ -83,11 +87,11 @@ def chay(hong=None,W=4):
     must={l[0] for l in t['W']}-{'eyeShut','shout','footA','footAs'}
     nhom=lambda s:s.rsplit(' ',1)[0]
     for f in F:
-        g=K.setdefault(nhom(f['t']),dict(lat=0,gian=0,chong=0,chi=0,lun=-99,vun=0,lo=0,ai=''));w=f['t']
-        for k in('lat','gian','chong','chi'):
+        g=K.setdefault(nhom(f['t']),dict(lat=0,gian=0,chong=0,chi=0,ti_le=0,tay_ao=0,lun=-99,vun=0,lo=0,ai=''));w=f['t']
+        for k in('lat','gian','chong','chi','ti_le','tay_ao'):
             if f[k][0]>g[k]:g[k]=round(f[k][0],4);g['ai']=f[k][1] if k=='lat' else g['ai']
         g['lun']=max(g['lun'],round(f['lun']-731,1));g['vun']=max(g['vun'],f['vun']);g['lo']=max(g['lo'],f['lo'])
-        for k,ten in(('lat','lưới lật'),('gian','giãn quá'),('chong','tự chồng'),('chi','chi đổi chiều dài')):
+        for k,ten in(('lat','lưới lật'),('gian','giãn quá'),('chong','tự chồng'),('chi','chi đổi chiều dài'),('ti_le','tay phình/teo'),('tay_ao','ống tay rời cẳng tay')):
             if f[k][0]>(MIEN['lat'].get(nhom(w),N[k] if '/' in w else LAT_CLIP) if k=='lat' else N[k]):L.append(f'{ten} {f[k][1]} @ {w}: {f[k][0]:.3f}')
         if f['lun']-731>MIEN['lun'].get(nhom(w),N['lun']):L.append(f"lún đất @ {w}: {f['lun']-731:.1f}px")
         if f['vun']>N['vun']:L.append(f"mảnh rời @ {w}: {f['vun']} điểm")
@@ -117,7 +121,7 @@ if __name__=='__main__':
     t0=time.time();rc=0
     if '--tu_thu' in sys.argv:
         for h in HONG:
-            L=chay(h)[0];key={'trọng số thiếu':'trọng số','gán nhầm xương':'trọng số','lưới lật':'lưới lật','mất bộ phận':'mất hoặc','bộ phận rời':'mảnh rời','chi dài ra':'chi đổi','lún đất':'lún đất'}[h];ok=any(key in l for l in L);rc|=not ok;print('BẮT ĐƯỢC' if ok else 'BỎ SÓT  ',h,'→',next((l for l in L if key in l),''))
+            L=chay(h)[0];key={'trọng số thiếu':'trọng số','gán nhầm xương':'trọng số','lưới lật':'lưới lật','mất bộ phận':'mất hoặc','bộ phận rời':'mảnh rời','chi dài ra':'chi đổi','tay phình':'tay phình','lún đất':'lún đất'}[h];ok=any(key in l for l in L);rc|=not ok;print('BẮT ĐƯỢC' if ok else 'BỎ SÓT  ',h,'→',next((l for l in L if key in l),''))
         sys.exit(rc)
     L,K,n,t=chay();old=json.load(open(MOC)) if os.path.exists(MOC) else {}
     for k,v in K.items():
@@ -130,6 +134,7 @@ if __name__=='__main__':
             if k!='noi' and k in old['clip'] and float(v['gia_toc_px'].split()[0])>1.25*float(old['clip'][k]['gia_toc_px'].split()[0])+1:L.append(f"giật hơn mốc {k}: {old['clip'][k]['gia_toc_px']} → {v['gia_toc_px']}")
     json.dump(K,open(R+'/out/qa_rig.json','w'),indent=1,ensure_ascii=False)
     print(f"{n} dáng (kể cả dáng trung gian), {len(t['W'])} lớp, {sum(w[3] for w in t['W'])} đỉnh | bind {K['bind']} | {time.time()-t0:.0f}s")
+    kk=[v for k,v in K.items() if k not in('bind','clip')];print(f"3 lỗi bắt buộc: hở cổ chân tối đa {max(v['co_chan_ho'] for k,v in K['clip'].items() if k!='noi')} px | tay lệch tỉ lệ tối đa {100*max(v['ti_le'] for v in kk):.1f} % | ống tay rời cẳng tay tối đa {max(v['tay_ao'] for v in kk):.2f} px")
     for l in gom(L)[:60]:print(' LỖI',l)
     if '--luu' in sys.argv:json.dump(K,open(MOC,'w'),indent=1,ensure_ascii=False);print('đã lưu mốc')
     print('SỐ LIỆU: '+('CÓ LỖI' if L else 'SẠCH')+' (che khuất, giải phẫu, mỹ thuật vẫn phải xem bằng mắt)');sys.exit(bool(L))

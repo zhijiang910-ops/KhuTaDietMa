@@ -1,0 +1,5 @@
+// Chống trượt lúc chạy trong game: chạy ở nhiều tốc độ, nhịp clip = runRate(tốc độ); đo mũi giày đang chạm đất trôi bao nhiêu px mỗi nhịp chạm
+const fs = require('fs'), vm = require('vm'), R = __dirname + '/../vo-sinh/'; let s = ''; for (const f of ['engine.js', 'data.js', 'rig.js', 'skin.js', 'hero.js']) s += fs.readFileSync(R + f, 'utf8') + '\n';
+s += `;globalThis.kq = [300, 500, 770, 1000].map(v => { const h = new Hero(), dt = 1/240; let t = 0, x = 0, mx = 0, cu = 0; const g = { A: null, B: null }; h.step(run(0), 0); for (let i = 0; i < 960; i++) { t = (t + dt*runRate(v)) % RUN_T; x += v*dt; h.step(run(t), dt, v);
+  for (const [s, X] of [['A', 180], ['B', 330]]) { const p = ap(h.M[BI['ft'+s]], X, 728), on = p[1] > 725.5; if (on && i > 240) { if (g[s] === null) g[s] = [x+p[0], x+p[0]]; g[s] = [Math.min(g[s][0], x+p[0]), Math.max(g[s][1], x+p[0])]; mx = Math.max(mx, g[s][1]-g[s][0]); } else g[s] = null; } } return [v, +mx.toFixed(1)]; });`;
+vm.runInThisContext(s); let bad = 0; for (const [v, d] of kq) { console.log('tốc độ', v, 'px/s: mũi giày trôi tối đa', d, 'px'); if (d > 4) bad = 1; } process.exit(bad);

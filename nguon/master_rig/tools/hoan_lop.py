@@ -95,6 +95,11 @@ for i,k in enumerate(order): # bụi mực rời khỏi thân lớp, không ph�
     if n>1:
         z=(lb>0)&(sz[lb]<40)&(own!=i);O[k][z]=0
         z=(O[k][...,3]>0)&~nd.binary_dilation((lb>0)&(sz[lb]>=40),disk(2))&(own!=i);O[k][z]=0
+# vai A: góc nhọn ở đầu vai của lớp thân thuộc về ống tay (nằm dưới ống tay), thân chừa lại một vai tròn để tay đưa ra trước không lộ góc
+t=np.linspace(0,1,40)[:,None];CV=(1-t)**2*np.array([143,287])+2*t*(1-t)*np.array([136,291])+t*t*np.array([139,318]);CV=[tuple(v) for v in CV]
+Z=pol(CV+[(110,318),(110,270),(143,270)]);a1=O['armA1'];to=O['torso'];z=Z&(to[...,3]>0);al=a1[...,3:]/255;b=to[...,3:]/255*z[...,None];na=al+b*(1-al)
+a1[...,:3]=np.where(na>0,(a1[...,:3]*al+to[...,:3]*b*(1-al))/np.maximum(na,1e-6),a1[...,:3]);a1[...,3:]=na*255;to[z]=0
+im=Image.new('L',(W*4,H*4));ImageDraw.Draw(im).line([(x*4+7,y*4+7) for x,y in CV],fill=255,width=22,joint='curve');kv=np.asarray(im.resize((W,H),1)).astype(float)/255*(to[...,3]>0)*(own!=ix['torso']);to[...,:3]=to[...,:3]*(1-kv[...,None])+INK*kv[...,None]
 def comp():
     o=np.zeros((H,W,4))
     for k in order:

@@ -32,11 +32,11 @@ function think() {
   if (!S.hold && run()) play('run_stop');
   if (S.t >= CLIPS[S.id].T && !CLIPS[S.id].stay) { const k = CLIPS[S.id]; if (k.loop) S.t %= k.T; else { const o = S.t - k.T, n = S.id === 'run_start' ? 'run_loop' : 'idle'; S.id = n; S.t = o; S.from = null; } }
 }
-const V0 = { v: 0 };
+let moveSpeed = RUN_V; // tốc độ chạy của game; đổi số này thì nhịp chân tự đổi theo
 function step(dt) {
   if (auto) { auto.t += dt; while (auto.i < auto.s.length && auto.t >= auto.s[auto.i][0]) auto.s[auto.i++][1](); if (auto.i >= auto.s.length) { auto = null; $('auto').setAttribute('aria-pressed', false); } }
-  S.t += dt; think(); const c = CLIPS[S.id]; let p = c.f(Math.min(S.t, c.loop ? 1e9 : c.T)); if (S.from) { const w = ease(S.t/.1); if (w >= 1) S.from = null; else p = mix(S.from, p, w); } pose = p;
-  const want = c.v(S.t); S.v = S.id === 'run_stop' ? Math.min(S.v, want) : atk() || hurt() ? S.v*Math.exp(-9*dt) : S.v + (want-S.v)*Math.min(1, dt*18); S.x += S.v*S.dir*dt; hero.step(p, dt, S.v);
+  S.t += dt*(S.id === 'run_loop' ? runRate(S.v) : 1); think(); const c = CLIPS[S.id]; let p = c.f(Math.min(S.t, c.loop ? 1e9 : c.T)); if (S.from) { const w = ease(S.t/.1); if (w >= 1) S.from = null; else p = mix(S.from, p, w); } pose = p;
+  const want = c.v(S.t); S.v = S.id === 'run_stop' ? Math.min(S.v, want) : atk() || hurt() ? S.v*Math.exp(-16*dt) : S.id === 'run_start' ? want : S.id === 'run_loop' ? S.v + clamp(moveSpeed-S.v, -900*dt, 900*dt) : S.v + (want-S.v)*Math.min(1, dt*18); S.x += S.v*S.dir*dt; hero.step(p, dt, S.v);
   if (S.id === 'run_stop' && S.v > 120 && Math.random() < dt*70) puff(105); if (S.id === 'run_loop') { const q = Math.floor((S.t/RUN_T)*2); if (q !== S.f) { S.f = q; for (let i = 0; i < 3; i++) puff(20); } }
   if (atk() && !S.hit && S.t >= c.hit[0]) { S.hit = 1; const i = Math.round((S.x + S.dir*230)/1500), dx = (dollX(i) - S.x)*S.dir; if (dx > 60 && dx < 330) { (dolls[i] = dolls[i] || { a: 0, v: 0 }).v += S.dir*(S.id === 'kick' ? 5.2 : 3.6); stars.push({ x: dollX(i) - S.dir*52, y: S.id === 'kick' ? -285 : -355, t: 0 }); } }
   for (const k in dolls) { const d = dolls[k]; d.v += (-160*d.a - 7*d.v)*dt; d.a += d.v*dt; }
@@ -51,7 +51,7 @@ function scene() {
   b.fillStyle = '#3b2f45'; b.fillRect(0, G, W, H-G); b.fillStyle = '#5a4866'; b.fillRect(0, G, W, 9*sc); for (let i = Math.floor((cam - W/sc)/190); i < (cam + W/sc)/190; i++) { b.fillStyle = '#4a3b55'; b.fillRect(X(i*190), G+26*sc, 90*sc, 6*sc); }
   for (let i = Math.floor((cam - W/sc - 560)/1500); i <= (cam + W/sc)/1500; i++) { const x = X(dollX(i)); if (x < -200*sc || x > W + 200*sc) continue; b.save(); b.translate(x, G); b.rotate((dolls[i] || {a: 0}).a*.5); b.scale(sc, sc); b.lineWidth = 8; b.strokeStyle = '#160e12'; b.lineJoin = 'round';
     const r = (x, y, w, h, q, f) => { b.beginPath(); b.roundRect(x, y, w, h, q); b.fillStyle = f; b.fill(); b.stroke(); }; r(-90, -330, 80, 24, 10, '#8a5a35'); r(-84, -250, 80, 24, 10, '#8a5a35'); r(-34, -470, 68, 474, 16, '#a9713f'); b.fillStyle = '#c58a52'; b.fillRect(-26, -456, 18, 448); r(-39, -392, 78, 30, 6, '#d8c3a5'); r(-39, -205, 78, 26, 6, '#d8c3a5'); b.restore(); }
-  b.fillStyle = 'rgba(20,10,25,.35)'; b.beginPath(); b.ellipse(X(S.x), G+4*sc, 150*sc, 13*sc, 0, 0, TAU); b.fill(); return { G, X };
+  for (const [x, rx, ry, a] of contactShadow(hero.M)) { b.fillStyle = `rgba(20,10,25,${a})`; b.beginPath(); b.ellipse(X(S.x + (x-215)*S.dir), G, rx*sc, ry*sc, 0, 0, TAU); b.fill(); } return { G, X };
 }
 let cam = 0;
 function frame(t) {

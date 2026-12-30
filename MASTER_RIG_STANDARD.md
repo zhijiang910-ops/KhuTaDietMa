@@ -33,7 +33,7 @@ Lỗi hình khi cử động phải truy về rig.js hoặc lớp ảnh. **Khôn
 - Lưới 7 px quanh khớp, 13 px ở xa, 11 px cho vải. Tổng trọng số = 1, tối đa 4 xương.
 
 ## 4. Giới hạn khớp
-Khai ở `LIMITS`, `Hero.step` tự chặn. Gối tối đa `GOI_MAX` 122°, chặn trong IK. Khuỷu tới -108° (A), -112° (B). Cẳng tay chỉ được phóng 6 %. Clip vượt trần là QA báo lỗi.
+Khai ở `LIMITS`, `Hero.step` tự chặn. Gối tối đa `GOI_MAX` 135°, cổ chân `CO_CHAN` -45..46°, chặn trong IK. Khuỷu tới -108° (A), -128° (B). Cẳng tay chỉ được phóng 5 %, tối đa 2 khung. Clip vượt trần là QA báo lỗi.
 
 ## 5. Che khuất
 | Cặp | Luật |
