@@ -5,6 +5,7 @@
   var D = window.PM8_DATA, RS = 120 / 203;/* cao 203 px nguồn -> 120 px trong thế giới, bằng Huyền Mặc */
   var S = { on: !/[?&]pm8=0(&|$)/.test(location.search) && !!D, ok: false, fail: false, img: null, cur: 0, clip: 'idle', i: 0, RS: RS };
   window.PM8 = S;
+  var SINK = 3;/* hạ người để đế giày nằm trên mặt bóng, không đứng ở mép trên */
   var st = { k: '', t0: 0, av: 0, hurt: 0, hitT0: -9, mov: false, movT0: -9, brk: 0, brkT0: -9, atk: null, G: null, face: 0 }, bk = {}, nb = 0;
   /* mốc bắt đầu từng khung (ms). Dáng duỗi hết rơi đúng lúc game gây sát thương: A 82, B 77, C 163 ms */
   var TL = {
@@ -31,6 +32,18 @@
       g.drawImage(e, o, 0); g.drawImage(e, -o, 0); g.drawImage(e, 0, -o); g.drawImage(e, 0, o);
     }
     if (++nb > 150) { bk = {}; nb = 1; } return bk[key] = a;
+  }
+  /* chỗ đế giày chạm đất của từng khung: [x giữa, y đáy, nửa bề rộng] theo px nguồn, tính từ neo chân */
+  var ft = {};
+  function feet(n) {
+    if (ft[n]) return ft[n]; var r = D.f[n], a = document.createElement('canvas'), g, d, lo = [], mx = 0, x, y, out = [], q = null;
+    a.width = r[2]; a.height = r[3]; g = a.getContext('2d'); g.drawImage(S.img, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); d = g.getImageData(0, 0, r[2], r[3]).data;
+    for (x = 0; x < r[2]; x++) { for (y = r[3] - 1; y >= 0 && d[(y * r[2] + x) * 4 + 3] < 128; y--); lo[x] = y; if (y > mx) mx = y; }
+    for (x = 0; x <= r[2]; x++) {
+      if (x < r[2] && lo[x] >= mx - 16) { if (!q) q = { a: x, y: 0 }; q.b = x; q.y = Math.max(q.y, lo[x]); }
+      else if (q) { if (q.b - q.a >= 7) out.push([(q.a + q.b) / 2 + r[4], q.y + r[5], (q.b - q.a) / 2]); q = null; }
+    }
+    return ft[n] = out;
   }
   function byMs(an, ms, loop) {
     var a = D.an[an], T = 0, i; for (i = 0; i < a.ms.length; i++) T += a.ms[i]; ms = loop ? ms % T : Math.min(ms, T - 1);
@@ -83,11 +96,15 @@
     var n = main && P && G ? (S.cur = pick(an, P, G, fi)) : an === 'idle' || !G ? D.an.idle.f[byMs('idle', performance.now(), true)] : S.cur;
     if (main && P && G) { f = faceOf(an, P, f); if (P.deadAt) { alpha = 1; hurt = false; } }/* gục: thời gian trận đứng lại nên chớp bất tử bị kẹt, vẽ đặc */
     var r = D.f[n], m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, rs = RS * sc / (HERO.SC || 1), s = rs * dev, ga = c.globalAlpha, b;
-    if (main && P) y += (P._xLift || 0) - (S.clip === 'run' && S.i % 2 === 0 ? 2 : 0);
+    if (main && P) y += (P._xLift || 0) + SINK;
     c.save();
     if (main && P) {/* bóng đổ ôm hai bàn chân, luôn nằm dưới đất dù người nhấc lên */
-      var lie = S.clip === 'death' && S.i > 2; c.fillStyle = 'rgba(0,0,0,.34)'; c.beginPath();
-      c.ellipse(P.x + (lie ? -18 * f : 0), P.y - 1, lie ? 52 : S.clip === 'kick' ? 20 : 33, lie ? 9 : 7, 0, 0, 6.2832); c.fill();
+      var lie = S.clip === 'death' && S.i > 2, F = feet(n), dir = f < 0 ? -1 : 1, up = -(P._xLift || 0), k = up > 0 ? Math.max(0.35, 1 - up / 90) : 1;
+      var E = function (x, y, a, b, o) { c.fillStyle = 'rgba(0,0,0,' + o * k + ')'; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 6.2832); c.fill(); };
+      E(P.x + (lie ? -18 * dir : 0), P.y, lie ? 52 : 34, lie ? 9 : 8, 0.34);/* bóng loang của thân */
+      if (!lie) {
+        for (var q = 0; q < F.length; q++) { var fx = P.x + F[q][0] * rs * dir, fy = P.y + SINK + F[q][1] * rs, w = F[q][2] * rs; E(fx, fy - 1, w + 4, 4, 0.4); E(fx, fy - 0.6, w + 1.5, 2.4, 0.65); }/* bóng tiếp xúc sát đế */
+      }
     }
     if (alpha != null) c.globalAlpha = ga * alpha;
     c.translate(x, y); c.scale(f < 0 ? -1 : 1, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';

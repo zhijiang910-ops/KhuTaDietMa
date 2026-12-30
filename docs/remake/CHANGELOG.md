@@ -4,6 +4,7 @@ Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog d
 ## Nhân vật Phục Ma v8 cho phái quyền, nam (30/12/2026)
 - Sprite sheet 9 động tác thay hình đứng yên. Nguồn: `nguon/phuc_ma_v8/`; đóng gói: `cong_cu/claude/phuc_ma/dong_goi.py` ra `game/assets_v2/phuc_ma/atlas.webp` + `game/view/hero_pm_data.js`.
 - `game/view/hero_pm.js` chỉ đọc trạng thái trận để chọn khung, không đổi luật hay chỉ số. `parity.js` khớp từng tick với bản trước. Tắt bằng `?pm8=0`.
+- Chân chạm đất: hạ 3 px, bóng tiếp xúc riêng từng bàn chân, bỏ nhấc người khi chạy; bỏ vòng vàng dưới chân nhân vật này.
 - Tạm: chạy chỉ có 4 khung, tay chưa đổi bên. Chưa vẽ găng, ngoại hình; nhân vật nữ và ảnh đại diện giữ hình cũ.
 
 ## Mốc 0 + Mốc 1 (12/2026)

@@ -7298,7 +7298,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  </div>
 </section>
 
-<script src="view/hero_pm_data.js?v=3012pm8"></script><script src="view/hero_pm.js?v=3012pm8"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm1"></script><script src="core/ai.js?v=rm1"></script><script src="view/combat_view.js?v=rm1"></script>
+<script src="view/hero_pm_data.js?v=3012pm8"></script><script src="view/hero_pm.js?v=3012pm8b"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm1"></script><script src="core/ai.js?v=rm1"></script><script src="view/combat_view.js?v=rm1"></script>
 <script src="quai-thuong-atlas.js?v=roster-final-native-1"></script>
 <script src="quai-cap-cao-atlas.js"></script>
 <script src="quai-thu-linh-atlas.js?v=px-weapons-1"></script>
@@ -10911,7 +10911,7 @@ function drawPlayer(){const b=P._msBl;if(b&&msOn()&&P.form!=='god'){const s=G.t-
 function drawPlayer0(){
  if(P.form!=='god'&&useHero(G.cfg.gender,G.cfg.weapon)){
   if(P.cutC&&HERO.meta.anims.cutC&&!P.deadAt){drawCutC(P.facing);return}
-  const[an,fi]=heroFrame();X.fillStyle='rgba(0,0,0,.4)';ell(P.x,P.y,15,5);hdFoot(X);heroRing();
+  const[an,fi]=heroFrame(),pmG=window.PM8&&PM8.ok&&PM8.active(HERO,P);if(!pmG){X.fillStyle='rgba(0,0,0,.4)';ell(P.x,P.y,15,5)}hdFoot(X);if(!pmG)heroRing();
   const flick=P.inv>0&&P.hurt>0&&Math.floor(G.t*30)%2;
   const runX=Math.cos(P.moveAng);
   const runFacing=Math.abs(runX)>0.15?Math.sign(runX):P.facing;
