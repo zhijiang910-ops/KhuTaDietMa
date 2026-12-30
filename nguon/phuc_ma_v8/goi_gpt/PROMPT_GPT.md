@@ -5,13 +5,15 @@ Mỗi lượt: đính kèm `MASTER_GANG.png` TRƯỚC, ảnh dáng của lượt
 ## LƯỢT 1: chạy nửa đầu
 Ảnh 2: `dang_01_chay_a.png`
 ```
-Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
+Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng, ống quần và sọc đỏ trong ảnh 2 có chỗ vẽ sai). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
 Vẽ một ảnh 1536×1024, nền xanh lá thuần #00FF00, các dáng xếp hàng ngang từ trái sang phải, cách nhau rõ, không chạm nhau.
 Mọi dáng cùng cỡ đầu, cùng cỡ người, quay mặt sang phải, chân chạm cùng một đường mặt đất.
 MÀU chép đúng ảnh 1: tóc và quần nâu đen lạnh, không ngả đỏ, không sáng hơn.
 MỌI dáng phải đủ các chi tiết này, giống hệt ảnh 1:
 - cổ áo chéo có dải kem VÀ sọc nâu vàng, viền lỗ tay áo đỏ
 - đai đỏ, khóa oval vàng, vạt áo viền vàng có ô thoi, dải đỏ giữa, lớp vải kem lộ dưới vạt
+- ỐNG QUẦN: mỗi chân là MỘT ống phồng riêng từ hông xuống, thắt lại ngay dưới gối bằng băng kem. Hai đùi tách rõ, đùi gần đè lên đùi xa, KHÔNG thành hai khối tròn cạnh nhau như mông.
+- SỌC ĐỎ: một dải liền, rộng đều như ảnh 1, chạy dọc ĐƯỜNG MAY NGOÀI của ống quần chân GẦN, từ dưới vạt áo tới băng kem. Gối gập thì sọc gập theo đúng một lần ở gối. KHÔNG đứt đoạn, không uốn chữ S, không chạy lên mặt trên đùi. Chân XA không có sọc.
 - băng kem ở cổ chân, dép đủ đế nâu đen
 - hai găng giáp: mu tay đồng khắc bát quái, 4 ngón và ngón cái bọc giáp, cẳng tay giáp đen viền đồng, dây vải đỏ. Cỡ găng bằng ảnh 1
 Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN nằm phía người xem, vẽ đè lên thân; tay XA bị thân che một phần.
@@ -27,13 +29,15 @@ CÁC DÁNG:
 ## LƯỢT 2: chạy nửa sau
 Ảnh 2: `dang_02_chay_b.png`
 ```
-Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
+Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng, ống quần và sọc đỏ trong ảnh 2 có chỗ vẽ sai). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
 Vẽ một ảnh 1536×1024, nền xanh lá thuần #00FF00, các dáng xếp hàng ngang từ trái sang phải, cách nhau rõ, không chạm nhau.
 Mọi dáng cùng cỡ đầu, cùng cỡ người, quay mặt sang phải, chân chạm cùng một đường mặt đất.
 MÀU chép đúng ảnh 1: tóc và quần nâu đen lạnh, không ngả đỏ, không sáng hơn.
 MỌI dáng phải đủ các chi tiết này, giống hệt ảnh 1:
 - cổ áo chéo có dải kem VÀ sọc nâu vàng, viền lỗ tay áo đỏ
 - đai đỏ, khóa oval vàng, vạt áo viền vàng có ô thoi, dải đỏ giữa, lớp vải kem lộ dưới vạt
+- ỐNG QUẦN: mỗi chân là MỘT ống phồng riêng từ hông xuống, thắt lại ngay dưới gối bằng băng kem. Hai đùi tách rõ, đùi gần đè lên đùi xa, KHÔNG thành hai khối tròn cạnh nhau như mông.
+- SỌC ĐỎ: một dải liền, rộng đều như ảnh 1, chạy dọc ĐƯỜNG MAY NGOÀI của ống quần chân GẦN, từ dưới vạt áo tới băng kem. Gối gập thì sọc gập theo đúng một lần ở gối. KHÔNG đứt đoạn, không uốn chữ S, không chạy lên mặt trên đùi. Chân XA không có sọc.
 - băng kem ở cổ chân, dép đủ đế nâu đen
 - hai găng giáp: mu tay đồng khắc bát quái, 4 ngón và ngón cái bọc giáp, cẳng tay giáp đen viền đồng, dây vải đỏ. Cỡ găng bằng ảnh 1
 Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN nằm phía người xem, vẽ đè lên thân; tay XA bị thân che một phần.
@@ -50,13 +54,15 @@ CÁC DÁNG:
 ## LƯỢT 3: đứng thở
 Ảnh 2: `dang_03_dung_tho.png`
 ```
-Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
+Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng, ống quần và sọc đỏ trong ảnh 2 có chỗ vẽ sai). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
 Vẽ một ảnh 1536×1024, nền xanh lá thuần #00FF00, các dáng xếp hàng ngang từ trái sang phải, cách nhau rõ, không chạm nhau.
 Mọi dáng cùng cỡ đầu, cùng cỡ người, quay mặt sang phải, chân chạm cùng một đường mặt đất.
 MÀU chép đúng ảnh 1: tóc và quần nâu đen lạnh, không ngả đỏ, không sáng hơn.
 MỌI dáng phải đủ các chi tiết này, giống hệt ảnh 1:
 - cổ áo chéo có dải kem VÀ sọc nâu vàng, viền lỗ tay áo đỏ
 - đai đỏ, khóa oval vàng, vạt áo viền vàng có ô thoi, dải đỏ giữa, lớp vải kem lộ dưới vạt
+- ỐNG QUẦN: mỗi chân là MỘT ống phồng riêng từ hông xuống, thắt lại ngay dưới gối bằng băng kem. Hai đùi tách rõ, đùi gần đè lên đùi xa, KHÔNG thành hai khối tròn cạnh nhau như mông.
+- SỌC ĐỎ: một dải liền, rộng đều như ảnh 1, chạy dọc ĐƯỜNG MAY NGOÀI của ống quần chân GẦN, từ dưới vạt áo tới băng kem. Gối gập thì sọc gập theo đúng một lần ở gối. KHÔNG đứt đoạn, không uốn chữ S, không chạy lên mặt trên đùi. Chân XA không có sọc.
 - băng kem ở cổ chân, dép đủ đế nâu đen
 - hai găng giáp: mu tay đồng khắc bát quái, 4 ngón và ngón cái bọc giáp, cẳng tay giáp đen viền đồng, dây vải đỏ. Cỡ găng bằng ảnh 1
 Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN nằm phía người xem, vẽ đè lên thân; tay XA bị thân che một phần.
@@ -69,13 +75,15 @@ CÁC DÁNG:
 ## LƯỢT 4: đấm tay xa
 Ảnh 2: `dang_04_dam_tay_xa.png`
 ```
-Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
+Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng, ống quần và sọc đỏ trong ảnh 2 có chỗ vẽ sai). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
 Vẽ một ảnh 1536×1024, nền xanh lá thuần #00FF00, các dáng xếp hàng ngang từ trái sang phải, cách nhau rõ, không chạm nhau.
 Mọi dáng cùng cỡ đầu, cùng cỡ người, quay mặt sang phải, chân chạm cùng một đường mặt đất.
 MÀU chép đúng ảnh 1: tóc và quần nâu đen lạnh, không ngả đỏ, không sáng hơn.
 MỌI dáng phải đủ các chi tiết này, giống hệt ảnh 1:
 - cổ áo chéo có dải kem VÀ sọc nâu vàng, viền lỗ tay áo đỏ
 - đai đỏ, khóa oval vàng, vạt áo viền vàng có ô thoi, dải đỏ giữa, lớp vải kem lộ dưới vạt
+- ỐNG QUẦN: mỗi chân là MỘT ống phồng riêng từ hông xuống, thắt lại ngay dưới gối bằng băng kem. Hai đùi tách rõ, đùi gần đè lên đùi xa, KHÔNG thành hai khối tròn cạnh nhau như mông.
+- SỌC ĐỎ: một dải liền, rộng đều như ảnh 1, chạy dọc ĐƯỜNG MAY NGOÀI của ống quần chân GẦN, từ dưới vạt áo tới băng kem. Gối gập thì sọc gập theo đúng một lần ở gối. KHÔNG đứt đoạn, không uốn chữ S, không chạy lên mặt trên đùi. Chân XA không có sọc.
 - băng kem ở cổ chân, dép đủ đế nâu đen
 - hai găng giáp: mu tay đồng khắc bát quái, 4 ngón và ngón cái bọc giáp, cẳng tay giáp đen viền đồng, dây vải đỏ. Cỡ găng bằng ảnh 1
 Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN nằm phía người xem, vẽ đè lên thân; tay XA bị thân che một phần.
@@ -88,13 +96,15 @@ CÁC DÁNG:
 ## LƯỢT 5: đấm tay gần
 Ảnh 2: `dang_05_dam_tay_gan.png`
 ```
-Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
+Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng, ống quần và sọc đỏ trong ảnh 2 có chỗ vẽ sai). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
 Vẽ một ảnh 1536×1024, nền xanh lá thuần #00FF00, các dáng xếp hàng ngang từ trái sang phải, cách nhau rõ, không chạm nhau.
 Mọi dáng cùng cỡ đầu, cùng cỡ người, quay mặt sang phải, chân chạm cùng một đường mặt đất.
 MÀU chép đúng ảnh 1: tóc và quần nâu đen lạnh, không ngả đỏ, không sáng hơn.
 MỌI dáng phải đủ các chi tiết này, giống hệt ảnh 1:
 - cổ áo chéo có dải kem VÀ sọc nâu vàng, viền lỗ tay áo đỏ
 - đai đỏ, khóa oval vàng, vạt áo viền vàng có ô thoi, dải đỏ giữa, lớp vải kem lộ dưới vạt
+- ỐNG QUẦN: mỗi chân là MỘT ống phồng riêng từ hông xuống, thắt lại ngay dưới gối bằng băng kem. Hai đùi tách rõ, đùi gần đè lên đùi xa, KHÔNG thành hai khối tròn cạnh nhau như mông.
+- SỌC ĐỎ: một dải liền, rộng đều như ảnh 1, chạy dọc ĐƯỜNG MAY NGOÀI của ống quần chân GẦN, từ dưới vạt áo tới băng kem. Gối gập thì sọc gập theo đúng một lần ở gối. KHÔNG đứt đoạn, không uốn chữ S, không chạy lên mặt trên đùi. Chân XA không có sọc.
 - băng kem ở cổ chân, dép đủ đế nâu đen
 - hai găng giáp: mu tay đồng khắc bát quái, 4 ngón và ngón cái bọc giáp, cẳng tay giáp đen viền đồng, dây vải đỏ. Cỡ găng bằng ảnh 1
 Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN nằm phía người xem, vẽ đè lên thân; tay XA bị thân che một phần.
@@ -107,13 +117,15 @@ CÁC DÁNG:
 ## LƯỢT 6: đá
 Ảnh 2: `dang_06_da.png`
 ```
-Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
+Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng, ống quần và sọc đỏ trong ảnh 2 có chỗ vẽ sai). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
 Vẽ một ảnh 1536×1024, nền xanh lá thuần #00FF00, các dáng xếp hàng ngang từ trái sang phải, cách nhau rõ, không chạm nhau.
 Mọi dáng cùng cỡ đầu, cùng cỡ người, quay mặt sang phải, chân chạm cùng một đường mặt đất.
 MÀU chép đúng ảnh 1: tóc và quần nâu đen lạnh, không ngả đỏ, không sáng hơn.
 MỌI dáng phải đủ các chi tiết này, giống hệt ảnh 1:
 - cổ áo chéo có dải kem VÀ sọc nâu vàng, viền lỗ tay áo đỏ
 - đai đỏ, khóa oval vàng, vạt áo viền vàng có ô thoi, dải đỏ giữa, lớp vải kem lộ dưới vạt
+- ỐNG QUẦN: mỗi chân là MỘT ống phồng riêng từ hông xuống, thắt lại ngay dưới gối bằng băng kem. Hai đùi tách rõ, đùi gần đè lên đùi xa, KHÔNG thành hai khối tròn cạnh nhau như mông.
+- SỌC ĐỎ: một dải liền, rộng đều như ảnh 1, chạy dọc ĐƯỜNG MAY NGOÀI của ống quần chân GẦN, từ dưới vạt áo tới băng kem. Gối gập thì sọc gập theo đúng một lần ở gối. KHÔNG đứt đoạn, không uốn chữ S, không chạy lên mặt trên đùi. Chân XA không có sọc.
 - băng kem ở cổ chân, dép đủ đế nâu đen
 - hai găng giáp: mu tay đồng khắc bát quái, 4 ngón và ngón cái bọc giáp, cẳng tay giáp đen viền đồng, dây vải đỏ. Cỡ găng bằng ảnh 1
 Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN nằm phía người xem, vẽ đè lên thân; tay XA bị thân che một phần.
@@ -126,13 +138,15 @@ CÁC DÁNG:
 ## LƯỢT 7: chưởng
 Ảnh 2: `dang_07_chuong.png`
 ```
-Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
+Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng, ống quần và sọc đỏ trong ảnh 2 có chỗ vẽ sai). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
 Vẽ một ảnh 1536×1024, nền xanh lá thuần #00FF00, các dáng xếp hàng ngang từ trái sang phải, cách nhau rõ, không chạm nhau.
 Mọi dáng cùng cỡ đầu, cùng cỡ người, quay mặt sang phải, chân chạm cùng một đường mặt đất.
 MÀU chép đúng ảnh 1: tóc và quần nâu đen lạnh, không ngả đỏ, không sáng hơn.
 MỌI dáng phải đủ các chi tiết này, giống hệt ảnh 1:
 - cổ áo chéo có dải kem VÀ sọc nâu vàng, viền lỗ tay áo đỏ
 - đai đỏ, khóa oval vàng, vạt áo viền vàng có ô thoi, dải đỏ giữa, lớp vải kem lộ dưới vạt
+- ỐNG QUẦN: mỗi chân là MỘT ống phồng riêng từ hông xuống, thắt lại ngay dưới gối bằng băng kem. Hai đùi tách rõ, đùi gần đè lên đùi xa, KHÔNG thành hai khối tròn cạnh nhau như mông.
+- SỌC ĐỎ: một dải liền, rộng đều như ảnh 1, chạy dọc ĐƯỜNG MAY NGOÀI của ống quần chân GẦN, từ dưới vạt áo tới băng kem. Gối gập thì sọc gập theo đúng một lần ở gối. KHÔNG đứt đoạn, không uốn chữ S, không chạy lên mặt trên đùi. Chân XA không có sọc.
 - băng kem ở cổ chân, dép đủ đế nâu đen
 - hai găng giáp: mu tay đồng khắc bát quái, 4 ngón và ngón cái bọc giáp, cẳng tay giáp đen viền đồng, dây vải đỏ. Cỡ găng bằng ảnh 1
 Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN nằm phía người xem, vẽ đè lên thân; tay XA bị thân che một phần.
@@ -147,13 +161,15 @@ CÁC DÁNG:
 ## LƯỢT 8: phanh và trúng đòn
 Ảnh 2: `dang_08_phanh_trung_don.png`
 ```
-Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
+Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng, ống quần và sọc đỏ trong ảnh 2 có chỗ vẽ sai). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
 Vẽ một ảnh 1536×1024, nền xanh lá thuần #00FF00, các dáng xếp hàng ngang từ trái sang phải, cách nhau rõ, không chạm nhau.
 Mọi dáng cùng cỡ đầu, cùng cỡ người, quay mặt sang phải, chân chạm cùng một đường mặt đất.
 MÀU chép đúng ảnh 1: tóc và quần nâu đen lạnh, không ngả đỏ, không sáng hơn.
 MỌI dáng phải đủ các chi tiết này, giống hệt ảnh 1:
 - cổ áo chéo có dải kem VÀ sọc nâu vàng, viền lỗ tay áo đỏ
 - đai đỏ, khóa oval vàng, vạt áo viền vàng có ô thoi, dải đỏ giữa, lớp vải kem lộ dưới vạt
+- ỐNG QUẦN: mỗi chân là MỘT ống phồng riêng từ hông xuống, thắt lại ngay dưới gối bằng băng kem. Hai đùi tách rõ, đùi gần đè lên đùi xa, KHÔNG thành hai khối tròn cạnh nhau như mông.
+- SỌC ĐỎ: một dải liền, rộng đều như ảnh 1, chạy dọc ĐƯỜNG MAY NGOÀI của ống quần chân GẦN, từ dưới vạt áo tới băng kem. Gối gập thì sọc gập theo đúng một lần ở gối. KHÔNG đứt đoạn, không uốn chữ S, không chạy lên mặt trên đùi. Chân XA không có sọc.
 - băng kem ở cổ chân, dép đủ đế nâu đen
 - hai găng giáp: mu tay đồng khắc bát quái, 4 ngón và ngón cái bọc giáp, cẳng tay giáp đen viền đồng, dây vải đỏ. Cỡ găng bằng ảnh 1
 Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN nằm phía người xem, vẽ đè lên thân; tay XA bị thân che một phần.
@@ -166,13 +182,15 @@ CÁC DÁNG:
 ## LƯỢT 9: gục
 Ảnh 2: `dang_09_guc.png`
 ```
-Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
+Ảnh 1 là MASTER ĐÃ KHÓA. Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, KHÔNG lấy màu hay chi tiết (ảnh 2 chưa có găng, ống quần và sọc đỏ trong ảnh 2 có chỗ vẽ sai). Chỗ nào chữ khác ảnh 2 thì làm theo chữ.
 Vẽ một ảnh 1536×1024, nền xanh lá thuần #00FF00, các dáng xếp hàng ngang từ trái sang phải, cách nhau rõ, không chạm nhau.
 Mọi dáng cùng cỡ đầu, cùng cỡ người, quay mặt sang phải, chân chạm cùng một đường mặt đất.
 MÀU chép đúng ảnh 1: tóc và quần nâu đen lạnh, không ngả đỏ, không sáng hơn.
 MỌI dáng phải đủ các chi tiết này, giống hệt ảnh 1:
 - cổ áo chéo có dải kem VÀ sọc nâu vàng, viền lỗ tay áo đỏ
 - đai đỏ, khóa oval vàng, vạt áo viền vàng có ô thoi, dải đỏ giữa, lớp vải kem lộ dưới vạt
+- ỐNG QUẦN: mỗi chân là MỘT ống phồng riêng từ hông xuống, thắt lại ngay dưới gối bằng băng kem. Hai đùi tách rõ, đùi gần đè lên đùi xa, KHÔNG thành hai khối tròn cạnh nhau như mông.
+- SỌC ĐỎ: một dải liền, rộng đều như ảnh 1, chạy dọc ĐƯỜNG MAY NGOÀI của ống quần chân GẦN, từ dưới vạt áo tới băng kem. Gối gập thì sọc gập theo đúng một lần ở gối. KHÔNG đứt đoạn, không uốn chữ S, không chạy lên mặt trên đùi. Chân XA không có sọc.
 - băng kem ở cổ chân, dép đủ đế nâu đen
 - hai găng giáp: mu tay đồng khắc bát quái, 4 ngón và ngón cái bọc giáp, cẳng tay giáp đen viền đồng, dây vải đỏ. Cỡ găng bằng ảnh 1
 Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN nằm phía người xem, vẽ đè lên thân; tay XA bị thân che một phần.

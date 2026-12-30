@@ -4,6 +4,8 @@ Ngày 30/12/2026. Áp dụng cho Phục Ma nam, góc 3/4 nhìn sang phải, pipe
 > **CẬP NHẬT (chủ game chốt 30/12/2026):** Phục Ma nam ĐEO GĂNG GIÁP cỡ lớn, thay băng vải cổ tay. Câu "không thêm giáp, găng" ở mục 4 và số đo cẳng tay, nắm tay ở mục 3 không còn áp cho phần từ khuỷu trở ra. Mọi mốc khác (đầu, thân, chân, màu, mặt đất) giữ nguyên. Master có găng: `nguon/phuc_ma_v8/master/MASTER_GANG.png` 1536×1024, SHA-256 181f81d9e4bf13bb8ac4f9c9166381a66e2f757fa390bc9329690a68d6b27417.
 > Đo (thu 3,78 lần về ô 320×256): cao 203 px, hai bàn chân x 104–207 (gốc 104–208), khớp đầu với khung đứng gốc 0,962. Trên ảnh gốc: nắm đấm găng gần rộng khoảng 125 px, bằng một nửa bề ngang đầu chính. **CHƯA KHÓA: chủ game trả lại vì găng sai cấu tạo bàn tay.** Tay gần nhìn từ MU TAY nên không được thấy ngón cái ở cạnh dưới; tay xa nhìn từ LÒNG TAY nên không được có tấm mu tay (bát quái), và chỉ có một ngón cái. Mẫu hướng tay: `nguon/phuc_ma_v8/master/HUONG_BAN_TAY.png`. Chờ bản sửa rồi mới vẽ khung. Prompt: `nguon/phuc_ma_v8/goi_gpt/PROMPT_GPT.md`.
 
+> **ỐNG QUẦN (chủ game trả lại 30/12):** lỗi ở khung chạy đang dùng: khung 5 hai đùi thành hai khối như mông, sọc đỏ uốn chữ S; khung 6 sọc chạy lên mặt trên đùi và quá rộng; khung 1 sọc mảnh, đứt ở gối. Luật vẽ ống quần và sọc: xem khối chữ trong `PROMPT_GPT.md`. Kiểm khung mới phải soi riêng mục này.
+
 ## 1. Nguồn khóa
 Bộ ảnh người dùng gửi `phuc_ma_2_khung_chatgpt.zip`, chứa PNG RGBA 1024×1024. A là mốc chính cho tỉ lệ, màu, mặt và tư thế chạy; B tham chiếu sải chân tiếp đất; C chỉ tham chiếu giải phẫu vai/tay gần khi đấm (không dùng để khóa chiều cao chạy).
 - A_khung_dap.png SHA-256: e14bdec4b8111fc972022621eb8b26381e6154a52d4d3c1112141f2c1fc715eb
