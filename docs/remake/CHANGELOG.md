@@ -1,6 +1,11 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## 30/12 · Chưởng trời X đầu hổ + dàn cảnh, quái Xác Đeo Chuông · chờ chủ game duyệt
+- X dùng `T5_chuong_x3_ho_gpt.png` (đầu hổ + hào quang huy hiệu phái, theo luật 8). `pmXNen`: nền tối dần 0,26 giây, lóe sáng lúc chạm đất 0,48 giây; `pmXTan`: tàn lửa bốc lên sau đó. Không đổi thời điểm, tầm, sát thương.
+- Xác Đeo Chuông thay hình Tiểu Cương Thi (`cuongthi`): giơ chuông lúc tụ đòn, nện lúc ra đòn, gục 2 khung. Khung nguồn 5, 6 bị đổi chuông sang tay sau nên không dùng.
+- Quái mới có viền sáng mảnh. unit 20/20, P0 14/14, parity quyen_kit lệch 0. Chưa thử iPhone thật.
+
 ## 30/12 · Bỏ vòng vàng Hổ Khiếu (chủ game: chướng mắt)
 - Phục Ma nam: `tc_auto_roar` không còn vẽ, thay bằng bụi thấp và vài tàn lửa (`pmgam`, 1/3 giây). Sát thương, tầm, kéo quái giữ nguyên. unit 20/20, P0 14/14, parity quyen_kit lệch 0.
 

@@ -6,7 +6,7 @@ Chỉ thay HÌNH của loại có sẵn, giữ chỉ số và cách đánh. Vẽ
 |---|---|---|---|---|
 | Vại Ma | Ma Trơi `hoa` | lao tới nổ | 84 | ĐÃ VÀO GAME, chờ duyệt |
 | Mầm Cây Đội Nón | Vong Hồn `tieu` | đông, yếu, áp sát | 72 | chờ 12 khung (`MAM_CAY_DOI_NON_mau.png`) |
-| Xác Đeo Chuông | Tiểu Cương Thi `cuongthi` | trâu hơn, nện chuông | 96 | chờ 12 khung (`XAC_DEO_CHUONG_mau.png`) |
+| Xác Đeo Chuông | Tiểu Cương Thi `cuongthi` | trâu hơn, nện chuông | 96 | ĐÃ VÀO GAME, chờ duyệt |
 | Ván Quan Tài | Âm Binh `can` | có giáp, húc thẳng | 98 | chờ 12 khung (`VAN_QUAN_TAI_mau.png`) |
 | (chưa có) | Địa Ngục Khuyển `toc` | nhanh, lao vút | ~70 | chờ ý tưởng |
 | (chưa có) | Quỷ Sai `elite` | Tinh Anh, nện đất | ~112 | chờ ý tưởng |

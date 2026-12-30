@@ -54,4 +54,4 @@ Chủ game chọn phương án 3: bỏ chữ Sa Bàn, thay bằng thanh điều 
 Nhân vật toon viền đen, VFX tả thực cho cả game. Nội dung đầy đủ ở `VFX_STANDARD.md` mục "7 LUẬT ĐÃ KHÓA". Luật 7: người làm phải chủ động đề xuất khi art sai hoặc chưa hợp, và sửa ngay thứ làm game tệ đi.
 
 ## 30/12: Chiêu thức chỉ mang dấu môn phái (chủ game)
-Luật 8 trong `VFX_STANDARD.md`. Phục Ma dùng đầu hổ. Bàn tay chưởng trời X hiện còn đĩa bát quái là hình TẠM, chờ vẽ lại thành đầu hổ.
+Luật 8 trong `VFX_STANDARD.md`. Phục Ma dùng đầu hổ. Bàn tay chưởng trời X đã đổi sang đầu hổ (30/12).

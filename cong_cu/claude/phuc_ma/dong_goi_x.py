@@ -3,7 +3,7 @@ Nền đen -> trong suốt; phần kim loại tối bên trong bàn tay giữ Đ
 import os,sys,numpy as np
 from PIL import Image,ImageFilter,ImageDraw
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'
-a=np.array(Image.open(R+'nguon/phuc_ma_v8/vfx_gemini/T5_chuong_x2_gpt.png').convert('RGB')).astype('float32')/255
+a=np.array(Image.open(R+'nguon/phuc_ma_v8/vfx_gemini/T5_chuong_x3_ho_gpt.png').convert('RGB')).astype('float32')/255
 o=lambda j:a[j//3*512:j//3*512+512,j%3*512:j%3*512+512]
 def than(c):   # vùng bàn tay kín: loang nền tối từ mép vào, phần không tới được là tay
   m=Image.fromarray(((c.max(2)>.16)*255).astype('uint8')).filter(ImageFilter.MaxFilter(5));m=np.pad(np.array(m),1);p=Image.fromarray(m).copy();ImageDraw.floodfill(p,(0,0),128);k=(np.array(p)!=128)[1:-1,1:-1]
@@ -21,13 +21,15 @@ def lech(x,y):
 L=[lech(o(j).mean(2),B) for j in range(5)];L.append(L[4]);print('lech',L)
 G=np.ones((512,512),bool)
 for j in(0,1,3):G&=doi(np.array(than(o(j)))>128,-L[j][0],-L[j][1])
+# chỉ thân tay được đặc; khoảng giữa hào quang, dải lụa phải trong suốt (toạ độ theo khung 2)
+P_=Image.new('L',(512,512),0);ImageDraw.Draw(P_).polygon([(191,122),(206,108),(262,97),(318,108),(333,122),(331,152),(356,215),(474,312),(474,350),(425,428),(315,425),(312,486),(208,486),(204,440),(110,450),(44,392),(44,345),(172,215),(194,160)],fill=255);G&=np.array(P_)>0
 G=Image.fromarray((G*255).astype('uint8')).filter(ImageFilter.MedianFilter(7));G=np.array(G.filter(ImageFilter.GaussianBlur(1.2))).astype('float32')/255
 for j in range(6):
   c=o(j);m=np.clip((c.max(2)-.03)/.97,0,1);A=np.clip(m*1.6,0,1);d=doi(G,*L[j])*(1,1,1,1,.55,0)[j]
   C=np.clip(c/np.maximum(A,.02)[...,None],0,1);F=np.maximum(A,d);rgb=np.where((d>A)[...,None],c*A[...,None]*0+np.clip(c*1.0,0,1),C) if j<5 else C
   # chỗ tay đặc: màu gốc; chỗ lửa: màu đã khử nền đen
   k=d[...,None];rgb=np.clip(c*k+C*(1-k),0,1) if j<4 else np.clip(rgb,0,1)
-  y=np.arange(512);v=np.clip(np.minimum(y+1,512-y)/14,0,1);F=F*v[None,:]*np.clip((512-y)/14,0,1)[:,None]*np.clip((y+1)/10,0,1)[:,None]   # không để tia lửa cụt ở mép ô
+  y=np.arange(512);v=np.clip(np.minimum(y+1,512-y)/14,0,1);Y_,X_=np.mgrid[:512,:512];e_=(np.abs(X_-255.5)/258)**3.2+(np.abs(Y_-255.5)/262)**3.2;F=np.maximum(F*np.clip((1.02-e_)/.34,0,1),F*(d>.9))   # không để tia lửa cụt ở mép ô
   ra.paste(Image.fromarray((np.dstack([rgb,F])*255).astype('uint8')),(j%3*512,j//3*512))
 O=R+'game/assets_v2/phuc_ma/vfx_x.webp';ra.save(O,quality=90,method=6,alpha_quality=95);print(os.path.getsize(O)//1024,'KB')
 bg=Image.open(R+'game/assets/map/htnd/htnd_bg.webp').convert('RGBA').crop((400,300,1168,812)).resize((1536,1024));bg.alpha_composite(ra);bg.convert('RGB').save(sys.argv[1]+'/x_nen.png')
