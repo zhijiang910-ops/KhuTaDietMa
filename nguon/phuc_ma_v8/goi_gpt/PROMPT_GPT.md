@@ -8,13 +8,12 @@ Luôn dùng lại đúng ảnh master đã duyệt, không lấy khung vừa v�
 ```
 Đây là nhân vật game của tôi. Vẽ lại ĐÚNG nhân vật ở ảnh 1, cùng dáng đứng thủ thế, chỉ thêm đôi GĂNG GIÁP HẠNG NẶNG cỡ lớn ở hai tay.
 Giữ y nguyên: mặt, tóc đuôi ngựa buộc dây đỏ, áo không tay nâu đen viền đỏ, đai đỏ khóa vàng, quần sọc đỏ, dép, nét viền đen dày, kiểu tô bóng, tỉ lệ đầu và thân, thế chân.
-GĂNG: giáp tay cổ xưa phương Đông trấn tà, che kín từ gần khuỷu tới đầu ngón.
-- Cỡ: nắm đấm có găng rộng khoảng 65% bề ngang đầu, tức hơn gấp đôi nắm tay cũ. Bắp tay trần giữ cỡ cũ.
-- Chất: đồng cổ xỉn và sắt đen, mép viền đồng sáng hơn, vài vết xước. Không vàng chóe, không máy móc, không ống dẫn, không đá quý phát sáng, không gai.
-- Mu bàn tay: một tấm đồng lớn đúc mặt sư tử trấn tà đơn giản, ít nét.
-- Cẳng tay: 3 bản giáp xếp lớp, buộc dây vải đỏ chu sa cùng màu đai.
-- Ngón: 4 ngón to và ngón cái bọc khớp giáp, tách rõ từng ngón, mở và nắm được.
-- Hai găng giống hệt nhau, thay cho băng vải cổ tay. Ít chi tiết, khối lớn, nhìn thu nhỏ còn 120 px vẫn rõ.
+GĂNG là BÀN TAY GIÁP to đang nắm đấm, thay băng vải cổ tay, nhìn là hiểu có tay thật bên trong. KHÔNG mặt sư tử, đầu thú, máy móc, đá phát sáng, gai.
+- Cỡ: nắm đấm có găng rộng khoảng 65% bề ngang đầu. Bắp tay trần giữ cỡ cũ.
+- Cẳng tay: ống giáp sắt đen loe nhẹ, 2 bản giáp lớn xếp chồng, viền đồng, một dây vải đỏ đuôi ngắn. Cổ tay thắt nhỏ lại.
+- Mu bàn tay: MỘT tấm đồng cổ phẳng hơi vuông, khắc nông vòng bát quái đơn giản. Đầu nắm đấm: 4 cục khớp giáp vuông.
+- 4 ngón to bọc giáp gập vào lòng bàn tay, thấy rõ từng ngón; ngón cái gập ngang ép ngoài. Khối nắm đấm hơi vuông, KHÔNG tròn như quả cầu.
+- Sắt đen là chính, đồng cổ xỉn chỉ ở mu tay, khớp đấm và viền. Hai găng giống nhau, ít chi tiết, khối lớn.
 Hai nắm đấm không che mặt.
 Ảnh 1536×1024, một nhân vật ở giữa, cả người trong khung, nền xanh lá thuần #00FF00, không bóng đổ, không chữ, không hiệu ứng.
 ```
@@ -69,11 +68,9 @@ Không bóng đổ, không vệt chuyển động, không hiệu ứng, không c
 
 ## LƯỢT 8: chưởng (`dang_08_chuong.png`)
 ```
-3 dáng nối tiếp, dùng cho lúc vừa đấm xong chuyển sang ra chưởng. CHÂN SAU (chân GẦN, sọc đỏ) đứng yên một chỗ ở cả ba dáng.
-Hai chân chỉ mở bằng thế đứng thủ thường ở dáng 1, dáng 2 và 3 chân trước bước lên thêm nửa bàn chân. KHÔNG xoạc chân rộng như ảnh dáng.
-1. Khuỵu gối lấy đà, tay GẦN đang nhấc từ hông lên ngang vai, bàn tay mở, tay XA nắm chống hông.
-2. Vươn người, giơ thẳng tay GẦN lên trời, bàn tay mở.
-3. Đè bàn tay GẦN mở xuống phía trước ngang đùi, người chồm tới, miệng hét, tay XA vẫn chống hông.
+2 dáng, hai bàn chân đứng y nguyên một chỗ, thế chân đúng như ảnh dáng, không xoạc rộng:
+1. Tay GẦN đeo găng giơ thẳng lên trời, bàn tay mở, tay XA nắm chống hông.
+2. Nghiêng thân trên tới trước, đè bàn tay GẦN mở xuống trước mặt ngang hông, miệng hét, tay XA vẫn chống hông.
 ```
 
 ## LƯỢT 9: phanh và trúng đòn (`dang_09_phanh_trung_don.png`)
