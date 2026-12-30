@@ -1,13 +1,15 @@
 """Đóng gói sheet Phục Ma cho game: python3 cong_cu/claude/phuc_ma/dong_goi.py
 Đọc nguon/phuc_ma_v8 -> game/assets_v2/phuc_ma/atlas.webp + game/view/hero_pm_data.js. Ảnh rộng <= 2048, khung cắt sát, khung trùng dùng chung."""
-import json,os,hashlib,numpy as np
+import json,os,sys,hashlib,numpy as np
 from PIL import Image
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from dong_mau import tk,keo
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../..'))+'/';I=R+'nguon/phuc_ma_v8/'
 M=json.load(open(I+'v8.json'));AX,GY=M['anchor_x'],M['ground_y'];W=M['frame_width'];rec=[];seen={};an={}
+G=tk(np.array(Image.open(I+'idle_4x1.png').convert('RGBA').crop((0,0,W,256))))   # màu gốc: khung đứng đầu tiên
 for n,a in M['animations'].items():
     S=Image.open(I+a['file']).convert('RGBA');L=[]
     for i in range(a['frames']):
-        f=S.crop((i*W,0,i*W+W,256));b=f.getchannel('A').point(lambda v:255*(v>4)).getbbox();q=f.crop(b);k=hashlib.md5(q.tobytes()+str(b).encode()).hexdigest()
+        f=Image.fromarray(keo(np.array(S.crop((i*W,0,i*W+W,256))),G));b=f.getchannel('A').point(lambda v:255*(v>4)).getbbox();q=f.crop(b);k=hashlib.md5(q.tobytes()+str(b).encode()).hexdigest()
         if k not in seen:
             r={'im':q,'ox':b[0]-AX,'oy':b[1]-GY}
             if (n,i) in {('punch_left',2),('punch_left',3),('punch_left',4),('punch_right',2)}:   # chỉ khung đã duỗi tay

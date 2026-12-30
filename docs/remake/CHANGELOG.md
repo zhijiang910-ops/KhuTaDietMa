@@ -1,13 +1,16 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## Phục Ma: đồng màu mọi khung (30/12/2026)
+- `dong_mau.py` (chạy trong `dong_goi.py`) kéo màu 48 khung về khung đứng gốc theo 3 nhóm chất liệu; ảnh nguồn không đổi. Lệch lớn nhất (Lab): tóc/áo/quần 7,4 còn 0,8; da/vải kem/vàng 7,4 còn 0,5; đỏ 6,9 còn 2,6.
+- Còn khác CHI TIẾT trang phục do khung thuộc nhiều lô vẽ: khung đá thiếu sọc nâu ở cổ áo; vài khung chạy không thấy lớp vải kem dưới vạt. Chỉ hết khi vẽ lại cả bộ từ một master.
+
 ## Phục Ma: khung ChatGPT vẽ, chạy 6 khung + đá + chưởng (30/12/2026)
 - 7 khung vẽ mới của chủ game, ảnh gốc `nguon/phuc_ma_v8/chatgpt_30_12/` (dùng bản 2 của mỗi bộ). `khung_chatgpt.py` chỉ tách nền xanh, thu cả hình, đặt vị trí; không cắt ghép.
 - `run_6x1` = 2 khung v8 + 4 khung mới (nửa nhịp ngược; khung chân xa chạm đất là `chay_cham_xa.png`). Hai khung đạp `chay_dap_gan.png`, `chay_dap_xa.png` là cặp đối xứng. `kick_v9_5x1` thay 2 khung duỗi chân; `slam_2x1` (giơ tay, đè chưởng) cho chiêu X, trước mượn khung đấm.
 - `slam_2x1` nay dùng `chuong_chan_gon.png`: chân mở bằng thế thủ (trước rộng 1,6 lần).
 - Vào chiêu X (chủ game chê rối): lấy đà 0,1 s, chân sau đứng yên, chỉ chân trước bước lên; xóa vệt đấm còn sót; hết chiêu rút chân qua khung thu tay. Mốc trúng 0,48 s giữ nguyên.
 - Chỉ đổi hình, không đổi sát thương hay nhịp. Unit 20/20, P0 14/14, parity quyen_kit khớp. Clip `phuc_ma_chay_da_chuong.mp4`. CHỜ DUYỆT; chưa thử iPhone thật.
-- Còn lệch: tóc 3 khung chạy mới ngả nâu đỏ hơn khoảng 8/255 so với 3 khung cũ.
 
 ## Phục Ma: gỡ bản chạy 6 khung ghép tay (30/12/2026)
 - Chủ game chốt: làm SPRITESHEET, KHÔNG dùng rig xương. `nguon/master_rig` chỉ để tham khảo.
