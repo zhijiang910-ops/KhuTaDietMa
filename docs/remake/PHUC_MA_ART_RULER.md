@@ -1,7 +1,8 @@
 # PHỤC MA NAM — ART RULER / CHUẨN KIỂM SPRITE
 Ngày 30/12/2026. Áp dụng cho Phục Ma nam, góc 3/4 nhìn sang phải, pipeline sprite sheet. Tài liệu đo trên tư liệu hiện có; không phải master mới và không tự duyệt asset. Tất cả AI phải dùng cùng mốc, không tự vẽ lại thiết kế.
 
-> **CẬP NHẬT (chủ game chốt 30/12/2026):** Phục Ma nam ĐEO GĂNG GIÁP cỡ lớn, thay băng vải cổ tay. Câu "không thêm giáp, găng" ở mục 4 và số đo cẳng tay, nắm tay ở mục 3 không còn áp cho phần từ khuỷu trở ra. Mọi mốc khác (đầu, thân, chân, màu, mặt đất) giữ nguyên. Sau khi duyệt master có găng phải đo găng và bổ sung vào đây. Prompt: `nguon/phuc_ma_v8/goi_gpt/PROMPT_GPT.md`.
+> **CẬP NHẬT (chủ game chốt 30/12/2026):** Phục Ma nam ĐEO GĂNG GIÁP cỡ lớn, thay băng vải cổ tay. Câu "không thêm giáp, găng" ở mục 4 và số đo cẳng tay, nắm tay ở mục 3 không còn áp cho phần từ khuỷu trở ra. Mọi mốc khác (đầu, thân, chân, màu, mặt đất) giữ nguyên. Master có găng: `nguon/phuc_ma_v8/master/MASTER_GANG.png` 1536×1024, SHA-256 181f81d9e4bf13bb8ac4f9c9166381a66e2f757fa390bc9329690a68d6b27417.
+> Đo (thu 3,78 lần về ô 320×256): cao 203 px, hai bàn chân x 104–207 (gốc 104–208), khớp đầu với khung đứng gốc 0,962. Trên ảnh gốc: nắm đấm găng gần rộng khoảng 125 px, bằng một nửa bề ngang đầu chính. Từ nay đây là mẫu khóa cho mọi khung mới; A/B/C chỉ để tham khảo dáng. Prompt: `nguon/phuc_ma_v8/goi_gpt/PROMPT_GPT.md`.
 
 ## 1. Nguồn khóa
 Bộ ảnh người dùng gửi `phuc_ma_2_khung_chatgpt.zip`, chứa PNG RGBA 1024×1024. A là mốc chính cho tỉ lệ, màu, mặt và tư thế chạy; B tham chiếu sải chân tiếp đất; C chỉ tham chiếu giải phẫu vai/tay gần khi đấm (không dùng để khóa chiều cao chạy).
