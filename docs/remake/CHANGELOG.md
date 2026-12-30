@@ -2,7 +2,8 @@
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
 ## Phục Ma: đồng màu mọi khung (30/12/2026)
-- `dong_mau.py` (chạy trong `dong_goi.py`) kéo màu 48 khung về khung đứng gốc theo 3 nhóm chất liệu; ảnh nguồn không đổi. Lệch lớn nhất (Lab): tóc/áo/quần 7,4 còn 0,8; da/vải kem/vàng 7,4 còn 0,5; đỏ 6,9 còn 2,6.
+- `dong_mau.py` (chạy trong `dong_goi.py`) kéo màu 48 khung về khung đứng gốc, tách riêng tóc · áo quần · đỏ · sáng, khớp theo từng mức sáng; ảnh nguồn không đổi. Bản đầu gộp tóc với áo quần rồi lấy trung bình nên số đẹp mà mắt vẫn thấy tóc nâu, chủ game trả lại.
+- Lệch lớn nhất (Lab, mức sáng xấu nhất): tóc 10,2 còn 1,8; da/kem/vàng 15 còn 1,6; đỏ 10,1 còn 6,9; vùng sáng nhất của áo quần gần như giữ nguyên (11,7 và 11,4) vì lẫn viền vàng.
 - Còn khác CHI TIẾT trang phục do khung thuộc nhiều lô vẽ: khung đá thiếu sọc nâu ở cổ áo; vài khung chạy không thấy lớp vải kem dưới vạt. Chỉ hết khi vẽ lại cả bộ từ một master.
 
 ## Phục Ma: khung ChatGPT vẽ, chạy 6 khung + đá + chưởng (30/12/2026)

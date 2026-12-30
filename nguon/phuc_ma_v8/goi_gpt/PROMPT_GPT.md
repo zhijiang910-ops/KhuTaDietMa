@@ -1,5 +1,5 @@
 # Phục Ma nam có găng giáp: 9 lượt cho ChatGPT
-Master đã khóa: `MASTER_GANG.png` (chuẩn đo: `docs/remake/PHUC_MA_ART_RULER.md`).
+TẠM NGƯNG: `MASTER_GANG.png` đang chờ sửa găng, chưa được dùng. Master (chuẩn đo: `docs/remake/PHUC_MA_ART_RULER.md`).
 Mỗi lượt: đính kèm `MASTER_GANG.png` TRƯỚC, ảnh dáng của lượt SAU, chép cả khối chữ. Không lấy ảnh vừa vẽ làm mẫu. Lượt nào lệch thì dừng, gửi Claude kiểm.
 
 ## LƯỢT 1: chạy nửa đầu
