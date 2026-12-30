@@ -45,8 +45,7 @@ an={'idle':{'f':i('dung1','dung2','dung1','dung3'),'ms':[230,260,230,280]},'run'
 D={'f':[[*r['p'],*r['im'].size,r['ox'],r['oy'],*r.get('fist',[])] for r in rec],'an':an}
 # ---- VFX A, B tả thực: mỗi khung 2 lớp (sau người, trước người), điểm gốc = đầu nắm đấm, 2 px ảnh = 1 px sprite
 sys.argv=['x','/tmp'];os.chdir(R)
-import thu_vfx_moi as T
-K=2;W=520;OX,OY=300,210
+K=2;W=560;OX,OY=380,210
 def tam():return np.zeros((420,W,4),'float32')
 def dat2(C,q,cx,cy,cao,g,X,Y,m,mo=1):   # q: ô đã nhân alpha; m: hàm mặt nạ theo x (px sprite tính từ gốc)
   z=g/(cao*K);im=np.array(thu(q,z)).astype('float32');x0=round(OX+X*K-cx/z);y0=round(OY+Y*K-cy/z);h,w=im.shape[:2]
@@ -58,24 +57,16 @@ def luu(C):
   a=C.copy();a[...,3]*=255;im=Image.fromarray(np.clip(a,0,255).astype('uint8'));b=im.getchannel('A').point(lambda v:255*(v>5)).getbbox()
   if not b:return -1
   V.append({'im':im.crop(b),'ox':b[0]-OX,'oy':b[1]-OY});return len(V)-1
-def cat(q,x0,x1):x=np.arange(q.shape[1]);return q*(np.clip((x-x0)/8,0,1)*np.clip((x1-x)/8,0,1))[None,:,None]
-VA=[];VB=[]
-for j in range(5):
-  s_,t_=tam(),tam()
-  for v,cao,X,Y in((0,T.NHO*(.92 if j==1 else 1),-48,3),(1,T.LON*(.62 if j==0 else .92 if j==1 else 1),-12,0)):
-    if not T.KH[j][v]:continue
-    x0,x1,cx,cy,g=T.KH[j][v];q=cat(T.Q[j],x0,x1)
-    if j>2:q=np.clip(q*1.35,0,1)   # lúc vỡ: đậm hơn để không chìm trên nền tối
-    tr=lambda xs,X=X,v=v:np.maximum(np.clip((X-xs)/2+.5,0,1),np.clip((xs+3)/2,0,1) if v else 0)
-    dat2(s_,q,cx,cy,cao,g,X,Y,lambda xs,tr=tr:1-tr(xs));dat2(t_,q,cx,cy,cao,g,X,Y,tr)
-  VA.append([luu(s_),luu(t_)])
-QB=T.den(T.D+'T2_don_b.png');a=np.array(Image.open(T.D+'T2_don_b_tan.png').convert('RGB'));Image.fromarray(a[:,576:1152]).save('/tmp/_tan.png')
-b=np.array(Image.open('/tmp/_tan.png')).astype('float32')/255;mx=np.clip((b.max(2)-.03)/.97,0,1);al=np.clip(mx*2,0,1);tan=np.dstack([np.clip(b/np.maximum(al,.02)[...,None],0,1)*al[...,None],al])
-tr=lambda xs:np.clip((xs+5)/6,0,1);ca=416*.42;moi=[[(QB[0],284,212,416,1)],[(QB[1],278,212,416,1)],[(QB[2],284,212,416,1)],[(QB[2],284,212,416,.5),(tan,400,288,576,1)],[(tan,400,288,576,.8)]]
-for L_ in moi:
-  s_,t_=tam(),tam()
-  for q,cx,cy,g,mo in L_:dat2(s_,q,cx,cy,ca,g,0,0,lambda xs:1-0*xs,mo);dat2(t_,q,cx,cy,ca,g,0,0,tr,mo)
-  VB.append([luu(s_),luu(t_)])
+# Bản ChatGPT (30/12), ô 512: (gốc x, y = đầu nắm đấm, [tâm vòng nhỏ, tâm vòng lớn])
+import so_don_a as SA,so_don_b as SB
+VA=[];VB=[];g=lambda c,x:np.clip((c-x)/2+.5,0,1)
+for j in range(6):
+  gx,gy,n1,n2=SA.KG[j];s=.30;a1,a2=(n1-gx)*s,(n2-gx)*s;q=np.clip(SA.QG[j]*(1.35 if j>2 else 1.1),0,1)
+  def tr(xs):   # nửa trái mỗi vòng và chớp ở mũi đấm: trước người; nửa phải và sợi lửa nối: sau người
+    k=np.where(xs<(a1+a2)/2,g(a1,xs),g(a2,xs));k=np.maximum(k,np.clip((xs+3)/3,0,1));return np.where((xs>a1+40*s)&(xs<a2-52*s),0,k)
+  s_,t_=tam(),tam();dat2(s_,q,gx,gy,512*s,512,0,0,lambda xs:1-tr(xs));dat2(t_,q,gx,gy,512*s,512,0,0,tr);VA.append([luu(s_),luu(t_)])
+  gx,gy=SB.KG[j];q=np.clip(SB.QG[j]*(1.35 if j>2 else 1.1),0,1);s_,t_=tam(),tam()
+  dat2(s_,q,gx,gy,512*.40,512,0,0,lambda xs:1-0*xs);dat2(t_,q,gx,gy,512*.40,512,0,0,lambda xs:np.clip((xs+5)/6,0,1));VB.append([luu(s_),luu(t_)])
 B=xep(V,2048);B.save(O+'vfx_ab.webp',quality=92,method=6,alpha_quality=95)
 D['v']=[[*r['p'],*r['im'].size,r['ox'],r['oy']] for r in V];D['vk']=K;D['va']=VA;D['vb']=VB
 open(R+'game/view/hero_pm_data.js','w').write('/* Tạo bởi cong_cu/claude/phuc_ma/dong_goi_gang.py, đừng sửa tay. f: [x,y,rộng,cao,lệch neo x,lệch neo y,(đầu nắm đấm x,y)]; v: lớp hiệu ứng, vk px ảnh = 1 px sprite; va, vb: [lớp sau, lớp trước] từng khung */\nwindow.PM8_DATA='+json.dumps(D,separators=(',',':'))+';\n')

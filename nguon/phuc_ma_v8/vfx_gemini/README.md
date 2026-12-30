@@ -8,3 +8,4 @@
 - T2 đòn B tả thực (`T2_don_b.png`): **NHẬN khung 1-3** (tỉ lệ 0,42, lửa sau người, chớp trước nắm đấm, cao đúng 0,7 lần người). Khung 4-5 lẫn mảnh vòng của đòn A: chờ vẽ lại riêng phần tan từ `../goi_gpt/17_DON_B_KHUNG3.png`. Ráp thử `thu_vfx_b.py`.
 - `T2_don_b_tan.png`: dùng ô giữa làm phần tan của đòn B (ô 1 trùng khung nổ, ô 3 dính dấu Gemini). A, B đã vào game.
 - `T1_don_a_gpt.png` (ChatGPT, ô 512): so với bản Gemini bằng `so_don_a.py`. Claude đề xuất dùng bản ChatGPT cho đòn A và giao cả bộ VFX cho ChatGPT: đúng cỡ hai vòng, không chữ giả, tan từ chính hình của nó, đủ 6 khung không dính dấu; yếu hơn Gemini ở chớp va chạm. CHỜ CHỦ GAME CHỌN, trong game vẫn là bản Gemini.
+- **30/12: A, B trong game dùng bản ChatGPT** (`T1_don_a_gpt`, `T2_don_b_gpt`): tan từ chính hình của nó, sát chất VFX cũ hơn bản Gemini. Các chiêu còn lại đề xuất giao ChatGPT.

@@ -16,9 +16,9 @@
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
     if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; i.onerror = function () { S.fail = true; end(); };
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm19';
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm20';
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
-    v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_ab.webp?v=3012pm19';
+    v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_ab.webp?v=3012pm20';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
   function bake(n, s, kind) {
@@ -57,7 +57,7 @@
     return r < 0 || r == null ? null : set(L.an, r);
   }
   /* hiệu ứng đấm A (hai vòng ôm tay), B (đấm lửa): gắn vào đầu nắm đấm lúc duỗi hết tay, đứng yên tại đó rồi tan. Lớp 0 sau người, lớp 1 trước người */
-  var VT = { attack: ['va', [0, 33, 66, 150, 215], 275], attack2: ['vb', [0, 33, 66, 165, 215], 280] };
+  var VT = { attack: ['va', [0, 33, 66, 133, 190, 235], 285], attack2: ['vb', [0, 33, 66, 150, 205, 250], 300] };
   S.vx = [];
   S.vfx = function (HERO, P) { return !!S.vok && S.active(HERO, P); };
   function vdraw(c, G, k) {
