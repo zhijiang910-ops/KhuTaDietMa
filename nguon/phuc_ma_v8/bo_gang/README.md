@@ -2,3 +2,4 @@
 - B1 chạy nửa đầu: ĐẠT 30/12. Dáng 2 sọc đỏ hơi cong ở gối, chấp nhận.
 - B2 chạy nửa sau: TRẢ LẠI (mất mảnh đỏ bên hông, nắm tay xa phía sau dị dạng, dáng 2 hai đùi như mông + sọc chữ S, dáng 3 sọc sát mép trên đùi + mất vạt phải). Chờ bản sửa.
 - B3 đứng thở: ĐẠT 30/12. Chân rộng 104 px cả 3 dáng, cao 203/205/201.
+- B2 chạy nửa sau: ĐẠT 30/12 (thay dòng trả lại ở trên). Dáng 1, 2 lấy `B2_chay_b_dang12.png` (dáng 3 của file này thừa ngón, KHÔNG dùng); dáng 3 lấy `B2_chay_b_dang3.png` (dáng 1, 2 của file này sọc đỏ sai chân, KHÔNG dùng). Tỉ lệ thu: B1 2,80; B2 2,88.
