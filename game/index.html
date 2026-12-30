@@ -7297,7 +7297,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  </div>
 </section>
 
-<script src="view/hero_pm_data.js?v=3012pm22"></script><script src="view/hero_pm.js?v=3012pm22"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm1"></script><script src="core/ai.js?v=rm1"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm2"></script>
+<script src="view/hero_pm_data.js?v=3012pm23"></script><script src="view/hero_pm.js?v=3012pm23"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm1"></script><script src="core/ai.js?v=rm1"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm2"></script>
 <script src="quai-thuong-atlas.js?v=roster-final-native-1"></script>
 <script src="quai-cap-cao-atlas.js"></script>
 <script src="quai-thu-linh-atlas.js?v=px-weapons-1"></script>
@@ -10877,7 +10877,7 @@ function drawPlayer0(){
   const runFacing=Math.abs(runX)>0.15?Math.sign(runX):P.facing;
   const facing=an==='run'?runFacing:P.facing;
   const turn=1;/* 24/11: bỏ ép bề ngang 24% khi đổi hướng lúc chạy+đánh (squash, làm méo khung) */
-  const xf=qcOn()?tcPoseXf():null;if(xf){const fc=facing>=0?1:-1;X.save();X.translate(P.x,P.y);X.rotate(xf.tilt*fc);X.scale(xf.sx,xf.sy);X.translate(-P.x,-P.y);drawHeroFrame(X,an,fi,P.x+xf.dx*fc,P.y+xf.dy,facing*turn,HERO.SC,P.hurt>0.12&&!P.deadAt,flick?0.55:1);X.restore();tcPoseOverlay(X,xf,fc)}else drawHeroFrame(X,an,fi,P.x,P.y,facing*turn,HERO.SC,P.hurt>0.12&&!P.deadAt,flick?0.55:1);return;
+  if(window.PM8)PM8.base=X.getTransform();const xf=qcOn()?tcPoseXf():null;if(xf){const fc=facing>=0?1:-1;X.save();X.translate(P.x,P.y);X.rotate(xf.tilt*fc);X.scale(xf.sx,xf.sy);X.translate(-P.x,-P.y);drawHeroFrame(X,an,fi,P.x+xf.dx*fc,P.y+xf.dy,facing*turn,HERO.SC,P.hurt>0.12&&!P.deadAt,flick?0.55:1);X.restore();tcPoseOverlay(X,xf,fc)}else drawHeroFrame(X,an,fi,P.x,P.y,facing*turn,HERO.SC,P.hurt>0.12&&!P.deadAt,flick?0.55:1);return;
  }
  if(P.hidden>0){X.fillStyle='#4a3020';ell(P.x,P.y,18,7);X.fillStyle='#6a4a30';ell(P.x,P.y-3,12,5);if(Math.random()<.4)part(P.x+rnd(-10,10),P.y,rnd(-30,30),-40,0.4,3,'#8a6a4a',0,100);return}
  if(godSprite()){drawGodSprite();return}

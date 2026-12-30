@@ -1,6 +1,11 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## 30/12 · Phục Ma: sửa đòn C ra hai đầu hổ, hổ nhỏ lại
+- Nguyên nhân: lớp hiệu ứng sau người bị nghiêng, co giãn theo dáng đá (`tcPoseXf`), lớp trước người thì không, nên hai lớp lệch nhau. Nay cả hai dùng chung hệ tọa độ (`PM8.base`). Đòn A, B cũng dùng cách vẽ này nên khớp theo.
+- Hổ nhỏ đi khoảng 13%, hai lớp không còn vẽ chồng lên nhau. Không đổi sát thương, vùng đánh.
+- Kiểm: unit 20/20, P0 14/14, parity quyen_kit lệch 0. Chưa thử iPhone thật.
+
 ## Phục Ma đeo găng: 24 khung mới + hiệu ứng đấm A, B (30/12/2026) · WIP, chờ chủ game duyệt trong game
 - Thay cả bộ 48 khung cũ bằng 24 khung ChatGPT vẽ từ `master/MASTER_GANG.png` và `BANG_GANG.png`; ảnh gốc `nguon/phuc_ma_v8/bo_gang/` (B3, C1-C8). Đóng gói `cong_cu/claude/phuc_ma/dong_goi_gang.py`; `dong_goi.py` là bản không găng cũ, đừng chạy lại. Atlas 798 KB (trước 1.363 KB).
 - `hero_pm.js`: duỗi tay sớm hơn mốc sát thương khoảng 20 ms, giữ 175-190 ms rồi thu. Bỏ `run_start`.
