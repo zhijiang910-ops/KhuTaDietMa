@@ -10,6 +10,9 @@ def key(f):
     for k in sorted((k for k in range(1,n) if s[k][4]>5000),key=lambda k:s[k][0]):
         x,y,w,h=s[k][:4];o.append(np.dstack([np.clip(C,0,255)/255*A[...,None],A])[y:y+h,x:x+w]*(l==k)[y:y+h,x:x+w,None])
     return o
+def trong(f):   # ảnh nền trong suốt sẵn: lấy khối lớn nhất
+    a=np.array(Image.open(N+f).convert('RGBA')).astype(float)/255;n,l,s,_=cv2.connectedComponentsWithStats((a[...,3]>.08).astype('uint8'));k=1+s[1:,4].argmax();x,y,w,h=s[k][:4]
+    a[...,:3]*=a[...,3:];return (a*(l==k)[...,None])[y:y+h,x:x+w]
 def thu(q,s):   # thu nhỏ trên màu đã nhân alpha để viền không lem
     r=cv2.resize(q,(round(q.shape[1]/s),round(q.shape[0]/s)),interpolation=cv2.INTER_AREA);a=r[...,3:];r[...,:3]/=np.maximum(a,1e-4)
     return Image.fromarray((np.clip(r,0,1)*255+.5).astype('uint8'),'RGBA')
@@ -23,7 +26,8 @@ def ghi(f,L):
     for i,m in enumerate(L):S.paste(m,(i*320,0))
     S.save(I+f);print(f,len(L))
 c=[thu(q,2.71) for q in key('chay_ban2.png')]
-ghi('run_6x1.png',[o('run_4x1.png',k) for k in(0,1,2)]+[dat(m,x) for m,x in zip(c,(93,103,91))])      # x: khớp vị trí đầu với 3 khung nửa nhịp đầu
+c[0]=thu(trong('chay_cham_xa.png'),4.9)   # chay_dap_gan.png để dành: cần thêm khung đạp chân xa, tay xa ra trước thì mới thay được cả cặp
+ghi('run_6x1.png',[o('run_4x1.png',k) for k in(0,1,2)]+[dat(m,x) for m,x in zip(c,(92,103,91))])      # x: khớp vị trí đầu với 3 khung nửa nhịp đầu
 d=[thu(q,2.83) for q in key('da_ban2.png')]
 ghi('kick_v9_5x1.png',[o('kick_5x1.png',0)]+[dat(m,round(chan(o('kick_5x1.png',k))-chan(m))) for m,k in zip(d,(1,2))]+[o('kick_5x1.png',k) for k in(3,4)])
 p=[thu(q,3.05) for q in key('chuong_ban2.png')]
