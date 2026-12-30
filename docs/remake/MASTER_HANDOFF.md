@@ -7,6 +7,14 @@ Tiếp tục dự án hiện hữu, không khởi động dự án mới từ đ
 
 **Lệnh triển khai:** Claude đọc tài liệu này, kiểm tra HEAD/nhánh đang làm và trạng thái code, chốt milestone đang dang dở, triển khai lần lượt các mốc dưới đây trên nhánh remake riêng. Mỗi mốc có test, ảnh/video/đường dẫn bản chơi được và kết quả trước/sau. Không tự push/merge vào main đang chạy, không xóa dữ liệu hay asset gốc. Nếu có lỗi, sửa và test lại trong mốc đó. Không bàn giao PASS giả hoặc chỉ có ảnh concept.
 
+### QUY TẮC CHECKPOINT BẮT BUỘC — chủ game chốt 30/12/2026
+Áp dụng cho mọi AI (Claude, ChatGPT/Codex, Gemini) tiếp quản dự án. Không đợi duyệt, không đợi hoàn thành toàn bộ và không đợi hết phiên mới lưu.
+- Sau mỗi phần việc có tiến triển đáng kể (kể cả thử nghiệm chưa đạt), commit và push checkpoint lên nhánh làm việc riêng. Trước khi đổi phương pháp hoặc dừng phiên, lưu toàn bộ phần việc có thể bàn giao ngay.
+- Checkpoint phải có source và asset cần thiết để tái tạo, commit rõ nội dung; ghi trạng thái PASS/FAIL/WIP, kết quả test thực tế, lỗi còn lại, file/phiên bản đang dùng và bước tiếp theo trong tài liệu bàn giao hoặc changelog. WIP không được gọi là PASS; không merge main khi chưa được duyệt.
+- Khi tiếp quản: đọc HEAD, tài liệu bàn giao, changelog, trạng thái QA và checkpoint gần nhất trước khi làm; tiếp tục đúng phương pháp đã chốt, giữ bản đã được duyệt, ghi lại bài học có thể tái sử dụng. Không bỏ qua checkpoint để làm lại từ đầu.
+- Không commit thông tin đăng nhập, API key hay dữ liệu bí mật. Nếu asset lớn cần lưu ngoài Git thì ghi vị trí/tên/phiên bản và cách lấy lại, không phụ thuộc phiên chat.
+- Mục đích: tránh mất tiến triển chưa push khi hết hạn thuê bao/hạn mức hoặc phiên bị gián đoạn (bài học từ phiên Claude Phục Ma V8).
+
 ## 1. Quyết định hiện hành và thứ tự ưu tiên nguồn
 1. Mục tiêu: action roguelike mobile-first, màn hình ngang, phát triển dài hạn có cấp độ, PvE trước rồi PvP; không biến game thành MMORPG.
 2. Remake 2.0: giữ hệ thống và dữ liệu gameplay cũ đang tốt; đổi hoàn toàn lớp mỹ thuật, HUD, VFX, animation, nhân vật, map và hình ảnh quái. Giữ tên và cơ chế skill cũ phù hợp; Không cố bảo toàn giao diện cũ.
