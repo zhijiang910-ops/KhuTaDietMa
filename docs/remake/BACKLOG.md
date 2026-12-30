@@ -28,6 +28,7 @@ VERIFIED = đã đo/test · TECH = chạy được, chưa duyệt hoặc chưa �
 | Mã | Câu hỏi | Chặn |
 |---|---|---|
 | Q1 | Bản vẽ master thân + bộ Mao Sơn được duyệt (V06 chỉ là thử kỹ thuật) | mốc 2 |
+| Q1b | Thân chung cho 4 phái: khung xương `nguon/master_rig` (chạy mượt, đổi tay đúng, đổi bộ đồ được) hay vẽ khung rời kiểu v8 (chạy 4 khung, tay không đổi)? Hai hình đang là hai nhân vật khác nhau, xem `so_sanh_chay_v8_va_khung_xuong.png`. Đề xuất: khung xương + mặc đồ Phục Ma | mốc 2, 3 |
 | Q2 | Mao Sơn 3 chủ động + 2 tự động: hiện có Q, F, C, V, X. Bỏ hai nút nào? | mốc 2 |
 | Q3 | Mapping kit Phục Ma; thiết kế kit Thiên Cương song giản và Vạn Linh | mốc 3 |
 | Q4 | Người chơi cũ thuộc phái không còn trong đội hình: giữ, cho chọn lại hay bù | mốc 3 |

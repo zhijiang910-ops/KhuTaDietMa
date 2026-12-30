@@ -7102,7 +7102,6 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
   <div class="cxp cxL">
    <label for="crName" class="cxh cxh1">Tên nhân vật</label>
    <div class="crnw"><input id="crName" autocomplete="off" spellcheck="false" placeholder="Nhập tên (4–8 ký tự)"><button type="button" id="crDice" class="crdice" aria-label="Đặt tên ngẫu nhiên" title="Đặt tên ngẫu nhiên"><img src="assets/ui/xucxac.webp" alt="" draggable="false"></button></div>
-   <div class="cxg" id="crGender"></div>
    <div class="cxavw top left"><h3 class="cxh">Ảnh đại diện</h3><div id="crAvatars" class="cxavatars" role="group" aria-label="Chọn ảnh đại diện"></div></div>
    <div class="cxdeco"><img id="crDeco" src="assets/ui/creation/deco-dao.webp" alt="" decoding="async"></div>
   </div>
@@ -9202,7 +9201,7 @@ const CARDS=[
 
 /* ================= STATE ================= */
 let G=null,P=null,S={...BASE};
-const sel={gender:save.gender||'nam',weapon:save.weapon||'kiem',god:save.god||'wukong',diff:save.diff||'normal',map:MAPS[save.map]&&!MAPS[save.map].hidden?save.map:'amdia'};
+const sel={gender:'nam',weapon:save.weapon||'kiem',god:save.god||'wukong',diff:save.diff||'normal',map:MAPS[save.map]&&!MAPS[save.map].hidden?save.map:'amdia'};
 MAPS.sontrai={hidden:1,fxLit:1,amb:'ember',grade:'rgba(95,38,14,.08)',dark:.12,
  dec:{crack:10,stain:8,stainC:'rgba(75,12,10,.30)'},
  floor:[{t:'road',x0:1430,x1:1770,y0:480,y1:2060,c:'rgba(32,20,12,.34)'},{t:'glow',x:1600,y:640,r:460,c:'rgba(255,150,60,.12)'},{t:'glow',x:740,y:1140,r:280,c:'rgba(255,140,55,.08)'},{t:'glow',x:2460,y:1140,r:280,c:'rgba(255,140,55,.08)'},{t:'fog',x0:240,x1:2960,y0:580,y1:2020,n:7,c:'rgba(180,145,120,.08)'}],
@@ -11061,7 +11060,6 @@ function trPanel(){let b=document.getElementById('trP');if(b)b.remove();b=docume
    <button type="button" data-t="pas" class="${TR.pasOn?'on':''}">Nội tại: ${TR.pasOn?pasOnN+'/'+pasN+' Bật':'Tắt'}</button>
    <button type="button" data-t="maxlv" class="${TR.maxLv?'on':''}">Chiêu: ${TR.maxLv?'Tối đa (Lv5)':'Cấp 1'}</button>
    <button type="button" data-t="forge">Rèn +${TR.forge}</button>
-   <button type="button" data-t="gender">${P0.gender==='nu'?'Giới: Nữ':'Giới: Nam'}</button>
    <button type="button" data-t="god">Thần: ${P.god.def.name}</button>
    <button type="button" data-t="hoa">Thần Giáng</button>
    <button type="button" data-t="rage" class="${TR.rage?'on':''}">Nộ đầy</button>
@@ -11086,7 +11084,6 @@ function trPanel(){let b=document.getElementById('trP');if(b)b.remove();b=docume
   else if(k==='pas'){TR.pasOn=!TR.pasOn;trApplyBuild();trPanel();trSave();return}
   else if(k==='maxlv'){TR.maxLv=!TR.maxLv;trApplyBuild();trPanel();trSave();return}
   else if(k==='forge'){TR.forge=TR.forge===0?3:TR.forge===3?6:TR.forge===6?9:0;G.trForge=TR.forge;t.textContent='Rèn +'+TR.forge;if(TR.forge>=6){(save.forgeSeen=save.forgeSeen||{})[6]=1}if(TR.forge>=9)(save.forgeSeen=save.forgeSeen||{})[9]=1}
-  else if(k==='gender'){const P1=prof();TR.gender=P1&&P1.gender==='nu'?'nam':'nu';startTraining();return}
   else if(k==='god'){const ks=Object.keys(GODS),i=ks.indexOf(Object.keys(GODS).find(x=>GODS[x]===P.god.def));TR.god=ks[(i+1)%ks.length];trSave();startTraining();return}
   else if(k==='slow'){TR.scale=TR.scale<1?1:0.25;G.trScale=TR.scale;t.classList.toggle('on',TR.scale<1)}
   else if(k==='godmode'){TR.god_on=G.trGod=!TR.god_on;t.classList.toggle('on',TR.god_on)}
@@ -12731,7 +12728,7 @@ function hairSheet(h){const ok=outKey(),O=OUTC.find(o=>o.k===ok),baseOut=/^hero_
   if(o){a[q]=o[0];a[q+1]=o[1];a[q+2]=o[2]}}
  g.putImageData(d,0,0);h._hc[key]=c;return c}catch(e){h._hc[key]=h.img;return h.img}}
 const STA={max:100,cap:115,regenMs:15*60*1000};
-function prof(){const p=save.prof||null;if(p&&(['doanhon','tramyeu','huyenlinh','cuuu','cauhon','bachcot'].includes(p.sect)||['dao','quat','liem','cotliem'].includes(p.weapon))){p.sect='maoson';p.weapon='kiem'}/* 28/12 đã xóa 4 phái: hồ sơ cũ về Mao Sơn *//* 03/12 khóa phái chính thức về tramyeu; hồ sơ cũ doanhon tự chuyển *//* 30/11 đổi khóa phái Trảm Yêu → Đoạn Hồn, hồ sơ cũ tự chuyển */return p}
+function prof(){const p=save.prof||null;if(p&&p.gender!=='nam')p.gender='nam';/* 30/12 remake chỉ có nhân vật nam */if(p&&(['doanhon','tramyeu','huyenlinh','cuuu','cauhon','bachcot'].includes(p.sect)||['dao','quat','liem','cotliem'].includes(p.weapon))){p.sect='maoson';p.weapon='kiem'}/* 28/12 đã xóa 4 phái: hồ sơ cũ về Mao Sơn *//* 03/12 khóa phái chính thức về tramyeu; hồ sơ cũ doanhon tự chuyển *//* 30/11 đổi khóa phái Trảm Yêu → Đoạn Hồn, hồ sơ cũ tự chuyển */return p}
 function profNeed(lv){return Math.round(200+lv*60+lv*lv*3)} /* giảm dốc cho đường tới trần (nay Lv180) */
 function profGain(x){const P0=prof();if(!P0||!(x>0))return 0;let up=0;P0.exp=(P0.exp||0)+Math.round(x);while(P0.lv<LV_OPEN&&P0.exp>=profNeed(P0.lv)){P0.exp-=profNeed(P0.lv);P0.lv++;up++}if(P0.lv>=LV_OPEN)P0.exp=Math.min(P0.exp,profNeed(P0.lv)-1);persist();return up}
 function sta(){return save.sta||(save.sta={v:STA.max,t:Date.now()})}
@@ -12749,7 +12746,7 @@ const SECT_WEAPON={maoson:'kiem',phucma:'truong',thiencuong:'quyen',truyhon:'cun
 function profWeapon(){const P0=prof();return P0&&P0.sect&&SECT_WEAPON[P0.sect]||'kiem'}
 /* 25/11 (chủ game: lấy lại hình avatar cũ + giữ 6 chân dung hiện tại): avatar 1-8 = tấm ảnh nhỏ cũ (avatar-nam/nu.webp, 4x2 ô), 9-14 = chân dung 6 phái */
 const PLAYER_AVATAR_SHEETS={};
-for(const gender of ['nam','nu']){const img=new Image();PLAYER_AVATAR_SHEETS[gender]=img;img.onload=()=>{const profile=prof();if(profile?.gender===gender&&!$('#lobby').hidden)paintLobbyAvatar(profile);if(G?.cfg.gender===gender)paintAva()};img.src='assets/portraits/avatar-'+gender+'.webp'}
+for(const gender of ['nam']){const img=new Image();PLAYER_AVATAR_SHEETS[gender]=img;img.onload=()=>{const profile=prof();if(profile?.gender===gender&&!$('#lobby').hidden)paintLobbyAvatar(profile);if(G?.cfg.gender===gender)paintAva()};img.src='assets/portraits/avatar-'+gender+'.webp'}
 const SECT_HIDDEN=[];/* 05/12 chủ game: ẨN hẳn Câu Hồn Điện và Bạch Cốt Uyên (không hiện ở màn tạo nhân vật, Luyện Công, Tàng Bảo Các). Mở lại: xóa khóa khỏi mảng này. Hồ sơ đã tạo bằng 2 phái này vẫn chơi được. */
 const SECT_KEYS=['maoson','thiencuong','phucma','truyhon'].filter(k=>!SECT_HIDDEN.includes(k));/* 29/11 thứ tự hiển thị theo chủ game; khóa giữ tên cũ (doanhon=Đoạn Hồn Cốc, phucma=Phá Sát Môn, huyenlinh=Cửu U Tông, truyhon=Truy Nguyệt Các) */
 /* 25/11 (chủ game): chỉ MỞ Kiếm (Mao Sơn) + Quyền (Thiên Cương) khi tạo nhân vật; 4 phái còn lại khóa, hiện hình ổ khóa (assets/ui/khoa.png). Bộ chiêu Đao/Trượng/Quạt/Cung vẫn nằm trong code; hồ sơ ĐÃ có phái bị khóa vẫn chơi được (sectOpen). Mở lại: thêm khóa phái vào SECT_OPEN. */
@@ -12816,7 +12813,7 @@ ap(g());const p=$('#crBgPick');if(p)p.addEventListener('click',e=>{const b=e.tar
  window.crFrameDraw=draw;addEventListener('resize',()=>setTimeout(draw,60));if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(draw,60));
  if(window.ResizeObserver){const ro=new ResizeObserver(()=>draw());const t=setInterval(()=>{const a=document.querySelector('#create .cxL'),b=document.querySelector('#create .cxR');if(a&&b){ro.observe(a);ro.observe(b);clearInterval(t)}},300)}
 })();
-function openCreate(){const P0=prof();if(P0){$('#crName').value=P0.name}cr.gender=P0?P0.gender:save.gender==='nu'?'nu':'nam';cr.hairI=Math.max(0,P0?HAIR[cr.gender].findIndex(h=>h.k===P0.hair):0);cr.hair=HAIR[cr.gender][cr.hairI].k;cr.hairC=(P0&&P0.hairC)||'den';cr.outC=(P0&&OUTC.some(o=>o.k===P0.outC&&(!o.g||o.g===P0.gender))&&P0.outC)||'goc';
+function openCreate(){const P0=prof();if(P0){$('#crName').value=P0.name}cr.gender='nam';cr.hairI=Math.max(0,P0?HAIR[cr.gender].findIndex(h=>h.k===P0.hair):0);cr.hair=HAIR[cr.gender][cr.hairI].k;cr.hairC=(P0&&P0.hairC)||'den';cr.outC=(P0&&OUTC.some(o=>o.k===P0.outC&&(!o.g||o.g===P0.gender))&&P0.outC)||'goc';
  setCreateSect(P0&&P0.sect&&SECTS[P0.sect]?P0.sect:P0&&sectOfAvatar(avatarIndex(P0.avatar))||'maoson');
  {const a0=P0?(avatarIndex(P0.avatar)||1):1;cr.avatars={nam:a0,nu:a0}}
  renderCreateAvatars();renderCreateScene();
@@ -12834,7 +12831,7 @@ function crHero(t){const cn=$('#crPic');if(!cn)return;const g=cn.getContext('2d'
   HERO=prev;
  }}
 function renderCreate(){const SC=SECTS[cr.sect]||SECTS.maoson,open=sectOpen(cr.sect),W=open?WEAPONS[SECT_WEAPON[cr.sect]]:null,H0=HAIR[cr.gender][cr.hairI];
- $('#crGender').innerHTML=[['nam','Nam'],['nu','Nữ']].map(([k,n])=>`<button class="cxb${cr.gender===k?' on':''}" data-cg="${k}">${n}</button>`).join('');
+ 
  $('#crSect').innerHTML=SECT_KEYS.map(k=>{const S0=SECTS[k],on=cr.sect===k;return `<button type="button" class="cxwb cxsb${on?' on':''}${sectOpen(k)?'':' lock'}" data-sect="${k}" aria-pressed="${on}" title="${S0.n} · ${S0.weapon}${sectOpen(k)?'':' · chưa mở khóa'}"><span class="sic big" role="img" aria-label="${S0.weapon}"><img src="assets/ui/phai/${SECT_CREST[k]||k}_c.png?v=3011phai7final" width="34" height="34" alt=""></span><b>${S0.n}</b>${sectOpen(k)?'':LOCK_IMG}</button>`}).join('');
  $('#crWInfo').innerHTML=`<span><b>${SC.n}</b> ${SC.zh}</span>${open?'':'<em>Phái này chưa mở khóa, chưa chơi được</em>'}`;
  {const oc=OUTC.find(o=>o.k===(cr.outC||'goc'))||OUTC[0];$('#crHairN').textContent='Nhuộm sắc y phục\n'+outName(oc,cr.gender)}$('#crLock').hidden=!!H0.on;$('#crPic').classList.toggle('dim',!H0.on);
@@ -12851,7 +12848,6 @@ function renderCreate(){const SC=SECTS[cr.sect]||SECTS.maoson,open=sectOpen(cr.s
 $('#create').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='crGo')return;
  if(b.dataset.sect){setCreateSect(b.dataset.sect);cr.sk=1}
  if(b.dataset.av){cr.avatars[cr.gender]=+b.dataset.av}
- if(b.dataset.cg){cr.gender=b.dataset.cg;cr.hairI=0;cr.outC='goc'}
  if(b.dataset.hair){const n=HAIR[cr.gender].length;cr.hairI=(cr.hairI+(+b.dataset.hair)+n)%n}
  if(b.dataset.cc&&!b.disabled)cr.hairC=b.dataset.cc;
  if(b.dataset.oc)cr.outC=b.dataset.oc;
@@ -15821,7 +15817,7 @@ function lootMsg(t){const d=document.createElement('div');d.innerHTML=t;$('#loot
 /* ================= MENU ================= */
 /* Chân dung Thần Giáng cắt từ chính sprite (đứng khung 0): vùng đầu + mũ lông vũ + vai, phóng đúng 2x để giữ nét pixel */
 /* Chân dung Thần Giáng: vẽ riêng bằng PixelLab (mặt cận cảnh, theo phong cách sprite) */
-const GOD_AVA={wukong:'assets/ui/ava_wukong.png',nam:'assets/ui/ava_nam.png',nu:'assets/ui/ava_nu.png'},GAVA={};for(const k in GOD_AVA){const i=new Image();i.onload=()=>{try{paintGodIcon();if(!$('#menu').hidden)buildMenu();if(typeof lobbyPics==='function')lobbyPics();if(G)paintAva()}catch(e){}};i.src=GOD_AVA[k];GAVA[k]=i}
+const GOD_AVA={wukong:'assets/ui/ava_wukong.png',nam:'assets/ui/ava_nam.png'},GAVA={};for(const k in GOD_AVA){const i=new Image();i.onload=()=>{try{paintGodIcon();if(!$('#menu').hidden)buildMenu();if(typeof lobbyPics==='function')lobbyPics();if(G)paintAva()}catch(e){}};i.src=GOD_AVA[k];GAVA[k]=i}
 function godBust(g,look){const i=GAVA[look];if(!i||!i.complete||!i.naturalWidth)return false;g.save();g.imageSmoothingEnabled=false;g.drawImage(i,0,0,160,160);g.restore();return true}
 function portrait(cn,look,wpn,bg){const g=cn.getContext('2d');cn.width=cn.height=160;const gr=g.createRadialGradient(80,70,10,80,80,90);gr.addColorStop(0,bg||'#3a2410');gr.addColorStop(1,'#120a06');g.fillStyle=gr;g.fillRect(0,0,160,160);if(godBust(g,look))return;if(useHero(look,wpn)){drawHeroFrame(g,'idle',0,80,150,1,1.2,false);return}X=g;drawChar(80,140,LOOK[look],{f:1,t:1.2,w:wpn,atk:-1,aa:0,sc:2.2});X=ctx}
 /* ===== ĐẠI SA BÀN LỊCH LUYỆN DƯƠNG GIAN (0612p38) ===== */
@@ -16402,7 +16398,7 @@ function loadGate(label,kind){/* gọi sau khi dựng map + chọn vũ khí: ch�
   if(shown&&el>8000&&!LDG.slow){LDG.slow=1;LDG.sub.textContent=label.replace('…','')+' · mạng chậm, xin đợi thêm…'}
   if(phase===2||el>60000)finish()},40)}
 /* mở game: màn chờ tới khi nhân vật sẵn sàng */
-(function(){const t0=performance.now(),g=(save.prof&&save.prof.gender)||'nam',ready=()=>{const h=CH['hero_'+g];return !h||h.ok};chEnsure(CH['hero_'+g]);
+(function(){const t0=performance.now(),g='nam',ready=()=>{const h=CH['hero_'+g];return !h||h.ok};chEnsure(CH['hero_'+g]);
  LDG.tip.textContent=LDG_TIPS[LDG.tipI++%LDG_TIPS.length];LDG.tipT=setInterval(ldgTipNext,4200);LDG.anim=setInterval(()=>{const el=performance.now()-t0;LDG.tgt=Math.max(LDG.tgt,Math.min(0.92,1-Math.exp(-el/1600)));ldgDraw()},60);
  const poll=setInterval(()=>{const el=performance.now()-t0;if((ready()&&el>=700)||el>20000){clearInterval(poll);if(window.__bootRelease)window.__bootRelease();window.__bootDone=Math.round(el);LDG.tgt=1;setTimeout(()=>{clearInterval(LDG.anim);clearInterval(LDG.tipT);LDG.shown=false;ldgClose()},150)}},100)})();
 /* 02/12 máy vẫn chậm sau khi hạ hết: thu nhỏ KHUNG VẼ theo từng bậc (chỉ PC), nhớ bậc cho lần mở sau; đổi Độ nét ở menu sẽ đặt lại */

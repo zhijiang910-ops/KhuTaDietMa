@@ -1,6 +1,9 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## Chỉ còn nhân vật nam (30/12/2026, chủ game chốt)
+- Bỏ nút Nam/Nữ ở màn tạo nhân vật và Luyện Công; hồ sơ nữ đã có tự đổi sang nam, tiến độ giữ nguyên; không tải ảnh đại diện nữ. File ảnh nữ còn trong repo, không dùng.
+
 ## Tách di chuyển + lướt (R1-8, 30/12/2026)
 - `game/core/player.js`: `updPlayer`, `dash`, hướng lướt mặc định; số tốc độ/thời gian gom ở `KT.MOVE`. Không vẽ, không đọc phím: hướng đi vào qua `input()` (một vectơ mỗi bước, dùng lại được cho replay/PvP).
 - Sự kiện mới: `player.brake`, `player.step`, `player.wind`, `player.dash`, `player.dash.fly`; hình vẽ ở `view/combat_view.js`.
