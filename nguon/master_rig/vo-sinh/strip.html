@@ -1,0 +1,5 @@
+<!DOCTYPE html><canvas id=c></canvas><script src=engine.js></script><script src=data.js></script><script src=rig.js></script><script src=skin.js></script><script src=hero.js></script><script src=poses.js></script><script src=gl.js></script><script>
+let R,L;loadLayers().then(l=>{L=l;R=makeGL(c,l);window.ok=1});
+function strip(id,n,cell=560,a=0,z=1){const b=bakeClip(id,60),k=b.F.length;const o=document.createElement('canvas'),g=o.getContext('2d');const cw=cell*.95|0;const cols=Math.min(n,4);o.width=cw*cols;o.height=cell*Math.ceil(n/cols);g.fillStyle='#9fc3a8';g.fillRect(0,0,o.width,o.height);c.width=cw*2;c.height=cell*2;const s=cell*2/860;
+for(let i=0;i<n;i++){const f=b.F[Math.round(i*(CLIPS[id].loop?k/n:(k-1)*(z-a)/(n-1))+a*(k-1)*!CLIPS[id].loop)%k];R(f.M,f.on,s,(cw*2-420*s)/2-30*s,60*s);const X=i%cols*cw,Y=(i/cols|0)*cell;g.strokeStyle='#567';g.beginPath();g.moveTo(X,Y+(60+732)*s/2);g.lineTo(X+cw,Y+(60+732)*s/2);g.stroke();g.drawImage(c,X,Y,cw,cell)}return o.toDataURL()}
+</script>

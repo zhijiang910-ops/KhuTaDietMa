@@ -12,6 +12,8 @@ Quy tắc làm việc chung (tiết kiệm token, khởi động phiên, phối 
 ## BẮT BUỘC ĐỌC KHI ĐỤNG RIG, ANIMATION, VFX CỦA BẢN 2.0 (chủ game 30/12)
 Đọc và tuân thủ trước khi sửa: `MASTER_RIG_STANDARD.md`, `ANIMATION_STANDARD.md`, `ANIMATION_QA_RULES.md`; làm VFX thì thêm `VFX_STANDARD.md`. Nguồn và giấy phép ở `OPEN_SOURCE_RESEARCH.md`. Học thêm được gì thì cập nhật vào đúng file, kèm repo, đường dẫn, cách triển khai, giới hạn. Không tự ghi PASS khi chưa có số đo và hình.
 
+Source master rig: `nguon/master_rig/` (đọc `DOC_TRUOC.md` trước). Sửa rig, bộ đồ hoặc động tác xong **bắt buộc** chạy `python3 tools/qa_rig.py` trong thư mục đó và mở hình ra xem. Lỗi biến dạng sửa ở `vo-sinh/rig.js` hoặc lớp ảnh, không vá từng frame.
+
 ## DÀNH CHO CHATGPT / CODEX: CÁCH CHẠY VÀ KIỂM GAME (đọc trước khi sửa)
 - **Nhánh:** làm việc trên `main`, kéo bản mới nhất trước khi sửa (Claude cũng đẩy lên `main`, dễ ghi đè nhau). Commit nhỏ, không force-push, không tạo PR nếu chủ game không bảo.
 - **Cài một lần:** `npm i playwright && npx playwright install chromium` (cần mạng; nếu môi trường chặn mạng thì báo chủ game, đừng bịa kết quả).

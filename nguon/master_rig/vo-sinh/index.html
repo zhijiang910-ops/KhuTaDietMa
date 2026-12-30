@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Võ sinh chạy đấm đá</title>
+<meta name="claude:search" content="A playable 2D animation test for a chibi martial arts student with a ponytail, in Vietnamese. Hold a button to run with a wind-up start and a skidding stop, tap to punch or kick a wooden dummy, slow the speed down or show the bones. Like a side-scrolling fighting game character preview, on a dusk mountain training ground.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;color-scheme:dark;background:#3b2f45;color:#fff;font:500 16px/1.4 "Be Vietnam Pro",system-ui,sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;-webkit-user-select:none;user-select:none}
+#s{position:relative;overflow:hidden;background:#f7b38f}#s canvas{position:absolute;inset:0;width:100%;height:100%}
+#now{position:absolute;left:16px;top:12px;margin:0;font-size:22px;font-weight:700;color:#3b2f45}
+footer{padding:12px max(12px,3vw) 16px;display:grid;gap:10px;width:100%;max-width:900px;margin:auto}
+button{font:inherit;color:#fff;background:#57466a;border:0;border-radius:12px;min-height:46px;padding:8px 12px;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button[aria-pressed=true],button.h{background:#fff;color:#3b2f45}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.g button{min-height:66px;font-weight:700}.g .a{background:#cf3f35}.g .a.h{background:#fff}.g .d{grid-column:span 2;min-height:46px;background:#7a5a3c}
+.c{display:flex;gap:6px;overflow-x:auto}.c button{flex:1 0 auto;font-size:14px;touch-action:pan-x}
+</style></head><body>
+<main id="s"><canvas id="bg"></canvas><canvas id="gl"></canvas><canvas id="fx"></canvas><p id="now" role="status">Đang nạp…</p></main>
+<footer><div class="g"><button id="L" aria-label="Giữ để chạy sang trái">◀ Chạy</button><button id="R" aria-label="Giữ để chạy sang phải">Chạy ▶</button><button id="J" class="a">Đấm</button><button id="K" class="a">Đá</button><button id="Q" class="d">Trúng đòn</button><button id="D" class="d">Gục</button></div>
+<div class="c"><button id="slow" aria-pressed="false">Chậm ¼</button><button id="bone" aria-pressed="false">Hiện xương</button><button id="auto" aria-pressed="false">Tự diễn hết động tác</button></div></footer>
+<script src="engine.js"></script><script src="data.js"></script><script src="rig.js"></script><script src="skin.js"></script><script src="hero.js"></script><script src="gl.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), bg = $('bg'), cv = $('gl'), fx = $('fx'), b = bg.getContext('2d'), g = fx.getContext('2d'); let draw, W, H, dpr, sc, last = 0;
+const hero = new Hero(), S = { id: 'idle', t: 0, from: null, x: 0, dir: 1, v: 0, hold: 0, q: null, hit: 0 }; let pose = idle(0), dust = [], stars = [], dolls = {}, auto = null, slow = false, bones = false;
+const play = id => { S.from = pose; S.id = id; S.t = 0; S.hit = 0; }, run = () => S.id === 'run_start' || S.id === 'run_loop', atk = () => S.id === 'punch' || S.id === 'kick', hurt = () => S.id === 'hit' || S.id === 'death';
+function think() {
+  const c = CLIPS[S.id];
+  if (S.q === 'hit' || S.q === 'death') { if (S.id !== 'death') play(S.q); S.q = null; return; }
+  if (S.id === 'death') { if (S.t > c.T + 1.1) play('idle'); return; }
+  if (S.id === 'hit' && S.t < .3) return;
+  if (S.q && (!atk() || S.t > c.hit[1] + .02)) { play(S.q); S.q = null; return; }
+  if (S.hold && !atk()) { if (!run()) { S.dir = S.hold; play('run_start'); } else if (S.hold !== S.dir) { S.dir = S.hold; S.v = 0; play('run_start'); } }
+  if (!S.hold && run()) play('run_stop');
+  if (S.t >= CLIPS[S.id].T && !CLIPS[S.id].stay) { const k = CLIPS[S.id]; if (k.loop) S.t %= k.T; else { const o = S.t - k.T, n = S.id === 'run_start' ? 'run_loop' : 'idle'; S.id = n; S.t = o; S.from = null; } }
+}
+const V0 = { v: 0 };
+function step(dt) {
+  if (auto) { auto.t += dt; while (auto.i < auto.s.length && auto.t >= auto.s[auto.i][0]) auto.s[auto.i++][1](); if (auto.i >= auto.s.length) { auto = null; $('auto').setAttribute('aria-pressed', false); } }
+  S.t += dt; think(); const c = CLIPS[S.id]; let p = c.f(Math.min(S.t, c.loop ? 1e9 : c.T)); if (S.from) { const w = ease(S.t/.1); if (w >= 1) S.from = null; else p = mix(S.from, p, w); } pose = p;
+  const want = c.v(S.t); S.v = S.id === 'run_stop' ? Math.min(S.v, want) : atk() || hurt() ? S.v*Math.exp(-9*dt) : S.v + (want-S.v)*Math.min(1, dt*18); S.x += S.v*S.dir*dt; hero.step(p, dt, S.v);
+  if (S.id === 'run_stop' && S.v > 120 && Math.random() < dt*70) puff(105); if (S.id === 'run_loop') { const q = Math.floor((S.t/RUN_T)*2); if (q !== S.f) { S.f = q; for (let i = 0; i < 3; i++) puff(20); } }
+  if (atk() && !S.hit && S.t >= c.hit[0]) { S.hit = 1; const i = Math.round((S.x + S.dir*230)/1500), dx = (dollX(i) - S.x)*S.dir; if (dx > 60 && dx < 330) { (dolls[i] = dolls[i] || { a: 0, v: 0 }).v += S.dir*(S.id === 'kick' ? 5.2 : 3.6); stars.push({ x: dollX(i) - S.dir*52, y: S.id === 'kick' ? -285 : -355, t: 0 }); } }
+  for (const k in dolls) { const d = dolls[k]; d.v += (-160*d.a - 7*d.v)*dt; d.a += d.v*dt; }
+  dust.forEach(d => { d.t += dt; d.x += d.vx*dt; d.y += d.vy*dt; d.vx *= 1-3*dt; }); dust = dust.filter(d => d.t < .5); stars.forEach(s => s.t += dt); stars = stars.filter(s => s.t < .18);
+}
+const dollX = i => i*1500 + 560, puff = o => dust.push({ x: S.x + S.dir*o + Math.random()*30-15, y: -4, vx: S.dir*(S.v*.25) + Math.random()*80-40, vy: -30-Math.random()*60, t: 0, r: 10 + Math.random()*14 });
+const hill = (cam, k, y, a, s, col) => { b.fillStyle = col; b.beginPath(); b.moveTo(0, H); for (let x = 0; x <= W + 8*dpr; x += 8*dpr) { const u = (x/sc + cam*k)/s; b.lineTo(x, y - a*sc*(.55 + .45*Math.sin(u) + .28*Math.sin(u*2.3+1) + .1*Math.sin(u*6.1))); } b.lineTo(W + 8*dpr, H); b.fill(); };
+function scene() {
+  const G = H*.87, cx = W*.5, X = w => cx + (w-cam)*sc, k = b.createLinearGradient(0, 0, 0, G); k.addColorStop(0, '#f28f7c'); k.addColorStop(1, '#fbd3a2'); b.fillStyle = k; b.fillRect(0, 0, W, H);
+  b.fillStyle = '#fff0cf'; b.beginPath(); b.arc(W*.74, H*.3, 95*sc, 0, TAU); b.fill(); hill(cam, .08, H*.62, 230, 420, '#e08e8a'); hill(cam, .2, H*.74, 190, 300, '#a86f86'); hill(cam, .4, H*.84, 120, 210, '#74577a');
+  for (let i = Math.floor((cam - W/sc)/230); i < (cam + W/sc)/230; i++) { const x = X(i*230); b.fillStyle = '#4f3d59'; b.fillRect(x, G-150*sc, 22*sc, 150*sc); b.fillRect(x-4, G-118*sc, 236*sc, 15*sc); b.fillRect(x-4, G-62*sc, 236*sc, 15*sc); }
+  b.fillStyle = '#3b2f45'; b.fillRect(0, G, W, H-G); b.fillStyle = '#5a4866'; b.fillRect(0, G, W, 9*sc); for (let i = Math.floor((cam - W/sc)/190); i < (cam + W/sc)/190; i++) { b.fillStyle = '#4a3b55'; b.fillRect(X(i*190), G+26*sc, 90*sc, 6*sc); }
+  for (let i = Math.floor((cam - W/sc - 560)/1500); i <= (cam + W/sc)/1500; i++) { const x = X(dollX(i)); if (x < -200*sc || x > W + 200*sc) continue; b.save(); b.translate(x, G); b.rotate((dolls[i] || {a: 0}).a*.5); b.scale(sc, sc); b.lineWidth = 8; b.strokeStyle = '#160e12'; b.lineJoin = 'round';
+    const r = (x, y, w, h, q, f) => { b.beginPath(); b.roundRect(x, y, w, h, q); b.fillStyle = f; b.fill(); b.stroke(); }; r(-90, -330, 80, 24, 10, '#8a5a35'); r(-84, -250, 80, 24, 10, '#8a5a35'); r(-34, -470, 68, 474, 16, '#a9713f'); b.fillStyle = '#c58a52'; b.fillRect(-26, -456, 18, 448); r(-39, -392, 78, 30, 6, '#d8c3a5'); r(-39, -205, 78, 26, 6, '#d8c3a5'); b.restore(); }
+  b.fillStyle = 'rgba(20,10,25,.35)'; b.beginPath(); b.ellipse(X(S.x), G+4*sc, 150*sc, 13*sc, 0, 0, TAU); b.fill(); return { G, X };
+}
+let cam = 0;
+function frame(t) {
+  requestAnimationFrame(frame); let dt = Math.min(.05, (t-last)/1000 || 0)*(slow ? .25 : 1); last = t; const n = Math.max(1, Math.ceil(dt*240)); if (dt) for (let i = 0; i < n; i++) step(dt/n);
+  cam += (S.x + S.dir*S.v*.12 - cam)*Math.min(1, dt*7); const { G, X } = scene(); draw(hero.M, hero.on, sc, W/2-215*sc, G-731*sc);
+  cv.style.transform = `translateX(${(X(S.x)-W/2)/dpr}px) scaleX(${S.dir})`; $('now').textContent = CLIPS[S.id].name; g.clearRect(0, 0, W, H);
+  dust.forEach(d => { g.globalAlpha = .7*(1-d.t/.5); g.fillStyle = '#fbe3c6'; g.beginPath(); g.arc(X(d.x), G + d.y*sc, d.r*sc*(1+d.t*2), 0, TAU); g.fill(); }); g.globalAlpha = 1;
+  stars.forEach(s => { const r = (60 + s.t*420)*sc; g.fillStyle = '#fff'; g.beginPath(); for (let i = 0; i < 16; i++) { const a = TAU*i/16, q = i%2 ? r*.35 : r*(i%4 ? .75 : 1); g.lineTo(X(s.x)+q*Math.cos(a), G+s.y*sc+q*Math.sin(a)); } g.globalAlpha = 1-s.t/.2; g.fill(); g.globalAlpha = 1; });
+  if (bones) { g.lineWidth = 2*dpr; BONES.forEach((o, i) => { const q = p => { const m = ap(hero.M[i], ...p); return [X(S.x) + (m[0]-215)*sc*S.dir, G + (m[1]-731)*sc]; }, h = q([o.x, o.y]), e = q([o.tx, o.ty]), l = Math.hypot(e[0]-h[0], e[1]-h[1]) || 1, nx = -(e[1]-h[1])/l*7*sc*1.6, ny = (e[0]-h[0])/l*7*sc*1.6; g.beginPath(); g.moveTo(...h); g.lineTo(h[0]+(e[0]-h[0])*.2+nx, h[1]+(e[1]-h[1])*.2+ny); g.lineTo(...e); g.lineTo(h[0]+(e[0]-h[0])*.2-nx, h[1]+(e[1]-h[1])*.2-ny); g.closePath(); g.fillStyle = o.phys ? 'rgba(80,220,210,.85)' : 'rgba(255,255,255,.85)'; g.fill(); g.strokeStyle = '#cf3f35'; g.stroke(); }); }
+}
+function size() { const r = $('s').getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = Math.round(r.width*dpr); H = Math.round(r.height*dpr); for (const c of [bg, cv, fx]) { c.width = W; c.height = H; } sc = Math.min(H*.87/900, W/640); }
+const hold = (d, on) => { if (on && auto) auto = null; S.hold = on ? d : (S.hold === d ? 0 : S.hold); $('L').classList.toggle('h', S.hold < 0); $('R').classList.toggle('h', S.hold > 0); };
+for (const [i, d] of [['L', -1], ['R', 1]]) { const e = $(i); e.onpointerdown = q => { e.setPointerCapture(q.pointerId); hold(d, true); }; e.onpointerup = e.onpointercancel = e.onlostpointercapture = () => hold(d, false); e.oncontextmenu = q => q.preventDefault(); }
+$('J').onpointerdown = () => { S.q = 'punch'; }; $('K').onpointerdown = () => { S.q = 'kick'; }; $('Q').onpointerdown = () => { S.q = 'hit'; }; $('D').onpointerdown = () => { S.q = 'death'; };
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (k === 'arrowleft' || k === 'a') hold(-1, true); else if (k === 'arrowright' || k === 'd') hold(1, true); else if (e.repeat) return; else if (k === 'j') S.q = 'punch'; else if (k === 'k') S.q = 'kick'; else if ((k === 'enter' || k === ' ') && (e.target.id === 'J' || e.target.id === 'K')) S.q = e.target.id === 'J' ? 'punch' : 'kick'; });
+addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (k === 'arrowleft' || k === 'a') hold(-1, false); if (k === 'arrowright' || k === 'd') hold(1, false); }); addEventListener('blur', () => { S.hold = 0; hold(0, false); });
+$('slow').onclick = () => { slow = !slow; $('slow').setAttribute('aria-pressed', slow); }; $('bone').onclick = () => { bones = !bones; $('bone').setAttribute('aria-pressed', bones); };
+$('auto').onclick = () => { if (auto) { auto = null; S.hold = 0; } else { const h = d => () => { S.hold = d; }, a = k => () => { S.q = k; }; auto = { t: 0, i: 0, s: [[0, h(0)], [.6, h(1)], [2.4, h(0)], [3.7, a('punch')], [4.5, a('kick')], [5.7, a('punch')], [6, a('kick')], [7.4, h(-1)], [9.2, h(0)], [10.2, h(0)], [10.8, a('hit')], [11.8, a('death')], [15, () => {}]] }; } $('auto').setAttribute('aria-pressed', !!auto); };
+loadLayers().then(L => { draw = makeGL(cv, L); size(); const o = new ResizeObserver(size); o.observe($('s')); window.__t = { S, hero, step }; requestAnimationFrame(frame); }).catch(e => { $('now').textContent = 'Không nạp được hình: ' + e.message; });
+}
+</script></body></html>

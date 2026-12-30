@@ -1,0 +1,3 @@
+{ "name": "rig2d", "private": true, "type": "module",
+  "scripts": { "xuong": "python3 -m http.server 8080 -d xuong-rig-2d", "vosinh": "python3 -m http.server 8081 -d vo-sinh", "export": "python3 tools/export.py", "check": "node tools/check_spine.mjs" },
+  "devDependencies": { "@esotericsoftware/spine-core": "~4.2.0" } }
