@@ -15,3 +15,4 @@
 - Đấm tay XA nhìn từ phía NGÓN CÁI nên phải thấy ngón cái gập dưới ngón trỏ; yêu cầu cũ "chép y B5 dáng 2, không ngón cái" là SAI. Tay GẦN nhìn từ phía ngón út, không thấy ngón cái.
 - Màu: kéo bằng `keo5` trong `dong_mau.py` (có nhóm đồng riêng, chuẩn là MASTER_GANG), thay `keo(gang=True)`.
 - `goi_gpt/1_NHAN_VAT.png` trước 30/12 tối là master bản 2 (sai ngón), đã thay bằng bản 3.
+- B6 đá (`B6_da.png`): CHƯA nhận. Dáng chân, thân, cỡ, màu dùng được; cả hai bàn tay ở cả 3 dáng chỉ có 3 ngón (master 4), tấm mu tay bị tròn, dải viền đỏ vai gần bị nhòe. Chờ sửa riêng tay (`goi_gpt/10_SUA_TAY_DA.png`).
