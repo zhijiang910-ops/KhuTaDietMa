@@ -24,3 +24,4 @@
 - **C4 chạy 4, 5, 6: ĐẠT 30/12** (`C4_chay_b.png`, webp), thu 3,0. Tay gần 4 ngón, tay xa 4 + cái, cỡ găng đã về bằng master. Lệch nhỏ chấp nhận: tay sau lưng ở chạy 4, 5 không có dây đỏ, chạy 3 thì có. Đủ 6 khung chạy (C3 + C4), ráp thử: `thu_chay_gang.py`.
 - V1 VFX trúng đòn: xem `../vfx_gemini/README.md`.
 - C5 chưởng (`C5_chuong.png`): CHƯA nhận. Dáng 1 tay mở đúng (4 ngón + cái bên phải), dáng 2 tay đè đúng 4 ngón, chân đứng yên một chỗ. Hai chỗ sửa: dáng 1 nắm tay xa ngón út không bọc đồng (nhìn thành 3 ngón); dáng 2 người đứng thẳng như dáng 1, chỉ cánh tay đổi, không có lực đè (lỗi giống cú đấm bản cũ).
+- **C5 chưởng: ĐẠT 30/12** (bản sửa), thu 3,72. Dáng 1 đủ 4 ngón + cái cả hai tay; dáng 2 hạ hông, gối gập, đầu thấp hơn ~45 px cỡ 1/3 nguồn. Hai chân rộng 345/355 px. Ráp thử: `thu_chuong_gang.py`. Lúc đóng gói: dáng 2 cúi thấp nên ranh tóc/áo của `keo5` không ở 38% chiều cao, phải đặt riêng.
