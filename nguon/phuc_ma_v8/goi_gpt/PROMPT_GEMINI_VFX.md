@@ -1,3 +1,5 @@
+> ĐÃ BỎ 30/12: chủ game không chọn kiểu hoạt hình. Dùng PROMPT_GEMINI_ABC.md (art tả thực bản cũ).
+
 # Gemini: vẽ lại hiệu ứng đòn đánh Phục Ma (GPT lo nhân vật, không giao nhân vật cho Gemini)
 Lý do: VFX cũ `tc_*` là ảnh tĩnh kiểu tả thực, còn dính găng kiểu cũ (hpk_a, hpk_b, q_wave, x_palm) nên lệch với nhân vật toon và găng đã khóa.
 Đính kèm: `1_NHAN_VAT.png`, `11_BANG_GANG.png`. Ảnh nhận về là bản nháp, chưa vào game khi chủ game chưa duyệt.
