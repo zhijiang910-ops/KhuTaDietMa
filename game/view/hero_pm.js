@@ -16,9 +16,9 @@
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
     if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; i.onerror = function () { S.fail = true; end(); };
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm20';
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm21';
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
-    v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_ab.webp?v=3012pm20';
+    v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_abc.webp?v=3012pm21';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
   function bake(n, s, kind) {
@@ -56,8 +56,8 @@
     var L = TL[st.atk.a], k = st.atk.k, r = null; for (var i = 0; i < L.m.length; i++) if (ms >= L.m[i][1] * k) r = L.m[i][0];
     return r < 0 || r == null ? null : set(L.an, r);
   }
-  /* hiệu ứng đấm A (hai vòng ôm tay), B (đấm lửa): gắn vào đầu nắm đấm lúc duỗi hết tay, đứng yên tại đó rồi tan. Lớp 0 sau người, lớp 1 trước người */
-  var VT = { attack: ['va', [0, 33, 66, 133, 190, 235], 285], attack2: ['vb', [0, 33, 66, 150, 205, 250], 300] };
+  /* hiệu ứng đấm A (hai vòng ôm tay), B (đấm lửa), đá C (hổ lửa): gắn vào đầu nắm đấm, mũi bàn chân lúc duỗi hết, đứng yên tại đó rồi tan. Lớp 0 sau người, lớp 1 trước người */
+  var VT = { attack: ['va', [0, 33, 66, 133, 190, 235], 285], attack2: ['vb', [0, 33, 66, 150, 205, 250], 300], attack3: ['vc', [0, 30, 60, 165, 225, 270], 320, 16] };
   S.vx = [];
   S.vfx = function (HERO, P) { return !!S.vok && S.active(HERO, P); };
   function vdraw(c, G, k) {
@@ -66,7 +66,7 @@
       if (e.G !== G || ms < 0 || ms >= T[2]) { S.vx.splice(i, 1); continue; }
       while (j < T[1].length - 1 && ms >= T[1][j + 1]) j++;
       r = D.v[D[T[0]][j][k]]; if (!r) continue;
-      var s = RS / D.vk, q = T[2] - ms; c.save(); c.translate(e.x, e.y); c.scale(e.d, 1); if (q < 45) c.globalAlpha *= q / 45;
+      var s = RS / D.vk, q = T[2] - ms; c.save(); c.translate(e.x + (T[3] ? T[3] * e.d * (1 - Math.pow(1 - ms / T[2], 2)) : 0), e.y);/* hổ chồm tới 16 px */ c.scale(e.d, 1); if (q < 45) c.globalAlpha *= q / 45;
       c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(S.vimg, r[0], r[1], r[2], r[3], r[4] * s, r[5] * s, r[2] * s, r[3] * s); c.restore();
     }
   }
