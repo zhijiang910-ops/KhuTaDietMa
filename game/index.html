@@ -8,6 +8,9 @@ try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){retu
 if(!j||!j.v||j.v===B)return;var k='tdst_rl_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
 var u=new URL(location.href);u.searchParams.set('b',j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();
 </script>
+<script>/* ?thu=phucma: hồ sơ thử riêng (khóa ktdm2_thu), Phục Ma nam, vũ khí +6 để có đủ đòn A, B, C. Không đụng hồ sơ thật. */
+if(/[?&]thu=phucma(&|$)/.test(location.search)&&!window.__KT_SAVE_KEY){window.__KT_SAVE_KEY='ktdm2_thu';try{if(!localStorage.getItem('ktdm2_thu'))localStorage.setItem('ktdm2_thu',JSON.stringify({prof:{name:'Phục Ma',gender:'nam',sect:'thiencuong',weapon:'quyen',hair:0,hairC:0,lv:30,exp:0,created:1},inv:[{id:'sw6',slot:'vk',tier:1,st:1,name:'Quyền Sáo',base:{dmgW:5},aff:[],forge:6}],eq:{vk:'sw6'},forgeSeen:{6:1,9:1},tut:1}))}catch(e){}}
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Khử Tà Diệt Ma"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/ui/icon_180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>

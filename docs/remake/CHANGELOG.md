@@ -1,6 +1,10 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## 30/12 · Link chơi thử Remake 2.0 (không đụng main)
+- `https://raw.githack.com/zhijiang910-ops/KhuTaDietMa/remake-2.0/game/index.html?thu=phucma`: chạy thẳng nhánh `remake-2.0`, đẩy commit xong vài phút là có bản mới. Bỏ `?thu=phucma` thì vào bằng hồ sơ thường.
+- `?thu=phucma`: hồ sơ thử riêng `ktdm2_thu` (Phục Ma nam, Lv30, vũ khí +6). Đã thử chạy từ thư mục con trên máy chủ cục bộ: 0 file thiếu, 0 lỗi.
+
 ## 30/12 · Phục Ma: đòn C cùng tông A, B và có lực hơn · A, B chủ game chốt
 - `so_don_c.tong`: hạ độ đậm màu 0,88 xuống khoảng 0,79 (A, B 0,80), bớt đỏ thẫm ở bờm, lõi nóng sáng hơn. Đo lại bằng số trên `vfx_abc.webp`.
 - Hổ phóng 0,72 lên 1,16 lần trong 30 ms rồi co về 1, chồm 19 px. Chỉ là hình vẽ, không đổi vùng đánh.
