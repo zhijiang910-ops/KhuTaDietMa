@@ -9,9 +9,9 @@ VERIFIED = đã đo/test · TECH = chạy được, chưa duyệt hoặc chưa �
 | R1-3 | Bước cố định, RNG theo seed, xác định ở mọi tần số quét | 1 | VERIFIED |
 | R1-4 | Save riêng, sao lưu, chuyển phiên bản, phục hồi | 1 | VERIFIED |
 | R1-5 | P0: tạm dừng, NaN, thưởng đôi, mốc ải, nhập liệu | 1 | VERIFIED |
-| R1-6 | CI: unit 20/20, P0 14/14, parity 8/8 | 1 | VERIFIED (GitHub Actions xanh) |
+| R1-6 | CI: unit 20/20, P0 14/14, parity 9/9 | 1 | VERIFIED (GitHub Actions) |
 | R1-7 | Telemetry FPS/trễ nhập/bộ nhớ/số quái | 1 | TECH (chưa đo máy thật) |
-| R1-8 | Di chuyển + lướt của người chơi (`updPlayer`, `dash`) còn trong index.html, trộn hạt bụi và móc từng phái | 1→2 | TODO, tách cùng animator mới ở mốc 2 |
+| R1-8 | Di chuyển + lướt của người chơi (`updPlayer`, `dash`) → `game/core/player.js`; bụi, gió, vệt lướt → `view/combat_view.js` | 1 | VERIFIED (parity 9/9). Móc lướt riêng từng phái (`dashSect`: `msDash`, `qcDash`...) còn ở index.html, đi cùng R1-9 |
 | R1-9 | Code chiêu từng phái (`WEAPONS.*.cast`) còn gọi fx/sfx trực tiếp | 2/3 | TODO, chuyển theo từng phái |
 | R1-10 | Ngân sách tải | 1 | giữ `pack_check.sh` cũ; đặt ngưỡng remake khi có asset mới |
 | R2-1 | Master nhân vật + bộ Mao Sơn, animator, HUD mới, 1 lượt chơi trọn | 2 | BLOCKED: Q1, Q2 |

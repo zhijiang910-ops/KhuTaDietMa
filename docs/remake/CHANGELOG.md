@@ -1,6 +1,13 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## Tách di chuyển + lướt (R1-8, 30/12/2026)
+- `game/core/player.js`: `updPlayer`, `dash`, hướng lướt mặc định; số tốc độ/thời gian gom ở `KT.MOVE`. Không vẽ, không đọc phím: hướng đi vào qua `input()` (một vectơ mỗi bước, dùng lại được cho replay/PvP).
+- Sự kiện mới: `player.brake`, `player.step`, `player.wind`, `player.dash`, `player.dash.fly`; hình vẽ ở `view/combat_view.js`.
+- Bỏ code chết "giữ Lướt để chém" (`holdT0`, `dashHeld`, nhánh `if(false)`).
+- Kiểm: parity 9/9 khớp từng tick (thêm kịch bản `than_giang`), P0 14/14, unit 20/20; so ảnh lướt cũ/mới ở 852×393 (Mao Sơn, Truy Nguyệt). Chưa thử máy thật.
+- Bước tiếp: R1-9 chuyển code chiêu từng phái; mốc 2 chờ Q1, Q2.
+
 ## Nhân vật Phục Ma v8 cho phái quyền, nam (30/12/2026)
 - Sprite sheet 9 động tác thay hình đứng yên. Nguồn: `nguon/phuc_ma_v8/`; đóng gói: `cong_cu/claude/phuc_ma/dong_goi.py` ra `game/assets_v2/phuc_ma/atlas.webp` + `game/view/hero_pm_data.js`.
 - `game/view/hero_pm.js` chỉ đọc trạng thái trận để chọn khung, không đổi luật hay chỉ số. `parity.js` khớp từng tick với bản trước. Tắt bằng `?pm8=0`.

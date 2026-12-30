@@ -101,6 +101,37 @@ KT.createCombatView = function (V, bus) {
   on('boss.charge', ({ e }) => { if (Math.random() < .6) V.part(e.x, e.y, rnd(-40, 40), rnd(-60, -10), 0.5, 6, 'rgba(120,80,60,.6)', 0); });
   on('boss.crash', () => { V.G.shake = 8; });
 
+  /* ---------- người chơi: phanh, bụi chân, gió, lướt ---------- */
+  on('player.brake', () => {
+    const P = V.P, ca = Math.cos(P.moveAng);
+    for (let i = 0; i < 7; i++) V.part(P.x + ca * 10 + rnd(-8, 8), P.y - 2, -ca * rnd(20, 60) + rnd(-20, 20), rnd(-30, -8), rnd(0.3, 0.5), rnd(5, 9), 'rgba(200,190,170,.5)', 0);
+  });
+  on('player.step', ({ dt }) => {
+    const P = V.P; if (V.LOWFX || Math.random() >= dt * (V.MOBILE ? 4 : 7)) return; const ca = Math.cos(P.moveAng);
+    V.part(P.x - ca * 8 + rnd(-4, 4), P.y - 1, -ca * rnd(10, 30), rnd(-18, -6), rnd(0.25, 0.4), rnd(3, 6), 'rgba(210,200,185,.35)', 0);
+  });
+  let windT = 0;/* nhịp vệt gió Ngự Phong, chỉ để vẽ */
+  on('player.wind', ({ dt }) => {
+    const P = V.P; if (!P.moving || V.LOWFX || Math.random() >= dt * (V.MOBILE ? 9 : 16)) return;
+    const ca = Math.cos(P.moveAng), sa = Math.sin(P.moveAng);
+    if ((windT -= dt) <= 0 && V.vok('ms_pas4')) { windT = 0.17; V.fx({ k: 'qimg', n: 'ms_pas4', x: P.x - ca * 6, y: P.y - 2, h: 64, sy: 0.42, rot: rnd(0, 6.28), T: 0.45, fo: 0.3, al: 0.7, mx: -ca * 26, my: -sa * 8, add: 1 }); }
+    for (let k = 0; k < 2; k++) V.part(P.x - ca * (10 + k * 8) + rnd(-3, 3), P.y - 3 + rnd(-3, 3), -ca * rnd(40, 90), rnd(-10, 4), rnd(0.3, 0.5), rnd(3, 5), k ? 'rgba(120,200,170,.4)' : 'rgba(205,160,90,.55)', 1);
+  });
+  on('player.dash', ({ x, y, ang }) => {
+    const P = V.P;
+    if (V.msOn()) P._msBl = { t0: V.G.t };/* Mao Sơn chớp: ẩn người lúc biến mất */
+    else if (!V.LOWFX && !V.qcOn()) {
+      V.fx({ k: 'ring', x, y: y - 6, r0: 8, r1: 46, c: '#e8f6ff', T: 0.22 });
+      for (let i = 0; i < 8; i++) V.part(x + rnd(-6, 6), y - 2, -Math.cos(ang) * rnd(40, 110) + rnd(-30, 30), rnd(-26, -6), rnd(0.3, 0.5), rnd(4, 8), 'rgba(225,230,235,.55)', 0);
+    }
+    V.sfx('suodi_cast', 0.35, 0.2);
+  });
+  on('player.dash.fly', () => {
+    const P = V.P, god = P.form === 'god'; if (V.msOn() || V.qcOn()) return;
+    if (Math.random() < .7) V.part(P.x, P.y - 20, 0, 0, 0.25, 9, god ? 'rgba(255,210,110,.5)' : 'rgba(180,220,255,.45)', 1);
+    if (!V.LOWFX && Math.random() < (V.MOBILE ? .5 : .8)) { const oy = rnd(-34, -8); V.fx({ k: 'line', x: P.x - Math.cos(P.dashAng) * 14, y: P.y + oy, ang: P.dashAng + Math.PI, len: rnd(46, 84), w: rnd(3, 6), c: god ? '#ffe2a0' : '#d8f0ff', T: 0.2 }); }
+  });
+
   on('save.error', p => { console.error('[SAVE]', p.why); try { if (V.G) V.notice('Lưu game gặp lỗi', p.why); } catch (e) {} });
   on('error.nan', p => console.error('[NaN bị chặn]', p.at, p.value, p.skill || p.origin || ''));
 };

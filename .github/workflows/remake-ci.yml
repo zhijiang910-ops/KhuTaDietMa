@@ -28,7 +28,7 @@ jobs:
         run:
           - p0_core.js new/game
           - parity.js old/game new/game ms_basic,ms_q,ms_kit,quyen_kit
-          - parity.js old/game new/game thuong_kit,cung_kit,ms_boss,ms_chet
+          - parity.js old/game new/game thuong_kit,cung_kit,ms_boss,ms_chet,than_giang
     steps:
       - uses: actions/checkout@v4
         with: { path: new, sparse-checkout: "game\ncong_cu/claude", persist-credentials: false }
