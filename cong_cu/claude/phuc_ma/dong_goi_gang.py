@@ -68,7 +68,7 @@ for j in range(6):
   s_,t_=tam(),tam();dat2(s_,q,gx,gy,512*s,512,0,0,lambda xs:1-tr(xs));dat2(t_,q,gx,gy,512*s,512,0,0,tr);VA.append([luu(s_),luu(t_)])
   gx,gy=SB.KG[j];q=np.clip(SB.QG[j]*(1.35 if j>2 else 1.1),0,1);s_,t_=tam(),tam()
   dat2(s_,q,gx,gy,512*.40,512,0,0,lambda xs:1-0*xs);dat2(t_,q,gx,gy,512*.40,512,0,0,lambda xs:np.clip((xs+5)/6,0,1));VB.append([luu(s_),luu(t_)])
-  gx,gy=SC.KG3[j];q=np.clip(SC.QG3[j]*1.4,0,1);s_,t_=tam(),tam()   # hổ lửa: bờm sau ống chân, đầu trước bàn chân
+  gx,gy=SC.KG3[j];q=SC.tong(SC.QG3[j],1.0 if j<3 else 1.1);s_,t_=tam(),tam()   # hổ lửa: bờm sau ống chân, đầu trước bàn chân
   dat2(s_,q,gx,gy,512*.355,512,0,0,lambda xs:1-np.clip((xs+12)/14,0,1));dat2(t_,q,gx,gy,512*.355,512,0,0,lambda xs:np.clip((xs+12)/14,0,1));VC.append([luu(s_),luu(t_)])
   t_=tam();dat2(t_,np.clip(QD[j]*(1.35 if j>2 else 1.1),0,1),*((256,255) if j<1 else (250,255) if j<2 else (240,254) if j<3 else (245,750-512)),512*.34,512,0,0,lambda xs:1-0*xs);VD.append([-1,luu(t_)])   # trúng đòn: chỉ lớp trước
 B=xep(V,2048);B.save(O+'vfx_abc.webp',quality=92,method=6,alpha_quality=95)

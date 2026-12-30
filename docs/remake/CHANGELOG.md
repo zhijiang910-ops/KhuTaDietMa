@@ -1,6 +1,10 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## 30/12 · Phục Ma: đòn C cùng tông A, B và có lực hơn · A, B chủ game chốt
+- `so_don_c.tong`: hạ độ đậm màu 0,88 xuống khoảng 0,79 (A, B 0,80), bớt đỏ thẫm ở bờm, lõi nóng sáng hơn. Đo lại bằng số trên `vfx_abc.webp`.
+- Hổ phóng 0,72 lên 1,16 lần trong 30 ms rồi co về 1, chồm 19 px. Chỉ là hình vẽ, không đổi vùng đánh.
+
 ## 30/12 · Phục Ma: hổ đòn C mới, lửa đúng nhịp trúng, nắm đấm trước quái · WIP, chờ chủ game duyệt
 - Đòn C dùng `T3_don_c2_gpt.png` (ChatGPT): bờm kéo dọc chân, đớp nổ ở miệng; bỏ tia trúng đòn chung cho cú đá để không có hai chùm nổ.
 - Hiệu ứng A, B, C bùng hết cỡ sau 18-28 ms (trước 60-66 ms), trùng lúc quái chớp. Lúc ra đòn, người vẽ sau quái đứng cùng hàng (`PM8.reach`) nên thấy găng, bàn chân.

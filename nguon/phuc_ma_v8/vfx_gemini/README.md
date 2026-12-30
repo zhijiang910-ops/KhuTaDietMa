@@ -13,3 +13,4 @@
 - **T4 trúng đòn (`T4_trung_don_gpt.png`): nhận, đã vào game 30/12**, 5 khung, tỉ lệ 0,34 nhân 0,8/1/1,1 theo đòn A/B/C.
 
 - 30/12: đòn C đang dùng `T3_don_c2_gpt.png` (hổ phóng dọc cú đá); `T3_don_c_gpt.png` chỉ lưu.
+- 30/12: `T5_chuong_x_gpt_LOAI.png` chưởng trời X, chủ game loại: tay thõng, ngón khép, không ra dáng đè xuống. Mẫu dáng đúng: `goi_gpt/16_TAY_X_MAU.png` (xòe 5 ngón, đầu ngón to gần mắt). Prompt mới bỏ nền đất, game tự làm rơi.
