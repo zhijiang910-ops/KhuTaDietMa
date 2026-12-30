@@ -10,3 +10,4 @@
 - `T1_don_a_gpt.png` (ChatGPT, ô 512): so với bản Gemini bằng `so_don_a.py`. Claude đề xuất dùng bản ChatGPT cho đòn A và giao cả bộ VFX cho ChatGPT: đúng cỡ hai vòng, không chữ giả, tan từ chính hình của nó, đủ 6 khung không dính dấu; yếu hơn Gemini ở chớp va chạm. CHỜ CHỦ GAME CHỌN, trong game vẫn là bản Gemini.
 - **30/12: A, B trong game dùng bản ChatGPT** (`T1_don_a_gpt`, `T2_don_b_gpt`): tan từ chính hình của nó, sát chất VFX cũ hơn bản Gemini. Các chiêu còn lại đề xuất giao ChatGPT.
 - **T3 đòn C hổ lửa: dùng `T3_don_c_gpt.png` (30/12)**, gốc (200,240) = mũi bàn chân, tỉ lệ 0,41 (cao 0,7 lần người). Bản Gemini `T3_don_c_gemini.png` không dùng: hổ như tranh vẽ, khung 1 lẫn vòng, khung 4 dính mảnh vòng đòn A. So: `so_don_c.py`.
+- **T4 trúng đòn (`T4_trung_don_gpt.png`): nhận, đã vào game 30/12**, 5 khung, tỉ lệ 0,34 nhân 0,8/1/1,1 theo đòn A/B/C.

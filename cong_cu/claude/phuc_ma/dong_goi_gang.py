@@ -60,7 +60,7 @@ def luu(C):
   V.append({'im':im.crop(b),'ox':b[0]-OX,'oy':b[1]-OY});return len(V)-1
 # Bản ChatGPT (30/12), ô 512: (gốc x, y = đầu nắm đấm, [tâm vòng nhỏ, tâm vòng lớn])
 import so_don_a as SA,so_don_b as SB,so_don_c as SC
-VA=[];VB=[];VC=[];g=lambda c,x:np.clip((c-x)/2+.5,0,1)
+VA=[];VB=[];VC=[];VD=[];QD=SC.den(SC.D+'T4_trung_don_gpt.png');g=lambda c,x:np.clip((c-x)/2+.5,0,1)
 for j in range(6):
   gx,gy,n1,n2=SA.KG[j];s=.30;a1,a2=(n1-gx)*s,(n2-gx)*s;q=np.clip(SA.QG[j]*(1.35 if j>2 else 1.1),0,1)
   def tr(xs):   # nửa trái mỗi vòng và chớp ở mũi đấm: trước người; nửa phải và sợi lửa nối: sau người
@@ -70,7 +70,16 @@ for j in range(6):
   dat2(s_,q,gx,gy,512*.40,512,0,0,lambda xs:1-0*xs);dat2(t_,q,gx,gy,512*.40,512,0,0,lambda xs:np.clip((xs+5)/6,0,1));VB.append([luu(s_),luu(t_)])
   gx,gy=SC.KG3[j];q=np.clip(SC.QG3[j]*(1.35 if j>2 else 1.1),0,1);s_,t_=tam(),tam()   # hổ lửa: bờm sau ống chân, đầu trước bàn chân
   dat2(s_,q,gx,gy,512*.41,512,0,0,lambda xs:1-0*xs);dat2(t_,q,gx,gy,512*.41,512,0,0,lambda xs:np.clip((xs+6)/7,0,1));VC.append([luu(s_),luu(t_)])
+  t_=tam();dat2(t_,np.clip(QD[j]*(1.35 if j>2 else 1.1),0,1),*((256,255) if j<1 else (250,255) if j<2 else (240,254) if j<3 else (245,750-512)),512*.34,512,0,0,lambda xs:1-0*xs);VD.append([-1,luu(t_)])   # trúng đòn: chỉ lớp trước
 B=xep(V,2048);B.save(O+'vfx_abc.webp',quality=92,method=6,alpha_quality=95)
-D['v']=[[*r['p'],*r['im'].size,r['ox'],r['oy']] for r in V];D['vk']=K;D['va']=VA;D['vb']=VB;D['vc']=VC
-open(R+'game/view/hero_pm_data.js','w').write('/* Tạo bởi cong_cu/claude/phuc_ma/dong_goi_gang.py, đừng sửa tay. f: [x,y,rộng,cao,lệch neo x,lệch neo y,(đầu nắm đấm x,y)]; v: lớp hiệu ứng, vk px ảnh = 1 px sprite; va, vb, vc: [lớp sau, lớp trước] từng khung */\nwindow.PM8_DATA='+json.dumps(D,separators=(',',':'))+';\n')
+D['v']=[[*r['p'],*r['im'].size,r['ox'],r['oy']] for r in V];D['vk']=K;D['va']=VA;D['vb']=VB;D['vc']=VC;D['vd']=VD
+# ---- Bản so sánh ?vfxcu=1: hình VFX tc_hpk_* cũ (gỡ tay giáp vẽ sẵn), mỗi đòn 1 hình nên chỉ bung ra rồi mờ
+import thu_vfx_cu as CU
+V2=V;V=[];cu={}
+for ten_,im,cx,cy,sc,tr in(('va',CU.don_a(),222,132,.74,lambda xs:np.where(((xs>-61)&(xs<-40))|((xs>-20)&(xs<-7))|(xs>-2),1.,0.)),('vb',CU.don_b(),297,146,.80,lambda xs:0*xs),('vc',CU.doc('tc_hpk_c_sweep'),215,185,.63,lambda xs:np.clip((xs+6)/7,0,1))):
+  q=np.array(im).astype('float32')/255;q[...,:3]*=q[...,3:];cu[ten_]=[]
+  for k_,mo in((.74,.85),(.90,1),(1,1),(1.03,.8),(1.05,.45),(1.06,.18)):
+    s_,t_=tam(),tam();h=q.shape[0];dat2(s_,q,cx,cy,h*sc*k_,h,0,0,lambda xs:1-tr(xs),mo);dat2(t_,q,cx,cy,h*sc*k_,h,0,0,tr,mo);cu[ten_].append([luu(s_),luu(t_)])
+xep(V,2048).save(O+'vfx_abc_cu.webp',quality=90,method=6,alpha_quality=95);D['cu']=dict(cu,v=[[*r['p'],*r['im'].size,r['ox'],r['oy']] for r in V])
+open(R+'game/view/hero_pm_data.js','w').write('/* Tạo bởi cong_cu/claude/phuc_ma/dong_goi_gang.py, đừng sửa tay. f: [x,y,rộng,cao,lệch neo x,lệch neo y,(đầu nắm đấm x,y)]; v: lớp hiệu ứng, vk px ảnh = 1 px sprite; va, vb, vc, vd: [lớp sau, lớp trước] từng khung */\nwindow.PM8_DATA='+json.dumps(D,separators=(',',':'))+';\n')
 for n in('atlas','vfx_abc'):print(n,Image.open(O+n+'.webp').size,os.path.getsize(O+n+'.webp')//1024,'KB')

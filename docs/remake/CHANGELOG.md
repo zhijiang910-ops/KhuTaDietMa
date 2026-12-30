@@ -8,7 +8,9 @@ Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog d
 - Test: unit 20/20, P0 14/14, parity quyen_kit khớp (sát thương không đổi), 0 lỗi trang. Quay: `quay_game.js <ra> chay|danh|guc`. Chưa thử iPhone/Safari thật.
 - A, B nay dùng bản ChatGPT vẽ (`T1_don_a_gpt.png`, `T2_don_b_gpt.png`, 6 khung), thay bản Gemini; so trên cùng cú đấm bằng `so_don_a.py`, `so_don_b.py`. Cache `3012pm20`.
 - Quái dùng sprite trúng đòn chỉ phủ trắng 45% (`drawSpr`), áp cho mọi phái; mộc nhân và quái vẽ vector chưa đổi. Bụi lúc chiêu X chạm đất đổi từ đám tròn viền rõ sang bụi mềm tối (`tcdust`).
-- C: hổ lửa ChatGPT (`T3_don_c_gpt.png`), chồm tới 16 px, chỉ thay phần hình của `tc_hpk_c_sweep`. Ba đòn chung `vfx_abc.webp` 873 KB, cache `3012pm21`.
+- C: hổ lửa ChatGPT (`T3_don_c_gpt.png`), chồm tới 16 px, chỉ thay phần hình của `tc_hpk_c_sweep`. Ba đòn chung `vfx_abc.webp` 873 KB, cache `3012pm22`.
+- Trúng đòn: `T4_trung_don_gpt.png` đặt giữa thân quái (`PM8.hit`), thay `tc_hit_spark` ở A, B, C của Phục Ma nam. Số "+N" của nhân vật dời lên trên đầu, nhỏ 75%.
+- Xem A, B, C bằng hình VFX bản cũ để so: thêm `?vfxcu=1` (`vfx_abc_cu.webp`, chỉ tải khi có tham số). Mặc định vẫn là bản mới, chờ chủ game chọn.
 - Còn dùng VFX cũ: Q, F, C1/C2, V, X, vệt lướt.
 
 ## Phục Ma: đồng màu mọi khung (30/12/2026)

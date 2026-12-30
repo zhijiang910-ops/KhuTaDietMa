@@ -1,8 +1,8 @@
-// Quay Phục Ma trong game thật: node quay_game.js <thư mục ra> [chay|danh|guc] [WxH]. Chụp 30 hình/giây bằng đồng hồ ảo, in các khung đã phát và lỗi trang.
+// Quay Phục Ma trong game thật: node quay_game.js <thư mục ra> [chay|danh|guc] [WxH] [&vfxcu=1]. Chụp 30 hình/giây bằng đồng hồ ảo, in các khung đã phát và lỗi trang.
 const L=require('../rec_lib'),fs=require('fs'),path=require('path');(async()=>{const D=process.argv[2],M=process.argv[3]||'danh',[w,h]=(process.argv[4]||'852x393').split('x').map(Number);
 const {b,pg,errs}=await L.open(path.resolve(__dirname,'../../../game'),{gender:'nam',w,h,forge:6,dsf:2});
 await pg.addInitScript(()=>{const o=JSON.parse(localStorage.getItem('tdst'));o.prof.sect='thiencuong';o.prof.weapon='quyen';localStorage.setItem('tdst',JSON.stringify(o))});
-await pg.goto('http://game.test/?hw=1');await pg.waitForTimeout(3000);await pg.evaluate(()=>TDST.EV("if(window.TTL){TTL.onWave=function(){};TTL.reset()};newRun(true);startWave(1)"));
+await pg.goto('http://game.test/?hw=1'+(process.argv[5]||''));await pg.waitForTimeout(3000);await pg.evaluate(()=>TDST.EV("if(window.TTL){TTL.onWave=function(){};TTL.reset()};newRun(true);startWave(1)"));
 for(let i=0;i<50;i++){await pg.waitForTimeout(200);if(await pg.evaluate(()=>!window.__LOADING&&TDST.G&&TDST.G.state==='play'&&PM8.ok&&PM8.vok))break}
 await pg.waitForTimeout(600);await pg.evaluate(M=>{clearInterval(__auto);const t=document.querySelector('#gpuTip');if(t)t.remove();TDST.EV("G.ttlHold=0;G.evT=1e9;G.enemies.length=0;G.spawnQ=[];window.__e=null");if(M==='danh')TDST.EV("(function(){const e=spawnEnemy('tieu',P.x+75,P.y);window.__e=e||G.enemies[G.enemies.length-1]})()");TDST.EV("spawnEnemy=function(){return {}};P.kit.act.concat(P.kit.ult||[]).forEach(s=>{if(s)s.lvl=Math.max(1,s.lvl)})")},M);
 fs.rmSync(D,{recursive:true,force:true});fs.mkdirSync(D,{recursive:true});const seen={},N={chay:85,danh:120,guc:70}[M];
