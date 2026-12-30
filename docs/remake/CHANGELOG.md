@@ -1,6 +1,11 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## 30/12 · Phục Ma: chưởng trời X bàn tay mới · WIP, đĩa bát quái trên tay là hình tạm
+- `T5_chuong_x2_gpt.png` đóng gói bằng `dong_goi_x.py` ra `vfx_x.webp` (kim loại tối giữ đặc). `PM8.palm`: hiện trên cao, giáng, chạm đúng 0,48 giây như cũ, đè, vỡ tàn lửa. Bỏ cột lửa cũ với Phục Ma nam.
+- Quái đứng sát: dời hình tay và hố ra xa người tối đa 62 px (`PM8.palmDx`), vùng sát thương giữ nguyên.
+- Kiểm: unit 20/20, P0 14/14, parity quyen_kit lệch 0. Quay: `quay_game.js <ra> x`.
+
 ## 30/12 · Link chơi thử Remake 2.0 (không đụng main)
 - `https://raw.githack.com/zhijiang910-ops/KhuTaDietMa/remake-2.0/game/index.html?thu=phucma`: chạy thẳng nhánh `remake-2.0`, đẩy commit xong vài phút là có bản mới. Bỏ `?thu=phucma` thì vào bằng hồ sơ thường.
 - `?thu=phucma`: hồ sơ thử riêng `ktdm2_thu` (Phục Ma nam, Lv30, vũ khí +6). Đã thử chạy từ thư mục con trên máy chủ cục bộ: 0 file thiếu, 0 lỗi.

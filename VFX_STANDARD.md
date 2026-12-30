@@ -29,6 +29,7 @@ Thứ tự một đòn: lấy đà, vệt chém, khung va chạm trùng `hit`, t
 7. **Người làm phải chủ động góp ý, không đợi chủ game hỏi.** Thấy art sai, không hợp, hoặc có cách làm game đẹp và hay hơn thì đề xuất chỉnh sửa hoặc loại bỏ. Thấy thứ gì làm game tệ đi thì nói và sửa ngay lúc đó, không để dồn lại sau.
 
 ### Ghi chú kỹ thuật (chưa phải luật)
-- Phần ôm tay hoặc thân tách hai lớp trước/sau. Hoa văn dùng quẻ bát quái hoặc vân mây, không chữ giả.
+- Phần ôm tay hoặc thân tách hai lớp trước/sau. Hoa văn dùng dấu môn phái (luật 8) hoặc vân mây, không chữ giả.
 - Thời lượng gợi ý: đánh thường tối đa 0,3 giây, trúng đòn 0,2 giây.
 - Phục Ma: trắng vàng, đồng, cam, đỏ thẫm. Nguồn nền đen, lưới 3x2; khung 6 hay dính dấu Gemini nên thiết kế để dùng 5 khung.
+8. (30/12, chủ game) **Hình trong chiêu thức chỉ mang dấu MÔN PHÁI, không mang dấu vũ khí hay trang phục.** Vũ khí sẽ đổi, bộ chiêu đi theo nhân vật cả quá trình. Phục Ma (`thiencuong`) = **đầu hổ** (theo huy hiệu phái). Bát quái trên găng chỉ là hoa văn của món vũ khí khởi đầu, không đưa vào chiêu; bát quái là dấu của Mao Sơn.

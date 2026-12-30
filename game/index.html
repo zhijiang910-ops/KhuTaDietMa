@@ -7300,7 +7300,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  </div>
 </section>
 
-<script src="view/hero_pm_data.js?v=3012pm28"></script><script src="view/hero_pm.js?v=3012pm28"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm1"></script><script src="core/ai.js?v=rm1"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm3"></script>
+<script src="view/hero_pm_data.js?v=3012pm30"></script><script src="view/hero_pm.js?v=3012pm30"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm1"></script><script src="core/ai.js?v=rm1"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm3"></script>
 <script src="quai-thuong-atlas.js?v=roster-final-native-1"></script>
 <script src="quai-cap-cao-atlas.js"></script>
 <script src="quai-thu-linh-atlas.js?v=px-weapons-1"></script>
@@ -8387,12 +8387,14 @@ function tcBell(){clearCC();const sh=S.hp*0.20*(P.pf&&P.pf.tc_pas5?1.2:1);if(P.w
 const TCX={T1:0.32,TI:0.48,TP:0.64,TF:0.80,TE:2.10,PW:191,PH:267,PAX:0.50,PAY:0.64,CW:337,CH:283};
 function tcFootY(e){return e.y}function tcChestY(e){return e.y-52}
 function tcXImg(c,n,x,y,w,h,al){const im=VFX[n];if(!imgOk(im)||al<=0.003)return;c.globalAlpha=al;c.drawImage(im,x,y,w,h)}
-function tcXGround(c,z){const t=z.t,X0=z.x,Y0=z.y;c.save();c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
+function tcXDx(z){return z._pdx!=null?z._pdx:(z._pdx=window.PM8&&PM8.palmDx?PM8.palmDx(HERO,P,z.x):0)}/* 30/12 dời hình, không dời vùng đánh */
+function tcXGround(c,z){const t=z.t,X0=z.x+tcXDx(z),Y0=z.y;c.save();c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
  if(t<TCX.TI&&vok('tc_x_arr')){/* trận Bắc Đẩu dưới đất: 130 -> 310 px trong 0,32 s, xoay đều, mờ khi bàn tay tới */const u=Math.min(1,t/TCX.T1),e=1-Math.pow(1-u,3),w=130+180*e,al=0.92*Math.min(1,t/0.06)*(t>TCX.T1?Math.max(0,1-(t-TCX.T1)/(TCX.TI-TCX.T1)):1);c.save();c.translate(X0,Y0);c.scale(1,0.64);c.rotate(1.6*t);tcXImg(c,'tc_x_arr',-w/2,-w/2,w,w,al);c.restore()}
  if(t>=TCX.TI&&vok('tc_x_crater')){/* hố 2.5D vẽ sẵn: 337x283 tâm ĐÚNG (X0,Y0), KHÔNG ép thêm; nguội dần 1,6 s */const q=(t-TCX.TI)/(TCX.TE-TCX.TI),al=Math.min(1,(t-TCX.TI)/0.04)*(1-q*q);tcXImg(c,'tc_x_crater',X0-TCX.CW/2,Y0-TCX.CH/2,TCX.CW,TCX.CH,al)}
  if(t>=TCX.TI&&t<TCX.TI+0.28&&vok('tc_x_ring')){/* sóng chấn 110 -> 410 px trong 0,28 s, chiếu đất */const im=VFX.tc_x_ring,u=(t-TCX.TI)/0.28,e=1-Math.pow(1-u,3),w=110+300*e,h=w*im.naturalHeight/im.naturalWidth;c.save();c.translate(X0,Y0);c.scale(1,0.64);tcXImg(c,'tc_x_ring',-w/2,-h/2,w,h,0.95*(1-u*u));c.restore()}
  c.restore()}
-function tcXTop(c,z){const t=z.t,X0=z.x,Y0=z.y;c.save();c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
+function tcXTop(c,z){const t=z.t,X0=z.x+tcXDx(z),Y0=z.y;c.save();c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
+ if(window.PM8&&PM8.palm&&PM8.palm(c,HERO,P,t,X0,Y0)){c.restore();return}/* 30/12 Phục Ma nam: bàn tay mới, không vẽ cột lửa cũ */
  if(t<TCX.TI&&vok('tc_x_pillar')){/* cột lửa neo ĐÁY (0,50;0,94): 180x330, gốc lửa phun ra từ (X0,Y0); mờ khi bàn tay tới */const im=VFX.tc_x_pillar,w=180,h=w*im.naturalHeight/im.naturalWidth,al=Math.min(1,t/0.08)*(t>TCX.T1?Math.max(0,1-(t-TCX.T1)/(TCX.TI-TCX.T1)):1);tcXImg(c,'tc_x_pillar',X0-0.5*w,Y0-0.94*h,w,h,al)}
  if(t>=TCX.T1&&t<TCX.TF&&vok('tc_x_palm')){const PW=TCX.PW,PH=TCX.PH;let iy=Y0,sy=1,al=1;
   if(t<TCX.TI){const u=(t-TCX.T1)/(TCX.TI-TCX.T1),e=u*u*u;iy=Y0-340*(1-e)}else if(t<TCX.TP){const u=(t-TCX.TI)/(TCX.TP-TCX.TI);sy=1-0.27*(1-Math.pow(1-u,3))}else{sy=0.73;al=Math.max(0,1-(t-TCX.TP)/(TCX.TF-TCX.TP))}

@@ -18,9 +18,10 @@
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
     if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; i.onerror = function () { S.fail = true; end(); };
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm28';
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3012pm30';
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
-    v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_abc' + (CU ? '_cu' : '') + '.webp?v=3012pm28';
+    v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_abc' + (CU ? '_cu' : '') + '.webp?v=3012pm30';
+    var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3012pm30';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
   function bake(n, s, kind) {
@@ -60,6 +61,21 @@
   }
   /* hiệu ứng đấm A (hai vòng ôm tay), B (đấm lửa), đá C (hổ lửa): gắn vào đầu nắm đấm, mũi bàn chân lúc duỗi hết, đứng yên tại đó rồi tan. Lớp 0 sau người, lớp 1 trước người */
   var VT = { attack: ['va', [0, 8, 18, 95, 160, 215], 270], attack2: ['vb', [0, 8, 18, 115, 180, 232], 285], attack3: ['vc', [0, 10, 26, 145, 205, 262], 315, 19], hit: ['vd', [0, 8, 18, 85, 140, 182], 210] };
+  /* chưởng trời X: bàn tay hiện trên cao (0,14 s), giáng xuống chạm đất đúng lúc game gây sát thương (0,48 s), đè, vỡ tàn lửa. Neo giữa lòng bàn tay vào điểm chạm.
+   * Trả false khi không phải Phục Ma nam hoặc ảnh chưa tải để game vẽ bàn tay cũ. */
+  var XT = [0, 0.32, 0.48, 0.60, 0.80, 0.93], XE = 1.08, XW = 275;
+  /* quái đứng sát: dời hình (tay + hố) ra xa người tối đa 62 px để không che nhân vật; vùng sát thương giữ nguyên */
+  S.palmDx = function (HERO, P, x) { if (!S.xok || CU || !S.active(HERO, P)) return 0; var d = x - P.x; return Math.max(0, Math.min(62, 150 - Math.abs(d))) * (Math.abs(d) < 8 ? (P.facing < 0 ? -1 : 1) : d < 0 ? -1 : 1); };
+  S.palm = function (c, HERO, P, t, x, y) {
+    if (!S.xok || CU || !S.active(HERO, P)) return false; if (t < 0.14 || t >= XE) return true;
+    var j = 0, up = 0, k = 1, a = 1, u; while (j < 5 && t >= XT[j + 1]) j++;
+    if (t < 0.32) { u = (t - 0.14) / 0.18; a = u; up = 128 + 26 * (1 - u); k = 0.80 + 0.05 * u; }
+    else if (t < 0.48) { u = (t - 0.32) / 0.16; u = u * u; up = 128 * (1 - u); k = 0.85 + 0.23 * u; }
+    else if (t < 0.60) { u = (t - 0.48) / 0.12; k = 1.08 - 0.08 * u; }
+    if (t > XE - 0.12) a = (XE - t) / 0.12;
+    c.save(); c.translate(x, y - up); c.scale(k, k); c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    c.drawImage(S.ximg, j % 3 * 512, (j / 3 | 0) * 512, 512, 512, -XW * 0.5, -XW * 0.62, XW, XW); c.restore(); return true;
+  };
   S.vx = [];
   S.vfx = function (HERO, P) { return !!S.vok && S.active(HERO, P); };
   /* tia trúng đòn đặt giữa thân quái; trả false nếu không phải Phục Ma nam để game dùng tia cũ */

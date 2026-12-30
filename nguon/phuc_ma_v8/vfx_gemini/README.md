@@ -14,3 +14,4 @@
 
 - 30/12: đòn C đang dùng `T3_don_c2_gpt.png` (hổ phóng dọc cú đá); `T3_don_c_gpt.png` chỉ lưu.
 - 30/12: `T5_chuong_x_gpt_LOAI.png` chưởng trời X, chủ game loại: tay thõng, ngón khép, không ra dáng đè xuống. Mẫu dáng đúng: `goi_gpt/16_TAY_X_MAU.png` (xòe 5 ngón, đầu ngón to gần mắt). Prompt mới bỏ nền đất, game tự làm rơi.
+- 30/12: chưởng trời X đang dùng `T5_chuong_x2_gpt.png` (tạm, còn đĩa bát quái; bản sau thay bằng đầu hổ).
