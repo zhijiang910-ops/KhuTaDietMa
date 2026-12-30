@@ -16,3 +16,4 @@
 - Màu: kéo bằng `keo5` trong `dong_mau.py` (có nhóm đồng riêng, chuẩn là MASTER_GANG), thay `keo(gang=True)`.
 - `goi_gpt/1_NHAN_VAT.png` trước 30/12 tối là master bản 2 (sai ngón), đã thay bằng bản 3.
 - B6 đá (`B6_da.png`): CHƯA nhận. Dáng chân, thân, cỡ, màu dùng được; cả hai bàn tay ở cả 3 dáng chỉ có 3 ngón (master 4), tấm mu tay bị tròn, dải viền đỏ vai gần bị nhòe. Chờ sửa riêng tay (`goi_gpt/10_SUA_TAY_DA.png`).
+- **BẢNG GĂNG ĐÃ KHÓA 30/12: `master/BANG_GANG.png`** (G1 gần thủ, G2 xa thủ, G3 gần đấm, G4 xa đấm, G5 gần buông). Mọi khung soi găng theo bảng này. Prompt gộp 7 ảnh còn lại: `goi_gpt/PROMPT_GPT.md` (đấm nay 2 dáng mỗi tay: lấy đà, phóng; thu về dùng lại lấy đà và đứng). B6 đá chờ sửa ngón riêng.
