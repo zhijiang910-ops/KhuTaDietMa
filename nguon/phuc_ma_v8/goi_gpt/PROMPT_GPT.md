@@ -14,10 +14,10 @@ Găng thay băng vải ở cổ tay. Hai găng giống nhau.
 ## KHUNG CHUNG (dán đầu mọi lượt từ 2 đến 10)
 ```
 Ảnh 1 là MASTER: lấy đúng mặt, tóc, màu, áo, găng, nét viền và tỉ lệ từ ảnh này.
-Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, không lấy màu hay chi tiết.
+Ảnh 2 chỉ để lấy DÁNG và vị trí từng nhân vật, không lấy màu hay chi tiết. Chỗ nào chữ mô tả khác ảnh 2 thì làm theo chữ.
 Vẽ một ảnh 1536×1024, nền xanh lá thuần #00FF00, các dáng xếp hàng ngang từ trái sang phải, cách nhau rõ, không chạm nhau.
 Mọi dáng cùng cỡ đầu, cùng cỡ người, cùng màu, quay mặt sang phải, chân chạm cùng một đường mặt đất.
-Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN ở phía trước thân, tay XA bị thân che một phần.
+Quy ước: chân GẦN người xem có sọc đỏ dọc ống quần, chân XA không có sọc. Tay GẦN nằm phía người xem, vẽ đè lên thân; tay XA bị thân che một phần.
 Mỗi dáng đúng 2 tay 2 chân, tay liền vai, 5 ngón, đủ hai găng giống master.
 Không bóng đổ, không vệt chuyển động, không hiệu ứng, không chữ.
 ```
