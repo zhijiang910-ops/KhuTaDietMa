@@ -25,3 +25,5 @@
 - V1 VFX trúng đòn: xem `../vfx_gemini/README.md`.
 - C5 chưởng (`C5_chuong.png`): CHƯA nhận. Dáng 1 tay mở đúng (4 ngón + cái bên phải), dáng 2 tay đè đúng 4 ngón, chân đứng yên một chỗ. Hai chỗ sửa: dáng 1 nắm tay xa ngón út không bọc đồng (nhìn thành 3 ngón); dáng 2 người đứng thẳng như dáng 1, chỉ cánh tay đổi, không có lực đè (lỗi giống cú đấm bản cũ).
 - **C5 chưởng: ĐẠT 30/12** (bản sửa), thu 3,72. Dáng 1 đủ 4 ngón + cái cả hai tay; dáng 2 hạ hông, gối gập, đầu thấp hơn ~45 px cỡ 1/3 nguồn. Hai chân rộng 345/355 px. Ráp thử: `thu_chuong_gang.py`. Lúc đóng gói: dáng 2 cúi thấp nên ranh tóc/áo của `keo5` không ở 38% chiều cao, phải đặt riêng.
+- **C6 phanh, trúng đòn: ĐẠT 30/12** (`C6_phanh_trung_don.png`, 3 dáng). Cả 6 bàn tay đủ 4 ngón, tay xa thêm ngón cái, tấm hình khiên, cổ tay thẳng.
+- C7 gục (`C7_guc.png`): CHƯA nhận. Dáng ngã đúng cả 3. Tay sai: tay xa dáng 1, 2 có 3 ngón; tay gần dáng 1 thò ngón cái, dáng 2, 3 có 3 ngón; tấm mu tay vuông bo tròn thay vì hình khiên. Ảnh sửa: `goi_gpt/16_SUA_TAY_GUC.png`.
