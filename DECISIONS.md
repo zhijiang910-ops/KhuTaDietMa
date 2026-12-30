@@ -49,3 +49,6 @@ Chủ game chọn phương án 3: bỏ chữ Sa Bàn, thay bằng thanh điều 
 
 ## Mỹ thuật — ART DIRECTION LOCK (08/12, LOCKED)
 - Chủ game duyệt Hybrid và sáu nhóm Master theo ART_PRODUCTION_MASTER.md mục 14. Gameplay và icon vật phẩm Native Pixel Art; icon chức năng UI bán hiện thực; minh họa Dark Eastern Fantasy; sidebar ivory; giữ master UI, skill, VFX. Không redraw hàng loạt. Bộ Lịch Luyện giữ 5 icon chủng tộc, làm lại 4 icon chức năng. Chi tiết và QC tại tài liệu art; không đổi runtime.
+
+## 30/12: Khóa 7 luật VFX Remake 2.0 (chủ game duyệt)
+Nhân vật toon viền đen, VFX tả thực cho cả game. Nội dung đầy đủ ở `VFX_STANDARD.md` mục "7 LUẬT ĐÃ KHÓA". Luật 7: người làm phải chủ động đề xuất khi art sai hoặc chưa hợp, và sửa ngay thứ làm game tệ đi.

@@ -19,13 +19,16 @@ Thứ tự một đòn: lấy đà, vệt chém, khung va chạm trùng `hit`, t
 ## Hướng VFX Remake 2.0 (30/12)
 **Chủ game chọn:** nhân vật toon viền đen, VFX tả thực (lửa nhiều lớp, đồng cổ, không viền đen). Ảnh mẫu `nguon/phuc_ma_v8/goi_gpt/15_PHONG_CACH_VFX.png`. Nền map vẽ chi tiết nên VFX tả thực hợp map; đã thử đè lên map Hoang Thôn.
 
-Các luật dưới đây do Claude ĐỀ XUẤT, chờ chủ game duyệt:
-1. Một phong cách cho mọi phái, quái, trùm. Không trộn VFX hoạt hình.
-2. Không vẽ tay, chân, người trong VFX. Ngoại lệ: quyền khí bay và chưởng trời, găng phải đúng `BANG_GANG`.
-3. Không che mặt nhân vật; phần ôm tay phải tách trước/sau.
-4. Cỡ so với chiều cao nhân vật: đánh thường tối đa 0,7 lần; chiêu thường 1,2; đại chiêu 2,5.
-5. Thời gian: đánh thường tối đa 0,3 giây, trúng đòn 0,2 giây.
-6. Mỗi phái một dải màu. Phục Ma: trắng vàng, đồng, cam, đỏ thẫm. Vùng cảnh báo của quái không dùng dải màu của phái.
-7. Không chữ giả. Chỉ quẻ bát quái hoặc chữ Hán có thật.
-8. Kiểm ở cỡ thật trên điện thoại 852x393 và trên nền tối lẫn nền sáng trước khi nhận.
-9. Nguồn nền đen, lưới 3x2; khung 6 thường dính dấu Gemini nên thiết kế để dùng 5 khung.
+### 7 LUẬT ĐÃ KHÓA (chủ game duyệt 30/12), áp cho mọi phái, quái, trùm
+1. Cả game một kiểu VFX tả thực, không trộn hoạt hình.
+2. Không vẽ tay chân người trong hiệu ứng. Riêng quyền khí và chưởng trời được vẽ găng, phải đúng `BANG_GANG`.
+3. Không che mặt nhân vật.
+4. Cỡ tối đa so với chiều cao người: đánh thường 0,7 lần; chiêu 1,2 lần; đại chiêu 2,5 lần.
+5. Mỗi phái một màu riêng. Vùng cảnh báo đòn của quái không trùng màu phái.
+6. Ảnh nào cũng thử trên map thật và cỡ điện thoại (852x393) rồi mới nhận.
+7. **Người làm phải chủ động góp ý, không đợi chủ game hỏi.** Thấy art sai, không hợp, hoặc có cách làm game đẹp và hay hơn thì đề xuất chỉnh sửa hoặc loại bỏ. Thấy thứ gì làm game tệ đi thì nói và sửa ngay lúc đó, không để dồn lại sau.
+
+### Ghi chú kỹ thuật (chưa phải luật)
+- Phần ôm tay hoặc thân tách hai lớp trước/sau. Hoa văn dùng quẻ bát quái hoặc vân mây, không chữ giả.
+- Thời lượng gợi ý: đánh thường tối đa 0,3 giây, trúng đòn 0,2 giây.
+- Phục Ma: trắng vàng, đồng, cam, đỏ thẫm. Nguồn nền đen, lưới 3x2; khung 6 hay dính dấu Gemini nên thiết kế để dùng 5 khung.
