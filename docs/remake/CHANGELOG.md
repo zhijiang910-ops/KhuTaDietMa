@@ -1,6 +1,9 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## 30/12 · Chưởng trời X: vết tay hổ cháy dưới đất · chờ chủ game duyệt
+- `T6_vet_dat_x_gpt.png` đóng gói bằng `dong_goi_vet.py` ra `vfx_x_dat.webp`; `PM8.scar` vẽ 4 khung nguội dần (0,48 tới 2,12 giây) ở lớp nền, thay hố và vòng sóng cũ. Đầu ngón trùng bàn tay. Không đổi sát thương. unit 20/20, P0 14/14, parity quyen_kit lệch 0.
+
 ## 30/12 · Chưởng trời X đầu hổ + dàn cảnh, quái Xác Đeo Chuông · chờ chủ game duyệt
 - X dùng `T5_chuong_x3_ho_gpt.png` (đầu hổ + hào quang huy hiệu phái, theo luật 8). `pmXNen`: nền tối dần 0,26 giây, lóe sáng lúc chạm đất 0,48 giây; `pmXTan`: tàn lửa bốc lên sau đó. Không đổi thời điểm, tầm, sát thương.
 - Xác Đeo Chuông thay hình Tiểu Cương Thi (`cuongthi`): giơ chuông lúc tụ đòn, nện lúc ra đòn, gục 2 khung. Khung nguồn 5, 6 bị đổi chuông sang tay sau nên không dùng.

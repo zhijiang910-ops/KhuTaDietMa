@@ -5,7 +5,7 @@ await pg.addInitScript(()=>{const o=JSON.parse(localStorage.getItem('tdst'));o.p
 await pg.goto('http://game.test/?hw=1'+(process.argv[5]||''));await pg.waitForTimeout(3000);await pg.evaluate(()=>TDST.EV("if(window.TTL){TTL.onWave=function(){};TTL.reset()};newRun(true);startWave(1)"));
 for(let i=0;i<50;i++){await pg.waitForTimeout(200);if(await pg.evaluate(()=>!window.__LOADING&&TDST.G&&TDST.G.state==='play'&&PM8.ok&&PM8.vok))break}
 await pg.waitForTimeout(600);await pg.evaluate(M=>{clearInterval(__auto);const t=document.querySelector('#gpuTip');if(t)t.remove();TDST.EV("G.ttlHold=0;G.evT=1e9;G.enemies.length=0;G.spawnQ=[];window.__e=null");if(M==='danh')TDST.EV("(function(){const e=spawnEnemy('tieu',P.x+75,P.y);window.__e=e||G.enemies[G.enemies.length-1]})()");TDST.EV("window.__sp=spawnEnemy;spawnEnemy=function(){return {}};P.kit.act.concat(P.kit.ult||[]).forEach(s=>{if(s)s.lvl=Math.max(1,s.lvl)})")},M);
-fs.rmSync(D,{recursive:true,force:true});fs.mkdirSync(D,{recursive:true});const seen={},N={chay:85,danh:120,guc:70,x:56}[M];
+fs.rmSync(D,{recursive:true,force:true});fs.mkdirSync(D,{recursive:true});const seen={},N={chay:85,danh:120,guc:70,x:84}[M];
 for(let k=0;k<N;k++){const c=await pg.evaluate(([k,M])=>{const P=TDST.P,K=(c,d)=>dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,bubbles:true}));
  if(M==='chay'){if(k===8)K('KeyD',1);if(k===42){K('KeyD',0);K('KeyA',1)}if(k===70)K('KeyA',0)}
  if(M==='danh'){TDST.EV('__e.hp=__e.max=1e7;__e.dmg=0;__e.x=P.x+'+(k<60?75:-75)+';__e.y=P.y;P.mp=999;P.hp=S.hp');if(k===92){TDST.EV('if(P.kit.ult)P.kit.ult.cd=0');K('KeyX',1)}if(k===93)K('KeyX',0)}

@@ -12,3 +12,6 @@ Chỉ thay HÌNH của loại có sẵn, giữ chỉ số và cách đánh. Vẽ
 | (chưa có) | Quỷ Sai `elite` | Tinh Anh, nện đất | ~112 | chờ ý tưởng |
 
 Trát Chỉ (`giaynhan`) và Đăng Lung (`danglung`) còn hình cũ: đề xuất gỡ khỏi map này khi đủ bộ, CẦN chủ game duyệt vì đổi thành phần quái. Trùm Huyết Thi Vương làm cùng lúc thay map.
+
+## Kiểm trong game 30/12
+Map 1 chạy thật: 6 quái thường (tieu, cuongthi, giaynhan, hoa, can, toc) + Tinh Anh `elite` + trùm Huyết Thi Vương = 8. `danglung` nằm trong bảng nhưng chưa có loại quái này nên game tự bỏ. Đã đổi hình: `hoa`, `cuongthi` (2/8).
