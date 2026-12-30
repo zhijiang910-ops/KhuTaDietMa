@@ -10320,7 +10320,7 @@ function drawChar(x,y,L,o){
  c.restore();
 }
 /* 25/11 bùa chú: ẤN BÙA (hiệu ứng của cơ chế dấu có sẵn: đòn nặng dán dấu 3 s, nhát thường kế tiếp +10% rồi tan). Không đổi sát thương. */
-function mkDraw(e,ms){const n=chuSaOf(e),MX=3,C=ms?MKC.ms:MKC.tc,armed=n>=MX;if(!n)return;const im=ms?(armed&&vok('ms_f_bind_talisman')?VFX.ms_f_bind_talisman:vok('ms_mark')?VFX.ms_mark:null):vok('qc_mark')?VFX.qc_mark:null;const c=X,lf=Math.min(1,(e.chuSaT-G.t)/0.6),top=eTopY(e),R=21,pop=e._csPop!=null?Math.max(0,1-(G.t-e._csPop)/0.09):0,sc=(armed?1.24:1)*(1+0.35*pop);
+function mkDraw(e,ms){const n=chuSaOf(e),MX=3,C=ms?MKC.ms:MKC.tc,armed=n>=MX;if(!n)return;const im=ms?(armed&&vok('ms_f_bind_talisman')?VFX.ms_f_bind_talisman:vok('ms_mark')?VFX.ms_mark:null):vok('qc_mark')?VFX.qc_mark:null;const c=X,top=eTopY(e),onP=P&&Math.abs(e.x-P.x)<42&&top-45>P.y-165&&top-45<P.y-25,lf=Math.min(1,(e.chuSaT-G.t)/0.6)*(onP?0.12:1),/* 30/12 ấn của quái đứng sát không được che mặt nhân vật */R=21,pop=e._csPop!=null?Math.max(0,1-(G.t-e._csPop)/0.09):0,sc=(armed?1.24:1)*(1+0.35*pop);
  let cx=e.x-(ms&&e.swordMarkUntil>G.t?14:0),cy=top-(ms?16:24)-21,tx=0,ty=0;if(armed){tx=Math.sin(G.t*283+e.x*0.7)*2.5;ty=Math.cos(G.t*251+e.y*0.3)*1.6}
  c.save();c.globalCompositeOperation='source-over';c.globalAlpha=lf;
  if(armed){/* nổ-sẵn: hồ quang (Mao Sơn) / tia lửa áp lực + khung bát giác (Thiên Cương) quanh ngực */const by=(top+e.y)/2,rr=mkRand(Math.floor(G.t*20)+(e.id||e.x));
@@ -11076,7 +11076,7 @@ function trPanel(){let b=document.getElementById('trP');if(b)b.remove();b=docume
   </div>
   ${trMonUI()}
  </div>`;
- document.body.appendChild(b);b.classList.toggle('mon',!!TRM.open);trMonBind(b);if(TRM.open)trMonSyncSel();b.classList.toggle('fold',!!TR.fold);
+ if(!window.__trF0){window.__trF0=1;if(innerHeight<=520&&!TR.fold){TR.fold=true;const fb=b.querySelector('[data-t="fold"]');if(fb)fb.textContent='Mở bảng ▾'}}/* 30/12 điện thoại: lần đầu vào thì thu gọn bảng, không che nhân vật */document.body.appendChild(b);b.classList.toggle('mon',!!TRM.open);trMonBind(b);if(TRM.open)trMonSyncSel();b.classList.toggle('fold',!!TR.fold);
  b.addEventListener('click',e=>{
   const sb=e.target.closest('button[data-sect]');
   if(sb&&G){const sk=sb.dataset.sect;if(SECTS[sk]&&sk!==(prof()||{}).sect){TR.sect=sk;loadSectAssets(sk);startTraining()}return}

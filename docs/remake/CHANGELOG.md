@@ -1,6 +1,10 @@
 # Remake 2.0 · CHANGELOG
 Nhánh `remake-2.0`, gốc main `6418e6f`. `main` không bị đụng. Backlog duy nhất: `BACKLOG.md`.
 
+## 30/12 · Luyện Công trên điện thoại: thấy được nhân vật
+- Nguyên nhân "vào game không thấy nhân vật": bảng nút che nửa người, vòng ấn của các cọc đứng sát chồng kín mặt. Nay bảng tự thu gọn lần đầu ở màn thấp; ấn nằm ngay chỗ thân trên nhân vật thì mờ còn 12%.
+- Đã chạy bằng WebKitGTK (cùng họ nhân Safari): nhân vật hiện, 0 lỗi. Chưa thử iPhone thật.
+
 ## 30/12 · Phục Ma: không còn cảnh mất nhân vật
 - Chưởng X: vẽ lại người trước bàn tay (`S.last`), không bị che lúc tay chạm đất.
 - Ảnh nhân vật tải lỗi: thử lại 3 lần; quá 2,5 giây hoặc lỗi hẳn thì tạm dùng hình cũ, không để trống. Đã thử 3 kiểu mạng xấu (lỗi 2 lần, lỗi hẳn, treo).
