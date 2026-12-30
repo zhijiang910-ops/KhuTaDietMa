@@ -6,7 +6,9 @@ Q=np.linspace(0,1,41)
 def lab(a):return cv2.cvtColor((a[...,:3]/255).astype('float32'),cv2.COLOR_RGB2LAB)
 def lop(L,yt):   # yt: hàng ranh giới tóc/áo; None = không tách
     l,a,b=L[...,0],L[...,1],L[...,2];s=lambda x:1/(1+np.exp(-np.clip(x,-40,40)))
-    sang=s((l-52)/3.5)*s((b-14)/2.5);do=(1-sang)*s((a-15)/2)*s((l-13)/2.5);toi=1-sang-do
+    nb=np.where(np.arange(L.shape[0])[:,None]<yt,21.,14.) if yt else 14.   # vùng đầu: vệt sáng của tóc (b<21) là tóc, không phải da
+    sang=s((l-52)/3.5)*s((b-nb)/2.);trang=s((l-68)/2)*s((14-b)/2)   # lòng trắng mắt, răng: không đụng
+    sang=np.maximum(sang,trang);do=(1-sang)*s((a-15)/2)*s((l-13)/2.5);toi=1-sang-do
     h=s((yt-np.arange(L.shape[0])[:,None])/2.5)*np.ones(l.shape) if yt else np.zeros(l.shape)
     return np.stack([toi*h,toi*(1-h),do,sang],-1)
 def wq(v,w,q):
@@ -19,11 +21,11 @@ def do_nhom(L,w):   # phân vị độ sáng, và a,b trung bình quanh từng p
 def tk(a,yt=117):
     L=lab(a);ok=(a[...,3]>200)&(L[...,0]>7);R=[do_nhom(L,lop(L,yt)[...,k]*ok) for k in range(4)]
     R.append(do_nhom(L,lop(L,None)[...,1]*ok));return R      # 4: tóc+áo gộp, cho khung ngã
-def keo(a,G,yt=117):
+def keo(a,G,yt=117,gang=False):   # gang: khung có găng, không kéo nhóm sáng vì mảng đồng của găng làm lệch da và mắt
     a=a.astype(float);r=a.copy()
     for _ in range(2):
         L=lab(r);W=lop(L,yt);ok=(a[...,3]>200)&(L[...,0]>7);D=np.zeros_like(L)
-        for k in range(4):
+        for k in range(3 if gang else 4):
             g=G[4] if (not yt and k==1) else G[k];t=do_nhom(L,W[...,k]*ok)
             if t is None or g is None:continue
             l=L[...,0];z=slice(4,27) if k==1 else slice(2,38);X=(t[0]+np.arange(41)*1e-4)[z];f=lambda y:np.interp(l,X,y[z])   # áo quần: bỏ mức sáng nhất vì lẫn viền vàng
