@@ -13,7 +13,10 @@ LUẬT CHUNG CHO MỌI ẢNH
 - ÁO: cổ chéo có dải kem VÀ sọc nâu vàng, viền lỗ tay đỏ, đai đỏ khóa oval vàng, vạt viền vàng có ô thoi, dải đỏ giữa, lớp vải kem lộ dưới vạt. Băng kem dưới gối, dép đủ đế.
 - ỐNG QUẦN: mỗi chân là một ống phồng riêng từ hông xuống, thắt ngay dưới gối. Đùi gần đè lên đùi xa, không thành hai khối tròn cạnh nhau như mông.
 - SỌC ĐỎ: chỉ ở chân GẦN người xem. Một dải liền, rộng đều, chạy dọc đường may ngoài từ dưới vạt áo tới băng kem. Gối gập thì sọc gập đúng một lần. Không đứt, không uốn chữ S, không chạy lên mặt trên đùi.
-- TAY: đúng 2 tay, tay liền vai, mỗi bàn tay đúng 5 ngón và MỘT ngón cái. Nhìn từ mu tay thì thấy tấm giáp bát quái và không thấy ngón cái ở cạnh dưới. Nhìn từ lòng tay thì thấy ngón cuộn và ngón cái, KHÔNG có tấm bát quái.
+- TAY: đúng 2 tay, tay liền vai, mỗi bàn tay 5 ngón, MỘT ngón cái. Tay GẦN là tay PHẢI của nhân vật, tay XA là tay TRÁI. Áp dụng cho mọi dáng, trừ dáng 1 ảnh B7:
+  + Tay GẦN luôn thấy MU TAY: có tấm giáp bát quái, ngón cái khuất phía bên kia, không thò ra ở cạnh dưới.
+  + Tay XA luôn thấy LÒNG TAY: có các ngón và ngón cái, KHÔNG có tấm bát quái.
+- NÉT: viền đen liền, mịn, không răng cưa, không viền trắng.
 - "GẦN" là phía người xem, vẽ đè lên thân. "XA" là phía bị thân che.
 
 ẢNH A: SỬA GĂNG TRONG ẢNH 1
@@ -26,6 +29,7 @@ Giữ nguyên mặt, tóc, áo, chân, dáng, màu, cỡ găng, dây vải đỏ
 1. Chân GẦN bước ra trước, gót chạm đất, chân XA duỗi sau. Tay XA ra trước, tay GẦN ra sau.
 2. Chân GẦN đứng trụ thẳng dưới thân, chân XA co gối đi ngang qua. Hai tay thu gần thân, tay XA vẫn hơi ra trước.
 3. Chân GẦN duỗi ra sau đạp mũi chân, chân XA co gối nâng lên trước. Hai tay bắt đầu đổi bên: tay GẦN đang đưa lên trước, tay XA đang lùi ra sau.
+ĐỪNG CHÉP LỖI TRONG BẢNG: dáng 1 thiếu lớp vải kem dưới vạt, sọc đỏ mảnh và đứt ở gối. Dáng 2 chiếc dép phía sau ngả xám xanh, sọc đỏ gãy khúc.
 
 ẢNH B2: CHẠY NỬA SAU (nhóm 2 trong bảng)
 3 dáng tiếp theo, là nửa sau của nhịp chạy, đổi bên cả tay và chân:
@@ -33,6 +37,7 @@ Giữ nguyên mặt, tóc, áo, chân, dáng, màu, cỡ găng, dây vải đỏ
 2. Chân XA đứng trụ thẳng dưới thân, chân GẦN co gối đi ngang qua. Tay GẦN vẫn hơi ra trước.
 3. Chân XA duỗi ra sau đạp mũi chân, chân GẦN co gối nâng lên trước. Tay XA đang đưa lên trước, tay GẦN đang lùi ra sau.
 Độ cao đầu và sải chân khớp với ảnh dáng.
+ĐỪNG CHÉP LỖI TRONG BẢNG: dáng 1 thiếu lớp vải kem. Dáng 2 hai đùi như cái mông, sọc đỏ uốn chữ S. Dáng 3 sọc đỏ nằm trên mặt đùi và quá to, thiếu dải đỏ giữa và lớp vải kem.
 
 ẢNH B3: ĐỨNG THỞ (nhóm 3 trong bảng)
 3 dáng đứng thủ thế gần như giống hệt nhau: 1 bình thường, 2 hít vào vai và đầu nhô rất nhẹ, 3 thở ra hạ rất nhẹ. Hai bàn chân không đổi chỗ, tóc đung đưa nhẹ.
@@ -45,11 +50,13 @@ Giữ nguyên mặt, tóc, áo, chân, dáng, màu, cỡ găng, dây vải đỏ
 
 ẢNH B6: ĐÁ (nhóm 6 trong bảng)
 3 dáng: 1 co gối chân XA lên lấy đà, 2 đá thẳng chân XA ra ngang hông, chân duỗi hết, bàn chân dựng, 3 co gối thu chân về. Chân GẦN đứng trụ cùng một chỗ ở cả ba dáng, hai tay thủ.
+ĐỪNG CHÉP LỖI TRONG BẢNG: dáng 1 và 3 viền răng cưa. Dáng 2 cổ áo mất sọc nâu vàng, vạt áo mất mảnh đỏ bên hông, chân đá hở da giữa ống quần và băng quấn: ống quần phải chạm băng kem.
 
 ẢNH B7: CHƯỞNG (nhóm 7 trong bảng)
 2 dáng, hai bàn chân đứng y nguyên một chỗ, thế chân đúng như ảnh dáng, không xoạc rộng:
-1. Tay GẦN đeo găng giơ thẳng lên trời, bàn tay găng mở, thấy đủ 5 ngón, tay XA nắm chống hông.
-2. Nghiêng thân trên tới trước, đè bàn tay GẦN mở xuống trước mặt ngang hông, miệng hét, tay XA vẫn chống hông.
+1. Tay GẦN đeo găng giơ thẳng lên trời, bàn tay găng mở, LÒNG TAY quay về người xem nên không có tấm bát quái, đủ 5 ngón, ngón cái ở bên phải. Tay XA nắm chống hông.
+2. Nghiêng thân trên tới trước, đè bàn tay GẦN mở xuống trước mặt ngang hông, lòng tay úp xuống đất, thấy MU TAY có tấm bát quái và 4 ngón chỉ sang phải, ngón cái khuất ở phía bên kia. Miệng hét, tay XA vẫn chống hông.
+ĐỪNG CHÉP LỖI TRONG BẢNG: dáng 2 vẽ nhầm thành tay trái, ngón cái chĩa xuống dưới về phía người xem.
 
 ẢNH B8: PHANH VÀ TRÚNG ĐÒN (nhóm 8 trong bảng)
 3 dáng rời: 1 đang chạy phanh gấp, người ngả ra sau, chân trước chống, tóc hất tới trước, 2 vừa trúng đòn vào ngực, đầu và vai giật ra sau, nhăn mặt, 3 gượng lại thủ thế, người còn khom.

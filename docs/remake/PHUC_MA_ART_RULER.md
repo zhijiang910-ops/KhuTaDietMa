@@ -6,6 +6,9 @@ Ngày 30/12/2026. Áp dụng cho Phục Ma nam, góc 3/4 nhìn sang phải, pipe
 
 > **ỐNG QUẦN (chủ game trả lại 30/12):** lỗi ở khung chạy đang dùng: khung 5 hai đùi thành hai khối như mông, sọc đỏ uốn chữ S; khung 6 sọc chạy lên mặt trên đùi và quá rộng; khung 1 sọc mảnh, đứt ở gối. Luật vẽ ống quần và sọc: xem khối chữ trong `PROMPT_GPT.md`. Kiểm khung mới phải soi riêng mục này.
 
+> **SOI TAY TOÀN BỘ 48 KHUNG ĐANG DÙNG (30/12):** 38 khung ổn, 10 khung phải vẽ lại: run 1, 2, 4, 5, 6; kick 1, 2, 3, 4; slam 2 (vẽ nhầm tay trái, ngón cái sai phía). Lỗi từng khung ghi ở mục "ĐỪNG CHÉP LỖI" trong `PROMPT_GPT.md`.
+> Quy ước bàn tay: tay GẦN = tay phải, luôn thấy mu tay; tay XA = tay trái, luôn thấy lòng tay (trừ khung giơ chưởng).
+
 ## 1. Nguồn khóa
 Bộ ảnh người dùng gửi `phuc_ma_2_khung_chatgpt.zip`, chứa PNG RGBA 1024×1024. A là mốc chính cho tỉ lệ, màu, mặt và tư thế chạy; B tham chiếu sải chân tiếp đất; C chỉ tham chiếu giải phẫu vai/tay gần khi đấm (không dùng để khóa chiều cao chạy).
 - A_khung_dap.png SHA-256: e14bdec4b8111fc972022621eb8b26381e6154a52d4d3c1112141f2c1fc715eb
