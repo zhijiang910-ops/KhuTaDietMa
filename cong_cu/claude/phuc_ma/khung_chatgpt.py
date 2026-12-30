@@ -32,4 +32,8 @@ ghi('run_6x1.png',[o('run_4x1.png',0),o('run_4x1.png',1),dat(g,94),dat(c[0],92),
 d=[thu(q,2.83) for q in key('da_ban2.png')]
 ghi('kick_v9_5x1.png',[o('kick_5x1.png',0)]+[dat(m,round(chan(o('kick_5x1.png',k))-chan(m))) for m,k in zip(d,(1,2))]+[o('kick_5x1.png',k) for k in(3,4)])
 p=[thu(q,3.05) for q in key('chuong_ban2.png')]
-ghi('slam_2x1.png',[dat(m,round(163-x)) for m,x in zip(p,((645-149)/2/3.05,(1321-829)/2/3.05))])
+def sau(m):    # giữa bàn chân SAU (cụm bên trái của 12 hàng dưới cùng)
+    a=np.array(m)[...,3]>128;y=np.where(a.any(1))[0].max();x=np.where(a[y-11:y+1].any(0))[0];c=np.where(np.diff(x)>4)[0];x=x[:c[0]+1] if len(c) else x;return (x.min()+x.max())/2
+S0=sau(o('punch_right_5x1.png',0))   # chân sau trùng khung lấy đà: vào chiêu chỉ chân trước bước lên, không dạt cả hai chân
+ghi('slam_2x1.png',[dat(m,round(S0-sau(m))) for m in p])
+print('chan sau',S0,[sau(o('punch_right_5x1.png',k)) for k in range(5)],[sau(o('slam_2x1.png',k)) for k in(0,1)],'idle',sau(o('idle_4x1.png',0)))

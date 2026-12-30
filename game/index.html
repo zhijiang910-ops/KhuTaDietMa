@@ -7297,7 +7297,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  </div>
 </section>
 
-<script src="view/hero_pm_data.js?v=3012pm13"></script><script src="view/hero_pm.js?v=3012pm13"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm1"></script><script src="core/ai.js?v=rm1"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm2"></script>
+<script src="view/hero_pm_data.js?v=3012pm14"></script><script src="view/hero_pm.js?v=3012pm14"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm1"></script><script src="core/ai.js?v=rm1"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm2"></script>
 <script src="quai-thuong-atlas.js?v=roster-final-native-1"></script>
 <script src="quai-cap-cao-atlas.js"></script>
 <script src="quai-thu-linh-atlas.js?v=px-weapons-1"></script>
@@ -8750,7 +8750,7 @@ const WEAPONS={
   {id:'y6',ic:'tc_x',hotkey:'X',power:96,name:'Quỷ Môn Trấn Ngục Ấn',g:'滅',kind:'ult',cd:26,mp:35,range:300,tl:'Đại chiêu · bấm để dùng',desc:'Mở khe Quỷ Môn hút gom tà ma rồi giáng cự chưởng đồng trấn sập: cộng thêm 12% Máu tối đa vào sát thương, Choáng 0,8 giây mọi quái trong hố, kích nổ Ấn Chu Sa trong 165 px quanh tâm chưởng. Hố chưởng thành Vùng Trấn Áp 4 giây: quái bên trong chậm 25% tốc chạy và tốc đánh, Thiên Cương đứng trong vùng hồi 2% Máu tối đa mỗi giây.',up:'+25% sát thương',
    qi(l){return ['Hút quái trong bán kính '+hudNumber(220*Ar())+' quanh điểm ngắm',hudNumber(this.power*lv(l)*pw())+' + '+hudNumber(S.hp*0.12)+' (12% Máu tối đa) / mục tiêu','Choáng 0,8 giây, kích nổ Ấn Chu Sa trong 165 px. Vùng Trấn Áp 4 giây: quái -25% tốc chạy/tốc đánh, bản thân hồi 2% Máu tối đa mỗi giây khi đứng trong vùng.']},
    cast(tg,l){const dmg=this.power*lv(l)*pw(),R=220*Ar(),c=(tg&&tg.aimed?{x:tg.x,y:tg.y}:null)/* 30/11 người chơi đã kéo-thả chọn điểm thì giáng đúng điểm đó */||densest(P.x,P.y,360)||{x:P.x+Math.cos(angTo(tg))*170,y:P.y+Math.sin(angTo(tg))*170},a3=Math.atan2(c.y-P.y,c.x-P.x);
-    notice('Quỷ Môn Trấn Ngục Ấn');P.avAnim='attack';swing(a3,1);P.av=P.avTotal=1.0;P.runSwing=false;P._xp={t0:G.t};if(Math.abs(Math.cos(a3))>0.15)P.facing=Math.cos(a3)>=0?1:-1;P.inv=Math.max(P.inv,0.4);sfx('rulai_fall',0.6,0.1);
+    for(let i=G.fx.length;i--;){const q=G.fx[i];if(q&&/^tc_hpk_|^tc_hit_spark$/.test(q.n||''))G.fx.splice(i,1)}/* bỏ vệt đấm còn sót để không chồng lên lúc giơ tay */notice('Quỷ Môn Trấn Ngục Ấn');P.avAnim='attack';swing(a3,1);P.av=P.avTotal=1.0;P.runSwing=false;P._xp={t0:G.t};if(Math.abs(Math.cos(a3))>0.15)P.facing=Math.cos(a3)>=0?1:-1;P.inv=Math.max(P.inv,0.4);sfx('rulai_fall',0.6,0.1);
     {/* 04/12 xfix1: MỘT điểm chạm (targetX,targetY) trên mặt đất, kẹp trong 320 px quanh chân nhân vật (P.y = chân) */const dx=c.x-P.x,dy=c.y-P.y,d=Math.hypot(dx,dy);if(d>320){c.x=P.x+dx/d*320;c.y=P.y+dy/d*320}}
     addZone({kind:'qcult',T:2.1,src:'h',x:c.x,y:c.y});
     for(let t=0;t<0.45;t+=0.05)later(t,()=>{for(const e of enemiesIn(c.x,c.y,R)){if(e.boss)continue;e.slowT=Math.max(e.slowT,0.8);e.slowF=Math.max(e.slowF,0.7);const dx=c.x-e.x,dy=c.y-e.y,d=Math.hypot(dx,dy);if(d<20)continue;const m=Math.min(d-18,(d*0.14+4)*(e.elite?0.5:1));e.x+=dx/d*m;e.y+=dy/d*m}},'h');

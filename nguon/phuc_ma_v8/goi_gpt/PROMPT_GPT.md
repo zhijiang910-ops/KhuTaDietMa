@@ -61,7 +61,11 @@ Không bóng đổ, không vệt chuyển động, không hiệu ứng, không c
 
 ## LƯỢT 8: chưởng (`dang_08_chuong.png`)
 ```
-2 dáng tấn rộng: 1 giơ thẳng tay GẦN lên trời, bàn tay mở, tay XA nắm chống hông, 2 đè bàn tay GẦN mở xuống phía trước ngang đùi, người chồm tới, miệng hét, tay XA chống hông.
+3 dáng nối tiếp, dùng cho lúc vừa đấm xong chuyển sang ra chưởng. CHÂN SAU (chân GẦN, sọc đỏ) đứng yên một chỗ ở cả ba dáng.
+Hai chân chỉ mở bằng thế thủ của master ở dáng 1, dáng 2 và 3 chân trước bước lên thêm nửa bàn chân. KHÔNG xoạc chân rộng như ảnh dáng.
+1. Khuỵu gối lấy đà, tay GẦN đang nhấc từ hông lên ngang vai, bàn tay mở, tay XA nắm chống hông.
+2. Vươn người, giơ thẳng tay GẦN lên trời, bàn tay mở.
+3. Đè bàn tay GẦN mở xuống phía trước ngang đùi, người chồm tới, miệng hét, tay XA vẫn chống hông.
 ```
 
 ## LƯỢT 9: phanh và trúng đòn (`dang_09_phanh_trung_don.png`)
