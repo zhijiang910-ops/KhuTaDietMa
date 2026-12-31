@@ -7,11 +7,11 @@
     /* Vại Ma: áp sát, đếm ngược, há miệng phồng lửa rồi vỡ tung */
     hoa: { src: 'vai_ma', cao: 84, f: [[0,0,101,108,-45,-108],[103,0,100,108,-44,-107],[205,0,110,111,-48,-112],[317,0,104,112,-47,-110],[423,0,109,110,-49,-110],[534,0,104,111,-46,-110],[640,0,118,111,-48,-110],[760,0,108,111,-46,-110],[870,0,104,112,-46,-110],[0,114,116,112,-56,-111],[118,114,128,114,-62,-116],[248,114,116,62,-54,-60]],
       dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7], dau: 9, vo: [10, 11], nhip: 105, bung: 1 },
-    /* Kẻ Dắt Xác: Tinh Anh, giơ chuông qua đầu rồi nện. Khung 4, 5 (chuông sang tay sau) không dùng */
-    elite: { src: 'ke_dat_xac', cao: 130, goc: 178, f: [[0,0,155,179,-75,-178],[157,0,162,178,-69,-177],[321,0,168,179,-74,-178],[491,0,142,180,-72,-178],[635,0,150,178,-87,-178],[787,0,173,177,-98,-176],[0,182,157,200,-72,-199],[159,182,186,160,-89,-159],[347,182,178,180,-97,-179],[527,182,187,198,-89,-196],[716,182,175,130,-115,-128],[0,384,193,74,-96,-68]],
+    /* Kẻ Dắt Xác: quái thường, giơ chuông qua đầu rồi nện. Khung 4, 5 (chuông sang tay sau) không dùng */
+    datxac: { src: 'ke_dat_xac', cao: 94, goc: 178, f: [[0,0,155,179,-75,-178],[157,0,162,178,-69,-177],[321,0,168,179,-74,-178],[491,0,142,180,-72,-178],[635,0,150,178,-87,-178],[787,0,173,177,-98,-176],[0,182,157,200,-72,-199],[159,182,186,160,-89,-159],[347,182,178,180,-97,-179],[527,182,187,198,-89,-196],[716,182,175,130,-115,-128],[0,384,193,74,-96,-68]],
       dung: [0, 1], di: [2, 3, 0, 3], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 190 }
   };
-  D.tacvuong = Object.assign({}, D.elite, { cao: 168 });/* Quỷ Tướng: thủ lĩnh, cùng hình nhưng to hơn */
+  D.tacvuong = Object.assign({}, D.datxac, { cao: 168 }); D.elite = Object.assign({}, D.datxac, { cao: 126 });/* Quỷ Tướng: hình TẠM, chờ hình Thủ Lĩnh mới. elite chỉ còn là đường dự phòng */
   S.co = function (t) { return !!D[t]; };
   S.load = function (types, pend) {
     if (S.on) types.forEach(function (t) { var d = D[t]; if (!d || d.img) return; var i = d.img = new Image(); if (pend) pend.add(i);
@@ -20,17 +20,17 @@
   function get(t) { var d = S.on && D[t]; if (!d || d.fail) return null; if (!d.img) S.load([t]); return d.ok ? d : null; }
   /* bản đúng cỡ màn hình, nướng sẵn để nét và nhẹ */
   var bk = {}, nb = 0;
-  function nuong(d, i, s, w) {
-    var k = d.src + i + '|' + s.toFixed(3) + (w ? 'w' : ''), b = bk[k]; if (b) return b;
+  function nuong(d, i, s, w, ta) {
+    var k = d.src + i + '|' + s.toFixed(3) + (w ? 'w' : ta ? 't' : ''), b = bk[k]; if (b) return b;
     var r = d.f[i], g; b = document.createElement('canvas'); b.width = Math.max(1, Math.round(r[2] * s)) + 4; b.height = Math.max(1, Math.round(r[3] * s)) + 4; g = b.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.drawImage(d.img, r[0], r[1], r[2], r[3], 2, 2, b.width - 4, b.height - 4);
-    if (!w) {/* viền sáng lạnh mảnh để không chìm vào nền đất tối */ var e = document.createElement('canvas'), q, o = s > 1 ? 2 : 1; e.width = b.width; e.height = b.height; q = e.getContext('2d'); q.drawImage(b, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#a9c6bd'; q.fillRect(0, 0, e.width, e.height);
-      g.globalCompositeOperation = 'destination-over'; g.globalAlpha = 0.2; g.drawImage(e, o, 0); g.drawImage(e, -o, 0); g.drawImage(e, 0, -o); g.drawImage(e, 0, o); }
+    if (!w) {/* viền sáng lạnh mảnh để không chìm vào nền đất tối */ var e = document.createElement('canvas'), q, o = s > 1 ? 2 : 1; e.width = b.width; e.height = b.height; q = e.getContext('2d'); q.drawImage(b, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = ta ? '#ff4a2c' : '#a9c6bd'; q.fillRect(0, 0, e.width, e.height);
+      g.globalCompositeOperation = 'destination-over'; g.globalAlpha = ta ? 0.5 : 0.2; g.drawImage(e, o, 0); g.drawImage(e, -o, 0); g.drawImage(e, 0, -o); g.drawImage(e, 0, o); }
     if (w) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, b.width, b.height); }
     if (++nb > 90) { bk = {}; nb = 1; } return bk[k] = b;
   }
-  function ve(c, d, i, k, w) { var m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, r = d.f[i], b = nuong(d, i, k * dev, w); c.drawImage(b, r[4] * k - 2 / dev, r[5] * k - 2 / dev, b.width / dev, b.height / dev); }
-  S.top = function (e) { var d = get(e.type); return d ? e.y - d.cao : null; };
+  function ve(c, d, i, k, w, ta) { var m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, r = d.f[i], b = nuong(d, i, k * dev, w, ta); c.drawImage(b, r[4] * k - 2 / dev, r[5] * k - 2 / dev, b.width / dev, b.height / dev); }
+  S.top = function (e) { var d = get(e.type); return d ? e.y - d.cao * (e.trSc || 1) : null; };
   /* gọi khi khung vẽ đã dời về chân quái và đã lật theo hướng */
   S.draw = function (c, e, F, G) {
     var d = get(e.type); if (!d) return false;
@@ -44,10 +44,10 @@
     else if (e.stun > 0 || F) i = d.dau;
     else if ((e._qv || 0) > 12) i = d.di[Math.floor(t / d.nhip) % d.di.length];
     else i = d.dung[Math.floor(t / 300) % 2];
-    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.scale(sx, sy); ve(c, d, i, k); if (F) { c.globalAlpha *= 0.4; ve(c, d, i, k, 1); } c.restore(); return true;
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.scale(sx, sy); ve(c, d, i, k, 0, e.ta); if (F) { c.globalAlpha *= 0.4; ve(c, d, i, k, 1); } c.restore(); return true;
   };
   S.corpse = function (c, q) {
-    var d = get(q.type); if (!d) return false; var u = q.t, i = u < (d.bung ? 0.2 : 0.26) ? d.vo[0] : d.vo[1], k = d.cao / (d.goc || 108);
+    var d = get(q.type); if (!d) return false; var u = q.t, i = u < (d.bung ? 0.2 : 0.26) ? d.vo[0] : d.vo[1], k = d.cao / (d.goc || 108) * (q.sc || 1);
     c.save(); c.translate(q.x, q.y); c.scale(q.f < 0 ? -1 : 1, 1); if (d.bung && i === d.vo[0]) { var z = 0.9 + 0.35 * Math.min(1, u / 0.2); c.scale(z, z); } if (u > 1.1) c.globalAlpha *= Math.max(0, (1.8 - u) / 0.7);
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; ve(c, d, i, k); c.restore(); return true;
   };

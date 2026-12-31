@@ -99,6 +99,8 @@ KT.createCombatView = function (V, bus) {
   on('foe.explode', ({ e }) => {
     if (e.demT != null) {/* Vại Ma: nổ lửa xanh */ shake(9); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 14, r1: 128, c: '#8dffa4', T: 0.34, sy: 0.6, lw: 12 }); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 8, r1: 90, c: '#f2ffe0', T: 0.24, sy: 0.6, lw: 7 }); V.burst(e.x, e.y - 22, '#7dff96', 26); V.burst(e.x, e.y - 14, '#8a6a48', 14); V.sfx('rulai_impact', 0.5, 0.1); return; }
     V.fireBurst(e.x, e.y, 70); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 10, r1: 80, c: '#ff7a2a', T: 0.3 }); });
+  on('foe.land', ({ e }) => { V.G.shake = Math.max(V.G.shake, 8); V.burst(e.x, e.y, '#8a7358', 16); });
+  on('foe.bell', ({ e }) => { V.sfx('sword_hit', 0.4, 0.1); V.fx({ k: 'ring', x: e.x, y: e.y - 40, r0: 10, r1: 90, c: '#d8a860', T: 0.45, sy: 0.6, lw: 5 }); });
   on('foe.shoot', ({ e }) => { if (e.type === 'xa') V.sfx('zanghua_scatter', 0.18, 0.3); });
   on('boss.enter', ({ e }) => { V.bossBar(e.type); V.G.shake = 16; V.burst(e.x, e.y, '#ff6a2a', 40); });
   on('boss.enrage', p => { V.notice(p.name + ' cuồng nộ!', 'Tốc độ và nhịp tấn công tăng'); V.G.shake = 14; });

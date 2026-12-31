@@ -11,10 +11,18 @@ Vẽ khung bằng Gemini, đóng gói `cong_cu/claude/phuc_ma/dong_goi_quai.py`,
 | Đếm ngược rồi nổ | Vại Ma | `hoa` | lắc lư | đã vào game: áp sát 120 px thì đếm 5 giây, nổ bán kính 125, 42 sát thương (TẠM) |
 | Bắn xa 1 | Ma Nữ | `manu` | lướt | AI đã vào game, hình tạm, chờ 12 khung |
 | Bắn xa 2, chùm 3 | Đèn Lồng Ma | `denma` | lướt | AI đã vào game, hình tạm; mẫu cần đổi vì giống Vại Ma |
-| Tinh Anh, nện đất | Kẻ Dắt Xác (cầm chuông) | `elite` | lê bước | đã vào game |
+| Trâu, nện chuông trước mặt | Kẻ Dắt Xác | `datxac` | lê bước | đã vào game, từ ải 2 |
+| Tinh Anh | một con trong bầy hóa mạnh | `elite` → `taPool` | theo con gốc | đã vào game |
+| Thủ Lĩnh | CHƯA CÓ HÌNH (đề xuất Trưởng Thôn Ma) | `tacvuong` | | tạm mượn hình Kẻ Dắt Xác phóng to |
 | Trùm ải 5 | Huyết Thi Vương | boss | | làm cùng map |
 
 Dáng đi: khai báo `ET[loại].nhip`, công thức một chỗ ở `KT.nhipDi` (`game/core/ai.js`), dùng chung cho tốc độ và hình (`dangDi` trong `index.html`). Quái mới PHẢI chọn dáng đi; linh hồn thì `luot`.
 Khung di chuyển của Cương Thi có tư thế nhảy vẽ sẵn: ráp vào thì chọn khung theo pha `u`, chỉ để code lo độ cao.
 
 Mầm Cây Đội Nón: để dành cho map khác. Địa Ngục Khuyển `toc`: gỡ khỏi map 1 khi đủ bộ.
+
+## Tinh Anh (chủ game 31/12: nâng cấp từ quái trong bầy)
+To hơn 1,35 lần, viền đỏ, sát khí đỏ, máu và giáp cỡ Tinh Anh. Khai báo `ET[loại].ta`, luật ở `core/ai.js` (`taNang`, `taChieu`, `taChet`). Mọi số TẠM. Vại Ma không hóa Tinh Anh.
+- Cương Thi Trăm Năm: nhảy cao đè xuống chỗ người chơi. Hình Nhân Thế Mạng: chết tách 3 con. Kẻ Dẫn Thi: rung chuông gọi 2 cương thi. Oán Nữ: bắn 3 tia. Đèn Dẫn Hồn: bắn 7 tia. Quan Tài Ngàn Cân: chết thì 2 cương thi chui ra.
+- Quái phụ do Tinh Anh sinh ra không tính vào số phải diệt, gần như không rơi đồ.
+Quái đã có hình mới thì hình cũ gỡ hẳn khỏi game (đã gỡ Ma Trơi, Quỷ Sai).
