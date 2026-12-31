@@ -32,6 +32,7 @@
     var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=2';
     var n1 = S.vcimg = new Image(), ne = function () { if (pend) pend.delete(n1); }; if (pend) pend.add(n1); n1.onload = function () { S.vcok = true; ne(); }; n1.onerror = ne; n1.src = 'assets_v2/phuc_ma/vfx_chau_vo.webp?v=1';
     var e1 = S.eyimg = new Image(), ee = function () { if (pend) pend.delete(e1); }; if (pend) pend.add(e1); e1.onload = function () { S.eyok = true; ee(); }; e1.onerror = ee; e1.src = 'assets_v2/phuc_ma/vfx_chau_mat.webp?v=1';
+    var q1 = S.hqimg = new Image(), qe = function () { if (pend) pend.delete(q1); }; if (pend) pend.add(q1); q1.onload = function () { S.hqok = true; qe(); }; q1.onerror = qe; q1.src = 'assets_v2/phuc_ma/vfx_hao_quang.webp?v=1';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
@@ -180,7 +181,7 @@
   /* V dồn sát thương: Châu Mắt Kim Cang treo trên đầu suốt thời gian tăng sát thương. Khung 1-4 lửa lặp, 5 khép mắt lúc sắp hết, 6 vỡ khi hết. vfx_chau_mat.webp 3x2 ô 180 */
   S.chauLon = function (c, rs, G, P) {
     var q = P._nm; if (!q || !q.don || !S.eyok || P.deadAt) return; var t = G.t - q.t0 - 0.3, con = q.u - G.t; if (t < 0 || con <= -0.32) return;
-    var m = rs / RS, h = Math.min(1, t / 0.22), v = -con / 0.32, no = con <= 0, w = 52 * m * (h < 1 ? 0.3 + 0.95 * h * (2 - h) - 0.25 * h * h : 1) * (no ? 1 + 0.35 * v : 1), y = (-147 + 2.5 * Math.sin(G.t * 2.6)) * m, i = no ? 5 : con < 0.45 ? 4 : Math.floor(G.t * 9) % 4;
+    var m = rs / RS, h = Math.min(1, t / 0.22), v = -con / 0.32, no = con <= 0, w = 52 * m * (h < 1 ? 0.3 + 0.95 * h * (2 - h) - 0.25 * h * h : 1) * (no ? 1 + 0.35 * v : 1), y = (-152 + 2.5 * Math.sin(G.t * 2.6)) * m, i = no ? 5 : con < 0.45 ? 4 : Math.floor(G.t * 9) % 4;
     c.save(); if (no) c.globalAlpha *= 1 - v * v; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(S.eyimg, i % 3 * 180, (i / 3 | 0) * 180, 180, 180, -w / 2, y - w / 2, w, w); c.restore();
   };
   /* chuỗi hạt còn đeo ở cổ tay lúc lấy đà: truoc=0 nửa vòng sau cánh tay, 1 nửa vòng trước */
@@ -247,16 +248,16 @@
   function q0(q, P) { return q.dam ? (P.moving ? 0.38 : 0.5) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }
   /* V Kim Cang Nộ Mục: hai găng đập vào nhau (0,21 s) bật chớp, hai cánh lửa bung, mặt Kim Cang hiện trên đầu gầm, rồi vòng lửa xoay quanh người suốt 6 giây để biết còn buff; 1,5 giây cuối chớp tắt báo sắp hết.
    * truoc=0: lửa, vẽ SAU người nên không che nhân vật; 1: dải ngọc vòng trước hông */
-  var NT = [0.2, 0.26, 0.33, 0.43, 0.95, 1.12, 1.28];
+  var NT = [0.2, 0.26];
   S.noMuc = function (c, rs, G, P, truoc) {
-    var q = P._nm; if (!q || !S.nok || P.deadAt) return; var t = G.t - q.t0, con = q.u - G.t; if (t < NT[0] || con <= 0) return;
-    var i = 0, g0 = c.globalAlpha, k = 0.625 * rs / RS, het = Math.min(1, con / 0.3) * (con < 1.5 ? 0.62 + 0.38 * Math.cos((1.5 - con) * 21) : 1), u, h; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.translate(0, -52 * rs / RS);
-    function ve(j, al, ng, z) { if (al < 0.02) return; c.save(); c.globalAlpha = g0 * al * het; if (ng) c.rotate(ng); z = k * (z || 1); c.drawImage(S.nimg, j % 3 * 334 + (truoc ? 1002 : 0), (j / 3 | 0) * 334, 334, 334, -169.4 * z, -187.8 * z, 334 * z, 334 * z); c.restore(); }
-    if (t < NT[1]) { if (truoc) { truoc = 0; h = (t - NT[0]) / 0.06; ve(0, 1, 0, 0.8 + 0.3 * h); } c.restore(); return; }/* chớp giữa hai găng nằm trước người */
-    if (t < NT[6]) { while (t >= NT[i + 1]) i++; h = (t - NT[i]) / (NT[i + 1] - NT[i]); u = i === 3 ? 1 + 0.07 * Math.max(0, 1 - h * 5) + 0.012 * Math.sin(t * 50) : i === 1 ? 0.8 + 0.2 * Math.sqrt(h) : 1; var tr = i >= 3 ? Math.max(0, (h - 0.6) / 0.4) : 0; ve(i, 1 - tr * tr, 0, u); if (tr) ve(i + 1, tr); }
-    else {/* vòng lặp: lửa quay đều 300 độ mỗi giây; mỗi khung vẽ ứng một góc (0, 48, 90) nên xoay bù cho khớp rồi chuyển khung thật nhanh, không bóng đôi */
-      u = ((t - NT[6]) * 300 + 45) % 180 - 45; var B = [0, 48, 90, 180], X = [24, 69, 135], n; i = u < X[0] ? 0 : u < X[1] ? 1 : 2; n = Math.max(0, (u - X[i] + 9) / 9);
-      ve(6 + i, 0.85 * (1 - n * n), truoc ? 0 : (u - B[i]) * 0.01745, 0.92); if (n) ve(6 + (i + 1) % 3, 0.85 * n, truoc ? 0 : (u - B[i + 1]) * 0.01745, 0.92);
+    var q = P._nm; if (!q || P.deadAt) return; var t = G.t - q.t0, con = q.u - G.t, m = rs / RS, k; if (t < NT[0] || con <= -0.3) return;
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    if (t < NT[1]) { if (truoc && S.nok) { k = 0.625 * m * (0.8 + 0.3 * (t - NT[0]) / 0.06); c.translate(0, -52 * m); c.drawImage(S.nimg, 0, 0, 334, 334, -169.4 * k, -187.8 * k, 334 * k, 334 * k); } c.restore(); return; }/* chớp giữa hai găng nằm trước người */
+    if (!truoc && S.hqok) {/* Hào Quang Kim Cang: vầng đồng lửa đứng yên SAU LƯNG. Ô 1 bùng, 2-5 lửa lặp (chuyển khung mềm), 6 vòng đứt lúc hết. Bán kính vòng 102 px ảnh = 50 px thế giới */
+      var g0 = c.globalAlpha, u = t - NT[1], v = -con / 0.3, W = 340 * 50 / 102 * m, i, h, ve = function (i, al, z) { if (al < 0.02) return; c.globalAlpha = g0 * al; c.drawImage(S.hqimg, i % 3 * 340, (i / 3 | 0) * 340, 340, 340, -W * z / 2, -56 * m - W * z / 2, W * z, W * z); };
+      if (con <= 0) ve(5, 1 - v * v, 1 + 0.18 * v);
+      else if (u < 0.26) ve(0, Math.min(1, u / 0.05), u < 0.09 ? 0.55 + 0.55 * u / 0.09 : 1.1 - 0.1 * Math.min(1, (u - 0.09) / 0.12));
+      else { h = (u - 0.26) * 8; i = Math.floor(h) % 4; h -= Math.floor(h); h = Math.max(0, (h - 0.5) / 0.5); var chop = con < 1.2 ? 0.7 + 0.3 * Math.cos((1.2 - con) * 21) : 1; ve(1 + i, chop, 1); ve(1 + (i + 1) % 4, chop * h, 1); }
     }
     c.restore();
   };

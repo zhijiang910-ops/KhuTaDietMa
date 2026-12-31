@@ -107,7 +107,7 @@ Sát thương (số TẠM): cú đấm tầm 165 như cũ; con chưa trúng mà 
 - C2: dậm chân, châu bung thành vòng quét rồi vỡ. Tiêu hết châu đúng lúc chân chạm đất; C2 không tự tích lại châu; 0 châu vẫn dậm được. Mốc 0/36/72/108: tầm x1/1,05/1,1/1,2, sát thương x1/1,1/1,2/1,3; 108 thiêu đốt 2 giây lúc châu vỡ. Vẫn kéo quái và làm chậm.
 - Vùng trúng C2 nay là elip khớp hình (ngang 170, dọc 94; chủ game bảo giảm bớt từ 200; tầm 170/179/187/204). Trước là vòng tròn 240 rộng hơn hình vẽ.
 - Hạt bung ra là đúng hạt đang quay quanh người, một cỡ, một hình. Lúc vỡ từng tạm dùng `vfx_trung`. (XONG 31/12: đã thay bằng `vfx_chau_vo.webp` từ tấm ChatGPT CHAU_NUT_VO_gpt.png.) Chủ game: KHÔNG tự cắt chỉnh hình, để AI vẽ.
-- V treo đầu: Châu Mắt Kim Cang `vfx_chau_mat.webp` (ĐÃ VÀO GAME, khép mắt lúc còn 0,45 giây, hết giờ thì vỡ). Vệt lửa quanh người (`vfx_v`) chủ game bảo đổi kiểu: chờ `goi_gpt/PROMPT_V_HAO_QUANG.md`.
+- V treo đầu: Châu Mắt Kim Cang `vfx_chau_mat.webp` (ĐÃ VÀO GAME, khép mắt lúc còn 0,45 giây, hết giờ thì vỡ). Vệt lửa quanh người đã đổi thành Hào Quang Kim Cang sau lưng `vfx_hao_quang.webp` (31/12, ĐÃ VÀO GAME); `vfx_v` chỉ còn dùng cho chớp giữa hai găng và vòng đất của X.
 - V chọn một trong hai: đang bị khống chế thì GIẢI; người sạch thì DỒN (+54 châu, +20% sát thương, hạt châu lớn trên đầu). Cả hai đều có +30% tốc đánh và hút máu 8% trong 6 giây.
 - Q: thời gian, tầm bay, phạm vi theo số châu: bảng số CHƯA duyệt, chưa làm.
 - Kiểm: `cong_cu_kiem/no_chau.js <ra> [WxH] so|hinh`.
