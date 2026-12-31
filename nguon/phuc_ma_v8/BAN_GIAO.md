@@ -6,12 +6,12 @@ Unit 20/20, p0 14/14, parity quyen_kit lệch 0. Đo bằng `cong_cu_kiem/truot.
 
 ## Trượt chân khi chạy
 A B: XONG cả hai tay (`bo_gang/D9a_chay_dam_xa.png` clip `cdx`, `D9b_chay_dam_gan.png` clip `cdg`), chân trùng khít 6 khung chạy, đo còn 0 px.
-C (đá) lúc chạy còn trượt ~50 px mỗi cú, chưa có hình. Quay: `chay_ab.js`.
+C lúc chạy = nhảy đá (4 dáng `bay` có sẵn, `S.hop` nhấc người), đo 0 px. Quay: `chay_ab.js`, Lướt: `luot.js`.
 
 ## Chờ hình
-2. Hổ quyền F: ĐÃ VÀO GAME (31/12, `vfx_qfcv/F_ho_quyen_tach_gpt.png`, `dong_goi_f_ho.py`): gồng lửa một tay 3 cỡ, chớp, hổ bật, gầm, rã. Trong game bỏ dáng tóc dựng hai tay (`vansuc` 1), gồng 0,28 giây. Chờ chủ game xem clip.
+2. Hổ quyền F: XONG, bản 2 có tràng hạt (`F_ho_quyen_2_gpt.png`, 10 khung, bỏ khung 8 đầu tối).
 3. Dáng 4 vận sức: `PROMPT_DANG_4.md`: 57, 11, 1. Có thì thêm vào giữa dáng 3 và 5 của `vansuc`.
-0. Lướt Phục Ma Bộ: `PROMPT_LUOT.md` (69, 45), bản có người, chờ.
+0. Lướt Phục Ma Bộ: trước tiên 4 dáng người `PROMPT_LUOT_DANG.md` (70, 1), rồi hiệu ứng `PROMPT_LUOT.md` (69, 45). Trong game mượn dáng bay 1, chạy 1, phanh; vệt gió vẽ bằng code.
 4. Ấn + vuốt (`PROMPT_AN_VUOT.md`: 55, 50), hổ hống (`PROMPT_HO_HONG.md`: 56, 25). Chủ game chưa nhận nội dung hai prompt này.
 
 ## 6 cơ chế: ĐÃ VÀO GAME (chủ game duyệt 31/12, số TẠM ở `PMN`, `PMHO`)
