@@ -102,3 +102,14 @@ Thân có rêu bám ở lưng, vài vết nứt lớn, sứt một bên tai. Tro
 Dáng: đứng bốn chân, hạ thấp người sắp lao tới. Bề ngang gấp 1,3 lần chiều cao.
 Một con duy nhất, nhìn nghiêng quay mặt sang TRÁI, trọn người ở giữa ảnh, nền xám trơn #808080, không bệ đá, không chữ, không bóng. Độ phân giải cao nhất.
 ```
+
+### 9b. Chó Đá, 12 khung · kèm CHO_DA_mau.png (mẫu ĐÃ CHỐT 31/12)
+```
+Nhân vật trong ảnh đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ, màu, tỉ lệ, cỡ đầu. Vẽ sprite sheet 12 khung của đúng con chó đá này.
+Lưới 4 cột x 3 hàng, các ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không số, không bóng, không bụi, không hiệu ứng. Nhìn nghiêng, quay mặt sang TRÁI. 12 khung cùng cỡ đầu, cùng cỡ thân, trọn người, đuôi và dải vải trong ô, không chạm mép. Trong mỗi hàng, chân chạm đất nằm trên cùng một đường ngang.
+Chi tiết phải có ở mọi khung, đúng một chỗ: bùa vàng rách trên trán, dải vải đỏ quàng cổ với hai đuôi bay ra sau, chuông đồng trước ngực, rêu trên lưng, vết nứt sáng xanh, đuôi cuộn, tai bị sứt.
+Hàng 1: (1) đứng gầm gừ y như mẫu, (2) vẫn dáng đó, ngực phồng nhẹ, đầu hạ thấp hơn một chút, (3) chạy: hai chân TRƯỚC vươn dài hết cỡ về bên trái, hai chân SAU duỗi thẳng ra sau, thân bay khỏi đất, (4) chạy: hai chân trước vừa chạm đất, hai chân sau co lên.
+Hàng 2: (5) chạy: thân co tròn, bốn chân thu hết vào dưới bụng, lưng cong lên, (6) chạy: hai chân sau đạp đất, hai chân trước nhấc cao, (7) lấy đà vồ: ép sát đất, mông nhổng, chân trước khuỵu, miệng ngậm, mắt sáng, (8) vồ: cả thân lao tới bên trái, rời đất, hai chân trước giơ vuốt ra trước, miệng há hết cỡ.
+Hàng 3: (9) đáp xuống: hai chân trước khuỵu chịu lực, đầu cúi, (10) trúng đòn: đầu giật ngửa ra sau, nhắm mắt, một mảnh đá vỡ ra ở vai, (11) vỡ: thân nứt toác thành từng tảng đang rời nhau, vẫn còn ra hình con chó, (12) đống đá vụn thấp, cái đầu đá vỡ nằm nghiêng, dải vải đỏ và chuông vắt lên trên.
+Khung 3 và khung 5 phải khác nhau rõ: 3 duỗi dài hết cỡ, 5 co tròn hết cỡ. Đầu không to nhỏ khác nhau giữa các khung. Độ phân giải cao nhất.
+```
