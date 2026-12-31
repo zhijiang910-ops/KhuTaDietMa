@@ -101,3 +101,7 @@ A, B: nắm đấm tới 80 px, vùng trúng 78, khớp. Q: vòng rộng 96 px m
 ## 31/12 · F hổ quyền: hạ xuống ngang nắm đấm, lao ra, tan chậm (chủ game yêu cầu)
 Hình (`hoBay` trong hero_pm.js): hạ 21 px cho miệng hổ ngang nắm đấm; đứng ở tay 0,11 giây rồi lao thêm 120 px chậm dần; thân rã, đầu nhạt, tàn lửa, tổng 1,45 giây. Hổ sống riêng, người lướt đi vẫn bay hết.
 Sát thương (số TẠM): cú đấm tầm 165 như cũ; con chưa trúng mà hổ quét tới (tối đa ~270 px) ăn 60%, mỗi con một lần. Hai bên phải khớp: `HX`/3.2 với `PMF.lao`. Kiểm: `cong_cu_kiem/ho_lao.js`.
+
+## 31/12 HƯỚNG LIÊN CHÂU (chủ game nói, CHƯA làm code)
+- Hổ là biểu tượng, Liên Châu là dấu ấn của Phục Ma. Q sẽ có thời gian, tầm bay, phạm vi theo số châu (bảng số chờ duyệt).
+- Chủ game muốn thêm một chiêu nữa xài châu. Hình ý tưởng ở `y_tuong_no_chau/`: dậm chân, vòng châu bung rộng, từng hạt nứt rồi nổ thành mảnh; 4 bậc theo số châu. Chưa chốt ô phím và số liệu. Q chờ chiêu này để cân cùng lúc.
