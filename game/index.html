@@ -9495,7 +9495,7 @@ function startWave(sw){
  if(HT2_ON&&G.route&&(sw===1||sw===2)&&HT2.D.ht_a2){const id=sw===1?'ht_a1':'ht_a2';if(G.cfg.map!==id){G.cfg.map=id;G.rmap=id;sel.map=id;buildDecor(id)}}/* DEV chuỗi: ải 1 Ngoại Vi → Portal → ải 2 Nội Vi (hai khu độc lập, không ghép map) */
  G.sw=sw;const n=sw===5?10:Math.min(9,(G.stage-1)*2+sw);
  G.wave=n;G.waveT=0;G.ambush=0;G.waveDur=n<10?WAVE_DUR[n-1]:Infinity;G.wTarget=n<10?Math.round(WAVE_DUR[n-1]*((0.9+n*0.5)*G.diff.spawn+(5+n)/9.5)*0.62):Infinity;G.spawnAcc=0;G.packT=6;G.wK=0;G.wGear=0;G.wC=0;G.wD=0;G.wT=0;G.lvWave=0;G.waveChest=null;G.wavePortals=null;G._waveLooted=false;G._portalBusy=false;
- P.hp=S.hp;P.mp=Math.max(P.mp,S.mp*0.6);P.hidden=0;P.dash=0;P.vx=0;P.vy=0;P.inv=Math.max(P.inv||0,0.85);{const ms=mapStart(sw);P.x=ms[0];P.y=ms[1];P._hx=null;if(MAPS[G.cfg.map]&&MAPS[G.cfg.map].mask)ht2Dst()}G.cam.x=P.x;G.cam.y=P.y;if(sw>1)fx({k:'ring',x:P.x,y:P.y,r0:14,r1:115,c:'#6ef5c8',T:0.42});
+ P.hp=S.hp;P.mp=Math.max(P.mp,S.mp*0.6);P.hidden=0;P.dash=0;P.vx=0;P.vy=0;P.inv=Math.max(P.inv||0,0.85);{const ms=mapStart(sw);P.x=ms[0];P.y=ms[1];P._hx=null;if(MAPS[G.cfg.map]&&MAPS[G.cfg.map].mask)ht2Dst()}G.cam.x=P.x;G.cam.y=P.y;if(PARITY&&sw>1)fx({k:'ring',x:P.x,y:P.y,r0:14,r1:115,c:'#6ef5c8',T:0.42});
  if(G.route&&G.path==='ven'&&sw>=3&&sw<5)G.wTarget=Math.round(G.wTarget*0.72);
  caiInitWave(G.wTarget);
  G.tl=!PARITY&&!!G.route&&sw===4&&ROUTE_MOBS[curMap()]===MAP1_REMAKE;/* Thủ Lĩnh chốt ải 4 */G.eliteT=[];const ne=ELITES[n-1]+(G.route&&G.path==='trai'&&sw>=3&&sw<5?2:0);for(let i=0;i<ne;i++)G.eliteT.push(Math.round(G.wTarget*(0.25+0.6*i/Math.max(1,ne))));G.eliteMarks=G.eliteT.slice();
