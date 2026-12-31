@@ -34,6 +34,7 @@
     var e1 = S.eyimg = new Image(), ee = function () { if (pend) pend.delete(e1); }; if (pend) pend.add(e1); e1.onload = function () { S.eyok = true; ee(); }; e1.onerror = ee; e1.src = 'assets_v2/phuc_ma/vfx_chau_mat.webp?v=1';
     var u1 = S.luimg = new Image(), ue = function () { if (pend) pend.delete(u1); }; if (pend) pend.add(u1); u1.onload = function () { S.luok = true; ue(); }; u1.onerror = ue; u1.src = 'assets_v2/phuc_ma/vfx_lua_v.webp?v=1';
     var w1 = S.liimg = new Image(), we = function () { if (pend) pend.delete(w1); }; if (pend) pend.add(w1); w1.onload = function () { S.liok = true; we(); }; w1.onerror = we; w1.src = 'assets_v2/phuc_ma/vfx_mat_liec.webp?v=1';
+    var x9 = S.lcimg = new Image(), xe = function () { if (pend) pend.delete(x9); }; if (pend) pend.add(x9); x9.onload = function () { S.lcok = true; xe(); }; x9.onerror = xe; x9.src = 'assets_v2/phuc_ma/vfx_lua_cheo.webp?v=1';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
@@ -267,14 +268,24 @@
     var q = P._nm; if (!q || P.deadAt) return; var t = G.t - q.t0, con = q.u - G.t, m = rs / RS, k; if (t < NT[0] || con <= -0.3) return;
     c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (t < NT[1]) { if (truoc && S.nok) { k = 0.625 * m * (0.8 + 0.3 * (t - NT[0]) / 0.06); c.translate(0, -52 * m); c.drawImage(S.nimg, 0, 0, 334, 334, -169.4 * k, -187.8 * k, 334 * k, 334 * k); } c.restore(); return; }/* chớp giữa hai găng nằm trước người */
-    if (con > 0) lua(c, m, G, t, con, truoc);
+    if (con > 0) { if (!truoc) hao9(c, m, G, t, con); lua(c, m, G, t, con, truoc); }
     c.restore();
   };
+  /* V đang bật: hào khí bập bùng sau lưng. Lửa chéo mạnh hất ra ở chân và hông, lửa chéo nhẹ ở vai nghiêng chụm lên, cụm ngọn sau đầu; bên trái lật ngang. Gốc đứng yên, mỗi ngọn giật lệch nhịp.
+   * vfx_lua_cheo.webp ô 240, 4 khung x 3 kiểu. [kiểu, bên, gốc x, gốc y, cỡ ô, nhịp, lệch] */
+  var LC9 = [[1, 1, 18, -2, 92, 11, 0], [1, -1, 18, -2, 92, 11.7, 2.3], [1, 1, 27, -30, 80, 12.3, 1.2], [1, -1, 27, -30, 80, 10.8, 3.4], [0, 1, 66, -16, 104, 10.4, 0.7], [0, -1, 66, -16, 104, 11.3, 2.9], [0, 1, 54, -50, 86, 12, 1.9], [0, -1, 54, -50, 86, 10.9, 0.3], [2, 1, 2, -72, 78, 11.5, 1.5]], LG9 = [[0.711, 0.917], [0.238, 0.84], [0.496, 0.878]];
+  function hao9(c, m, G, t, con) {
+    if (!S.lcok) return; var g0 = c.globalAlpha, i, u = Math.min(1, (t - 0.26) / 0.18), mo = u * (2 - u);
+    for (i = 0; i < LC9.length; i++) {
+      var q = LC9[i], n = G.t * q[5] + q[6], f = Math.floor(n) % 4, h = LG9[q[0]], W = q[4] * m * (0.4 + 0.6 * mo) * (1 + 0.05 * Math.sin(G.t * 17 + i * 2.1)), H = W * (1 + 0.1 * Math.sin(G.t * 23 + i * 1.7));
+      c.save(); c.globalAlpha = g0 * mo * Math.min(1, con / 0.3) * (con < 1.2 ? 0.7 + 0.3 * Math.cos((1.2 - con) * 21) : 1); c.translate(q[1] * q[2] * m, q[3] * m); c.scale(q[1], 1); c.drawImage(S.lcimg, f * 240, q[0] * 240, 240, 240, -h[0] * W, -h[1] * H, W, H); c.restore();
+    }
+  }
   /* V đang bật: vệt lửa li ti đỏ đan xanh ngọc bốc lên quanh người, mỗi vệt nhú, cháy, mảnh dần, tàn rồi mọc chỗ khác. Nằm sau lưng và sát rìa người, vài vệt ngắn ở chân mới bay trước. vfx_lua_v.webp ô 80x240 */
   function lua(c, m, G, t, con, truoc) {
     if (!S.luok) return; var i, g0 = c.globalAlpha, R = function (n, i, s) { var v = Math.sin(n * 12.9898 + i * 78.233 + s * 37.719) * 43758.5453; return v - Math.floor(v); };
-    for (i = 0; i < 14; i++) {
-      var T = 0.62 + 0.017 * i, k = (t - 0.26) / T - i * 0.071, n = Math.floor(k), u = k - n; if (n < 0) continue;
+    for (i = 0; i < 9; i++) {
+      var T = 0.62 + 0.017 * i, k = (t - 0.26) / T - i * 0.111, n = Math.floor(k), u = k - n; if (n < 0) continue;
       var tr = i % 7 === 3, h = tr ? 2 : (i + n) % 3, d = (i + n) % 2 ? -1 : 1, x = d * (tr ? 10 + 20 * R(n, i, 1) : 24 + 24 * R(n, i, 1)), y = (tr ? -2 : -4 - 66 * R(n, i, 2)) - 20 * u, H = 58 * (0.85 + 0.4 * R(n, i, 3)), W = H / 3 * 1.25, f = u < 0.16 ? 0 : u < 0.52 ? 1 : u < 0.78 ? 2 : 3; if (tr !== !!truoc) continue;
       c.save(); c.globalAlpha = g0 * Math.min(1, u / 0.08) * (u > 0.85 ? (1 - u) / 0.15 : 1) * Math.min(1, con / 0.25); c.translate(x * m, y * m); c.rotate(d * 0.12); c.scale(d * m, m); c.drawImage(S.luimg, f * 80, h * 240, 80, 240, -W / 2, -H * 0.92, W, H); c.restore();
     }
