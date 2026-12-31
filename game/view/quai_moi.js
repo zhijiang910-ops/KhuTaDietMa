@@ -16,7 +16,7 @@
     dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 180 };
   D.giaynhan = { src: 'nguoi_giay', cao: 78, goc: 158, f: [[0,0,85,158,-42,-157],[87,0,93,157,-46,-156],[182,0,144,157,-65,-157],[328,0,132,151,-61,-152],[462,0,138,158,-60,-157],[602,0,127,154,-58,-153],[731,0,123,156,-62,-156],[856,0,162,148,-63,-148],[0,160,128,153,-59,-152],[130,160,123,162,-48,-162],[255,160,119,131,-63,-135],[376,160,168,81,-81,-76]],
     dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 190 };
-  D.tacvuong = D.linhcuongthi = Object.assign({}, D.cuongthi, { cao: 146 });/* Thủ Lĩnh Hắc Giáp Cương Thi: hình TẠM (cương thi phóng to), chờ hình mặc giáp */
+  D.tacvuong = D.linhcuongthi = Object.assign({}, D.cuongthi, { cao: 128 });/* Thủ Lĩnh Hắc Giáp Cương Thi: hình TẠM (cương thi phóng to), chờ hình mặc giáp */
   D.elite = Object.assign({}, D.datxac, { cao: 126 });/* chỉ còn là đường dự phòng */
   S.co = function (t) { return !!D[t]; };
   S.load = function (types, pend) {

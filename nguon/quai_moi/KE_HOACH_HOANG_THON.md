@@ -26,3 +26,7 @@ To hơn 1,35 lần, viền đỏ, sát khí đỏ, máu và giáp cỡ Tinh Anh.
 - Cương Thi Trăm Năm: nhảy cao đè xuống chỗ người chơi. Hình Nhân Thế Mạng: chết tách 3 con. Kẻ Dẫn Thi: rung chuông gọi 2 cương thi. Oán Nữ: bắn 3 tia. Đèn Dẫn Hồn: bắn 7 tia. Quan Tài Ngàn Cân: chết thì 2 cương thi chui ra.
 - Quái phụ do Tinh Anh sinh ra không tính vào số phải diệt, gần như không rơi đồ.
 Quái đã có hình mới thì hình cũ gỡ hẳn khỏi game (đã gỡ Ma Trơi, Quỷ Sai).
+
+## Thang độ ngầu (chủ game 31/12)
+Quái thường < Tinh Anh < Thủ Lĩnh (chỉ nhỉnh hơn quái thường một chút, vẫn cùng dáng) << Trùm. Chi tiết hoành tráng nhất, cỡ lớn nhất, màu riêng để dành cho Huyết Thi Vương.
+Chiều cao: quái thường 78-94, Tinh Anh khoảng 105-127, Thủ Lĩnh 128, trùm dự kiến 200-220 px.
