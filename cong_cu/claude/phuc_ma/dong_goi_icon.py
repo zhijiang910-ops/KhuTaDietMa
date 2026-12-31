@@ -3,7 +3,8 @@ import os,numpy as np
 from PIL import Image
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/';i=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_9_gpt_v3.png').convert('RGB');assert i.size==(1254,1254)
 V4=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_9_gpt_v4.png').convert('RGB')
-for k in(0,1,2,3,5,8):b=(k%3*418,k//3*418,k%3*418+418,k//3*418+418);i.paste(V4.crop(b),b[:2])# 02/01 so 3 bộ ở cỡ nút thật: ABC, Q, F, C, X, Hổ Khiếu lấy bộ v4; C2 và V giữ v3
+for k in(0,1,3,5,8):b=(k%3*418,k//3*418,k%3*418+418,k//3*418+418);i.paste(V4.crop(b),b[:2])# 02/01 so 3 bộ ở cỡ nút thật: ABC, Q, C, X, Hổ Khiếu lấy bộ v4; C2 và V giữ v3
+i.paste(Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_9_gpt_v2.png').convert('RGB').crop((0,0,418,418)),(836,0))# F: nắm đấm lửa lao tới của bộ v2 (chủ game đổi, để hổ riêng cho Lướt)
 for k,t in enumerate(['qc_basic','qc_q','qc_f','tc_c','tc_c2','tc_x','tc_ic_bell2','qc_dash','tc_auto']):
   c=i.crop((k%3*418,k//3*418,k%3*418+418,k//3*418+418));L=np.array(c).max(2).astype(int);ys,xs=np.nonzero(L>60);b=[np.quantile(xs,.001),np.quantile(xs,.999),np.quantile(ys,.001),np.quantile(ys,.999)];d=max(b[1]-b[0],b[3]-b[2]);s=d+6 if t=='tc_auto' else d/.9;x,y=(b[0]+b[1]-s)/2,(b[2]+b[3]-s)/2
   o=Image.new('RGB',(round(s),)*2);o.paste(c,(round(-x),round(-y)));o=o.resize((256,256),Image.LANCZOS);F=R+f'game/assets/ui/quyen/{t}.webp';o.save(F,quality=93,method=6);print(t,'hình',[round(q) for q in b],'ô cắt',round(s),os.path.getsize(F)//1024,'KB')

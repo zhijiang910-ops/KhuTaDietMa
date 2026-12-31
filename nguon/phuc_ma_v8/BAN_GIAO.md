@@ -57,6 +57,6 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 
 **Lướt hóa hổ ĐÃ VÀO GAME (thay vệt lửa gót chân):** `vfx_luot_ho.webp`, `S.hoLuot`/`S.an` trong `hero_pm.js`, `pmBo`/`pmAn` trong `index.html`, đóng gói `dong_goi_luot_ho.py`. 0-0,03 giây tụ, tới 0,17 hổ lao (giữ nguyên tốc độ và quãng cũ), 0,22 tan, 0,27 người hiện, lửa tách hai bên tắt trong 0,2 giây. Vùng trúng = thân hổ (dài ~160 px), 60% ATK mỗi con một lần. Đang ẩn thì không tự đánh thường, bấm chiêu là hiện ngay; vẫn nằm trong 0,3 giây bất tử cũ. Kiểm: `cong_cu_kiem/luot_ho.js`. Số TẠM.
 
-**Icon:** ABC, Q, F, C, X, Hổ Khiếu lấy bộ v4 (`ICON_9_gpt_v4.png`); C2 và V giữ v3; Lướt = hổ vồ (`PA=1`).
+**Icon:** F = nắm đấm lửa bộ v2 (chủ game đổi, hổ để riêng cho Lướt); ABC, Q, C, X, Hổ Khiếu lấy bộ v4 (`ICON_9_gpt_v4.png`); C2 và V giữ v3; Lướt = hổ vồ (`PA=1`).
 
 **Đuôi lửa quanh hổ (chủ game xin thêm):** `S.gio` viết lại, dùng khung 0, 1 của `vfx_dap_lua.webp` (tấm ChatGPT đuôi ngọc): bật ở chỗ đạp đất, vệt kéo tới chân sau hổ, hổ dừng thì rút dần rồi tắt trong 0,2 giây; thêm tàn lửa văng khỏi mình hổ (tắt khi Giảm hiệu ứng).
