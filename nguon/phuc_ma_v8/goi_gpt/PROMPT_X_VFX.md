@@ -11,24 +11,28 @@
 - Mảng lớn, ít vụn: thu nhỏ còn 1/5 vẫn đọc ra hai màu quấn nhau.
 - Nền ĐEN TUYỀN #000000. Không quầng sáng nền, không khói.
 
-## 2. Vết in bàn chưởng. Đã hỏng: T6 (viền đá quanh nhìn như 7 ngón), 103 (ngón tròn trơn, thiếu lòng bàn tay, như 5 cây xúc xích). Kèm 102_BAN_CHUONG.png rồi 103_VET_TAY_XUC_XICH.png. Về thì đóng gói vfx_x_dat.webp bằng dong_goi_vet.py; vùng trúng PMX.rx/ry khớp mép nứt mới.
-Ảnh 1 là bàn tay khổng lồ bằng đồng vừa giáng xuống đất. Ảnh 2 là bản nháp 4 khung vết in của nó, bị SAI: năm ngón tròn trơn như xúc xích, mọc thẳng từ cằm hổ, không có lòng bàn tay. Hãy vẽ lại vết in cho đúng là DẤU CỦA BÀN TAY ở ảnh 1, lún xuống đất.
+## 2. Vết in bàn chưởng. Đã hỏng: T6 (viền đá như 7 ngón), xúc xích (thiếu lòng bàn tay), 103 (in cả móng tay và đầu hổ của MẶT TRÊN bàn tay; rộng hơn bàn chưởng 1,3 lần). Kèm 102_CHO_CHUONG_CHAM.png (bàn chưởng đặt đúng chỗ, đúng cỡ nó chạm đất trong game) rồi 103_VET_TAY_CO_MONG.png. Về thì đóng gói vfx_x_dat.webp bằng dong_goi_vet.py; vùng trúng PMX.rx/ry khớp mép nứt mới.
+Ảnh 1 cho thấy bàn tay khổng lồ úp xuống đất, đúng CHỖ và đúng CỠ, lặp lại ở 4 ô. Ảnh 2 là bản nháp vết in sau khi bàn tay nhấc lên: chất đất, vết nứt và màu đẹp, nhưng SAI LOGIC. Hãy vẽ lại 4 khung vết in cho đúng.
 
-GIỮ TỪ ẢNH 2: khung ảnh 1536x1024, lưới 2x2, vị trí và cỡ từng khung, mắt hổ xanh ngọc, các vết nứt đỏ cam và xanh ngọc tỏa ra ngoài, độ nguội dần từ khung 1 tới khung 4, nền đen.
+LOGIC: bàn tay ÚP xuống, nên đất chỉ in MẶT DƯỚI: lòng bàn tay, bụng ngón, mặt dưới của các vòng giáp. Những thứ ở mặt trên không thể in ra.
 
-BÀN TAY VẼ LẠI, chép hình dáng từ ảnh 1:
-- Có LÒNG BÀN TAY rõ ràng: một mảng rộng, liền khối, lún sâu, nằm giữa bàn tay, rộng bằng khoảng 3 ngón (ở ảnh 1 nó bị đầu hổ che, hãy vẽ rõ ra). Đầu hổ là dấu ấn NẰM TRONG lòng bàn tay, không phải ngón tay mọc ra từ cằm hổ.
-- Phía trên lòng bàn tay là cổ tay với vòng giáp, chỉ in mờ.
-- Đúng 5 ngón, gốc ngón rộng và NỐI LIỀN vào lòng bàn tay, giữa các ngón có màng kẽ ngón.
-- Mỗi ngón có 3 ĐỐT giáp như ảnh 1: hai khe khớp ngang rõ, đốt ngoài cùng có móng tay. Ngón thon dần về đầu, đầu ngón hơi vuông. Cạnh ngón gãy khúc theo đốt, KHÔNG tròn trơn, KHÔNG phình giữa.
-- Hướng xòe của 5 ngón theo ảnh 1. Ngón ngoài cùng bên trái là ngón cái: ngắn và to hơn. Ngón giữa dài nhất, ngón ngoài cùng bên phải là ngón út: nhỏ nhất. Năm ngón KHÔNG giống nhau.
+BỎ:
+- MÓNG TAY ở cả 5 ngón. Không vẽ móng, không vẽ khung vuông ở đầu ngón.
+- Đầu hổ nổi có tai, bờm.
 
-LÀ VẾT LÚN, không phải vật nổi:
-- Trong lòng ngón và lòng bàn tay TỐI, là đất đá đen vỡ vụn bị ép xuống, chỉ có vài đường nứt đỏ mảnh.
-- Ánh lửa chỉ sáng ở MÉP vết lún, khe khớp và kẽ ngón. Không tô lửa đầy trong ngón.
-- Mép vết lún vỡ lởm chởm, có vài mảnh đá nhỏ bật ra.
+VẾT IN GỒM:
+- Vị trí, hướng, độ dài và bề to của 5 ngón TRÙNG KHÍT bàn tay ở ảnh 1, trong đúng từng ô. Vết không rộng hơn bàn tay.
+- Đầu ngón: hõm bầu tròn sâu nhất, đất vỡ vụn bên trong. Khớp ngón: nếp gãy ngang nông. Mỗi vòng giáp để lại một rãnh cong ngang ngón, chỉ là rãnh lõm, không phải vòng nổi.
+- Lòng bàn tay: mảng lõm rộng liền khối nối với gốc 5 ngón. Giữa lòng bàn tay in một CON DẤU TRÒN khắc phẳng hình MẶT HỔ cách điệu, nét khắc chìm đơn giản như con dấu đóng xuống đất, hai mắt xanh ngọc. Con dấu nằm gọn trong lòng bàn tay.
+- Cổ tay: chỉ một rãnh cong mờ của vòng giáp.
 
-KHÔNG THÊM: viền sáng bao quanh cả bàn tay, đá phồng tròn, ngón thừa, khói, chữ, khung, vòng tròn.
+LÀ VẾT LÕM: phần lõm tối, đất đá đen nứt vỡ. Mép lõm sáng lửa đỏ cam, sáng nhất ở đầu ngón và gót bàn tay vì chỗ đó đè mạnh nhất. Mép gãy lởm chởm tự nhiên, độ sáng không đều, KHÔNG phải đường viền neon đều tăm tắp.
+
+VẾT NỨT: tỏa ra từ các đầu ngón và mép bàn tay, chỗ đè mạnh thì nứt dài. Đỏ cam là chính, khoảng 1/5 là xanh ngọc (#3FE0C0) ở kẽ ngón. Vị trí nứt giống nhau ở 4 khung.
+
+4 KHUNG: 1 vừa nhấc tay, mép và vết nứt rực vàng trắng, sáng chói; 2 lửa đỏ cam; 3 than đỏ; 4 gần nguội, còn vài đốm.
+
+Ảnh 1536x1024, lưới 2x2, nền ĐEN TUYỀN. KHÔNG THÊM: khói, chữ, khung, vòng sáng bao quanh, đá phồng tròn, ngón thừa.
 
 ## 3. Lửa đỏ và xanh bốc hơi nhẹ từ vết tay (chủ game 01/01). Kèm vfx_qfcv/F2_DUOI_XOAN_gpt.png. Về thì rải 5-6 lưỡi lệch nhịp trên các kẽ nứt trong 4 giây vết còn cháy, vẽ mờ, không che quái, tắt khi Giảm hiệu ứng.
 Ảnh đính kèm là hiệu ứng lửa của nhân vật, lấy đúng CHẤT LỬA và hai màu đó. Vẽ spritesheet lửa bốc hơi NHẸ lên từ kẽ nứt dưới đất. Chỉ vẽ lửa, KHÔNG vẽ đất, vết nứt, bàn tay.
