@@ -36,17 +36,28 @@ def chinh_do(a,g=None):   # kéo màu đỏ (đai, sọc, dây tay) về đúng 
         if m.sum()<60:break
         Lb=Lb+(np.clip(g-Lb[m].mean(0),-6,6)*w[...,None]).astype('float32')
     b=a.copy();b[...,:3]=np.where(w[...,None]>0,np.clip(cv2.cvtColor(Lb,cv2.COLOR_LAB2RGB),0,1)*255+.5,a[...,:3]).astype('uint8');return b
+def rut_chan(m,n):   # khung đá: chân trụ vẽ dài hơn ~10 px (đai cao 105, chuẩn đứng một chân 95). Chỉ nén ống chân trụ hàng 12..70 tính từ đất, mọi thứ khác dời xuống nguyên khối
+    b=np.array(m).astype('float32');H,W=b.shape[:2];r=10;b[...,:3]*=b[...,3:]/255
+    al=b[...,3]>100;y=H-46;c=np.where(al[y])[0];k=np.where(np.diff(c)>3)[0];x1=int(c[k[0]]+4) if len(k) else W   # mép phải ống chân trụ
+    o=np.zeros((H-r,W,4),'float32');o[:H-70]=b[:H-70]                                   # thân trên dời xuống r
+    o[H-r-12:]=b[H-12:];q=cv2.resize(b[H-70:H-12,:x1],(x1,58-r),interpolation=cv2.INTER_AREA);o[H-70:H-r-12,:x1]=q
+    if x1<W:o[H-70:H-r,x1:]=b[H-70:H-r,x1:]                                             # chân co: dời nguyên
+    o[...,:3]/=np.maximum(o[...,3:]/255,1e-3);return Image.fromarray(o.clip(0,255).round().astype('uint8'),'RGBA')
+def go_tim(a):   # viền tím sót do tách nền xanh
+    a=a.copy();r,g,b=[a[...,k].astype(int) for k in range(3)];A=a[...,3];mep=(A>0)&(cv2.erode((A>250).astype('uint8'),np.ones((5,5)))==0);t=mep&(b-g>4)
+    a[...,2]=np.where(t,np.minimum(b,g),b);a[...,0]=np.where(t,np.minimum(r,g*1.35+6),r);return a
 GD=None
 F={}
 for f,z0,K in L:
   q=key(f+'.png');assert len(q)==len(K),(f,len(q))
   for m,(n,(kieu,px),yt) in zip(q,K):
-    z=z0*KD.get(n,1);m=thu(m.astype('float32'),z);a=np.array(m);A=a[...,3]>128;x=np.where(A[-9:].any(0))[0];c=np.where(np.diff(x)>4)[0];x=x[:c[0]+1] if len(c) else x
+    z=z0*KD.get(n,1);m=thu(m.astype('float32'),z);m=rut_chan(m,n) if n in('da1','da2','da3') else m;a=np.array(m);A=a[...,3]>128;x=np.where(A[-9:].any(0))[0];c=np.where(np.diff(x)>4)[0];x=x[:c[0]+1] if len(c) else x
     ox=px if kieu=='trai' else px-int(x[0]) if kieu=='chan' else px-round((x[0]+x[-1])/2)
     if yt:a=keo5(a,G,round(m.height*yt))
     else:   # nằm ngang: đầu bên trái, tóc/áo chia theo chiều ngang nên xoay ảnh rồi kéo
       a=np.rot90(keo5(np.ascontiguousarray(np.rot90(a,-1)),G,round(m.width*.44)),1)
     a=np.ascontiguousarray(a)
+    a=go_tim(a)
     if GD is None:GD=chinh_do(a)
     else:a=chinh_do(a,GD)
     r={'im':Image.fromarray(np.ascontiguousarray(a)),'ox':ox,'oy':-m.height}
