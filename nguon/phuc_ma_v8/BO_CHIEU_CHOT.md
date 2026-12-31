@@ -80,7 +80,7 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Hạt châu thu nhỏ còn 2/3 (chủ game: to quá che quái và nhân vật).
 
 ## 31/12 Ấn, vuốt, hổ hống: ý hình (đã gửi chủ game, CHỜ DUYỆT cơ chế 4 nội tại + hổ hống)
-- Ấn = con dấu đồng dấu chân hổ, 3 mức theo tầng (mờ, sáng cam, rực cháy), cùng ngôn ngữ với hạt châu. Vuốt = 3 vệt cào chéo. Hống = mặt hổ chính diện sau lưng + vòng chấn dưới đất (khác hổ nghiêng của F, bàn tay của X, mặt Kim Cang của V). Prompt: `PROMPT_AN_VUOT.md`, `PROMPT_HO_HONG.md`.
+- (31/12, đã vào game) Ấn = con dấu đồng bị vuốt cào 1, 2, 3 vết theo tầng (thay dấu chân hổ), tầng 3 bốc lửa, cùng ngôn ngữ với hạt châu. Vuốt = 3 vệt cào chéo. Hống = mặt hổ chính diện sau lưng + vòng chấn dưới đất (khác hổ nghiêng của F, bàn tay của X, mặt Kim Cang của V). Prompt: `PROMPT_AN_VUOT.md`, `PROMPT_HO_HONG.md`.
 - Đề xuất đang chờ: Kim Cang Phá Tà chỉ có tác dụng lên quái đang có ấn; Phục Hổ Trảo +40% sát thương khi bạo kích, mỗi con 0,5 giây/lần; Xả Thân dưới 40% máu +15% sát thương, hút máu 5%; Hổ Hống bật khi từ 3 con áp sát hoặc có Trùm, Tinh Anh, hồi 9 giây, 120%, choáng 0,6.
 
 
