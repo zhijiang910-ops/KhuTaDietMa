@@ -11,8 +11,8 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 | V | Kim Cang Nộ Mục | gỡ khống chế; 6 giây +30% tốc đánh, +20% sát thương, hút máu 8% |
 | X | Phục Ma Trấn Ngục | cự chưởng giáng, vết cháy (hình đã có) |
 | Nội tại 1 | Bách Bát Liên Châu | mỗi đòn trúng thêm một hạt, càng nhiều hạt đánh càng nhanh; đủ 108 hạt: Q kế ném vòng tràng hạt khổng lồ (to gấp đôi, xoáy lâu gấp đôi); ngừng 2 giây thì mất dần |
-| Nội tại 2 | Kim Cang Phá Tà | xuyên 20% giáp, +10% bạo kích |
-| Nội tại 3 | Phục Hổ Trảo (sửa 31/12) | quái thường +10% sát thương; Tinh Anh, Thủ Lĩnh, Trùm: bạo kích gọi vuốt hổ XÉ VỠ SẠCH GIÁP 4 giây, chờ 5 giây mới vỡ lại. Vuốt chỉ hiện lúc xé giáp (chủ game: hay nhưng hiện nhiều sợ nhàm). Không còn cào thêm 40% mỗi bạo kích |
+| Nội tại 2 | Hổ Trảo Liệt Giáp (gộp Thấu Giáp Kình 02/01, id `tc_pas3_phamacuong`) | xuyên 20% giáp, +10% bạo kích; bạo kích lên Tinh Anh, Thủ Lĩnh, Trùm thì vuốt hổ xé sạch giáp 4 giây, chờ 5 giây |
+| Nội tại 3 | Đoạn Nghiệp Quyền (mới 02/01, id `tc_pas4_bachho`) | quái thường tụt dưới 15% máu chết ngay; Tinh Anh, Thủ Lĩnh, Trùm dưới 30% máu ăn thêm 20%; sau này đấu người thì tính như Trùm |
 | Nội tại 4 | Niệm Châu Hồi Nguyên (mới 02/01, id `tc_pas5`) | Q hoặc C2 tiêu hạt châu thì hồi máu: cứ 36 hạt 4%, đủ 108 hạt 12% |
 | Nội tại 5 | Tuyệt Cảnh Hổ Khiếu (gộp Xả Thân và Hổ Khiếu 02/01, id `tc_auto`) | máu dưới 40%: +15% sát thương, hút máu 5%; máu dưới 20% và có quái ở gần thì tự gầm: bất tử 1 giây, 120% ATK quanh người, đẩy văng quái thường, choáng 0,6 giây; hồi 30 giây (đổi 02/01, trước là 3 quái áp sát, hồi 9 giây) |
 
