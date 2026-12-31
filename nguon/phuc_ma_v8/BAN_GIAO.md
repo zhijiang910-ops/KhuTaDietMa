@@ -54,3 +54,5 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 
 ## Cách làm việc với chủ game
 Đưa prompt thì in đủ trong tin nhắn cuối và gửi ảnh đính kèm cùng lúc; hình xấu cho ChatGPT vẽ lại, không vá code; tầm đánh = đúng hình; làm từng skill một, nói ngắn.
+
+**Lướt hóa hổ, chủ game chốt thứ tự:** hổ lướt gây sát thương -> hổ tan -> người hiện ra. Prompt bản 2 và nhịp ráp ở `goi_gpt/PROMPT_LUOT_HO.md` (thay nhịp ráp cũ). Chờ hình.
