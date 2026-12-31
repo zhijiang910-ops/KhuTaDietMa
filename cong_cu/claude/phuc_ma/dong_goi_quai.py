@@ -32,13 +32,13 @@ for i in range(12):
   A.paste(cc,(x,y));rec.append([x,y,w2,h2,bb[0],bb[1],i]);x+=w2+2;h=max(h,h2)
 A=A.crop((0,0,1024,y+h))
 # neo: giữa thân theo ô (x = giữa ô), đáy = mặt đất chung của hàng
-out=[]
+out=[];BAY=[int(t) for t in os.environ.get('BAY','').split(',') if t] # khung cố ý bay khỏi đất (thú): giữ độ cao; các khung còn lại kéo chân về đúng mặt đất
 dat={r:np.median([b[1] for b in base if b[0]//4==r and b[0]<10]) for r in(0,1,2)}
 cx={}
 for i in range(12):
   c=o.crop((i%4*W,i//4*H,i%4*W+W,i//4*H+H)).transpose(Image.FLIP_LEFT_RIGHT);v=np.array(c)[...,3]>128;t=v[round(H*.2):round(H*.65)];xs=np.where(t.sum(0)>H*.12)[0];cx[i]=(xs.min()+xs.max())/2 if len(xs) and i<11 else W/2
 for q in rec:
-  i=q[6];out.append([q[0],q[1],q[2],q[3],round((q[4]-cx[i])/Z),round((q[5]-dat[i//4])/Z)])
+  i=q[6];D=base[i][1] if BAY and i+1 not in BAY else dat[i//4];out.append([q[0],q[1],q[2],q[3],round((q[4]-cx[i])/Z),round((q[5]-D)/Z)])
 os.makedirs(R+'game/assets_v2/quai',exist_ok=True);O=R+f'game/assets_v2/quai/{N}.webp';A.save(O,lossless=True,method=6);print(A.size,os.path.getsize(O)//1024,'KB');print(json.dumps(out,separators=(',',':')))
 bg=Image.open(R+'game/assets/map/htnd/htnd_bg.webp').convert('RGBA').crop((330,520,1000,800)).resize((1340,560))
 for j,f in enumerate(out):

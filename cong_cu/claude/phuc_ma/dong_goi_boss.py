@@ -7,7 +7,7 @@ P='nguon/quai_moi/HUYET_THI_VUONG_';CAO=300 # px cao thân đứng trong atlas (
 def o4(f,sao):
     im=Image.open(P+f+'.png').convert('RGB');n=im.width;t=tach(im,sao=sao);m=t[...,3]>90;L,k=N.label(N.binary_dilation(m,iterations=2));c=N.sum(m,L,range(1,k+1));big=1+np.argsort(-c)[:4];r=[None]*4;D=[]
     for b in big:
-        cy,cx=N.center_of_mass(L==b);D.append((int(cy>n/2)*2+int(cx>n/2),b))
+        cy,cx=N.center_of_mass(L==b);D.append((int(cy>im.height/2)*2+int(cx>n/2),b))
     assert sorted(x[0] for x in D)==[0,1,2,3],D
     Z=np.stack([N.distance_transform_edt(L!=b) for _,b in D]);W=Z.argmin(0)
     for i,(q,b) in enumerate(D):
@@ -19,19 +19,32 @@ bb=lambda u:Image.fromarray((u[...,3]>60).astype('uint8')*255).getbbox()
 h0=bb(A[0]);H=h0[3]-h0[1];za=CAO/H
 # tỉ lệ B, C theo A: so bề ngang giáp vai khó tự động, dùng tỉ lệ đo sẵn 1,9 rồi kiểm bằng khung phun (dáng gần giống khung đứng)
 hb=bb(C[1]);print('đứng',H,'phun',hb[3]-hb[1],'tỉ lệ',(hb[3]-hb[1])/H);zb=za/1.93;zc=za/1.8
-F=[(u,za) for u in A]+[(u,zb) for u in B]+[(u,zb) for u in C[:3]]+[(X,zc)]
+import os
+DE=[]
+for t in 'DE':  # khung chuyển tiếp 12-15, 16-19 (bản *_sach đã gỡ sao); tỉ lệ so tấm A theo khoảng cách hai giày
+    if os.path.exists(P+t+'_sach.png'):DE+=[(u,za/.925) for u in o4(t+'_sach',None)]
+F=[(u,za) for u in A]+[(u,zb) for u in B]+[(u,zb) for u in C[:3]]+[(X,zc)]+DE
 rec=[];x=y=h=0;T=Image.new('RGBA',(2048,2400))
 for i,(u,z) in enumerate(F):
     u=u[:,::-1];b=bb(u);c=u[b[1]:b[3],b[0]:b[2]];w,hh=round(c.shape[1]*z),round(c.shape[0]*z);s=thu(c,w,hh)
     m=u[...,3]>120
-    if i<11:# neo x: giữa hai chân = tâm vùng thân dưới; y: đáy gót giày (bỏ bàn tay chống đất ở khung 5, 10)
+    if i!=11:# neo x: giữa hai chân = tâm vùng thân dưới; y: đáy gót giày (bỏ bàn tay chống đất ở khung 5, 10)
         hang=m[b[1]+int((b[3]-b[1])*.45):b[1]+int((b[3]-b[1])*.7)];xs=np.where(hang.sum(0)>hang.shape[0]*.6)[0];ax=(xs.min()+xs.max())/2;ax=np.median(np.where(hang.any(0))[0]) if len(xs)<9 else ax
     else:ax=(b[0]+b[2])/2
     if x+w+2>2048:x=0;y+=h+2;h=0
     T.paste(s,(x,y));rec.append([x,y,w,hh,round((b[0]-ax)*z),-hh]);x+=w+2;h=max(h,hh)
+# khóa chân: dò lệch ngang của phần giáp hông + chân so với khung 0 rồi kéo mọi khung về đúng một chỗ đứng
+T0=np.asarray(T).astype('float32')
+def duoi(r,dx):
+    q=np.zeros((110,560,4),'float32');c=T0[r[1]+r[3]-118:r[1]+r[3]-8,r[0]:r[0]+r[2]];o=280+r[4]+dx;a,b=max(0,o),min(560,o+r[2]);q[:,a:b]=c[:,a-o:b-o];return q
+goc=duoi(rec[0],0)[:,170:390]
+for i,r in enumerate(rec):
+    if i in(0,11):continue
+    e=[(np.abs((q:=duoi(r,d)[:,170:390])[...,:3]*q[...,3:]/255-goc[...,:3]*goc[...,3:]/255).mean()+np.abs(q[...,3]-goc[...,3]).mean()*.5,d) for d in range(-70,71)];r[4]+=min(e)[1];print(i,min(e))
+for r in rec[:11]+rec[12:]:r[4]+=8
 T=T.crop((0,0,2048,y+h));T.save('game/assets_v2/quai/huyet_thi_vuong.webp',quality=94,method=6,alpha_quality=100)
 print(T.size,json.dumps(rec,separators=(',',':')))
-bg=Image.new('RGB',(4*460,3*400),(70,62,54))
+bg=Image.new('RGB',(4*460,5*400),(70,62,54))
 for i,r in enumerate(rec):
     s=T.crop((r[0],r[1],r[0]+r[2],r[1]+r[3]));ox,oy=i%4*460+230,i//4*400+385;bg.paste(s,(ox+r[4],oy+r[5]),s);bg.paste((255,0,0),(ox-2,oy-2,ox+2,oy+2))
 bg.save(sys.argv[1])

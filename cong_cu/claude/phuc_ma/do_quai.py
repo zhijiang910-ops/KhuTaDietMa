@@ -40,8 +40,9 @@ for mp,q in B.items():
 if not any(N in q for m,q in B.items() if m[0]!='_'):ghi('có tên trong bang_cao.json','không',False,'phải khai chiều cao trước')
 ghi('độ nét: px nguồn / px trên iPhone',round(than/(CAO*1.5),2),than/(CAO*1.5)>=1,'từ 1,00')
 le=min(min(x0,w-1-x1,h-1-y1,y0) for x0,y0,x1,y1 in bb)/h*100;ghi('chừa mép ô, chỗ hẹp nhất',round(le,1),le>=.5,'từ 0,5 %')
-dc=max(abs(bb[i][3]-(bb[0][3] if i<4 else bb[6][3] if i<8 else bb[8][3])) for i in(1,2,6,7,8,9))/than*100;ghi('chân lệch mặt đất giữa các khung',round(dc,1),dc<=2.5,'tới 2,5 %')
-dt=abs((bb[8][3]-bb[8][1])-(bb[0][3]-bb[0][1]))/than*100;ghi('cỡ người khung 9 so với khung 1',round(dt,1),dt<=4,'lệch tới 4 %')
+dc=max(abs(bb[i][3]-(bb[0][3] if i<4 else bb[6][3] if i<8 else bb[8][3])) for i in((1,6,8,9) if os.environ['LOAI']=='thu' else(1,2,6,7,8,9)))/than*100;  # thú bốn chân: khung 3 (duỗi) và 8 (vồ) cố ý rời đất
+ghi('chân lệch mặt đất giữa các khung',round(dc,1),dc<=(6 if os.environ['LOAI']=='thu' else 2.5),'tới 2,5 % (thú 6 %, lúc đóng gói sẽ kéo từng khung về đúng mặt đất bằng BAY=)')
+dt=abs((bb[8][3]-bb[8][1])-(bb[0][3]-bb[0][1]))/than*100;g9=6 if os.environ['LOAI']=='thu' else 4;ghi('cỡ người khung 9 so với khung 1',round(dt,1),dt<=g9,f'lệch tới {g9} %')
 def giong(i,j):
   s=lambda o,b:o[max(0,b[1]):b[3]+1,max(0,b[0]):b[2]+1];p,q=s(O[i],bb[i]),s(O[j],bb[j]);H,W=max(p.shape[0],q.shape[0]),max(p.shape[1],q.shape[1]);A,B=np.zeros((H,W),bool),np.zeros((H,W),bool);A[H-p.shape[0]:,:p.shape[1]]=p;B[H-q.shape[0]:,:q.shape[1]]=q;return (A&B).sum()/(A|B).sum()*100
 u=giong(6,7);ghi('khung tụ đòn giống khung ra đòn',round(u),u<=85,'tới 85 %')

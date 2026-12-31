@@ -3,7 +3,7 @@
 /* Chiều cao từng con: theo cong_cu/claude/phuc_ma/bang_cao.json, mỗi con một chiều cao riêng, đừng sửa lẻ ở đây */
 (function () {
   'use strict';
-  var S = window.QM = { on: true }, V = '?v=3112x';
+  var S = window.QM = { on: true }, V = '?v=3112m';
   var D = {
     /* Vại Ma: áp sát, đếm ngược, há miệng phồng lửa rồi vỡ tung */
     hoa: { src: 'vai_ma', cao: 68, f: [[0,0,101,108,-45,-108],[103,0,100,108,-44,-107],[205,0,110,111,-48,-112],[317,0,104,112,-47,-110],[423,0,109,110,-49,-110],[534,0,104,111,-46,-110],[640,0,118,111,-48,-110],[760,0,108,111,-46,-110],[870,0,104,112,-46,-110],[0,114,116,112,-56,-111],[118,114,128,114,-62,-116],[248,114,116,62,-54,-60]],
@@ -25,9 +25,23 @@
   D.linhcuongthi = Object.assign({}, D.cuongthi, { cao: 128 });/* thủ lĩnh cương thi ở Âm Giới tầng 2 */
   D.elite = Object.assign({}, D.datxac, { cao: 126 });/* chỉ còn là đường dự phòng */
   /* Huyết Thi Vương, boss Hoang Thôn (dong_goi_boss.py): 0-1 đứng, 2-3 bước, 4-5 đập, 6-7 cào, 8 gầm, 9 phun, 10 quỵ, 11 chết */
-  D.htv = { src: 'huyet_thi_vuong', cao: 200, goc: 300, f: [[0,0,369,300,-205,-300],[371,0,362,303,-206,-303],[735,0,362,311,-199,-311],[1099,0,352,321,-197,-321],[1453,0,281,351,-132,-351],[0,353,365,276,-172,-276],[367,353,295,295,-147,-295],[664,353,437,299,-154,-299],[1103,353,365,322,-182,-322],[1470,353,359,289,-200,-289],[0,677,350,278,-189,-278],[352,677,404,166,-202,-166]],
-    dung: [0, 1], di: [2, 0, 3, 0], danh: [4, 5, 5], dau: 1, vo: [10, 11], nhip: 300, xac: 0.9,
-    khung: function (e, G) { var s = e.st, n = e._don; return s === 'gam' ? 8 : s === 'quy' ? 10 : s === 'wind' ? { dap: 4, cao: 6, lao: 6, phun: 1 }[n] : s === 'lao' ? 7 : s === 'thu' ? { dap: 5, cao: 7, lao: 7, phun: 9 }[n] : null; } };
+  D.htv = { src: 'huyet_thi_vuong', cao: 200, goc: 300, f: [[0,0,369,300,-197,-300],[371,0,362,303,-196,-303],[735,0,362,311,-186,-311],[1099,0,352,321,-159,-321],[1453,0,281,351,-181,-351],[0,353,365,276,-160,-276],[367,353,295,295,-136,-295],[664,353,437,299,-192,-299],[1103,353,365,322,-193,-322],[1470,353,359,289,-193,-289],[0,677,350,278,-157,-278],[352,677,404,166,-202,-166],[758,677,376,303,-196,-303],[1136,677,424,302,-195,-302],[1562,677,333,302,-167,-302],[0,982,327,326,-174,-326],[329,982,310,303,-199,-303],[641,982,441,310,-201,-310],[1084,982,367,302,-200,-302],[1453,982,290,330,-137,-330]],
+    dung: [0, 1], di: [2, 0, 3, 0], danh: [4, 5, 5], dau: 1, vo: [10, 11], nhip: 300, xac: 0.9, nang: 1,
+    /* 12 nhấc tay, 13 giáng, 14 rút tay, 15 hít hơi; 16 kéo tay, 17 vung, 18 thu tay, 19 hai chân qua nhau (tấm E, chưa có thì dùng khung cũ). Mọi chuyển động là khung vẽ, không bóp hay dịch hình (chủ game) */
+    khung: function (e, G) {
+      var s = e.st, n = e._don, E = this.f.length > 16, u;
+      if (e._ks !== s + n) { e._ks = s + n; e._k0 = e.stT; } u = e._k0 > 0 ? 1 - e.stT / e._k0 : 1;
+      if (s === 'gam') return u < 0.16 ? 15 : 8;
+      if (s === 'quy') return 10;
+      if (s === 'wind') return n === 'dap' ? (u < 0.28 ? 12 : u < 0.86 ? 4 : 13) : n === 'phun' ? (u < 0.12 ? 0 : 15) : E && u < 0.3 ? 16 : E && u > 0.86 && n === 'cao' ? 17 : 6;
+      if (s === 'lao') return E && e._laoB && e._laoB.t < 0.1 ? 17 : 7;
+      if (s === 'thu') return n === 'dap' ? (u < 0.55 ? 5 : 14) : n === 'phun' ? (u < 0.8 ? 9 : 14) : E && u > 0.5 ? 18 : 7;
+      return null;
+    } };
+  /* Chó Đá Giữ Làng: 2-5 phi, 6 ép sát đất, 7 vồ, 8 đáp. goc: từ đất tới bờm */
+  D.choda = { src: 'cho_da', cao: 62, goc: 113, f: [[0,0,168,118,-82,-117],[170,0,166,119,-84,-117],[338,0,187,113,-95,-120],[527,0,168,126,-85,-125],[697,0,169,123,-85,-122],[0,128,166,120,-85,-119],[168,128,173,117,-77,-115],[343,128,178,117,-86,-125],[523,128,160,123,-81,-121],[685,128,171,135,-80,-135],[0,265,171,137,-83,-135],[173,265,175,79,-84,-79]],
+    dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 88,
+    khung: function (e) { return e.stun > 0 ? 9 : e.st === 'wind' ? 6 : e.st === 'dash' ? 7 : e.st === 'thu' ? 8 : null; } };
   S.co = function (t) { return !!D[t]; };
   S.load = function (types, pend) {
     if (S.on) types.forEach(function (t) { var d = D[t]; if (!d || d.img) return; var i = d.img = new Image(); if (pend) pend.add(i);
@@ -56,7 +70,7 @@
     if (e._qs === 'wind' && e.st !== 'wind') e._qa = G.t; if (e.artImpact != null && e.artImpact !== e._qi) { e._qi = e.artImpact; e._qa = G.t; } e._qs = e.st; var sau = e._qa != null ? G.t - e._qa : 9;/* vừa ra đòn xong: giữ khung nện rồi thu */
     var kr = d.khung ? d.khung(e, G) : null;
     if (kr != null) { i = kr; }
-    else if (d.khung) { var di = (e._qv || 0) > 12 && G.t - e._qm < 0.3; i = di ? d.di[Math.floor(t / d.nhip) % 4] : d.dung[Math.floor(t / 520) % 2]; if (di && i !== e._qb && i > 1) { G.shake = Math.max(G.shake, 2.2); } e._qb = i; }
+    else if (d.khung) { var di = (e._qv || 0) > 12 && G.t - e._qm < 0.3; i = di ? (d.nang && d.f.length > 16 ? [2, 19, 3, 19] : d.di)[Math.floor(t / d.nhip) % 4] : d.dung[Math.floor(t / 520) % 2]; if (d.nang && di && i !== e._qb && i > 1) { G.shake = Math.max(G.shake, 2.2); var gm = G._giot || (G._giot = []); gm.push([e.x + (Math.random() - 0.5) * 60, e.y + 4 + (Math.random() - 0.5) * 16, 24 + Math.random() * 22, G.t, Math.random() < 0.5 ? -1 : 1]); if (gm.length > 40) gm.shift(); } e._qb = i; }
     else if (d.danh.length > 2 && sau >= 0 && sau < 0.42) i = d.danh[sau < 0.2 ? 1 : 2];
     else if (d.danh.length > 2 && (e.st === 'wind' || e.artStart != null)) i = d.danh[0];
     else if (e.demT != null) {/* đang đếm ngược: phồng, rung mạnh dần, sắp nổ thì há miệng */ var g = 1 - Math.max(0, e.demT) / 5; i = e.demT < 1.5 ? d.danh[Math.floor(G.t * 12) % 2] : d.di[Math.floor(t / d.nhip) % d.di.length]; sx = 1 + 0.12 * g + (0.02 + 0.06 * g) * Math.sin(G.t * (14 + 34 * g)); sy = 1 + 0.12 * g - (0.02 + 0.06 * g) * Math.sin(G.t * (14 + 34 * g)); }
@@ -68,7 +82,7 @@
       i = kn === 'nhay' ? d.di[n.u < 0.1 ? 1 : n.u < 0.5 ? 2 : n.u < 0.76 ? 3 : 0] : kn === 'giat' ? d.di[Math.floor(G.t / 0.38 + (e.ph || 0)) % 2 * 2 + (n.u < 0.55 ? 0 : 1)] : d.di[Math.floor(t / d.nhip) % d.di.length]; }
     else i = d.dung[Math.floor(t / 300) % 2];
     if (d.mat) { var mm = d.mat[i], lx = d.lao ? (i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0) : 0; e._mt = mm ? [e.x + (e.f < 0 ? -1 : 1) * (mm[0] * k + lx), e.y + mm[1] * k] : null; }
-    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (d.lao) c.translate(i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0, 0); c.scale(sx, sy); ve(c, d, i, k, 0, e.ta); if (F) { c.globalAlpha *= d.khung ? 0.14 : 0.4; ve(c, d, i, k, 1); } c.restore(); return true;
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (d.lao) c.translate(i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0, 0); c.scale(sx, sy); ve(c, d, i, k, 0, e.ta); if (F && d.nang) {/* thân tối: cộng sáng chính hình nó, không phủ trắng */ c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.45; ve(c, d, i, k, 0); } else if (F) { c.globalAlpha *= 0.4; ve(c, d, i, k, 1); } c.restore(); return true;
   };
   /* Mắt đỏ Thủ Lĩnh (chủ game 31/12): sáng thường trực, di chuyển kéo vệt đỏ, sắp ra đòn thì lóe. Vẽ sau cả đám quái để không bị che. mat: vị trí mắt từng khung, tìm bằng tim_mat.py */
   function quang(c, x, y, r, a) { c.globalAlpha = a; c.drawImage(S.qd || (S.qd = (function () { var k = document.createElement('canvas'), g, q; k.width = k.height = 64; g = k.getContext('2d'); q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,225,200,1)'); q.addColorStop(0.14, 'rgba(255,70,40,1)'); q.addColorStop(0.42, 'rgba(255,20,12,.42)'); q.addColorStop(1, 'rgba(255,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); return k; })()), x - r, y - r, r * 2, r * 2); }
@@ -87,20 +101,44 @@
   /* VFX quái (ChatGPT vẽ, sheet 4x4 quay TRÁI, đóng gói bằng dong_goi_vfx_quai.py). Mỗi loại: hàng, thời gian, neo trong ô 256 (px), bề ngang hình to nhất (px), lớp nền hay lớp trên */
   var VL = { cao: { r: 0, T: 0.24, ax: 133, ay: 134, w: 202 }, vai: { r: 1, T: 0.5, ax: 127, ay: 186, w: 227, nen: 1 }, chuong: { r: 2, T: 0.46, ax: 131, ay: 134, w: 238, nen: 1 }, dam: { r: 3, T: 0.3, ax: 14, ay: 117, w: 232 },
     /* boss (vfx_boss.webp, ô 312, dong_goi_vfx_boss.py) */
-    bdap: { b: 1, r: 0, T: 0.7, ax: 156, ay: 178, w: 278, nen: 1 }, bcao: { b: 1, r: 1, T: 0.32, ax: 150, ay: 150, w: 280 }, bphun: { b: 1, r: 2, T: 0.55, ax: 296, ay: 148, w: 281 } }, VD = [], MOC = [0.14, 0.5, 0.76];
+    bdap: { b: 1, r: 0, T: 0.7, ax: 156, ay: 178, w: 278, nen: 1 }, bcao: { b: 1, r: 1, T: 0.24, ax: 46, ay: 172, w: 280 }, bphun: { b: 1, r: 2, T: 0.55, ax: 296, ay: 148, w: 281 } }, VD = [], MOC = [0.14, 0.5, 0.76];
   /* w: bề ngang muốn vẽ (px thế giới); a: góc xoay (vệt đâm); f: -1 lật ngang */
   function anhBoss() { if (!S.vb) { S.vb = new Image(); S.vb.src = 'assets_v2/quai/vfx_boss.webp' + V; } return S.vb; }
+  /* Máu khô thấm đất quanh sào huyệt Huyết Thi Vương (chủ game 31/12): dày ở giữa, thưa dần ra ngoài; boss đi tới đâu nhỏ thêm tới đó rồi khô mờ. Chỉ là hình, không làm chậm; tối và không bóng để khác hẳn vũng máu tươi gây chậm */
+  var MK = null, MT = null;
+  function mauKho() {
+    if (MK || !anhBoss().naturalWidth) return MK; MK = [];
+    /* khô: nâu sẫm, xỉn, bong loang lổ, mép đậm hơn giữa; vẽ kiểu nhân màu nên vết nứt và sỏi của đất vẫn lộ qua */
+    var h = 4241, R = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+    [1, 3, 0].forEach(function (n) { var k = document.createElement('canvas'), t = document.createElement('canvas'), g, q, i, x, y, r; k.width = k.height = t.width = t.height = 312;
+      q = t.getContext('2d'); q.drawImage(S.vb, n * 312, 936, 312, 312, 0, 0, 312, 312); for (i = 0; i < 3; i++) q.drawImage(t, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = 'rgb(140,48,40)'; q.fillRect(0, 0, 312, 312);
+      g = k.getContext('2d'); g.drawImage(t, 0, 0); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = 0.5; g.drawImage(t, 11, 7, 290, 298);/* giữa nhạt, mép giữ đậm */ g.globalAlpha = 1;
+      for (i = 0; i < 520; i++) {/* bong tróc */ x = R() * 312; y = 80 + R() * 160; r = 0.6 + R() * R() * 5; g.fillStyle = 'rgba(0,0,0,' + (0.25 + R() * 0.6) + ')'; g.beginPath(); g.ellipse(x, y, r * 1.8, r * 0.8, R() * 3, 0, 7); g.fill(); }
+      MK.push(k); }); return MK;
+  }
+  function veMauTham(c, G) {
+    var b = window.MAPLON && G.route && G.wave >= 10 && MAPLON.bat[4]; if (!b || !mauKho()) return;
+    if (!MT) { MT = []; var h = 9137, R = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+      for (var i = 0; i < 74; i++) { var a = R() * 6.283, d = Math.pow(R(), 0.8) * 1150, n = R(); MT.push([b[0] + Math.cos(a) * d * 1.25, b[1] - 60 + Math.sin(a) * d * 0.8, i < 7 ? 200 + R() * 130 : n < 0.35 ? 34 + R() * 40 : 70 + R() * 110, n < 0.42 ? 0 : n < 0.72 ? 1 : 2, R() < 0.5 ? -1 : 1, 1 - 0.35 * d / 1150]); } }
+    var cx = G.cam.x, cy = G.cam.y; c.save(); c.globalCompositeOperation = 'multiply'; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium';
+    var ve1 = function (x, y, r, n, f, al) { if (Math.abs(x - cx) > 900 + r || Math.abs(y - cy) > 560 + r) return; var k = r * 2.2 / 268; c.save(); c.translate(x, y); c.scale(f * k, k); c.globalAlpha = al; c.drawImage(MK[n], -152, -158); c.restore(); };
+    for (var j = 0; j < MT.length; j++) ve1.apply(null, MT[j]);
+    var v = G._giot; if (v) for (j = v.length - 1; j >= 0; j--) { var u = (G.t - v[j][3]) / 18; if (u >= 1) v.splice(j, 1); else ve1(v[j][0], v[j][1], v[j][2], 2, v[j][4], 0.8 * Math.min(1, (1 - u) * 2.5, u * 40)); }
+    c.restore();
+  }
   /* vũng máu trên đất: hiện, lặp hai khung sôi, khô dần */
   function veVung(c, G) { var q = G.vung; if (!q || !q.length || !anhBoss().naturalWidth) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; for (var i = 0; i < q.length; i++) { var v = q[i]; if (v.t < 0) continue; var n = v.t < 0.3 ? 0 : v.t > v.T - 0.8 ? 3 : 1 + Math.floor(v.t / 0.45) % 2, k = v.r * 2.2 / 268; c.globalAlpha = 0.9 * Math.min(1, v.t / 0.15, (v.T - v.t) / 0.4); c.drawImage(S.vb, n * 312, 936, 312, 312, v.x - 152 * k, v.y - 158 * k, 312 * k, 312 * k); } c.restore(); }
-  S.vfx = function (loai, x, y, w, t, o) { if (VL[loai].b) anhBoss(); if (!S.vq) { S.vq = new Image(); S.vq.src = 'assets_v2/quai/vfx_quai.webp?v=3112u'; } o = o || {}; if (VD.length > 23) VD.shift(); VD.push({ l: VL[loai], x: x, y: y, w: w, t: t, a: o.a || 0, f: o.f || 1, h: o.h || 1, al: o.al || 1, T: o.T || VL[loai].T }); };
+  S.vfx = function (loai, x, y, w, t, o) { if (VL[loai].b) anhBoss(); if (!S.vq) { S.vq = new Image(); S.vq.src = 'assets_v2/quai/vfx_quai.webp?v=3112u'; } o = o || {}; if (VD.length > 23) VD.shift(); VD.push({ l: VL[loai], x: x, y: y, w: w, t: t, a: o.a || 0, f: o.f || 1, h: o.h || 1, al: o.al || 1, T: o.T || VL[loai].T, e: o.e }); };
   S.veVfx = function (c, G, nen) {
-    if (nen) veVung(c, G);
+    if (nen) { veMauTham(c, G); veVung(c, G); }
     for (var i = VD.length - 1; i >= 0; i--) {
       var v = VD[i], l = v.l, u = (G.t - v.t) / v.T; if (u >= 1 || u < 0) { VD.splice(i, 1); continue; } if (!!l.nen !== !!nen || !(l.b ? S.vb : S.vq).naturalWidth) continue; var O = l.b ? 312 : 256;
-      var n = u < MOC[0] ? 0 : u < MOC[1] ? 1 : u < MOC[2] ? 2 : 3, k = v.w / l.w; c.save(); c.translate(v.x, v.y); c.rotate(v.a); c.scale(v.f * k, k * v.h); c.globalAlpha *= v.al * Math.min(1, (1 - u) / 0.15);
+      var n = u < MOC[0] ? 0 : u < MOC[1] ? 1 : u < MOC[2] ? 2 : 3, k = v.w / l.w; c.save(); c.translate(v.x + (v.e ? v.e.x : 0), v.y + (v.e ? v.e.y : 0)); c.rotate(v.a); c.scale(v.f * k, k * v.h); c.globalAlpha *= v.al * Math.min(1, (1 - u) / 0.15);
       c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(l.b ? S.vb : S.vq, n * O, l.r * O, O, O, -l.ax, -l.ay, O, O); c.restore();
     }
   };
+  /* vết cào boss: neo đúng đầu móng của khung cào, dài vừa bàn tay, bám theo người khi nó còn trượt tới */
+  S.vuot = function (e, t) { var f = e.f < 0 ? -1 : 1; S.vfx('bcao', f * 159, -140, 112, t, { f: -f, e: e }); };
   S.dam = function (e, a, len, big, t) { e._qa = t; var L = len - 20; S.vfx('dam', e.x + Math.cos(a) * len, e.y - 62 + Math.sin(a) * len, L, t, { a: a + Math.PI, h: Math.min(1, 200 / L), T: big ? 0.4 : 0.3 }); };
   S.corpse = function (c, q) {
     var d = get(q.type); if (!d) return false; var u = q.t, i = u < (d.xac || (d.bung ? 0.2 : 0.26)) ? d.vo[0] : d.vo[1], k = d.cao / (d.goc || 108) * (q.sc || 1);

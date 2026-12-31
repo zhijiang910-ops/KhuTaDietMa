@@ -51,3 +51,14 @@ Vẽ 4 tư thế, lưới 2 cột x 2 hàng, 4 ô bằng nhau, nền xám trơn 
 (4) Bước đi, lúc hai chân đi ngang qua nhau: hai chân sát nhau ngay dưới thân, một chân nhấc nhẹ khỏi đất, người nhô cao nhất, hai tay buông, áo choàng thả xuôi.
 Độ phân giải cao nhất.
 ```
+
+## 4. ĐỂ DÀNH CHO BOSS BÍ CẢNH (chủ game 31/12: boss map 1 không đổi hình thái, đổi hình thái chỉ dùng cho raid) · mỗi tấm kèm HUYET_THI_VUONG_cuong_no_mau.png
+Đã thử trong game rồi gỡ ra: cao 232 px, khoảng cách `kc` cần khoảng 165 vì tay dài. Đóng gói: `dong_goi_boss2.py`. Khi dùng cho raid nên đổi vài chi tiết cho khác Huyết Thi Vương map 1.
+Phần chung (dán đầu mọi tấm):
+```
+Nhân vật trong ảnh đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ, gương mặt, mão có cánh, bùa vàng, vảy đá nứt đỏ trên lưng, gai sắt trên tay, tỉ lệ và màu. Vẽ 4 tư thế của đúng nhân vật này, lưới 2 cột x 2 hàng, 4 ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không bóng, không vệt chuyển động, không hiệu ứng. Quay mặt sang TRÁI, bốn hình cùng cỡ đầu và cỡ thân, chân trên cùng đường ngang trong mỗi hàng, trọn tay, móng và áo choàng trong ô, không chạm mép. Ảnh tỉ lệ 4:3, độ phân giải cao nhất. Tay ra đòn luôn là TAY KHỔNG LỒ.
+```
+- **Tấm F, đi và gầm:** (1) Đứng thở: y như mẫu, ngực và lưng phồng lên, áo choàng bay cao hơn. (2) Bước tới: chân BÊN TRÁI hình duỗi dài ra trước, chân kia đẩy phía sau, bàn tay khổng lồ chống đốt ngón xuống đất như khỉ đột. (3) Bước tiếp: chân BÊN PHẢI hình đã lên trước, che trước chân kia, tay khổng lồ nhấc khỏi đất. (4) Gầm: đứng thẳng dậy hết cỡ, dang rộng hai tay, ngửa mặt lên trời, vảy lưng dựng lên, tim sáng rực nhất.
+- **Tấm G, đập:** (1) Bắt đầu nhấc: tay khổng lồ co lên ngang vai, gối khuỵu, thân vặn về sau. (2) Giơ cao nhất: tay khổng lồ duỗi thẳng quá đầu, năm móng xòe, người ngửa ra sau. (3) Đang giáng: tay chéo về trước ngang tầm mặt, lòng bàn tay úp, thân đổ tới, áo choàng hất ngược lên. (4) Chạm đất: cả cẳng tay nện xuống đất phía trước bên TRÁI, người gập sâu, đầu cúi.
+- **Tấm H, cào và phun:** (1) Kéo tay khổng lồ ngang qua bụng về bên PHẢI, vai xoay, mắt nhìn sang trái. (2) Đang vung: tay quét ngang trước ngực, khuỷu còn gập, móng mở. (3) Duỗi hết: tay khổng lồ thẳng hết cỡ sang TRÁI, năm móng xòe, chân trước bước dài. (4) Phun: đầu và cổ chúc mạnh tới trước sang trái, miệng há hết cỡ, hai tay hất ra sau, tim sáng rực.
+- **Tấm I, hít hơi và chết:** (1) Hít hơi: đầu ngực ngửa ra sau, ngực phồng căng, miệng mím, hai tay co lại hai bên. (2) Hai chân đi ngang qua nhau, sát nhau dưới thân, người nhô cao, tay khổng lồ buông thõng. (3) Quỵ: hai gối chạm đất, tay khổng lồ chống xuống, đầu gục, tim mờ, ánh đỏ trong vảy tắt dần. (4) Chết: đổ sập nằm nghiêng dài trên đất, đầu bên TRÁI, mão rơi bên cạnh, tay khổng lồ vẫn to y như cũ duỗi thẳng về bên trái, tim tắt đen.

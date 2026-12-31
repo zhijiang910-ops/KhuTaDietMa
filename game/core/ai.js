@@ -199,6 +199,13 @@ function updEnemy(e,dt){
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2,2.8);const a=Math.atan2(X.P.y-(e.y-18),dx);const D=X.ET[e.type]||{},N=e.fan||D.fan||1,V=D.psp||235,sF=e.fsp||D.fsp||0;for(let q=0;q<N;q++){const b=a+(q-(N-1)/2)*sF;X.G.eproj.push({x:e.x,y:e.y-18,vx:Math.cos(b)*V,vy:Math.sin(b)*V,r:8,dmg:e.dmg,life:3,pt:e.type==='xa',src:e,dan:D.dan,nang:D.nang||0})}emit('foe.shoot',{e})}}
     else if(e._cai&&!e._di){const m=caiRanged(e,dt,d,ux,uy,dx,dy);mx=m[0];my=m[1]}else{if(d>320){mx=ux;my=uy}else if(d<220){mx=-ux;my=-uy}else{mx=-uy*0.5*e.side;my=ux*0.5*e.side}if(d<430&&e.cd<=0){e.st='wind';e.stT=0.45}}break;
    case'charger':
+    if((X.ET[e.type]||{}).vo){/* Chó Đá: chạy tới, ép đất lấy đà, vồ một phát theo hướng đã nhắm, rồi khựng lại cho người chơi phản đòn. Chỉ gây sát thương trong lúc vồ */const D=X.ET[e.type];
+     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='dash';e.stT=D.voT;e._trung=0}}
+     else if(e.st==='dash'){e.stT-=dt;const v=D.voL/D.voT*dt;e.x+=Math.cos(e.aAng)*v;e.y+=Math.sin(e.aAng)*v;if(!e._trung&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<e.r+X.P.r+14){e._trung=1;X.hurtPlayer(e.dmg,e)}if(e.stT<=0){e.st='thu';e.stT=0.75}}
+     else if(e.st==='thu'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',1.6,2.6)}}
+     else if(d<D.voL-20&&e.cd<=0){e.st='wind';e.stT=0.6;e.aAng=Math.atan2(dy,dx);e.f=dx<0?-1:1}
+     else if(e.cd>0&&d<170){/* chờ hồi: chạy vòng quanh, không đứng đè lên người */const q=d<120?-0.6:0;mx=-uy*0.55*e.side+ux*q;my=ux*0.55*e.side+uy*q}
+     else{mx=ux;my=uy}break}
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='dash';e.stT=0.55}}
     else if(e.st==='dash'){e.stT-=dt;e.x+=Math.cos(e.aAng)*560*dt;e.y+=Math.sin(e.aAng)*560*dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2.5,3.5)}}
     else if(d<280&&e.cd<=0){e.st='wind';e.stT=0.55;e.aAng=Math.atan2(dy,dx);X.G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:320,w:30,T:0.55,t:0,dmg:0})}
@@ -233,7 +240,7 @@ function updEnemy(e,dt){
    if(e.artStart!=null&&(d>e.r+X.P.r+55||X.G.t-e.artStart>0.7))e.artStart=null;
   }
  }
- if(!e.dead&&e.ai!=='bomber'&&!(X.ET[e.type]||{}).htv&&!(e._cai&&!e._di&&e.ai==='chase')&&e.contact<=0&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<e.r+X.P.r){
+ if(!e.dead&&e.ai!=='bomber'&&!(X.ET[e.type]||{}).htv&&!(X.ET[e.type]||{}).vo&&!(e._cai&&!e._di&&e.ai==='chase')&&e.contact<=0&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<e.r+X.P.r){
   const big=(e.ai==='charger'&&e.st==='dash')||(e.boss&&e.st==='charge');
   if(art&&(e.ai==='chase'||(e.st==='dash'||e.st==='charge')&&e.artStart!=null))X.mobImpact(e);
   X.hurtPlayer(e.dmg*(big?1.5:1),e);e.contact=0.9;if(big&&!(X.P.ward&&X.P.ward.kbi)&&!(X.psOn()&&X.psBanner())&&!(X.dhOn()&&X.P.pf.ty_pas4&&X.tyVOn())&&!X.tcFort()){X.P.kx+=ux*-400;X.P.ky+=uy*-400}

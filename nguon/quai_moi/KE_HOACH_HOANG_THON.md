@@ -67,4 +67,7 @@ Map 1 chốt 5 quái thường + Thủ Lĩnh + trùm. Đèn Lồng Ma và Ván Q
 - Boss không gây sát thương khi chạm người; mọi đòn đều có vùng đỏ báo trước.
 - **Đồ đập được** dùng ảnh nguyên/vỡ mới, bỏ vệt sáng, lại gần thì rung. Quan tài đen `quanden` 1-2 cái mỗi ải: 44% trang bị cao hơn một phẩm, 28% gọi Tinh Anh.
 - **Đồ trang trí** 12 món `V2_*` thay toàn bộ hình pixel cũ trên map lớn; chân vật là bầu dục nên đâm vào thì trượt vòng qua. Ảnh nguồn nhà cửa chỉ 1152x864 nên nhà đang phóng khoảng 1,7 lần, có bản to hơn thì chạy lại `dong_goi_vat.py`.
-- Còn chờ: con thứ ba cho ải 1. Quỷ Đói đã bỏ (ra chất phương Tây), đổi sang Chó Đá Giữ Làng.
+- **Chó Đá Giữ Làng** (`ET.choda`, 62 px) vào ải 1, 2, 5: phi tới, ép đất 0,6 giây, vồ 215 px, khựng 0,75 giây rồi chạy vòng. Thuộc nhóm "nhanh" nên chỉ 6-12% quân số.
+- Quái mỗi ải: 1 Người Giấy, Cương Thi, Chó Đá · 2 Cương Thi, Chó Đá, Vại Ma · 3 Người Giấy, Cương Thi, Ma Nữ · 4 Người Giấy, Kẻ Dắt Xác, Vại Ma, Ma Nữ, Thủ Lĩnh · 5 boss, Người Giấy, Cương Thi, Chó Đá.
+- Boss đủ 20 khung, tấm D (12-15) và E (16-19) đã ráp. Chân mọi khung được khóa một chỗ. **Luật chủ game: chuyển động bằng khung vẽ, không bóp, nghiêng, dịch hình bằng code.**
+- Bóng tiếp đất nướng sẵn trong ảnh đồ vật (`dong_goi_vat.py` hàm `bong`). Nền đất mới `V2_dat` (`nen_dat.py`) đã vào map; quanh sào huyệt boss có máu khô thấm đất. Còn chờ tấm rải nền: `nguon/map_moi/PROMPT_NEN_DAT.md` mục 2.

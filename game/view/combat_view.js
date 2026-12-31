@@ -60,13 +60,12 @@ KT.createCombatView = function (V, bus) {
   on('area.line', ({ x, y, ang, len, w, c }) => V.fx({ k: 'line', x, y, ang, len, w, c, T: 0.18 }));
 
   /* Huyết Thi Vương: hiệu ứng vẽ riêng, đặt đúng vùng vừa gây sát thương */
-  const quayVe = a => Math.cos(a) >= 0 ? { a, f: -1 } : { a: a + Math.PI, f: 1 };
   const nguc = e => [e.x + (e.f < 0 ? -1 : 1) * 40, e.y - 92];
   on('haz.land', ({ h }) => {
     if (h.don && window.QM) {
       const t = V.G.t, e = h.src;
       if (h.don === 'dap' || h.don === 'vong') { QM.vfx('bdap', h.x, h.y, h.r * 2.25, t, { al: h.don === 'dap' ? 1 : 0.55 }); V.sfx('rulai_impact', 0.6, 0.1); shake(h.don === 'dap' ? 14 : 8); const n = V.LOWFX ? 6 : 16; for (let i = 0; i < n; i++) V.part(h.x + rnd(-h.r * .6, h.r * .6), h.y + rnd(-30, 30), rnd(-60, 60), rnd(-230, -90), rnd(.4, .8), rnd(3, 5), '#4a3a30', 0, 620); }
-      else if (h.don === 'cao') { QM.vfx('bcao', h.x + Math.cos(h.ang) * 135, h.y - 78 + Math.sin(h.ang) * 90, 300, t, quayVe(h.ang)); V.sfx('sword_wave', 0.6, 0.1); shake(6); }
+      else if (h.don === 'cao') { QM.vuot(e, t); V.sfx('sword_wave', 0.6, 0.1); shake(6); }
       else if (h.don === 'phun') { const p = nguc(e); QM.vfx('bphun', p[0], p[1] - 14, h.len - 30, t, { a: Math.atan2(h.y + Math.sin(h.ang) * h.len - p[1] - 6, h.x + Math.cos(h.ang) * h.len - p[0]) + Math.PI, h: 0.8 }); V.sfx('zanghua_scatter', 0.4, 0.1); shake(4); }
       return;
     }
@@ -120,7 +119,7 @@ KT.createCombatView = function (V, bus) {
   on('boss.enter', ({ e }) => { V.bossBar(e.type); V.G.shake = 16; V.burst(e.x, e.y, '#ff6a2a', 40); });
   on('boss.enrage', p => { V.notice(p.name + ' cuồng nộ!', 'Tốc độ và nhịp tấn công tăng'); V.G.shake = 14; });
   on('boss.charge', ({ e }) => { if (Math.random() < .6) V.part(e.x, e.y, rnd(-40, 40), rnd(-60, -10), 0.5, 6, 'rgba(120,80,60,.6)', 0); });
-  on('htv.lao', ({ e }) => { if (window.QM) QM.vfx('bcao', e.x + Math.cos(e.aAng) * 110, e.y - 78 + Math.sin(e.aAng) * 80, 300, V.G.t, quayVe(e.aAng)); V.sfx('sword_wave', 0.6, 0.1); shake(9); });
+  on('htv.lao', ({ e }) => { if (window.QM) QM.vuot(e, V.G.t); V.sfx('sword_wave', 0.6, 0.1); shake(9); });
   on('htv.gam', ({ e }) => { V.notice('Quan tài huyết trì trồi lên!', 'Phá cả hai để cắt nguồn máu của ' + V.bossTen()); V.sfx('rulai_fall', 0.8, 0); V.G.shake = 20; for (const b of e._quan) V.burst(b.x, b.y - 10, '#5a4a3a', 22); });
   on('htv.hoi', ({ e, quan }) => { if (!window.QM) return; const p = nguc(e); for (const b of quan) { const y0 = b.y - 50, dx = p[0] - b.x, dy = p[1] - y0; QM.vfx('bphun', b.x, y0, Math.min(460, Math.hypot(dx, dy)), V.G.t, { a: Math.atan2(dy, dx) + Math.PI, h: 0.4, al: 0.85, T: 0.6 }); } });
   on('htv.quy', () => { V.notice('Nguồn máu đã cắt!', V.bossTen() + ' quỵ xuống, dồn đòn đi'); V.sfx('rulai_impact', 0.7, 0); V.G.shake = 14; });
