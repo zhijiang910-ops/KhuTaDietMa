@@ -7302,7 +7302,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112zf"></script><script src="view/hero_pm.js?v=3112zl"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112y4"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112zn"></script><script src="view/hero_pm.js?v=3112zn"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112y4"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8233,7 +8233,7 @@ function hmBake(tw){let b=HM.bk[tw];if(b)return b;let src=HM.img,w=256;/* thu nh
 function hmDraw(c,x,y,f,sc,alpha){if(!HM.on||!HM.ok)return false;const m=c.getTransform(),dev=Math.hypot(m.a,m.b),s=HM.H/200*(sc/(HERO.SC||1)),tw=Math.max(16,Math.round(256*s*dev)),b=hmBake(tw),ga=c.globalAlpha;
  c.save();if(alpha!=null)c.globalAlpha=ga*alpha;c.translate(x,y);if(f>=0)c.scale(-1,1);/* sprite gốc quay mặt sang TRÁI; mặt phải = lật */c.drawImage(b,-119.5*s,-237*s,256*s,256*s);c.restore();return true}
 function drawHeroFrame(c,an,fi,x,y,f,sc,flash,alpha,tf){
- if(!tf&&window.PM8&&PM8.draw(c,c===X,an,fi,x,y,f,sc,alpha,flash,HERO,P,G))return;/* 30/12 Phục Ma: phái quyền nam dùng sprite sheet v8 (view/hero_pm.js) */
+ if(c===X&&P)P._xa=pmXa();if(!tf&&window.PM8&&PM8.draw(c,c===X,an,fi,x,y,f,sc,alpha,flash,HERO,P,G))return;/* 30/12 Phục Ma: phái quyền nam dùng sprite sheet v8 (view/hero_pm.js) */
  const hurtFl=flash;flash=false;/* 29/11 (8) chủ game: chớp trắng toàn thân của nhân vật khi bị đánh quá chói; nay vẽ sprite bình thường rồi phủ lớp trắng mờ 28% */
  if(c===X&&!flash&&vkPoseOn()){const M=HERO.meta,i=vkPoseFi();c.save();c.imageSmoothingEnabled=false;c.translate(Math.round(x),Math.round(y));c.scale(P._vkp2.f*sc,sc);if(alpha!=null)c.globalAlpha=alpha;const V=vkSheet(HERO.id);c.drawImage(hairSheet(V.h)||V.img,i*160,0,160,128,-M.ax,-M.ay-V.dy,160,128);c.restore();return}
  if(window.HM318&&HM318.on&&!tf&&an!=='death'&&!(c!==X)&&P&&P.kit&&P.kit.w==='kiem'&&HM318.draw(c,an,x,y,f,sc,alpha))return;/* 12/12 test tổng thể: Huyền Mặc V3.18 + Đào Mộc Kiếm */
