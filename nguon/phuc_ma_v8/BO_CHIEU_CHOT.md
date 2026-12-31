@@ -90,3 +90,5 @@ Tấm `bo_gang/D8_van_suc.png`: dùng dáng 1, 2, 3, 5, 6. Bỏ dáng 4 (vẽ nh
 
 ## 31/12 · Lỗi trượt chân khi đấm (chủ game bắt)
 F tự áp sát quái nhưng chân đứng im. Vá tạm: chỉ dời người lúc hiện dáng bước, chạm đất rồi mới đấm; bỏ trượt 35 px lúc gồng. A B khi đang chạy vẫn trượt. Sửa dứt: 12 dáng chạy đấm (`PROMPT_CHAY_DAM.md`), khi có thì F cho chạy trong lúc đấm.
+
+Cập nhật: vá nhích từng cú bị giật khung. Nay quái ngoài tầm thì chạy hẳn tới rồi mới đấm, trong tầm thì đứng đấm. Chờ 4 dáng tấn bộ (`PROMPT_TAN_BO.md`), thay cho 12 dáng chạy đấm.

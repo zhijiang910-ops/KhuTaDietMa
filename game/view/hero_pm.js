@@ -198,7 +198,7 @@
     var q = P && P._pc; if (!S.kok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, x = P.x, y = P.y + SINK, W, a;
     if (n < 0 || n > T + 1.3 || (tren ? n < T : n > T + TU)) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (n < T + (tren ? 0 : 0.2)) { if (P.dashT > 0) { c.restore(); return; }/* mỗi cú đấm một quyền: phóng từ nắm tay, hết tầm thì mờ, cú sau nối vào ở độ cao khác */
-      for (i = 0; i < LH.n; i++) { u = n - i * LH.b; if (u < 0 || u >= QT) continue; quyen(c, i, u, x, y, d); }
+      for (i = 0; i < LH.n; i++) { u = n - i * LH.b; if (u < 0 || u >= QT || q.bo >> i & 1) continue;/* bo: nhịp đang chạy áp sát, không đấm nên không có lửa */ quyen(c, i, u, x, y, d); }
     }
     if (tren) {
       u = n - T - TU; if (u < 0 || u >= HT[9] || !S.mok) { c.restore(); return; } i = 0; while (u >= HT[i + 1]) i++;
@@ -211,7 +211,7 @@
       u = (n - T) / TU; v7 = D.f[S.cur]; c.translate(x + d * (v7.length > 6 ? v7[6] : -60) * RS, y + (v7.length > 6 ? v7[7] : -58) * RS); c.scale(d, 1); c.rotate(u * 5); k = 0.34 + 0.3 * u + 0.04 * Math.sin(n * 60); c.globalAlpha *= 0.55 + 0.45 * u; c.drawImage(S.kimg, 0, 0, 440, 340, -238 * k, -182 * k, 440 * k, 340 * k);
     }
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }
-    if (!tren && S.kok && !(P.dashT > 0)) { i = Math.floor(n / LH.b); if (i >= 0 && i < LH.n) quyen(c, i, n - i * LH.b, x, y, d, 1); }/* lửa nằm sau người nên cánh tay và găng hiện trọn, chỉ hắt sáng lên cẳng tay */
+    if (!tren && S.kok && !(P.dashT > 0)) { i = Math.floor(n / LH.b); if (i >= 0 && i < LH.n && !(q.bo >> i & 1)) quyen(c, i, n - i * LH.b, x, y, d, 1); }/* lửa nằm sau người nên cánh tay và găng hiện trọn, chỉ hắt sáng lên cẳng tay */
   };
   function q0(q, P) { return q.dam ? (P.moving ? 0.38 : 0.5) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }
   /* V Kim Cang Nộ Mục: hai găng đập vào nhau (0,21 s) bật chớp, hai cánh lửa bung, mặt Kim Cang hiện trên đầu gầm, rồi vòng lửa xoay quanh người suốt 6 giây để biết còn buff; 1,5 giây cuối chớp tắt báo sắp hết.
@@ -258,7 +258,7 @@
     var q = P._pc; n = q ? t - q.t0 : 9;/* C: bật nhảy, bay đá, đáp · nhịp 2: nhấc chân, dậm, dậy */
     if (q && q.lien && n >= 0 && (n < LH.e || n < LH.e + 0.45 && !(P.av > 0) && !P.moving) && !(P.dashT > 0) && !q.huy) {/* F: loạt đấm rồi móc ngược */
       st.atk = null; st.av = P.av > 0 ? P.av : 0; st.mov = !!P.moving; st.movT0 = -9; st.hurt = P.hurt; st.face = q.f; var j = Math.floor((n - LH.a) / LH.b);
-      if (n < LH.a) return set('lien', 0); if (j < LH.n) { if (q.bt != null && t - q.bt < 0.045) { S.lk = -1; return set('run', [2, 5][q.bn % 2]); }/* đang bước tới */ S.lk = j; var F0 = LH.f[j]; return F0 < 0 ? set(F0 === -1 ? 'punch_left' : 'punch_right', 1) : set('lien', F0); }
+      if (n < LH.a) return set('lien', 0); if (j < LH.n) { if (q.bt != null && t - q.bt < 0.08) { S.lk = -1; return set('run', Math.floor((q.cd || 0) / 24) % D.an.run.f.length); }/* đang chạy áp sát */ S.lk = j; var F0 = LH.f[j]; return F0 < 0 ? set(F0 === -1 ? 'punch_left' : 'punch_right', 1) : set('lien', F0); }
       n -= LH.a + LH.b * LH.n; S.lk = n < TU ? -1 : 99; return set('vansuc', n < 0.07 ? 0 : n < 0.17 ? 1 : n < TU ? 2 : n < TU + 0.18 ? 3 : 4);/* thu quyền, vận sức tóc dựng, kéo tay dồn lực, tung đấm, giữ đòn */
     } else S.lk = -1;
     if (q && !q.lien && n >= 0 && n < q0(q, P) && !(P.dashT > 0)) { st.atk = null; st.av = P.av > 0 ? P.av : 0; st.mov = !!P.moving; st.movT0 = -9; st.hurt = P.hurt; st.face = q.f; return q.dam ? set('dam', n < 0.09 ? 0 : n < 0.14 ? 1 : n < 0.38 ? 2 : 3) : set('bay', n < 0.07 ? 0 : n < 0.16 + q.T ? 1 : n < 0.23 + q.T ? 2 : 3); }
