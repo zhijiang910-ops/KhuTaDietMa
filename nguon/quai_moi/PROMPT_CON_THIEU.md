@@ -45,14 +45,23 @@ Hàng 3: (9) dừng lại, dựng ván lên, (10) trúng đòn: ván nứt, mả
 Độ phân giải cao nhất.
 
 
-## 7. Huyết Thi Vương, 16 khung · kèm HUYET_THI_VUONG_CHOT.png (Claude duyệt 31/12, cao 200 px trong game)
+## 7. Huyết Thi Vương, 12 khung chia 3 tấm · mỗi tấm kèm HUYET_THI_VUONG_CHOT.png
+Sheet 16 khung (31/12) KHÔNG ĐẠT: thân chỉ 200 px nguồn (cần từ 300), mặt và mão nhòe, khung 3 và 5 cùng một chân, khung cào vung vào trong người. Chia 3 tấm 2x2 để đủ nét; Claude tự ghép.
+### Tấm A
 ```
-Nhân vật này đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ, tỉ lệ, màu trong ảnh. Vẽ sprite sheet 16 khung của đúng nhân vật này.
-Lưới 4 cột x 4 hàng, 16 ô vuông bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không số, không bóng, không hiệu ứng, không giọt máu bay rời. Quay mặt sang TRÁI. Mọi khung cùng cỡ đầu, cùng cỡ thân, chân đứng trên cùng một đường ngang; trọn tay, vuốt và áo choàng nằm trong ô, chừa mép. Không vừa thì thu nhỏ đều cả 16 khung.
-Phải có ở ĐÚNG CHỖ trong mọi khung: tay khổng lồ là tay PHÍA TRƯỚC, tim đỏ sáng giữa ngực, mão có cánh, bùa cháy trên trán, giáp vai ở tay sau, xích chéo ngực.
-Hàng 1: (1) đứng yên y như mẫu, (2) đứng yên, ngực phồng lên thở, áo choàng bay, (3) bước tới, CHÂN TRƯỚC nhấc hẳn lên, (4) chân trước giậm xuống, người đổ về trước.
-Hàng 2: (5) bước tới, CHÂN SAU nhấc lên đưa qua, (6) chân sau giậm xuống, người đổ sang bên kia, (7) lấy đà đập: tay khổng lồ giơ cao quá đầu, ngửa người, (8) đập: tay khổng lồ nện thẳng xuống đất trước mặt, người gập sâu.
-Hàng 3: (9) lấy đà cào: tay khổng lồ kéo hẳn ra sau lưng, vai xoay, (10) cào: tay khổng lồ quét ngang vươn xa sang trái, người lao theo, (11) phun máu: ngửa cổ, ngực căng, tim sáng nhất, (12) phun máu: đầu chúc tới, miệng há hết cỡ (không vẽ máu).
-Hàng 4: (13) gầm triệu hồi: dang rộng hai tay, ngửa mặt gầm, xích văng ra, (14) trúng đòn nặng: khựng, loạng choạng ra sau, tay ôm tim, (15) quỵ một gối, tay khổng lồ chống đất, tim mờ đi, (16) gục hẳn xuống đất, mão rơi bên cạnh, tim tắt.
-Khung 3 và 5 phải đổi chân rõ ràng. Khung 7 và 8, 9 và 10 phải khác nhau rõ rệt. Độ phân giải cao nhất.
+Nhân vật trong ảnh đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ, gương mặt, mão có cánh, tỉ lệ và màu. Vẽ 4 tư thế của đúng nhân vật này, lưới 2 cột x 2 hàng, 4 ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không bóng, không hiệu ứng, không mảnh vụn bay. Quay mặt sang TRÁI, bốn hình cùng cỡ đầu và cỡ thân, chân đứng trên cùng đường ngang trong mỗi hàng, trọn người và áo choàng trong ô. Vẽ to gần kín ô, chi tiết sắc nét như ảnh gốc.
+(1) Đứng y như mẫu. (2) Vẫn dáng đó, chỉ ngực phồng nhẹ, vai nhô lên một chút, áo choàng bay cao hơn; đầu KHÔNG ngẩng lên. (3) Bước tới: chân BÊN TRÁI hình duỗi dài ra trước, chân bên phải đẩy phía sau, thân đổ về trước. (4) Bước tiếp: chân BÊN PHẢI hình đã bước lên trước, che trước chân kia, chân kia ở phía sau nhấc gót; thân nghiêng sang bên còn lại.
+Hình 3 và 4 phải thấy rõ hai chân đổi chỗ. Độ phân giải cao nhất.
+```
+### Tấm B
+```
+Nhân vật trong ảnh đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ, gương mặt, mão có cánh, tỉ lệ và màu. Vẽ 4 tư thế của đúng nhân vật này, lưới 2 cột x 2 hàng, 4 ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không bóng, không vệt chuyển động, không hiệu ứng. Quay mặt sang TRÁI, bốn hình cùng cỡ đầu và cỡ thân, chân trên cùng đường ngang trong mỗi hàng, trọn tay và áo choàng trong ô. Chi tiết sắc nét như ảnh gốc. Tay ra đòn luôn là TAY KHỔNG LỒ phía trước.
+(1) Lấy đà đập: tay khổng lồ giơ cao quá đầu, bàn tay xòe năm vuốt, người ngửa ra sau. (2) Đập: tay khổng lồ nện xuống đất phía trước bên TRÁI, cách chân một quãng, người gập sâu theo. (3) Lấy đà cào: tay khổng lồ kéo ngược hẳn ra sau lưng về bên PHẢI, vai xoay, mắt nhìn sang trái. (4) Cào: tay khổng lồ duỗi thẳng hết cỡ sang bên TRÁI, năm vuốt mở về phía trước, chân trước bước dài, cả người lao theo.
+Độ phân giải cao nhất.
+```
+### Tấm C
+```
+Nhân vật trong ảnh đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ, gương mặt, mão có cánh, tỉ lệ và màu. Vẽ 4 tư thế của đúng nhân vật này, lưới 2 cột x 2 hàng, 4 ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không bóng, không máu bay, không mảnh vụn, không hiệu ứng. Quay mặt sang TRÁI, bốn hình cùng cỡ đầu và cỡ thân, trọn người trong ô. Chi tiết sắc nét như ảnh gốc.
+(1) Gầm: dang rộng hai tay, ngửa mặt lên trời, ngực căng, tim sáng nhất. (2) Phun: đầu và cổ chúc mạnh tới trước sang trái, miệng há hết cỡ, hai tay hất ra sau. (3) Quỵ: một gối chạm đất, tay khổng lồ chống xuống, đầu gục, tim mờ. (4) Chết: đổ sập nằm dài trên đất, mão rơi bên cạnh, tim tắt đen.
+Độ phân giải cao nhất.
 ```
