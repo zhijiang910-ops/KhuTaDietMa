@@ -174,7 +174,7 @@
   };
   S.front = function (c, G) { if (S.vx.length && S.vok) vdraw(c, G, 1); };/* lớp trước vẽ sau mọi quái (index.html gọi trước drawFx) để quái đứng sát không che */
   /* F Liên Hoàn Phục Ma Quyền: a lấy đà, b nhịp mỗi cú, n số cú; f khung từng cú (số âm: mượn cú đấm vươn của đòn thường) */
-  var LH = S.LH = { a: 0.09, b: 0.082, n: 10, e: 1.68, f: [1, 4, 2, 1, 4, 3, 1, 2, 4, 2] };
+  var LH = S.LH = { a: 0.09, b: 0.082, n: 10, e: 1.58, f: [1, 4, 2, 1, 4, 3, 1, 2, 4, 2] };
   /* F: bão nắm đấm theo từng cú, rồi cú móc kéo cột lửa lên. Vẽ trên quái, sau đó vẽ lại người lên trên cùng nên không bao giờ che nhân vật */
   /* một quyền = 3 khung vẽ (bật ra, chạm, tan), gốc lửa dính đúng đầu găng của khung đang đấm. Xen kẽ đấm thẳng (hàng 1) và đấm vòng (hàng 2, lật trên dưới cho đỡ lặp) */
   var KQ = [0, 0.01, 0.14, 0.14, 0.14, 0.14], KN = [0, 0.008, 0.02, 0.036, 0.08, 0.165], QT = 0.165;
@@ -193,7 +193,7 @@
     }
   }
   /* cú cuối: tụ lửa ở nắm tay kéo sau (T tới T+0,26), rồi mãnh hổ 9 khung phóng khỏi nắm đấm: 0-2 bật lửa, 3-4 mọc đầu, 5 gầm lao tới, 6-8 rã */
-  var HT = [0, 0.02, 0.045, 0.075, 0.11, 0.15, 0.46, 0.6, 0.74, 0.9], TU = 0.36;
+  var HT = [0, 0.02, 0.045, 0.075, 0.11, 0.15, 0.46, 0.6, 0.74, 0.9], TU = 0.26;
   S.lienVe = function (c, G, P, HERO, tren) {/* tren: lượt vẽ trên lớp số sát thương, chỉ dành cho mãnh hổ */
     var q = P && P._pc; if (!S.kok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, x = P.x, y = P.y + SINK, W, a;
     if (n < 0 || n > T + 1.3 || (tren ? n < T : n > T + TU)) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
@@ -259,7 +259,7 @@
     if (q && q.lien && n >= 0 && (n < LH.e && !(P.moving && t > (P._gRoot || 0)) || n < LH.e + 0.45 && !(P.av > 0) && !P.moving) && !(P.dashT > 0) && !q.huy) {/* F: loạt đấm rồi móc ngược */
       st.atk = null; st.av = P.av > 0 ? P.av : 0; st.mov = !!P.moving; st.movT0 = -9; st.hurt = P.hurt; st.face = q.f; var j = Math.floor((n - LH.a) / LH.b);
       if (n < LH.a) return set('lien', 0); if (j < LH.n) { if (q.bt != null && t - q.bt < 0.08) { S.lk = -1; return set('run', Math.floor((q.cd || 0) / 24) % D.an.run.f.length); }/* đang chạy áp sát */ S.lk = j; var F0 = LH.f[j]; return F0 < 0 ? set(F0 === -1 ? 'punch_left' : 'punch_right', 1) : set('lien', F0); }
-      n -= LH.a + LH.b * LH.n; S.lk = n < TU ? -1 : 99; return set('vansuc', n < 0.07 ? 0 : n < 0.17 ? 1 : n < TU ? 2 : n < TU + 0.18 ? 3 : 4);/* thu quyền, vận sức tóc dựng, kéo tay dồn lực, tung đấm, giữ đòn */
+      n -= LH.a + LH.b * LH.n; S.lk = n < TU ? -1 : 99; return set('vansuc', n < 0.08 ? 0 : n < TU ? 2 : n < TU + 0.18 ? 3 : 4);/* thu quyền, kéo tay dồn lực (bỏ dáng tóc dựng: chủ game chê như đại chiêu), tung đấm, giữ đòn */
     } else S.lk = -1;
     if (q && !q.lien && n >= 0 && n < q0(q, P) && !(P.dashT > 0)) { st.atk = null; st.av = P.av > 0 ? P.av : 0; st.mov = !!P.moving; st.movT0 = -9; st.hurt = P.hurt; st.face = q.f; return q.dam ? set('dam', n < 0.09 ? 0 : n < 0.14 ? 1 : n < 0.38 ? 2 : 3) : set('bay', n < 0.07 ? 0 : n < 0.16 + q.T ? 1 : n < 0.23 + q.T ? 2 : 3); }
     if (P.av > st.av + 1e-6) {/* vừa bắt đầu một đòn */

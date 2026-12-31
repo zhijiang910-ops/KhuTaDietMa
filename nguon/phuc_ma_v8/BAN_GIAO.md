@@ -9,7 +9,7 @@ Cần 12 dáng chạy đấm (`PROMPT_CHAY_DAM.md`): 59 đi với prompt tấm 1
 
 ## Chờ hình
 1. Chạy đấm 12 dáng: 59 + 60 (ở trên).
-2. Hổ quyền F: kiểu ĐÃ NHẬN `62_MAU_HO_QUYEN_CHOT.png` (chọn tấm 2 trong 2 tấm chủ game gửi; tấm 1 khung 6 tràn ô). Chờ tấm lửa riêng: `PROMPT_HO_QUYEN_TACH.md`. Có thì thay `vfx_f_ho.webp`, khung 1-3 ghép vào lúc gồng, vẽ sau người.
+2. Hổ quyền F: kiểu ĐÃ NHẬN `62_MAU_HO_QUYEN_CHOT.png` (chọn tấm 2 trong 2 tấm chủ game gửi; tấm 1 khung 6 tràn ô). Chủ game sửa: lửa gồng chỉ ở tay GẦN (tay đấm), bỏ lốc lửa quấn người ở khung 2 → mẫu mới `63_MAU_HO_QUYEN_2.png`. Trong game đã bỏ dáng tóc dựng (`vansuc` 1), gồng 0,38 → 0,28 giây. Chờ tấm lửa riêng: `PROMPT_HO_QUYEN_TACH.md`. Có thì thay `vfx_f_ho.webp`, khung 1-3 ghép vào lúc gồng, vẽ sau người.
 3. Dáng 4 vận sức: `PROMPT_DANG_4.md`: 57, 11, 1. Có thì thêm vào giữa dáng 3 và 5 của `vansuc`.
 4. Ấn + vuốt (`PROMPT_AN_VUOT.md`: 55, 50), hổ hống (`PROMPT_HO_HONG.md`: 56, 25). Chủ game chưa nhận nội dung hai prompt này.
 
