@@ -36,8 +36,8 @@ YÊU CẦU:
 Tiếp tục đúng nét vẽ, ánh sáng và 3 HÌNH của bộ 9 icon vừa rồi. Vẽ thêm 4 icon NỘI TẠI (kỹ năng luôn có, không phải bấm).
 
 1. Đánh trúng thì gom hạt châu, càng nhiều đánh càng nhanh: MỘT HẠT CHÂU đồng thật to ở giữa rực lửa, vài hạt nhỏ bay vòng quanh.
-2. Đòn đánh xuyên giáp: GĂNG ĐỒNG đấm thủng một tấm giáp sắt, mảnh vỡ bung ra.
-3. Bạo kích kèm vuốt hổ cào: ba vết VUỐT HỔ bằng lửa xé chéo màn đen.
+2. Mọi đòn đánh đều sắc và xuyên thấu: GĂNG ĐỒNG nhìn nghiêng, từ nắm đấm phóng ra một mũi lửa nhọn như mũi khoan.
+3. Vuốt hổ xé vỡ giáp kẻ mạnh: ba vết VUỐT HỔ bằng lửa xé toạc một tấm giáp sắt, giáp rách làm đôi.
 4. Sắp gục thì liều mình, đánh trúng hút máu: GĂNG ĐỒNG nứt nẻ siết chặt, lửa đỏ rực trào ra từ các vết nứt.
 
 - Ảnh vuông 1024x1024, 4 ô bằng nhau sát nhau (2 cột 2 hàng), mỗi ô 512x512.

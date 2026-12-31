@@ -32,7 +32,7 @@ function hit(e,dmg,o,sx,sy){
  if(o.mark&&!X.msOn())e.swordMarkUntil=X.G.t+3;if(o.src==='h'&&X.msOn()&&X.P.pf.ms_pas4_nguphong&&X.msBlades3())d*=1.15;
  if(o.cu&&!e.dead){X.coAdd(e,o.cu);X.uGain(1);if(o.cu3)e.cuMk=X.G.t+4}if(o.bc)X.bcToai(e,o.bc);if(o.weak&&!e.dead)e.weakT=Math.max(e.weakT||0,X.G.t+o.weak);if(o.chuSa)X.chuSaAdd(e,o.chuSa);if(o.comboX)for(let i=0;i<o.comboX;i++)X.addCombo();if(o.cb&&o.cb.n>0){const n=o.cb.n;o.cb.n=0;for(let i=0;i<n;i++)X.addCombo()}
  const reward=X.comboReward(X.P.combo);
- const pha=X.pmPha(e,o),xa=o.src==='h'&&X.pmXa();if(xa)d*=1+X.PMN.dg;
+ const pha=X.pmPha(e,o),xa=o.src==='h'&&X.pmXa();if(xa)d*=1+X.PMN.dg;if(X.pmThuong(e,o))d*=1+X.PMN.qt;
  const eCR=e.crRes||0,crit=o.fcrit||tyCr||rng.combat()*100<Math.min(100,Math.max(0,X.S.crit+(pha?X.PMN.cr:0)+reward.crit+(X.P.tnCloakT>X.G.t?30:0)-eCR));if(crit){if(X.P.gfx&&X.P.gfx.critMp&&!(X.G.t<(X.P._gcm||0))){X.P._gcm=X.G.t+2;X.P.mp=Math.min(X.S.mp,X.P.mp+3)}if(o.lkb&&X.msOn())X.msNL();d*=Math.max(1.25,(X.S.critD-eCR*0.5)/100);if(!o.hpb)X.hpSummon()}
  d*=1+reward.dmg/100;if(X.bcOn()&&X.P.pf.bc_pas1&&e.toaiN>0&&e.toaiT>X.G.t)d*=1+0.04*e.toaiN;if(X.bcOn()&&X.P.pf.bc_pas2&&e.toaiN>=3&&e.toaiT>X.G.t&&X.G.t-(X.P._bcHeal||0)>0.6){X.P._bcHeal=X.G.t;heal(X.S.hp*0.012,true)}if(o.tyB&&e.bleedN>0&&e.bleedT>0)d*=o.tyB;
  const arm=Math.max(0,e.armor-(e.brkT>0?e.brk:0))*(1-(o.pierceArmor||0))*(pha?1-X.PMN.xg:1)*((e.elite||e.boss)&&X.S.apen?1-Math.min(100,X.S.apen)/100:1)*(X.dhOn()&&e.tyArmT>X.G.t?0.75:1);d*=50/(50+arm*(1-(X.P.kit&&X.P.kit.w==='quyen'&&X.P.pf.tc_pas3_phamacuong&&X.P.ckT>X.G.t?0.04*(X.P.ckN||0):0)));

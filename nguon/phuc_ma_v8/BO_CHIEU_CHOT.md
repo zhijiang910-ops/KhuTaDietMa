@@ -12,7 +12,7 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 | X | Phục Ma Trấn Ngục | cự chưởng giáng, vết cháy (hình đã có) |
 | Nội tại 1 | Bách Bát Liên Châu | mỗi đòn trúng thêm một hạt, càng nhiều hạt đánh càng nhanh; đủ 108 hạt: Q kế ném vòng tràng hạt khổng lồ (to gấp đôi, xoáy lâu gấp đôi); ngừng 2 giây thì mất dần |
 | Nội tại 2 | Kim Cang Phá Tà | xuyên 20% giáp, +10% bạo kích |
-| Nội tại 3 | Phục Hổ Trảo | bạo kích kèm vuốt hổ cào thêm |
+| Nội tại 3 | Phục Hổ Trảo (sửa 31/12) | quái thường +10% sát thương; Tinh Anh, Thủ Lĩnh, Trùm: bạo kích gọi vuốt hổ XÉ VỠ SẠCH GIÁP 4 giây, chờ 5 giây mới vỡ lại. Vuốt chỉ hiện lúc xé giáp (chủ game: hay nhưng hiện nhiều sợ nhàm). Không còn cào thêm 40% mỗi bạo kích |
 | Nội tại 4 | Xả Thân Hàng Ma | dưới 40% máu: hút máu gấp đôi, +15% sát thương |
 | Nội tại 5 | Phục Hổ Hống | từ 3 quái áp sát, hoặc có Tinh Anh, Trùm ở gần thì tự gầm: 120% ATK quanh người, choáng 0,6 giây; hồi 9 giây |
 
