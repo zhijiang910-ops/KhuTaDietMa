@@ -31,3 +31,4 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Loạt đấm F: chờ hình từng quyền theo `goi_gpt/PROMPT_VFX_F_TUNG_QUYEN.md` (mỗi ô một quyền: bật ra, chạm, tan).
 - Bảng màu lửa Phục Ma (chủ game đề xuất 31/12): vàng cam đỏ + điểm nhấn XANH NGỌC mảnh ở chóp đuôi, khoảng 10%, không lên lõi hay nắm tay (tránh lẫn lửa ma Cửu U).
 - Mẫu hào quang chủ game gửi (31/12, `goi_gpt/23_MAU_HAO_QUANG_V.png`, chỉ tham khảo, không chép hình): hai dải lửa ôm hai bên người chừa trống thân ở giữa, dải xanh ngọc mảnh TÁCH RIÊNG khỏi lửa, mặt nạ lửa lơ lửng cạnh vai. Đề xuất dùng cho V Kim Cang Nộ Mục: mặt Kim Cang giận dữ bằng lửa hiện trên vai.
+- Mẫu đầu hổ lao tới chủ game gửi (31/12, `goi_gpt/24_MAU_DAU_HO_LAO.webp`, chỉ tham khảo, không chép hình): đầu hổ KHỔNG LỒ bằng lửa cỡ hơn thân người, phóng từ cánh tay ra; chỉ mắt, nanh và viền hàm là trắng rực, còn lại là mảng lửa. Đề xuất dùng cho Phục Hổ Hống (thay ý hổ nguyên con đứng cạnh).
