@@ -74,3 +74,5 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 **Giảm VFX nội tại (chủ game chốt):** Bách Bát Liên Châu là biểu tượng của phái, KHÔNG bỏ hay giảm. Vuốt Hổ Trảo giữ vì hiếm (chỉ khi xé giáp, 9 giây một lần mỗi con). Viền sáng của V mỏng còn khoảng một nửa và nhạt hơn. Lửa Xả Thân: ĐÃ BỎ (chủ game), tác dụng giữ nguyên, thanh máu báo là đủ.
 
 **Hổ Khiếu thành cứu mạng (chủ game duyệt):** `PMHO` bt 1 giây bất tử, day 200 (đẩy văng), hồi 30 giây. Số TẠM.
+
+**Gộp nội tại (chủ game duyệt):** Xả Thân + Hổ Khiếu = Tuyệt Cảnh Hổ Khiếu (`tc_auto`, icon hổ gầm sẵn có). Ô trống = Niệm Châu Hồi Nguyên (`tc_pas5`, `pmHoiNguyen`), không VFX, tạm dùng icon trái tim đeo châu; prompt icon riêng ở `goi_gpt/PROMPT_ICON_HOI_NGUYEN.md`.

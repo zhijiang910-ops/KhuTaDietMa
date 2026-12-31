@@ -13,8 +13,8 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 | Nội tại 1 | Bách Bát Liên Châu | mỗi đòn trúng thêm một hạt, càng nhiều hạt đánh càng nhanh; đủ 108 hạt: Q kế ném vòng tràng hạt khổng lồ (to gấp đôi, xoáy lâu gấp đôi); ngừng 2 giây thì mất dần |
 | Nội tại 2 | Kim Cang Phá Tà | xuyên 20% giáp, +10% bạo kích |
 | Nội tại 3 | Phục Hổ Trảo (sửa 31/12) | quái thường +10% sát thương; Tinh Anh, Thủ Lĩnh, Trùm: bạo kích gọi vuốt hổ XÉ VỠ SẠCH GIÁP 4 giây, chờ 5 giây mới vỡ lại. Vuốt chỉ hiện lúc xé giáp (chủ game: hay nhưng hiện nhiều sợ nhàm). Không còn cào thêm 40% mỗi bạo kích |
-| Nội tại 4 | Xả Thân Hàng Ma | dưới 40% máu: hút máu gấp đôi, +15% sát thương |
-| Nội tại 5 | Phục Hổ Hống | máu dưới 20% và có quái ở gần thì tự gầm: bất tử 1 giây, 120% ATK quanh người, đẩy văng quái thường, choáng 0,6 giây; hồi 30 giây (đổi 02/01, trước là 3 quái áp sát, hồi 9 giây) |
+| Nội tại 4 | Niệm Châu Hồi Nguyên (mới 02/01, id `tc_pas5`) | Q hoặc C2 tiêu hạt châu thì hồi máu: cứ 36 hạt 4%, đủ 108 hạt 12% |
+| Nội tại 5 | Tuyệt Cảnh Hổ Khiếu (gộp Xả Thân và Hổ Khiếu 02/01, id `tc_auto`) | máu dưới 40%: +15% sát thương, hút máu 5%; máu dưới 20% và có quái ở gần thì tự gầm: bất tử 1 giây, 120% ATK quanh người, đẩy văng quái thường, choáng 0,6 giây; hồi 30 giây (đổi 02/01, trước là 3 quái áp sát, hồi 9 giây) |
 
 **BỎ ẤN (chủ game 31/12):** nhiều trigger quá lộn xộn, ấn để riêng cho Mao Sơn. Hạt châu là cơ chế duy nhất. Kim Cang Phá Tà luôn có, không cần điều kiện. Khung: 4 chủ động, 1 buff, 5 nội tại (Hổ Hống chủ game chuyển từ trigger sang nội tại), 1 Lướt. Mọi chỗ dưới đây còn nhắc ấn là cũ.
 
