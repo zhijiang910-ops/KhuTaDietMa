@@ -8,6 +8,8 @@ Mỗi dòng: ngày · quyết định · nơi có chi tiết. Không hỏi lại
 - 02/12 · Phái `FINAL_LOCKED` (Mao Sơn, Thiên Cương, Trảm Yêu, Phá Sát, Truy Nguyệt) không sửa asset/logic khi chưa có lệnh · `SECT_STATUS.json`
 - 05/12 · Ẩn tạm Câu Hồn Điện, Bạch Cốt Uyên (`SECT_HIDDEN`) · `CLAUDE.md`
 - 06/12 · Cấp mở Lv90 (trần 180), 8 ô trang bị (Nhẫn và Ngọc bội tách) · `CLAUDE.md`
+- 31/12 · KHUNG BỘ CHIÊU mỗi phái (Remake 2.0): 4 chủ động (Q F C X), 1 buff (V), 4 nội tại, 1 Lướt, 1 trigger tự động. Phục Ma: Phục Hổ Hống tính là nội tại nên 5 nội tại, không có trigger. Không thêm trigger chồng lên nhau
+- 31/12 · Mỗi phái MỘT cơ chế riêng: Phục Ma = 108 hạt châu; ẤN chỉ của Mao Sơn, các phái khác không dùng ấn. Phục Ma đã bỏ hẳn ấn
 
 ## Dị Sự (Event Engine) · chi tiết `RANDOM_HORROR_EVENTS.md` mục 13–15
 - 06/12 · Dị Sự thay HOÀN TOÀN Kỳ Ngộ cũ; 5 Dị Sự được duyệt (Quỷ Tân Nương, Huyết Quan, Âm Binh Mượn Đường, Quỷ Đả Tường, Quỷ Thị); không thêm asset mới giai đoạn đầu

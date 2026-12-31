@@ -24,7 +24,7 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 (Xong 31/12: tầm C đánh thường 96 → 78 theo hình, Q đã khớp, gỡ `vfx_f_moc.webp`.) Icon cả bộ; cân bằng so 4 phái qua 5 ải; thử iPhone thật.
 
 ## Cách kiểm
-- `cong_cu/claude/remake/`: `unit.js` (20/20), `p0_core.js` (14/14), `parity.js <game bản cũ> <game> quyen_kit|ms_kit` (lệch 0).
+- `cong_cu/claude/remake/`: `unit.js` (20/20), `p0_core.js` (14/14), `parity.js <game bản cũ> <game> quyen_kit|ms_kit` (`ms_kit` lệch 0; `quyen_kit` lệch từ 31/12 vì đã xóa hình bản cũ, xem `SOAT_31_12.md`).
 - Script chụp: `cong_cu_kiem/` (bản sao từ thư mục tạm, đường dẫn trong đó phải sửa): `f2.js` F phải, `ft.js` F trái, `abc4.js`, `v.js`, `h5.js` hạt châu, `x.js`, `d.js`, `q3.js`; `bang.py <thư mục> <khung,...> 270` ghép bảng ảnh.
 - Đóng gói hình: `cong_cu/claude/phuc_ma/dong_goi_gang.py`, đo cỡ đầu `do_dau_moi.py`. Đổi file cùng tên phải tăng `?v=`.
 

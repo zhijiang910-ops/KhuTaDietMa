@@ -1,8 +1,8 @@
-// Quay ấn 1-2-3 tầng, nổ ấn, vuốt: node an_vuot.js <ra>
+// Quay Phục Hổ Trảo: node vuot.js <ra>
 const L=require('../../../cong_cu/claude/rec_lib');const O=process.argv[2];(async()=>{const {b,pg,errs}=await L.open(require('path').resolve(__dirname+'/../../../game'),{gender:'nam',w:852,h:393,forge:6,dsf:2,compat:false});require('fs').mkdirSync(O,{recursive:true});
 await pg.addInitScript(()=>{const o=JSON.parse(localStorage.getItem('tdst'));o.prof.sect='thiencuong';o.prof.weapon='quyen';localStorage.setItem('tdst',JSON.stringify(o))});
 await pg.goto('http://game.test/?hw=1');await pg.waitForTimeout(2500);await pg.evaluate(()=>TDST.EV("newRun(true);startWave(2)"));for(let i=0;i<60;i++){await pg.waitForTimeout(200);if(await pg.evaluate(()=>!window.__LOADING&&TDST.G&&TDST.G.state==='play'))break}await pg.waitForTimeout(600);
 await pg.evaluate(()=>{clearInterval(__auto);const E=x=>TDST.EV(x),G=TDST.G,P=TDST.P;G.ttlHold=0;G.enemies.length=0;for(const [x,y] of [[75,0],[150,18],[-95,6]])E(`spawnEnemy('cuongthi',P.x+${x},P.y+${y})`);window.ES=G.enemies.slice();ES.forEach(e=>{e.hp=e.mhp=1e6;e._x=e.x;e._y=e.y});const p=P.kit.pas.find(x=>x.def.id==='tc_pas4_bachho');p.on=true;E('recalc()');P.facing=1});
-for(let n=0;n<95;n++){await pg.evaluate(n=>{const G=TDST.G,P=TDST.P;for(let q=0;q<2;q++){const f=n*2+q;for(const t of [6,30,54])if(f===t)ES.forEach(e=>{window.Q=e;TDST.EV('chuSaAdd(Q,1)')});if(f===90)ES.forEach(e=>{window.Q=e;TDST.EV('detonateChuSa(Q)')});if(f===140)ES.forEach(e=>{e._trao=0;window.Q=e;TDST.EV('pmTrao(Q,60)')});
+for(let n=0;n<20;n++){await pg.evaluate(n=>{const G=TDST.G,P=TDST.P;for(let q=0;q<2;q++){const f=n*2+q;if(f===10)ES.forEach(e=>{e._trao=0;window.Q=e;TDST.EV('pmTrao(Q,60)')});
 P.hp=TDST.S.hp;G.evT=1e9;G.spawnQ=[];P.kit.basic.cd=1e9;for(const s of P.kit.act)s.cd=99;for(const e of G.enemies)if(!ES.includes(e))e.dead=true;ES.forEach(e=>{e.x=e._x;e.y=e._y});__step(1000/60)}},n);await pg.screenshot({path:O+'/'+String(n).padStart(3,'0')+'.jpg',type:'jpeg',quality:86})}
 console.log(errs.filter(e=>!/404|Failed/.test(e)));await b.close()})()

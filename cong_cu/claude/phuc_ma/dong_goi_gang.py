@@ -16,9 +16,9 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('C6_phanh_trung_don',3.18,[('phanh',('chan',-56),.40),('dau1',('chan',-56),.36),('dau2',('chan',-56),.44)]),
  ('C7_guc',2.98,[('guc1',('trai',-90),.41),('guc2',('trai',-102),.48),('guc3',('trai',-120),None)]),
  ('D1_nem_hat',3.03,[('nem1',('chan',-56),.38),('nem2',('chan',-56),.38),('nem3',('chan',-56),.38)]),
- ('D2a_phi_cuoc',1.82,[('bay1',('trai',-82),.42),('bay2',('trai',-90),.48),('bay3',('trai',-74),.45)]),
+
  ('D2b_dam',1.82,[('dam1',('trai',-93),.39),('dam2',('chan',-59),.40),('dam3',('chan',-56),.38)]),
- ('D3_trung_gian',3.45,[('bay2b',('trai',-72),.40),('dam1b',('trai',-68),.43)]),
+ ('D3_trung_gian',3.45,[('bo_',('trai',-72),.40),('dam1b',('trai',-68),.43)]),
  ('D4a_lien_hoan',1.73,[('lh1',('chan',-56),.39),('lh2',('chan',-56),.39),('lh3',('chan',-56),.39),('lh4',('chan',-56),.42)]),
  ('D4b_lien_hoan',1.73,[('lh5',('chan',-56),.39),('lh6',('chan',-56),.43),('lh7',('chan',-56),.39),('lh8',('trai',-80),.38)]),
  ('D5_dap_gang',4.0,[('vg1',('chan',-56),.40),('vg3',('chan',-56),.40),('vg4',('chan',-56),.40),('vg2',('chan',-56),.40)]),
@@ -28,13 +28,15 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('D9a_chay_dam_xa_2',3.05,[('xd4',('trai',-64),.38),('xd5',('trai',-51),.38),('xd6',('trai',-79),.38)]),
  ('D9b_chay_dam_gan_1',3.05,[('gd1',('trai',-64),.38),('gd2',('trai',-53),.38),('gd3',('trai',-71),.38)]),
  ('D9b_chay_dam_gan_2',3.05,[('gd4',('trai',-65),.38),('gd5',('trai',-52),.38),('gd6',('trai',-79),.38)]),
+ # bay đá bản sửa găng, bỏ dải vải sau lưng (tấm 3,4 px mỗi px nhân vật)
+ ('D12_bay_1',3.4,[('bay1',('trai',-87),.42),('bay2',('trai',-90),.48)]),('D12_bay_2',3.4,[('bay2b',('trai',-75),.40),('bay3',('trai',-78),.45)]),
  ('D11_dam_cuoi',3.4/1.045,[('vs6',('chan',-56),.38)]),   # thay vs6 của D8 (hai dải đỏ sau lưng)
  # Lướt: dùng dáng 1, 3, 4 của tấm (dáng 2 chân sọc đỏ đổi bên)
  ('D10_luot_1',3.5,[('lu1',('trai',-117),.40)]),
  ('D10_luot_2',3.5,[('lu2',('trai',-142),.42),('lu3',('trai',-96),.38)])]
 # chỉnh tỉ lệ từng khung cho CỠ ĐẦU bằng khung đứng 1 (đo bằng do_dau.py; > 1 = đầu đang to, thu thêm). Thêm khung mới phải đo lại
 KD={'dung2':.985,'chay1':1.01,'chay2':1.02,'chay3':.99,'chay5':.98,'chay6':.98,'a1':.99,'a2':1.02,'b1':.99,'b2':.99,'da1':.965,'da2':.965,'da3':.965,'phanh':1.02,'x2':1.01,
- 'nem1':1.045,'nem2':1.045,'nem3':1.045,'bay1':1.06,'bay2':1.06,'bay3':1.06,'dam1':1.035,'dam2':1.065,'dam3':1.06,'bay2b':1.02,'dam1b':1.04,**{'lh%d'%k:1.048 for k in range(1,9)},**{'vs%d'%k:1.045 for k in range(1,7)},**{'vg%d'%k:1.085 for k in range(1,5)},'xd1':1.014,'xd2':1.021,'xd3':.998,'xd4':1.003,'xd5':.996,'xd6':.999,'gd1':1.012,'gd2':1.019,'gd3':.998,'gd4':1.001,'gd5':.995,'gd6':.998}
+ 'nem1':1.045,'nem2':1.045,'nem3':1.045,'dam1':1.035,'dam2':1.065,'dam3':1.06,'dam1b':1.04,**{'lh%d'%k:1.048 for k in range(1,9)},**{'vs%d'%k:1.045 for k in range(1,7)},**{'vg%d'%k:1.085 for k in range(1,5)},'xd1':1.014,'xd2':1.021,'xd3':.998,'xd4':1.003,'xd5':.996,'xd6':.999,'gd1':1.012,'gd2':1.019,'gd3':.998,'gd4':1.001,'gd5':.995,'gd6':.998}
 import cv2
 def chinh_do(a,g=None):   # kéo màu đỏ (đai, sọc, dây tay) về đúng khung đứng; g=None thì trả màu mẫu
     o=a[...,3]>220;Lb=cv2.cvtColor((a[...,:3]/255).astype('float32'),cv2.COLOR_RGB2LAB);l,x,y=Lb[...,0],Lb[...,1],Lb[...,2];h=np.degrees(np.arctan2(y,x))
@@ -86,7 +88,8 @@ for f,z0,K in L:
     a=np.ascontiguousarray(a)
     a=go_tim(a)
     if GD is None:GD=chinh_do(a)
-    elif n=='vs6':q0_=go_tim(goc_);a=chinh_do(a,GD);k_=round(a.shape[0]*.40);a[:k_]=q0_[:k_]   # tóc dáng này có ánh nâu đỏ, cân màu đỏ ăn nhầm: chỉ cân từ thân xuống
+    elif n in('vs6','bay1','bay2','bay2b','bay3'):   # tóc các tấm sửa có ánh nâu đỏ, cân màu đỏ ăn nhầm: tóc giữ màu gốc
+      q0_=go_tim(goc_);a=chinh_do(a,GD);k_=round(a.shape[0]*.46);u_=cv2.cvtColor((q0_[:k_,:,:3]/255).astype('float32'),cv2.COLOR_RGB2LAB);w_=np.clip((23-u_[...,1])/4,0,1)*np.clip((52-u_[...,0])/6,0,1);a[:k_,:,:3]=np.round(q0_[:k_,:,:3]*w_[...,None]+a[:k_,:,:3]*(1-w_[...,None]))
     else:a=chinh_do(a,GD)
     r={'im':Image.fromarray(np.ascontiguousarray(a)),'ox':ox,'oy':-m.height}
     if n in('a2','b2'):
@@ -120,7 +123,7 @@ for k in range(1,SO):
     w=cv2.remap(q0,(X-dx*z).astype('float32'),(Y-dy*z).astype('float32'),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT);w=np.clip(w,0,None);w[...,3]=np.minimum(w[...,3],1)
     m=thu(w,z);a=chinh_do(go_tim(np.ascontiguousarray(keo5(np.array(m),G,round(m.height*.38)))),GD);F['tho%d'%k]={'im':Image.fromarray(a),'ox':F['dung1']['ox'],'oy':-m.height}
 del F['dung2'],F['dung3']
-for n in('lh6','lh7','lh8','vs2'):del F[n]   # bỏ: không dáng nào dùng (31/12)
+for n in('lh6','lh7','lh8','vs2','bo_'):del F[n]   # bỏ: không dáng nào dùng (31/12)
 del F['vs4']   # bỏ: vẽ nhầm tay xa đấm
 del F['b1']   # bỏ: dáng dài người, tay to; đòn đấm tay gần lấy đà bằng lh1
 ten=list(F);rec=[F[n] for n in ten];A=xep(rec,2048);O=R+'game/assets_v2/phuc_ma/';A.save(O+'atlas.webp',lossless=True,quality=90,method=6)
