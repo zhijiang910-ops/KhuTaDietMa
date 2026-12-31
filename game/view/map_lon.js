@@ -1,5 +1,6 @@
 /* 31/12 MAP LỚN HOANG THÔN (chủ game: map cũ quá ngắn, đi một tí là đụng). MỘT thế giới liền cho cả 5 ải, mỗi ải bắt đầu ở một khu.
  * Nguyên tắc: đất trống là chính; vật cản gom thành KHU ở xa nhau; giữa các khu chỉ có vật lẻ cách nhau xa; đèn dọc đường mòn dẫn hướng. Mọi số TẠM.
+ * Quan tài, hũ, thùng KHÔNG đặt ở đây: chúng là vật đập được (VAT trong index.html), tránh nhầm với đồ trang trí.
  * Chỉ sinh dữ liệu vật (decor); vẽ, va chạm, cắt theo camera dùng lại engine map cũ. */
 (function () {
   'use strict';
@@ -7,10 +8,10 @@
   /* khu: [tên, x, y, vật lớn, vật vừa]. Vật lớn đặt quanh sân đánh, vừa lọt mép màn hình (760x520 px), sân giữa trống */
   var KHU = [
     ['Cổng Làng', 1900, 6700, ['Am_nha2', 'Dp_ht_xe', 'Dp_tuongvo', 'Am_nha1'], ['Dp_phuonrach', 'Dp_ht_den', 'Dp_da', 'Am_caykho2']],
-    ['Xóm Hoang', 4800, 2700, ['Am_nha1', 'Am_nha2', 'Am_nha1', 'Am_nha2', 'Am_nha1', 'Dp_ht_mieu'], ['Dp_ht_hu', 'Dp_ht_xe', 'Am_caykho1', 'Am_denlong']],
+    ['Xóm Hoang', 4800, 2700, ['Am_nha1', 'Am_nha2', 'Am_nha1', 'Am_nha2', 'Am_nha1', 'Dp_ht_mieu'], ['Dp_ht_xe', 'Am_caykho1', 'Am_denlong']],
     ['Đồng Khô', 7300, 6500, ['Am_caykho1', 'Am_caykho2', 'Dp_ht_xe', 'Am_caykho1'], ['Dp_caychet', 'Dp_da', 'Dp_phuonrach']],
-    ['Nghĩa Địa', 9900, 2700, ['Am_caykho1', 'Am_quantai1', 'Am_quantai2', 'Dp_ht_mieu', 'Am_quantai1'], ['Am_bia1', 'Am_bia2', 'Dp_bia', 'Am_bia1', 'Am_bia2', 'Dp_bia', 'Am_quantai3']],
-    ['Mộ Tổ', 12200, 6500, ['Dp_tuongvo', 'Am_quantai1', 'Dp_tuongvo', 'Am_quantai2', 'Am_caykho1'], ['Dp_bia', 'Dp_phuonrach', 'Am_quantai3', 'Dp_ht_den']]
+    ['Nghĩa Địa', 9900, 2700, ['Am_caykho1', 'Dp_ht_mieu', 'Am_caykho2', 'Dp_tuongvo'], ['Am_bia1', 'Am_bia2', 'Dp_bia', 'Am_bia1', 'Am_bia2', 'Dp_bia']],
+    ['Mộ Tổ', 12200, 6500, ['Dp_tuongvo', 'Am_caykho2', 'Dp_tuongvo', 'Dp_ht_mieu', 'Am_caykho1'], ['Dp_bia', 'Dp_phuonrach', 'Dp_ht_den']]
   ];
   window.MAPLON = {
     W: W, H: H, KHU: KHU, bat: KHU.map(function (k) { return [k[1], k[2]]; }),
@@ -31,7 +32,7 @@
       for (x = 350; x < W; x += 700) for (y = 350; y < H; y += 700) {
         var px = x + rr(-190, 190), py = y + rr(-190, 190), t = R(); if (px < 160 || py < 200 || px > W - 160 || py > H - 140 || !xa(px, py, 1250)) continue;
         if (t < 0.4) add(pk(['Am_caykho1', 'Am_caykho2', 'Dp_caychet', 'Dp_da', 'Dp_da', 'Dp_bia']), px, py, rr(1.4, 1.9), true);
-        else if (t < 0.54) { add(pk(['Am_caykho1', 'Dp_ht_xe', 'Am_quantai2', 'Dp_tuongvo']), px, py, 1.7, true); for (k = 0; k < 2; k++) add(pk(['Dp_da', 'Am_bia2', 'Dp_caychet']), px + rr(170, 240) * (k ? 1 : -1), py + rr(-70, 90), 1.1, true); }
+        else if (t < 0.54) { add(pk(['Am_caykho1', 'Dp_ht_xe', 'Dp_tuongvo']), px, py, 1.7, true); for (k = 0; k < 2; k++) add(pk(['Dp_da', 'Am_bia2', 'Dp_caychet']), px + rr(170, 240) * (k ? 1 : -1), py + rr(-70, 90), 1.1, true); }
       }
       /* đường mòn: đèn lồng hai bên, dẫn từ khu này sang khu kế */
       for (k = 0; k < KHU.length - 1; k++) {

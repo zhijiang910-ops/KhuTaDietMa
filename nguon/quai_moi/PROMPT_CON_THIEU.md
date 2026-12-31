@@ -45,17 +45,12 @@ Hàng 3: (9) dừng lại, dựng ván lên, (10) trúng đòn: ván nứt, mả
 Độ phân giải cao nhất.
 
 
-## 7. Huyết Thi Vương, mẫu đứng lần 2 · kèm HUYET_THI_VUONG_mau1.png
-Mẫu 1 chưa ra chất boss (chủ game): dáng người thường mặc giáp, đứng thẳng, bóng hình chữ nhật, xám đều, đầu to. Sửa: đầu nhỏ còn khoảng 19% chiều cao để thân trông khổng lồ, dáng chồm, bất đối xứng, cõng quan tài.
+## 7. Huyết Thi Vương, mẫu lần 3 · kèm HUYET_THI_VUONG_mau2.png
+Mẫu 2: chủ game khen đẹp, chê ý vác quan tài (quan tài nhỏ hơn người, tướng quân tự vác quan tài vô lý). Bỏ quan tài khỏi người; 2 quan tài chỉ xuất hiện trong trận lúc còn 70% máu.
 ```
-Ảnh kèm là bản nháp, chỉ GIỮ: gương mặt cương thi mắt đỏ, mão có cánh, bùa cháy trên trán, giáp vảy đen gỉ, áo đỏ máu, xích sắt, và nét vẽ. Bỏ hoàn toàn dáng đứng và thân hình cũ, vì trông như người lính bình thường. Vẽ lại nó thành một BOSS KHỔNG LỒ: HUYẾT THI VƯƠNG.
-Vẽ MỘT nhân vật, nền xám trơn #808080, không chữ, không bóng. Nhìn nghiêng, quay mặt sang TRÁI, trọn người trong khung.
-THÂN HÌNH: quái vật khổng lồ cao gấp đôi người. Đầu kể cả mão NHỎ, chỉ khoảng 19% chiều cao, cúi thấp và chìm giữa hai vai. Vai và lưng gù đồ sộ là chỗ rộng nhất, hông hẹp, chân dạng rộng khuỵu gối, cả người chồm ra trước như sắp vồ. Không đứng thẳng.
-BA ĐIỂM NHẬN DẠNG, to và rõ, nhìn cái bóng đen cũng nhận ra:
-(1) CÁNH TAY PHÍA TRƯỚC khổng lồ, to gấp ba tay kia, thịt đỏ máu phình ra làm nổ tung giáp tay, bàn tay gần chạm đất, năm vuốt đen dài như lưỡi liềm.
-(2) CÕNG TRÊN LƯNG một cỗ quan tài đỏ sẫm vỡ nắp, xích sắt to quấn chéo qua ngực, quan tài chĩa xiên cao hơn đầu.
-(3) Ngực giáp toác một đường lớn, bên trong QUẢ TIM MÁU đỏ sáng, là chỗ sáng nhất trên người.
-CHI TIẾT PHỤ: tay sau bình thường, da xanh xám, nắm đoạn xích đứt; áo đỏ máu rách thành dải dài kéo lê phía sau; tóc đen dài xõa; máu nhỏ từ hàm; giáp chỉ còn ở vai sau, hông và một bên chân.
-MÀU: khối giáp gần như đen, thịt và áo đỏ máu đậm, da mặt xanh xám. Tương phản mạnh, không xám đều. Bỏ hết đinh nhỏ trên vai.
-Kinh dị cổ trang phương Đông. Không cánh tay phơi cơ kiểu người lột da, không giáp hiệp sĩ, không lửa, không hào quang, không vũ khí. Độ phân giải cao nhất.
+Ảnh kèm là boss HUYẾT THI VƯƠNG gần chốt. Giữ Y NGUYÊN nét vẽ, gương mặt, mão có cánh, bùa cháy, quả tim đỏ sáng giữa ngực, giáp, áo đỏ rách, dáng gù chồm tới và hai chân. Chỉ sửa ba chỗ:
+(1) BỎ HẲN CỖ QUAN TÀI trên lưng. Thay bằng tấm lưng gù đồ sộ phủ giáp vảy đen nứt vỡ, tóc đen dài xõa xuống và áo choàng đỏ máu rách tả tơi bay ra phía sau, giúp thân trên trông to và rộng nhất.
+(2) CÁNH TAY PHÍA TRƯỚC to đều và mạnh từ vai tới bàn tay, gấp ba tay kia: vai u lên, bắp tay và cẳng tay phình thịt đỏ máu xuyên qua mảnh giáp vỡ, bàn tay khổng lồ gần chạm đất, năm vuốt đen dài. Không có đoạn nào bị thắt nhỏ.
+(3) XÍCH: vài sợi xích sắt đứt quấn chéo ngực và hông, đầu xích buông thõng, như vừa giật đứt để thoát ra.
+MỘT nhân vật, nền xám trơn #808080, không chữ, không bóng, không giọt máu bay rời, trọn người trong khung, quay mặt sang TRÁI. Độ phân giải cao nhất.
 ```

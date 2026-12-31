@@ -7300,7 +7300,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  </div>
 </section>
 
-<script src="view/map_lon.js?v=3"></script>
+<script src="view/map_lon.js?v=4"></script>
 <script src="view/quai_moi.js?v=3112v"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm3"></script><script src="core/ai.js?v=rm15"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm10"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
@@ -9848,7 +9848,7 @@ function castHuman(dt){
  if(u.lvl&&!u._hold)u.cd-=dt;
  if(castQueuedHumanSkill())return;
  if(k.basic.cd<=0&&!(LAB.dps&&LAB.dps.noBasic)){
-  const _rg=chOn()?chRng():k.basic.def.range;const tg=nearest(P.x,P.y,_rg*Ar())||nearBrk(P.x,P.y,_rg*Ar()*0.8);
+  const _rg=chOn()?chRng():k.basic.def.range;const tg=nearest(P.x,P.y,_rg*Ar())||nearBrk(P.x,P.y,_rg*Ar()*(mapLon()?1:0.8));
   if(tg&&P.dashT<=0&&!P.swordCut&&P.av<=0&&!(P._cLock&&P._cLock.until>G.t)&&!(P._vkp2&&G.t-P._vkp2.t0>2.05&&G.t-P._vkp2.t0<3.45)){
    k.basic.def.cast(tg,k.basic);P._abcN=((P._abcN||0)%3)+1;P._abcT=G.t;k.basic.cd=Math.max(k.basic.def.cd,BASIC_BASE_CD)/asp;P.hpN=(P.hpN||0)+1;if(P.hpN%3===0)hpSummon();
   }
@@ -10814,7 +10814,8 @@ const BRK={jar:{src:'assets/map/brk_jar.png',hp:1,sc:1.35,r:12,sh:['#4a2e1e','#8
  barrel:{src:'assets/map/brk_barrel.png',hp:2,sc:1.4,r:13,sh:['#6a4a2a','#a07040','#3a2a18'],dr:[.35,.28,.025],trap:.07},
  crates:{src:'assets/map/brk_crates.png',hp:3,sc:1.3,r:22,sh:['#6a4a2a','#b08048','#3a2a18'],dr:[.55,.45,.045],trap:.09},
  cotbang:{src:ICE_SRC,hp:12,sc:1.7,r:20,sh:['#bfe8ff','#ffffff','#6ab0e0'],dr:[0,0,0],trap:0},
- ruong:{src:RUONG_SRC,hp:3,sc:0.27,r:18,sh:['#6a3a18','#d9a43a','#3a1a08'],dr:[.45,.4,.1],trap:.15}};
+ ruong:{src:RUONG_SRC,hp:3,sc:0.27,r:18,sh:['#6a3a18','#d9a43a','#3a1a08'],dr:[.45,.4,.1],trap:.15},
+ quantai:{src:'assets/map/Am_quantai1.png',hp:4,sc:1.4,r:34,sh:['#5a1416','#8a2a24','#2a0c0c'],dr:[0,0,0],trap:0}};
 const BRK_MAP={
  amdia:['jar','jar','jar','vase','barrel','crates','ruong'],
  tuyetson:['vase','vase','jar','barrel','crates','ruong'],
@@ -10834,19 +10835,46 @@ const BRK_MAP={
  tran:['vase','vase','jar','jar','barrel','barrel','crates','ruong'],
  hoa:['jar','jar','jar','barrel','barrel','crates','ruong']};
 const BIMG={};for(const k in BRK){const i=new Image();i.src=BRK[k].src;BIMG[k]=i}
-function brkSpot(far){for(let t=0;t<40;t++){const lon=MAPS[G.cfg.map]&&MAPS[G.cfg.map].lon,x=lon?clamp(P.x+RNG.range('event',-1300,1300),160,AW-160):RNG.range('event',160,AW-160),y=lon?clamp(P.y+RNG.range('event',-900,900),220,AH-140):RNG.range('event',220,AH-140);const dp=Math.hypot(x-P.x,y-P.y);if(dp<(far?Math.min(Math.max(VW,VH)/ZOOM*0.6,HT.on?420:1e9):140))continue;if(HT.on&&HT.ready&&htS(x,y)<34)continue;/* 09/12 MAP-HTND */
+function brkSpot(far){for(let t=0;t<40;t++){const x=RNG.range('event',160,AW-160),y=RNG.range('event',220,AH-140);const dp=Math.hypot(x-P.x,y-P.y);if(dp<(far?Math.min(Math.max(VW,VH)/ZOOM*0.6,HT.on?420:1e9):140))continue;if(HT.on&&HT.ready&&htS(x,y)<34)continue;/* 09/12 MAP-HTND */
   if(G.brk.some(b=>!b.dead&&Math.hypot(b.x-x,b.y-y)<90))continue;
   if(decor.some(d=>d.col&&x>d.x+d.col[0]-30&&x<d.x+d.col[2]+30&&y>d.y+d.col[1]-30&&y<d.y+d.col[3]+30))continue;return{x,y}}return null}
 function addBrk(far,cluster){if(MAPS[G.cfg.map]&&MAPS[G.cfg.map].mask)return;const L=BRK_MAP[G.cfg.map]||BRK_MAP.hoa;const p=brkSpot(far);if(!p)return;const n=cluster?1+((RNG.event()*3)|0):1;
  for(let i=0;i<n;i++){const k=RNG.pick('event',L),d=BRK[k];G.brk.push({isBrk:1,k,x:p.x+(i?RNG.range('event',-34,34):0),y:p.y+(i?RNG.range('event',-18,18):0),r:d.r,hp:d.hp,mhp:d.hp,fl:0,iv:0,dead:false,bt:0,kx:0,ky:0})}}
-function spawnBrk(){G.brk=[];if(ht2On()){ht2Dst();return}/* map DEV có mặt nạ: chỉ 6 vật phá cố định (trước đây chế độ Lịch Luyện bị xóa mất ở đây) */for(let i=0;i<3;i++)addBrk(false,false);G.brkT=RNG.range('event',14,20)}
-function brkDirector(dt){if(MAPS[G.cfg.map]&&MAPS[G.cfg.map].lon)for(const b of G.brk)if(!b.dead&&Math.hypot(b.x-P.x,b.y-P.y)>2400)b.dead=true;/* map lớn: bỏ lại quá xa thì thôi, để rải cái mới gần người chơi */G.brkT-=dt;if(G.brkT<=0){G.brkT=RNG.range('event',16,24);if(G.brk.filter(b=>!b.dead).length<5)addBrk(true,RNG.event()<.15)}}
+function spawnBrk(){G.brk=[];if(mapLon()){vatRai();return}if(ht2On()){ht2Dst();return}/* map DEV có mặt nạ: chỉ 6 vật phá cố định (trước đây chế độ Lịch Luyện bị xóa mất ở đây) */for(let i=0;i<3;i++)addBrk(false,false);G.brkT=RNG.range('event',14,20)}
+function brkDirector(dt){if(mapLon())return;G.brkT-=dt;if(G.brkT<=0){G.brkT=RNG.range('event',16,24);if(G.brk.filter(b=>!b.dead).length<5)addBrk(true,RNG.event()<.15)}}
+/* ===== 31/12 VẬT TƯƠNG TÁC trên map lớn (chủ game): đập đồ cũ để tìm vận may, có hên có xui. Tỉ lệ % mỗi loại, cộng đủ 100, số TẠM.
+   xu: Đồng Tệ + kinh nghiệm · mau/nl: cầu Máu, Nội lực · lieu: nguyên liệu · thuoc: thuốc hoặc đan · do: trang bị (tối đa 2 mỗi ải) · xui: một thứ trong d.x
+   Luật công bằng: xui không giết người (máu dưới 25% thì độc đổi thành chậm), không bị hai lần xui trong 6 giây, nguyên liệu tối đa 2 mỗi ải. */
+const VAT={jar:{n:'Bình rượu cũ',xu:30,mau:28,nl:10,lieu:8,thuoc:8,do:1,xui:15,x:['say','say','doc']},
+ vase:{n:'Hũ tro cốt',xu:28,mau:12,nl:26,lieu:10,thuoc:6,do:2,xui:16,x:['doc','lanh']},
+ barrel:{n:'Thùng gỗ mục',xu:30,mau:22,nl:14,lieu:16,thuoc:8,do:3,xui:7,x:['lanh']},
+ crates:{n:'Kiện hàng bỏ lại',xu:20,mau:16,nl:12,lieu:26,thuoc:12,do:7,xui:7,x:['doc']},
+ ruong:{n:'Rương cũ',xu:8,mau:10,nl:8,lieu:28,thuoc:16,do:18,xui:12,x:['say','doc']},
+ quantai:{n:'Quan tài',xu:6,mau:8,nl:6,lieu:26,thuoc:10,do:22,xui:22,x:['xac','xac','doc']}};
+if(!PARITY){Object.assign(BRK.vase,{src:'assets/map/Dp_ht_hu.png',sc:.34,r:16,sh:['#4a3a24','#8a7348','#2a2016']});BIMG.vase.src=BRK.vase.src}/* bỏ hũ sứ xanh trắng: lạc tông map */
+const VAT_RAI=['jar','jar','jar','jar','vase','vase','vase','barrel','barrel','crates','crates','ruong','quantai','quantai'];
+const mapLon=()=>!PARITY&&!!(G&&MAPS[G.cfg.map]&&MAPS[G.cfg.map].lon);
+function vatRai(){/* mỗi ải rải lại: vài món gần chỗ bắt đầu để thấy ngay, còn lại khắp map */G.vLieu=0;G.vXui=-9;const put=(x,y)=>{if(x<160||y<220||x>AW-160||y>AH-140||G.brk.some(b=>Math.hypot(b.x-x,b.y-y)<150)||decorSolidAt(x,y,34))return;const k=RNG.pick('event',VAT_RAI),d=BRK[k];G.brk.push({isBrk:1,vat:1,k,x,y,r:d.r,hp:d.hp,mhp:d.hp,fl:0,iv:0,dead:false,bt:0,kx:0,ky:0})};
+ for(let i=0;i<7;i++){const a=RNG.event()*TAU,r=RNG.range('event',240,900);put(P.x+Math.cos(a)*r*1.2,P.y+Math.sin(a)*r*0.8)}for(let i=0;i<70;i++)put(RNG.range('event',200,AW-200),RNG.range('event',260,AH-180))}
+function vatVo(b){const V=VAT[b.k],nem=(k,it,v)=>G.orbs.push({x:b.x,y:b.y,k,v:v||1,it,vx:RNG.range('loot',-50,50),vy:RNG.range('loot',-50,50),mag:0,t:0}),luck=Math.min(.5,(S.luck||0)*0.01),noi=(t,k)=>num(b.x,b.y-46,t,k||'p');
+ let r=RNG.loot()*100,o='xu';for(const k of['xui','do','thuoc','lieu','nl','mau']){const w=k==='xui'?V.xui*(1-luck):V[k];if(r<w){o=k;break}r-=w}
+ if(o==='xui'&&G.t-G.vXui<6)o='xu';if(o==='do'&&(G.wGear||0)>=2)o='thuoc';if(o==='lieu'&&G.vLieu>=2)o='xu';
+ if(o==='do'){G.wGear=(G.wGear||0)+1;nem('gear',makeItem(G.stage||1,brkTier(S.luck||0)))}
+ else if(o==='thuoc'){if(RNG.loot()<.5)nem('pot',RNG.loot()<.55?'hp':'mp');else nem('dan',RNG.loot()<.5?'hothe':'cuong')}
+ else if(o==='lieu'){G.vLieu++;const q=RNG.loot();nem('mat',q<.5?'duoc':q<.85?'thiet':'hiem')}
+ else if(o==='mau'||o==='nl'){for(let i=0;i<(b.k==='quantai'?3:2);i++)dropOrb(b.x+RNG.range('loot',-14,14),b.y,o==='mau'?'hp':'mp',1)}
+ else if(o==='xui'){G.vXui=G.t;let x=RNG.pick('loot',V.x);if(x==='doc'&&P.hp<S.hp*.25)x='lanh';
+  if(x==='xac'){noi('Xác bật dậy!');for(const s of[-1,1])G.spawnQ.push({x:clamp(b.x+s*46,40,AW-40),y:clamp(b.y+18,60,AH-40),type:'cuongthi',t:.45,phu:1});G.shake=Math.max(G.shake,6)}
+  else if(Math.hypot(P.x-b.x,P.y-b.y)<170){if(x==='doc'){addStatus('doc',4,Math.max(1.5,S.hp*0.02));noi('Khí độc!')}else if(x==='lanh'){addStatus('cham',3,.35);noi('Âm khí!')}else{addStatus('choang',.7);noi('Hơi rượu xộc lên!')}
+   for(let i=0;i<(LOWFX?5:12);i++)part(b.x+rnd(-16,16),b.y-rnd(4,30),rnd(-46,46),rnd(-60,-16),rnd(.6,1.1),rnd(4,8),x==='doc'?'rgba(120,190,70,.5)':x==='lanh'?'rgba(140,170,200,.45)':'rgba(190,140,80,.45)',0)}else noi('Hụt rồi, may quá')}
+ if(o==='xu')dropOrb(b.x,b.y,'coin',1+((RNG.loot()*3)|0));for(let i=0;i<2;i++)dropOrb(b.x+RNG.range('loot',-10,10),b.y,'xp',1+Math.floor(G.wave/3));b.ra=o}
 function nearBrk(x,y,R){let b=null,bd=R*R;for(const o of G.brk){if(o.dead)continue;const d=(o.x-x)**2+(o.y-10-y)**2;if(d<bd){bd=d;b=o}}return b}
 function hitBrk(b){if(b.dst)return hitDst(b);if(b.dead||b.iv>0)return;b.iv=0.14;b.hp--;b.fl=0.22;const d=BRK[b.k];if(b.k==='cotbang'&&b.hp<=0){G.keoN=(G.keoN||0)+1;notice('Cột băng vỡ',G.keoN+'/2');renderQuests()}
  for(let i=0;i<5;i++)part(b.x+rnd(-8,8),b.y-14,rnd(-110,110),rnd(-200,-60),rnd(.35,.6),rnd(2,3.5),pick(d.sh),0,700);
  if(b.hp>0){sfx('sword_hit',0.25,0.05);return}
  b.dead=true;b.bt=0;qHook('brk',1);sfx('moying_impact',0.32,0.05);G.shake=Math.max(G.shake,3);
  for(let i=0;i<(LOWFX?8:16);i++)part(b.x+rnd(-10,10),b.y-rnd(6,26),rnd(-170,170),rnd(-260,-60),rnd(.5,.9),rnd(2.5,5),pick(d.sh),0,750);
+ if(b.vat&&VAT[b.k]){vatVo(b);return}
  const L=S.luck||0,dr=d.dr;let got=0;
  if(RNG.loot()<dr[0]+L*0.003){dropOrb(b.x+RNG.range('loot',-12,12),b.y,'hp',1);got++}
  if(RNG.loot()<dr[1]+L*0.003){dropOrb(b.x+RNG.range('loot',-12,12),b.y,'mp',1);got++}
@@ -10860,6 +10888,7 @@ function hitBrk(b){if(b.dst)return hitDst(b);if(b.dead||b.iv>0)return;b.iv=0.14;
 function updBrk(dt){for(const b of G.brk){if(b.iv>0)b.iv-=dt;if(b.fl>0)b.fl-=dt;if(b.dead)b.bt+=dt}G.brk=G.brk.filter(b=>b.dst||!b.dead||b.bt<5)}
 function drawBrk(b){if(b.dst)return drawDst(b);const im=BIMG[b.k];if(!im.complete||!im.naturalWidth)return;const c=X,d=BRK[b.k],w=im.width*d.sc,h=im.height*d.sc;
  if(b.dead){const k=Math.min(1,(5-b.bt)/1.2);c.save();c.globalAlpha=Math.max(0,k);const cut=im.height*0.36;c.drawImage(im,0,im.height-cut,im.width,cut,b.x-w/2,b.y-cut*d.sc,w,cut*d.sc);c.restore();return}
+ if(b.vat&&!LOWFX){/* ánh vàng mờ dưới chân: dấu hiệu đập được */const im2=hdSpr('#d9a24a');if(im2){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.2+.07*Math.sin(G.t*2.4+b.x);c.drawImage(im2,b.x-w*.8,b.y-w*.36,w*1.6,w*.62);c.restore()}}
  c.fillStyle='rgba(0,0,0,.32)';ell(b.x,b.y-1,w*0.4,4);
  const wg=b.fl>0?Math.sin(b.fl*90)*2.5:0,sq=b.fl>0?1+b.fl*0.4:1;
  c.save();c.translate(b.x+wg,b.y);c.scale(sq,2-sq);c.drawImage(im,-w/2,-h,w,h);
