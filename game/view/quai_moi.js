@@ -50,12 +50,12 @@
   /* gọi khi khung vẽ đã dời về chân quái và đã lật theo hướng */
   S.draw = function (c, e, F, G) {
     var d = get(e.type); if (!d) return false;
-    var k = d.cao / (d.goc || 108) * (e.trSc || 1), t = (G.t + (e.ph || 0)) * 1000, i, x = e._qx, y = e._qy, sx = 1, sy = 1;
+    var k = d.cao / (d.goc || 108) * (e.trSc || 1), t = (G.t + (e.ph || 0)) * 1000, i, x = e._qx, y = e._qy, sx = 1, sy = 1, lui = 0;
     if (e._qt !== G.t) { if (x != null && G.t - e._qt < 0.2) e._qv = Math.hypot(e.x - x, e.y - y) / Math.max(1e-3, G.t - e._qt); e._qx = e.x; e._qy = e.y; e._qt = G.t; }
     if ((e._qv || 0) > 12) e._qm = G.t;
     if (e._qs === 'wind' && e.st !== 'wind') e._qa = G.t; if (e.artImpact != null && e.artImpact !== e._qi) { e._qi = e.artImpact; e._qa = G.t; } e._qs = e.st; var sau = e._qa != null ? G.t - e._qa : 9;/* vừa ra đòn xong: giữ khung nện rồi thu */
     var kr = d.khung ? d.khung(e, G) : null;
-    if (kr != null) { i = kr; if (e.st === 'wind' || i === 8) x = 0, sx = 1 + 0.012 * Math.sin(G.t * 40); }
+    if (kr != null) { i = kr; if (e.st === 'wind') { if (e._wT == null) e._wT = G.t; lui = -9 * Math.min(1, (G.t - e._wT) / 0.4); } else e._wT = null; }
     else if (d.khung) { var di = (e._qv || 0) > 12 && G.t - e._qm < 0.3; i = di ? d.di[Math.floor(t / d.nhip) % 4] : d.dung[Math.floor(t / 520) % 2]; if (di && i !== e._qb && i > 1) { G.shake = Math.max(G.shake, 2.2); } e._qb = i; }
     else if (d.danh.length > 2 && sau >= 0 && sau < 0.42) i = d.danh[sau < 0.2 ? 1 : 2];
     else if (d.danh.length > 2 && (e.st === 'wind' || e.artStart != null)) i = d.danh[0];
@@ -68,7 +68,7 @@
       i = kn === 'nhay' ? d.di[n.u < 0.1 ? 1 : n.u < 0.5 ? 2 : n.u < 0.76 ? 3 : 0] : kn === 'giat' ? d.di[Math.floor(G.t / 0.38 + (e.ph || 0)) % 2 * 2 + (n.u < 0.55 ? 0 : 1)] : d.di[Math.floor(t / d.nhip) % d.di.length]; }
     else i = d.dung[Math.floor(t / 300) % 2];
     if (d.mat) { var mm = d.mat[i], lx = d.lao ? (i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0) : 0; e._mt = mm ? [e.x + (e.f < 0 ? -1 : 1) * (mm[0] * k + lx), e.y + mm[1] * k] : null; }
-    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (d.lao) c.translate(i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0, 0); c.scale(sx, sy); ve(c, d, i, k, 0, e.ta); if (F) { c.globalAlpha *= d.khung ? 0.14 : 0.4; ve(c, d, i, k, 1); } c.restore(); return true;
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (d.lao) c.translate(i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0, 0); if (lui) c.translate(lui, 0);/* lấy đà: cả người lùi, không bóp méo hình */ c.scale(sx, sy); ve(c, d, i, k, 0, e.ta); if (F) { c.globalAlpha *= d.khung ? 0.14 : 0.4; ve(c, d, i, k, 1); } c.restore(); return true;
   };
   /* Mắt đỏ Thủ Lĩnh (chủ game 31/12): sáng thường trực, di chuyển kéo vệt đỏ, sắp ra đòn thì lóe. Vẽ sau cả đám quái để không bị che. mat: vị trí mắt từng khung, tìm bằng tim_mat.py */
   function quang(c, x, y, r, a) { c.globalAlpha = a; c.drawImage(S.qd || (S.qd = (function () { var k = document.createElement('canvas'), g, q; k.width = k.height = 64; g = k.getContext('2d'); q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,225,200,1)'); q.addColorStop(0.14, 'rgba(255,70,40,1)'); q.addColorStop(0.42, 'rgba(255,20,12,.42)'); q.addColorStop(1, 'rgba(255,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); return k; })()), x - r, y - r, r * 2, r * 2); }
