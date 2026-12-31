@@ -19,7 +19,9 @@ Chủ game chê: nhiều hiệu ứng quanh người (rối mắt), viền phát
 - Phục Hổ Hống: `HO_HONG_gpt.png`, `dong_goi_ho_hong.py`, `vfx_ho_hong.webp`. Đầu hổ sau lưng `S.hong` (rộng 122, tâm cao 135), vòng chấn `S.vongHong` lan tới đúng R 170. Vùng trúng dẹt 0,62 -> 0,55 theo hình, trúng lúc 0,12 giây. Bỏ bụi mượn.
 - Lướt đuôi xanh ngọc: `LUOT_DAP_LUA_gpt.png` bản mới.
 - X: viền đỏ vùng quái sắp đánh vẽ lại trên bàn tay (`pmHazVien` trong index.html, chủ game duyệt). Phái khác tính sau, tên chiêu to giữa màn của 3 phái kia cũng để sau.
-- Hình CÒN CHỜ: chỉ bộ icon kỹ năng. Chủ game chưa duyệt lời cho 3 hình trên.
+- **TÊN CHIÊU MỚI (chủ game chốt qua ChatGPT 02/01, thay mọi tên cũ trong tài liệu):** ABC Phục Ma Tam Thức · Q Niệm Châu Toái Ma · F Phục Hổ Liên Quyền · C1 Vô Ảnh Cước · C2 Chấn Địa Nhiếp Ma · X Phục Ma Trấn Ngục Ấn · V Nộ Mục Hàng Ma · Lướt Phục Ma Bộ · Bách Bát Liên Châu · Thấu Giáp Kình · Hổ Trảo Liệt Giáp · Xả Thân Hàng Ma · Hổ Khiếu Chấn Hồn. Phái hiện tên "Phục Ma" (khóa code vẫn `thiencuong`).
+- 13 icon ĐÃ VÀO GAME: `ICON_9_gpt_v2.png`, `ICON_4_noi_tai_gpt.png`, `dong_goi_icon.py`.
+- Hình không còn thiếu cái nào cho bộ chiêu. Chủ game chưa duyệt lời cho 3 hình trên.
 
 ## F chạy áp sát rồi mới đấm: ĐÃ KIỂM (31/12)
 Unit 20/20, p0 14/14, parity quyen_kit lệch 0. Đo bằng `cong_cu_kiem/truot.js` (px dời khi hình không phải khung chạy): F từ 170-200 còn 25 px, là cú lao cuối có chủ ý; giữ phím chạy lúc bấm F từ 77 còn 28. Clip `nguon/tham_chieu/pm_f_ho_quyen_31-12.mp4` (phải, trái, rồi chậm 3 lần), chờ chủ game xem.

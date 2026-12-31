@@ -1,3 +1,5 @@
+> 02/01: ĐÃ XONG cả 13 icon, không gửi prompt này nữa.
+
 # Icon Phục Ma. LUẬT: chỉ 3 hình = NẮM TAY TRẦN đeo tràng hạt, HỔ LỬA, TRÀNG HẠT. KHÔNG vẽ găng bát quái (vũ khí tạm, chủ game nhắc nhiều lần). KHÔNG gửi bản ghép 91/92.
 Bộ 9 bản 1 đã về: vfx_qfcv/ICON_9_gpt_v1.png. Ô 2, 4, 5, 6, 8, 9 dùng được; ô 1, 3, 7 dính găng, sửa bằng prompt dưới.
 Thứ tự: basic, q, f, c1, c2, x, v, dash, hống. Tấm 2: pas1 Liên Châu, pas2 Phá Tà, pas3 Hổ Trảo, pas4 Xả Thân, gửi trong CÙNG đoạn chat.
