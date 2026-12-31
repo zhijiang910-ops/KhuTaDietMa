@@ -45,12 +45,14 @@ Hàng 3: (9) dừng lại, dựng ván lên, (10) trúng đòn: ván nứt, mả
 Độ phân giải cao nhất.
 
 
-## 7. Huyết Thi Vương, mẫu lần 3 · kèm HUYET_THI_VUONG_mau2.png
-Mẫu 2: chủ game khen đẹp, chê ý vác quan tài (quan tài nhỏ hơn người, tướng quân tự vác quan tài vô lý). Bỏ quan tài khỏi người; 2 quan tài chỉ xuất hiện trong trận lúc còn 70% máu.
+## 7. Huyết Thi Vương, 16 khung · kèm HUYET_THI_VUONG_CHOT.png (Claude duyệt 31/12, cao 200 px trong game)
 ```
-Ảnh kèm là boss HUYẾT THI VƯƠNG gần chốt. Giữ Y NGUYÊN nét vẽ, gương mặt, mão có cánh, bùa cháy, quả tim đỏ sáng giữa ngực, giáp, áo đỏ rách, dáng gù chồm tới và hai chân. Chỉ sửa ba chỗ:
-(1) BỎ HẲN CỖ QUAN TÀI trên lưng. Thay bằng tấm lưng gù đồ sộ phủ giáp vảy đen nứt vỡ, tóc đen dài xõa xuống và áo choàng đỏ máu rách tả tơi bay ra phía sau, giúp thân trên trông to và rộng nhất.
-(2) CÁNH TAY PHÍA TRƯỚC to đều và mạnh từ vai tới bàn tay, gấp ba tay kia: vai u lên, bắp tay và cẳng tay phình thịt đỏ máu xuyên qua mảnh giáp vỡ, bàn tay khổng lồ gần chạm đất, năm vuốt đen dài. Không có đoạn nào bị thắt nhỏ.
-(3) XÍCH: vài sợi xích sắt đứt quấn chéo ngực và hông, đầu xích buông thõng, như vừa giật đứt để thoát ra.
-MỘT nhân vật, nền xám trơn #808080, không chữ, không bóng, không giọt máu bay rời, trọn người trong khung, quay mặt sang TRÁI. Độ phân giải cao nhất.
+Nhân vật này đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ, tỉ lệ, màu trong ảnh. Vẽ sprite sheet 16 khung của đúng nhân vật này.
+Lưới 4 cột x 4 hàng, 16 ô vuông bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không số, không bóng, không hiệu ứng, không giọt máu bay rời. Quay mặt sang TRÁI. Mọi khung cùng cỡ đầu, cùng cỡ thân, chân đứng trên cùng một đường ngang; trọn tay, vuốt và áo choàng nằm trong ô, chừa mép. Không vừa thì thu nhỏ đều cả 16 khung.
+Phải có ở ĐÚNG CHỖ trong mọi khung: tay khổng lồ là tay PHÍA TRƯỚC, tim đỏ sáng giữa ngực, mão có cánh, bùa cháy trên trán, giáp vai ở tay sau, xích chéo ngực.
+Hàng 1: (1) đứng yên y như mẫu, (2) đứng yên, ngực phồng lên thở, áo choàng bay, (3) bước tới, CHÂN TRƯỚC nhấc hẳn lên, (4) chân trước giậm xuống, người đổ về trước.
+Hàng 2: (5) bước tới, CHÂN SAU nhấc lên đưa qua, (6) chân sau giậm xuống, người đổ sang bên kia, (7) lấy đà đập: tay khổng lồ giơ cao quá đầu, ngửa người, (8) đập: tay khổng lồ nện thẳng xuống đất trước mặt, người gập sâu.
+Hàng 3: (9) lấy đà cào: tay khổng lồ kéo hẳn ra sau lưng, vai xoay, (10) cào: tay khổng lồ quét ngang vươn xa sang trái, người lao theo, (11) phun máu: ngửa cổ, ngực căng, tim sáng nhất, (12) phun máu: đầu chúc tới, miệng há hết cỡ (không vẽ máu).
+Hàng 4: (13) gầm triệu hồi: dang rộng hai tay, ngửa mặt gầm, xích văng ra, (14) trúng đòn nặng: khựng, loạng choạng ra sau, tay ôm tim, (15) quỵ một gối, tay khổng lồ chống đất, tim mờ đi, (16) gục hẳn xuống đất, mão rơi bên cạnh, tim tắt.
+Khung 3 và 5 phải đổi chân rõ ràng. Khung 7 và 8, 9 và 10 phải khác nhau rõ rệt. Độ phân giải cao nhất.
 ```
