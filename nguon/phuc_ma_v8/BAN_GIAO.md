@@ -70,3 +70,5 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 **C2 giẫm nát châu ĐÃ VÀO GAME (thay kiểu hạt bung ra mép):** nhấc chân 0,2 giây (trước 0,14; `PMCH.dam` = `DM` trong hero_pm.js, phải bằng nhau), hạt hút xuống dưới bàn chân dồn thành một hạt lớn nứt, dậm xuống thì vỡ, mảnh văng tới mép vùng trúng rồi mờ. Hình lấy lại từ `CHAU_NUT_VO_gpt.png`: `dong_goi_giam_chau.py` -> `vfx_giam_chau.webp`. Dưới 6 điểm châu thì dậm không có hạt. Sát thương, tầm, kéo quái, 4 mốc giữ nguyên; thiêu đốt ở mốc 108 dính sớm hơn (0,24 giây sau cú dậm, trước 0,38). Số TẠM.
 
 **Hổ Khiếu Chấn Hồn đổi điều kiện (chủ game, hạn chế VFX):** chỉ gầm khi máu dưới 20% và có quái trong 170 px, hồi 20 giây (`PMHO.mau`, `PMHO.cd`, số TẠM). Sát thương, choáng, hình giữ nguyên.
+
+**Giảm VFX nội tại (chủ game chốt):** Bách Bát Liên Châu là biểu tượng của phái, KHÔNG bỏ hay giảm. Vuốt Hổ Trảo giữ vì hiếm (chỉ khi xé giáp, 9 giây một lần mỗi con). Viền sáng của V mỏng còn khoảng một nửa và nhạt hơn. Lửa Xả Thân: chưa chốt.

@@ -62,8 +62,8 @@
   }
   /* V: viền sáng vàng ôm sát dáng đang đứng, 2 lớp (rộng mờ, sát rõ), nướng sẵn theo khung */
   function vien(n, s) {
-    var key = n + '|' + s.toFixed(3) + 'v', b = bk[key]; if (b) return b; var w0 = bake(n, s, 'w'), p = Math.max(4, Math.round(6 * s / RS * 0.59)), a = document.createElement('canvas'), e = document.createElement('canvas'), g, q, i, k; a.width = e.width = w0.width + 2 * p; a.height = e.height = w0.height + 2 * p; q = e.getContext('2d'); q.drawImage(w0, p, p); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#ffb02e'; q.fillRect(0, 0, e.width, e.height); g = a.getContext('2d');
-    for (k = 2; k; k--) { g.globalAlpha = k === 2 ? 0.10 : 0.5; var o = k === 2 ? p : p * 0.45; for (i = 0; i < 12; i++) g.drawImage(e, Math.cos(i * 0.5236) * o, Math.sin(i * 0.5236) * o); }
+    var key = n + '|' + s.toFixed(3) + 'v', b = bk[key]; if (b) return b; var w0 = bake(n, s, 'w'), p = Math.max(2, Math.round(3.2 * s / RS * 0.59)), a = document.createElement('canvas'), e = document.createElement('canvas'), g, q, i, k; a.width = e.width = w0.width + 2 * p; a.height = e.height = w0.height + 2 * p; q = e.getContext('2d'); q.drawImage(w0, p, p); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#ffb02e'; q.fillRect(0, 0, e.width, e.height); g = a.getContext('2d');
+    for (k = 2; k; k--) { g.globalAlpha = k === 2 ? 0.05 : 0.5; var o = k === 2 ? p : p * 0.45; for (i = 0; i < 12; i++) g.drawImage(e, Math.cos(i * 0.5236) * o, Math.sin(i * 0.5236) * o); }
     a._p = p; if (++nb > 150) { bk = {}; nb = 1; } return bk[key] = a;
   }
   /* chỗ đế giày chạm đất của từng khung: [x giữa, y đáy, nửa bề rộng] theo px nguồn, tính từ neo chân */
@@ -506,7 +506,7 @@
     c.translate(x, y); c.scale(f < 0 ? -1 : 1, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     b = bake(n, s); if (main && P && G) S.last = { G: G, t: G.t, m: c.getTransform(), a: c.globalAlpha, b: b, x: r[4] * rs - 2 / dev, y: r[5] * rs - 2 / dev, w: b.width / dev, h: b.height / dev };
     if (main) { deo(c, rs, 0); if (P && G) { xaBuoc(G, P); S.hong(c, rs, G, P); S.xaThan(c, rs, G); S.noMuc(c, rs, G, P, 0); S.lienChau(c, rs, G, P, 0); } if (P && G) luong(c, rs, 0, G, P); }
-    if (main && P && G && P._nm && P._nm.u > G.t && G.t - P._nm.t0 > 0.24) {/* V đang bật: viền sáng thở nhẹ, còn 1,2 giây thì chớp */ var vc = P._nm.u - G.t, vb = vien(n, s), va = c.globalAlpha; c.globalAlpha = va * Math.min(1, (G.t - P._nm.t0 - 0.24) / 0.15) * Math.min(1, vc / 0.2) * (vc < 1.2 ? 0.6 + 0.3 * Math.cos((1.2 - vc) * 21) : 0.82 + 0.1 * Math.sin(G.t * 4)); c.drawImage(vb, r[4] * rs - (2 + vb._p) / dev, r[5] * rs - (2 + vb._p) / dev, vb.width / dev, vb.height / dev); c.globalAlpha = va; }
+    if (main && P && G && P._nm && P._nm.u > G.t && G.t - P._nm.t0 > 0.24) {/* V đang bật: viền sáng thở nhẹ, còn 1,2 giây thì chớp */ var vc = P._nm.u - G.t, vb = vien(n, s), va = c.globalAlpha; c.globalAlpha = va * Math.min(1, (G.t - P._nm.t0 - 0.24) / 0.15) * Math.min(1, vc / 0.2) * (vc < 1.2 ? 0.6 + 0.3 * Math.cos((1.2 - vc) * 21) : 0.7 + 0.08 * Math.sin(G.t * 4)); c.drawImage(vb, r[4] * rs - (2 + vb._p) / dev, r[5] * rs - (2 + vb._p) / dev, vb.width / dev, vb.height / dev); c.globalAlpha = va; }
     c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev);
     if (main) { deo(c, rs, 1); if (P && G) { luong(c, rs, 1, G, P); S.lienChau(c, rs, G, P, 1); S.noMuc(c, rs, G, P, 1); S.chauLon(c, rs, G, P); } }
     if (hurt) { c.globalAlpha *= 0.28; b = bake(n, s, 'w'); c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev); }
