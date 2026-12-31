@@ -7302,7 +7302,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=0101e"></script><script src="view/hero_pm.js?v=0101t"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112y4"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=0101e"></script><script src="view/hero_pm.js?v=0101u"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112y4"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8292,7 +8292,7 @@ function tcAutoCast(){const x=P.x,y=P.y,d=qcP(120)*pw()+S.hp*0.06;sfx('rulai_imp
  later(0.12,()=>{if(P.deadAt)return;for(const e of enemiesIn(x,y,220*Ar())){const big=e.boss||e.elite;if(!big){const dx=x-e.x,dy=y-e.y,dd=Math.hypot(dx,dy);if(dd>40){const m=Math.min(35,dd-36);e.x+=dx/dd*m;e.y+=dy/dd*m}e.tauntT=Math.max(e.tauntT||0,G.t+0.6)}else{e.s20T=G.t+2.5/* -20% tốc chạy và tốc đánh */}hit(e,d,H(big?{nofx:1}:{stun:0.6,nofx:1}),x,y)}},'h');
  tcShieldAdd(S.hp*0.08,3,S.hp*0.6)}
 /* 31/12 chủ game: vết tay hổ còn lại dưới đất đốt quái đứng trên đó 4 giây. Vùng cháy trùng đúng hình vẽ (elip 190x112, tâm thấp hơn điểm chạm 15 px). Số TẠM: 16% ATK mỗi 0,5 giây; ra khỏi vùng tắt sau nửa giây */
-const PMX_CHAY=16,PMX={rx:160,ry:95,k:1.25};/* rx, ry: vùng trúng của cự chưởng = đúng mép hố bàn tay trên đất; k: bù phần cộng 12% Máu tối đa đã bỏ (Phục Ma không phải đỡ đòn). Số TẠM */
+const PMX_CHAY=16,PMX={rx:160,ry:108,k:1.25};/* rx, ry: vùng trúng của cự chưởng = đúng mép hố bàn tay trên đất; k: bù phần cộng 12% Máu tối đa đã bỏ (Phục Ma không phải đỡ đòn). Số TẠM */
 function pmXDx(x){const d=x-P.x,s=Math.max(0,Math.min(62,150-Math.abs(d)));return s*(Math.abs(d)<8?(P.facing<0?-1:1):d<0?-1:1)}
 /* 31/12 C Phục Hổ Phi Cước: nhịp 1 bay đá xuyên quái thường, dừng ở mục tiêu và làm choáng; nhịp 2 dậm chân gom quái. Số TẠM */
 const PMC={xa:340,v:1250,choang:0.8,cua:2.5,hut:240};
@@ -8347,7 +8347,7 @@ function pmQNem(tg,l,sk){const ty=pmQTy(),TAM=pmQTam(),xaD=90+30*ty;/* ty: 0..1 
     hit(e,dmg,H({slow:0.65,slowT:0.4,nofx:1,noflash:1,nochau:1,kb:t<PMQ.bay+z.xo?24:85}),e.x-Math.cos(z.a)*9,e.y-Math.sin(z.a)*9);if(!e.dead&&!e.isBrk&&!e.boss&&!e.elite&&!e.nm&&e.hp<e.mhp*PMQ.ket)rawDmg(e,e.hp+1);
     if(e.dead&&z.bn<3&&sk){z.bn++;sk.cd=Math.max(0,sk.cd-1)}}},'h');
   later(z.vo,()=>{const p=pmQPos(z,z.vo);sfx('rulai_impact',0.3,0.1);G.shake=Math.max(G.shake||0,2.5);for(const e of enemiesIn(p.x,p.y,PMQ.no*K+20)){if(e.dead)continue;const u=(e.x-p.x)/(PMQ.no*K+e.r*0.6),w=(e.y-p.y)/(PMQ.no*K*0.66+e.r*0.6);if(u*u+w*w<=1)hit(e,dmg*1.6,H({kb:55,nofx:1,nochau:1}),p.x,p.y)}},'h')},'h')}
-function pmXChay(x,y){const D=qcP(PMX_CHAY)*pw();for(const e of enemiesIn(x,y+10,170)){if(e.dead)continue;const u=(e.x-x)/PMX.rx,v=(e.y-y-12)/PMX.ry;if(u*u+v*v>1)continue;e.burnT=Math.max(e.burnT||0,0.55);e.burnD=Math.max(e.burnD||0,D)}}
+function pmXChay(x,y){const D=qcP(PMX_CHAY)*pw();for(const e of enemiesIn(x,y+10,170)){if(e.dead)continue;const u=(e.x-x)/PMX.rx,v=(e.y-y-6)/PMX.ry;if(u*u+v*v>1)continue;e.burnT=Math.max(e.burnT||0,0.55);e.burnD=Math.max(e.burnD||0,D)}}
 function tcSupTick(z){/* X: hố chưởng thành vùng Trấn Áp 4 giây: quái trong vùng -25% tốc chạy và tốc đánh; Thiên Cương đứng trong vùng hồi 2% Máu/giây */for(const e of enemiesIn(z.x,z.y,z.R)){if(e.dead)continue;e.supT=G.t+0.3}if(Math.hypot(P.x-z.x,(P.y-z.y)*1.6)<z.R&&P.hp>0)P.hp=Math.min(S.hp,P.hp+S.hp*0.02*0.25)}
 /* 31/12 PHỤC MA: 4 nội tại + tự động (chủ game duyệt, số TẠM). Kim Cang Phá Tà: bạo kích +cr, xuyên giáp xg, luôn có · Phục Hổ Trảo: bạo kích cào thêm trao, mỗi con cách nhau tn giây · Xả Thân Hàng Ma: dưới mau máu thì +dg sát thương, hút hut% · Phục Hổ Hống: R vùng gầm, sat vùng tính là áp sát */
 const PMN={cr:10,xg:0.2,trao:0.4,tn:0.5,mau:0.4,dg:0.15,hut:5},PMHO={R:170,sat:105,con:3,dmg:120,cho:0.6,cd:9};
@@ -8858,7 +8858,7 @@ const WEAPONS={
     const pdx=PARITY?0:pmXDx(c.x);addZone({kind:'qcult',T:PARITY||!(window.PM8&&PM8.vfx(HERO,P))?2.1:4.95,src:'h',x:c.x,y:c.y,...(PARITY?{}:{_pdx:pdx})});
     for(let t=0;t<0.45;t+=0.05)later(t,()=>{for(const e of enemiesIn(c.x,c.y,R)){if(e.boss)continue;e.slowT=Math.max(e.slowT,0.8);e.slowF=Math.max(e.slowF,0.7);const dx=c.x-e.x,dy=c.y-e.y,d=Math.hypot(dx,dy);if(d<20)continue;const m=Math.min(d-18,(d*0.14+4)*(e.elite?0.5:1));e.x+=dx/d*m;e.y+=dy/d*m}},'h');
     later(0.48,()=>{sfx('rulai_impact',0.85,0.1);G.hs2=Math.max(G.hs2||0,0.07);/* hit-stop 70 ms */G.shake=Math.max(G.shake||0,10);G.zp={t0:G.t,T:0.24};/* rung dọc */if(G.fx.length<(MOBILE?60:150))fx({k:'tcdust',x:c.x,y:c.y,T:0.75,R:150,n:(LOWFX||MOBILE)?14:20,m:LOWFX?6:MOBILE?8:12});let mp=0;const cb={n:5};
-     for(const e of enemiesIn(PARITY?c.x:c.x+pdx,c.y,R)){if(!PARITY){/* chỉ trúng trong vết bàn tay thấy trên đất */const u=(e.x-c.x-pdx)/(PMX.rx+e.r*0.5),v=(e.y-c.y-12)/(PMX.ry+e.r*0.5);if(u*u+v*v>1)continue}hit(e,PARITY?dmg+S.hp*0.12:dmg*PMX.k,H({exec:[0.3,0.3],stun:0.8,cb,nofx:1}),c.x,c.y);if(!PARITY||Math.hypot(e.x-c.x,e.y-c.y)<=165)mp+=detonateChuSa(e)}qcMpBack(mp);{const z={x:c.x,y:c.y,R};if(PARITY)for(let t=0;t<4;t+=0.25)later(t,()=>tcSupTick(z),'h');if(!PARITY)for(let t=0.1;t<4;t+=0.2)later(t,()=>pmXChay(c.x+pdx,c.y),'h')}},'h')}}
+     for(const e of enemiesIn(PARITY?c.x:c.x+pdx,c.y,R)){if(!PARITY){/* chỉ trúng trong vết bàn tay thấy trên đất */const u=(e.x-c.x-pdx)/(PMX.rx+e.r*0.5),v=(e.y-c.y-6)/(PMX.ry+e.r*0.5);if(u*u+v*v>1)continue}hit(e,PARITY?dmg+S.hp*0.12:dmg*PMX.k,H({exec:[0.3,0.3],stun:0.8,cb,nofx:1}),c.x,c.y);if(!PARITY||Math.hypot(e.x-c.x,e.y-c.y)<=165)mp+=detonateChuSa(e)}qcMpBack(mp);{const z={x:c.x,y:c.y,R};if(PARITY)for(let t=0;t<4;t+=0.25)later(t,()=>tcSupTick(z),'h');if(!PARITY)for(let t=0.1;t<4;t+=0.2)later(t,()=>pmXChay(c.x+pdx,c.y),'h')}},'h')}}
  ]},
  truong:{name:'Trường Thương',g:'槍',role:'Cận chiến, Đà xung phong, tàn ảnh xuyên phá',tr:'Mũi thương đâm quét, lao long xung, thiểm ảnh xuyên tâm, mưa thương, cửu long phá trận, tàn ảnh liên kích',kit:[
   /* 05/12 PHÁ SÁT QUÂN gói đợt 2 (nguon/master_amgioi/goi_0512_batch2/): 0 dấu trên quái. % ATK theo spec chủ game; hồi chiêu, nội lực, tầm là TẠM. */

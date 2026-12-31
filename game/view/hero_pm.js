@@ -89,9 +89,9 @@
   /* quái đứng sát: dời hình (tay + hố) ra xa người tối đa 62 px để không che nhân vật; vùng sát thương giữ nguyên */
   S.palmDx = function (HERO, P, x) { if (!S.xok || !S.active(HERO, P)) return 0; var d = x - P.x; return Math.max(0, Math.min(62, 150 - Math.abs(d))) * (Math.abs(d) < 8 ? (P.facing < 0 ? -1 : 1) : d < 0 ? -1 : 1); };
   /* lửa đỏ, lửa xanh bốc hơi nhẹ từ kẽ ngón và mép vết tay suốt lúc đất còn cháy. Mờ, mảnh, lệch nhịp; vết nguội thì thấp dần rồi tắt. HO: chỗ bốc (px từ điểm chạm) */
-  /* bàn tay than và hố dùng chung ma trận KH (ô 768x512 -> px game quanh điểm chạm), khớp 5 đầu ngón với bàn chưởng vàng, đo bằng khop.py; TT: mốc tay than rã */
-  var KH = [0.532, -0.061, -0.048, 0.439, -182.9, -73.6], TT = [0.70, 1.02, 1.18, 1.34, 1.52, 1.90];
-  var HO = [[-128, 30], [88, 62], [-34, -20], [130, 22], [-76, 84], [46, -30], [8, 92]], HT0 = 1.15, HT1 = 4.5;
+  /* bàn tay than và hố dùng chung ma trận KH (ô 768x512 -> px game quanh điểm chạm), chỉ LẬT GƯƠNG + phóng đều cho ngón cao thấp cùng bên với bàn chưởng vàng. Không bóp, không nghiêng (31/12 chủ game chê méo); TT: mốc tay than rã */
+  var KH = [-0.517, 0, 0, 0.517, 203.5, -125.4], TT = [0.70, 1.02, 1.18, 1.34, 1.52, 1.90];
+  var HO = [[-116, 32], [78, 78], [-38, -30], [136, 6], [-76, 74], [44, -34], [0, 98]], HT0 = 1.15, HT1 = 4.5;
   function bocHoi(c, t, x, y, it) {
     if (!S.hoiok || t < HT0) return; var g0 = c.globalAlpha, i, n, u, q, f, h, k, a, sx, R = function (m, j) { var v = Math.sin(m * 12.9898 + j * 78.233) * 43758.5453; return v - Math.floor(v); };
     c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium';
@@ -118,7 +118,7 @@
     else if (t < 0.48) { u = (t - 0.36) / 0.12; u = u * u; up = 112 * (1 - u); k = 0.86 + 0.22 * u; }
     else if (t < 0.60) { u = (t - 0.48) / 0.12; k = 1.08 - 0.08 * u; }
     if (t > XE - 0.12) a = (XE - t) / 0.12;
-    c.save(); c.translate(x, y - up); c.scale(k, k); if (t > 0.6) { u = Math.min(1, (t - 0.6) / 0.22); u = 0.14 * u * u * (3 - 2 * u); c.translate(0, 85 * u); c.scale(1, 1 - u); }/* tay ngả nằm xuống đất, đầu ngón đứng yên */ c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    c.save(); c.translate(x, y - up); c.scale(k, k); c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     c.drawImage(S.ximg, j % 3 * 512, (j / 3 | 0) * 512, 512, 512, -XW * 0.5, -XW * 0.62, XW, XW); c.restore();
     var q = S.last; if (q && t > 0.3) { c.save(); c.setTransform(q.m); c.globalAlpha = q.a; c.imageSmoothingEnabled = true; c.drawImage(q.b, q.x, q.y, q.w, q.h); c.restore(); }/* người đứng trước bàn tay, không bao giờ bị che */
     return true;
