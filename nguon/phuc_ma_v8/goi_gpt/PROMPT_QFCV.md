@@ -12,7 +12,7 @@ ChatGPT vẽ. Đính kèm `1_NHAN_VAT.png`, `11_BANG_GANG.png`. Vẽ tấm 1 xon
 ```
 
 ## Bộ chiêu mới (chủ game 31/12: "nhiều skill đấm đá cho đã mắt"; bỏ ý quăng tràng hạt, bỏ Q chưởng và F dậm đất)
-- Q PHÁ KHÔNG QUYỀN (tầm xa, truy sát): nắm đấm khí bay ~600 px, tự nhắm quái ÍT MÁU NHẤT trong tầm, xuyên quái thường; dưới 25% máu thì hạ luôn (Tinh Anh/Trùm: chỉ thêm sát thương); hạ được thì hồi chiêu ngay, tối đa 3 lần liên tiếp.
+- Q PHỤC MA NIỆM CHÂU: ném vòng tràng hạt, xoáy tại chỗ rồi trôi chậm tới (xem BO_CHIEU_CHOT.md).
 - F LIÊN HOÀN PHỤC MA QUYỀN: ~10 cú trong quạt trước mặt, mỗi cú lấn tới, bám mục tiêu; cú cuối móc ngược hất tung, nổ ấn.
 - C MÃNH HỔ PHI CƯỚC, 2 nhịp: bay đá ~340 px xuyên quái thường, dừng sát Tinh Anh/Trùm; bấm lần 2 TOÀN PHONG CƯỚC xoay đá vừa đi vừa hút quái, khắc ấn. Bỏ đá móc.
 - V KIM CANG NỘ (thay hộ thể): đập găng, xóa khống chế, 6 giây +30% tốc đánh, +20% sát thương, hút máu 8%. Không khiên, không phản đòn.
@@ -45,9 +45,9 @@ Khung 2 đến 5 là một vòng xoay đá liên tục, lặp được: thân xo
 
 ## Tấm 3: Q, C nhịp 1, V (8 dáng, 4 cột 2 hàng)
 ```
-HÀNG 1 — ĐẤM KHÍ BAY (1 đến 3, hai bàn chân cùng một chỗ) VÀ BẬT NHẢY (4):
-1. Dồn lực: tấn rộng, tay GẦN kéo hết cỡ ra sau tai, tay XA duỗi ra trước ngắm mục tiêu, thân vặn như kéo cung.
-2. Đấm phóng: tay GẦN đấm thẳng ra trước hết tầm ngang vai, cả thân vươn dài theo cú đấm, gối trước gập sâu, chân sau đạp thẳng, tóc và vạt áo bị giật ngược ra sau, miệng hét.
+HÀNG 1 — NÉM TRÀNG HẠT (1 đến 3, KHÔNG vẽ tràng hạt, hai bàn chân cùng một chỗ) VÀ BẬT NHẢY (4):
+1. Lấy đà: xoay người ra sau, tay GẦN vung ra sau ngang vai, bàn tay hơi khép như giữ vòng dây, tay XA đưa ra trước.
+2. Ném: xoay hông mạnh, tay GẦN vung ngang ra trước hết tầm, bàn tay mở xòe, thân đổ về trước, gối trước gập sâu, vạt áo xoay theo, miệng hét.
 3. Thu: tay GẦN rút về, thân dựng dần, tóc rơi về trước.
 4. Bật nhảy: chân sau đạp đất, thân lao chếch lên về phải, gối GẦN co lên ngực, hai tay vung ra sau.
 HÀNG 2 — PHI CƯỚC (5) VÀ HỘ THỂ (6 đến 8, hai bàn chân cùng một chỗ):
@@ -55,4 +55,14 @@ HÀNG 2 — PHI CƯỚC (5) VÀ HỘ THỂ (6 đến 8, hai bàn chân cùng m�
 6. Xuống trung bình tấn, hai găng dang rộng hai bên, hít hơi, ngực căng.
 7. Hai nắm đấm đập vào nhau trước ngực, thân gồng, mắt trừng, tóc và vạt áo bật tung.
 8. Thu tấn về thế thủ.
+```
+
+## VFX Q: vòng tràng hạt (ChatGPT, đính kèm 15_PHONG_CACH_VFX.png)
+```
+Ảnh đính kèm là PHONG CÁCH hiệu ứng tôi muốn (đồng cổ và lửa tả thực), không chép hình trong đó.
+Vẽ spritesheet hiệu ứng game: một VÒNG TRÀNG HẠT nhà Phật bằng đồng cổ đang xoáy tít như lưỡi cưa. Ảnh ngang 1536x1024, nền ĐEN TUYỀN #000000, 6 khung chia 3 cột 2 hàng, tâm vòng nằm đúng giữa ô, không chạm mép ô, không chữ, không khung, không người, không tay.
+- Vòng tròn 12 hạt đồng to bằng nhau, mỗi hạt khắc một chữ triện, xâu bằng dây đỏ thẫm; vòng nằm nghiêng nhìn chếch từ trên, elip ngang rộng gấp 1,6 lần cao, có hạt trước hạt sau rõ ràng. Lòng vòng để trống, thấy nền đen.
+- Lửa vàng cam mảnh cuốn theo chiều xoay quanh mép ngoài, vài tàn lửa. Lõi vàng, rìa đỏ thẫm. Không xanh, không tím.
+- Khung 1 đến 4 là vòng xoay lặp: vòng cùng cỡ, cùng độ nghiêng, chỉ các hạt nhích đều theo chiều kim đồng hồ và lửa đổi hình.
+- Khung 5: dây đứt, hạt bắt đầu văng ra. Khung 6: hạt tản xa, lửa tàn, mờ gần hết.
 ```
