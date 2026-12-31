@@ -26,7 +26,9 @@ PF=1;OF={1:(328,310,560),2:(316,305,560),3:(312,300,560),4:(314,305,585)}
 def quyen(k):
   i=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_F_4_phuong_an_gpt.png').convert('RGB');c=i.crop(((k-1)%2*627,(k-1)//2*627,(k-1)%2*627+627,(k-1)//2*627+627));x,y,d=OF[k];s=round(d/.9);o=Image.new('RGB',(s,s));o.paste(c,(round(s/2-x),round(s/2-y)));return o.resize((256,256),Image.LANCZOS)
 quyen(PF).save(R+'game/assets/ui/quyen/qc_f.webp',quality=93,method=6);print('qc_f phương án',PF)
-"""N3 Đoạn Nghiệp Quyền: 4 phương án (2x2 ô 627), PD = số đang dùng (1 đầu lâu chẻ đôi, 2 đứt xích, 3 hồn lửa bị chém, 4 đầu lâu nứt). Ghi vào tc_pas_iron_body (id icon cũ của Thấu Giáp, đã gộp)"""
-PD=4
-i=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_DOAN_NGHIEP_4_phuong_an_gpt.png').convert('RGB');k=PD-1;c=i.crop((k%2*627,k//2*627,k%2*627+627,k//2*627+627));L=np.array(c).max(2);ys,xs=np.nonzero(L>60);b=[np.quantile(xs,.001),np.quantile(xs,.999),np.quantile(ys,.001),np.quantile(ys,.999)];s=round(max(b[1]-b[0],b[3]-b[2])+8)
-o=Image.new('RGB',(s,s));o.paste(c,(round(s/2-(b[0]+b[1])/2),round(s/2-(b[2]+b[3])/2)));o.resize((256,256),Image.LANCZOS).save(R+'game/assets/ui/quyen/tc_pas_iron_body.webp',quality=93,method=6);print('Đoạn Nghiệp phương án',PD)
+"""Nội tại vẽ 4 phương án (2x2 ô 627), số = phương án đang dùng.
+N3 Đoạn Nghiệp Quyền: 1 đầu lâu chẻ đôi (chủ game chọn), 2 đứt xích, 3 hồn lửa bị chém, 4 đầu lâu nứt; ghi vào tc_pas_iron_body.
+N4 Niệm Châu Hồi Nguyên: 1 hạt châu nứt trào sinh khí, 2 vòng châu ôm giọt máu, 3 bàn tay, 4 tim và ba hạt; ghi vào tc_pas5"""
+for F0,PD,T in(('ICON_DOAN_NGHIEP_4_phuong_an_gpt.png',1,'tc_pas_iron_body'),('ICON_HOI_NGUYEN_4_phuong_an_gpt.png',1,'tc_pas5')):
+  i=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/'+F0).convert('RGB');assert i.size==(1254,1254);k=PD-1;c=i.crop((k%2*627,k//2*627,k%2*627+627,k//2*627+627));L=np.array(c).max(2);ys,xs=np.nonzero(L>60);b=[np.quantile(xs,.001),np.quantile(xs,.999),np.quantile(ys,.001),np.quantile(ys,.999)];s=round(max(b[1]-b[0],b[3]-b[2])+8)
+  o=Image.new('RGB',(s,s));o.paste(c,(round(s/2-(b[0]+b[1])/2),round(s/2-(b[2]+b[3])/2)));o.resize((256,256),Image.LANCZOS).save(R+'game/assets/ui/quyen/'+T+'.webp',quality=93,method=6);print(T,'phương án',PD)

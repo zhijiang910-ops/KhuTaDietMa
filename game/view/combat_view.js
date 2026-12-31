@@ -11,7 +11,16 @@ KT.createCombatView = function (V, bus) {
   on('dodge', p => p.who === 'enemy' ? V.num(p.e.x, top(p.e, 14), 'NÉ!', 'ne') : V.num(V.P.x, V.P.y - 60, 'NÉ!', 'ne'));
   on('block', () => V.num(V.P.x, V.P.y - 60, 'Chặn', 'd'));
   on('guard.save', () => V.num(V.P.x, V.P.y - 80, 'Hộ Thể!', 'ne'));
-  on('heal', p => { if (!p.quiet && p.amount >= 1) V.num(V.P.x, V.P.y - 60, '+' + Math.round(p.amount), 'h'); });
+  /* hồi máu nhỏ lẻ theo từng cú đánh (hút máu, quiet): gộp lại, mỗi giây một số xanh trên đầu; ít quá thì để dành sang giây sau, 3 giây vẫn ít thì bỏ. KT.hutTick gọi mỗi khung từ index.html */
+  let hut = null;
+  on('heal', p => {
+    if (!p.quiet) { if (p.amount >= 1) V.num(V.P.x, V.P.y - 60, '+' + Math.round(p.amount), 'h'); return; }
+    if (V.PARITY || !(p.amount > 0)) return; if (!hut || hut.G !== V.G) hut = { G: V.G, t0: V.G.t, v: 0 }; hut.v += p.amount;
+  });
+  KT.hutTick = () => {
+    if (!hut) return; const G = V.G; if (hut.G !== G || !G) { hut = null; return; } const d = G.t - hut.t0; if (d < 1) return;
+    if (hut.v >= Math.max(1, V.S.hp * 0.005)) { V.num(V.P.x, V.P.y - 60, '+' + Math.round(hut.v), 'h'); hut = null; } else if (d > 3) hut = null;
+  };
   on('dot', p => { if (!V.PARITY) { if (V.numOn) KT.soDam.them(V.G, p.e, p.amount, { dot: 1, x: p.e.x - side(p.e) * 0.7, y: Math.max(V.eTopY(p.e) + 12, p.e.y - 150) }); return; } V.num(p.e.x, top(p.e, 10), Math.round(p.amount), 'b'); });
   on('player.hurt', p => {/* Cương Thi cào: vệt nhỏ mờ, chỉ khi cào TRÚNG, cả bầy tối đa một vệt mỗi 0,7 giây (chủ game: bầy đông nhìn rối mắt) */
     if (window.QM && p.src && p.src.type === 'cuongthi' && !(V.G.t - V.G._caoT < 0.7)) V.G._caoT = V.G.t, QM.vfx('cao', V.P.x, V.P.y - 40, 40, V.G.t, { al: 0.6, f: p.src.x < V.P.x ? -1 : 1 }); shake(5); V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'); });

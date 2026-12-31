@@ -75,6 +75,8 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 
 **Hổ Khiếu thành cứu mạng (chủ game duyệt):** `PMHO` bt 1 giây bất tử, day 200 (đẩy văng), hồi 30 giây. Số TẠM.
 
-**Gộp nội tại (chủ game duyệt):** Xả Thân + Hổ Khiếu = Tuyệt Cảnh Hổ Khiếu (`tc_auto`, icon hổ gầm sẵn có). Ô trống = Niệm Châu Hồi Nguyên (`tc_pas5`, `pmHoiNguyen`), không VFX, tạm dùng icon trái tim đeo châu; prompt icon riêng ở `goi_gpt/PROMPT_ICON_HOI_NGUYEN.md`.
+**Gộp nội tại (chủ game duyệt):** Xả Thân + Hổ Khiếu = Tuyệt Cảnh Hổ Khiếu (`tc_auto`, icon hổ gầm sẵn có). Ô trống = Niệm Châu Hồi Nguyên (`tc_pas5`, `pmHoiNguyen`), không VFX, icon hạt châu nứt trào sinh khí (`ICON_HOI_NGUYEN_4_phuong_an_gpt.png`, số 1).
 
-**Gộp Thấu Giáp vào Hổ Trảo, thêm Đoạn Nghiệp Quyền (chủ game duyệt):** `pmDoan` (index) + `combat.js`; bỏ +10% lên quái thường và bỏ phần giết quái dưới 10% máu riêng của Q (Q vẫn giảm hồi chiêu theo số con chết). Không VFX. Icon Đoạn Nghiệp = đầu lâu nứt (`ICON_DOAN_NGHIEP_4_phuong_an_gpt.png`, `PD=4`), ghi vào `tc_pas_iron_body.webp`.
+**Gộp Thấu Giáp vào Hổ Trảo, thêm Đoạn Nghiệp Quyền (chủ game duyệt):** `pmDoan` (index) + `combat.js`; bỏ +10% lên quái thường và bỏ phần giết quái dưới 10% máu riêng của Q (Q vẫn giảm hồi chiêu theo số con chết). Không VFX. Icon Đoạn Nghiệp = đầu lâu chẻ đôi, chủ game chọn số 1 (`ICON_DOAN_NGHIEP_4_phuong_an_gpt.png`), ghi vào `tc_pas_iron_body.webp`.
+
+**Số hút máu gộp (mọi phái, chủ game duyệt):** hồi máu nhỏ theo từng cú đánh (`heal(v,true)`) gộp thành một số xanh mỗi giây trên đầu, dưới 0,5% máu thì để dành; `KT.hutTick` trong `combat_view.js`. Hồi Nguyên và hút máu KHÔNG có VFX riêng (chủ game muốn bớt hình).
