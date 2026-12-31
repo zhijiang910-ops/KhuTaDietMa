@@ -39,7 +39,7 @@
     var y1 = S.yimg = new Image(), ye = function () { if (pend) pend.delete(y1); }; if (pend) pend.add(y1); y1.onload = function () { S.yok = true; ye(); }; y1.onerror = ye; y1.src = 'assets_v2/phuc_ma/vfx_vuot.webp?v=1';
     var hg = S.hgimg = new Image(), hge = function () { if (pend) pend.delete(hg); }; if (pend) pend.add(hg); hg.onload = function () { S.hgok = true; hge(); }; hg.onerror = hge; hg.src = 'assets_v2/phuc_ma/vfx_ho_hong.webp?v=1';
     var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=2';
-    var n1 = S.vcimg = new Image(), ne = function () { if (pend) pend.delete(n1); }; if (pend) pend.add(n1); n1.onload = function () { S.vcok = true; ne(); }; n1.onerror = ne; n1.src = 'assets_v2/phuc_ma/vfx_chau_vo.webp?v=1';
+    var gc1 = S.gcimg = new Image(), gce = function () { if (pend) pend.delete(gc1); }; if (pend) pend.add(gc1); gc1.onload = function () { S.gcok = true; gce(); }; gc1.onerror = gce; gc1.src = 'assets_v2/phuc_ma/vfx_giam_chau.webp?v=1';
     var e1 = S.eyimg = new Image(), ee = function () { if (pend) pend.delete(e1); }; if (pend) pend.add(e1); e1.onload = function () { S.eyok = true; ee(); }; e1.onerror = ee; e1.src = 'assets_v2/phuc_ma/vfx_chau_mat.webp?v=1';
     var w1 = S.liimg = new Image(), we = function () { if (pend) pend.delete(w1); }; if (pend) pend.add(w1); w1.onload = function () { S.liok = true; we(); }; w1.onerror = we; w1.src = 'assets_v2/phuc_ma/vfx_mat_liec.webp?v=1';
     var u1 = S.luimg = new Image(), ue = function () { if (pend) pend.delete(u1); }; if (pend) pend.add(u1); u1.onload = function () { S.luok = true; ue(); }; u1.onerror = ue; u1.src = 'assets_v2/phuc_ma/vfx_xa_than.webp?v=2';
@@ -222,19 +222,25 @@
     }
     c.restore();
   };
-  /* C2 bung châu: ĐÚNG các hạt đang lơ lửng (cùng hình, cùng cỡ 0,19, cùng chỗ đứng, cùng chiều quay của lienChau) lao ra thành vòng elip thấp tới mép vùng trúng rồi vỡ. truoc=0 nửa sau (dưới quái), 1 nửa trước. Nứt, nổ, tan: vfx_chau_vo.webp (3 mức x 3 khung ô 160, đường kính hạt 61 như vfx_hat) */
+  /* C2 giẫm nát châu: lúc nhấc chân các hạt quanh người hút xuống dưới bàn chân (S.lienChau), dồn thành một hạt lớn nứt sẵn; chân dậm xuống thì hạt vỡ, mảnh văng ra tới đúng mép vùng trúng rồi rơi xuống đất, mờ dần.
+     vfx_giam_chau.webp: hàng 1 hạt nứt, hàng 2 hạt vỡ (3 mức, ô 240), hàng 3 mảnh rời (ô 96). DM = lúc chân chạm đất, phải bằng PMCH.dam trong index.html. truoc=0 vẽ dưới người và quái, 1 vẽ trên */
+  function ng(a, b, c) { var v = Math.sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453; return v - Math.floor(v); }
+  var DM = 0.2, GX = 28, MANH = [0, 1, 2, 0, 1, 3, 0, 4];
+  S.hatLon = function (c, x, y, muc, hang, k, al) { if (!S.gcok || al <= 0) return; c.save(); c.globalAlpha *= Math.min(1, al); c.drawImage(S.gcimg, muc * 240, hang * 240, 240, 240, x - 120 * k, y - 120 * k, 240 * k, 240 * k); c.restore(); };
   S.noChau = function (c, z, truoc) {
-    if (!S.bok || !(z.N > 0) || z.t > 0.8) return; var t = z.t, u = Math.min(1, t / z.bung), e = 1 - Math.pow(1 - u, 2.4), g0 = c.globalAlpha, i, vo = t - z.vo;
+    if (!S.gcok || !(z.N > 0) || z.t > 0.95) return; var t = z.t, g0 = c.globalAlpha, i, vo = t - z.vo, muc = Math.max(0, z.m - 1), cx = GX * z.f, n = [8, 12, 16, 22][z.m];
     c.save(); c.translate(z.x, z.y); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-    for (i = 0; i < Math.min(6, z.N); i++) {
-      var a = z.q + i * 1.0472 + 1.5 * e, s = Math.sin(a), x = Math.cos(a) * (56 + (z.R - 56) * e), y = s * (17 + (z.R * z.dep - 17) * e) - 50 + 36 * e; if (s >= 0 !== !!truoc) continue;
-      var muc = Math.min(2, Math.floor((z.N - 1 - i) / 6)), w = 0.19 * (1 + 0.16 * s);
-      if (t < z.bung || !S.vcok) { if (vo < 0) { var fr = muc < 2 ? muc : 2 + Math.floor(t * 22 + i * 1.7) % 4; c.drawImage(S.bimg, fr * 108, 0, 108, 124, x - 54 * w, y - 74 * w, 108 * w, 124 * w); } continue; }
-      var o = vo < 0 ? 0 : vo < 0.15 ? 1 : 2, h = o === 1 ? vo / 0.15 : o ? (vo - 0.15) / 0.25 : 0; if (h >= 1) continue;
-      var k = w * (o === 1 ? 0.82 + 0.36 * Math.sqrt(h) : o ? 1.18 + 0.3 * h : 1); c.globalAlpha = g0 * (o === 2 ? 1 - h * h : 1);/* mảnh văng ra xa dần rồi tắt */
-      c.drawImage(S.vcimg, o * 160, muc * 160, 160, 160, x - 80 * k, y - 80 * k + (o === 2 ? 5 * h : 0), 160 * k, 160 * k); c.globalAlpha = g0;
+    if (!truoc) {/* hạt bẹp dưới bàn chân rồi vỡ */
+      if (t < 0.045) S.hatLon(c, cx, -9, muc, 0, 0.36, 1); else if (t < 0.26) { i = (t - 0.045) / 0.215; S.hatLon(c, cx, -14, muc, 1, 0.36 + 0.26 * Math.sqrt(i), 1 - i * i); }
     }
-    if (z.m === 3 && S.cok && vo > 0 && vo < 0.22) {/* mốc 108: một đợt lửa bùng (khung vòng lửa của tấm C) đúng mép vòng lúc châu vỡ */
+    if (t > 0.03) for (i = 0; i < n; i++) {
+      var a = i * 2.39996 + 0.7, sn = Math.sin(a); if (sn >= 0 !== !!truoc) continue;
+      var rr = i % 3 === 2 ? 0.55 + 0.25 * ng(i, 1, 5) : 0.84 + 0.14 * ng(i, 1, 6), T = z.bung * (0.85 + 0.5 * ng(i, 2, 7)), u = Math.min(1, (t - 0.03) / T), e = 1 - Math.pow(1 - u, 1.7), cao = (26 + 46 * ng(i, 3, 8)) * 4 * u * (1 - u), k = (0.14 + 0.1 * ng(i, 4, 9)) * (1 + 0.1 * sn), tan = Math.max(0, t - 0.45) / 0.45; if (tan >= 1) continue;
+      var x = cx * (1 - e) + Math.cos(a) * z.R * rr * e, y = sn * z.R * z.dep * rr * e; c.globalAlpha = g0 * (1 - tan * tan);
+      c.save(); c.translate(x, y - cao - 5); c.rotate(a * 3 + (i % 2 ? 1 : -1) * 9 * e); c.drawImage(S.gcimg, MANH[i % 8] * 96, 480, 96, 96, -48 * 2 * k, -48 * 2 * k, 192 * k, 192 * k); c.restore();
+    }
+    c.globalAlpha = g0;
+    if (z.m === 3 && S.cok && vo > 0 && vo < 0.22) {/* mốc 108: một đợt lửa bùng (khung vòng lửa của tấm C) đúng mép vòng lúc mảnh văng tới nơi */
       var q = vo / 0.22, g = 0.93 + 0.09 * Math.sqrt(q), kx = z.R / 228 * g, ky = z.R * z.dep / 123 * g; c.globalCompositeOperation = 'lighter'; c.globalAlpha = g0 * 0.95 * (1 - q * q); c.beginPath(); c.rect(-400, truoc ? 0 : -300, 800, 300); c.clip(); c.drawImage(S.cimg, 512, 690, 512, 310, -256 * kx, -155 * ky, 512 * kx, 310 * ky); }
     c.restore();
   };
@@ -357,7 +363,7 @@
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }
     if (!(P.dashT > 0)) { i = Math.floor(n / LH.b); if (i >= 0 && i < LH.n && !(q.bo >> i & 1)) quyen(c, i, n - i * LH.b, x, y, d, 1); }/* lửa nằm sau người nên cánh tay và găng hiện trọn, chỉ hắt sáng lên cẳng tay */
   };
-  function q0(q, P) { return q.dam ? (P.moving ? 0.38 : 0.5) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }
+  function q0(q, P) { return q.dam ? (P.moving ? DM + 0.24 : DM + 0.36) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }
   /* V Kim Cang Nộ Mục: hai găng đập vào nhau (0,21 s) bật chớp, hai cánh lửa bung, mặt Kim Cang hiện trên đầu gầm, rồi vòng lửa xoay quanh người suốt 6 giây để biết còn buff; 1,5 giây cuối chớp tắt báo sắp hết.
    * truoc=0: lửa, vẽ SAU người nên không che nhân vật; 1: dải ngọc vòng trước hông */
   var NT = [0.2, 0.26];
@@ -398,6 +404,7 @@
   /* Nội tại Bách Bát Liên Châu: hạt châu lớn lơ lửng quay quanh người, cứ 6 điểm là một bước: 6-36 hiện lần lượt 6 hạt, 42-72 lần lượt từng hạt sáng nhẹ, 78-108 lần lượt từng hạt bốc lửa. Hạt vừa lên mức thì phồng chớp một cái.
    * truoc=0: nửa sau, vẽ dưới người; 1: nửa trước */
   var hao = null, hN = 0, hT = -9;
+  function muc3(N) { return Math.max(0, (N >= 18 ? 3 : N >= 12 ? 2 : N >= 6 ? 1 : 0) - 1); }
   S.lienChau = function (c, rs, G, P, truoc) {
     var n = P.chau || 0, N = Math.floor(n / 6 + 0.001), i, a, sn, z, w, x0, y0, muc, bat, m = rs / RS, q = G.t * 2.2; if (N !== hN) { hT = N > hN ? G.t : -9; hN = N; } if (!S.bok || N < 1 || P.deadAt) return;
     if (!hao) { hao = document.createElement('canvas'); hao.width = hao.height = 48; var g = hao.getContext('2d'), r = g.createRadialGradient(24, 24, 2, 24, 24, 24); r.addColorStop(0, 'rgba(255,200,90,1)'); r.addColorStop(0.45, 'rgba(255,125,35,.42)'); r.addColorStop(1, 'rgba(255,80,10,0)'); g.fillStyle = r; g.fillRect(0, 0, 48, 48); }
@@ -405,6 +412,9 @@
     var pc = P._pc, hv = 0, hx9 = 0, hy9 = 0, t9 = pc && pc.lien && !pc.huy ? G.t - pc.t0 - LH.a - LH.b * LH.n : -1, v9 = D.f[S.cur];/* F vận sức: châu xoáy nhanh rồi hút vào nắm đấm, đấm xong bung trở ra */
     if (t9 > 0 && t9 < TU + 0.5) { hv = t9 < TU ? Math.pow(t9 / TU, 2.2) : t9 < TU + 0.12 ? 1 : 1 - (t9 - TU - 0.12) / 0.38; q += t9 < TU ? t9 * t9 * 26 : TU * TU * 26; if (v9.length > 6) { hx9 = v9[6] * RS; hy9 = v9[7] * RS + 50; } }
     if (t9 >= TU && t9 < TU + 0.12) { c.restore(); return; }
+    var t8 = pc && pc.dam && S.gcok ? G.t - pc.t0 : -1; if (t8 >= 0 && t8 < DM + 0.02) {/* C2: châu xoáy nhanh rồi hút xuống dưới bàn chân, dồn thành một hạt lớn */
+      hv = Math.min(1, Math.pow(t8 / (DM * 0.72), 1.8)); q += t8 * t8 * 60; hx9 = GX / m; hy9 = 50 - 12 / m;
+      if (!truoc && t8 > DM * 0.45) S.hatLon(c, hx9, hy9 + 3, muc3(N), 0, (0.12 + 0.24 * Math.min(1, (t8 - DM * 0.45) / (DM * 0.4))) / m, 1); if (hv >= 1) { c.restore(); return; } }
     for (i = 0; i < Math.min(6, N); i++) {
       a = q + i * 1.0472; sn = Math.sin(a); if (sn >= 0 !== !!truoc) continue; muc = Math.min(2, Math.floor((N - 1 - i) / 6)); bat = (N - 1) % 6 === i && G.t - hT < 0.3 && G.t >= hT ? 1 - (G.t - hT) / 0.3 : 0;
       z = (1 + 0.16 * sn) * (1 + 0.35 * bat); x0 = Math.cos(a) * 56 * (1 + 0.25 * day); y0 = sn * 17 + 5 * Math.sin(G.t * 2.4 + i * 2.1); if (hv) { x0 += (hx9 - x0) * hv; y0 += (hy9 - y0) * hv; z *= 1 - 0.45 * hv; }
@@ -431,7 +441,7 @@
       if (n < LH.a) return set('lien', 0); if (j < LH.n) { if (q.bt != null && t - q.bt < 0.08) { S.lk = -1; return set('run', Math.floor((q.cd || 0) / 24) % D.an.run.f.length); }/* đang chạy áp sát */ S.lk = j; var F0 = LH.f[j]; return F0 < 0 ? set(F0 === -1 ? 'punch_left' : 'punch_right', 1) : set('lien', F0); }
       n -= LH.a + LH.b * LH.n; S.lk = n < TU ? -1 : 99; return set('vansuc', n < 0.08 ? 0 : n < TU ? 1 : n < TU + 0.18 ? 2 : 3);/* thu quyền, kéo tay dồn lực (bỏ dáng tóc dựng: chủ game chê như đại chiêu), tung đấm, giữ đòn */
     } else S.lk = -1;
-    if (q && !q.lien && n >= 0 && n < q0(q, P) && !(P.dashT > 0)) { st.atk = null; st.av = P.av > 0 ? P.av : 0; st.mov = !!P.moving; st.movT0 = -9; st.hurt = P.hurt; st.face = q.f; return q.dam ? set('dam', n < 0.14 ? 0 : n < 0.38 ? 1 : 2) : set('bay', n < 0.07 ? 0 : n < 0.16 + q.T ? 1 : n < 0.23 + q.T ? 2 : 3); }
+    if (q && !q.lien && n >= 0 && n < q0(q, P) && !(P.dashT > 0)) { st.atk = null; st.av = P.av > 0 ? P.av : 0; st.mov = !!P.moving; st.movT0 = -9; st.hurt = P.hurt; st.face = q.f; return q.dam ? set('dam', n < DM ? 0 : n < DM + 0.24 ? 1 : 2) : set('bay', n < 0.07 ? 0 : n < 0.16 + q.T ? 1 : n < 0.23 + q.T ? 2 : 3); }
     if (P.av > st.av + 1e-6) {/* vừa bắt đầu một đòn */
       var kick = pose === 'tc_risingkick_c2' || pose === 'tc_sidekick_c1', a = kick ? 'attack3' : /^attack/.test(an) ? an : P.avAnim && TL[P.avAnim] ? P.avAnim : 'attack';
       st.atk = { t0: t, a: a, k: Math.max(0.6, Math.min(2.2, (P.avTotal || 0.2) * 1000 / TL[a].D)) };
@@ -484,7 +494,7 @@
     if (main && P && G && P._bo) { S.luotPhu(c, G, P); S.gio(c, G, P); }
     c.save();
     if (main && P) {/* bóng đổ ôm hai bàn chân, luôn nằm dưới đất dù người nhấc lên */
-      var lie = S.clip === 'death' && S.i > 0, F = feet(n), dir = f < 0 ? -1 : 1, up = -(P._xLift || 0) + (G ? S.hop || 0 : 0), k = up > 0 ? Math.max(0.35, 1 - up / 90) : 1; if (G && P._pc && P._pc.dam && G.t - P._pc.t0 > 0.13 && G.t - P._pc.t0 < 0.9) k *= 0.2;/* đứng giữa lửa: bóng đen làm ám xanh */
+      var lie = S.clip === 'death' && S.i > 0, F = feet(n), dir = f < 0 ? -1 : 1, up = -(P._xLift || 0) + (G ? S.hop || 0 : 0), k = up > 0 ? Math.max(0.35, 1 - up / 90) : 1; if (G && P._pc && P._pc.dam && G.t - P._pc.t0 > DM - 0.01 && G.t - P._pc.t0 < 0.9) k *= 0.2;/* đứng giữa lửa: bóng đen làm ám xanh */
       var E = function (x, y, a, b, o) { c.fillStyle = 'rgba(0,0,0,' + o * k + ')'; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 6.2832); c.fill(); };
       E(P.x + (lie ? -18 * dir : 0), P.y, lie ? 52 : 34, lie ? 9 : 8, 0.34);/* bóng loang của thân */
       if (!lie) {
