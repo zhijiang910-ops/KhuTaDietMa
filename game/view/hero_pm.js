@@ -162,17 +162,20 @@
   /* F: bão nắm đấm theo từng cú, rồi cú móc kéo cột lửa lên. Vẽ trên quái, sau đó vẽ lại người lên trên cùng nên không bao giờ che nhân vật */
 var LC = [4, -34, 28, -14, 36, -38, 16, -28, 34, 0];/* mỗi quyền xòe một góc, luôn từ găng ra */
   /* một quyền = 3 khung vẽ (bật ra, chạm, tan), gốc lửa dính đúng đầu găng của khung đang đấm. Xen kẽ đấm thẳng (hàng 1) và đấm vòng (hàng 2, lật trên dưới cho đỡ lặp) */
-  var QCU = /[?&]fcu=1/.test(location.search), KQ = [0, 0.012, 0.024, 0.042, 0.092, 0.17], QT = 0.17;/* ?fcu=1: xem lại bản nắm đấm lửa cũ */
+  var QCU = /[?&]fcu=1/.test(location.search), KQ = [0, 0.01, 0.024, 0.072, 0.072, 0.145], KN = [0, 0.008, 0.02, 0.036, 0.084, 0.165], QT = 0.165;/* ?fcu=1: xem lại bản nắm đấm lửa cũ */
   /* một cú đấm: lửa kéo dọc cánh tay về nắm đấm, nén trước mặt găng, nổ gai, tan. (x,y) = mặt trước nắm đấm, ng = góc cánh tay, M = mốc 5 khung, lat = lật trên dưới cho đỡ lặp */
   function dam(c, u, x, y, d, ng, k, M, lat, cat) {/* cat: chỉ phần từ cẳng tay ra trước */
     var n = 0; if (u < 0 || u >= M[5]) return; while (n < 4 && u >= M[n + 1]) n++; if (M[n + 1] === M[n]) n++;
-    var h = (u - M[n]) / (M[n + 1] - M[n]); if (n === 3) k *= 0.94 + 0.1 * Math.sin(Math.min(1, h * 2) * 1.57);
-    c.save(); c.translate(x, y); c.scale(d, 1); c.rotate(ng); if (cat) { c.beginPath(); c.rect(-27, -200, 400, 400); c.clip(); } if (lat < 0) c.scale(1, -1); if (n === 4) c.globalAlpha *= 1 - h * h;
+    var h = (u - M[n]) / (M[n + 1] - M[n]); var toi = n < 2 ? 0 : n === 2 ? 5 * h : n === 3 ? 5 + 9 * h : 10 + 8 * h, ky = 1; if (n === 3) { k *= 0.86 + 0.2 * Math.sqrt(h); ky = 0.84; }/* lực lao tới trước, chùm gai dẹt lại theo hướng đấm */
+    c.save(); c.translate(x, y); c.scale(d, 1); c.rotate(ng); if (cat) { c.beginPath(); c.rect(-27, -200, 400, 400); c.clip(); } c.translate(toi, 0); c.scale(1, lat * ky); if (n === 4) c.globalAlpha *= 1 - h * h;
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(S.kimg, n % 3 * 440, (n / 3 | 0) * 340, 440, 340, -292 * k, -172 * k, 440 * k, 340 * k); c.restore();
   }
   function quyen(c, i, u, x, y, d, cat) {
     var f = LH.f[i], A = f === -1 ? D.an.punch_left.f[1] : f === -2 ? D.an.punch_right.f[1] : D.an.lien.f[f], r = D.f[A], hx = (r[6] || 74) * RS, hy = (r[7] || -112) * RS;
-    if (S.kok && !QCU) { var nh = i === LH.n - 1; dam(c, u, x + d * (hx + 1), y + hy, d, Math.max(-0.5, Math.min(0.55, Math.atan2(hy + 70, hx - 4))), nh ? 0.52 : 0.4, KQ, i % 2 ? -1 : 1, cat); return; }
+    if (S.kok && !QCU) {/* nhịp nhẹ, nhẹ, NẶNG: cú nhẹ chỉ nén rồi tan, cú thứ 3, 6 nổ gai, cú cuối nổ to nhất */
+      var het = i === LH.n - 1, nang = het || i === 2 || i === 5, gt = Math.max(-0.22, Math.min(0.26, Math.atan2(hy + 70, hx - 4) * 0.6));
+      dam(c, u, x + d * (hx + 1), y + hy, d, gt, het ? 0.54 : nang ? 0.43 : [0.33, 0.36, 0, 0.34, 0.38, 0, 0.35, 0.33, 0.37][i], nang ? KN : KQ, i % 2 ? -1 : 1, cat); return;
+    }
     var vong = i % 3 === 2, lat = i % 2 ? -1 : 1, j = u < 0.028 ? 0 : u < 0.092 ? 1 : 2, g = Math.max(0, (u - 0.092) / 0.078), k = (vong ? 0.27 : 0.31) * (92 - hx > 0 ? 1 + (92 - hx) / 150 : 1) * (i === LH.n - 1 ? 1.15 : 1);
     if (j === 1) k *= 1.07 - 0.07 * Math.min(1, (u - 0.028) / 0.03);
     c.save(); c.translate(x + d * (hx - 5), y + hy); c.scale(d, 1); c.rotate((LC[i] + (hy + 66) * 0.2) / 150); if (vong) c.scale(1, lat); c.globalAlpha *= 0.94 * (1 - g);
@@ -201,7 +204,7 @@ var LC = [4, -34, 28, -14, 36, -38, 16, -28, 34, 0];/* mỗi quyền xòe một 
         ve(i - 3, i === 11 ? 1 - h9 : 1 - tr * tr); if (i >= 6 && i < 11) ve(i - 2, tr);
       } }
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }
-    if (!tren && S.kok && !QCU && !(P.dashT > 0)) for (i = 0; i < LH.n; i++) { u = n - i * LH.b; if (u >= 0 && u < QT) quyen(c, i, u, x, y, d, 1); }/* đuôi lửa nằm sau người, từ cẳng tay ra trước thì bọc ngoài tay */
+    if (!tren && S.kok && !QCU && !(P.dashT > 0)) { i = Math.floor(n / LH.b); if (i >= 0 && i < LH.n) quyen(c, i, n - i * LH.b, x, y, d, 1); }/* đuôi lửa nằm sau người, từ cẳng tay ra trước thì bọc ngoài tay */
   };
   function q0(q, P) { return q.dam ? (P.moving ? 0.38 : 0.5) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }
   /* chọn khung cho nhân vật trong trận */
