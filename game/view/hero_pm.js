@@ -193,25 +193,31 @@
     }
   }
   /* cú cuối: tụ lửa ở nắm tay kéo sau (T tới T+0,26), rồi hổ quyền: chớp ở nắm đấm, hổ bật ra, gầm, thân rã, còn đầu, tàn lửa (khung 3-8 của tấm, 0-2 là lúc gồng) */
-  var HT = [0, 0.05, 0.13, 0.45, 0.6, 0.69, 0.82], HK = 0.597, TU = 0.26;
-  S.lienVe = function (c, G, P, HERO, tren) {/* tren: lượt vẽ trên lớp số sát thương, chỉ dành cho mãnh hổ */
-    var q = P && P._pc; if (!S.kok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, x = P.x, y = P.y + SINK, W, a;
-    if (n < 0 || n > T + 1.3 || (tren ? n < T : n > T + TU)) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-    if (n < T + (tren ? 0 : 0.2)) { if (P.dashT > 0) { c.restore(); return; }/* mỗi cú đấm một quyền: phóng từ nắm tay, hết tầm thì mờ, cú sau nối vào ở độ cao khác */
+  var HT = [0, 0.05, 0.13, 0.42, 0.95, 1.2, 1.45], HK = 0.597, TU = 0.26;
+  /* hổ đã phóng thì sống riêng, người lướt đi hay ra chiêu khác nó vẫn bay. Đường bay: đứng ở nắm đấm 0,11 giây rồi lao tới, chậm dần. Phải khớp hoLao trong pmLien (game/index.html) */
+  var HX = 120, HY = 21;/* HY: hạ cho miệng hổ ngang nắm đấm */
+  function hoBay(c, G, P) {
+    var o = S.ho, u, i = 0, k, h, g0 = c.globalAlpha, a = 1; if (!o || o.G !== G) return; u = G.t - o.t0; if (u < 0 || u >= HT[6] || !S.mok) { S.ho = null; return; } while (u >= HT[i + 1]) i++; h = (u - HT[i]) / (HT[i + 1] - HT[i]);
+    k = HK * (i === 1 ? 0.86 + 0.14 * h : i === 2 ? 1 + 0.07 * Math.max(0, 1 - h / 0.25) + 0.01 * Math.sin(u * 50) : 1);
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.translate(o.x + o.d * (u > 0.11 ? HX * (1 - Math.exp(-(u - 0.11) * 3.2)) : 0), o.y + (i ? HY : 0)); c.scale(o.d, 1);
+    var ve = function (j, al) { if (al > 0.01) { j += 3; c.globalAlpha = g0 * al; c.drawImage(S.mimg, j % 3 * 430, (j / 3 | 0) * 320, 430, 320, -245 * k, -190 * k, 430 * k, 320 * k); } };
+    var tr = i === 2 ? Math.max(0, (h - 0.55) / 0.45) : i === 3 ? Math.max(0, (h - 0.35) / 0.65) : i === 4 ? h : 0;/* tan chậm: thân rã, đầu nhạt dần, còn mắt và nanh, rồi tàn lửa */
+    ve(i, i === 5 ? 1 - h : i === 4 ? 0.8 * (1 - tr) : 1 - tr * (i === 3 ? 1 : tr)); if (i >= 2 && i < 5) ve(i + 1, i === 3 ? 0.8 * tr : tr);
+    c.restore(); var z = S.last; if (z && u < 0.5) { c.save(); c.setTransform(z.m); c.globalAlpha = z.a; c.imageSmoothingEnabled = true; c.drawImage(z.b, z.x, z.y, z.w, z.h); c.restore(); }/* người nằm trước lửa */
+  }
+  S.lienVe = function (c, G, P, HERO, tren) {/* tren: lượt vẽ trên lớp số sát thương, chỉ dành cho hổ (hoBay) */
+    var q = P && P._pc; if (tren) { if (P && S.active(HERO, P)) hoBay(c, G, P); return; } if (!S.kok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, v7, x = P.x, y = P.y + SINK, W, a;
+    if (n >= T + TU && n < T + TU + 0.12 && !q.ho && S.clip === 'vansuc' && S.i > 2) { q.ho = 1; v7 = D.f[S.cur]; S.ho = { G: G, t0: q.t0 + LH.a + T + TU, d: d, x: x + d * v7[6] * RS, y: y + v7[7] * RS }; }
+    if (S.ho && S.ho.G === G && n < T + TU + 0.1 && q.ho && S.clip === 'vansuc') { v7 = D.f[S.cur]; if (v7.length > 6) { S.ho.x = x + d * v7[6] * RS; S.ho.y = y + v7[7] * RS; } }/* còn đang lao người thì dính nắm đấm */
+    if (n < 0 || n > T + TU) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    if (n < T + 0.2) { if (P.dashT > 0) { c.restore(); return; }/* mỗi cú đấm một quyền: phóng từ nắm tay, hết tầm thì mờ, cú sau nối vào ở độ cao khác */
       for (i = 0; i < LH.n; i++) { u = n - i * LH.b; if (u < 0 || u >= QT || q.bo >> i & 1) continue;/* bo: nhịp đang chạy áp sát, không đấm nên không có lửa */ quyen(c, i, u, x, y, d); }
     }
-    if (tren) {
-      u = n - T - TU; if (u < 0 || u >= HT[6] || !S.mok) { c.restore(); return; } i = 0; while (u >= HT[i + 1]) i++;
-      var v7 = D.f[S.cur]; if (S.clip === 'vansuc' && S.i > 2 && v7.length > 6) { q.mx = x + d * v7[6] * RS; q.my = y + v7[7] * RS; q.mt = 1; } if (!q.mt) { c.restore(); return; }/* dính nắm đấm lúc còn giữ đòn, bỏ đi thì hổ ở lại */
-      var h9 = (u - HT[i]) / (HT[i + 1] - HT[i]), g0 = c.globalAlpha; k = HK * (i === 1 ? 0.86 + 0.14 * h9 : i === 2 ? 1 + 0.07 * Math.max(0, 1 - h9 / 0.25) + 0.01 * Math.sin(u * 50) : 1);
-      c.translate(q.mx + d * (u > 0.11 ? 9 * (1 - Math.exp(-(u - 0.11) * 7)) : 0), q.my); c.scale(d, 1);
-      var ve = function (j, al) { if (al > 0.01) { j += 3; c.globalAlpha = g0 * al; c.drawImage(S.mimg, j % 3 * 430, (j / 3 | 0) * 320, 430, 320, -245 * k, -190 * k, 430 * k, 320 * k); } };
-      var tr = i >= 2 ? Math.max(0, (h9 - 0.6) / 0.4) : 0; ve(i, i === 5 ? 1 - h9 : 1 - tr * tr); if (i >= 2 && i < 5) ve(i + 1, tr);
-    } else if (n >= T && n < T + TU && S.mok) {/* gồng: lửa xoáy vào MỘT nắm tay sẽ đấm, ba cỡ lớn dần */
+    if (n >= T && n < T + TU && S.mok) {/* gồng: lửa xoáy vào MỘT nắm tay sẽ đấm, ba cỡ lớn dần */
       u = (n - T) / TU; v7 = D.f[S.cur]; i = u < 0.3 ? 0 : u < 0.62 ? 1 : 2; c.translate(x + d * (v7.length > 6 ? v7[6] : -60) * RS, y + (v7.length > 6 ? v7[7] : -58) * RS); c.scale(d, 1); c.rotate(u * 2.4); k = HK * (1 + 0.05 * Math.sin(n * 60)); c.drawImage(S.mimg, i * 430, 0, 430, 320, -215 * k, -170 * k, 430 * k, 320 * k);
     }
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }
-    if (!tren && S.kok && !(P.dashT > 0)) { i = Math.floor(n / LH.b); if (i >= 0 && i < LH.n && !(q.bo >> i & 1)) quyen(c, i, n - i * LH.b, x, y, d, 1); }/* lửa nằm sau người nên cánh tay và găng hiện trọn, chỉ hắt sáng lên cẳng tay */
+    if (!(P.dashT > 0)) { i = Math.floor(n / LH.b); if (i >= 0 && i < LH.n && !(q.bo >> i & 1)) quyen(c, i, n - i * LH.b, x, y, d, 1); }/* lửa nằm sau người nên cánh tay và găng hiện trọn, chỉ hắt sáng lên cẳng tay */
   };
   function q0(q, P) { return q.dam ? (P.moving ? 0.38 : 0.5) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }
   /* V Kim Cang Nộ Mục: hai găng đập vào nhau (0,21 s) bật chớp, hai cánh lửa bung, mặt Kim Cang hiện trên đầu gầm, rồi vòng lửa xoay quanh người suốt 6 giây để biết còn buff; 1,5 giây cuối chớp tắt báo sắp hết.

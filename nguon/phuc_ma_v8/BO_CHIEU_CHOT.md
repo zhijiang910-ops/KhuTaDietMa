@@ -96,3 +96,7 @@ Cập nhật: vá nhích từng cú bị giật khung. Nay quái ngoài tầm th
 
 ## 31/12 · Soát tầm theo pixel
 A, B: nắm đấm tới 80 px, vùng trúng 78, khớp. Q: vòng rộng 96 px mỗi bên, trúng 87 + thân quái, nổ 105, khớp. C đánh thường: đế chân 51, tia chạm và bước nhích tới ~75 mà vùng trúng 96, hạ còn 78 (mục "C đánh thường: 96 px" ở trên hết hiệu lực).
+
+## 31/12 · F hổ quyền: hạ xuống ngang nắm đấm, lao ra, tan chậm (chủ game yêu cầu)
+Hình (`hoBay` trong hero_pm.js): hạ 21 px cho miệng hổ ngang nắm đấm; đứng ở tay 0,11 giây rồi lao thêm 120 px chậm dần; thân rã, đầu nhạt, tàn lửa, tổng 1,45 giây. Hổ sống riêng, người lướt đi vẫn bay hết.
+Sát thương (số TẠM): cú đấm tầm 165 như cũ; con chưa trúng mà hổ quét tới (tối đa ~270 px) ăn 60%, mỗi con một lần. Hai bên phải khớp: `HX`/3.2 với `PMF.lao`. Kiểm: `cong_cu_kiem/ho_lao.js`.
