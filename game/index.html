@@ -7302,7 +7302,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112w1"></script><script src="view/hero_pm.js?v=3112w1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112u1"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112w1"></script><script src="view/hero_pm.js?v=3112x1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112u1"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8307,18 +8307,20 @@ function pmPhi(tg,l,sk){const mt=tg&&!tg.aimed&&tg.hp>0?tg:null,a=tg?angTo(tg):(
    if(co){addZone({kind:'pmi',T:0.33,x:P.x+f*66,y:P.y-62,f});sfx('rulai_impact',0.45,0.1);G.hs2=Math.max(G.hs2||0,0.05);G.shake=Math.max(G.shake||0,5)}},'h')},'h')}
 /* 31/12 F Liên Hoàn Phục Ma Quyền: 10 cú trong quạt trước mặt, mỗi cú lấn tới, bám mục tiêu; cú cuối móc ngược hất tung, nổ ấn. Số TẠM. Nhịp phải khớp LH trong view/hero_pm.js */
 /* TẦM ĐÁNH = ĐÚNG HÌNH VẼ (luật chủ game 31/12): px trước mặt tính từ chân, mép thân quái phải chạm tới đó mới trúng. nhe: nắm đấm, nang: cú 3, 6 nổ gai, het: cú 10, moc: sải tay móc; ngang: nửa bề rộng làn đấm */
-const PMF={a:0.09,b:0.082,n:10,nhe:62,nang:92,het:112,moc:116,ngang:30};
+const PMF={a:0.09,b:0.082,n:10,nhe:62,nang:92,het:112,cuoi:165,gong:0.28,ngang:30};
 function pmLien(tg,l){const k=lv(l)*pw(),T=PMF.a+PMF.b*PMF.n;let a=tg?angTo(tg):(P.facing===-1?Math.PI:0);const quay=()=>{const e=nearest(P.x,P.y,230);if(e)a=angTo(e);if(Math.abs(Math.cos(a))>0.15)P.facing=Math.cos(a)<0?-1:1;pc.f=P.facing===-1?-1:1;P.atkAng=a};
  const pc=P._pc={t0:G.t,lien:1,f:1};quay();const con=()=>P._pc===pc&&!P.deadAt&&!pc.huy&&!(P.dashT>0&&(pc.huy=1))&&!(P._nem&&P._nem.t0>pc.t0&&(pc.huy=1))&&!(P._xp&&(pc.huy=1));
- P._gRoot=Math.max(P._gRoot||0,G.t+0.02);P.av=P.avTotal=T+0.4;if(P.kit.basic)P.kit.basic.cd=Math.max(P.kit.basic.cd,T+0.45);P.saUntil=Math.max(P.saUntil||0,G.t+T+0.4);
+ P._gRoot=Math.max(P._gRoot||0,G.t+0.02);P.av=P.avTotal=T+0.55;if(P.kit.basic)P.kit.basic.cd=Math.max(P.kit.basic.cd,T+0.58);P.saUntil=Math.max(P.saUntil||0,G.t+T+0.5);
  const giu=()=>{P._gRoot=G.t+PMF.b+0.02},no=(R,W,f)=>{let n=0;for(const e of enemiesIn(P.x,P.y,R+60)){if(e.dead)continue;const dx=(e.x-P.x)*pc.f,dy=Math.abs(e.y-P.y);if(dx<-8||dx-e.r>R||dy>W+e.r*0.6)continue;f(e);n++}return n},
   /* áp sát: đứng ngang hàng, vừa tầm nắm đấm với con gần nhất, mỗi lần tối đa m px */ap=m=>{const e=nearest(P.x,P.y,230);if(!e)return;const gx=(e.x-P.x)*pc.f-e.r-P.r-12,dy=e.y-P.y,bx=Math.max(0,gx),by=Math.abs(dy)>14?dy-Math.sign(dy)*14:0,L=Math.hypot(bx,by);if(L<2)return;const k=Math.min(1,m/L);P.x+=pc.f*bx*k;P.y+=by*k};
  for(let i=0;i<PMF.n;i++)later(PMF.a+PMF.b*i,()=>{if(!con())return;quay();giu();ap(14);const nang=i===2||i===5,het=i===PMF.n-1;
   if(i%2===0)sfx('sword_wave',0.22,0.2);if(no(het?PMF.het:nang?PMF.nang:PMF.nhe,PMF.ngang,e=>hit(e,8*k,H({kb:het||nang?5:0,stun:0.12,nofx:1,noflash:i%2}),P.x,P.y)))G.shake=Math.max(G.shake||0,i===PMF.n-1?4:2.4)},'h');
- later(T,()=>{if(con()){quay();P._gRoot=G.t+0.36}},'h');for(let i=1;i<=6;i++)later(T+i*0.017,()=>{if(con())ap(6)},'h');/* chùng gối trượt vào sát rồi mới móc */
- later(T+0.17,()=>{if(!con())return;for(let i=0;i<=8;i++)later(i*0.028,()=>{if(P._pc===pc)P._xLift=-24*Math.sin(Math.PI*i/8)},'h');sfx('rulai_impact',0.55,0.1);let mp=0;const cb={n:3};
-  if(no(PMF.moc,PMF.ngang,e=>{hit(e,38*k,H({stun:0.7,kb:70,cb,nofx:1}),P.x,P.y);if(!e.dead&&!e.boss)e._liftT0=G.t;mp+=detonateChuSa(e)})){G.hs2=Math.max(G.hs2||0,0.06);G.shake=Math.max(G.shake||0,7)}qcMpBack(mp)},'h')}
-function pmCamY(){const q=P&&P._pc;if(!q||!q.lien||q.huy||PARITY)return 0;const n=G.t-q.t0-PMF.a-PMF.b*PMF.n;return n>-0.12&&n<0.8?20:0}/* cú móc: nhìn lên một chút cho đầu hổ khỏi khuất sau thanh tiến độ */
+ later(T,()=>{if(con()){quay();P._gRoot=G.t+0.5}},'h');for(let i=1;i<=5;i++)later(T+0.1+i*0.03,()=>{if(con())ap(7)},'h');
+ /* cú cuối: gồng rồi tung đấm, lao tới một đoạn ngắn, mãnh hổ phóng ra */
+ for(let i=1;i<=5;i++)later(T+0.24+i*0.017,()=>{if(!con())return;const e=nearest(P.x,P.y,230),gx=e?(e.x-P.x)*pc.f-e.r-P.r-10:99;if(gx>0){P.x=clamp(P.x+pc.f*Math.min(5,gx),40,AW-40)}},'h');
+ later(T+PMF.gong,()=>{if(!con())return;sfx('rulai_impact',0.55,0.1);let mp=0;const cb={n:3};
+  if(no(PMF.cuoi,PMF.ngang+12,e=>{hit(e,38*k,H({stun:0.7,kb:70,cb,nofx:1}),P.x,P.y);if(!e.dead&&!e.boss)e._liftT0=G.t;mp+=detonateChuSa(e)})){G.hs2=Math.max(G.hs2||0,0.06);G.shake=Math.max(G.shake||0,7)}qcMpBack(mp)},'h')}
+function pmCamY(){return 0}
 function pmDam(q){const dmg=16*lv(q.l)*pw(),f=P.facing===-1?-1:1;P._gFly=null;P._xLift=0;P._pc={t0:G.t,dam:1,f};P._gRoot=Math.max(P._gRoot||0,G.t+0.36);P.inv=Math.max(P.inv,0.2);P.av=P.avTotal=0.36;P.atkAng=f<0?Math.PI:0;
  later(0.14,()=>{if(P.deadAt)return;sfx('rulai_impact',0.6,0.1);G.hs2=Math.max(G.hs2||0,0.045);G.shake=Math.max(G.shake||0,7);addZone({kind:'pmd',T:2.4,x:P.x+f*10,y:P.y,f});
   for(const e of enemiesIn(P.x,P.y,PMC.hut)){if(e.dead||e.isBrk)continue;hit(e,dmg,H({pull:PMC.hut,slow:0.5,slowT:0.9,chuSa:1,cb:{n:1},nofx:1}),P.x,P.y)}},'h')}

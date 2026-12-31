@@ -66,3 +66,9 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Thay nội tại Thất Tinh Hộ Thể (giữ id `tc_pas2_thattinh` để không lệch bản lưu), mở sẵn từ đầu.
 - 31/12 (sửa): Q tiêu HẾT hạt mỗi lần ném, tăng đều theo số hạt: cỡ vòng tối đa +28% (chủ game: 25-30%), sát thương và thời gian xoáy tối đa gấp đôi; Q không tự tích hạt.
 - F cú móc tay chéo (`bo_gang/D7_moc_mo_tay.png`, tầm 116) đã ráp và chạy tốt, nhưng chủ game ĐỔI Ý: bỏ cú móc, thay bằng gồng rồi tung một cú đấm thẳng thật mạnh ra hổ lửa.
+
+## 31/12 F đổi cú cuối: liên hoàn quyền → VẬN SỨC → một cú đấm hổ lửa (chủ game chốt)
+- Bỏ cú móc. Trong game đang là BẢN TẠM bằng hình sẵn có: dáng `lien 5` gồng 0,26 giây, `punch_right 1` tung đấm, hổ `vfx_f_ho.webp` (từ F_cu_moc_9_khung_gpt), tầm 165, trúng ở T+0,28.
+- Đang chờ dáng mới: `PROMPT_VAN_SUC.md` + `52_SO_DO_VAN_SUC.png`. Có dáng rồi mới xin hổ mới.
+- Mẫu tham khảo chủ game gửi: ảnh nhân vật có linh châu quanh người; video "Hổ Quyền" game Where Winds Meet (chỉ lấy ý, không chép hình). Nhịp đo được trong video: 0-0,2 giây chụm quyền, 0,2-0,5 xoay người hạ thấp, dải lửa cuốn quanh thân; 0,6 lóe trắng ở nắm đấm; 0,7-0,9 đầu hổ rất to TRƯỚC nắm đấm, thân hổ là luồng lửa chảy NGƯỢC RA SAU trùm qua người (người nằm trong con hổ); tan: thân lửa rã trước, đầu hổ còn lại lâu nhất, lẫn vài vệt xanh ngọc.
+- Hạt châu quanh người lúc vận sức: xoáy nhanh rồi hút vào nắm đấm (chỉ hình, làm khi ráp dáng mới).
