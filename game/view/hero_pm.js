@@ -25,7 +25,8 @@
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_dat.webp?v=3112pm1';
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=2';
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
-    var f1 = S.fimg = new Image(), fend = function () { if (pend) pend.delete(f1); }; if (pend) pend.add(f1); f1.onload = function () { S.fok = true; fend(); }; f1.onerror = fend; f1.src = 'assets_v2/phuc_ma/vfx_f.webp?v=1';
+    var f1 = S.fimg = new Image(), fend = function () { if (pend) pend.delete(f1); }; if (pend) pend.add(f1); f1.onload = function () { S.fok = true; fend(); }; f1.onerror = fend; f1.src = 'assets_v2/phuc_ma/vfx_f.webp?v=2';
+    var g1 = S.gang = new Image(), gd = function () { if (pend) pend.delete(g1); }; if (pend) pend.add(g1); g1.onload = g1.onerror = gd; g1.src = 'assets_v2/phuc_ma/gang_dam.webp?v=1';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
@@ -150,15 +151,18 @@
   /* F Liên Hoàn Phục Ma Quyền: a lấy đà, b nhịp mỗi cú, n số cú; f khung từng cú (số âm: mượn cú đấm vươn của đòn thường) */
   var LH = S.LH = { a: 0.09, b: 0.082, n: 10, e: 1.43, f: [1, 4, 1, 2, -2, 3, 1, -1, 1, 2] };
   /* F: bão nắm đấm theo từng cú, rồi cú móc kéo cột lửa lên. Vẽ trên quái, sau đó vẽ lại người lên trên cùng nên không bao giờ che nhân vật */
+  /* chỗ lắp găng trong từng ô vfx_f: [x, y, cỡ, góc]. Lửa để trống, nắm đấm lấy từ S.gang: đổi găng chỉ thay ảnh gang_dam */
+  var LAP = [[[405,226,0.97,0],[288,76,0.33,-6],[349,130,0.41,-6],[325,310,0.49,-6],[251,367,0.41,-6],[156,192,0.31,-6]],[[405,232,1.0,0],[329,77,0.44,-6],[203,148,0.41,-6],[399,150,0.44,-6],[323,320,0.54,-6],[227,374,0.38,-6]],[[403,232,1.05,0],[331,96,0.46,-6],[171,172,0.41,-6],[403,152,0.44,-6],[348,317,0.46,-6],[229,369,0.41,-6]],[[323,138,0.66,-14]],[[316,148,0.92,-24]],[]];
+  function lapGang(c, o, ox, oy, k) { var g = S.gang, L = LAP[o], i, e; if (!g || !g.naturalWidth) return; for (i = L.length - 1; i >= 0; i--) { e = L[i]; c.save(); c.translate((e[0] - ox) * k, (e[1] - oy) * k); c.rotate(e[3] * Math.PI / 180); c.scale(e[2] * k * 1.12, e[2] * k * 1.12); c.drawImage(g, -82, -52, 164, 104); c.restore(); } }
   S.lienVe = function (c, G, P, HERO) {
     var q = P && P._pc; if (!S.fok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, x = P.x, y = P.y + SINK, W, a;
     if (n < 0 || n > T + 0.5) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (n < T) { if (P.dashT > 0) { c.restore(); return; }
       i = Math.floor(n / LH.b); u = n / LH.b - i; k = 0.37 * (i % 2 ? 1 : 0.94); W = 512 * k; c.translate(x + d * (150 + 34 * u), y - 70 + (i % 3 - 1) * 5); c.scale(d, i % 2 ? 1 : -1); c.rotate((i % 2 ? 1 : -1) * 0.05); c.scale(1, i % 2 ? 1 : -1); c.globalAlpha *= 0.9 - 0.25 * u;
-      c.drawImage(S.fimg, i % 3 * 512, 0, 512, 440, -478 * k, -230 * k, W, 440 * k);
+      c.drawImage(S.fimg, i % 3 * 512, 0, 512, 440, -478 * k, -230 * k, W, 440 * k); lapGang(c, i % 3, 478, 230, k);
     } else { u = n - T - 0.12; if (u < 0) { c.restore(); return; }/* bắt đầu ngay trước lúc nắm đấm lên hết tầm */
       i = u < 0.06 ? 0 : u < 0.18 ? 1 : 2; a = i === 2 ? Math.max(0, 1 - (u - 0.18) / 0.2) : 1; if (!q.mx) { q.mx = x + d * 40; q.my = y - 118; }
-      k = 0.44; c.translate(q.mx, q.my - (i ? 14 : 0)); c.scale(d, 1); c.globalAlpha *= a; c.drawImage(S.fimg, i * 512, 512, 512, 512, -330 * k, -130 * k, 512 * k, 512 * k); }
+      k = 0.44; c.translate(q.mx, q.my - (i ? 14 : 0)); c.scale(d, 1); c.globalAlpha *= a; c.drawImage(S.fimg, i * 512, 512, 512, 512, -330 * k, -130 * k, 512 * k, 512 * k); lapGang(c, 3 + i, 330, 130, k); }
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }
   };
   function q0(q, P) { return q.dam ? (P.moving ? 0.38 : 0.5) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }
