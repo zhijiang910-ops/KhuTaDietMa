@@ -117,13 +117,14 @@ for k in range(1,SO):
     w=cv2.remap(q0,(X-dx*z).astype('float32'),(Y-dy*z).astype('float32'),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT);w=np.clip(w,0,None);w[...,3]=np.minimum(w[...,3],1)
     m=thu(w,z);a=chinh_do(go_tim(np.ascontiguousarray(keo5(np.array(m),G,round(m.height*.38)))),GD);F['tho%d'%k]={'im':Image.fromarray(a),'ox':F['dung1']['ox'],'oy':-m.height}
 del F['dung2'],F['dung3']
+for n in('lh6','lh7','lh8','vs2'):del F[n]   # bỏ: không dáng nào dùng (31/12)
 del F['vs4']   # bỏ: vẽ nhầm tay xa đấm
 del F['b1']   # bỏ: dáng dài người, tay to; đòn đấm tay gần lấy đà bằng lh1
 ten=list(F);rec=[F[n] for n in ten];A=xep(rec,2048);O=R+'game/assets_v2/phuc_ma/';A.save(O+'atlas.webp',lossless=True,quality=90,method=6)
 i=lambda *a:[ten.index(n) for n in a]
 an={'idle':{'f':i('dung1',*['tho%d'%k for k in range(1,SO)]),'ms':[170]*SO},'run':{'f':i(*['chay%d'%k for k in range(1,7)]),'ms':[80]*6},'run_stop':{'f':i('phanh','dung1'),'ms':[150,140]},
- 'punch_left':{'f':i('a1','a2'),'ms':[60,240]},'punch_right':{'f':i('lh1','b2'),'ms':[60,240]},'kick':{'f':i('da1','da2','da3'),'ms':[120,200,100]},'hit':{'f':i('dau1','dau2'),'ms':[170,250]},
- 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'bay':{'f':i('bay1','bay2','bay2b','bay3'),'ms':[70,200,70,130]},'dam':{'f':i('dam1','dam1b','dam2','dam3'),'ms':[90,50,220,130]},'lien':{'f':i(*['lh%d'%k for k in range(1,9)]),'ms':[90]*8},'slam':{'f':i('x1','x2'),'ms':[380,420]},'dapgang':{'f':i('vg1','vg2','vg3','vg4'),'ms':[150,60,300,190]},'luot':{'f':i('lu1','lu2','lu3'),'ms':[50,120,110]},'cdx':{'f':i(*['xd%d'%k for k in range(1,7)]),'ms':[80]*6},'cdg':{'f':i(*['gd%d'%k for k in range(1,7)]),'ms':[80]*6},'vansuc':{'f':i('vs1','vs2','vs3','vs5','vs6'),'ms':[80,110,170,160,300]}}
+ 'punch_left':{'f':i('a1','a2'),'ms':[60,240]},'punch_right':{'f':i('a1','b2'),'ms':[60,240]},'kick':{'f':i('da1','da2','da3'),'ms':[120,200,100]},'hit':{'f':i('dau1','dau2'),'ms':[170,250]},
+ 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'bay':{'f':i('bay1','bay2','bay2b','bay3'),'ms':[70,200,70,130]},'dam':{'f':i('dam1','dam1b','dam2','dam3'),'ms':[90,50,220,130]},'lien':{'f':i(*['lh%d'%k for k in range(1,6)]),'ms':[90]*5},'slam':{'f':i('x1','x2'),'ms':[380,420]},'dapgang':{'f':i('vg1','vg2','vg3','vg4'),'ms':[150,60,300,190]},'luot':{'f':i('lu1','lu2','lu3'),'ms':[50,120,110]},'cdx':{'f':i(*['xd%d'%k for k in range(1,7)]),'ms':[80]*6},'cdg':{'f':i(*['gd%d'%k for k in range(1,7)]),'ms':[80]*6},'vansuc':{'f':i('vs1','vs3','vs5','vs6'),'ms':[80,170,160,300]}}
 D={'f':[[*r['p'],*r['im'].size,r['ox'],r['oy'],*r.get('fist',[])] for r in rec],'an':an}
 # ---- VFX A, B tả thực: mỗi khung 2 lớp (sau người, trước người), điểm gốc = đầu nắm đấm, 2 px ảnh = 1 px sprite
 sys.argv=['x','/tmp'];os.chdir(R)
@@ -152,15 +153,8 @@ for j in range(6):
   gx,gy=SC.KG3[j];q=SC.tong(SC.QG3[j],1.0 if j<3 else 1.1);s_,t_=tam(),tam()   # hổ lửa: bờm sau ống chân, đầu trước bàn chân
   dat2(s_,q,gx,gy,512*.355,512,0,0,lambda xs:1-np.clip((xs+12)/14,0,1));dat2(t_,q,gx,gy,512*.355,512,0,0,lambda xs:np.clip((xs+12)/14,0,1));VC.append([luu(s_),luu(t_)])
   t_=tam();dat2(t_,np.clip(QD[j]*(1.35 if j>2 else 1.1),0,1),*((256,255) if j<1 else (250,255) if j<2 else (240,254) if j<3 else (245,750-512)),512*.34,512,0,0,lambda xs:1-0*xs);VD.append([-1,luu(t_)])   # trúng đòn: chỉ lớp trước
-B=xep(V,2048);B.save(O+'vfx_abc.webp',quality=92,method=6,alpha_quality=95)
-D['v']=[[*r['p'],*r['im'].size,r['ox'],r['oy']] for r in V];D['vk']=K;D['va']=VA;D['vb']=VB;D['vc']=VC;D['vd']=VD
-# ---- Bản so sánh ?vfxcu=1: hình VFX tc_hpk_* cũ (gỡ tay giáp vẽ sẵn), mỗi đòn 1 hình nên chỉ bung ra rồi mờ
-import thu_vfx_cu as CU
-V2=V;V=[];cu={}
-for ten_,im,cx,cy,sc,tr in(('va',CU.don_a(),222,132,.74,lambda xs:np.where(((xs>-61)&(xs<-40))|((xs>-20)&(xs<-7))|(xs>-2),1.,0.)),('vb',CU.don_b(),297,146,.80,lambda xs:0*xs),('vc',CU.doc('tc_hpk_c_sweep'),215,185,.63,lambda xs:np.clip((xs+6)/7,0,1))):
-  q=np.array(im).astype('float32')/255;q[...,:3]*=q[...,3:];cu[ten_]=[]
-  for k_,mo in((.74,.85),(.90,1),(1,1),(1.03,.8),(1.05,.45),(1.06,.18)):
-    s_,t_=tam(),tam();h=q.shape[0];dat2(s_,q,cx,cy,h*sc*k_,h,0,0,lambda xs:1-tr(xs),mo);dat2(t_,q,cx,cy,h*sc*k_,h,0,0,tr,mo);cu[ten_].append([luu(s_),luu(t_)])
-xep(V,2048).save(O+'vfx_abc_cu.webp',quality=90,method=6,alpha_quality=95);D['cu']=dict(cu,v=[[*r['p'],*r['im'].size,r['ox'],r['oy']] for r in V])
-open(R+'game/view/hero_pm_data.js','w').write('/* Tạo bởi cong_cu/claude/phuc_ma/dong_goi_gang.py, đừng sửa tay. f: [x,y,rộng,cao,lệch neo x,lệch neo y,(đầu nắm đấm x,y)]; v: lớp hiệu ứng, vk px ảnh = 1 px sprite; va, vb, vc, vd: [lớp sau, lớp trước] từng khung */\nwindow.PM8_DATA='+json.dumps(D,separators=(',',':'))+';\n')
-for n in('atlas','vfx_abc'):print(n,Image.open(O+n+'.webp').size,os.path.getsize(O+n+'.webp')//1024,'KB')
+# A, B, C nay dùng vfx_abc_don.webp; chỉ còn chùm nổ trúng đòn (lớp trước), xếp riêng cho nhẹ
+V=[V[t] for _,t in VD];B=xep(V,1024);B.save(O+'vfx_trung.webp',quality=92,method=6,alpha_quality=95)
+D['v']=[[*r['p'],*r['im'].size,r['ox'],r['oy']] for r in V];D['vk']=K;D['vd']=list(range(len(V)))
+open(R+'game/view/hero_pm_data.js','w').write('/* Tạo bởi cong_cu/claude/phuc_ma/dong_goi_gang.py, đừng sửa tay. f: [x,y,rộng,cao,lệch neo x,lệch neo y,(đầu nắm đấm x,y)]; v: lớp hiệu ứng, vk px ảnh = 1 px sprite; vd: 6 khung nổ trúng đòn */\nwindow.PM8_DATA='+json.dumps(D,separators=(',',':'))+';\n')
+for n in('atlas','vfx_trung'):print(n,Image.open(O+n+'.webp').size,os.path.getsize(O+n+'.webp')//1024,'KB')

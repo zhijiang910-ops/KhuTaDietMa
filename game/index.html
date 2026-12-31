@@ -7302,7 +7302,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112y3"></script><script src="view/hero_pm.js?v=3112y7"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112y4"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112y4"></script><script src="view/hero_pm.js?v=3112y9"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112y4"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8348,7 +8348,7 @@ function pmPha(e,o){return !PARITY&&o.src==='h'&&!o.detn&&qcOn()&&!!P.pf.tc_pas3
 function pmXa(){return !PARITY&&qcOn()&&!!P.pf.tc_pas5&&P.hp>0&&P.hp<S.hp*PMN.mau}
 function pmTrao(e,d){if(PARITY||!qcOn()||!P.pf.tc_pas4_bachho||e.isBrk||G.t<(e._trao||0))return;e._trao=G.t+PMN.tn;later(0.07,()=>{if(e.dead)return;const y=(e.y+eTopY(e))/2;if(vok('tc_p4_claws')&&G.fx.length<(MOBILE?60:150))fx({k:'qimg',n:'tc_p4_claws',x:e.x,y,h:64,s0:0.6,s1:1.05,T:0.24,fo:0.14,al:0.95,fy:G.t*10&1});sfx('sword_hit',0.22,0.15);rawDmg(e,d*PMN.trao)},'h')}
 function pmHongDu(){if(P.deadAt)return false;let n=0;for(const e of enemiesIn(P.x,P.y,PMHO.R)){if(e.dead||e.isBrk)continue;if(e.boss||e.elite||e.nm)return true;if(Math.hypot(e.x-P.x,e.y-P.y)<PMHO.sat+e.r)n++}return n>=PMHO.con}
-function pmHong(){const x=P.x,y=P.y,R=PMHO.R;sfx('rulai_impact',0.4,0.12);G.shake=Math.max(G.shake||0,4);P.tcAuT=G.t+0.8;pmGam(x,y,R,0.34);
+function pmHong(){const x=P.x,y=P.y,R=PMHO.R;sfx('rulai_impact',0.4,0.12);G.shake=Math.max(G.shake||0,4);P.tcAuT=G.t+0.8;P._hh=G.t;pmGam(x,y,R,0.34);
  later(0.1,()=>{if(P.deadAt)return;for(const e of enemiesIn(x,y,R+30)){if(e.dead)continue;const u=(e.x-x)/(R+e.r*0.6),v=(e.y-y)/(R*0.62+e.r*0.6);if(u*u+v*v>1)continue;hit(e,qcP(PMHO.dmg)*pw(),H({stun:PMHO.cho,kb:18,nofx:1}),x,y)}},'h')}
 function tcPassHit(e,d,o,crit){if(!P.kit||P.kit.w!=='quyen'||o.src!=='h'||o.tcx)return;
  if(crit&&!o.detn)pmTrao(e,d);if(chauOn()&&!o.detn&&!o.nochau)chauTrung(crit);if(P.pf.tc_pas2_thattinh&&o.swordBasic&&!o.detn){P.ttN=(P.ttN||0)+1;if(P.ttN>=4){P.ttN=0;tcP2()}}}
@@ -8365,7 +8365,7 @@ function detonateChuSa(e){const n=chuSaOf(e);if(!n||(e.dead&&!e._mkDefer))return
  e.burnT=Math.max(e.burnT||0,2.5);e.burnD=Math.max(e.burnD||0,qcP(6)*pw());hit(e,qcP(35*n)*pw(),H({nofx:1,detn:1}),e.x,e.y);for(let i=0;i<2*n;i++)addCombo();if(n>=3&&!pmA)wardCdCut(1);return 4*n}
 function qcMpBack(v){if(v>0)P.mp=Math.min(S.mp,P.mp+Math.min(12,v))}
 /* 05/12 ẤN MAO SƠN / THIÊN CƯƠNG: telegraph đọc ấn (cung tầng, nổ-sẵn, co vào tâm, nổ + chữ). Chỉ source-over, không shadowBlur/filter, không vòng tròn rỗng loang ra */
-const MKC={ms:{on:'#5ADCAA',arm:'#F2C95C',hot:'#C83E2B',dk:'rgba(6,26,20,.85)',tag:'PHÁ ẤN!',tf:'#F6D879',ts:'#0B3A2C'},tc:{on:'#FFB347',arm:'#FFD27A',hot:'#E2572A',dk:'rgba(36,14,4,.85)',tag:'CHẤN PHÁ!',tf:'#FFC24A',ts:'#4A1A06'}};
+const MKC={ms:{on:'#5ADCAA',arm:'#F2C95C',hot:'#C83E2B',dk:'rgba(6,26,20,.85)',tag:'PHÁ ẤN!',tf:'#F6D879',ts:'#0B3A2C'},tc:{on:'#FFB347',arm:'#FFD27A',hot:'#E2572A',dk:'rgba(36,14,4,.85)',tag:PARITY?'CHẤN PHÁ!':'PHÁ ẤN!',tf:'#FFC24A',ts:'#4A1A06'}};
 function mkRand(seed){let x=Math.sin(seed*12.9898)*43758.5453;return()=>{x=Math.sin(x*78.233+1.7)*43758.5453;return x-Math.floor(x)}}
 function mkJag(c,x0,y0,x1,y1,seg,amp,rr){c.beginPath();c.moveTo(x0,y0);for(let i=1;i<seg;i++){const k=i/seg,nx=-(y1-y0),ny=x1-x0,L=Math.hypot(nx,ny)||1,o=(rr()*2-1)*amp;c.lineTo(x0+(x1-x0)*k+nx/L*o,y0+(y1-y0)*k+ny/L*o)}c.lineTo(x1,y1)}
 function mkStroke2(c,col,w){c.lineJoin='round';c.lineCap='round';c.strokeStyle='rgba(10,6,4,.85)';c.lineWidth=w+2;c.stroke();c.strokeStyle=col;c.lineWidth=w;c.stroke()}
