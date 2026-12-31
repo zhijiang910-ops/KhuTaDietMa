@@ -25,7 +25,7 @@
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
     var m1 = S.mimg = new Image(), md = function () { if (pend) pend.delete(m1); }; if (pend) pend.add(m1); m1.onload = function () { S.mok = true; md(); }; m1.onerror = md; m1.src = 'assets_v2/phuc_ma/vfx_f_ho.webp?v=4';
     var x1 = S.dximg = new Image(), xe = function () { if (pend) pend.delete(x1); }; if (pend) pend.add(x1); x1.onload = function () { S.dxok = true; xe(); }; x1.onerror = xe; x1.src = 'assets_v2/phuc_ma/vfx_f_duoi.webp?v=2';
-    var a1 = S.aimg = new Image(), ae = function () { if (pend) pend.delete(a1); }; if (pend) pend.add(a1); a1.onload = function () { S.aok = true; ae(); }; a1.onerror = ae; a1.src = 'assets_v2/phuc_ma/vfx_abc_don.webp?v=1';
+    var a1 = S.aimg = new Image(), ae = function () { if (pend) pend.delete(a1); }; if (pend) pend.add(a1); a1.onload = function () { S.aok = true; ae(); }; a1.onerror = ae; a1.src = 'assets_v2/phuc_ma/vfx_abc_don.webp?v=2';
     var v1 = S.nimg = new Image(), ve1 = function () { if (pend) pend.delete(v1); }; if (pend) pend.add(v1); v1.onload = function () { S.nok = true; ve1(); }; v1.onerror = ve1; v1.src = 'assets_v2/phuc_ma/vfx_v.webp?v=1';
     var b1 = S.bimg = new Image(), be = function () { if (pend) pend.delete(b1); }; if (pend) pend.add(b1); b1.onload = function () { S.bok = true; be(); }; b1.onerror = be; b1.src = 'assets_v2/phuc_ma/vfx_hat.webp?v=3';
     var l1 = S.limg = new Image(), le = function () { if (pend) pend.delete(l1); }; if (pend) pend.add(l1); l1.onload = function () { S.lok = true; le(); }; l1.onerror = le; l1.src = 'assets_v2/phuc_ma/vfx_dap_lua.webp?v=1';
@@ -125,7 +125,7 @@
         if (!k) continue; var h9 = e.a === 'attack' ? 0 : e.a === 'attack2' ? 1 : 2, o = ms < 30 ? 0 : ms < 135 ? 1 : 2, g = o === 2 ? (ms - 135) / 95 : 0, h = [0.2, 0.18, 0.175][h9]; if (g >= 1) continue;
         if (o === 1) h *= 0.8 + 0.2 * Math.min(1, (ms - 30) / 35);
         c.save(); c.translate(e.x + e.d * (3 + 5 * g), e.y); c.scale(e.d, 1); c.globalAlpha *= 1 - g * g; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-        c.drawImage(S.aimg, o * 300, h9 * 310, 300, 310, -185 * h, -158 * h, 300 * h, 310 * h); c.restore(); continue; }
+        c.drawImage(S.aimg, o * 380, h9 * 310, 380, 310, -265 * h, -158 * h, 380 * h, 310 * h); c.restore(); continue; }
       while (j < T[1].length - 1 && ms >= T[1][j + 1]) j++;
       r = k ? D.v[D.vd[j]] : 0; if (!r) continue;/* nổ trúng đòn: chỉ lớp trước */
       var s = RS / D.vk, q = T[2] - ms, z = e.sc || 1, u; c.save();
@@ -373,7 +373,7 @@
     if (main && P && G) { f = faceOf(an, P, f); if (P.deadAt) { alpha = 1; hurt = false; } }/* gục: thời gian trận đứng lại nên chớp bất tử bị kẹt, vẽ đặc */
     var r = D.f[n], m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, rs = RS * sc / (HERO.SC || 1), s = rs * dev, ga = c.globalAlpha, b;
     if (main && P) y += (P._xLift || 0) - (G ? S.hop || 0 : 0) + SINK;
-    if (main && P && G && st.atk && S.vok && !st.atk.v && VT[st.atk.a] && r.length > 6) { st.atk.v = 1; S.vx.push({ G: G, a: st.atk.a, t0: G.t, x: x + r[6] * rs * (f < 0 ? -1 : 1), y: y + r[7] * rs, d: f < 0 ? -1 : 1, P: P.moving ? P : null, px: P.x, py: P.y }); }
+    if (main && P && G && st.atk && S.vok && !st.atk.v && VT[st.atk.a] && r.length > 6) { st.atk.v = 1; S.vx.push({ G: G, a: st.atk.a, t0: G.t, x: x + r[6] * rs * (f < 0 ? -1 : 1), y: y + r[7] * rs, d: f < 0 ? -1 : 1, P: P, px: P.x, py: P.y }); }
     if (main && P && G) S.gio(c, G, P);
     c.save();
     if (main && P) {/* bóng đổ ôm hai bàn chân, luôn nằm dưới đất dù người nhấc lên */
