@@ -11,12 +11,14 @@ C (đá) lúc chạy còn trượt ~50 px mỗi cú, chưa có hình. Quay: `cha
 ## Chờ hình
 2. Hổ quyền F: ĐÃ VÀO GAME (31/12, `vfx_qfcv/F_ho_quyen_tach_gpt.png`, `dong_goi_f_ho.py`): gồng lửa một tay 3 cỡ, chớp, hổ bật, gầm, rã. Trong game bỏ dáng tóc dựng hai tay (`vansuc` 1), gồng 0,28 giây. Chờ chủ game xem clip.
 3. Dáng 4 vận sức: `PROMPT_DANG_4.md`: 57, 11, 1. Có thì thêm vào giữa dáng 3 và 5 của `vansuc`.
+0. Lướt Phục Ma Bộ: `PROMPT_LUOT.md` (69, 45), bản có người, chờ.
 4. Ấn + vuốt (`PROMPT_AN_VUOT.md`: 55, 50), hổ hống (`PROMPT_HO_HONG.md`: 56, 25). Chủ game chưa nhận nội dung hai prompt này.
 
-## Chờ chủ game duyệt cơ chế (đề xuất, số TẠM; trong game còn bản tank cũ)
-- Tự động: Phục Hổ Hống (3 quái áp sát hoặc Tinh Anh/Trùm, hồi 9 giây, 120%, choáng 0,6) thay `tc_auto`.
-- Nội tại: Hàng Ma Ấn (C, dậm chân, Lướt khắc, tối đa 3; F, X nổ 35%/tầng), Kim Cang Phá Tà (quái có ấn: xuyên 20% giáp, +10% bạo kích), Phục Hổ Trảo (bạo kích kèm vuốt +40%, mỗi con 0,5 giây), Xả Thân Hàng Ma (dưới 40% máu: +15% sát thương, hút máu 5%). Bách Bát Liên Châu đã xong.
-- Kèm theo: bỏ khiên và sát thương theo máu ở cú đá C (`y0`).
+## 6 cơ chế: ĐÃ VÀO GAME (chủ game duyệt 31/12, số TẠM ở `PMN`, `PMHO`)
+Phục Hổ Hống (`tc_auto`, `pmHong`), Hàng Ma Ấn (`chusa`), Kim Cang Phá Tà (`tc_pas3_phamacuong`, `pmPha`), Phục Hổ Trảo (`tc_pas4_bachho`, `pmTrao`), Xả Thân Hàng Ma (`tc_pas5`, `pmXa`), bỏ khiên + sát thương theo máu ở cú đá C. Id cũ giữ để không lệch bản lưu. Kiểm: `cong_cu_kiem/noi_tai.js` (10/10). Hình ấn (`qc_mark`), vuốt (`tc_p4_claws`), hống (`pmgam` vẽ code) đang mượn đồ cũ, chờ hình riêng.
+
+## Cân bằng: Phục Ma đang YẾU nhất (`cong_cu_kiem/can_bang.js`, bia đứng yên, 40 giây, đủ chiêu)
+ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệt 132 | 125, Phục Ma 124 | 50. Chờ chủ game cho chỉnh.
 
 ## Còn lại
 (Xong 31/12: tầm C đánh thường 96 → 78 theo hình, Q đã khớp, gỡ `vfx_f_moc.webp`.) Icon cả bộ; cân bằng so 4 phái qua 5 ải; thử iPhone thật.
