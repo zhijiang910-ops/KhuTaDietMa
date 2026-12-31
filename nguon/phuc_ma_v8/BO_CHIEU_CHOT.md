@@ -40,3 +40,4 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - (31/12) F cú móc: 12 khung (vfx_f_moc khung 1-3 kéo vệt lửa + vfx_f_ho 9 khung hổ gầm rồi tan, dong_goi_f_ho.py), tổng 1,36 giây, thân hổ chữ S đi qua nắm tay.
 - (31/12) LUẬT chủ game: hổ/lửa của cú móc phải đi THEO HƯỚNG CÁNH TAY, đầu hổ phóng ra từ nắm đấm chếch lên; cấm cổ bẻ ngược chữ S. Bản chữ S trong game là tạm, chờ tấm mới theo 30_SO_DO_HO_THEO_TAY.
 - (31/12) CHỐT cú móc F: lửa xuất phát từ CỔ TAY của tay đang đấm, bọc nắm đấm, phóng LÊN theo bàn tay thành đầu hổ; dưới cổ tay không có lửa. Sơ đồ 34, PROMPT_VFX_F_MOC_CO_TAY. LUẬT CHUNG mọi VFX: gốc hiệu ứng nằm ở đúng bộ phận đang dùng lực. Khi ráp: giữ dáng giơ tay tới khi đầu hổ rã hết, gốc ảnh (215,425)/512 dính cổ tay.
+- (31/12) Cú móc F thêm động tác 6 dáng: hạ tấn, thấp nhất, đạp chân, vọt, đỉnh, đáp (tay xa đấm). Sơ đồ 35, PROMPT_DANG_MOC_F. VFX vẫn neo cổ tay nên lúc tay ở ngang gối lửa tự bắt đầu từ thấp.
