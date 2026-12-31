@@ -8,7 +8,7 @@ VIỆC TIẾP, theo thứ tự (dựng sẵn tấm găng to từ MASTER_GANG r�
 1. V đập găng: XONG 01/01, đã vào game (`bo_gang/D17_dap_gang.png`, thay D5; đầu 100-104%, mặt cách đất 128-133).
 2. Lướt: XONG 01/01. 4 dáng găng to `bo_gang/D18_luot.png` (gốc AI `D18_luot_goc.png`, thiếu sọc đỏ, găng sau, mảnh vải; lấy lại từ tấm gửi đi bằng `va_luot.py`). Vệt lửa đạp chân `vfx_dap_lua.webp` (`S.gio`, đóng gói `dong_goi_dap_lua.py`) thay vệt gió cũ, neo ở gót sau cho mọi hướng.
 2c. Icon 13 cái: để ChatGPT vẽ, `PROMPT_ICON.md` + `91`, `92`, CHỜ HÌNH. Icon trong game vẫn là bộ cũ. Đuôi lửa xanh Lướt: `PROMPT_DAP_LUA_DUOI_XANH.md`, CHỜ HÌNH.
-2d. A B C vẽ lại bằng lửa nhỏ gọn cho đồng bộ (`PROMPT_ABC_LUA.md`, 93) và đuôi lửa xoắn đỏ xanh NGẮN, MẬP nối nắm đấm với gáy hổ ở cú cuối F, hổ gầm sát tay không lao xa (mẫu: đuôi X Mao Sơn bản 02/12 trong goi_0212_ms_upg), F giữ nguyên mọi thứ khác (`PROMPT_DUOI_XOAN_F.md`, 94): CHỜ HÌNH.
+2d. A B C vẽ lại bằng lửa nhỏ gọn cho đồng bộ (`PROMPT_ABC_LUA.md`, 93): CHỜ HÌNH. Đuôi lửa xoắn đỏ xanh ngắn của cú cuối F ĐÃ VÀO GAME 31/12 (`vfx_f_duoi.webp`, `dong_goi_duoi_xoan.py`; bờm sau của hổ tỉa bớt; hổ gầm sát tay, HX 80/HV 8 khớp PMF.lao/laoV; mép hổ 166→246 px, vùng đánh 165→245).
 3. Hình Phục Hổ Hống (`PROMPT_HO_HONG.md`). Sau đó: thêm dáng cho X, icon cả bộ, tên "Thiên Cương Môn" còn sót trong UI, thử iPhone thật.
 Hình về: chép vào `bo_gang/`, xóa dấu sao Gemini góc phải dưới và 4 px mép (mép có thể tối làm tách nhầm), thêm vào `L` trong `dong_goi_gang.py`, chạy `do_dau.py` (đầu 98-102%, mặt cách đất liền nhau giữa các dáng, đứng = 140), tăng `?v=`.
 Chủ game chê: nhiều hiệu ứng quanh người (rối mắt), viền phát sáng, tự nhuộm màu hình, tự vẽ hình bằng code, người lùn hoặc găng to nhỏ không đều.
