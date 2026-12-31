@@ -240,7 +240,8 @@
   S.chauLon = function (c, rs, G, P) {
     var q = P._nm; if (!q || !q.don || !S.eyok || P.deadAt) return; var t = G.t - q.t0 - 0.3, con = q.u - G.t; if (t < 0 || con <= -0.32) return;
     var m = rs / RS, h = Math.min(1, t / 0.22), v = -con / 0.32, no = con <= 0, w = 52 * m * (h < 1 ? 0.3 + 0.95 * h * (2 - h) - 0.25 * h * h : 1) * (no ? 1 + 0.35 * v : 1), y = (-147 + 2.5 * Math.sin(G.t * 2.6)) * m, i = no ? 5 : con < 0.45 ? 4 : Math.floor(G.t * 9) % 4;
-    c.save(); if (no) c.globalAlpha *= 1 - v * v; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.translate(0, y); if (c.getTransform().a < 0) c.scale(-1, 1);/* người quay trái thì mắt không lật theo */ c.rotate(0.05 * Math.sin(G.t * 1.7));
+    var hg = P._hh != null ? G.t - P._hh : 9, mo = hg < 0 || hg > 0.66 ? 1 : hg < 0.06 ? 1 - hg / 0.06 : hg > 0.54 ? (hg - 0.54) / 0.12 : 0; if (mo <= 0) return;/* lúc Hổ Hống gầm thì mắt nhường chỗ, không đè lên mặt hổ */
+    c.save(); c.globalAlpha *= mo; if (no) c.globalAlpha *= 1 - v * v; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.translate(0, y); if (c.getTransform().a < 0) c.scale(-1, 1);/* người quay trái thì mắt không lật theo */ c.rotate(0.05 * Math.sin(G.t * 1.7));
     c.drawImage(S.eyimg, i % 3 * 180, (i / 3 | 0) * 180, 180, 180, -w / 2, -w / 2, w, w);
     if (i < 4 && S.liok) {/* mắt liếc: nhìn theo quái gần nhất, không có quái thì đảo qua đảo lại; vừa mở thì nheo dữ, thỉnh thoảng chớp. Vẽ đè lên khung lửa, cùng tâm */
       var e, g = null, dm = 460 * 460, dt = Math.max(0, Math.min(0.1, G.t - (S.gzT || 0))), v2, ch = (G.t - q.t0) % 2.7, k2; for (k2 = 0; k2 < G.enemies.length; k2++) { e = G.enemies[k2]; if (e.dead) continue; v2 = (e.x - P.x) * (e.x - P.x) + (e.y - P.y) * (e.y - P.y); if (v2 < dm) { dm = v2; g = e; } }
