@@ -16,6 +16,6 @@ Vẽ spritesheet hiệu ứng game 2D: nhân vật hóa thành MÃNH HỔ LỬA 
 YÊU CẦU:
 - Trong game hổ chỉ dài khoảng 150 pixel và lướt qua rất nhanh: hình bóng phải gọn, mảng lửa lớn, nhìn một cái là ra hổ đang phóng.
 - Hổ đủ đầu, hai tai tròn, bốn chân, một đuôi. Không giống sói, không giống sư tử, không giống báo.
-- Lõi trắng vàng, thân cam, rìa đỏ thẫm. Xanh ngọc #3FE0C0 chỉ ở đuôi, khoảng 10 phần trăm.
+- Lõi trắng vàng, thân cam, rìa đỏ thẫm. Xanh ngọc #3FE0C0 chỉ ở đuôi hổ và sợi lửa quấn ở ô 5, 6, khoảng 10 phần trăm.
 - KHÔNG vẽ người hay bóng người trong lửa, KHÔNG vạch sáng dưới đất, KHÔNG bóng, KHÔNG khói xám, KHÔNG chữ, KHÔNG số, KHÔNG đường kẻ ô. Không hình nào chạm mép ô hay chạm ô bên cạnh.
 ```
