@@ -7302,7 +7302,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112z1"></script><script src="view/hero_pm.js?v=3112z1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112u1"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112z1"></script><script src="view/hero_pm.js?v=3112z2"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112u1"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8312,10 +8312,10 @@ function pmLien(tg,l){const k=lv(l)*pw(),T=PMF.a+PMF.b*PMF.n;let a=tg?angTo(tg):
  const pc=P._pc={t0:G.t,lien:1,f:1};quay();const con=()=>P._pc===pc&&!P.deadAt&&!pc.huy&&!(P.dashT>0&&(pc.huy=1))&&!(P._nem&&P._nem.t0>pc.t0&&(pc.huy=1))&&!(P._xp&&(pc.huy=1));
  P._gRoot=Math.max(P._gRoot||0,G.t+0.02);P.av=P.avTotal=T+0.65;if(P.kit.basic)P.kit.basic.cd=Math.max(P.kit.basic.cd,T+0.68);P.saUntil=Math.max(P.saUntil||0,G.t+T+0.6);
  const giu=()=>{P._gRoot=G.t+PMF.b+0.02},no=(R,W,f)=>{let n=0;for(const e of enemiesIn(P.x,P.y,R+60)){if(e.dead)continue;const dx=(e.x-P.x)*pc.f,dy=Math.abs(e.y-P.y);if(dx<-8||dx-e.r>R||dy>W+e.r*0.6)continue;f(e);n++}return n},
-  /* áp sát: đứng ngang hàng, vừa tầm nắm đấm với con gần nhất, mỗi lần tối đa m px */ap=m=>{const e=nearest(P.x,P.y,230);if(!e)return;const gx=(e.x-P.x)*pc.f-e.r-P.r-12,dy=e.y-P.y,bx=Math.max(0,gx),by=Math.abs(dy)>14?dy-Math.sign(dy)*14:0,L=Math.hypot(bx,by);if(L<2)return;const k=Math.min(1,m/L);P.x+=pc.f*bx*k;P.y+=by*k};
- for(let i=0;i<PMF.n;i++)later(PMF.a+PMF.b*i,()=>{if(!con())return;quay();giu();ap(14);const nang=i===2||i===5,het=i===PMF.n-1;
-  if(i%2===0)sfx('sword_wave',0.22,0.2);if(no(het?PMF.het:nang?PMF.nang:PMF.nhe,PMF.ngang,e=>hit(e,8*k,H({kb:het||nang?5:0,stun:0.12,nofx:1,noflash:i%2}),P.x,P.y)))G.shake=Math.max(G.shake||0,i===PMF.n-1?4:2.4)},'h');
- later(T,()=>{if(con()){quay();P._gRoot=G.t+0.6}},'h');for(let i=1;i<=5;i++)later(T+0.18+i*0.03,()=>{if(con())ap(7)},'h');
+  /* áp sát: BƯỚC tới vừa tầm nắm đấm với con gần nhất, tối đa m px; chỉ dời người trong lúc hình đang nhấc chân (pc.bt), chạm đất rồi mới đấm */ap=m=>{const e=nearest(P.x,P.y,230);if(!e)return 0;const gx=(e.x-P.x)*pc.f-e.r-P.r-12,dy=e.y-P.y,bx=Math.max(0,gx),by=Math.abs(dy)>14?dy-Math.sign(dy)*14:0,L=Math.hypot(bx,by);if(L<3)return 0;const k=Math.min(1,m/L)/3,vx=pc.f*bx*k,vy=by*k;pc.bt=G.t;pc.bn=(pc.bn||0)+1;for(let q=0;q<3;q++)later(q*0.0165,()=>{if(con()){P.x+=vx;P.y+=vy}},'h');return 0.045};
+ for(let i=0;i<PMF.n;i++)later(PMF.a+PMF.b*i,()=>{if(!con())return;quay();giu();const cho=ap(16),nang=i===2||i===5,het=i===PMF.n-1;
+  later(cho,()=>{if(!con())return;if(i%2===0)sfx('sword_wave',0.22,0.2);if(no(het?PMF.het:nang?PMF.nang:PMF.nhe,PMF.ngang,e=>hit(e,8*k,H({kb:het||nang?5:0,stun:0.12,nofx:1,noflash:i%2}),P.x,P.y)))G.shake=Math.max(G.shake||0,i===PMF.n-1?4:2.4)},'h')},'h');
+ later(T,()=>{if(con()){quay();P._gRoot=G.t+0.6}},'h');
  /* cú cuối: gồng rồi tung đấm, lao tới một đoạn ngắn, mãnh hổ phóng ra */
  for(let i=1;i<=5;i++)later(T+0.34+i*0.017,()=>{if(!con())return;const e=nearest(P.x,P.y,230),gx=e?(e.x-P.x)*pc.f-e.r-P.r-10:99;if(gx>0){P.x=clamp(P.x+pc.f*Math.min(5,gx),40,AW-40)}},'h');
  later(T+PMF.gong,()=>{if(!con())return;sfx('rulai_impact',0.55,0.1);let mp=0;const cb={n:3};

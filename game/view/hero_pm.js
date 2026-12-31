@@ -258,7 +258,7 @@
     var q = P._pc; n = q ? t - q.t0 : 9;/* C: bật nhảy, bay đá, đáp · nhịp 2: nhấc chân, dậm, dậy */
     if (q && q.lien && n >= 0 && (n < LH.e || n < LH.e + 0.45 && !(P.av > 0) && !P.moving) && !(P.dashT > 0) && !q.huy) {/* F: loạt đấm rồi móc ngược */
       st.atk = null; st.av = P.av > 0 ? P.av : 0; st.mov = !!P.moving; st.movT0 = -9; st.hurt = P.hurt; st.face = q.f; var j = Math.floor((n - LH.a) / LH.b);
-      if (n < LH.a) return set('lien', 0); if (j < LH.n) { S.lk = j; var F0 = LH.f[j]; return F0 < 0 ? set(F0 === -1 ? 'punch_left' : 'punch_right', 1) : set('lien', F0); }
+      if (n < LH.a) return set('lien', 0); if (j < LH.n) { if (q.bt != null && t - q.bt < 0.045) { S.lk = -1; return set('run', [2, 5][q.bn % 2]); }/* đang bước tới */ S.lk = j; var F0 = LH.f[j]; return F0 < 0 ? set(F0 === -1 ? 'punch_left' : 'punch_right', 1) : set('lien', F0); }
       n -= LH.a + LH.b * LH.n; S.lk = n < TU ? -1 : 99; return set('vansuc', n < 0.07 ? 0 : n < 0.17 ? 1 : n < TU ? 2 : n < TU + 0.18 ? 3 : 4);/* thu quyền, vận sức tóc dựng, kéo tay dồn lực, tung đấm, giữ đòn */
     } else S.lk = -1;
     if (q && !q.lien && n >= 0 && n < q0(q, P) && !(P.dashT > 0)) { st.atk = null; st.av = P.av > 0 ? P.av : 0; st.mov = !!P.moving; st.movT0 = -9; st.hurt = P.hurt; st.face = q.f; return q.dam ? set('dam', n < 0.09 ? 0 : n < 0.14 ? 1 : n < 0.38 ? 2 : 3) : set('bay', n < 0.07 ? 0 : n < 0.16 + q.T ? 1 : n < 0.23 + q.T ? 2 : 3); }

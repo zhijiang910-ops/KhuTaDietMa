@@ -86,3 +86,7 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 
 ## 31/12 · F vận sức đã vào game
 Tấm `bo_gang/D8_van_suc.png`: dùng dáng 1, 2, 3, 5, 6. Bỏ dáng 4 (vẽ nhầm tay xa đấm). Gồng 0,38 giây (TẠM, trước 0,28), hạt châu xoáy rồi hút vào nắm đấm. Còn chờ hình hổ lửa mới thay hổ cũ.
+
+
+## 31/12 · Lỗi trượt chân khi đấm (chủ game bắt)
+F tự áp sát quái nhưng chân đứng im. Vá tạm: chỉ dời người lúc hiện dáng bước, chạm đất rồi mới đấm; bỏ trượt 35 px lúc gồng. A B khi đang chạy vẫn trượt. Sửa dứt: 12 dáng chạy đấm (`PROMPT_CHAY_DAM.md`), khi có thì F cho chạy trong lúc đấm.
