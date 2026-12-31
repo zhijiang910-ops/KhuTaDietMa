@@ -85,13 +85,13 @@
   var VT = { attack: ['va', [0, 8, 18, 95, 160, 215], 270], attack2: ['vb', [0, 8, 18, 115, 180, 232], 285], attack3: ['vc', [0, 10, 26, 145, 205, 262], 315, 19], hit: ['vd', [0, 8, 18, 85, 140, 182], 210] };
   /* chưởng trời X: bàn tay hiện trên cao (0,14 s), giáng xuống chạm đất đúng lúc game gây sát thương (0,48 s), đè, vỡ tàn lửa. Neo giữa lòng bàn tay vào điểm chạm.
    * Trả false khi không phải Phục Ma nam hoặc ảnh chưa tải để game vẽ bàn tay cũ. */
-  var XT = [0, 0.32, 0.48, 0.60, 9, 9], XE = 0.94, XW = 344;
+  var XT = [0, 0.30, 0.48, 0.60, 9, 9], XE = 0.86, XW = 344;
   /* quái đứng sát: dời hình (tay + hố) ra xa người tối đa 62 px để không che nhân vật; vùng sát thương giữ nguyên */
   S.palmDx = function (HERO, P, x) { if (!S.xok || !S.active(HERO, P)) return 0; var d = x - P.x; return Math.max(0, Math.min(62, 150 - Math.abs(d))) * (Math.abs(d) < 8 ? (P.facing < 0 ? -1 : 1) : d < 0 ? -1 : 1); };
   /* lửa đỏ, lửa xanh bốc hơi nhẹ từ kẽ ngón và mép vết tay suốt lúc đất còn cháy. Mờ, mảnh, lệch nhịp; vết nguội thì thấp dần rồi tắt. HO: chỗ bốc (px từ điểm chạm) */
-  /* bàn tay than và hố dùng chung toạ độ ô 768x512: XK px game mỗi px ô, gốc ô tại (XX, XY) so với điểm chạm */
-  var XK = 0.511, XX = -193, XY = -117, TT = [0.80, 1.22, 1.46, 1.70, 1.98, 2.5];
-  var HO = [[-120, 8], [70, 74], [-40, -22], [124, 32], [-72, 80], [44, -26], [10, 100]], HT0 = 1.5, HT1 = 4.5;
+  /* bàn tay than và hố dùng chung ma trận KH (ô 768x512 -> px game quanh điểm chạm), khớp 5 đầu ngón với bàn chưởng vàng, đo bằng khop.py; TT: mốc tay than rã */
+  var KH = [0.532, -0.061, -0.048, 0.439, -182.9, -73.6], TT = [0.70, 1.02, 1.18, 1.34, 1.52, 1.90];
+  var HO = [[-128, 30], [88, 62], [-34, -20], [130, 22], [-76, 84], [46, -30], [8, 92]], HT0 = 1.15, HT1 = 4.5;
   function bocHoi(c, t, x, y, it) {
     if (!S.hoiok || t < HT0) return; var g0 = c.globalAlpha, i, n, u, q, f, h, k, a, sx, R = function (m, j) { var v = Math.sin(m * 12.9898 + j * 78.233) * 43758.5453; return v - Math.floor(v); };
     c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium';
@@ -108,28 +108,28 @@
   function tayThan(c, t, x, y) {
     if (!S.thok || t < TT[0] || t >= TT[5]) return; var j = 0, g0 = c.globalAlpha, u, v; while (j < 4 && t >= TT[j + 1]) j++;
     u = j < 4 ? Math.max(0, (t - TT[j + 1] + 0.16) / 0.16) : 0; v = j ? 1 : Math.min(1, (t - TT[0]) / 0.14); if (j === 4) v = (TT[5] - t) / (TT[5] - TT[4]);
-    var ve = function (i, a) { if (a > 0.01) { c.globalAlpha = g0 * a; c.drawImage(S.thimg, i % 3 * 640, (i / 3 | 0) * 427, 640, 427, x + XX, y + XY, 768 * XK, 512 * XK); } };
-    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (u > 0) ve(j + 1, Math.min(1, 2 * u)); ve(j, v * Math.min(1, 2 - 2 * u)); c.restore();
+    var ve = function (i, a) { if (a > 0.01) { c.globalAlpha = g0 * a; c.drawImage(S.thimg, i % 3 * 640, (i / 3 | 0) * 427, 640, 427, 0, 0, 768, 512); } };
+    c.save(); c.translate(x, y); c.transform(KH[0], KH[1], KH[2], KH[3], KH[4], KH[5]); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (u > 0) ve(j + 1, Math.min(1, 2 * u)); ve(j, v * Math.min(1, 2 - 2 * u)); c.restore();
   }
   S.palm = function (c, HERO, P, t, x, y, it) {
-    if (!S.xok || !S.active(HERO, P)) return false; tayThan(c, t, x, y); if (t >= XE) bocHoi(c, t, x, y, it); if (t < 0.14 || t >= XE) return true;
+    if (!S.xok || !S.active(HERO, P)) return false; tayThan(c, t, x, y); if (t >= XE) bocHoi(c, t, x, y, it); if (t < 0.02 || t >= XE) return true;
     var j = 0, up = 0, k = 1, a = 1, u; while (j < 5 && t >= XT[j + 1]) j++;
-    if (t < 0.32) { u = (t - 0.14) / 0.18; a = u; up = 128 + 26 * (1 - u); k = 0.80 + 0.05 * u; }
-    else if (t < 0.48) { u = (t - 0.32) / 0.16; u = u * u; up = 128 * (1 - u); k = 0.85 + 0.23 * u; }
+    /* hạ xuống chậm, đè nặng dần (0,36 giây) rồi sập nhanh (0,12 giây) */if (t < 0.36) { u = (t - 0.02) / 0.34; a = Math.min(1, u / 0.4); up = 112 + 58 * (1 - u) * (1 - u); k = 0.76 + 0.10 * u; }
+    else if (t < 0.48) { u = (t - 0.36) / 0.12; u = u * u; up = 112 * (1 - u); k = 0.86 + 0.22 * u; }
     else if (t < 0.60) { u = (t - 0.48) / 0.12; k = 1.08 - 0.08 * u; }
     if (t > XE - 0.12) a = (XE - t) / 0.12;
-    c.save(); c.translate(x, y - up); c.scale(k, k); c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    c.save(); c.translate(x, y - up); c.scale(k, k); if (t > 0.6) { u = Math.min(1, (t - 0.6) / 0.22); u = 0.14 * u * u * (3 - 2 * u); c.translate(0, 85 * u); c.scale(1, 1 - u); }/* tay ngả nằm xuống đất, đầu ngón đứng yên */ c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     c.drawImage(S.ximg, j % 3 * 512, (j / 3 | 0) * 512, 512, 512, -XW * 0.5, -XW * 0.62, XW, XW); c.restore();
     var q = S.last; if (q && t > 0.3) { c.save(); c.setTransform(q.m); c.globalAlpha = q.a; c.imageSmoothingEnabled = true; c.drawImage(q.b, q.x, q.y, q.w, q.h); c.restore(); }/* người đứng trước bàn tay, không bao giờ bị che */
     return true;
   };
   /* hố bàn tay lún dưới đất: 4 khung nguội dần, có ngay từ lúc chạm (nằm dưới bàn tay), chuyển mượt sang nhau. Trả false nếu ảnh chưa có để dùng hố cũ */
-  var GT = [0.48, 2.2, 3.1, 4.2], GE = 4.9;
+  var GT = [0.48, 1.9, 3.0, 4.2], GE = 4.9;
   S.scar = function (c, HERO, P, t, x, y) {
     if (!S.gok || !S.xok || !S.active(HERO, P)) return false; if (t < GT[0] || t >= GE) return true;
     var j = 0, a = t > GE - 0.5 ? (GE - t) / 0.5 : 1, u, z = 0.9 + 0.1 * Math.min(1, (t - GT[0]) / 0.09); while (j < 3 && t >= GT[j + 1]) j++;
-    var ve = function (i, al) { c.globalAlpha = al; c.drawImage(S.gimg, i % 2 * 640, (i >> 1) * 427, 640, 427, XX, XY, 768 * XK, 512 * XK); };
-    c.save(); c.translate(x, y); c.scale(z, z); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium';
+    var ve = function (i, al) { c.globalAlpha = al; c.drawImage(S.gimg, i % 2 * 640, (i >> 1) * 427, 640, 427, 0, 0, 768, 512); };
+    c.save(); c.translate(x, y); c.scale(z, z); c.transform(KH[0], KH[1], KH[2], KH[3], KH[4], KH[5]); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium';
     u = j < 3 ? Math.max(0, (t - GT[j]) / (GT[j + 1] - GT[j]) * 1.6 - 0.6) : 0; if (j === 1 || j === 2) u = Math.max(0, Math.min(1, u + 0.16 * Math.sin(t * 9) * (j === 2 ? 1 - u : 1)));/* than còn cháy: sáng tối phập phồng */ ve(j, a); if (u > 0) ve(j + 1, a * u); c.restore(); return true;
   };
   /* X: vòng lửa hiện dưới đất chỗ bàn tay sắp giáng (thay trận sao cũ). Trả false nếu ảnh chưa có */
