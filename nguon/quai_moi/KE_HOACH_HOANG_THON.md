@@ -46,3 +46,6 @@ Khai báo `ET[loại].tam` (khoảng cách ra đòn) và `ET[loại].kc` (khoả
 | Thủ Lĩnh | 195, lao 340 | 92 |
 | Ma Nữ, Đèn Lồng | bắn xa | 105 |
 Luật ở `core/ai.js`: `theoHong` (dí tới hai bên hông), `giuKC` (đẩy lùi êm khi quá sát, đứng dưới chân thì trượt sang hông).
+
+## Báo đòn (chủ game 31/12)
+Chỉ Thủ Lĩnh, kẻ canh tầng và trùm hiện vùng tấn công đỏ. Quái thường và Tinh Anh không vẽ vùng: đọc đòn qua tư thế lấy đà (Kẻ Dắt Xác giơ chuông, Vại Ma có số đếm trên đầu). Luật ở `hazHien` trong `index.html`.

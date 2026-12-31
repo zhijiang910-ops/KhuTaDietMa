@@ -7300,7 +7300,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  </div>
 </section>
 
-<script src="view/quai_moi.js?v=3112u"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm3"></script><script src="core/ai.js?v=rm12"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm9"></script>
+<script src="view/quai_moi.js?v=3112u"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm3"></script><script src="core/ai.js?v=rm12"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm10"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -10378,7 +10378,6 @@ function dangDi(c,e,f){const k=(ET[e.type]||{}).nhip;if(!k||e.boss||e.trFreeze)r
  if(k==='luot'){/* lơ lửng luôn, nghiêng theo hướng trượt, kéo vệt sương */const vx=e._lx||0,vy=e._ly||0,s=hdSpr('#9fd0dc');if(!LOWFX&&Math.abs(vx)+Math.abs(vy)>0.25){c.save();c.globalCompositeOperation='lighter';for(let i=1;i<4;i++){const q=20-i*3;c.globalAlpha=0.13-i*0.03;c.drawImage(s,-vx*i*13-q,-vy*i*9-20-q,q*2,q*2)}c.restore()}c.translate(0,-9-7*n.h);c.rotate(Math.max(-0.16,Math.min(0.16,vx*0.15)));return}
  if(!mv)return;if(k==='nhay'||k==='huc')e.artMoving=false;/* thân cứng đờ, không bước chân */
  const H={nhay:26,huc:14,giat:4,lac:4,le:0}[k]||0,A={nhay:0.10,huc:0.13,giat:0.09,lac:0.13,le:0.07}[k]||0;c.translate(0,-H*n.h);c.rotate(A*n.g*(k==='lac'||k==='giat'?1:f))}
-function veDemNo(e){const D=ET[e.type];if(!D||!D.dem)return;const c=X,k=1-Math.max(0,e.demT)/D.dem,g=e.demT<1.5,n=g?0.5+0.5*Math.sin(G.t*22):0;c.save();c.translate(e.x,e.y);c.scale(1,0.6);c.fillStyle='rgba(90,255,130,'+(0.05+0.13*k+0.12*n).toFixed(3)+')';c.beginPath();c.arc(0,0,D.noR*k,0,TAU);c.fill();c.strokeStyle=g?'rgba(255,90,70,'+(0.65+0.35*n).toFixed(2)+')':'rgba(130,255,160,.6)';c.lineWidth=g?3.5:2;c.beginPath();c.arc(0,0,D.noR,0,TAU);c.stroke();c.restore()}
 function veDemSo(c){for(const e of G.enemies){if(e.demT==null||e.dead)continue;const s=Math.max(1,Math.ceil(e.demT)),f=1-(s-e.demT),g=s<=2,q=(g?34:27)*(1+0.45*Math.max(0,1-(1-Math.min(1,Math.max(0,e.demT-s+1)))/0.22)),y=eTopY(e)-14;c.save();c.font='900 '+q.toFixed(1)+'px "Noto Serif",serif';c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round';c.lineWidth=6;c.strokeStyle='#08140c';c.strokeText(s,e.x,y);c.fillStyle=g?'#ff5a46':'#a8ffb8';c.fillText(s,e.x,y);c.restore()}}
 function drawEnemy(e){
  if(e.swordMarkUntil>G.t)drawSwordMark(e);
@@ -10453,7 +10452,10 @@ const QUAI_HAZARD_RGB={
  hacvo:'177,133,226',nghiethoa:'141,172,248',bachvo:'220,203,168',thietlao:'117,170,161',
  manhba:'124,201,155',vongxuyenqt:'180,169,144',phanquan:'214,110,177',diemvuong:'245,100,57'
 };
+/* Chủ game 31/12: chỉ Thủ Lĩnh, kẻ canh tầng và trùm hiện vùng tấn công; quái thường và Tinh Anh báo đòn bằng tư thế. Bẫy, sự kiện (không có src) vẫn hiện. Vùng ẩn vẫn gây sát thương như cũ */
+function hazHien(h){const e=h.src;if(!e||h.mine||!e.type)return true;return !!(e.boss||e.amG||(ET[e.type]||{}).bo)}
 function drawHaz(h){
+ if(!hazHien(h))return;
  const c=X,k=Math.min(1,h.t/h.T),tint=h.src&&QUAI_HAZARD_RGB[h.src.type];c.save();
  const fill='rgba('+(h.mine?'255,210,100':tint||'255,40,20')+',';
  if(h.kind==='circle'){c.fillStyle=fill+'.13)';circle(h.x,h.y,h.r);if(h.ring){c.fillStyle='rgba(0,0,0,.18)';circle(h.x,h.y,h.ring)}c.strokeStyle=fill+'.7)';c.lineWidth=2;c.beginPath();c.arc(h.x,h.y,h.r,0,TAU);c.stroke();c.fillStyle=fill+'.28)';circle(h.x,h.y,h.r*k)}
@@ -11182,7 +11184,6 @@ function render(){
  if(G){
   anhNen(c);const ents=[];for(const e of G.enemies)if(!e.dead&&Math.abs(e.x-cx)<VW/ZOOM&&Math.abs(e.y-cy)<VH/ZOOM)ents.push(e);
   if(G.ev&&(!G.ev.on||G.ev.vis))ents.push({isNpc:1,y:G.ev.on&&G.ev.vy!=null?G.ev.vy:G.ev.y});{const _ch=G.chest||G.waveChest||(G.arena&&G.arena.chest)||(G.am&&G.am.chest);if(_ch)ents.push({isChest:1,y:_ch.y});const _pts=(G.am&&G.am.portal)?[G.am.portal]:(G.wavePortals||[]);for(const _p of _pts)ents.push({isPortal:1,pt:_p,y:_p.y+2})}ents.push(P);for(const a of G.allies)ents.push(a);if(G.brk)for(const b of G.brk)if(Math.abs(b.x-cx)<VW/ZOOM&&Math.abs(b.y-cy)<VH/ZOOM)ents.push(b);if(MAPS[G.cfg.map].ground)for(const d of decor)if(!d.flat&&Math.abs(d.x-cx)<VW/ZOOM/2+300&&d.y-cy<VH/ZOOM/2+460&&cy-d.y<VH/ZOOM/2+60)ents.push(d);const pK=window.PM8&&PM8.reach?PM8.reach(HERO,P):0;ents.sort((a,b)=>(a===P?a.y+pK:a.y)-(b===P?b.y+pK:b.y));
-  for(const e of G.enemies)if(e.demT!=null&&!e.dead)veDemNo(e);/* vòng tầm nổ nằm dưới chân mọi người */
   for(const e of ents){if(e.isNpc){drawNpc();continue}if(e.isChest){drawChest(c);continue}if(e.isPortal){drawAmPortalVortex(c,e.pt);continue}if(e.k==='p'){drawProp(e);continue}if(e.isBrk){drawBrk(e);continue}if(e===P){if(P.form==='god'&&!godSprite())pixWrap(P.x,P.y,170,190,drawPlayer);else drawPlayer()}else if(e.k==='khi'){drawMonkey(e)}else if(e.T){if(!drawCloneSprite(e))pixWrap(e.x,e.y,150,170,()=>{drawChar(e.x,e.y,LOOK.wukong,{f:e.f,t:G.t+e.T,mv:e.mv,w:'bong',atk:e.atk>0?1-e.atk/0.22:-1,aa:e.aAng,sw:1,al:0.6+0.2*Math.sin(G.t*8)})})}else drawEnemy(e)}
   pm('nhân vật + quái');ht2Occ(c);if(window.QM){QM.veVfx(c,G);QM.matDo(c,G,LOWFX)}veDemSo(c);  for(const e of G.enemies)if(e.swordMarkUntil>G.t&&!e.dead)drawSwordMarkTop(e);for(const e of G.enemies)if(e.chuSaT>G.t&&!e.dead)drawChuSa(e);if(cuOn())for(const e of G.enemies)if(e.coT>G.t&&e.coN&&!e.dead)drawCoDoc(e);tyTop(ctx);bcDraw(ctx);/* lá ấn bùa lớp trên cùng */
   if(G.ev&&G.ev.on&&G.ev.target&&!G.ev.target.dead&&G.ev.target.bounty){const t=G.ev.target,y=t.y-t.r*3.6-10+Math.sin(G.t*6)*2;c.fillStyle='#b3261e';c.beginPath();c.moveTo(t.x,y+10);c.lineTo(t.x-7,y);c.lineTo(t.x+7,y);c.fill();c.font='700 11px "Be Vietnam Pro"';c.textAlign='center';c.lineWidth=3;c.strokeStyle='#000';c.strokeText('Truy nã',t.x,y-4);c.fillStyle='#ff8a70';c.fillText('Truy nã',t.x,y-4)}
