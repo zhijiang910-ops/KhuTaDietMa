@@ -2,14 +2,14 @@
 Nhánh `remake-2.0`. Không đẩy `main`, không gọi PixelLab, không tạo PR.
 
 ## F chạy áp sát rồi mới đấm: ĐÃ KIỂM (31/12)
-Unit 20/20, p0 14/14, parity quyen_kit lệch 0. Đo bằng `cong_cu_kiem/truot.js` (px dời khi hình không phải khung chạy): F từ 170-200 còn 25 px, là cú lao cuối có chủ ý; giữ phím chạy lúc bấm F từ 77 còn 28. Clip `nguon/tham_chieu/pm_f_buoc_chan_31-12.mp4` (phải rồi trái), chờ chủ game xem.
+Unit 20/20, p0 14/14, parity quyen_kit lệch 0. Đo bằng `cong_cu_kiem/truot.js` (px dời khi hình không phải khung chạy): F từ 170-200 còn 25 px, là cú lao cuối có chủ ý; giữ phím chạy lúc bấm F từ 77 còn 28. Clip `nguon/tham_chieu/pm_f_ho_quyen_31-12.mp4` (phải, trái, rồi chậm 3 lần), chờ chủ game xem.
 
 ## Trượt chân còn lại: A B C lúc đang chạy (214-251 px trong 3,3 giây)
 Cần 12 dáng chạy đấm (`PROMPT_CHAY_DAM.md`): bản 2 dùng hình chạy thật: 64 + 65 (tấm A, tay XA), 64 + 66 (tấm B, tay GẦN). BỎ đề xuất tấn bộ 4 dáng: F không cần nữa, còn A B thì bước nhích nhỏ không theo kịp tốc độ chạy.
 
 ## Chờ hình
 1. Chạy đấm 12 dáng, bản 2 (ở trên); bản 1 hỏng vì sơ đồ ghép còn mảnh vụn.
-2. Hổ quyền F: kiểu ĐÃ NHẬN `62_MAU_HO_QUYEN_CHOT.png` (chọn tấm 2 trong 2 tấm chủ game gửi; tấm 1 khung 6 tràn ô). Chủ game sửa: lửa gồng chỉ ở tay GẦN (tay đấm), bỏ lốc lửa quấn người ở khung 2 → mẫu mới `63_MAU_HO_QUYEN_2.png`. Trong game đã bỏ dáng tóc dựng (`vansuc` 1), gồng 0,38 → 0,28 giây. Chờ tấm lửa riêng: `PROMPT_HO_QUYEN_TACH.md`. Có thì thay `vfx_f_ho.webp`, khung 1-3 ghép vào lúc gồng, vẽ sau người.
+2. Hổ quyền F: ĐÃ VÀO GAME (31/12, `vfx_qfcv/F_ho_quyen_tach_gpt.png`, `dong_goi_f_ho.py`): gồng lửa một tay 3 cỡ, chớp, hổ bật, gầm, rã. Trong game bỏ dáng tóc dựng hai tay (`vansuc` 1), gồng 0,28 giây. Chờ chủ game xem clip.
 3. Dáng 4 vận sức: `PROMPT_DANG_4.md`: 57, 11, 1. Có thì thêm vào giữa dáng 3 và 5 của `vansuc`.
 4. Ấn + vuốt (`PROMPT_AN_VUOT.md`: 55, 50), hổ hống (`PROMPT_HO_HONG.md`: 56, 25). Chủ game chưa nhận nội dung hai prompt này.
 

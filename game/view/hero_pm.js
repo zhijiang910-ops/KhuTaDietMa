@@ -25,7 +25,7 @@
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_dat.webp?v=3112pm1';
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=2';
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
-    var m1 = S.mimg = new Image(), md = function () { if (pend) pend.delete(m1); }; if (pend) pend.add(m1); m1.onload = function () { S.mok = true; md(); }; m1.onerror = md; m1.src = 'assets_v2/phuc_ma/vfx_f_ho.webp?v=1';
+    var m1 = S.mimg = new Image(), md = function () { if (pend) pend.delete(m1); }; if (pend) pend.add(m1); m1.onload = function () { S.mok = true; md(); }; m1.onerror = md; m1.src = 'assets_v2/phuc_ma/vfx_f_ho.webp?v=2';
     var a1 = S.aimg = new Image(), ae = function () { if (pend) pend.delete(a1); }; if (pend) pend.add(a1); a1.onload = function () { S.aok = true; ae(); }; a1.onerror = ae; a1.src = 'assets_v2/phuc_ma/vfx_abc_don.webp?v=1';
     var v1 = S.nimg = new Image(), ve1 = function () { if (pend) pend.delete(v1); }; if (pend) pend.add(v1); v1.onload = function () { S.nok = true; ve1(); }; v1.onerror = ve1; v1.src = 'assets_v2/phuc_ma/vfx_v.webp?v=1';
     var b1 = S.bimg = new Image(), be = function () { if (pend) pend.delete(b1); }; if (pend) pend.add(b1); b1.onload = function () { S.bok = true; be(); }; b1.onerror = be; b1.src = 'assets_v2/phuc_ma/vfx_hat.webp?v=3';
@@ -192,8 +192,8 @@
       dam(c, u, x + d * (hx + 1), y + hy, d, gt, het ? 0.54 : nang ? 0.43 : [0.4, 0.43, 0, 0.41, 0.45, 0, 0.42, 0.4, 0.44][i], nang ? KN : KQ, i % 2 ? -1 : 1, cat); return;
     }
   }
-  /* cú cuối: tụ lửa ở nắm tay kéo sau (T tới T+0,26), rồi mãnh hổ 9 khung phóng khỏi nắm đấm: 0-2 bật lửa, 3-4 mọc đầu, 5 gầm lao tới, 6-8 rã */
-  var HT = [0, 0.02, 0.045, 0.075, 0.11, 0.15, 0.46, 0.6, 0.74, 0.9], TU = 0.26;
+  /* cú cuối: tụ lửa ở nắm tay kéo sau (T tới T+0,26), rồi hổ quyền: chớp ở nắm đấm, hổ bật ra, gầm, thân rã, còn đầu, tàn lửa (khung 3-8 của tấm, 0-2 là lúc gồng) */
+  var HT = [0, 0.05, 0.13, 0.45, 0.6, 0.69, 0.82], HK = 0.597, TU = 0.26;
   S.lienVe = function (c, G, P, HERO, tren) {/* tren: lượt vẽ trên lớp số sát thương, chỉ dành cho mãnh hổ */
     var q = P && P._pc; if (!S.kok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, x = P.x, y = P.y + SINK, W, a;
     if (n < 0 || n > T + 1.3 || (tren ? n < T : n > T + TU)) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
@@ -201,14 +201,14 @@
       for (i = 0; i < LH.n; i++) { u = n - i * LH.b; if (u < 0 || u >= QT || q.bo >> i & 1) continue;/* bo: nhịp đang chạy áp sát, không đấm nên không có lửa */ quyen(c, i, u, x, y, d); }
     }
     if (tren) {
-      u = n - T - TU; if (u < 0 || u >= HT[9] || !S.mok) { c.restore(); return; } i = 0; while (u >= HT[i + 1]) i++;
-      var v7 = D.f[S.cur]; if (!q.mt && v7.length > 6) { q.mx = x + d * v7[6] * RS; q.my = y + v7[7] * RS; q.mt = 1; } if (!q.mt) { c.restore(); return; }
-      var h9 = (u - HT[i]) / (HT[i + 1] - HT[i]), g0 = c.globalAlpha; k = 0.36; if (i === 5) k *= 1 + 0.09 * Math.max(0, 1 - h9 / 0.2) + 0.012 * Math.sin(u * 50);
-      c.translate(q.mx + d * (-6 + (u > 0.11 ? 16 * (1 - Math.exp(-(u - 0.11) * 7)) : 0)), q.my); c.scale(d, 1); c.rotate(0.16);
-      var ve = function (j, al) { if (al > 0.01) { c.globalAlpha = g0 * al; c.drawImage(S.mimg, j % 3 * 430, (j / 3 | 0) * 420, 430, 420, -30 * k, -320 * k, 430 * k, 420 * k); } };
-      var tr = i >= 5 ? Math.max(0, (h9 - 0.6) / 0.4) : 0; ve(i, i === 8 ? 1 - h9 : 1 - tr * tr); if (i >= 5 && i < 8) ve(i + 1, tr);
-    } else if (n >= T && n < T + TU && S.kok) {/* gồng: lửa cuộn vào nắm tay sau, càng lúc càng sáng */
-      u = (n - T) / TU; v7 = D.f[S.cur]; c.translate(x + d * (v7.length > 6 ? v7[6] : -60) * RS, y + (v7.length > 6 ? v7[7] : -58) * RS); c.scale(d, 1); c.rotate(u * 5); k = 0.34 + 0.3 * u + 0.04 * Math.sin(n * 60); c.globalAlpha *= 0.55 + 0.45 * u; c.drawImage(S.kimg, 0, 0, 440, 340, -238 * k, -182 * k, 440 * k, 340 * k);
+      u = n - T - TU; if (u < 0 || u >= HT[6] || !S.mok) { c.restore(); return; } i = 0; while (u >= HT[i + 1]) i++;
+      var v7 = D.f[S.cur]; if (S.clip === 'vansuc' && S.i > 2 && v7.length > 6) { q.mx = x + d * v7[6] * RS; q.my = y + v7[7] * RS; q.mt = 1; } if (!q.mt) { c.restore(); return; }/* dính nắm đấm lúc còn giữ đòn, bỏ đi thì hổ ở lại */
+      var h9 = (u - HT[i]) / (HT[i + 1] - HT[i]), g0 = c.globalAlpha; k = HK * (i === 1 ? 0.86 + 0.14 * h9 : i === 2 ? 1 + 0.07 * Math.max(0, 1 - h9 / 0.25) + 0.01 * Math.sin(u * 50) : 1);
+      c.translate(q.mx + d * (u > 0.11 ? 9 * (1 - Math.exp(-(u - 0.11) * 7)) : 0), q.my); c.scale(d, 1);
+      var ve = function (j, al) { if (al > 0.01) { j += 3; c.globalAlpha = g0 * al; c.drawImage(S.mimg, j % 3 * 430, (j / 3 | 0) * 320, 430, 320, -245 * k, -190 * k, 430 * k, 320 * k); } };
+      var tr = i >= 2 ? Math.max(0, (h9 - 0.6) / 0.4) : 0; ve(i, i === 5 ? 1 - h9 : 1 - tr * tr); if (i >= 2 && i < 5) ve(i + 1, tr);
+    } else if (n >= T && n < T + TU && S.mok) {/* gồng: lửa xoáy vào MỘT nắm tay sẽ đấm, ba cỡ lớn dần */
+      u = (n - T) / TU; v7 = D.f[S.cur]; i = u < 0.3 ? 0 : u < 0.62 ? 1 : 2; c.translate(x + d * (v7.length > 6 ? v7[6] : -60) * RS, y + (v7.length > 6 ? v7[7] : -58) * RS); c.scale(d, 1); c.rotate(u * 2.4); k = HK * (1 + 0.05 * Math.sin(n * 60)); c.drawImage(S.mimg, i * 430, 0, 430, 320, -215 * k, -170 * k, 430 * k, 320 * k);
     }
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }
     if (!tren && S.kok && !(P.dashT > 0)) { i = Math.floor(n / LH.b); if (i >= 0 && i < LH.n && !(q.bo >> i & 1)) quyen(c, i, n - i * LH.b, x, y, d, 1); }/* lửa nằm sau người nên cánh tay và găng hiện trọn, chỉ hắt sáng lên cẳng tay */
