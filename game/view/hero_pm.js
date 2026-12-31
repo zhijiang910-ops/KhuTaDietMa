@@ -122,10 +122,12 @@
       if (e.G !== G || ms < 0 || ms >= T[2]) { S.vx.splice(i, 1); continue; }
       if (e.P) { e.x += e.P.x - e.px; e.y += e.P.y - e.py; e.px = e.P.x; e.py = e.P.y; }/* đấm lúc đang chạy: gió bám theo nắm đấm */
       if (e.a !== 'hit') { if (!S.aok) continue;/* A, B, C: khung 1 gió lúc vươn, 2 chạm, 3 tan. Gốc ở mặt trước nắm đấm / đế chân */
-        if (!k) continue; var h9 = e.a === 'attack' ? 0 : e.a === 'attack2' ? 1 : 2, o = ms < 30 ? 0 : ms < 135 ? 1 : 2, g = o === 2 ? (ms - 135) / 95 : 0, h = [0.2, 0.18, 0.175][h9]; if (g >= 1) continue;
+        if (!k) continue; var h9 = e.a === 'attack' ? 0 : e.a === 'attack2' ? 1 : 2, o = ms < 30 ? 0 : ms < 135 ? 1 : 2, g = o === 2 ? (ms - 135) / 95 : 0, h = [0.2, 0.18, 0.15][h9], tx = h9 === 2 ? 14 : 3;/* C: vòng lửa nằm trước đế chân */ if (g >= 1) continue;
         if (o === 1) h *= 0.8 + 0.2 * Math.min(1, (ms - 30) / 35);
-        c.save(); c.translate(e.x + e.d * (3 + 5 * g), e.y); c.scale(e.d, 1); c.globalAlpha *= 1 - g * g; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-        c.drawImage(S.aimg, o * 380, h9 * 310, 380, 310, -265 * h, -158 * h, 380 * h, 310 * h); c.restore(); continue; }
+        c.save(); c.translate(e.x + e.d * (tx + 5 * g), e.y + (h9 === 2 ? 10 : 0)); c.scale(e.d, 1); c.globalAlpha *= 1 - g * g; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+        c.drawImage(S.aimg, o * 380, h9 * 310, 380, 310, -265 * h, -158 * h, 380 * h, 310 * h); c.restore();
+        var z9 = S.last; if (h9 === 2 && z9 && z9.G === G) {/* chân nằm TRÊN lửa: vẽ lại người trong đúng khoảng vòng lửa */ c.save(); c.beginPath(); c.rect(e.x - 60, e.y - 34, 120, 68); c.clip(); c.setTransform(z9.m); c.globalAlpha = z9.a; c.imageSmoothingEnabled = true; c.drawImage(z9.b, z9.x, z9.y, z9.w, z9.h); c.restore(); }
+        continue; }
       while (j < T[1].length - 1 && ms >= T[1][j + 1]) j++;
       r = k ? D.v[D.vd[j]] : 0; if (!r) continue;/* nổ trúng đòn: chỉ lớp trước */
       var s = RS / D.vk, q = T[2] - ms, z = e.sc || 1, u; c.save();
