@@ -19,6 +19,12 @@ MUI=[(470,214),(983,214),(1496,214)]
 for i in range(3):
     t=np.zeros((512,512,4),np.float32);t[:440]=o[:440,i*512:i*512+512];x,y=MUI[i]
     out[:512,i*512:i*512+512]=cv2.warpAffine(t,np.float32([[1,0,478-(x-i*512)],[0,1,230-y]]),(512,512))
+    # chỉ giữ MỘT nắm lớn + đuôi lửa của nó: mỗi cú đấm trong game phóng một quyền
+    yy,xx=np.mgrid[0:512,0:512].astype(np.float32);nua=np.interp(xx,[60,300,340,511],[42,72,88,88]);g=np.clip((nua-abs(yy-(232 if i else 230)))/14+.5,0,1)*np.clip((xx-95)/110,0,1)
+    dx,dy=478-(x-i*512),230-y
+    for ex,ey,ep,eq in E[3:18]:
+        if i*512<=ex<i*512+512:r=np.sqrt(((xx-(ex-i*512-6+dx))/(ep*1.45))**2+((yy-(ey+dy))/(eq*1.3))**2);g*=np.clip((r-1)/.25,0,1)
+    out[:512,i*512:i*512+512]*=g[...,None]
     out[512:,i*512:i*512+512]=o[468:980,i*512:i*512+512]
 SANG=.93 # chủ game: lửa hơi gắt, hạ sáng; phần chói nhất hạ nhiều hơn
 al=out[...,3:]/255;L=out[...,:3].mean(2,keepdims=True)/np.maximum(al,.01)/255;out[...,:3]*=SANG-.1*np.clip((L-.55)/.35,0,1)
