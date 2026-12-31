@@ -3,7 +3,7 @@
 ```
 CHỈNH SỬA ảnh 1. Không vẽ lại từ đầu.
 
-CHỈ SỬA 2 THỨ, ở cả 4 dáng.
+CHỈ SỬA 3 THỨ, ở cả 4 dáng.
 
 1. HOA VĂN KHẮC TRÊN TẤM ĐỒNG ở mu găng. Hoa văn hiện tại trong ảnh 1 bị sai: nó giống bánh răng hoặc cánh hoa quanh một cục tròn. Xóa sạch rồi khắc lại thành BÁT QUÁI như hàng ĐÚNG đầu tiên ở ảnh 2.
 
@@ -16,6 +16,8 @@ BÁT QUÁI ĐÚNG:
 - KHÔNG răng cưa, KHÔNG cánh hoa, KHÔNG ô hình thang, KHÔNG tia.
 
 2. XÓA HẾT DẢI VẢI BAY SAU HÔNG, màu đỏ hay nâu đen đều xóa (hàng cuối ảnh 2). Đai lưng chỉ là một vòng vải đỏ ôm sát eo, khóa đồng bầu dục ở trước, KHÔNG có đuôi. Chỗ vừa xóa thì vẽ tiếp phần áo, quần hoặc nền xanh phía sau cho liền. GIỮ miếng vải đỏ ngắn trước bụng, vạt áo viền đồng và nơ đỏ ở cổ tay, mấy thứ đó là đúng.
+
+3. CỔ TAY VÀ NGÓN TAY: cổ tay nào nhìn thấy cũng phải có dây đỏ và nơ đỏ hai đuôi; dáng 2 và 3 tay sau đang thiếu nơ. Dáng 1 bàn tay sau lưng đang xám xịt, vẽ lại thành nắm đấm có ngón bọc đồng, cổ tay có dây đỏ và nơ.
 
 GIỮ NGUYÊN 100% mọi thứ khác của ảnh 1: dáng đứng, vị trí 4 người, cỡ người, mặt, tóc, áo, tay, ngón tay, cỡ găng, hình tấm đồng, chân, màu, nét viền, cỡ ảnh, nền xanh lá phẳng #00FF00.
 Tay còn lại (tay thấy lòng bàn tay) không có tấm đồng thì để yên, KHÔNG thêm bát quái.

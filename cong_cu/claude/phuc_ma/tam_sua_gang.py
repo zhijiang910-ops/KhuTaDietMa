@@ -9,15 +9,16 @@ def tach(f,n):
         x,y,w,h=s[i][:4];p=3;q=cv2.dilate((l==i).astype('uint8'),np.ones((3,3)))[max(0,y-p):y+h+p,max(0,x-p):x+w+p,None];D.append(np.where(q>0,a[max(0,y-p):y+h+p,max(0,x-p):x+w+p],np.array(XA,'uint8')))
     return D
 T={}
-for f,z,k,N in(('D4a_lien_hoan',1.73,1.048,'lh1 lh2 lh3 lh4'),('D4b_lien_hoan',1.73,1.048,'lh5 lh6 lh7 lh8'),('D2a_phi_cuoc',1.82,1.06,'bay1 bay2 bay3'),('D2b_dam',1.82,1.05,'dam1 dam2 dam3'),('D3_trung_gian',3.45,1.03,'bay2b dam1b'),('D1_nem_hat',3.03,1.045,'nem1 nem2 nem3'),('D5_dap_gang',4.0,1.085,'vg1 vg3 vg4 vg2'),('D8_van_suc',3.2,1.045,'vs4 vs1 vs5 vs2 vs3 vs6')):
+for f,z,k,N in(('D4a_lien_hoan',1.73,1.048,'lh1 lh2 lh3 lh4'),('D4b_lien_hoan',1.73,1.048,'lh5 lh6 lh7 lh8'),('D2a_phi_cuoc',1.82,1.06,'bay1 bay2 bay3'),('D2b_dam',1.82,1.05,'dam1 dam2 dam3'),('D3_trung_gian',3.45,1.03,'bay2b dam1b'),('D1_nem_hat',3.03,1.045,'nem1 nem2 nem3'),('D5_dap_gang',4.0,1.085,'vg1 vg3 vg4 vg2'),('D8_van_suc',3.2,1.045,'vs4 vs1 vs5 vs2 vs3 vs6'),('C5_chuong',3.70,1,'x1 x2'),('C4_chay_b',3.05,1,'chay4 chay5 chay6'),('C6_phanh_trung_don',3.18,1,'phanh dau1 dau2')):
     N=N.split();D=tach(f,len(N))
     for n,d in zip(N,D):t=C/(z*k);T[n]=Image.fromarray(d).resize((round(d.shape[1]*t),round(d.shape[0]*t)),Image.LANCZOS)
 def tam(ten,L,cot):
     o=Image.new('RGB',(2496,1664),XA);w=2496//cot
     for k,n in enumerate(L):
-        im=T[n];x=k%cot*w+(w-im.width)//2;y=k//cot*832+790-im.height;assert im.width<w-10 and im.height<780,(n,im.size);o.paste(im,(x,y))
+        im=T[n];x=k%cot*w+(w-im.width)//2;y=k//cot*832+790-im.height;assert im.width<w-4 and im.height<780,(n,im.size);o.paste(im,(x,y))
     o.save(O+ten)
 tam('81_F_CAN_SUA.png',['lh1','lh2','lh3','lh4','lh5'],3);tam('82_C_BAY_CAN_SUA.png',['bay1','bay2','bay2b','bay3'],2);tam('83_C_DAM_CAN_SUA.png',['dam1','dam1b','dam2','dam3'],2);tam('84_Q_CAN_SUA.png',['nem1','nem2','nem3','vs1','vs3'],3);tam('85_V_CAN_SUA.png',['vg1','vg2','vg3','vg4'],2)
+tam('86_BAO_TAY_CAN_SUA.png',['x1','vs6','dau1','chay4','chay5','chay6'],3)
 # ảnh mẫu cỡ găng
 f=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s);o=Image.new('RGB',(2000,1500),'white');d=ImageDraw.Draw(o)
 G=tach('B3_dung',3)[0];t=850/G.shape[0];G=Image.fromarray(G).resize((round(G.shape[1]*t),850),Image.LANCZOS)
