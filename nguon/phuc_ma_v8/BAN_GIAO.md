@@ -77,4 +77,4 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 
 **Gộp nội tại (chủ game duyệt):** Xả Thân + Hổ Khiếu = Tuyệt Cảnh Hổ Khiếu (`tc_auto`, icon hổ gầm sẵn có). Ô trống = Niệm Châu Hồi Nguyên (`tc_pas5`, `pmHoiNguyen`), không VFX, tạm dùng icon trái tim đeo châu; prompt icon riêng ở `goi_gpt/PROMPT_ICON_HOI_NGUYEN.md`.
 
-**Gộp Thấu Giáp vào Hổ Trảo, thêm Đoạn Nghiệp Quyền (chủ game duyệt):** `pmDoan` (index) + `combat.js`; bỏ +10% lên quái thường và bỏ phần giết quái dưới 10% máu riêng của Q (Q vẫn giảm hồi chiêu theo số con chết). Không VFX. Icon Đoạn Nghiệp đang tạm dùng tấm giáp bị xuyên (`tc_pas_iron_body`); prompt ở `goi_gpt/PROMPT_ICON_DOAN_NGHIEP.md`, hình về ghi đè file đó.
+**Gộp Thấu Giáp vào Hổ Trảo, thêm Đoạn Nghiệp Quyền (chủ game duyệt):** `pmDoan` (index) + `combat.js`; bỏ +10% lên quái thường và bỏ phần giết quái dưới 10% máu riêng của Q (Q vẫn giảm hồi chiêu theo số con chết). Không VFX. Icon Đoạn Nghiệp = đầu lâu nứt (`ICON_DOAN_NGHIEP_4_phuong_an_gpt.png`, `PD=4`), ghi vào `tc_pas_iron_body.webp`.
