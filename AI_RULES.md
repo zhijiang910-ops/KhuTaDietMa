@@ -129,3 +129,10 @@ Nhận ảnh mới là đo ngay bằng `cong_cu/claude/phuc_ma/do_quai.py`, đ�
 
 ## Đồng phát triển (chủ game 31/12)
 Ý chủ game đưa ra là đề xuất. Claude phải xét: hay thì duyệt, không hợp thì loại hoặc sửa, và nói rõ lý do ngắn gọn cho chủ game hiểu. Không gật theo mọi ý.
+
+## Hạn chế số kiểu art (chủ game 31/12)
+Bản cũ hỏng vì quá nhiều kiểu art. Remake chỉ có BA bộ, không mở bộ thứ tư:
+1. Nhân vật, quái, map: nét vẽ tay viền tối u ám như main và quái đã duyệt.
+2. Hiệu ứng: MỘT nét chung (sợi mịn như VFX main), khác nhau chỉ ở màu.
+3. HUD và icon: một bộ khung, một kiểu icon.
+Quái dùng chung MỘT sheet `vfx_quai.webp`; quái mới lấy lại hình trong đó, không vẽ thêm. Chỉ trùm được có hình riêng. Có hình mới thì gỡ hình cũ, không để hai kiểu cùng tồn tại. Trước khi xin vẽ thêm phải hỏi: dùng lại cái đang có được không?

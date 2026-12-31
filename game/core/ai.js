@@ -194,7 +194,7 @@ function updEnemy(e,dt){
     else if(e.st==='dash'){e.stT-=dt;e.x+=Math.cos(e.aAng)*560*dt;e.y+=Math.sin(e.aAng)*560*dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2.5,3.5)}}
     else if(d<280&&e.cd<=0){e.st='wind';e.stT=0.55;e.aAng=Math.atan2(dy,dx);X.G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:320,w:30,T:0.55,t:0,dmg:0})}
     else{mx=ux;my=uy}break;
-   case'slammer':if(X.ET[e.type].slR){/* Kẻ Dắt Xác (quái thường): nện chuông ngay trước mặt, vùng nhỏ */const D=X.ET[e.type],R=D.slR*(e.ta?1.35:1);if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2.6,3.6)}}else if(d<R+46&&e.cd<=0){const q=Math.min(d,44);e.st='wind';e.stT=0.85;e.f=dx<0?-1:1;X.G.haz.push({kind:'circle',x:e.x+ux*q,y:e.y+uy*q,r:R,T:0.85,t:0,dmg:e.dmg*1.3,src:e,slam:1})}else{mx=ux;my=uy}break}
+   case'slammer':if(X.ET[e.type].slR){/* Kẻ Dắt Xác (quái thường): nện chuông ngay trước mặt, vùng nhỏ */const D=X.ET[e.type],R=D.slR*(e.ta?1.35:1);if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2.6,3.6)}}else if(d<R+46&&e.cd<=0){const q=Math.min(d,44);e.st='wind';e.stT=0.85;e.f=dx<0?-1:1;X.G.haz.push({kind:'circle',x:e.x+ux*q,y:e.y+uy*q,r:R,T:0.85,t:0,dmg:e.dmg*1.3,src:e,slam:1})}else if(d>58){mx=ux;my=uy}else{e.f=dx<0?-1:1;if(d<46){mx=-ux*0.6;my=-uy*0.6}}break}/* giữ khoảng cách, không đứng đè lên người chơi */
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',3.5,4.5)}}
     else if(d<270&&e.cd<=0){e.st='wind';e.stT=1;X.G.haz.push({kind:'circle',x:X.P.x,y:X.P.y,r:95,T:1,t:0,dmg:e.dmg*1.4,src:e,slam:1})}
     else{mx=ux;my=uy}break;
