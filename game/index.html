@@ -7301,7 +7301,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm4"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm5"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm5"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm5"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8289,15 +8289,15 @@ function tcAutoCast(){const x=P.x,y=P.y,d=qcP(120)*pw()+S.hp*0.06;sfx('rulai_imp
 const PMX_CHAY=16;
 function pmXDx(x){const d=x-P.x,s=Math.max(0,Math.min(62,150-Math.abs(d)));return s*(Math.abs(d)<8?(P.facing<0?-1:1):d<0?-1:1)}
 /* 31/12 Q Phục Ma Niệm Châu (nguon/phuc_ma_v8/BO_CHIEU_CHOT.md): ném vòng tràng hạt, xoáy tại chỗ, trôi chậm tới, đứt dây. Số TẠM */
-const PMQ={tam:420,ban:92,bay:0.34,bung:0.9,xoay:1.05,xoayTrum:1.5,troi:0.7,xa:150,tan:0.36,nhip:0.2,ket:0.10};
+const PMQ={tam:420,ban:76,bay:0.34,bung:1,xoay:1.05,xoayTrum:1.5,troi:0.7,xa:150,tan:0.36,nhip:0.2,ket:0.10};
 function pmQPos(z,t){const c=Math.cos(z.a),s=Math.sin(z.a);let d;if(t<PMQ.bay){const u=t/PMQ.bay;d=z.d0+(z.d-z.d0)*u*(2-u)}else{const u=clamp((t-PMQ.bay-z.xo)/PMQ.troi,0,1);d=z.d+PMQ.xa*u}return{x:z.x0+c*d,y:z.y0+s*d}}
 /* cỡ vòng: bay thì nhỏ, tới nơi mới bung to (hình và vùng trúng cùng một số) */
-function pmQCo(t){if(t<PMQ.bay)return 0.36;const u=Math.min(1,(t-PMQ.bay)/PMQ.bung);return 0.36+0.64*(0.5-0.5*Math.cos(Math.PI*Math.pow(u,0.8)))}
+function pmQCo(t){if(t<PMQ.bay)return 0.2;const u=Math.min(1,(t-PMQ.bay)/PMQ.bung);return 0.2+0.8*(0.5-0.5*Math.cos(Math.PI*Math.pow(u,0.8)))}
 function pmQNem(tg,l,sk){let q=tg&&tg.aimed?tg:null;if(!q){let b=9;for(const e of enemiesIn(P.x,P.y,PMQ.tam)){if(e.dead||e.isBrk)continue;const h=e.hp/e.mhp;if(h<b){b=h;q=e}}}
  const a=q?Math.atan2(q.y-P.y,q.x-P.x):(P.facing===-1?Math.PI:0),d=q?clamp(Math.hypot(q.x-P.x,q.y-P.y),90,PMQ.tam):260,dmg=WEAPONS.quyen.kit.find(k=>k.id==='y1').power*lv(l)*pw()/5;
  P.avAnim='attack2';swing(a,1);sfx('sword_wave',0.45,0.1);
- later(0.08,()=>{const z={kind:'pmq',x:P.x,y:P.y,x0:P.x,y0:P.y,a,d0:40,d,bn:0,co:pmQCo};const m={x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d};z.xo=enemiesIn(m.x,m.y,160).some(e=>e.boss&&!e.dead)?PMQ.xoayTrum:PMQ.xoay;z.vo=PMQ.bay+z.xo+PMQ.troi;z.T=z.vo+PMQ.tan;addZone(z);
-  for(let t=0.1;t<z.vo;t+=PMQ.nhip)later(t,()=>{const p=pmQPos(z,t);z.x=p.x;z.y=p.y;for(const e of enemiesIn(p.x,p.y,PMQ.ban+30)){if(e.dead)continue;const B=PMQ.ban*pmQCo(t),u=(e.x-p.x)/(B+e.r*0.6),w=(e.y-p.y)/(B*0.64+e.r*0.6);if(u*u+w*w>1)continue;
+ later(0.08,()=>{const z={kind:'pmq',x:P.x,y:P.y,x0:P.x,y0:P.y,a,d0:46,bay:PMQ.bay,d,bn:0,co:pmQCo};const m={x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d};z.xo=enemiesIn(m.x,m.y,160).some(e=>e.boss&&!e.dead)?PMQ.xoayTrum:PMQ.xoay;z.vo=PMQ.bay+z.xo+PMQ.troi;z.T=z.vo+PMQ.tan;addZone(z);
+  for(let t=0.1;t<z.vo;t+=PMQ.nhip)later(t,()=>{const p=pmQPos(z,t);z.x=p.x;z.y=p.y;for(const e of enemiesIn(p.x,p.y,PMQ.ban+30)){if(e.dead)continue;const B=Math.max(26,PMQ.ban*pmQCo(t)),u=(e.x-p.x)/(B+e.r*0.6),w=(e.y-p.y)/(B*0.64+e.r*0.6);if(u*u+w*w>1)continue;
     hit(e,dmg,H({slow:0.65,slowT:0.4,nofx:1,noflash:1}),p.x,p.y);if(!e.dead&&!e.isBrk&&!e.boss&&!e.elite&&!e.nm&&e.hp<e.mhp*PMQ.ket)rawDmg(e,e.hp+1);
     if(e.dead&&z.bn<3&&sk){z.bn++;sk.cd=Math.max(0,sk.cd-1)}}},'h')},'h')}
 function pmXChay(x,y){const D=qcP(PMX_CHAY)*pw();for(const e of enemiesIn(x,y+15,205)){if(e.dead)continue;const u=(e.x-x)/190,v=(e.y-y-15)/112;if(u*u+v*v>1)continue;e.burnT=Math.max(e.burnT||0,0.55);e.burnD=Math.max(e.burnD||0,D)}}
@@ -8904,7 +8904,7 @@ const WEAPONS={
  ]}
 };
 if(!PARITY)Object.assign(WEAPONS.quyen.kit.find(k=>k.id==='y1'),{name:'Phục Ma Niệm Châu',g:'珠',range:420,tl:'Tầm xa · bấm để dùng',desc:'Ném vòng tràng hạt đồng tới điểm ngắm (bấm nhanh: tự nhắm quái ít máu nhất). Vòng xoáy tại chỗ nghiền liên tục và làm chậm, rồi trôi tới thêm một đoạn mới đứt dây. Quái thường dưới 10% máu chết ngay; mỗi con chết giảm 1 giây hồi chiêu, tối đa 3 giây.',
- qi(l){const n=hudNumber(this.power*lv(l)*pw()/5);return ['Ném xa tối đa 420, vòng nghiền bán kính 92',n+' mỗi 0,2 giây / mục tiêu','Làm chậm 65%. Quái thường dưới 10% máu chết ngay (Tinh Anh, Trùm không chết ngay). Có Trùm: vòng xoáy tại chỗ lâu hơn.']},cast(tg,l,sk){pmQNem(tg,l,sk)}});
+ qi(l){const n=hudNumber(this.power*lv(l)*pw()/5);return ['Ném xa tối đa 420, vòng nghiền bán kính 76',n+' mỗi 0,2 giây / mục tiêu','Làm chậm 65%. Quái thường dưới 10% máu chết ngay (Tinh Anh, Trùm không chết ngay). Có Trùm: vòng xoáy tại chỗ lâu hơn.']},cast(tg,l,sk){pmQNem(tg,l,sk)}});
 const GOD=o=>Object.assign({src:'g',t:'w'},o);
 const GODS={
  wukong:{name:'Tôn Ngộ Không',tf:'Tề Thiên Giáng Thế',tier:'SSS',mult:3.0,dur:20,cd:60,armor:15,spd:0.2,look:'wukong',wpn:'bong',g:'悟',role:'Sát thương diện rộng, thổi lông hóa khỉ con',wname:'Như Ý Kim Cô Bổng',
@@ -9766,7 +9766,7 @@ const SKILL_TARGET_CONFIG={
  truynguyet:{Q:{targetMode:'cone',range:390,angle:1.96},F:{targetMode:'circle_ground',range:300,radius:110},C:{targetMode:'line',range:420,width:60},X:{targetMode:'circle_ground',range:310,radius:195},V:{targetMode:'instant'}},
 };
 SKILL_TARGET_CONFIG.phucma=SKILL_TARGET_CONFIG.phasat;SKILL_TARGET_CONFIG.truyhon=SKILL_TARGET_CONFIG.truynguyet;
-if(!PARITY)SKILL_TARGET_CONFIG.thiencuong.Q={targetMode:'circle_ground',range:420,radius:92};
+if(!PARITY)SKILL_TARGET_CONFIG.thiencuong.Q={targetMode:'circle_ground',range:420,radius:76};
 const SKILL_TARGET_SECT={kiem:'maoson',quyen:'thiencuong',truong:'phasat',cung:'truynguyet'};
 const DASH_AIM={targetMode:'line',range:133,width:46};/* mọi phái: lướt 780 px/s × 0,17 s ≈ 133 px */
 const TARGET_COL={maoson:'#488E7F',thiencuong:'#FFB347',tramyeu:'#D91E2A',phasat:'#E8EEF5',cuuu:'#3CE0A0',truynguyet:'#3FA9FF',cauhon:'#A855F7',bachcot:'#EFE7D6'};
@@ -12167,7 +12167,7 @@ const SKD={
  tn_pas5:{s:'Tên nảy hoặc khúc xạ đủ số lần thì cộng minh.',g:['3 đòn thường kế: +30% tốc tên, +25% sát thương','+1 lần nảy'],a:'Bản thân',n:'Không áp dụng',t:['Mỗi 6 lần tên nảy hoặc khúc xạ','Hồi 8 giây']},
  __dash_cung:{s:'Lướt đi và tự bắn một mũi truy dấu.',d:[['Mũi truy dấu',60,1]],a:'Bắn kẻ gần nhất trong 420 px',n:'1 mục tiêu',t:['Nội tại 2: đòn thường kế nảy 2 lần','Nội tại 4: +20% tốc đánh 2 giây']}
 };
-if(!PARITY)SKD.y1={s:'Ném vòng tràng hạt xoáy tại chỗ nghiền quái, rồi trôi tới thêm một đoạn.',d:[['Tràng hạt nghiền',32,7,0,1]],a:'Ném tối đa 420 px, vòng nghiền bán kính 92 px',n:'Mọi quái trong vòng',t:['Làm chậm 65%','Quái thường dưới 10% máu chết ngay','Mỗi con chết giảm 1 giây hồi chiêu, tối đa 3 giây']};
+if(!PARITY)SKD.y1={s:'Ném vòng tràng hạt xoáy tại chỗ nghiền quái, rồi trôi tới thêm một đoạn.',d:[['Tràng hạt nghiền',32,7,0,1]],a:'Ném tối đa 420 px, vòng nghiền bán kính 76 px',n:'Mọi quái trong vòng',t:['Làm chậm 65%','Quái thường dưới 10% máu chết ngay','Mỗi con chết giảm 1 giây hồi chiêu, tối đa 3 giây']};
 /* 05/12 TU LUYỆN CHIÊU PHÁI (Cấp 1→5, Linh Thạch) TÁCH KHỎI BÍ TỊCH: save.skc[id]=cấp; Cấp 2/3/4/5 mở ở Lv nhân vật 5/15/25/40; Cấp 3 và 5 cần Tín Vật Môn Phái.
    Cấp chiêu vào chiến đấu: cultSync() nâng s.lvl (hệ số lv(L), hồi chiêu −6%/cấp); Cấp 3+: Bá Thể khi thi triển; Cấp 5: thêm −20% sát thương nhận + Phá Định Lực nâng 1 bậc. KHÔNG tiêu Bí Tịch. Số TẠM, chưa cân bằng. */
 const SKC_GATE=[0,1,5,15,25,40],SKC_NAME=['','Cấp 1','Cấp 2','Cấp 3 (Tiểu Thành)','Cấp 4','Cấp 5 — Đại Thành'];
