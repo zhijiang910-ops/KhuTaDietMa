@@ -33,7 +33,7 @@
     var n1 = S.vcimg = new Image(), ne = function () { if (pend) pend.delete(n1); }; if (pend) pend.add(n1); n1.onload = function () { S.vcok = true; ne(); }; n1.onerror = ne; n1.src = 'assets_v2/phuc_ma/vfx_chau_vo.webp?v=1';
     var e1 = S.eyimg = new Image(), ee = function () { if (pend) pend.delete(e1); }; if (pend) pend.add(e1); e1.onload = function () { S.eyok = true; ee(); }; e1.onerror = ee; e1.src = 'assets_v2/phuc_ma/vfx_chau_mat.webp?v=1';
     var w1 = S.liimg = new Image(), we = function () { if (pend) pend.delete(w1); }; if (pend) pend.add(w1); w1.onload = function () { S.liok = true; we(); }; w1.onerror = we; w1.src = 'assets_v2/phuc_ma/vfx_mat_liec.webp?v=1';
-    var u1 = S.luimg = new Image(), ue = function () { if (pend) pend.delete(u1); }; if (pend) pend.add(u1); u1.onload = function () { S.luok = true; ue(); }; u1.onerror = ue; u1.src = 'assets_v2/phuc_ma/vfx_xa_than.webp?v=1';
+    var u1 = S.luimg = new Image(), ue = function () { if (pend) pend.delete(u1); }; if (pend) pend.add(u1); u1.onload = function () { S.luok = true; ue(); }; u1.onerror = ue; u1.src = 'assets_v2/phuc_ma/vfx_xa_than.webp?v=2';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
@@ -269,7 +269,7 @@
     if (t < NT[1]) { if (truoc && S.nok) { k = 0.625 * m * (0.8 + 0.3 * (t - NT[0]) / 0.06); c.translate(0, -52 * m); c.drawImage(S.nimg, 0, 0, 334, 334, -169.4 * k, -187.8 * k, 334 * k, 334 * k); } c.restore(); return; }/* chớp giữa hai găng nằm trước người */
     c.restore();
   };
-  /* Nội tại Xả Thân Hàng Ma (dưới 40% máu): CHỈ báo trạng thái. Vệt lửa li ti đỏ thẫm bốc sau lưng, sát rìa người, để mờ (LMO). Lúc vừa bật: bùng rõ và cao hơn một nhịp. Hết: tắt dần. Không viền găng, không viền người (chủ game bỏ), không đè lên mặt. P._xa đặt ở index (pmXa()). vfx_xa_than.webp ô 80x240 */
+  /* Nội tại Xả Thân Hàng Ma (dưới 40% máu): CHỈ báo trạng thái. Vệt lửa li ti đỏ đan xanh (màu gốc của tấm hình, đừng nhuộm) bốc sau lưng, sát rìa người, để mờ (LMO). Lúc vừa bật: bùng rõ và cao hơn một nhịp. Hết: tắt dần. Không viền găng, không viền người (chủ game bỏ), không đè lên mặt. P._xa đặt ở index (pmXa()). vfx_xa_than.webp ô 80x240 */
   var xa = { G: null, a: 0, t: 0, t0: -9, on: false }, LMO = 0.7;
   function xaBuoc(G, P) { if (xa.G !== G) { xa.G = G; xa.a = 0; xa.on = false; xa.t0 = -9; xa.t = G.t; } var d = Math.max(0, G.t - xa.t), on = !!P._xa && !P.deadAt; xa.t = G.t; if (on && !xa.on && xa.a < 0.05) xa.t0 = G.t; xa.on = on; xa.a = Math.max(0, Math.min(1, xa.a + (on ? d / 0.1 : -d / 0.6))); if (P.deadAt) xa.a = 0; }
   S.xaThan = function (c, rs, G) {
