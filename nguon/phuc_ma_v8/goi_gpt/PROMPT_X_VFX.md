@@ -66,24 +66,23 @@ HÀNG 2, giống hàng 1 nhưng đổi màu chính: lửa XANH NGỌC (#3FE0C0, 
 - Nền ĐEN TUYỀN #000000. Không khói xám, không quầng sáng, không chữ, không số, không khung kẻ. Hình không lấn sang ô khác.
 
 
-## 4. Bàn chưởng thêm lửa xanh, tràng hạt, luồng lửa cổ tay (chủ game 31/12). Kèm 1) vfx_gemini/T5_chuong_x3_ho_gpt.png 2) vfx_qfcv/HAT_CHAU_2_gpt.png. Về thì thay vfx_x.webp (chỉ dùng ô 1-4).
-Ảnh 1 là 6 khung bàn tay hổ khổng lồ từ trời giáng xuống. Ảnh 2 là hạt tràng hạt đồng khắc chữ của nhân vật.
-SỬA ảnh 1, giữ nguyên bàn tay. Chỉ làm 4 ô đầu (hàng trên 3 ô, hàng dưới ô trái). Hai ô còn lại để ĐEN TRỐNG.
+## 4. Luồng lửa sau cổ tay bàn chưởng, vẽ RIÊNG (31/12). Bản gộp lửa + tràng hạt + lửa ngón đã bị chê "quá xấu", bỏ; bàn tay vàng giữ nguyên, không tràng hạt. Kèm 1) vfx_qfcv/F2_DUOI_XOAN_gpt.png 2) vfx_gemini/T5_chuong_x3_ho_gpt.png. Về thì vẽ SAU bàn tay, gốc lửa giấu dưới vòng cổ tay.
+Ảnh 1 là luồng lửa đỏ xen xanh xoắn, lấy đúng CHẤT LỬA và MÀU này. Ảnh 2 là bàn tay hổ khổng lồ giáng từ trời xuống, chỉ để hiểu bối cảnh, KHÔNG vẽ lại bàn tay.
 
-Ảnh 1536x1024, lưới 3x2, nền ĐEN TUYỀN #000000. Bàn tay, 5 ngón, đầu hổ, vòng giáp, dải lụa đỏ, vành lửa có tia nhọn: GIỮ NGUYÊN hình, vị trí, cỡ, từng ô khớp từng ô.
+Vẽ LUỒNG LỬA kéo phía sau cổ tay khi bàn tay lao xuống, giống đuôi lửa thiên thạch. Bàn tay lao XUỐNG nên lửa kéo dài LÊN TRÊN. Chỉ vẽ lửa, tách riêng.
 
-THÊM 3 THỨ:
-1. LUỒNG LỬA CỔ TAY: phía trên vòng giáp cổ tay đang trống, nhìn như bàn tay bị cắt cụt. Cho lửa cuộn đặc phụt ra từ trong miệng vòng giáp, bốc ngược lên trên như đuôi lửa của một vật đang rơi rất nhanh. Gốc lửa rộng bằng miệng vòng, thon nhọn dần lên. Lửa đỏ cam cuộn xoắn với lửa xanh ngọc. Nằm lọt trong lòng vành lửa, không cao quá tia nhọn trên cùng.
-2. TRÀNG HẠT: một vòng hạt đồng giống ảnh 2 (không kèm lửa quanh hạt), quấn quanh cổ tay ngay trên trán hổ, ôm sát mép dưới vòng giáp. Khoảng 9 hạt thấy ở mặt trước, hạt giữa to nhất, nhỏ dần về hai bên, hai đầu khuất ra SAU cổ tay. Chữ trên hạt phát sáng vàng. Không che mắt và mặt hổ.
-3. LỬA XANH NGỌC (#3FE0C0): vài lưỡi mảnh xen trong lửa đỏ ở kẽ ngón và rìa bàn tay, mắt hổ sáng xanh ngọc. Đỏ cam vẫn là chính, xanh khoảng 1/5.
+Ảnh 1536x1024, 4 ô dọc bằng nhau xếp ngang (mỗi ô 384x1024), nền ĐEN TUYỀN #000000. Gốc lửa ở giữa, sát đáy ô, cùng một chỗ ở cả 4 ô.
+
+HÌNH: một luồng lửa to, đặc, dữ dội. Gốc rộng khoảng 200 px, phình nhẹ ngay phía trên, rồi thon dần và tách thành nhiều ngọn nhọn ở đỉnh. Các dải lửa XOẮN vào nhau như thừng quanh trục dọc. Lõi vàng trắng chỉ ở gần gốc, thân đỏ cam, rìa đỏ sẫm.
+LỬA XANH NGỌC ĐẬM (#1FA98C, sáng nhất #3FE0C0): 2 dải mảnh cuốn CÙNG CHIỀU xoắn bên trong lửa đỏ, lúc khuất lúc hiện, khoảng 1/5. Phải là lửa trong suốt có ngọn, không phải mảng màu đặc hay dải lụa.
 
 4 KHUNG:
-- 1 tụ lại: lửa cổ tay mới nhú, tràng hạt vừa hiện, còn tối.
-- 2 đang giáng: lửa cổ tay kéo dài nhất, tràng hạt sáng.
-- 3 chạm đất: lửa cổ tay phụt mạnh và tỏa rộng, tràng hạt nảy lên khỏi cổ tay một chút.
-- 4 sau chạm: lửa cổ tay ngắn lại, dây ĐỨT, các hạt bắt đầu văng ra hai bên.
+- 1 mới bùng: cao khoảng 45% ô.
+- 2 đang lao xuống: dài nhất, cao khoảng 90% ô, thẳng và căng.
+- 3 vừa chạm đất: cao khoảng 60%, tỏa rộng sang hai bên.
+- 4 tàn: đứt khỏi gốc, còn vài ngọn lửa mảnh ở phía trên.
 
-KHÔNG vẽ thêm cánh tay, KHÔNG thêm ngón, chữ, khung, khói. Không để hình chạm mép ô.
+KHÔNG bàn tay, hổ, hạt, vòng, dải lụa, khói, chữ, khung. KHÔNG màu bạc hà nhạt. Không chạm mép ô.
 
 ## 5. Icon Thiêu Đốt (chủ game 31/12). Kèm game/assets/vfx/status/status_burn.png. Vẽ trên đầu quái cao ~26 px.
 Ảnh kèm là icon trạng thái THIÊU ĐỐT hiện nay, trông thô và rối. Vẽ lại đẹp hơn. Trong game icon này chỉ cao khoảng 26 pixel, nằm trên đầu quái, nên phải nhận ra ngay là LỬA CHÁY khi thu rất nhỏ.
