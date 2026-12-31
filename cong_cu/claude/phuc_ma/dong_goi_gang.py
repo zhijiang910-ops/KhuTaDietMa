@@ -46,12 +46,24 @@ def rut_chan(m,n):   # khung đá: chân trụ vẽ dài hơn ~10 px (đai cao 1
 def go_tim(a):   # viền tím sót do tách nền xanh
     a=a.copy();r,g,b=[a[...,k].astype(int) for k in range(3)];A=a[...,3];mep=(A>0)&(cv2.erode((A>250).astype('uint8'),np.ones((5,5)))==0);t=mep&(b-g>4)
     a[...,2]=np.where(t,np.minimum(b,g),b);a[...,0]=np.where(t,np.minimum(r,g*1.35+6),r);return a
+def nhan(b):b=b.astype('float32').copy();b[...,:3]*=b[...,3:]/255;return b
+def bo(o):o=o.copy();o[...,:3]/=np.maximum(o[...,3:]/255,1e-3);return o.clip(0,255).round().astype('uint8')
+def de(o,q,x,y):   # đặt mảnh q (đã nhân alpha) lên o tại x,y
+    h,w=q.shape[:2];d=o[y:y+h,x:x+w];d[:]=q+d*(1-q[...,3:]/255)
+def rut_ngang(m,x0,x1,n,y0,y1,yb):   # rút ngắn đoạn x0..x1 đi n px trong các hàng y0..y1, phần bên phải x1 (hàng yb..y1) dời sang trái nguyên khối
+    b=nhan(np.array(m));o=b.copy();o[y0:y1,x0:]=0;o[yb:y1,x1:]=0;q=cv2.resize(b[y0:y1,x0:x1],(x1-x0-n,y1-y0),interpolation=cv2.INTER_AREA);o[y0:y1,x0:x1-n]=q;e=b[yb:y1,x1:];o[yb:y1,x1-n:x1-n+e.shape[1]]=e
+    o=bo(o);w=np.where((o[...,3]>8).any(0))[0].max()+1;return Image.fromarray(o[:,:w],'RGBA')
+def tay_b2(m):   # cú đấm vươn tay gần: cả cánh tay dài 117 px, cùng cú đấm ở chiêu F chỉ 90. Rút bắp tay, thu nhỏ bao tay + găng
+    b=nhan(np.array(m));H,W=b.shape[:2];X1,XA,Y0,Y1=134,109,70,113;o=b.copy();ta=np.zeros((H,W),bool);ta[81:108,XA:X1]=1;ta[Y0:Y1,X1:]=1;ta[60:Y0,165:]=1
+    # đường viền cằm/má nằm trên hàng 79 giữ nguyên
+    o[ta]=0;q=cv2.resize(b[81:108,XA:X1],(X1-XA-9,27),interpolation=cv2.INTER_AREA);g=b[Y0:Y1,X1:];k=.87;g=cv2.resize(g,(round(g.shape[1]*k),round(g.shape[0]*k)),interpolation=cv2.INTER_AREA)
+    de(o,q,XA,81);de(o,g,X1-9-1,round(88-(88-Y0)*k));o=bo(o);w=np.where((o[...,3]>8).any(0))[0].max()+1;return Image.fromarray(o[:,:w],'RGBA')
 GD=None
 F={}
 for f,z0,K in L:
   q=key(f+'.png');assert len(q)==len(K),(f,len(q))
   for m,(n,(kieu,px),yt) in zip(q,K):
-    z=z0*KD.get(n,1);m=thu(m.astype('float32'),z);m=rut_chan(m,n) if n in('da1','da2','da3') else m;a=np.array(m);A=a[...,3]>128;x=np.where(A[-9:].any(0))[0];c=np.where(np.diff(x)>4)[0];x=x[:c[0]+1] if len(c) else x
+    z=z0*KD.get(n,1);m=thu(m.astype('float32'),z);m=rut_chan(m,n) if n in('da1','da2','da3') else m;m=rut_ngang(m,116,146,10,104,160,84) if n=='da2' else tay_b2(m) if n=='b2' else m;a=np.array(m);A=a[...,3]>128;x=np.where(A[-9:].any(0))[0];c=np.where(np.diff(x)>4)[0];x=x[:c[0]+1] if len(c) else x
     ox=px if kieu=='trai' else px-int(x[0]) if kieu=='chan' else px-round((x[0]+x[-1])/2)
     if yt:a=keo5(a,G,round(m.height*yt))
     else:   # nằm ngang: đầu bên trái, tóc/áo chia theo chiều ngang nên xoay ảnh rồi kéo
@@ -80,7 +92,7 @@ def xep(rec,W):
 ten=list(F);rec=[F[n] for n in ten];A=xep(rec,2048);O=R+'game/assets_v2/phuc_ma/';A.save(O+'atlas.webp',lossless=True,quality=90,method=6)
 i=lambda *a:[ten.index(n) for n in a]
 an={'idle':{'f':i('dung1','dung2','dung1','dung3'),'ms':[230,260,230,280]},'run':{'f':i(*['chay%d'%k for k in range(1,7)]),'ms':[80]*6},'run_stop':{'f':i('phanh','dung3'),'ms':[150,140]},
- 'punch_left':{'f':i('a1','a2'),'ms':[60,240]},'punch_right':{'f':i('b1','b2'),'ms':[60,240]},'kick':{'f':i('da1','da2','da3'),'ms':[120,200,100]},'hit':{'f':i('dau1','dau2'),'ms':[170,250]},
+ 'punch_left':{'f':i('a1','a2'),'ms':[60,240]},'punch_right':{'f':i('lh1','b2'),'ms':[60,240]},'kick':{'f':i('da1','da2','da3'),'ms':[120,200,100]},'hit':{'f':i('dau1','dau2'),'ms':[170,250]},
  'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'bay':{'f':i('bay1','bay2','bay2b','bay3'),'ms':[70,200,70,130]},'dam':{'f':i('dam1','dam1b','dam2','dam3'),'ms':[90,50,220,130]},'lien':{'f':i(*['lh%d'%k for k in range(1,9)]),'ms':[90]*8},'slam':{'f':i('x1','x2'),'ms':[380,420]}}
 D={'f':[[*r['p'],*r['im'].size,r['ox'],r['oy'],*r.get('fist',[])] for r in rec],'an':an}
 # ---- VFX A, B tả thực: mỗi khung 2 lớp (sau người, trước người), điểm gốc = đầu nắm đấm, 2 px ảnh = 1 px sprite
