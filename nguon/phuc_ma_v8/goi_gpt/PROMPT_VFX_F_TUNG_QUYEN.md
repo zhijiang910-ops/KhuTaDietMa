@@ -15,5 +15,7 @@ Hàng 2 là cú ĐẤM VÒNG, cùng 3 bước bật ra, chạm, tan, nhưng nắ
 
 Bắt buộc: ở cả 6 ô, GỐC đuôi lửa nằm đúng một chỗ: sát bên trái, cách mép trái 40 px, giữa chiều cao ô. Không hình nào chạm mép ô.
 
-Nền ĐEN TUYỀN #000000. Lõi trắng vàng, thân cam, rìa đỏ thẫm. Nét sắc gọn, mảng lửa lớn rõ dáng, thu nhỏ vẫn đọc được lực. Không có mảng nâu đen trong hình. Không găng, không nhân vật, không hổ, không khói dày, không chữ, không khung viền.
+Màu: lõi trắng vàng, thân cam, rìa đỏ thẫm. ĐIỂM NHẤN: vài lưỡi lửa XANH NGỌC (#3FE0C0) mảnh, cuốn xoắn theo chóp đuôi lửa và mép ngoài, chỉ khoảng 10% diện tích lửa; nắm tay và lõi lửa không có màu xanh. Khung TAN thì xanh ngọc rõ hơn một chút vì lửa đang nguội.
+
+Nền ĐEN TUYỀN #000000. Nét sắc gọn, mảng lửa lớn rõ dáng, thu nhỏ vẫn đọc được lực. Không có mảng nâu đen trong hình. Không găng, không nhân vật, không hổ, không khói dày, không chữ, không khung viền.
 ```
