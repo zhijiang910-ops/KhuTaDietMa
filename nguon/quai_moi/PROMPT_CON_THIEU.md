@@ -45,12 +45,12 @@ Hàng 3: (9) dừng lại, dựng ván lên, (10) trúng đòn: ván nứt, mả
 Độ phân giải cao nhất.
 
 
-## 7. Huyết Thi Vương, boss map 1 (4 ý tưởng) · kèm CUONG_THI_mau.png, THU_LINH_AM_BINH_mau4.png
-Theo WORLD_STORY_MASTER: boss LL01, cơ chế 2 quan tài hồi máu tại 70%. Phải ra dáng boss thật.
+## 7. Huyết Thi Vương, boss map 1, mẫu đứng · kèm HUYET_THI_VUONG_goc.png
+Bản lột da lộ cơ (31/12) bị loại: giống Attack on Titan, mất chất cương thi phương Đông. Đổi sang nâng cấp phương án 3 của bộ Hắc Giáp mà chủ game từng khen ngầu, hợp tầm boss.
 ```
-Hai ảnh kèm là quái thường và thủ lĩnh đã có trong game, chỉ để lấy NÉT VẼ và độ chi tiết. Thiết kế BOSS cuối map "Hoang Thôn Nghĩa Địa" cùng game: HUYẾT THI VƯƠNG, vua của đám xác sống, chôn trong đất dữ trăm năm, uống máu cả làng mà sống dậy. Đứng cạnh hai con kia phải thấy ngay nó là boss: to lớn, nặng nề, áp đảo.
-Vẽ 4 phương án khác nhau, xếp 1 hàng ngang, 4 ô bằng nhau, đánh số 1 đến 4 ở góc ô, nền xám trơn #808080, không bóng. Nhìn nghiêng, quay mặt sang TRÁI, tư thế đứng hăm dọa, trọn người trong ô, bốn con cao bằng nhau.
-Bắt buộc ở cả 4: thân hình khổng lồ hình tam giác ngược, vai và lưng rất rộng, tay to dài quá gối, móng vuốt lớn; đầu kể cả tóc chiếm khoảng 25% chiều cao; da thịt đỏ máu sẫm lộ gân cơ, vài chỗ trơ xương; mắt đỏ rực, hàm răng lởm chởm; tóc đen dài bết máu; vải liệm trắng ngà thấm máu quấn ngang hông, đuôi vải rách dài; xích sắt chôn xác đứt còn đeo ở cổ tay.
-Mỗi phương án một điểm nhận dạng lớn, nhìn cái bóng đen cũng nhận ra: (1) một cánh tay phình khổng lồ gấp đôi tay kia, vuốt như lưỡi hái; (2) cõng nửa cỗ quan tài vỡ trên lưng, dây xích quấn chéo ngực; (3) lồng ngực mở toang, bên trong có quả tim máu đỏ rực, xương sườn chĩa ra như răng; (4) đội mão tang vua chúa mục nát, bảy cây đinh quan tài khổng lồ đóng dọc lưng và vai như gai.
-Phong cách kinh dị dân gian phương Đông. Không cánh, không sừng, không lửa bao quanh, không hào quang, không vũ khí cầm tay. Độ phân giải cao nhất.
+Ảnh kèm là thiết kế gốc. Giữ nét vẽ, gương mặt cương thi, mão có cánh, giáp vảy và đinh quan tài trên vai, nâng nó thành BOSS cuối map: HUYẾT THI VƯƠNG, một vị vương gia thời cổ chết oan, bị đóng đinh trấn trong quan tài, uống máu cả làng mà sống dậy.
+Vẽ MỘT nhân vật, một dáng đứng hăm dọa, nền xám trơn #808080, không chữ, không bóng. Nhìn nghiêng, quay mặt sang TRÁI, trọn người trong khung, chừa mép.
+Vóc dáng: cao lớn áp đảo, vai và ngực rất rộng, hông hẹp hơn vai, chân dài vững; đầu kể cả mão chiếm khoảng 27% chiều cao. Một tay giơ vuốt ra phía trước, tay kia buông thấp, móng tay dài đỏ sẫm.
+Đổi so với gốc: (1) áo vương gia dài màu ĐỎ MÁU SẪM mục rách mặc trong giáp, tà áo xòe rộng phía sau, đây là màu nhận dạng của boss; (2) giáp đen gỉ, ngực giáp nứt toác, trong khe nứt thấy thịt đỏ; (3) lá bùa trên trán đã cháy rách một nửa, lộ cả hai mắt ĐỎ RỰC; (4) đinh quan tài trên vai to hơn, ít hơn, ba cây mỗi bên; (5) xích sắt đứt quấn ngang hông và cổ tay; (6) máu khô chảy từ miệng xuống ngực giáp; tóc đen dài bết xõa sau lưng.
+Da xanh xám của cương thi, KHÔNG lột da, KHÔNG phơi cơ bắp, không ở trần. Bỏ các lá bùa dán trên thân, chỉ giữ lá trên trán. Không cánh, không vũ khí, không lửa, không hào quang. Kinh dị cổ trang phương Đông, không phải giáp hiệp sĩ phương Tây, không phải samurai. Độ phân giải cao nhất.
 ```
