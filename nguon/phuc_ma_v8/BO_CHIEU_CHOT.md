@@ -58,3 +58,4 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Xóa khống chế, 6 giây: +30% tốc đánh, +20% sát thương, hút máu 8%. Hồi 16 giây, 15 Nội lực. Không khiên, không tự bật khi máu thấp.
 - F cú móc: chủ game chốt giữ 6 dáng cũ, chỉ mở rộng cánh tay (`PROMPT_MO_TAY_MOC.md`), sau đó hổ phóng chéo ra trước và lan xa hơn.
 - Các nội tại cũ còn dựa vào khiên/chuông V (Bạch Hổ Phản Chấn, Huyền Vũ, Thất Tinh) chưa đổi, làm cùng đợt nội tại mới.
+- F móc mở tay: tấm `bo_gang/D7_moc_mo_tay.png` sai bàn tay dáng 4, 6 (úp thay vì ngửa), đang chờ vẽ lại (`PROMPT_SUA_BAN_TAY_MOC.md`). Phần ráp (tọa độ nắm đấm, hổ xoay chéo, tầm 116) để ở `F_moc_mo_tay_NHAP.patch`, CHƯA kiểm, chưa vào game. Áp: `git apply`, rồi chạy `dong_goi_gang.py`.
