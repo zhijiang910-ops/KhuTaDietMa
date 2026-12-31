@@ -32,4 +32,4 @@
 - **C8 đá: ĐẠT 30/12** (`C8_da.png`), đủ 4 ngón cả hai tay. **ĐỦ 24 KHUNG, đã vào game** (cache `3012pm19`): `dong_goi_gang.py`.
 
 ## Luật cỡ đầu (31/12, chủ game soi ra đầu lúc to lúc nhỏ)
-Mỗi khung mới vào atlas phải chạy `do_dau.py`, đầu lệch khung đứng quá 2% thì chỉnh hệ số trong `KD` của `dong_goi_gang.py`. Không co giãn hình nhân vật bằng code (đã gỡ nén 12% lúc hạ chân sau Lướt).
+Mỗi khung mới vào atlas phải chạy `soat_khung.py` (chân, màu, viền xanh, đốm rời) và `do_dau.py`, sạch lỗi mới gửi chủ game; đầu lệch khung đứng quá 2% thì chỉnh hệ số trong `KD` của `dong_goi_gang.py`. Không co giãn hình nhân vật bằng code (đã gỡ nén 12% lúc hạ chân sau Lướt).

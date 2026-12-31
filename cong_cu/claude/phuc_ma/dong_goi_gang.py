@@ -24,6 +24,19 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
 # chỉnh tỉ lệ từng khung cho CỠ ĐẦU bằng khung đứng 1 (đo bằng do_dau.py; > 1 = đầu đang to, thu thêm). Thêm khung mới phải đo lại
 KD={'dung2':.985,'chay1':1.01,'chay2':1.02,'chay3':.99,'chay5':.98,'chay6':.98,'a1':.99,'a2':1.02,'b1':.99,'b2':.99,'da1':.965,'da2':.965,'da3':.965,'phanh':1.02,'x2':1.01,
  'nem1':1.045,'nem2':1.045,'nem3':1.045,'bay1':1.06,'bay2':1.06,'bay3':1.06,'dam1':1.035,'dam2':1.065,'dam3':1.06,'bay2b':1.02,'dam1b':1.04,**{'lh%d'%k:1.048 for k in range(1,9)}}
+import cv2
+def chinh_do(a,g=None):   # kéo màu đỏ (đai, sọc, dây tay) về đúng khung đứng; g=None thì trả màu mẫu
+    o=a[...,3]>220;Lb=cv2.cvtColor((a[...,:3]/255).astype('float32'),cv2.COLOR_RGB2LAB);l,x,y=Lb[...,0],Lb[...,1],Lb[...,2];h=np.degrees(np.arctan2(y,x))
+    m=o&(x>24)&(l>22)&(h<48)&(l<58)
+    if g is None:return Lb[m].mean(0)
+    if m.sum()<60:return a
+    w=np.clip((x-15)/9,0,1)*np.clip((l-14)/8,0,1)*np.clip((64-l)/6,0,1)*np.clip((54-h)/6,0,1);w=cv2.GaussianBlur(w.astype('float32'),(0,0),.5)*(w>0)
+    for _ in range(3):
+        m=(a[...,3]>220)&(Lb[...,1]>24)&(Lb[...,0]>22)&(Lb[...,0]<58)&(np.degrees(np.arctan2(Lb[...,2],Lb[...,1]))<48)
+        if m.sum()<60:break
+        Lb=Lb+(np.clip(g-Lb[m].mean(0),-6,6)*w[...,None]).astype('float32')
+    b=a.copy();b[...,:3]=np.where(w[...,None]>0,np.clip(cv2.cvtColor(Lb,cv2.COLOR_LAB2RGB),0,1)*255+.5,a[...,:3]).astype('uint8');return b
+GD=None
 F={}
 for f,z0,K in L:
   q=key(f+'.png');assert len(q)==len(K),(f,len(q))
@@ -33,6 +46,9 @@ for f,z0,K in L:
     if yt:a=keo5(a,G,round(m.height*yt))
     else:   # nằm ngang: đầu bên trái, tóc/áo chia theo chiều ngang nên xoay ảnh rồi kéo
       a=np.rot90(keo5(np.ascontiguousarray(np.rot90(a,-1)),G,round(m.width*.44)),1)
+    a=np.ascontiguousarray(a)
+    if GD is None:GD=chinh_do(a)
+    else:a=chinh_do(a,GD)
     r={'im':Image.fromarray(np.ascontiguousarray(a)),'ox':ox,'oy':-m.height}
     if n in('a2','b2'):
       al=np.array(m)[...,3]>128;al=al[round(m.height*.3):round(m.height*.55)];x=int(np.where(al.any(0))[0].max());y=np.where(al[:,x-6])[0];r['fist']=[x+ox,round(m.height*.3+(y.min()+y.max())/2)-m.height]
