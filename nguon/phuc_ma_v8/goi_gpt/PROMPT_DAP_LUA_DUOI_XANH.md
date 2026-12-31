@@ -1,7 +1,7 @@
 # Vệt lửa Lướt thêm đuôi xanh (chủ game 01/01)
-Đính kèm: vfx_qfcv/LUOT_DAP_LUA_gpt.png. Về đúng bố cục thì chép đè tấm đó, chạy dong_goi_dap_lua.py, tăng ?v=.
+Đính kèm: 1) vfx_qfcv/LUOT_DAP_LUA_gpt.png 2) vfx_qfcv/X_VONG_LUA_gpt.png. Về đúng bố cục thì chép đè tấm đó, chạy dong_goi_dap_lua.py, tăng ?v=.
 
-CHỈNH SỬA ảnh này, không vẽ lại từ đầu. Đây là spritesheet 4 khung vệt lửa phụt từ gót chân. Chỉ thêm ĐUÔI LỬA XANH NGỌC vào phần đuôi bên TRÁI của ngọn lửa.
+CHỈNH SỬA ảnh 1, không vẽ lại từ đầu. Ảnh 2 CHỈ để lấy màu và chất của lửa xanh ngọc quấn trong lửa đỏ, không vẽ cái vòng đó. Ảnh 1 là spritesheet 4 khung vệt lửa phụt từ gót chân. Chỉ thêm ĐUÔI LỬA XANH NGỌC vào phần đuôi bên TRÁI của ngọn lửa.
 
 THÊM:
 - Khung 1 (trên trái): các mũi lửa nhọn xa gốc nhất chuyển từ đỏ sang XANH NGỌC (#3FE0C0) ở khoảng 1/3 chiều dài phía đầu mũi. Thêm 2 sợi lửa xanh mảnh luồn giữa các lưỡi lửa.
