@@ -13,7 +13,7 @@ Vẽ khung bằng Gemini, đóng gói `cong_cu/claude/phuc_ma/dong_goi_quai.py`,
 | Bắn xa 2, chùm 3 | Đèn Lồng Ma | `denma` | lướt | AI đã vào game, hình tạm; mẫu cần đổi vì giống Vại Ma |
 | Trâu, nện chuông trước mặt | Kẻ Dắt Xác | `datxac` | lê bước | đã vào game, từ ải 2 |
 | Tinh Anh | một con trong bầy hóa mạnh | `elite` → `taPool` | theo con gốc | đã vào game |
-| Thủ Lĩnh | Thủ Lĩnh Âm Binh (nón lá, cầm thương, cờ đỏ; chủ game chốt 31/12, lấy từ quái cũ) | `tacvuong` | đi bộ | đã vào game bằng hình pixel cũ, chờ vẽ lại nét mới |
+| Thủ Lĩnh | Thủ Lĩnh Âm Binh (nón lá, cầm thương, cờ đỏ; chủ game chốt 31/12, lấy từ quái cũ) | `tacvuong` | đi bộ | đã vào game, hình mới |
 | Trùm ải 5 | Huyết Thi Vương (chủ game chốt) | `boss` | | tên đã đổi, hình còn là Ngưu Ma Vương cũ, chờ hình mới |
 
 Dáng đi: khai báo `ET[loại].nhip`, công thức một chỗ ở `KT.nhipDi` (`game/core/ai.js`), dùng chung cho tốc độ và hình (`dangDi` trong `index.html`). Quái mới PHẢI chọn dáng đi; linh hồn thì `luot`.

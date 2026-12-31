@@ -7300,10 +7300,10 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  </div>
 </section>
 
-<script src="view/quai_moi.js?v=3112i"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm3"></script><script src="core/ai.js?v=rm7"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm6"></script>
+<script src="view/quai_moi.js?v=3112k"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm3"></script><script src="core/ai.js?v=rm7"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm6"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
-<script src="quai-thu-linh-atlas.js?v=3112e"></script>
+<script src="quai-thu-linh-atlas.js?v=3112j"></script>
 <script>
 {
 'use strict';
@@ -7455,7 +7455,7 @@ let _hqOff=false;
 const BOSS_T=1.03,BOSS_REL={diemvuong:0.82};/* Phán Quan bỏ thu 0,88: thu hệ số lẻ làm viền lởm chởm (đo 24/11), nay vẽ ở tỉ lệ nguyên (nét), cao hơn các trùm khác ~14% *//* Ngưu Đầu thấp nhất (141 px) nên nâng 15% để không lùn hơn Mã Diện (chủ game) */
 function espScale(m){if(!ESPR_PX.has(m[0])){_hqOff=false;return m[1]}const d=DPR*ZOOM,n=Math.max(1,Math.round(BOSS_T*d)),r=BOSS_REL[m[0]]||1;if(r===1){_hqOff=true;return n/d}_hqOff=false;return n*r/d}
 /* nhịp ra đòn (mili giây từ lúc vung tới lúc trúng) của quái vẽ mới: số liệu của game, không lấy theo ảnh nữa */
-const NHIP_DON=Object.fromEntries(Object.entries({cuongthi:275,giaynhan:190,hoa:185,elite:365,linhcuongthi:230}).map(([k,v])=>[k,{anims:{attack:{impact:v}}}]));
+const NHIP_DON=Object.fromEntries(Object.entries({cuongthi:275,giaynhan:190,hoa:185,elite:365,linhcuongthi:230,tacvuong:310,linhambinh:310}).map(([k,v])=>[k,{anims:{attack:{impact:v}}}]));
 function mobArt(e){if(NHIP_DON[e.type])return NHIP_DON[e.type];const m=ESPR[e.type],h=m&&CH[m[0]];return h&&h.meta.pack?h.meta:null}
 function mobFrame(clip,ms,loop){
  if(loop)ms=ms%clip.total;
@@ -9069,7 +9069,7 @@ for(const [k,v] of Object.entries({cuongthi:{n:'Cương Thi Trăm Năm',k:'nhay'
 function taPool(){if(PARITY||!G)return[];const F=G.am&&G.am.F,L=F&&F.pool||(G.route?routePool(curMap(),G.sw||1,G.wave||1):WAVE_TYPES[Math.max(0,Math.min(WAVE_TYPES.length-1,(G.wave||1)-1))])||[];const Q=[...new Set(L)].filter(t=>ET[t]&&!ET[t].elite&&!ET[t].boss&&ET[t].ai!=='bomber');const R=Q.filter(t=>ET[t].ta);return R.length?R:Q}
 if(!PARITY)for(const [k,v] of Object.entries({nhay:'cuongthi cuongthi2 linhcuongthi',huc:'can',luot:'manu denma tieu xa tacxa dieutu',giat:'giaynhan',le:'datxac',lac:'hoa'}))for(const t of v.split(' '))if(ET[t])ET[t].nhip=k;
 /* Thủ Lĩnh (chủ game 31/12): Âm Binh nón lá cầm thương, cắm cờ đỏ. Đâm thương dài. Số TẠM */
-if(!PARITY){Object.assign(ET.tacvuong,{ai:'thrust',dam:195,damL:235,damW:46,damT:0.75});if(CHM.linh_01_am_binh)ESPR.tacvuong=['linh_01_am_binh',CHM.linh_01_am_binh.scale*1.12]}
+if(!PARITY){Object.assign(ET.tacvuong,{ai:'thrust',dam:195,damL:235,damW:46,damT:0.75});}
 ESPR.manu=[...ESPR.tieu];ESPR.denma=[...ESPR.hoaquy];/* hình tạm, chờ ảnh mới */
 const AM_THU_LINH={
  linhambinh:['linh_01_am_binh','Âm Binh Thương','can'],
@@ -10051,7 +10051,7 @@ function hudNoteTick(wTimeLbl,dt,eliteUp){const wt=el.wtimeEl||(el.wtimeEl=$('#w
  if(HUDP.tmTest&&G.state==='play'&&!G._tmTest&&G.t>1){G._tmTest=1;hudTimer('Thử đồng hồ (giả lập)',20)}
  const obj=String(wTimeLbl||'').replace(/\s*·?\s*\d\d:\d\d\s*/,'').trim();
  if(obj!==HN.obj){HN.obj=obj;if(obj){hudNote(obj,/^(Phá|Hạ|Chọn|Bước|Mở)/.test(obj)?2:1);if(HN.txt===obj)HN.ok=/^(Hoàn thành|Qua ải|Chiến thắng|Nhận thưởng|Đã )/.test(obj)}}
- if(eliteUp&&!HN.elite){const q=G.enemies.find(e=>e.ta&&!e.dead);hudNote(q?'Tinh Anh: '+((ET[q.type].ta||{}).n||ET[q.type].name):'Tinh Anh xuất hiện',3)};HN.elite=!!eliteUp;
+ if(eliteUp&&!HN.elite){const q=G.enemies.find(e=>e.ta&&!e.dead);hudNote(G.enemies.some(e=>e.type==='tacvuong'&&!e.dead)?'Thủ Lĩnh Âm Binh xuất hiện':q?'Tinh Anh: '+((ET[q.type].ta||{}).n||ET[q.type].name):'Tinh Anh xuất hiện',3)};HN.elite=!!eliteUp;
  let txt='',cls='';
  const tm=G.hudTm;if(tm){const r=tm.end-G.t;if(r<=0)G.hudTm=null;else{const s=Math.ceil(r);txt=(tm.label?tm.label+' · ':'')+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');cls=tm.dg||r<=5?'tm dg':'tm';const rr=tm.T>0?clamp(r/tm.T,0,1).toFixed(3):'1';if(last.hnR!==rr){last.hnR=rr;wt.style.setProperty('--r',rr)}}}
  if(!txt&&HN.t>0){HN.t-=dt;txt=HN.txt;cls=HN.ok?'ok':HN.pr>=3?'dg':HN.pr===2?'mc':''}

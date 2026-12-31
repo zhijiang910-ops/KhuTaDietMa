@@ -9,6 +9,13 @@ g=np.median(a[:8].reshape(-1,3),0);r,b=a[...,0],a[...,2];lum=a.mean(2);sat=a.max
 sao=np.zeros(lum.shape,bool);y0,x0,y1,x1=[round(t) for t in (im.height*.822,im.width*.866,im.height*.9,im.width*.924)];q=(sat[y0:y1,x0:x1]<16)&(lum[y0:y1,x0:x1]>g.mean()+9);sao[y0:y1,x0:x1]=np.array(Image.fromarray((q*255).astype('uint8')).filter(ImageFilter.MaxFilter(5)))>0
 d=np.abs(a-g).max(2);d[sao]=0;m=np.array(Image.fromarray(((d>20)*255).astype('uint8')).filter(ImageFilter.MaxFilter(3)))
 p=Image.fromarray(np.pad(m,1)).copy();ImageDraw.floodfill(p,(0,0),128);k=(np.array(p)!=128)[1:-1,1:-1]
+if os.environ.get('LO'):  # LO=1: khoét khe nền bị vây kín (giữa vũ khí và thân): mảng phẳng đúng màu nền, đủ lớn
+  f=(d<9)&(sat<9)&k;q=Image.fromarray((f*255).astype('uint8')).copy();n=0
+  for yy,xx in zip(*np.where(f)):
+    if q.getpixel((int(xx),int(yy)))!=255:continue
+    ImageDraw.floodfill(q,(int(xx),int(yy)),77);z=np.array(q)==77;s_=int(z.sum());q=Image.fromarray(np.where(z,0,np.array(q)).astype('uint8')).copy()
+    if s_>70:n+=1;k&=~(np.array(Image.fromarray((z*255).astype('uint8')).filter(ImageFilter.MaxFilter(3)))>0)
+  print('khe nền đã khoét',n)
 trong=np.array(Image.fromarray((k*255).astype('uint8')).filter(ImageFilter.MinFilter(5)))>0
 al=np.where(trong,1,np.clip((d-14)/40,0,1)*k);al[sao&~trong]=0
 C=np.clip((a-g*(1-al[...,None]))/np.maximum(al[...,None],.05),0,255);GM=float(sys.argv[4]) if len(sys.argv)>4 else 1;C=255*(C/255)**GM;C=np.clip(C+(C-C.mean(2,keepdims=True))*(.18 if GM<1 else 0),0,255);o=np.dstack([C,al*255]).astype('uint8');o=Image.fromarray(o)
