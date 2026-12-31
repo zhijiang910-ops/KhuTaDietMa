@@ -4,3 +4,4 @@
 - Dấu sao Gemini đè lên hình: gỡ bằng `cong_cu/claude/phuc_ma/go_sao.py` trước khi đóng gói (`Z=3`).
 - `VAI_MA_mau.png`: ảnh mẫu gửi ChatGPT vẽ khung.
 - `VAI_MA_12_khung.png` (30/12): 12 khung, đã vào game thay HÌNH của Ma Trơi (`hoa`) bằng `game/view/quai_moi.js`; hình cũ đã gỡ 31/12.
+- `Y_TUONG_3_hac_giap_gemini.png` (31/12): 4 ý tưởng Thủ Lĩnh Hắc Giáp Cương Thi. Claude đề xuất con số 1 (`HAC_GIAP_mau.png`), CHỜ chủ game chốt.
