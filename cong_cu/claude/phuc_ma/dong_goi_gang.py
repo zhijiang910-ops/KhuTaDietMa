@@ -22,7 +22,7 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('D4a_lien_hoan',1.73,[('lh1',('chan',-56),.39),('lh2',('chan',-56),.39),('lh3',('chan',-56),.39),('lh4',('chan',-56),.42)]),
  ('D4b_lien_hoan',1.73,[('lh5',('chan',-56),.39),('lh6',('chan',-56),.43),('lh7',('chan',-56),.39),('lh8',('trai',-80),.38)]),
  ('D5_dap_gang',4.0,[('vg1',('chan',-56),.40),('vg3',('chan',-56),.40),('vg4',('chan',-56),.40),('vg2',('chan',-56),.40)]),
- ('D6_dam_moc',3.2,[('mc4',('chan',-56),.38),('mc1',('chan',-56),.40),('mc5',('chan',-46),.45),('mc2',('chan',-56),.42),('mc6',('chan',-56),.44),('mc3',('chan',-56),.40)])]
+ ('D7_moc_mo_tay',3.2,[('mc4',('chan',-56),.38),('mc1',('chan',-56),.40),('mc5',('chan',-46),.45),('mc2',('chan',-56),.42),('mc6',('chan',-56),.44),('mc3',('chan',-56),.40)])]
 # chỉnh tỉ lệ từng khung cho CỠ ĐẦU bằng khung đứng 1 (đo bằng do_dau.py; > 1 = đầu đang to, thu thêm). Thêm khung mới phải đo lại
 KD={'dung2':.985,'chay1':1.01,'chay2':1.02,'chay3':.99,'chay5':.98,'chay6':.98,'a1':.99,'a2':1.02,'b1':.99,'b2':.99,'da1':.965,'da2':.965,'da3':.965,'phanh':1.02,'x2':1.01,
  'nem1':1.045,'nem2':1.045,'nem3':1.045,'bay1':1.06,'bay2':1.06,'bay3':1.06,'dam1':1.035,'dam2':1.065,'dam3':1.06,'bay2b':1.02,'dam1b':1.04,**{'lh%d'%k:1.048 for k in range(1,9)},**{'mc%d'%k:1.045 for k in range(1,7)},**{'vg%d'%k:1.085 for k in range(1,5)}}
@@ -85,7 +85,7 @@ for f,z0,K in L:
     if n in('lh2','lh3','lh4','lh5','lh8'):   # đầu nắm đấm của từng cú (đo trên ảnh gốc 1248x832)
       fx,fy,lx,ty={'lh2':(606,200,355,45),'lh3':(920,162,665,45),'lh4':(1212,290,982,64),'lh5':(306,614,44,460),'lh8':(1165,440,957,435)}[n];r['fist']=[round((fx-lx)/z)+ox,round((fy-ty)/z)-m.height]
     if n in('mc1','mc2','mc3','mc4','mc5','mc6'):   # TÂM nắm đấm, đo trên ảnh 2496 px so với mép bàn chân sau và mức đất
-      dx,dy={'mc1':(256,155),'mc2':(262,110),'mc3':(281,247),'mc4':(235,405),'mc5':(158,543),'mc6':(195,538)}[n];r['fist']=[px+round(dx*1.248/z),-round(dy*1.248/z)]
+      dx,dy={'mc1':(258,161),'mc2':(260,110),'mc3':(315,235),'mc4':(326,340),'mc5':(240,492),'mc6':(310,412)}[n];r['fist']=[px+round(dx*1.248/z),-round(dy*1.248/z)]
     F[n]=r;print(n,m.size,ox,r.get('fist',''))
 def xep(rec,W):
   x=y=h=0

@@ -58,10 +58,11 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Xóa khống chế, 6 giây: +30% tốc đánh, +20% sát thương, hút máu 8%. Hồi 16 giây, 15 Nội lực. Không khiên, không tự bật khi máu thấp.
 - F cú móc: chủ game chốt giữ 6 dáng cũ, chỉ mở rộng cánh tay (`PROMPT_MO_TAY_MOC.md`), sau đó hổ phóng chéo ra trước và lan xa hơn.
 - Các nội tại cũ còn dựa vào khiên/chuông V (Bạch Hổ Phản Chấn, Huyền Vũ, Thất Tinh) chưa đổi, làm cùng đợt nội tại mới.
-- F móc mở tay: tấm `bo_gang/D7_moc_mo_tay.png` sai bàn tay dáng 4, 6 (úp thay vì ngửa), đang chờ vẽ lại (`PROMPT_SUA_BAN_TAY_MOC.md`). Phần ráp (tọa độ nắm đấm, hổ xoay chéo, tầm 116) để ở `F_moc_mo_tay_NHAP.patch`, CHƯA kiểm, chưa vào game. Áp: `git apply`, rồi chạy `dong_goi_gang.py`.
 
 ## 31/12 Nội tại Bách Bát Liên Châu ĐÃ VÀO GAME (số TẠM, `PMH`)
 - Mỗi cú trúng +3 hạt, bạo kích +5; một cú trúng nhiều con chỉ tính một lần. Tối đa 108, đủ thì +20% tốc đánh. Ngừng 2 giây rụng 10 hạt/giây. Đo: chỉ đánh thường đầy sau 26 giây, có thêm F đầy sau 9 giây.
 - Hình (theo ý chủ game, quả cầu lơ lửng quanh người): cứ 6 điểm một bước (chủ game chốt): 6-36 hiện lần lượt 6 hạt, 42-72 lần lượt từng hạt sáng nhẹ, 78-108 lần lượt từng hạt bốc lửa; hạt vừa lên mức thì phồng chớp. Đuôi lửa đang mượn `vfx_f_quyen`, chờ tấm riêng (`PROMPT_HAT_CHAU.md`).
 - Đủ 108: nút Q viền lửa, Q kế to gấp đôi, xoáy lâu gấp đôi, ném cách người tối thiểu 190 px, tiêu hết hạt, vòng khổng lồ không tự tích hạt.
 - Thay nội tại Thất Tinh Hộ Thể (giữ id `tc_pas2_thattinh` để không lệch bản lưu), mở sẵn từ đầu.
+- 31/12 (sửa): Q tiêu HẾT hạt mỗi lần ném, tăng đều theo số hạt: cỡ vòng tối đa +28% (chủ game: 25-30%), sát thương và thời gian xoáy tối đa gấp đôi; Q không tự tích hạt.
+- F cú móc tay chéo (`bo_gang/D7_moc_mo_tay.png`, tầm 116) đã ráp và chạy tốt, nhưng chủ game ĐỔI Ý: bỏ cú móc, thay bằng gồng rồi tung một cú đấm thẳng thật mạnh ra hổ lửa.

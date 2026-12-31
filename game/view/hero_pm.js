@@ -17,8 +17,8 @@
   };
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
-    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=3112pq3&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3112pq3';
+    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=3112w1&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3112w1';
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_abc' + (CU ? '_cu' : '') + '.webp?v=3112pm1';
     var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3112pm1';
@@ -187,7 +187,7 @@
       u = n - T - 0.05; if (u < 0 || u >= MT[11] || !S.mok) { c.restore(); return; } i = 0; while (u >= MT[i + 1]) i++;
       var v7 = D.f[S.cur]; if (S.clip === 'moc' && v7.length > 6) { q.mx = x + d * v7[6] * RS; q.my = y + v7[7] * RS + (P._xLift || 0); q.mt = G.t; } else if (!q.mx) { c.restore(); return; }
       var g0 = c.globalAlpha, roi = G.t - q.mt > 0.03; if (roi && u < MT[6]) { u = MT[6]; i = 6; } var h9 = (u - MT[i]) / (MT[i + 1] - MT[i]);/* roi: tay đã hạ để đánh tiếp thì lửa ở tay tắt, chỉ còn đầu hổ rã giữa không trung */
-      c.translate(q.mx, q.my); c.scale(d, 1); k = 0.32; if (i === 4) k *= 0.93 + 0.07 * Math.min(1, h9 * 2); if (i === 5) k *= 1 + 0.07 * Math.max(0, 1 - h9 / 0.28) + 0.012 * Math.sin(u * 46);/* gầm: bật mạnh rồi rung nhẹ */
+      var ng9 = 0.9 * Math.min(1, u / 0.1); c.translate(q.mx, q.my); c.scale(d, 1); c.rotate(ng9);/* hổ phóng chéo ra trước theo cánh tay */ k = 0.32 + 0.1 * Math.min(1, u / 0.14); if (i === 4) k *= 0.93 + 0.07 * Math.min(1, h9 * 2); if (i === 5) k *= 1 + 0.07 * Math.max(0, 1 - h9 / 0.28) + 0.012 * Math.sin(u * 46);/* gầm: bật mạnh rồi rung nhẹ */
       if (roi) { c.beginPath(); c.rect(-200 * k, -300 * k, 400 * k, 192 * k); c.clip(); }
       var ve = function (j, al) { if (al > 0.01) { c.globalAlpha = g0 * al; c.drawImage(S.mimg, j % 4 * 340, (j / 4 | 0) * 370, 340, 370, -180 * k, -264 * k, 340 * k, 370 * k); } };
       var tr = i >= 5 ? Math.max(0, (h9 - 0.6) / 0.4) : 0; ve(i, i === 10 ? 1 - h9 : 1 - tr * tr); if (i >= 5 && i < 10) ve(i + 1, tr);/* đoạn rã: khung sau hiện dần lên khung trước */
