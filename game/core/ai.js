@@ -169,7 +169,7 @@ function updEnemy(e,dt){
    case'thrust':
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=1.8;e.kx+=Math.cos(e.aAng)*220;e.ky+=Math.sin(e.aAng)*220}}
     else if(d<((X.ET[e.type]||{}).dam||125)&&e.cd<=0&&(!e._cai||e._di||e._tk)){const D=X.ET[e.type]||{};e.st='wind';e.stT=D.damT||0.6;e.aAng=Math.atan2(dy,dx);X.G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:D.damL||140,w:D.damW||36,T:D.damT||0.6,t:0,dmg:e.dmg,src:e})}
-    else if(d>66){mx=ux;my=uy}break;
+    else{const g=(X.ET[e.type]||{}).giu;if(g){if(d>g+18){mx=ux;my=uy}else if(d<g-18){mx=-ux*0.7;my=-uy*0.7}if(e.st==='move')e.f=dx<0?-1:1}else if(d>66){mx=ux;my=uy}}break;/* giu: khoảng cách ưa thích của kẻ cầm vũ khí dài */
    case'ranged':
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2,2.8);const a=Math.atan2(X.P.y-(e.y-18),dx);const D=X.ET[e.type]||{},N=e.fan||D.fan||1,V=D.psp||235,sF=e.fsp||D.fsp||0;for(let q=0;q<N;q++){const b=a+(q-(N-1)/2)*sF;X.G.eproj.push({x:e.x,y:e.y-18,vx:Math.cos(b)*V,vy:Math.sin(b)*V,r:8,dmg:e.dmg,life:3,pt:e.type==='xa',src:e,dan:D.dan})}emit('foe.shoot',{e})}}
     else if(e._cai&&!e._di){const m=caiRanged(e,dt,d,ux,uy,dx,dy);mx=m[0];my=m[1]}else{if(d>320){mx=ux;my=uy}else if(d<220){mx=-ux;my=-uy}else{mx=-uy*0.5*e.side;my=ux*0.5*e.side}if(d<430&&e.cd<=0){e.st='wind';e.stT=0.45}}break;
@@ -189,7 +189,7 @@ function updEnemy(e,dt){
   const nk=(X.ET[e.type]||{}).nhip,nd=nk?KT.nhipDi(nk,X.G.t,e.ph):null,nv=nd?nd.v:1;
   if(nk==='luot'){const q=Math.min(1,dt*3.2);e._lx=(e._lx||0)+(mx-(e._lx||0))*q;e._ly=(e._ly||0)+(my-(e._ly||0))*q;mx=e._lx;my=e._ly}/* hồn ma đổi hướng từ từ, trượt theo đà */
   e.x+=mx*sp*nv*dt;e.y+=my*sp*nv*dt;if(e._cai&&!e._di&&e.st==='move'&&nv>0.3)caiStuck(e,mx,my,sp*nv,dt);
-  if(Math.abs(mx)>0.1)e.f=mx>0?1:-1;
+  if(Math.abs(mx)>0.1&&!(X.ET[e.type]||{}).giu)e.f=mx>0?1:-1;
  }
  e.x+=e.kx*dt;e.y+=e.ky*dt;const dk=Math.max(0,1-7*dt);e.kx*=dk;e.ky*=dk;
  if(!e.boss){for(const o of X.enemiesIn(e.x,e.y,e.r)){if(o===e||o.boss)continue;const ox=e.x-o.x,oy=e.y-o.y,od=Math.hypot(ox,oy)||0.1,ov=e.r+o.r-od;if(ov>0){e.x+=ox/od*ov*0.5;e.y+=oy/od*ov*0.5}}}
