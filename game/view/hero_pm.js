@@ -17,8 +17,8 @@
   };
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
-    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=3112z1&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3112z1';
+    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=3112y1&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3112y1';
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_abc' + (CU ? '_cu' : '') + '.webp?v=3112pm1';
     var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3112pm1';
@@ -109,6 +109,7 @@
     for (var i = S.vx.length; i--;) {
       var e = S.vx[i], ms = (G.t - e.t0) * 1000, T = VT[e.a], j = 0, r;
       if (e.G !== G || ms < 0 || ms >= T[2]) { S.vx.splice(i, 1); continue; }
+      if (e.P) { e.x += e.P.x - e.px; e.y += e.P.y - e.py; e.px = e.P.x; e.py = e.P.y; }/* đấm lúc đang chạy: gió bám theo nắm đấm */
       if (S.aok && !CU && e.a !== 'hit') {/* A, B, C: khung 1 gió lúc vươn, 2 chạm, 3 tan. Gốc ở mặt trước nắm đấm / đế chân */
         if (!k) continue; var h9 = e.a === 'attack' ? 0 : e.a === 'attack2' ? 1 : 2, o = ms < 30 ? 0 : ms < 135 ? 1 : 2, g = o === 2 ? (ms - 135) / 95 : 0, h = [0.2, 0.18, 0.175][h9]; if (g >= 1) continue;
         if (o === 1) h *= 0.8 + 0.2 * Math.min(1, (ms - 30) / 35);
@@ -279,7 +280,9 @@
     if (P.dashT > 0) { st.atk = null; return set('run', 0); }
     if (st.atk) {/* đang chạy thì cắt phần thu tay, chuyển sang chạy ngay khi hết đòn */
       if (P.moving && !(P.av > 0) || an === 'run') { if (t - st.atk.t0 > 0.02) st.atk = null; }
-      if (st.atk && (n = atkFrame((t - st.atk.t0) * 1000)) != null) return n; st.atk = null;
+      if (st.atk && (n = atkFrame((t - st.atk.t0) * 1000)) != null) {/* vừa chạy vừa đấm A, B: chân vẫn chạy đủ nhịp, chỉ đổi tay */
+        if (P.moving && !(t < (P._gRoot || 0)) && st.atk.a !== 'attack3' && D.an.cdx) { var cd = S.i === 1 ? (st.atk.a === 'attack2' && D.an.cdg ? 'cdg' : 'cdx') : 'run'; var nh = Math.floor((P.runPh || 0) / 24) % 6; if (cd !== 'run' && Math.cos(P.moveAng || 0) * (st.atk.f || (P.facing < 0 ? -1 : 1)) < -0.2) nh = 5 - nh;/* đấm ngược hướng chạy: chân bước lùi */ return set(cd, nh); }
+        return n; } st.atk = null;
     }
     if (P.moving) return set('run', Math.floor((P.runPh || 0) / 24) % D.an.run.f.length);
     if (t - st.hitT0 < 0.42) return set('hit', byMs('hit', (t - st.hitT0) * 1000));
@@ -307,7 +310,7 @@
     if (main && P && G) { f = faceOf(an, P, f); if (P.deadAt) { alpha = 1; hurt = false; } }/* gục: thời gian trận đứng lại nên chớp bất tử bị kẹt, vẽ đặc */
     var r = D.f[n], m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, rs = RS * sc / (HERO.SC || 1), s = rs * dev, ga = c.globalAlpha, b;
     if (main && P) y += (P._xLift || 0) + SINK;
-    if (main && P && G && st.atk && S.vok && !st.atk.v && VT[st.atk.a] && r.length > 6) { st.atk.v = 1; S.vx.push({ G: G, a: st.atk.a, t0: G.t, x: x + r[6] * rs * (f < 0 ? -1 : 1), y: y + r[7] * rs, d: f < 0 ? -1 : 1 }); }
+    if (main && P && G && st.atk && S.vok && !st.atk.v && VT[st.atk.a] && r.length > 6) { st.atk.v = 1; S.vx.push({ G: G, a: st.atk.a, t0: G.t, x: x + r[6] * rs * (f < 0 ? -1 : 1), y: y + r[7] * rs, d: f < 0 ? -1 : 1, P: P.moving ? P : null, px: P.x, py: P.y }); }
     if (main && P && G) S.gio(c, G, P);
     c.save();
     if (main && P) {/* bóng đổ ôm hai bàn chân, luôn nằm dưới đất dù người nhấc lên */
