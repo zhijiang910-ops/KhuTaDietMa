@@ -3,7 +3,7 @@
 /* Chiều cao từng con: theo cong_cu/claude/phuc_ma/bang_cao.json, mỗi con một chiều cao riêng, đừng sửa lẻ ở đây */
 (function () {
   'use strict';
-  var S = window.QM = { on: true }, V = '?v=3112v';
+  var S = window.QM = { on: true }, V = '?v=3112x';
   var D = {
     /* Vại Ma: áp sát, đếm ngược, há miệng phồng lửa rồi vỡ tung */
     hoa: { src: 'vai_ma', cao: 68, f: [[0,0,101,108,-45,-108],[103,0,100,108,-44,-107],[205,0,110,111,-48,-112],[317,0,104,112,-47,-110],[423,0,109,110,-49,-110],[534,0,104,111,-46,-110],[640,0,118,111,-48,-110],[760,0,108,111,-46,-110],[870,0,104,112,-46,-110],[0,114,116,112,-56,-111],[118,114,128,114,-62,-116],[248,114,116,62,-54,-60]],
@@ -24,6 +24,10 @@
     dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 170 };
   D.linhcuongthi = Object.assign({}, D.cuongthi, { cao: 128 });/* thủ lĩnh cương thi ở Âm Giới tầng 2 */
   D.elite = Object.assign({}, D.datxac, { cao: 126 });/* chỉ còn là đường dự phòng */
+  /* Huyết Thi Vương, boss Hoang Thôn (dong_goi_boss.py): 0-1 đứng, 2-3 bước, 4-5 đập, 6-7 cào, 8 gầm, 9 phun, 10 quỵ, 11 chết */
+  D.htv = { src: 'huyet_thi_vuong', cao: 200, goc: 300, f: [[0,0,369,300,-205,-300],[371,0,362,303,-206,-303],[735,0,362,311,-199,-311],[1099,0,352,321,-197,-321],[1453,0,281,351,-132,-351],[0,353,365,276,-172,-276],[367,353,295,295,-147,-295],[664,353,437,299,-154,-299],[1103,353,365,322,-182,-322],[1470,353,359,289,-200,-289],[0,677,350,278,-189,-278],[352,677,404,166,-202,-166]],
+    dung: [0, 1], di: [2, 0, 3, 0], danh: [4, 5, 5], dau: 1, vo: [10, 11], nhip: 300, xac: 0.9,
+    khung: function (e, G) { var s = e.st, n = e._don; return s === 'gam' ? 8 : s === 'quy' ? 10 : s === 'wind' ? { dap: 4, cao: 6, lao: 6, phun: 1 }[n] : s === 'lao' ? 7 : s === 'thu' ? { dap: 5, cao: 7, lao: 7, phun: 9 }[n] : null; } };
   S.co = function (t) { return !!D[t]; };
   S.load = function (types, pend) {
     if (S.on) types.forEach(function (t) { var d = D[t]; if (!d || d.img) return; var i = d.img = new Image(); if (pend) pend.add(i);
@@ -50,7 +54,10 @@
     if (e._qt !== G.t) { if (x != null && G.t - e._qt < 0.2) e._qv = Math.hypot(e.x - x, e.y - y) / Math.max(1e-3, G.t - e._qt); e._qx = e.x; e._qy = e.y; e._qt = G.t; }
     if ((e._qv || 0) > 12) e._qm = G.t;
     if (e._qs === 'wind' && e.st !== 'wind') e._qa = G.t; if (e.artImpact != null && e.artImpact !== e._qi) { e._qi = e.artImpact; e._qa = G.t; } e._qs = e.st; var sau = e._qa != null ? G.t - e._qa : 9;/* vừa ra đòn xong: giữ khung nện rồi thu */
-    if (d.danh.length > 2 && sau >= 0 && sau < 0.42) i = d.danh[sau < 0.2 ? 1 : 2];
+    var kr = d.khung ? d.khung(e, G) : null;
+    if (kr != null) { i = kr; if (e.st === 'wind' || i === 8) x = 0, sx = 1 + 0.012 * Math.sin(G.t * 40); }
+    else if (d.khung) { var di = (e._qv || 0) > 12 && G.t - e._qm < 0.3; i = di ? d.di[Math.floor(t / d.nhip) % 4] : d.dung[Math.floor(t / 520) % 2]; if (di && i !== e._qb && i > 1) { G.shake = Math.max(G.shake, 2.2); } e._qb = i; }
+    else if (d.danh.length > 2 && sau >= 0 && sau < 0.42) i = d.danh[sau < 0.2 ? 1 : 2];
     else if (d.danh.length > 2 && (e.st === 'wind' || e.artStart != null)) i = d.danh[0];
     else if (e.demT != null) {/* đang đếm ngược: phồng, rung mạnh dần, sắp nổ thì há miệng */ var g = 1 - Math.max(0, e.demT) / 5; i = e.demT < 1.5 ? d.danh[Math.floor(G.t * 12) % 2] : d.di[Math.floor(t / d.nhip) % d.di.length]; sx = 1 + 0.12 * g + (0.02 + 0.06 * g) * Math.sin(G.t * (14 + 34 * g)); sy = 1 + 0.12 * g - (0.02 + 0.06 * g) * Math.sin(G.t * (14 + 34 * g)); }
     else if (e.st === 'fuse' || e.st === 'wind') { i = d.danh[e.st === 'fuse' && e.stT < 0.18 ? 1 : 0]; sx = 1 + 0.05 * Math.sin(G.t * 46); sy = 2 - sx; }
@@ -61,7 +68,7 @@
       i = kn === 'nhay' ? d.di[n.u < 0.1 ? 1 : n.u < 0.5 ? 2 : n.u < 0.76 ? 3 : 0] : kn === 'giat' ? d.di[Math.floor(G.t / 0.38 + (e.ph || 0)) % 2 * 2 + (n.u < 0.55 ? 0 : 1)] : d.di[Math.floor(t / d.nhip) % d.di.length]; }
     else i = d.dung[Math.floor(t / 300) % 2];
     if (d.mat) { var mm = d.mat[i], lx = d.lao ? (i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0) : 0; e._mt = mm ? [e.x + (e.f < 0 ? -1 : 1) * (mm[0] * k + lx), e.y + mm[1] * k] : null; }
-    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (d.lao) c.translate(i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0, 0); c.scale(sx, sy); ve(c, d, i, k, 0, e.ta); if (F) { c.globalAlpha *= 0.4; ve(c, d, i, k, 1); } c.restore(); return true;
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (d.lao) c.translate(i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0, 0); c.scale(sx, sy); ve(c, d, i, k, 0, e.ta); if (F) { c.globalAlpha *= d.khung ? 0.14 : 0.4; ve(c, d, i, k, 1); } c.restore(); return true;
   };
   /* Mắt đỏ Thủ Lĩnh (chủ game 31/12): sáng thường trực, di chuyển kéo vệt đỏ, sắp ra đòn thì lóe. Vẽ sau cả đám quái để không bị che. mat: vị trí mắt từng khung, tìm bằng tim_mat.py */
   function quang(c, x, y, r, a) { c.globalAlpha = a; c.drawImage(S.qd || (S.qd = (function () { var k = document.createElement('canvas'), g, q; k.width = k.height = 64; g = k.getContext('2d'); q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,225,200,1)'); q.addColorStop(0.14, 'rgba(255,70,40,1)'); q.addColorStop(0.42, 'rgba(255,20,12,.42)'); q.addColorStop(1, 'rgba(255,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); return k; })()), x - r, y - r, r * 2, r * 2); }
@@ -78,20 +85,26 @@
     }
   };
   /* VFX quái (ChatGPT vẽ, sheet 4x4 quay TRÁI, đóng gói bằng dong_goi_vfx_quai.py). Mỗi loại: hàng, thời gian, neo trong ô 256 (px), bề ngang hình to nhất (px), lớp nền hay lớp trên */
-  var VL = { cao: { r: 0, T: 0.24, ax: 133, ay: 134, w: 202 }, vai: { r: 1, T: 0.5, ax: 127, ay: 186, w: 227, nen: 1 }, chuong: { r: 2, T: 0.46, ax: 131, ay: 134, w: 238, nen: 1 }, dam: { r: 3, T: 0.3, ax: 14, ay: 117, w: 232 } }, VD = [], MOC = [0.14, 0.5, 0.76];
+  var VL = { cao: { r: 0, T: 0.24, ax: 133, ay: 134, w: 202 }, vai: { r: 1, T: 0.5, ax: 127, ay: 186, w: 227, nen: 1 }, chuong: { r: 2, T: 0.46, ax: 131, ay: 134, w: 238, nen: 1 }, dam: { r: 3, T: 0.3, ax: 14, ay: 117, w: 232 },
+    /* boss (vfx_boss.webp, ô 312, dong_goi_vfx_boss.py) */
+    bdap: { b: 1, r: 0, T: 0.7, ax: 156, ay: 178, w: 278, nen: 1 }, bcao: { b: 1, r: 1, T: 0.32, ax: 150, ay: 150, w: 280 }, bphun: { b: 1, r: 2, T: 0.55, ax: 296, ay: 148, w: 281 } }, VD = [], MOC = [0.14, 0.5, 0.76];
   /* w: bề ngang muốn vẽ (px thế giới); a: góc xoay (vệt đâm); f: -1 lật ngang */
-  S.vfx = function (loai, x, y, w, t, o) { if (!S.vq) { S.vq = new Image(); S.vq.src = 'assets_v2/quai/vfx_quai.webp?v=3112u'; } o = o || {}; if (VD.length > 23) VD.shift(); VD.push({ l: VL[loai], x: x, y: y, w: w, t: t, a: o.a || 0, f: o.f || 1, h: o.h || 1, al: o.al || 1, T: o.T || VL[loai].T }); };
+  function anhBoss() { if (!S.vb) { S.vb = new Image(); S.vb.src = 'assets_v2/quai/vfx_boss.webp' + V; } return S.vb; }
+  /* vũng máu trên đất: hiện, lặp hai khung sôi, khô dần */
+  function veVung(c, G) { var q = G.vung; if (!q || !q.length || !anhBoss().naturalWidth) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; for (var i = 0; i < q.length; i++) { var v = q[i]; if (v.t < 0) continue; var n = v.t < 0.3 ? 0 : v.t > v.T - 0.8 ? 3 : 1 + Math.floor(v.t / 0.45) % 2, k = v.r * 2.2 / 268; c.globalAlpha = 0.9 * Math.min(1, v.t / 0.15, (v.T - v.t) / 0.4); c.drawImage(S.vb, n * 312, 936, 312, 312, v.x - 152 * k, v.y - 158 * k, 312 * k, 312 * k); } c.restore(); }
+  S.vfx = function (loai, x, y, w, t, o) { if (VL[loai].b) anhBoss(); if (!S.vq) { S.vq = new Image(); S.vq.src = 'assets_v2/quai/vfx_quai.webp?v=3112u'; } o = o || {}; if (VD.length > 23) VD.shift(); VD.push({ l: VL[loai], x: x, y: y, w: w, t: t, a: o.a || 0, f: o.f || 1, h: o.h || 1, al: o.al || 1, T: o.T || VL[loai].T }); };
   S.veVfx = function (c, G, nen) {
+    if (nen) veVung(c, G);
     for (var i = VD.length - 1; i >= 0; i--) {
-      var v = VD[i], l = v.l, u = (G.t - v.t) / v.T; if (u >= 1 || u < 0) { VD.splice(i, 1); continue; } if (!!l.nen !== !!nen || !S.vq.naturalWidth) continue;
+      var v = VD[i], l = v.l, u = (G.t - v.t) / v.T; if (u >= 1 || u < 0) { VD.splice(i, 1); continue; } if (!!l.nen !== !!nen || !(l.b ? S.vb : S.vq).naturalWidth) continue; var O = l.b ? 312 : 256;
       var n = u < MOC[0] ? 0 : u < MOC[1] ? 1 : u < MOC[2] ? 2 : 3, k = v.w / l.w; c.save(); c.translate(v.x, v.y); c.rotate(v.a); c.scale(v.f * k, k * v.h); c.globalAlpha *= v.al * Math.min(1, (1 - u) / 0.15);
-      c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(S.vq, n * 256, l.r * 256, 256, 256, -l.ax, -l.ay, 256, 256); c.restore();
+      c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(l.b ? S.vb : S.vq, n * O, l.r * O, O, O, -l.ax, -l.ay, O, O); c.restore();
     }
   };
   S.dam = function (e, a, len, big, t) { e._qa = t; var L = len - 20; S.vfx('dam', e.x + Math.cos(a) * len, e.y - 62 + Math.sin(a) * len, L, t, { a: a + Math.PI, h: Math.min(1, 200 / L), T: big ? 0.4 : 0.3 }); };
   S.corpse = function (c, q) {
-    var d = get(q.type); if (!d) return false; var u = q.t, i = u < (d.bung ? 0.2 : 0.26) ? d.vo[0] : d.vo[1], k = d.cao / (d.goc || 108) * (q.sc || 1);
-    c.save(); c.translate(q.x, q.y); c.scale(q.f < 0 ? -1 : 1, 1); if (d.bung && i === d.vo[0]) { var z = 0.9 + 0.35 * Math.min(1, u / 0.2); c.scale(z, z); } if (u > 1.1) c.globalAlpha *= Math.max(0, (1.8 - u) / 0.7);
+    var d = get(q.type); if (!d) return false; var u = q.t, i = u < (d.xac || (d.bung ? 0.2 : 0.26)) ? d.vo[0] : d.vo[1], k = d.cao / (d.goc || 108) * (q.sc || 1);
+    c.save(); c.translate(q.x, q.y); c.scale(q.f < 0 ? -1 : 1, 1); if (d.bung && i === d.vo[0]) { var z = 0.9 + 0.35 * Math.min(1, u / 0.2); c.scale(z, z); } if (d.xac) c.globalAlpha *= Math.min(1, Math.max(0, (7 - u) / 1.2)); else if (u > 1.1) c.globalAlpha *= Math.max(0, (1.8 - u) / 0.7);
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; ve(c, d, i, k); c.restore(); return true;
   };
 })();

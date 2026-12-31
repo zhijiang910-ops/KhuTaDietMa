@@ -37,7 +37,7 @@ function hit(e,dmg,o,sx,sy){
  const arm=Math.max(0,e.armor-(e.brkT>0?e.brk:0))*(1-(o.pierceArmor||0))*((e.elite||e.boss)&&X.S.apen?1-Math.min(100,X.S.apen)/100:1)*(X.dhOn()&&e.tyArmT>X.G.t?0.75:1);d*=50/(50+arm*(1-(X.P.kit&&X.P.kit.w==='quyen'&&X.P.pf.tc_pas3_phamacuong&&X.P.ckT>X.G.t?0.04*(X.P.ckN||0):0)));
  d=Math.max(1,d*rng.range('combat',0.92,1.08));if(tyEx)d=Math.max(d,e.hp+1);d*=X.ttMul(e);/* P03 Trấn Tà: sau giáp, bạo kích, nhiễu; trước khiên/hút máu */
  if(e.shield>0){e.shT=0;const sd=d*(o.mark?2:1);e.shield-=sd;if(e.shield>0){e.flash=0.06;emit('shield.hit',{e,amount:sd});X.addCombo();return}d=Math.max(1,-e.shield);e.shield=0;e.stun=Math.max(e.stun,1.6);emit('shield.break',{e})}
- if(e.boss&&X.G.route&&X.G.star>=5&&!e.phase2&&e.hp-d<e.mhp*0.5){e.phase2=true;X.bossPhase2(e)}
+ if(e.boss&&!X.ET[e.type].htv&&X.G.route&&X.G.star>=5&&!e.phase2&&e.hp-d<e.mhp*0.5){e.phase2=true;X.bossPhase2(e)}
  e.hp-=d;if(o.src==='h'&&X.S.lsteal>0)heal(d*X.S.lsteal/100,true);if(!o.noflash){e.flash=0.09;e.artHit=X.G.t;}X.G.dmgDealt+=d;X.G.wD+=d;emit('hit.impact',{e,o,sx,sy,amount:d,crit:!!crit});
  const ct=X.P.pf.conthe&&o.src==='h';
  if(o.kb&&!e.boss){const a=Math.atan2(e.y-sy,e.x-sx);const k=o.kb*(ct?1.4:1)*(e.elite?0.3:1)*3;e.kx+=Math.cos(a)*k;e.ky+=Math.sin(a)*k}
@@ -62,7 +62,7 @@ function rawDmg(e,d,tt){if(e.dead)return;if(!Number.isFinite(d)){emit('error.nan
 function kill(e){
  if(e._di){X.diKill(e);return}if(e.dead)return;try{if(e.type&&!(X.G&&X.G.training)){const _m=X.tbcRec().mon||(X.tbcRec().mon={});_m[e.type]=(_m[e.type]|0)+1}}catch(_e){}e.dead=true;if(X.dhOn()&&!e.boss)X.tyP1();if(X.bcOn()&&X.P.pf.bc_pas4&&e.toaiN>=3&&e.toaiT>X.G.t)X.bcNova(e);X.G.kills++;X.soulDrop(e);X.coinDrop(e);X.ltDrop(e);X.cuDrop(e);if(e.elite&&!e.boss&&X.G.route&&rng.loot()<(X.G.path==='trai'&&X.G.sw>=3&&X.G.sw<5?0.4:0.12)+(X.S.luck||0)*0.004)X.G.orbs.push({x:e.x,y:e.y,k:'mat',v:1,it:'duoc',vx:rng.range('loot',-50,50),vy:rng.range('loot',-50,50),mag:0,t:0});if(e.boss&&X.G.route&&X.G.keo){X.G.keoDone=X.G.keoN>=2;emit('wager.done',{ok:X.G.keoDone})}if(!X.G.arena&&!e._phu)X.G.wK++;if(e.ta)X.taChet(e);if(X.G.arena&&e.nm){const x=e.x,y=e.y;later(0.9,()=>X.arenaChest(x,y))}X.qHook('kill',1);if(e.elite)X.qHook('elite',1);if(X.G.ev&&X.G.ev.on&&!X.G.ev.fail)X.evKill(e);if(X.coHinh(e.type)&&X.G.corpses.length<60)X.G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f||1,t:0,sc:e.trSc});emit('kill',{e});
  if(X.G.am&&e.amG){X.amGuardKill(e);return}
- if(e.boss){if(X.G.route)X.recordBossVictory();X.G.boss=null;X.G.slow=1.6;emit('boss.down',{e});const bx=e.x,by=e.y;later(1.2,()=>{for(const o of X.G.enemies)if(!o.dead){emit('dismiss',{e:o});o.dead=true}X.G.spawnQ=[];X.G.eproj=[];X.G.haz=[];X.dropChest(bx,by)});return}
+ if(e.boss){if(X.G.route)X.recordBossVictory();X.G.boss=null;X.G.slow=1.6;if(e._quan)for(const b of e._quan)if(!b.dead){b.dead=true;b.bt=0}emit('boss.down',{e});const bx=e.x,by=e.y;later(1.2,()=>{for(const o of X.G.enemies)if(!o.dead){emit('dismiss',{e:o});o.dead=true}X.G.spawnQ=[];X.G.eproj=[];X.G.haz=[];X.dropChest(bx,by+(X.ET[e.type].htv?96:0))});return}
  const L=X.S.luck;
  X.dropOrb(e.x,e.y,'xp',e.xp);
  if(rng.loot()<(0.22+L*0.004)*(e._rw||1)||e.elite)X.dropOrb(e.x+rng.range('loot',-8,8),e.y+rng.range('loot',-8,8),'coin',Math.round((e.elite?12:1+(rng.loot()<.3))*(1+0.4*((X.G.stage||1)-1))));
@@ -103,6 +103,7 @@ function hazInside(h,px,py,pr){
  return al>-pr&&al<h.len+pr&&Math.abs(pp)<h.w/2+pr;
 }
 function updHaz(dt){
+ if(X.G.vung){/* vũng máu của Huyết Thi Vương: đứng trong thì chậm */for(const v of X.G.vung){v.t+=dt;if(v.t>0.25&&v.t<v.T-0.8&&Math.hypot(X.P.x-v.x,(X.P.y-v.y)/0.6)<v.r)addStatus('cham',0.3,0.35)}X.G.vung=X.G.vung.filter(v=>v.t<v.T)}
  for(const h of X.G.haz){h.t+=dt;if(h.t<h.T)continue;h.done=1;if(h.mine||!h.dmg){continue}
   const inside=hazInside(h,X.P.x,X.P.y,X.P.r);
   if(inside)hurtPlayer(h.dmg,h.src&&!h.src.dead?h.src:null);

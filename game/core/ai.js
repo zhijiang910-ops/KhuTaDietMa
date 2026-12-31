@@ -207,7 +207,7 @@ function updEnemy(e,dt){
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',3.5,4.5)}}
     else if(d<270&&e.cd<=0){e.st='wind';e.stT=1;X.G.haz.push({kind:'circle',x:X.P.x,y:X.P.y,r:95,T:1,t:0,dmg:e.dmg*1.4,src:e,slam:1})}
     else{mx=ux;my=uy}break;
-   case'boss':{const m=bossAI(e,dt,d,ux,uy);mx=m[0];my=m[1];break}
+   case'boss':{const m=X.ET[e.type].htv?huyetThi(e,dt,d,ux,uy,dx,dy):bossAI(e,dt,d,ux,uy);mx=m[0];my=m[1];break}
   }
   if(X.G.lure&&X.G.lure.until>X.G.t&&e.ai==='chase'&&!e.boss){const lx=X.G.lure.x-e.x,ly=X.G.lure.y-e.y,ld=Math.hypot(lx,ly);if(ld<130&&ld>8){mx=lx/ld;my=ly/ld}}/* 04/12 ảnh nhử Truy Nguyệt kéo quái cận chiến trong 130 */
   if(e.tauntT>X.G.t&&!e.boss&&e.ai!=='bomber'&&e.st!=='wind'&&e.st!=='dash'&&d>e.r+X.P.r){mx=ux;my=uy}
@@ -233,11 +233,43 @@ function updEnemy(e,dt){
    if(e.artStart!=null&&(d>e.r+X.P.r+55||X.G.t-e.artStart>0.7))e.artStart=null;
   }
  }
- if(!e.dead&&e.ai!=='bomber'&&!(e._cai&&!e._di&&e.ai==='chase')&&e.contact<=0&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<e.r+X.P.r){
+ if(!e.dead&&e.ai!=='bomber'&&!(X.ET[e.type]||{}).htv&&!(e._cai&&!e._di&&e.ai==='chase')&&e.contact<=0&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<e.r+X.P.r){
   const big=(e.ai==='charger'&&e.st==='dash')||(e.boss&&e.st==='charge');
   if(art&&(e.ai==='chase'||(e.st==='dash'||e.st==='charge')&&e.artStart!=null))X.mobImpact(e);
   X.hurtPlayer(e.dmg*(big?1.5:1),e);e.contact=0.9;if(big&&!(X.P.ward&&X.P.ward.kbi)&&!(X.psOn()&&X.psBanner())&&!(X.dhOn()&&X.P.pf.ty_pas4&&X.tyVOn())&&!X.tcFort()){X.P.kx+=ux*-400;X.P.ky+=uy*-400}
  }
+}
+/* Huyết Thi Vương, boss Hoang Thôn (số TẠM). dap đập đất · cao cào quét · lao lao tới cào · phun phun máu để lại vũng làm chậm.
+   Còn 70% máu: gầm gọi hai quan tài hồi máu (hồi tối đa 15%, 16 giây); phá đủ hai cái thì boss quỵ, đó là lúc dồn sát thương. Còn 40%: cuồng nộ, ra đòn dồn hơn, gọi thêm quân.
+   Mọi sát thương đi qua G.haz nên vùng đỏ báo trước luôn đúng vùng trúng; chạm người không mất máu. */
+function huyetThi(e,dt,d,ux,uy,dx,dy){
+ const D=X.ET[e.type],G=X.G,k=e.enr?0.76:1,C=Math.cos,N=Math.sin,hz=o=>G.haz.push(Object.assign({x:e.x,y:e.y,t:0,src:e},o));
+ if(e._quan){const s=e._quan.filter(b=>!b.dead);e._quanT-=dt;
+  if(!s.length){e._quan=null;e.st='quy';e.stT=2.2;G.haz=G.haz.filter(h=>h.src!==e);emit('htv.quy',{e})}
+  else if(e._quanT<=0){for(const b of s){b.dead=true;b.bt=0}e._quan=null}
+  else{const h=Math.min(e.mhp*0.008*s.length*dt,e.mhp*0.15-e._hoi,e.mhp-e.hp);if(h>0){e.hp+=h;e._hoi+=h;e._hoiT-=dt;if(e._hoiT<=0){e._hoiT=0.55;emit('htv.hoi',{e,quan:s})}}}}
+ if(e.st==='lao'){const L=e._laoB;L.t+=dt;const u=Math.min(1,L.t/L.T),q=1-(1-u)*(1-u);e.x=L.x0+(L.x1-L.x0)*q;e.y=L.y0+(L.y1-L.y0)*q;if(u>=1){e.st='thu';e.stT=0.5;emit('htv.lao',{e})}return[0,0]}
+ if(e.st==='wind'){e.stT-=dt;if(e.stT>0)return[0,0];
+  if(e._don==='lao'){const g=Math.max(30,e._len-120);e._laoB={x0:e.x,y0:e.y,x1:X.clamp(e.x+C(e.aAng)*g,80,X.AW-80),y1:X.clamp(e.y+N(e.aAng)*g,120,X.AH-60),t:0,T:0.3};e.st='lao';return[0,0]}
+  if(e._don==='cao'){e.kx+=C(e.aAng)*260;e.ky+=N(e.aAng)*260}
+  if(e._don==='phun'){G.vung=G.vung||[];for(let i=0;i<3;i++)G.vung.push({x:e.x+C(e.aAng)*(150+i*120),y:e.y+N(e.aAng)*(150+i*120),r:66+i*10,t:-0.12*i,T:7})}
+  e.st='thu';e.stT=e._don==='phun'?0.65:0.55;return[0,0]}
+ if(e.st==='gam'||e.st==='quy'||e.st==='thu'){e.stT-=dt;if(e.stT<=0){const g=e.st;e.st='move';e.cd=g==='thu'?rng.range('ai',0.9,1.5)*k:0.6}return[0,0]}
+ if(!e._gam&&e.hp<e.mhp*0.7){e._gam=1;e.st='gam';e.stT=1.6;e._quan=[];e._quanT=16;e._hoi=0;e._hoiT=1;
+  for(const s of[-1,1]){let x=e.x,y=e.y;for(const r of[270,230,330,190,390]){x=X.clamp(e.x+s*r,120,X.AW-120);y=X.clamp(e.y+30*s,160,X.AH-100);if(X.validPos(x,y,40))break}
+   const b={isBrk:1,k:'quantai',hm:1,x,y,r:34,hp:7,mhp:7,fl:0,iv:0,dead:false,bt:0,kx:0,ky:0,sinh:G.t};G.brk.push(b);e._quan.push(b)}
+  emit('htv.gam',{e});return[0,0]}
+ if(!e.enr&&e.hp<e.mhp*0.4){e.enr=true;e.st='gam';e.stT=1.1;emit('boss.enrage',{e,name:D.name});for(let i=0;i<6;i++){const a=i*X.TAU/6+0.4;G.spawnQ.push({x:X.clamp(e.x+C(a)*300,40,X.AW-40),y:X.clamp(e.y+N(a)*230,60,X.AH-40),type:i%3?'cuongthi':'giaynhan',t:0.8+i*0.12,phu:1})}return[0,0]}
+ if(Math.abs(dx)>6)e.f=dx<0?-1:1;
+ if(e.cd<=0&&d<560){const r=rng.ai();let mv=d<200?(r<0.45?'dap':r<0.88?'cao':'phun'):d<330?(r<0.4?'phun':r<0.8?'lao':'dap'):r<0.6?'lao':d<460?'phun':'lao';
+  if(mv===e._don&&rng.ai()<0.6)mv={dap:'cao',cao:'dap',phun:'lao',lao:'phun'}[mv];
+  const a=e.aAng=Math.atan2(dy,dx);e._don=mv;e.st='wind';
+  if(mv==='dap'){const q=X.clamp(d,90,150);e.stT=0.95*k;hz({kind:'circle',x:e.x+ux*q,y:e.y+uy*q,r:150,T:e.stT,dmg:e.dmg*1.1,don:'dap'});if(e.enr)hz({kind:'circle',x:e.x+ux*q,y:e.y+uy*q,r:270,ring:160,T:e.stT+0.55,dmg:e.dmg*0.75,don:'vong'})}
+  else if(mv==='cao'){e.stT=0.75*k;hz({kind:'cone',r:235,ang:a,sp:2,T:e.stT,dmg:e.dmg,don:'cao'})}
+  else if(mv==='lao'){e._len=Math.min(540,d+100);e.stT=0.85*k;hz({kind:'line',ang:a,len:e._len,w:120,T:e.stT,dmg:e.dmg*1.05,don:'lao'})}
+  else{e.stT=0.85*k;hz({kind:'line',ang:a,len:440,w:116,T:e.stT,dmg:e.dmg*0.75,don:'phun'})}
+  return[0,0]}
+ return d>D.kc+16?[ux,uy]:[0,0];
 }
 function bossAI(e,dt,d,ux,uy){
  if(!e.enr&&e.hp<e.mhp*0.4){e.enr=true;emit('boss.enrage',{e,name:e.nm||X.ET[e.type].name});for(let i=0;i<10;i++){const a=i*X.TAU/10;X.G.spawnQ.push({x:X.clamp(e.x+Math.cos(a)*200,40,X.AW-40),y:X.clamp(e.y+Math.sin(a)*200,40,X.AH-40),type:i%3?'tieu':'hoa',t:0.8})}}

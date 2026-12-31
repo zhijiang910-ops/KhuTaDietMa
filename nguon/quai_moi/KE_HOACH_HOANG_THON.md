@@ -60,3 +60,11 @@ Map 1 chốt 5 quái thường + Thủ Lĩnh + trùm. Đèn Lồng Ma và Ván Q
 | 4 | Người Giấy, Kẻ Dắt Xác, Vại Ma, Ma Nữ | đánh vùng; hạ 85% thì Thủ Lĩnh ra, phải hạ nó mới xong ải |
 | 5 | Huyết Thi Vương + Người Giấy, Cương Thi | trùm |
 
+
+## 31/12: ráp boss và đồ vật map 1 (số TẠM, chưa cân bằng)
+- **Huyết Thi Vương** (`ET.htv`, chỉ map lớn Hoang Thôn): `core/ai.js` `huyetThi`, hình `quai_moi.js` `D.htv`, đóng gói `dong_goi_boss.py`, VFX `vfx_boss.webp` (`dong_goi_vfx_boss.py`). Chiêu: đập đất (tròn 150), cào quét (quạt 235), lao tới cào, phun máu để vũng làm chậm 35% trong 7 giây.
+- Còn 70% máu: gầm gọi hai quan tài, mỗi cái hồi 0,8% máu/giây, tổng tối đa 15%, tự mất sau 16 giây. Phá đủ hai cái: boss quỵ 2,2 giây. Còn 40%: cuồng nộ, ra đòn nhanh hơn, đập có thêm vòng ngoài, gọi 6 Cương Thi/Người Giấy.
+- Boss không gây sát thương khi chạm người; mọi đòn đều có vùng đỏ báo trước.
+- **Đồ đập được** dùng ảnh nguyên/vỡ mới, bỏ vệt sáng, lại gần thì rung. Quan tài đen `quanden` 1-2 cái mỗi ải: 44% trang bị cao hơn một phẩm, 28% gọi Tinh Anh.
+- **Đồ trang trí** 12 món `V2_*` thay toàn bộ hình pixel cũ trên map lớn; chân vật là bầu dục nên đâm vào thì trượt vòng qua. Ảnh nguồn nhà cửa chỉ 1152x864 nên nhà đang phóng khoảng 1,7 lần, có bản to hơn thì chạy lại `dong_goi_vat.py`.
+- Còn chờ: con thứ ba cho ải 1. Quỷ Đói đã bỏ (ra chất phương Tây), đổi sang Chó Đá Giữ Làng.

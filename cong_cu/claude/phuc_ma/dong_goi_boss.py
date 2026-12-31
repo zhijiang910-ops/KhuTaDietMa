@@ -1,0 +1,37 @@
+"""Huyết Thi Vương: ghép tấm A, B, C và khung chết vẽ lại -> game/assets_v2/quai/huyet_thi_vuong.webp + dòng f cho quai_moi.js (mặt quay PHẢI). python3 dong_goi_boss.py <ảnh kiểm>"""
+import sys,json,numpy as np
+from PIL import Image
+from scipy import ndimage as N
+from cat_nen import tach,thu,lon
+P='nguon/quai_moi/HUYET_THI_VUONG_';CAO=300 # px cao thân đứng trong atlas (game 200 px, nét 1,5)
+def o4(f,sao):
+    im=Image.open(P+f+'.png').convert('RGB');n=im.width;t=tach(im,sao=sao);m=t[...,3]>90;L,k=N.label(N.binary_dilation(m,iterations=2));c=N.sum(m,L,range(1,k+1));big=1+np.argsort(-c)[:4];r=[None]*4;D=[]
+    for b in big:
+        cy,cx=N.center_of_mass(L==b);D.append((int(cy>n/2)*2+int(cx>n/2),b))
+    assert sorted(x[0] for x in D)==[0,1,2,3],D
+    Z=np.stack([N.distance_transform_edt(L!=b) for _,b in D]);W=Z.argmin(0)
+    for i,(q,b) in enumerate(D):
+        u=t.copy();u[...,3]*=(W==i)&(Z[i]<n*.06);r[q]=lon(u,.0006)
+    return r
+A=o4('A_sach',None);B=o4('B',(1883,1883,70));C=o4('C',(1883,1883,70))
+im=Image.open(P+'chet.png').convert('RGB');X=lon(tach(im,sao=(904,904,40)),.0006)
+bb=lambda u:Image.fromarray((u[...,3]>60).astype('uint8')*255).getbbox()
+h0=bb(A[0]);H=h0[3]-h0[1];za=CAO/H
+# tỉ lệ B, C theo A: so bề ngang giáp vai khó tự động, dùng tỉ lệ đo sẵn 1,9 rồi kiểm bằng khung phun (dáng gần giống khung đứng)
+hb=bb(C[1]);print('đứng',H,'phun',hb[3]-hb[1],'tỉ lệ',(hb[3]-hb[1])/H);zb=za/1.93;zc=za/1.8
+F=[(u,za) for u in A]+[(u,zb) for u in B]+[(u,zb) for u in C[:3]]+[(X,zc)]
+rec=[];x=y=h=0;T=Image.new('RGBA',(2048,2400))
+for i,(u,z) in enumerate(F):
+    u=u[:,::-1];b=bb(u);c=u[b[1]:b[3],b[0]:b[2]];w,hh=round(c.shape[1]*z),round(c.shape[0]*z);s=thu(c,w,hh)
+    m=u[...,3]>120
+    if i<11:# neo x: giữa hai chân = tâm vùng thân dưới; y: đáy gót giày (bỏ bàn tay chống đất ở khung 5, 10)
+        hang=m[b[1]+int((b[3]-b[1])*.45):b[1]+int((b[3]-b[1])*.7)];xs=np.where(hang.sum(0)>hang.shape[0]*.6)[0];ax=(xs.min()+xs.max())/2;ax=np.median(np.where(hang.any(0))[0]) if len(xs)<9 else ax
+    else:ax=(b[0]+b[2])/2
+    if x+w+2>2048:x=0;y+=h+2;h=0
+    T.paste(s,(x,y));rec.append([x,y,w,hh,round((b[0]-ax)*z),-hh]);x+=w+2;h=max(h,hh)
+T=T.crop((0,0,2048,y+h));T.save('game/assets_v2/quai/huyet_thi_vuong.webp',quality=94,method=6,alpha_quality=100)
+print(T.size,json.dumps(rec,separators=(',',':')))
+bg=Image.new('RGB',(4*460,3*400),(70,62,54))
+for i,r in enumerate(rec):
+    s=T.crop((r[0],r[1],r[0]+r[2],r[1]+r[3]));ox,oy=i%4*460+230,i//4*400+385;bg.paste(s,(ox+r[4],oy+r[5]),s);bg.paste((255,0,0),(ox-2,oy-2,ox+2,oy+2))
+bg.save(sys.argv[1])

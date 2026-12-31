@@ -90,3 +90,15 @@ Bát sành treo trước cổ: thành BÁT HƯƠNG, trong bát cắm ba cây nha
 Da: xám tro như người bôi tro nhang, bụng nhợt hơn. Không vàng, không xanh lá. Móng tay dài đen.
 Một con duy nhất, quay mặt sang TRÁI, trọn người, nền xám trơn #808080, không chữ, không bóng. Độ phân giải cao nhất.
 ```
+
+
+## 9. Chó Đá Giữ Làng, dáng mẫu · Gemini, kèm CUONG_THI_mau.png (chỉ lấy nét vẽ). THAY Quỷ Đói (chủ game bỏ: không ra chất phương Đông)
+```
+Ảnh kèm chỉ để lấy NÉT VẼ và độ chi tiết, không lấy thiết kế.
+Vẽ một con quái mới cho game cổ trang phương Đông: "Chó Đá Giữ Làng", tượng chó đá thờ ở cổng làng cổ, bị bỏ hoang trăm năm nên thành tinh.
+Thân làm bằng ĐÁ XANH XÁM tạc tay, không phải thịt, không phải xác thối. Kiểu linh thú canh cổng đình chùa Á Đông: đầu to vuông, mõm ngắn rộng, mày cuộn xoắn, bờm và đuôi tạc thành những lọn xoáy tròn, ngực nở, chân ngắn to khỏe. Nhìn là biết tượng cổ, KHÔNG giống chó sói, KHÔNG giống quỷ đá gargoyle phương Tây, KHÔNG cánh, KHÔNG sừng.
+Cổ buộc dải VẢI ĐIỀU đỏ phai màu, thắt nút trước ngực, treo một cái chuông đồng nhỏ, hai đuôi vải bay ra sau. Trên trán dán một lá bùa giấy vàng đã rách nửa.
+Thân có rêu bám ở lưng, vài vết nứt lớn, sứt một bên tai. Trong khe nứt và hai mắt có ánh sáng xanh lam lạnh rất nhẹ. Miệng nhe răng đá, gầm gừ.
+Dáng: đứng bốn chân, hạ thấp người sắp lao tới. Bề ngang gấp 1,3 lần chiều cao.
+Một con duy nhất, nhìn nghiêng quay mặt sang TRÁI, trọn người ở giữa ảnh, nền xám trơn #808080, không bệ đá, không chữ, không bóng. Độ phân giải cao nhất.
+```
