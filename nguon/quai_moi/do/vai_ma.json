@@ -3,6 +3,10 @@
  "cao": 84.0,
  "dau_px_game": 0.0,
  "muc": {
+  "cao trong game": [
+   84.0,
+   true
+  ],
   "độ nét: px nguồn / px trên iPhone": [
    1.7,
    true

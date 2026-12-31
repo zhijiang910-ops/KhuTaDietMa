@@ -17,10 +17,17 @@ im,a,g=mo(P);w,h=im.width//4,im.height//3;M=np.abs(a-g).max(2)>24;M[int(im.heigh
 O=[M[i//4*h:i//4*h+h,i%4*w:i%4*w+w] for i in range(12)];bb=[]
 for o in O:
   y=np.where(o.sum(1)>3)[0];x=np.where(o.sum(0)>3)[0];bb.append((x.min(),y.min(),x.max(),y.max()))
+# khuôn người theo LOÀI (chủ game 31/12: người, thú, linh hồn phải khác nhau): (đầu, vai, eo) % chiều cao, (cao) px trong game
+KH={'xac_song':((38,46),(30,41),(18,27),(75,96)),'linh_xuong':((34,39),(32,40),(16,24),(100,135)),'linh_hon':((28,36),(22,34),(12,24),(85,115)),'thu':(None,None,None,(55,80)),'do_vat':(None,None,None,(75,100)),'trum':((22,32),(45,65),(28,48),(200,220))}
+if os.environ.get('LOAI') not in KH:sys.exit('Đặt LOAI= '+' | '.join(KH))
+D_,V_,E_,C_=KH[os.environ['LOAI']];CAM=CAM if D_ else 0
 chan=bb[0][3];than=chan-(DINH if CAM else bb[0][1]);K=[]
 def ghi(t,v,dk,chuan):K.append([t,v,bool(dk),chuan])
-if CAM:ghi('đầu / chiều cao',round((CAM-DINH)/than*100,1),38<=(CAM-DINH)/than*100<=46,'38 đến 46 %')
-for bien,t,lo,hi in(('VAI','bề ngang vai / chiều cao',30,41),('EO','bề ngang eo / chiều cao',18,27)):  # biến môi trường: bề ngang px khung 1, đọc trên ảnh thước
+if CAM:ghi('đầu / chiều cao',round((CAM-DINH)/than*100,1),D_[0]<=(CAM-DINH)/than*100<=D_[1],f'{D_[0]} đến {D_[1]} %')
+ghi('cao trong game',CAO,C_[0]<=CAO<=C_[1],f'{C_[0]} đến {C_[1]} px')
+if os.environ['LOAI']=='thu':r=(bb[0][2]-bb[0][0])/(bb[0][3]-bb[0][1]);ghi('dài / cao (thú bốn chân)',round(r,2),r>=1.1,'từ 1,1')
+for bien,t,(lo,hi) in(('VAI','bề ngang vai / chiều cao',V_ or(0,0)),('EO','bề ngang eo / chiều cao',E_ or(0,0))):
+  if not D_:break  # biến môi trường: bề ngang px khung 1, đọc trên ảnh thước
   if os.environ.get(bien):v=float(os.environ[bien])/than*100;ghi(t,round(v,1),lo<=v<=hi,f'{lo} đến {hi} %')
   elif CAM:ghi(t,'CHƯA ĐO',False,f'{lo} đến {hi} %, đặt {bien}=px')
 ghi('độ nét: px nguồn / px trên iPhone',round(than/(CAO*1.5),2),than/(CAO*1.5)>=1,'từ 1,00')
