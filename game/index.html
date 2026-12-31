@@ -9962,7 +9962,7 @@ function requestGodSkill(key){
 }
 function qcOn(){return P&&P.kit&&P.kit.w==='quyen'&&P.form!=='god'}
 function dashBase(w=P?.form==='god'?null:P?.kit?.w){return {quat:4,cotliem:3.2,dao:3.5,quyen:2.5,kiem:2.5}[w]||1.4}
-/* 31/12 Lướt La Hán Bộ: né và xuyên quái, đường gió đồng, không giảm sát thương, không bùa nổ (bùa là của Mao Sơn). Kẻ nằm trên đường lướt trúng 60% ATK và 1 ấn. Số TẠM */
+/* 31/12 Lướt Phục Ma Bộ: né và xuyên quái, đường gió đồng, không giảm sát thương, không bùa nổ (bùa là của Mao Sơn). Kẻ nằm trên đường lướt trúng 60% ATK và 1 ấn. Số TẠM */
 function pmBo(){const x0=P.x,y0=P.y,a=P.dashAng!=null?P.dashAng:0,da=new Set();P._bo={t0:G.t,x:x0,y:y0,a};
  if(vok('qc_puff'))fx({k:'qimg',n:'qc_puff',x:x0,y:y0,h:58,s0:0.6,s1:1.15,T:0.3,fo:0.2,al:0.5,sy:0.58,gr:1});
  for(let i=1;i<=6;i++)later(0.17*i/6,()=>{if(P.deadAt)return;for(const e of enemiesIn(P.x,P.y,24)){if(e.dead||da.has(e))continue;da.add(e);hit(e,qcP(60)*pw(),H({chuSa:1,nofx:1,noflash:0}),x0,y0);if(window.PM8)PM8.hit(HERO,P,G,e.x,(e.y+eTopY(e))/2,Math.cos(a),0.8)}},'h');
@@ -11657,7 +11657,7 @@ function inspectSkill(key){
    use:()=>drinkPot(potKey),disabled:pots()[potKey]<=0||potCd>0||now>=max||!!G.clearing};
  }
  if(key==='dash'){
-  const title=qcOn()?(PARITY?'Cương Bộ Đạp Đất':'La Hán Bộ'):msOn()?'Thế Thân Độn Phù':'Lướt';
+  const title=qcOn()?(PARITY?'Cương Bộ Đạp Đất':'Phục Ma Bộ'):msOn()?'Thế Thân Độn Phù':'Lướt';
   return {title,rows:skillFacts({kind:'active'},dashBase()*(1-S.dashCdr/100),0,P.dashCd)};
  }
  if(key==='god'){

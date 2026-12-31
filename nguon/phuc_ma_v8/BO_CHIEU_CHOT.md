@@ -4,7 +4,7 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 | Ô | Tên | Cơ chế |
 |---|---|---|
 | Đánh thường | Phục Ma Tam Thức | đấm, đấm, đá (hình đã có); cú đá khắc 1 Hàng Ma Ấn |
-| Lướt | La Hán Bộ | né, xuyên quái |
+| Lướt | Phục Ma Bộ | né, xuyên quái |
 | Q | Phục Ma Niệm Châu | ném vòng tràng hạt đồng ~420 px (ngắm được; bấm nhanh thì tự nhắm quái ít máu nhất trong tầm); tới nơi xoáy tại chỗ ~0,6 giây nghiền nhiều nhịp, làm chậm, rồi trôi chậm tới thêm ~150 px và tan; quái thường dưới 10% máu bị nghiền chết; mỗi con chết giảm 1 giây hồi chiêu Q, tối đa 3 giây. Trùm: xoáy tại chỗ lâu hơn, không chết ngay |
 | C | Phục Hổ Phi Cước | nhịp 1 bay đá ~340 px, xuyên quái thường, dừng ở mục tiêu và làm CHOÁNG ~0,8 giây (Tinh Anh nửa, Trùm chỉ khựng); nhịp 2 (bấm lại trong ~2,5 giây) DẬM CHÂN: kéo quái thường quanh ~240 px về sát mình, chậm ngắn, khắc 1 ấn |
 | F | Liên Hoàn Phục Ma Quyền | ~10 cú lấn tới, cú cuối móc ngược hất tung, nổ ấn |
@@ -75,6 +75,6 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 
 ## 31/12 X, Lướt, hạt châu ĐÃ VÀO GAME (số TẠM)
 - X Phục Ma Trấn Ngục Ấn: bỏ phần đỡ đòn (cộng 12% Máu tối đa, vùng hồi máu, vùng làm chậm), bù bằng sát thương ×1,25; vùng trúng = đúng vết bàn tay trên đất (elip 190 x 118, trước là vòng tròn 220); kích nổ mọi ấn trong vùng; vòng sao Bắc Đẩu dưới đất thay bằng vòng lửa.
-- Lướt La Hán Bộ: né và xuyên quái, mỗi con bị xuyên trúng 60% ATK, 1 ấn, có hạt châu. Bỏ giảm 25% sát thương và bỏ bùa nổ. Hình: vệt gió đồng + một vệt ngọc.
+- Lướt Phục Ma Bộ: né và xuyên quái, mỗi con bị xuyên trúng 60% ATK, 1 ấn, có hạt châu. Bỏ giảm 25% sát thương và bỏ bùa nổ. Hình: vệt gió đồng + một vệt ngọc.
 - Hạt châu: tấm `vfx_qfcv/HAT_CHAU_gpt.png` (đủ thường, sáng, cháy 4 khung), mỗi hạt cháy lệch nhịp.
 - Hạt châu thu nhỏ còn 2/3 (chủ game: to quá che quái và nhân vật).

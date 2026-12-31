@@ -160,7 +160,7 @@
   };
   /* chuỗi hạt còn đeo ở cổ tay lúc lấy đà: truoc=0 nửa vòng sau cánh tay, 1 nửa vòng trước */
   function deo(c, rs, truoc) { if (!S.hok || S.clip !== 'nem' || S.i) return; var w = 62 * rs; c.save(); c.translate(-50 * rs, -110 * rs); c.rotate(-0.12); c.drawImage(S.himg, 0, truoc ? 192 : 0, 384, 192, -w / 2, truoc ? 0 : -w / 2, w, w / 2); c.restore(); }
-  /* Lướt La Hán Bộ: ba vệt gió đồng kéo từ chỗ xuất phát tới người, thuôn hai đầu, một vệt xanh ngọc; người dừng thì đuôi rút theo rồi tắt */
+  /* Lướt Phục Ma Bộ: ba vệt gió đồng kéo từ chỗ xuất phát tới người, thuôn hai đầu, một vệt xanh ngọc; người dừng thì đuôi rút theo rồi tắt */
   S.gio = function (c, G, P) {
     var b = P && P._bo; if (!b) return; var t = G.t - b.t0; if (t < 0 || t > 0.4 || P.deadAt) return;
     var x1 = b.x1 != null ? b.x1 : P.x, y1 = b.y1 != null ? b.y1 : P.y, L = Math.hypot(x1 - b.x, y1 - b.y), k = t < 0.17 ? 0 : (t - 0.17) / 0.23, i; if (L < 8) return;
