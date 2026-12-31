@@ -10,6 +10,8 @@ for k,t in enumerate(['qc_basic','qc_q','qc_f','tc_c','tc_c2','tc_x','tc_ic_bell
   o=Image.new('RGB',(round(s),)*2);o.paste(c,(round(-x),round(-y)));o=o.resize((256,256),Image.LANCZOS);F=R+f'game/assets/ui/quyen/{t}.webp';o.save(F,quality=93,method=6);print(t,'hình',[round(q) for q in b],'ô cắt',round(s),os.path.getsize(F)//1024,'KB')
 """4 nội tại bản 2 (2x2 ô 627), hình vẽ sẵn trong khung tròn: cắt vuông ôm sát vòng tròn đó"""
 i=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_4_noi_tai_gpt_v2.png').convert('RGB');assert i.size==(1254,1254)
+i3=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_4_noi_tai_gpt_v3.png').convert('RGB')
+for k in(1,2,3):b=(k%2*627,k//2*627,k%2*627+627,k//2*627+627);i.paste(i3.crop(b),b[:2])# Thấu Giáp, Hổ Trảo, Xả Thân (trái tim) lấy bộ v3; Bách Bát giữ v2 cho cùng chữ khắc với icon Q
 for k,t in enumerate(['tc_pas3','tc_pas_iron_body','tc_pas4','tc_pas5']):
   c=i.crop((k%2*627,k//2*627,k%2*627+627,k//2*627+627));L=np.array(c).max(2).astype(int);ys,xs=np.nonzero(L>60);b=[np.quantile(xs,.001),np.quantile(xs,.999),np.quantile(ys,.001),np.quantile(ys,.999)];s=max(b[1]-b[0],b[3]-b[2])+8;x,y=(b[0]+b[1]-s)/2,(b[2]+b[3]-s)/2
   o=Image.new('RGB',(round(s),)*2);o.paste(c,(round(-x),round(-y)));o=o.resize((256,256),Image.LANCZOS);F=R+f'game/assets/ui/quyen/{t}.webp';o.save(F,quality=93,method=6);print(t,'ô cắt',round(s),os.path.getsize(F)//1024,'KB')

@@ -61,4 +61,4 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 
 **Lướt hổ bản 2 (hình `LUOT_HO_gpt_v2.png`, lửa ngọc quấn quanh hổ vẽ sẵn):** thay bản 1; bỏ hẳn vệt lửa sát đất `vfx_dap_lua` vì lửa đã nằm trong mình hổ; hổ dài ~190 px cả lửa (K 0,4), vùng trúng nới theo. Còn ít tàn lửa văng (tắt khi Giảm hiệu ứng).
 
-**Phụ họa Lướt (`LUOT_HO_PHU_gpt.png`, `S.luotPhu`):** lửa đạp đất ở chỗ xuất phát + hai tàn ảnh hổ mờ dần, tắt hết ở 0,33 giây. Hàng 3 (vòng lửa quanh người) thử rồi bỏ vì cháy đè lên chân sau khi màn lửa đã mở. Icon còn nên vẽ lại: F (prompt đã có), Xả Thân Hàng Ma.
+**Phụ họa Lướt (`LUOT_HO_PHU_gpt.png`, `S.luotPhu`):** lửa đạp đất ở chỗ xuất phát + hai tàn ảnh hổ mờ dần, tắt hết ở 0,33 giây. Hàng 3 (vòng lửa quanh người) thử rồi bỏ vì cháy đè lên chân sau khi màn lửa đã mở. Icon còn nên vẽ lại: F (prompt đã có). Thấu Giáp, Hổ Trảo, Xả Thân đã thay bằng `ICON_4_noi_tai_gpt_v3.png`; Bách Bát giữ v2.
