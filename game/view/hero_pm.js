@@ -256,6 +256,7 @@
   };
   /* chọn khung cho nhân vật trong trận */
   function pick(an, P, G, fi) {
+    S.hop = 0;
     if (st.G !== G) { st.G = G; S.vx = S.vx.filter(function (e) { return e.G === G; }); st.atk = null; st.face = 0; st.hitT0 = st.movT0 = st.brkT0 = -9; st.av = st.hurt = st.brk = 0; st.mov = false; }
     var t = G.t, pose = P.attackPose, n;
     if (P.deadAt) return set('death', byMs('death', performance.now() - P.deadAt));
@@ -277,10 +278,14 @@
     if (P.hurt > st.hurt + 1e-6 && !st.atk && t - st.hitT0 > 0.4) st.hitT0 = t;/* đang ra đòn mà bị đánh: giữ đòn, chỉ chớp sáng */ st.hurt = P.hurt > 0 ? P.hurt : 0;
     if (P.moving && !st.mov) st.movT0 = t; st.mov = !!P.moving;
     if (P.brakeT > st.brk + 1e-6) st.brkT0 = t; st.brk = P.brakeT > 0 ? P.brakeT : 0;
-    if (P.dashT > 0) { st.atk = null; return set('run', 0); }
+    if (P.dashT > 0) { st.atk = null; st.lu = t; return P.dashT > 0.13 ? set('bay', 0) : set('run', 0); }/* Lướt: đạp đất, lao. Chờ 4 dáng riêng (PROMPT_LUOT_DANG.md) */
+    if (st.lu != null && t - st.lu < 0.11 && t >= st.lu && !P.moving && !st.atk) return set('run_stop', 0);/* lướt xong đứng lại: phanh chân */
     if (st.atk) {/* đang chạy thì cắt phần thu tay, chuyển sang chạy ngay khi hết đòn */
       if (P.moving && !(P.av > 0) || an === 'run') { if (t - st.atk.t0 > 0.02) st.atk = null; }
       if (st.atk && (n = atkFrame((t - st.atk.t0) * 1000)) != null) {/* vừa chạy vừa đấm A, B: chân vẫn chạy đủ nhịp, chỉ đổi tay */
+        if (st.atk.a === 'attack3' && (st.atk.nhay || P.moving && !(t < (P._gRoot || 0)) && t - st.atk.t0 < 0.05)) {/* đá C lúc đang chạy: nhảy đá (dáng của Phi Cước), chân rời đất nên không trượt; đáp xuống đúng nhịp chạy */
+          st.atk.nhay = 1; n = (t - st.atk.t0) * 1000 / st.atk.k; if (n < 335) { if (n < 62) return set('run', Math.floor((P.runPh || 0) / 24) % 6); S.hop = 15 * Math.sin(Math.PI * (n - 50) / 290); return set('bay', n < 118 ? 0 : n < 290 ? 1 : 2); }
+          st.atk = null; return P.moving ? set('run', Math.floor((P.runPh || 0) / 24) % D.an.run.f.length) : set('bay', 3); }
         if (P.moving && !(t < (P._gRoot || 0)) && st.atk.a !== 'attack3' && D.an.cdx) { var cd = S.i === 1 ? (st.atk.a === 'attack2' && D.an.cdg ? 'cdg' : 'cdx') : 'run'; var nh = Math.floor((P.runPh || 0) / 24) % 6; if (cd !== 'run' && Math.cos(P.moveAng || 0) * (st.atk.f || (P.facing < 0 ? -1 : 1)) < -0.2) nh = 5 - nh;/* đấm ngược hướng chạy: chân bước lùi */ return set(cd, nh); }
         return n; } st.atk = null;
     }
@@ -309,12 +314,12 @@
     var n = main && P && G ? (S.cur = pick(an, P, G, fi)) : an === 'idle' || !G ? D.an.idle.f[byMs('idle', performance.now(), true)] : S.cur;
     if (main && P && G) { f = faceOf(an, P, f); if (P.deadAt) { alpha = 1; hurt = false; } }/* gục: thời gian trận đứng lại nên chớp bất tử bị kẹt, vẽ đặc */
     var r = D.f[n], m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, rs = RS * sc / (HERO.SC || 1), s = rs * dev, ga = c.globalAlpha, b;
-    if (main && P) y += (P._xLift || 0) + SINK;
+    if (main && P) y += (P._xLift || 0) - (G ? S.hop || 0 : 0) + SINK;
     if (main && P && G && st.atk && S.vok && !st.atk.v && VT[st.atk.a] && r.length > 6) { st.atk.v = 1; S.vx.push({ G: G, a: st.atk.a, t0: G.t, x: x + r[6] * rs * (f < 0 ? -1 : 1), y: y + r[7] * rs, d: f < 0 ? -1 : 1, P: P.moving ? P : null, px: P.x, py: P.y }); }
     if (main && P && G) S.gio(c, G, P);
     c.save();
     if (main && P) {/* bóng đổ ôm hai bàn chân, luôn nằm dưới đất dù người nhấc lên */
-      var lie = S.clip === 'death' && S.i > 0, F = feet(n), dir = f < 0 ? -1 : 1, up = -(P._xLift || 0), k = up > 0 ? Math.max(0.35, 1 - up / 90) : 1; if (G && P._pc && P._pc.dam && G.t - P._pc.t0 > 0.13 && G.t - P._pc.t0 < 0.9) k *= 0.2;/* đứng giữa lửa: bóng đen làm ám xanh */
+      var lie = S.clip === 'death' && S.i > 0, F = feet(n), dir = f < 0 ? -1 : 1, up = -(P._xLift || 0) + (G ? S.hop || 0 : 0), k = up > 0 ? Math.max(0.35, 1 - up / 90) : 1; if (G && P._pc && P._pc.dam && G.t - P._pc.t0 > 0.13 && G.t - P._pc.t0 < 0.9) k *= 0.2;/* đứng giữa lửa: bóng đen làm ám xanh */
       var E = function (x, y, a, b, o) { c.fillStyle = 'rgba(0,0,0,' + o * k + ')'; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 6.2832); c.fill(); };
       E(P.x + (lie ? -18 * dir : 0), P.y, lie ? 52 : 34, lie ? 9 : 8, 0.34);/* bóng loang của thân */
       if (!lie) {
