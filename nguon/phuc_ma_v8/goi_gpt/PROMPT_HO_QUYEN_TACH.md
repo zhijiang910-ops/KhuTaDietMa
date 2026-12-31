@@ -8,6 +8,7 @@ Hình đính kèm là mẫu ĐÃ CHỐT: 9 khung của một chiêu, 3 cột 3 h
 - Chỗ nhân vật đang che: vẽ lửa chạy LIỀN QUA như thể người trong suốt. Không để lỗ đen hình người, không để viền hay bóng người.
 
 GỒNG (khung 1, 2, 3): lửa CHỈ có ở MỘT nắm đấm, nắm đấm bên TRÁI hình, lớn dần đều qua 3 khung. Tay kia không có lửa. Không có lửa quấn quanh người, không có lửa dưới chân.
+Lửa ở khung 1 và 2 trong mẫu chỉ ghép thô, bị cụt bên phải: vẽ lại cho tròn đủ quanh nắm đấm, cùng chất lửa với khung 3.
 1. Nắm đấm vừa bén lửa: một ngọn nhỏ, vài lưỡi lửa ngắn.
 2. Lửa xoáy vào nắm đấm, cỡ vừa, lõi bắt đầu sáng.
 3. Xoáy lửa lớn nhất hút về nắm đấm, lõi trắng rực.
