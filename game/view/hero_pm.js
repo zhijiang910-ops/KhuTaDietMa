@@ -24,7 +24,7 @@
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=2';
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
     var m1 = S.mimg = new Image(), md = function () { if (pend) pend.delete(m1); }; if (pend) pend.add(m1); m1.onload = function () { S.mok = true; md(); }; m1.onerror = md; m1.src = 'assets_v2/phuc_ma/vfx_f_ho.webp?v=4';
-    var x1 = S.dximg = new Image(), xe = function () { if (pend) pend.delete(x1); }; if (pend) pend.add(x1); x1.onload = function () { S.dxok = true; xe(); }; x1.onerror = xe; x1.src = 'assets_v2/phuc_ma/vfx_f_duoi.webp?v=1';
+    var x1 = S.dximg = new Image(), xe = function () { if (pend) pend.delete(x1); }; if (pend) pend.add(x1); x1.onload = function () { S.dxok = true; xe(); }; x1.onerror = xe; x1.src = 'assets_v2/phuc_ma/vfx_f_duoi.webp?v=2';
     var a1 = S.aimg = new Image(), ae = function () { if (pend) pend.delete(a1); }; if (pend) pend.add(a1); a1.onload = function () { S.aok = true; ae(); }; a1.onerror = ae; a1.src = 'assets_v2/phuc_ma/vfx_abc_don.webp?v=1';
     var v1 = S.nimg = new Image(), ve1 = function () { if (pend) pend.delete(v1); }; if (pend) pend.add(v1); v1.onload = function () { S.nok = true; ve1(); }; v1.onerror = ve1; v1.src = 'assets_v2/phuc_ma/vfx_v.webp?v=1';
     var b1 = S.bimg = new Image(), be = function () { if (pend) pend.delete(b1); }; if (pend) pend.add(b1); b1.onload = function () { S.bok = true; be(); }; b1.onerror = be; b1.src = 'assets_v2/phuc_ma/vfx_hat.webp?v=3';
@@ -254,7 +254,7 @@
     ve(i, i === 6 ? 1 - h : 1 - tr * tr); if (i >= 2 && i < 6) ve(i + 1, tr);
     /* đuôi lửa xoắn đỏ xanh, ngắn: mũi bám nắm đấm, miệng loe ôm gáy hổ. Hai khung chạy luân phiên cho xoáy, rồi đứt tại chỗ */
     if (S.dxok && u > 0.05 && u < 0.98) {
-      var L = 40 + DX, kx = L / 335, ky = 0.5 * Math.min(1, 0.55 + DX / HX * 0.6), dv = function (j, al) { if (al > 0.01) { c.globalAlpha = g0 * al; c.drawImage(S.dximg, j * 360, 0, 360, 260, -DX - 10 - 6 * kx, -HY - 130 * ky, 360 * kx, 260 * ky); } }, w = 0.5 - 0.5 * Math.cos((u - 0.13) * 22), ta = Math.max(0, Math.min(1, (u - 0.56) / 0.14)), hi = Math.min(1, (u - 0.05) / 0.03);
+      var L = 40 + DX, kx = L / 335, ky = 0.5 * Math.min(1, 0.55 + DX / HX * 0.6), dv = function (j, al) { if (al > 0.01) { c.globalAlpha = g0 * al; c.drawImage(S.dximg, j * 360, 0, 360, 260, -DX - 10 - 16 * kx, -HY - 130 * ky, 360 * kx, 260 * ky); } }, w = 0.5 - 0.5 * Math.cos((u - 0.13) * 22), ta = Math.max(0, Math.min(1, (u - 0.56) / 0.14)), hi = Math.min(1, (u - 0.05) / 0.03);
       if (u < 0.13) dv(1, hi); else { dv(1, 1 - ta * ta); if (ta < 1) dv(2, w * (1 - ta)); dv(3, ta * Math.min(1, (0.98 - u) / 0.24)); }
     }
     c.restore(); var z = S.last; if (z && u < 0.5) { c.save(); c.setTransform(z.m); c.globalAlpha = z.a; c.imageSmoothingEnabled = true; c.drawImage(z.b, z.x, z.y, z.w, z.h); c.restore(); }/* người nằm trước lửa */
