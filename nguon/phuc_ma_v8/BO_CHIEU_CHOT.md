@@ -21,8 +21,8 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 
 **Tiến độ:** Q, C xong; F đã có động tác và cơ chế, chờ VFX (đang mượn vòng khí đòn A). Q còn thiếu vòng khổng lồ 108 hạt, làm cùng nội tại. Kế tiếp: V, rồi nội tại, Hổ Hống, icon, đo cân bằng.
 
-## Găng và VFX (31/12)
-- VFX quyền KHÔNG vẽ chết găng. Chiêu F: `vfx_f.webp` chỉ có lửa, nắm đấm lấy từ `gang_dam.webp` (164x104, nắm hướng phải) lắp theo bảng `LAP` trong `hero_pm.js`. Đổi găng = thay ảnh này.
-- Còn dính găng cố định: bàn tay lớn chiêu X (`vfx_x.webp`) và găng trên tay nhân vật (vẽ liền trong atlas).
-- Biểu tượng gắn suốt của phái (đề xuất, chờ chủ game chốt): TRÀNG HẠT đồng, vì đã có ở cổ tay, Q và ấn. Bát quái là của mẫu găng, không phải của phái.
-- Tiến độ: Q, C, F xong; tiếp theo V.
+## Biểu tượng phái và VFX (chủ game chốt 31/12)
+- Biểu tượng cố định của Phục Ma: ĐẦU HỔ (như huy hiệu) + nắm đấm TRẦN đeo TRÀNG HẠT. VFX quyền chỉ dùng biểu tượng này, KHÔNG vẽ găng: đổi găng không phải đổi VFX.
+- Không khoét, cắt, dán găng vào VFX bằng code (đã thử, chủ game chê xấu).
+- Chiêu F đang tạm dùng bản bát quái; chờ hình mới theo `goi_gpt/PROMPT_VFX_F_HO.md`. Chiêu X sau cũng đổi bàn tay lớn theo biểu tượng này.
+- Tiến độ: Q, C xong; F chờ VFX mới; tiếp theo V.
