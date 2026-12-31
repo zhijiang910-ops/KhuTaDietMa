@@ -167,6 +167,8 @@ var LC = [4, -34, 28, -14, 36, -38, 16, -28, 34, 0];/* mỗi quyền xòe một 
     c.save(); c.translate(x + d * (hx - 5), y + hy); c.scale(d, 1); c.rotate((LC[i] + (hy + 66) * 0.2) / 150); if (vong) c.scale(1, lat); c.globalAlpha *= 0.94 * (1 - g);
     c.drawImage(S.fimg, j * 512, vong ? 512 : 0, 512, 512, -50 * k, -256 * k, 512 * k, 512 * k); c.restore();
   }
+  /* đầu ngọn của vệt lửa trong từng ô (gốc 42,249): nắm tay luôn ở đầu ngọn và KÉO vệt lửa theo sau; OF: hổ bật khỏi nắm đấm bao xa */
+  var MN = [[124, 292], [245, 268], [365, 114], [344, 160], [356, 150], [372, 150], [372, 150], [372, 150], [372, 150]], OF = [0, 0, 0, 10, 34, 96];
   var MT = [0, 0.03, 0.06, 0.095, 0.13, 0.17, 0.4, 0.62, 0.84, 1.06];/* mốc 9 khung cú móc: bắt lửa, quét, cuốn, mọc đầu, lao, gầm, đầu tan, thân tan, tàn */
   S.lienVe = function (c, G, P, HERO, tren) {/* tren: lượt vẽ trên lớp số sát thương, chỉ dành cho mãnh hổ */
     var q = P && P._pc; if (!S.fok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, x = P.x, y = P.y + SINK, W, a;
@@ -179,8 +181,9 @@ var LC = [4, -34, 28, -14, 36, -38, 16, -28, 34, 0];/* mỗi quyền xòe một 
       if (u < 0.37 || !q.mx) {/* gốc lửa dính nắm tay: từ hông theo tay lên quá đầu, giữ ở găng tới hết dáng móc; thu tay rồi thì hổ tan tại chỗ */
         var v7 = D.f[D.an.lien.f[7]], w = u < 0.055 ? 0 : u < 0.115 ? 0.3 * (u - 0.055) / 0.06 : 0.3 + 0.7 * Math.min(1, (u - 0.115) / 0.03);/* khớp từng dáng: hạ hông, bật, giơ tay */ q.mx = x + d * (34 + (v7[6] * RS - 34) * w); q.my = y - 56 + (v7[7] * RS + 56 + 6) * w + (P._xLift || 0); }
       var bay = Math.max(0, (u - 0.36) / 0.7), g0 = c.globalAlpha, ve = function (j, al) { if (al > 0.01) { c.globalAlpha = g0 * 0.94 * al; c.drawImage(S.mimg, j % 3 * 418, (j / 3 | 0) * 418, 418, 418, -42 * k, -249 * k, 418 * k, 418 * k); } };
-      k = 0.5; if (i === 5) k *= 1 + 0.07 * Math.max(0, 1 - (u - MT[5]) / 0.07);/* gầm: nảy nhẹ rồi về cỡ */
-      c.translate(q.mx + d * 60 * (1 - (1 - bay) * (1 - bay)), q.my - 8 * bay); c.scale(d, 1); c.rotate(0.32);
+      k = 0.46; if (i === 5) k *= 1 + 0.07 * Math.max(0, 1 - (u - MT[5]) / 0.07);/* gầm: nảy nhẹ rồi về cỡ */
+      var e2 = Math.min(1, (u - MT[i]) / Math.max(0.05, Math.min(0.07, MT[i + 1] - MT[i]))), of = i < 5 ? OF[i] + (OF[i + 1] - OF[i]) * e2 * (i > 1 ? 1 : 0) : OF[5] + 46 * (1 - (1 - bay) * (1 - bay)), go = -0.42, mn = MN[i], n2 = MN[Math.min(8, i + 1)], tx = ((i < 4 ? mn[0] + (n2[0] - mn[0]) * e2 * (i > 1 ? 1 : 0) : mn[0]) - 42) * k, ty = ((i > 1 && i < 4 ? mn[1] + (n2[1] - mn[1]) * e2 : mn[1]) - 249) * k;
+      c.translate(q.mx + d * (of * 0.88 - (tx * Math.cos(go) - ty * Math.sin(go))), q.my - of * 0.3 - (tx * Math.sin(go) + ty * Math.cos(go))); c.scale(d, 1); c.rotate(go);
       var h9 = (u - MT[i]) / (MT[i + 1] - MT[i]), tr = i >= 5 ? Math.max(0, (h9 - (i === 5 ? 0.72 : 0.35)) / (i === 5 ? 0.28 : 0.65)) : 0;/* đoạn tan: khung sau hiện dần lên khung trước cho mượt */
       ve(i, i === 8 ? 1 - tr : 1 - tr * tr); if (i < 8) ve(i + 1, tr); }
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }

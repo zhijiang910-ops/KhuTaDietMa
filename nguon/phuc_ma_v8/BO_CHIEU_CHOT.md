@@ -34,6 +34,6 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Mẫu đầu hổ lao tới chủ game gửi (31/12, `goi_gpt/24_MAU_DAU_HO_LAO.webp`, chỉ tham khảo, không chép hình): đầu hổ KHỔNG LỒ bằng lửa cỡ hơn thân người, phóng từ cánh tay ra; chỉ mắt, nanh và viền hàm là trắng rực, còn lại là mảng lửa. Đề xuất dùng cho Phục Hổ Hống (thay ý hổ nguyên con đứng cạnh).
 - Đánh thường A, B, C (31/12): A, B dùng hình quyền của F bản nhỏ (tầm 80 px), C giữ hổ đồng + vệt xanh ngọc. Nhịp dồn thành chuỗi `PM_NHIP`: A 0,58, B 0,64, C 1,28 giây, tổng cả chuỗi như cũ nên sát thương mỗi giây không đổi. Chưa +6 thì A, B.
 - Luật VFX lớn từ nay: đủ 3 pha hiện ra, bùng, tan. Không hiện nguyên hình một phát rồi mờ (chủ game: "như bức ảnh tĩnh gắn vô").
-- Luật gốc VFX (chủ game 31/12): lửa phải bắt từ ĐÚNG bộ phận ra đòn. Đấm móc: gốc dính nắm tay từ hông theo tay lên, thu tay thì hổ rời tay lao tới rồi tan. Chỉ đòn đá mới bắt từ chân.
+- Luật gốc VFX (chủ game 31/12): lửa phải đi theo ĐÚNG đường của bộ phận ra đòn. Đấm móc: nắm tay ở ĐẦU NGỌN, kéo vệt lửa từ thấp phía sau lên cao; hổ bật ra khỏi nắm đấm ở đỉnh. Đừng gắn đuôi lửa vào tay (nhìn thành phụt ngang).
 - Cú móc F XONG: `vfx_qfcv/F_cu_moc_9_khung_gpt.png`, 9 khung vẽ sẵn, dùng nguyên khung, gốc lửa dính nắm tay. Bản dựng bằng code đã bỏ theo ý chủ game.
 - Luật prompt VFX (chủ game 31/12): mỗi prompt VFX phải kèm ảnh SƠ ĐỒ từng khung như `goi_gpt/27_SO_DO_DAM_MOC.png` (đường đi, chỗ bắt đầu ở bộ phận ra đòn, đầu nằm đâu, tan từ đâu).
