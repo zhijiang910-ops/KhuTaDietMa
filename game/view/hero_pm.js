@@ -107,9 +107,9 @@
   }
   /* Q Phục Ma Niệm Châu: vòng tràng hạt. Khung 1-4 xoáy, 5-6 đứt dây. truoc=0 vẽ nửa sau (dưới quái), 1 vẽ nửa trước (đè quái) nên quái nằm lọt trong vòng */
   S.hat = function (c, z, x, y, truoc) {
-    if (!S.hok) return; var t = z.t, W = 285, i, a = 1, k = t < 0.12 ? 0.45 + 0.55 * t / 0.12 : 1, v = t - z.vo;
-    if (v < 0) i = Math.floor(t * 22) % 4; else { i = v < 0.13 ? 4 : 5; if (v > 0.2) a = Math.max(0, 1 - (v - 0.2) / 0.16); }
-    var w = W * k; y -= 26; if (!truoc) { c.save(); c.globalAlpha *= 0.3 * a; c.fillStyle = '#000'; c.beginPath(); c.ellipse(x, y + 34, w * 0.38, w * 0.15, 0, 0, 6.3); c.fill(); c.restore(); }
+    if (!S.hok) return; var t = z.t, W = 225, i, a = truoc ? 0.8 : 0.62, k = z.co ? z.co(t) : 1, v = t - z.vo;
+    if (v < 0) i = Math.floor(t * 22) % 4; else { i = v < 0.13 ? 4 : 5; if (v > 0.2) a *= Math.max(0, 1 - (v - 0.2) / 0.16); }
+    var w = W * k; y -= 22; if (!truoc) { c.save(); c.globalAlpha *= 0.26 * a; c.fillStyle = '#000'; c.beginPath(); c.ellipse(x, y + 28, w * 0.38, w * 0.15, 0, 0, 6.3); c.fill(); c.restore(); }
     c.save(); c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     c.drawImage(S.himg, i % 3 * 384, (i / 3 | 0) * 384 + (truoc ? 192 : 0), 384, 192, x - w / 2, truoc ? y : y - w / 2, w, w / 2); c.restore();
   };
