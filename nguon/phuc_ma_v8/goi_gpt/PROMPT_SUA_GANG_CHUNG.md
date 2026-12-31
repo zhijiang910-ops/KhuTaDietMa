@@ -13,10 +13,10 @@ SỬA 3 THỨ, ở MỌI nhân vật trong ảnh 1:
 
 2. KHẮC LẠI BÁT QUÁI trên tấm đồng ở mu tay, theo mẫu ở ảnh 2: giữa là hình tròn nhỏ trơn, quanh nó đúng 8 cụm cách đều xếp vòng tám cạnh, mỗi cụm đúng 3 vạch ngắn, thẳng, song song. Mu tay nằm chếch thì vòng bát quái dẹt lại theo. Không bánh răng, không cánh hoa, không chấm tròn, không ô vuông. Tay thấy lòng bàn tay thì không có bát quái.
 
-3. VẠT VẢI SAU LƯNG: chỗ nào có vạt vải màu NÂU ĐEN bay sau hông thì đổi thành hai dải đai lưng màu ĐỎ, mảnh, đuôi cắt chéo. Dải đã đỏ sẵn thì để yên. Người không có dải thì KHÔNG thêm.
+3. XÓA HẾT DẢI VẢI BAY SAU HÔNG, màu đỏ hay nâu đen đều xóa (hàng cuối ảnh 2). Đai lưng chỉ là một vòng vải đỏ ôm sát eo, khóa đồng bầu dục ở trước, KHÔNG có đuôi. Chỗ vừa xóa thì vẽ tiếp phần áo, quần hoặc nền xanh phía sau cho liền. GIỮ miếng vải đỏ ngắn trước bụng, vạt áo viền đồng và nơ đỏ ở cổ tay, mấy thứ đó là đúng.
 
 GIỮ NGUYÊN 100%: số người, vị trí và cỡ từng người, dáng, hướng tay, hướng chân, đầu, mặt, tóc, áo, quần, giày, màu, nét viền đen, cỡ ảnh, nền xanh lá phẳng #00FF00.
 Không chữ, không số, không bóng đổ, không hiệu ứng, không ngôi sao hay ký hiệu ở góc ảnh.
 
-TỰ KIỂM trước khi trả ảnh: đủ số người như ảnh 1; hai găng của mỗi người to bằng nhau và to bằng mẫu ĐÚNG; mỗi vòng bát quái đủ 8 cụm 3 vạch.
+TỰ KIỂM trước khi trả ảnh: đủ số người như ảnh 1; hai găng của mỗi người to bằng nhau và to bằng mẫu ĐÚNG; mỗi vòng bát quái đủ 8 cụm 3 vạch; sau hông không còn dải vải nào.
 ```

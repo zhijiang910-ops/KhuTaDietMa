@@ -31,4 +31,11 @@ for bx in((393,161,759,419),(788,80,1132,500),(1161,101,1527,478),(15,592,368,10
     c=m.crop(bx);h=390;w=round(c.width*h/c.height)
     if w>450:h=round(h*450/w);w=450
     o.paste(c.resize((w,h),3),(x,1060));x+=w+16
-o.crop((0,0,2000,1480)).save(O+'80_MAU_CO_GANG.png')
+# hàng đai lưng: master không có dải nào sau hông
+L=Image.new('RGB',(2000,470),'white');e=ImageDraw.Draw(L);e.text((30,8),'ĐAI ĐÚNG: chỉ ôm eo',fill=(0,120,40),font=f(34));e.text((560,8),'SAI: dải vải bay sau hông (khoanh hồng). Xóa hết, đỏ hay nâu',fill=(190,20,20),font=f(34))
+N=Image.open(O+'1_NHAN_VAT.png').convert('RGB').crop((560,540,940,840));L.paste(N.resize((494,390),3),(30,65))
+KH=((2,122,240,238),(38,98,228,312),(25,110,300,255))   # khoanh đúng dải vải, không chạm nơ cổ tay
+for k,(n,x0,y0) in enumerate((('dam2',0,.52),('bay2b',.08,.45),('nem2',.05,.44))):
+    im=T[n];w=round(im.height*.42);c=im.crop((round(im.width*x0),round(im.height*y0),round(im.width*x0)+w,round(im.height*y0)+round(w*.85))).resize((460,390),3);q=ImageDraw.Draw(c);q.ellipse(KH[k],outline=(255,0,200),width=8);L.paste(c,(560+k*478,65))
+P=Image.new('RGB',(2000,1950),'white');P.paste(o.crop((0,0,2000,1480)),(0,0));P.paste(L,(0,1480));P.save(O+'80_MAU_CO_GANG.png')
+H=Image.open(O+'72_BAT_QUAI_DUNG_SAI.png').convert('RGB');H=H.crop((0,0,1536,1130)) ;P=Image.new('RGB',(1536,1500),'white');P.paste(H,(0,0));P.paste(L.resize((1536,361),3),(0,1135));P.save(O+'73_BAT_QUAI_VA_DAI.png')
