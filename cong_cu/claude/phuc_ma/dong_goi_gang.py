@@ -92,10 +92,21 @@ def xep(rec,W):
   A=Image.new('RGBA',(W,y+h))
   for r in rec:A.paste(r['im'],r['p'])
   return A
+# ĐỨNG THỞ: 10 khung suy từ MỘT hình đứng (3 hình vẽ riêng xê dịch từng chi tiết nên cứ nhấp nhô). Bàn chân, ống chân đứng im; ngực, vai, đầu lún 1,6 px; găng trễ nhịp; đuôi tóc đưa nhẹ. Nắn trên ảnh gốc lớn rồi mới thu
+q0=key('B3_dung.png')[0].astype('float32');z=3.52;H,W=q0.shape[:2];Y,X=np.mgrid[0:H,0:W].astype('float32');cao=(H-Y)/z;x_=X/z
+em=lambda v,a,b:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))
+than=em(cao,42,128);gang=em(cao,72,88)*(1-em(cao,122,134))*np.clip(em(-x_,-44,-30)+em(x_,84,94),0,1);toc=em(-x_,-46,-14)*em(cao,112,150)
+SO=10
+for k in range(1,SO):
+    p_=2*np.pi*k/SO;hit=lambda t:(1-np.cos(t))/2
+    dy=1.6*than*hit(p_)+0.9*gang*(hit(p_-.55)-hit(p_)-hit(-.55));dx=1.5*toc*(np.sin(p_-.9)+np.sin(.9))
+    w=cv2.remap(q0,(X-dx*z).astype('float32'),(Y-dy*z).astype('float32'),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT);w=np.clip(w,0,None);w[...,3]=np.minimum(w[...,3],1)
+    m=thu(w,z);a=chinh_do(go_tim(np.ascontiguousarray(keo5(np.array(m),G,round(m.height*.38)))),GD);F['tho%d'%k]={'im':Image.fromarray(a),'ox':F['dung1']['ox'],'oy':-m.height}
+del F['dung2'],F['dung3']
 del F['b1']   # bỏ: dáng dài người, tay to; đòn đấm tay gần lấy đà bằng lh1
 ten=list(F);rec=[F[n] for n in ten];A=xep(rec,2048);O=R+'game/assets_v2/phuc_ma/';A.save(O+'atlas.webp',lossless=True,quality=90,method=6)
 i=lambda *a:[ten.index(n) for n in a]
-an={'idle':{'f':i('dung1','dung2','dung1','dung3'),'ms':[230,260,230,280]},'run':{'f':i(*['chay%d'%k for k in range(1,7)]),'ms':[80]*6},'run_stop':{'f':i('phanh','dung3'),'ms':[150,140]},
+an={'idle':{'f':i('dung1',*['tho%d'%k for k in range(1,SO)]),'ms':[170]*SO},'run':{'f':i(*['chay%d'%k for k in range(1,7)]),'ms':[80]*6},'run_stop':{'f':i('phanh','dung1'),'ms':[150,140]},
  'punch_left':{'f':i('a1','a2'),'ms':[60,240]},'punch_right':{'f':i('lh1','b2'),'ms':[60,240]},'kick':{'f':i('da1','da2','da3'),'ms':[120,200,100]},'hit':{'f':i('dau1','dau2'),'ms':[170,250]},
  'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'bay':{'f':i('bay1','bay2','bay2b','bay3'),'ms':[70,200,70,130]},'dam':{'f':i('dam1','dam1b','dam2','dam3'),'ms':[90,50,220,130]},'lien':{'f':i(*['lh%d'%k for k in range(1,9)]),'ms':[90]*8},'slam':{'f':i('x1','x2'),'ms':[380,420]}}
 D={'f':[[*r['p'],*r['im'].size,r['ox'],r['oy'],*r.get('fist',[])] for r in rec],'an':an}
