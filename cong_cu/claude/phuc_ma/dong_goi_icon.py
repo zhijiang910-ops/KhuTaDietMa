@@ -11,3 +11,6 @@ i=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_4_noi_tai_gpt_v2.png').convert('R
 for k,t in enumerate(['tc_pas3','tc_pas_iron_body','tc_pas4','tc_pas5']):
   c=i.crop((k%2*627,k//2*627,k%2*627+627,k//2*627+627));L=np.array(c).max(2).astype(int);ys,xs=np.nonzero(L>60);b=[np.quantile(xs,.001),np.quantile(xs,.999),np.quantile(ys,.001),np.quantile(ys,.999)];s=max(b[1]-b[0],b[3]-b[2])+8;x,y=(b[0]+b[1]-s)/2,(b[2]+b[3]-s)/2
   o=Image.new('RGB',(round(s),)*2);o.paste(c,(round(-x),round(-y)));o=o.resize((256,256),Image.LANCZOS);F=R+f'game/assets/ui/quyen/{t}.webp';o.save(F,quality=93,method=6);print(t,'ô cắt',round(s),os.path.getsize(F)//1024,'KB')
+"""Lướt: 4 phương án (2x2 ô 627), PA = số phương án đang dùng (1 hổ phóng, 2 hạt châu, 3 sóng lửa, 4 vằn lửa)"""
+PA=1;k=PA-1;i=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_LUOT_4_phuong_an_gpt.png').convert('RGB');c=i.crop((k%2*627,k//2*627,k%2*627+627,k//2*627+627))
+L=np.array(c).max(2);ys,xs=np.nonzero(L>110);q=lambda v:(np.quantile(v,.003),np.quantile(v,.997));a,b=q(xs);u,v=q(ys);s=(b-a)*1.03;o=Image.new('RGB',(round(s),)*2);o.paste(c,(round(s/2-(a+b)/2),round(s/2-(u+v)/2)));o.resize((256,256),Image.LANCZOS).save(R+'game/assets/ui/quyen/qc_dash.webp',quality=93,method=6);print('qc_dash phương án',PA,'ô cắt',round(s))
