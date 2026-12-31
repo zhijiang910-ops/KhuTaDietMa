@@ -8,7 +8,7 @@ Unit 20/20, p0 14/14, parity quyen_kit lệch 0. Đo bằng `cong_cu_kiem/truot.
 Cần 12 dáng chạy đấm (`PROMPT_CHAY_DAM.md`): bản 2 dùng hình chạy thật: 64 + 65 (tấm A, tay XA), 64 + 66 (tấm B, tay GẦN). BỎ đề xuất tấn bộ 4 dáng: F không cần nữa, còn A B thì bước nhích nhỏ không theo kịp tốc độ chạy.
 
 ## Chờ hình
-1. Chạy đấm 12 dáng, bản 2 (ở trên); bản 1 hỏng vì sơ đồ ghép còn mảnh vụn.
+1. Chạy đấm: tấm B (tay GẦN) đã có `bo_gang/D9_chay_dam_gan_TAY_DAI.png`, đạt trừ tay dài 1/4, chờ bản sửa (67 + 68); tấm A (tay XA) chưa có. Prompt bản 2 (ở trên); bản 1 hỏng vì sơ đồ ghép còn mảnh vụn.
 2. Hổ quyền F: ĐÃ VÀO GAME (31/12, `vfx_qfcv/F_ho_quyen_tach_gpt.png`, `dong_goi_f_ho.py`): gồng lửa một tay 3 cỡ, chớp, hổ bật, gầm, rã. Trong game bỏ dáng tóc dựng hai tay (`vansuc` 1), gồng 0,28 giây. Chờ chủ game xem clip.
 3. Dáng 4 vận sức: `PROMPT_DANG_4.md`: 57, 11, 1. Có thì thêm vào giữa dáng 3 và 5 của `vansuc`.
 4. Ấn + vuốt (`PROMPT_AN_VUOT.md`: 55, 50), hổ hống (`PROMPT_HO_HONG.md`: 56, 25). Chủ game chưa nhận nội dung hai prompt này.
