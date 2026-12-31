@@ -238,9 +238,9 @@
     var g0 = c.globalAlpha, day = P.chauDay ? Math.max(0, 1 - (G.t - P.chauDay) / 0.45) : 0; c.save(); c.translate(0, -50 * m); c.scale(m, m); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     for (i = 0; i < Math.min(6, N); i++) {
       a = q + i * 1.0472; sn = Math.sin(a); if (sn >= 0 !== !!truoc) continue; muc = Math.min(2, Math.floor((N - 1 - i) / 6)); bat = (N - 1) % 6 === i && G.t - hT < 0.3 && G.t >= hT ? 1 - (G.t - hT) / 0.3 : 0;
-      z = (1 + 0.16 * sn) * (1 + 0.55 * bat); x0 = Math.cos(a) * 56 * (1 + 0.25 * day); y0 = sn * 17 + 5 * Math.sin(G.t * 2.4 + i * 2.1);
-      if (muc || bat) { w = (muc === 2 ? 40 : 28) * z; c.globalCompositeOperation = 'lighter'; c.globalAlpha = g0 * (muc === 2 ? 0.5 + 0.12 * Math.sin(G.t * 9 + i) : 0.32); c.drawImage(hao, x0 - w / 2, y0 - w / 2, w, w); c.globalCompositeOperation = 'source-over'; }
-      w = 0.29 * z * (1 + 0.2 * day); c.globalAlpha = g0; var fr = muc < 2 ? muc : 2 + Math.floor(G.t * 11 + i * 1.7) % 4; c.drawImage(S.bimg, fr * 100, 0, 100, 148, x0 - 50 * w, y0 - 108 * w, 100 * w, 148 * w);/* mỗi hạt lệch nhịp lửa */
+      z = (1 + 0.16 * sn) * (1 + 0.35 * bat); x0 = Math.cos(a) * 56 * (1 + 0.25 * day); y0 = sn * 17 + 5 * Math.sin(G.t * 2.4 + i * 2.1);
+      if (muc || bat) { w = (muc === 2 ? 26 : 19) * z; c.globalCompositeOperation = 'lighter'; c.globalAlpha = g0 * (muc === 2 ? 0.5 + 0.12 * Math.sin(G.t * 9 + i) : 0.32); c.drawImage(hao, x0 - w / 2, y0 - w / 2, w, w); c.globalCompositeOperation = 'source-over'; }
+      w = 0.19 * z * (1 + 0.2 * day); c.globalAlpha = g0; var fr = muc < 2 ? muc : 2 + Math.floor(G.t * 11 + i * 1.7) % 4; c.drawImage(S.bimg, fr * 100, 0, 100, 148, x0 - 50 * w, y0 - 108 * w, 100 * w, 148 * w);/* mỗi hạt lệch nhịp lửa */
     }
     c.restore();
   };

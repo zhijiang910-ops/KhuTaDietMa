@@ -77,3 +77,4 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - X Phục Ma Trấn Ngục Ấn: bỏ phần đỡ đòn (cộng 12% Máu tối đa, vùng hồi máu, vùng làm chậm), bù bằng sát thương ×1,25; vùng trúng = đúng vết bàn tay trên đất (elip 190 x 118, trước là vòng tròn 220); kích nổ mọi ấn trong vùng; vòng sao Bắc Đẩu dưới đất thay bằng vòng lửa.
 - Lướt La Hán Bộ: né và xuyên quái, mỗi con bị xuyên trúng 60% ATK, 1 ấn, có hạt châu. Bỏ giảm 25% sát thương và bỏ bùa nổ. Hình: vệt gió đồng + một vệt ngọc.
 - Hạt châu: tấm `vfx_qfcv/HAT_CHAU_gpt.png` (đủ thường, sáng, cháy 4 khung), mỗi hạt cháy lệch nhịp.
+- Hạt châu thu nhỏ còn 2/3 (chủ game: to quá che quái và nhân vật).
