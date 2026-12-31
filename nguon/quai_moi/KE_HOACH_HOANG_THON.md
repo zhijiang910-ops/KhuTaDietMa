@@ -34,3 +34,15 @@ Chiều cao từng con: `cong_cu/claude/phuc_ma/bang_cao.json` (mỗi con một 
 ## Đòn của Thủ Lĩnh Âm Binh (số TẠM, `thuLinhDanh` trong `core/ai.js`)
 - Đâm thẳng: báo 0,75 giây. Lao thương: người chơi ở xa 195–340 px, báo 0,85 giây rồi lao tới. Ba nhát xòe: khi dưới nửa máu, ba vệt lần lượt 0,70 / 0,95 / 1,20 giây.
 - Vệt đâm: hàng 4 của `vfx_quai.webp`, vẽ ở `QM.veVfx`. Choáng thì ngắt được cú lao.
+
+## Tầm đánh từng quái (chủ game 31/12: không áp sát gây rối mắt; ra khỏi tầm thì dí theo)
+Khai báo `ET[loại].tam` (khoảng cách ra đòn) và `ET[loại].kc` (khoảng cách gần nhất được đứng), px, số TẠM. Tinh Anh x1,2. Quái mới BẮT BUỘC có `kc`.
+| Quái | Ra đòn | Đứng gần nhất |
+|---|---|---|
+| Người Giấy | 62 | 52 |
+| Cương Thi | 70 | 58 |
+| Vại Ma | nổ 125 | 60 |
+| Kẻ Dắt Xác | nện khi còn 108 | 76 |
+| Thủ Lĩnh | 195, lao 340 | 92 |
+| Ma Nữ, Đèn Lồng | bắn xa | 105 |
+Luật ở `core/ai.js`: `theoHong` (dí tới hai bên hông), `giuKC` (đẩy lùi êm khi quá sát, đứng dưới chân thì trượt sang hông).

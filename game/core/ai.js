@@ -70,20 +70,27 @@ function caiTick(dt){/* mỗi khung, trước vòng updEnemy: cấp Melee/Ranged
  for(const e of X.G.enemies){if(!e.dead&&!e._di&&!e.amG&&!e.boss)amc+=caiCost(e.type);if(e.dead||!e._cai)continue;
   if(e._tk){if(e.st==='wind'||e._tkT>0){hm++;if(e.st!=='wind'){e._tkT-=dt;if(e._tkT<=0)e._tk=false}}else e._tk=false}
   if(e._tr){if(e.st==='wind')hr++;else e._tr=false}
-  if(e._caiM&&!e._tk&&e.st==='move'&&e.stun<=0&&!(e.rec>0)&&e.cd<=0){const d=Math.hypot(X.P.x-e.x,X.P.y-e.y);if(d<e.r+X.P.r+100)cand.push([d,e])}}
+  if(e._caiM&&!e._tk&&e.st==='move'&&e.stun<=0&&!(e.rec>0)&&e.cd<=0){const d=Math.hypot(X.P.x-e.x,X.P.y-e.y);if(d<(X.ET[e.type].tam?tamDanh(e)+130:e.r+X.P.r+100))cand.push([d,e])}}
  if(hm<tm&&cand.length){cand.sort((a,b)=>a[0]-b[0]);for(let i=0;i<cand.length&&hm<tm;i++){cand[i][1]._tk=true;cand[i][1]._tkT=2.2;hm++}}
  X.G._amC=amc;C.tm=hm;C.rf=hr;C.maxTm=Math.max(C.maxTm,hm);C.maxRf=Math.max(C.maxRf,hr);C.rfMax=rf;C.tmMax=tm}
+/* TẦM ĐÁNH RIÊNG (chủ game 31/12): ET[loại].tam = khoảng cách ra đòn, ET[loại].kc = khoảng cách gần nhất được đứng cạnh người chơi. Tinh Anh to hơn nên x1,2 */
+function tamDanh(e){return X.ET[e.type].tam*(e.ta?1.2:1)}
+function giuKC(e,dt){/* tới sát hơn kc thì bị đẩy lùi êm ra; đứng ngay dưới chân che mất người chơi thì trượt sang hông */
+ const D=X.ET[e.type];if(!D||!D.kc||e.dead||e._di||e._bay||e._lao||e.st==='lao')return;const k=D.kc*(e.ta?1.2:1),x=e.x-X.P.x,y=e.y-X.P.y,l=Math.hypot(x,y);if(l>=k)return;
+ const s=x<0||(x===0&&e.side<0)?-1:1,v=Math.min(k-l,(90+(k-l)*6)*dt);let px=x/(l||1),py=y/(l||1);if(Math.abs(px)<0.75)px+=s*0.9;const m=Math.hypot(px,py)||1;e.x+=px/m*v;e.y+=py/m*v}
+/* bám theo: ngoài tầm thì dí tới chỗ hai bên hông người chơi, trong tầm thì đứng lại đánh */
+function theoHong(e,k){const s=e.x<X.P.x?-1:1,lech=((e._sl||0)%3-1)*16,tx=X.P.x+s*k-e.x,ty=X.P.y+lech-e.y,l=Math.hypot(tx,ty);return l<5?[0,0]:[tx/l,ty/l]}
 function caiMelee(e,dt,d,ux,uy,dx,dy,art){/* trả [mx,my]; Aggro ≠ Attack Range; windup → hit-check hình học → recovery */
- const C=caiS(),atkR=e.r+X.P.r+18;let mx=0,my=0;
+ const C=caiS(),T=X.ET[e.type].tam?tamDanh(e):0,atkR=T?T:e.r+X.P.r+18;let mx=0,my=0;
  if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){/* đòn có thể HỤT nếu người chơi đã rời vùng/hướng trúng */
-   const reach=e.r+X.P.r+26,a=Math.atan2(X.P.y-e.y,X.P.x-e.x),ok=Math.hypot(X.P.x-e.x,X.P.y-e.y)<=reach&&Math.abs(X.angDiff(a,e.aAng))<1.15;
+   const reach=T?T+24:e.r+X.P.r+26,a=Math.atan2(X.P.y-e.y,X.P.x-e.x),ok=Math.hypot(X.P.x-e.x,X.P.y-e.y)<=reach&&Math.abs(X.angDiff(a,e.aAng))<1.15;
    e.st='move';e.rec=rng.range('ai',X.CAI_CFG.rec[0],X.CAI_CFG.rec[1]);e.cd=rng.range('ai',0.9,1.6);e._tk=true;e._tkT=e.rec;/* giữ token hết hồi chiêu để tránh đòn nối đòn */
    if(ok){X.hurtPlayer(e.dmg,e);C.hit++;e.contact=0.6}else{C.whiff++;emit('foe.whiff',{e})}}
   return[0,0]}
- if(e.rec>0){e.rec-=dt;return[-ux*0.25,-uy*0.25]}
+ if(e.rec>0){e.rec-=dt;return T?(d>T+40?[ux,uy]:[0,0]):[-ux*0.25,-uy*0.25]}
  if(e._tk&&d<=atkR+8&&e.cd<=0){e.st='wind';e.stT=art?Math.max(X.CAI_CFG.wind[0],art.anims.attack.impact/1000):rng.range('ai',X.CAI_CFG.wind[0],X.CAI_CFG.wind[1]);e.aAng=Math.atan2(dy,dx);return[0,0]}
- if(e._tk){mx=ux;my=uy}else{/* chờ lượt: Surround — giữ vòng quanh người chơi theo slot riêng, không chồng lên nhau */
-  const ring=e.r+X.P.r+54+(e._sl%3)*24;e._sa+=e.side*dt*0.22;
+ if(e._tk&&T&&d<T+90){const h=theoHong(e,T-6);mx=h[0];my=h[1]}else if(e._tk){mx=ux;my=uy}else{/* chờ lượt: Surround — giữ vòng quanh người chơi theo slot riêng, không chồng lên nhau */
+  const ring=T?T+44+(e._sl%3)*24:e.r+X.P.r+54+(e._sl%3)*24;e._sa+=e.side*dt*0.22;
   if(d>ring+40){const tx=X.P.x+Math.cos(e._sa)*ring-e.x,ty=X.P.y+Math.sin(e._sa)*ring-e.y,td=Math.hypot(tx,ty)||1;mx=tx/td;my=ty/td;if(d>ring*3){mx=ux;my=uy}}
   else if(d<ring-18){mx=-ux*0.5;my=-uy*0.5}else{mx=-uy*0.3*e.side;my=ux*0.3*e.side}}
  /* Separation mềm: đẩy ra khỏi quái lân cận (tái dùng lưới enemiesIn) */
@@ -179,7 +186,7 @@ function updEnemy(e,dt){
     if(X.ET[e.type]&&X.ET[e.type].dem){/* 31/12 Vại Ma: áp sát lần đầu thì đếm ngược, vẫn bám theo; chưa bị giết khi về 0 thì nổ lớn */
      const D=X.ET[e.type];if(e.demT==null){if(d<D.ganR)e.demT=D.dem}
      else{e.demT-=dt;if(e.demT<=0){e.dead=true;if(X.G.corpses.length<60)X.G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f,t:0,blast:true});if(Math.hypot(X.P.x-e.x,X.P.y-e.y)<D.noR)X.hurtPlayer(e.dmg*D.noX,null);emit('foe.explode',{e});break}}
-     if(d>e.r+X.P.r+14){mx=ux;my=uy}break}
+     if(D.kc?d>D.kc+6:d>e.r+X.P.r+14){mx=ux;my=uy}break}
     if(e.st==='fuse'){e.stT-=dt;if(e.stT<=0){e.dead=true;if(art&&X.G.corpses.length<60)X.G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f,t:0,blast:true});if(Math.hypot(X.P.x-e.x,X.P.y-e.y)<82)X.hurtPlayer(e.dmg,null);emit('foe.explode',{e})}}
     else{const a=Math.atan2(dy,dx)+Math.sin(X.G.t*4+e.ph)*0.6;mx=Math.cos(a);my=Math.sin(a);if(d<62){e.st='fuse';e.stT=0.75}}break;
    case'thrust':if((X.ET[e.type]||{}).bo){const r=thuLinhDanh(e,dt,d,ux,uy,dx,dy);mx=r[0];my=r[1];break}
@@ -194,7 +201,7 @@ function updEnemy(e,dt){
     else if(e.st==='dash'){e.stT-=dt;e.x+=Math.cos(e.aAng)*560*dt;e.y+=Math.sin(e.aAng)*560*dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2.5,3.5)}}
     else if(d<280&&e.cd<=0){e.st='wind';e.stT=0.55;e.aAng=Math.atan2(dy,dx);X.G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:320,w:30,T:0.55,t:0,dmg:0})}
     else{mx=ux;my=uy}break;
-   case'slammer':if(X.ET[e.type].slR){/* Kẻ Dắt Xác (quái thường): nện chuông ngay trước mặt, vùng nhỏ */const D=X.ET[e.type],R=D.slR*(e.ta?1.35:1);if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2.6,3.6)}}else if(d<R+46&&e.cd<=0){const q=Math.min(d,44);e.st='wind';e.stT=0.85;e.f=dx<0?-1:1;X.G.haz.push({kind:'circle',x:e.x+ux*q,y:e.y+uy*q,r:R,T:0.85,t:0,dmg:e.dmg*1.3,src:e,slam:1})}else if(d>58){mx=ux;my=uy}else{e.f=dx<0?-1:1;if(d<46){mx=-ux*0.6;my=-uy*0.6}}break}/* giữ khoảng cách, không đứng đè lên người chơi */
+   case'slammer':if(X.ET[e.type].slR){/* Kẻ Dắt Xác (quái thường): nện chuông ngay trước mặt, vùng nhỏ */const D=X.ET[e.type],R=D.slR*(e.ta?1.35:1);if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2.6,3.6)}}else if(d<R+46&&e.cd<=0){const q=Math.min(d,44);e.st='wind';e.stT=0.85;e.f=dx<0?-1:1;X.G.haz.push({kind:'circle',x:e.x+ux*q,y:e.y+uy*q,r:R,T:0.85,t:0,dmg:e.dmg*1.3,src:e,slam:1})}else{const k=D.kc*(e.ta?1.2:1);if(d>k+60){mx=ux;my=uy}else{const h=theoHong(e,k+4);mx=h[0];my=h[1]}if(Math.abs(dx)>4)e.f=dx<0?-1:1}break}
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',3.5,4.5)}}
     else if(d<270&&e.cd<=0){e.st='wind';e.stT=1;X.G.haz.push({kind:'circle',x:X.P.x,y:X.P.y,r:95,T:1,t:0,dmg:e.dmg*1.4,src:e,slam:1})}
     else{mx=ux;my=uy}break;
@@ -207,6 +214,7 @@ function updEnemy(e,dt){
   e.x+=mx*sp*nv*dt;e.y+=my*sp*nv*dt;if(e._cai&&!e._di&&e.st==='move'&&nv>0.3)caiStuck(e,mx,my,sp*nv,dt);
   if(Math.abs(mx)>0.1&&!(X.ET[e.type]||{}).giu)e.f=mx>0?1:-1;
  }
+ if(X.ET[e.type]&&X.ET[e.type].kc)giuKC(e,dt);
  e.x+=e.kx*dt;e.y+=e.ky*dt;const dk=Math.max(0,1-7*dt);e.kx*=dk;e.ky*=dk;
  if(!e.boss){for(const o of X.enemiesIn(e.x,e.y,e.r)){if(o===e||o.boss)continue;const ox=e.x-o.x,oy=e.y-o.y,od=Math.hypot(ox,oy)||0.1,ov=e.r+o.r-od;if(ov>0){e.x+=ox/od*ov*0.5;e.y+=oy/od*ov*0.5}}}
  e.x=X.clamp(e.x,20,X.AW-20);e.y=X.clamp(e.y,(X.G&&X.MAPS[X.G.cfg.map]&&X.MAPS[X.G.cfg.map].minY)||20,X.AH-20);if(!e.boss||X.HT.on||X.MAPS[X.G.cfg.map].mask)X.solidPush(e,X.HT.on?Math.min(e.r*0.8,30):e.r*0.8);

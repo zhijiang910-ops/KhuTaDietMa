@@ -1,6 +1,6 @@
 # Prompt VFX quái Hoang Thôn, gửi ChatGPT (31/12/2026)
 Chủ game: VFX để ChatGPT vẽ, Claude không tự tạo thêm. Quái dùng VFX nhẹ, càng đơn giản càng tốt.
-Bản 1 (`VFX_QUAI_4x4.png`) đã ráp, TẠM: nét pixel vuông, lệch VFX nhân vật chính (lỗi do prompt cũ ghi "pixel mịn"). Bản 2 bên dưới kèm `VFX_MAIN_net_mau.png` rồi `VFX_QUAI_4x4.png`. Có ảnh mới: thay `VFX_QUAI_4x4.png`, chạy `cong_cu/claude/phuc_ma/dong_goi_vfx_quai.py`, tăng `?v=`. Ma Nữ, Đèn Lồng, trùm: chờ có hình rồi mới làm.
+Bản 2 (31/12, cùng nét VFX main) ĐÃ VÀO GAME, là sheet dùng chung cho mọi quái thường: `VFX_QUAI_4x4.png` → `cong_cu/claude/phuc_ma/dong_goi_vfx_quai.py` → `vfx_quai.webp`. Không vẽ thêm cho quái thường.
 
 ```
 Có 2 ảnh kèm. Ảnh 1 là hiệu ứng chiêu của nhân vật chính, đây là CHUẨN NÉT VẼ. Ảnh 2 là sheet hiệu ứng của quái đang bị lệch nét. Vẽ lại Ảnh 2: giữ nguyên bố cục lưới 4 cột x 4 hàng, thứ tự, hướng và ý tưởng từng ô, nhưng đổi hết sang nét vẽ của Ảnh 1.
