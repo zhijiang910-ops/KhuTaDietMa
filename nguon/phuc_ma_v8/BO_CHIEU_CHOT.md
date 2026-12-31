@@ -38,3 +38,4 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Cú móc F XONG: `vfx_qfcv/F_cu_moc_9_khung_gpt.png`, 9 khung vẽ sẵn, dùng nguyên khung, gốc lửa dính nắm tay. Bản dựng bằng code đã bỏ theo ý chủ game.
 - Luật prompt VFX (chủ game 31/12): mỗi prompt VFX phải kèm ảnh SƠ ĐỒ từng khung như `goi_gpt/27_SO_DO_DAM_MOC.png` (đường đi, chỗ bắt đầu ở bộ phận ra đòn, đầu nằm đâu, tan từ đâu).
 - (31/12) F cú móc: 12 khung (vfx_f_moc khung 1-3 kéo vệt lửa + vfx_f_ho 9 khung hổ gầm rồi tan, dong_goi_f_ho.py), tổng 1,36 giây, thân hổ chữ S đi qua nắm tay.
+- (31/12) LUẬT chủ game: hổ/lửa của cú móc phải đi THEO HƯỚNG CÁNH TAY, đầu hổ phóng ra từ nắm đấm chếch lên; cấm cổ bẻ ngược chữ S. Bản chữ S trong game là tạm, chờ tấm mới theo 30_SO_DO_HO_THEO_TAY.
