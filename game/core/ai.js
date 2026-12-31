@@ -168,7 +168,7 @@ function updEnemy(e,dt){
     else{const a=Math.atan2(dy,dx)+Math.sin(X.G.t*4+e.ph)*0.6;mx=Math.cos(a);my=Math.sin(a);if(d<62){e.st='fuse';e.stT=0.75}}break;
    case'thrust':
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=1.8;e.kx+=Math.cos(e.aAng)*220;e.ky+=Math.sin(e.aAng)*220}}
-    else if(d<125&&e.cd<=0&&(!e._cai||e._di||e._tk)){e.st='wind';e.stT=0.6;e.aAng=Math.atan2(dy,dx);X.G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:140,w:36,T:0.6,t:0,dmg:e.dmg,src:e})}
+    else if(d<((X.ET[e.type]||{}).dam||125)&&e.cd<=0&&(!e._cai||e._di||e._tk)){const D=X.ET[e.type]||{};e.st='wind';e.stT=D.damT||0.6;e.aAng=Math.atan2(dy,dx);X.G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:D.damL||140,w:D.damW||36,T:D.damT||0.6,t:0,dmg:e.dmg,src:e})}
     else if(d>66){mx=ux;my=uy}break;
    case'ranged':
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2,2.8);const a=Math.atan2(X.P.y-(e.y-18),dx);const D=X.ET[e.type]||{},N=e.fan||D.fan||1,V=D.psp||235,sF=e.fsp||D.fsp||0;for(let q=0;q<N;q++){const b=a+(q-(N-1)/2)*sF;X.G.eproj.push({x:e.x,y:e.y-18,vx:Math.cos(b)*V,vy:Math.sin(b)*V,r:8,dmg:e.dmg,life:3,pt:e.type==='xa',src:e,dan:D.dan})}emit('foe.shoot',{e})}}
