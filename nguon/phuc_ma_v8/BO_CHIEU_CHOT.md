@@ -27,3 +27,5 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Chiêu F XONG (31/12): `vfx_qfcv/F_ho_tay_tran_gpt.webp`, 10 cú = mỗi cú phóng ĐÚNG MỘT nắm tay trần đeo tràng hạt rồi tan, cú sau ở độ cao khác (không vẽ cả chùm một lúc), cú móc = mãnh hổ lửa vồ lên (vẽ trên lớp số sát thương). Chủ game dặn lửa đừng gắt: sáng .93, đục .9. Bản quyền phong xé gió (`goi_gpt/PROMPT_VFX_F_HO.md`) để dành nếu muốn đổi loạt đấm.
 - Tiến độ: Q, C xong; F xong; tiếp theo V.
 - Mẫu tham khảo chủ game thích (31/12): hổ lửa nguyên con trong Where Winds Meet, youtube pptZE8f0rQk phút 6:30. Học cái hay (vằn tối trên thân lửa, viền sáng, đủ thân và chân), không chép hình. Đề xuất dùng cho Phục Hổ Hống, chờ chốt.
+- Soi video mẫu (31/12): lúc trúng đòn là chùm lửa trắng nóng nổ TRƯỚC nắm tay, rồi mới hiện đầu hổ trong chùm nổ; lửa bám theo cánh tay; hổ nguyên con phóng riêng bên cạnh; mép màn hình ửng đỏ. Áp cho Phục Hổ Hống và V sau này.
+- Loạt đấm F: chờ hình từng quyền theo `goi_gpt/PROMPT_VFX_F_TUNG_QUYEN.md` (mỗi ô một quyền: bật ra, chạm, tan).
