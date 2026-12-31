@@ -1,9 +1,9 @@
 # Prompt VFX quái Hoang Thôn, gửi ChatGPT (31/12/2026)
 Chủ game: VFX để ChatGPT vẽ, Claude không tự tạo thêm; vệt đâm `vet_dam.webp` của Thủ Lĩnh chỉ là bản TẠM. Quái dùng VFX nhẹ, càng đơn giản càng tốt.
-Kèm một ảnh quái đã duyệt (`CUONG_THI_mau.png`) để lấy nét. Ma Nữ, Đèn Lồng, trùm: chờ có hình rồi mới làm.
+Kèm `VFX_QUAI_anh_kem.png` (4 con, mỗi con khung lấy đà và khung ra đòn). Ma Nữ, Đèn Lồng, trùm: chờ có hình rồi mới làm.
 
 ```
-Vẽ một sprite sheet hiệu ứng đòn đánh cho quái trong game hành động 2D kinh dị dân gian phương Đông. Nét vẽ và độ chi tiết giống ảnh kèm: vẽ tay kiểu pixel mịn, u ám. CHỈ vẽ hiệu ứng, không vẽ nhân vật, không vẽ tay chân, không vẽ vũ khí.
+Vẽ một sprite sheet hiệu ứng đòn đánh cho quái trong game hành động 2D kinh dị dân gian phương Đông. Ảnh kèm là 4 con quái, mỗi con hai tư thế lấy đà và ra đòn, thứ tự hàng trùng với thứ tự hiệu ứng bên dưới; dùng nó để lấy nét vẽ, màu và hướng đòn (quái quay sang TRÁI). Đừng vẽ lại quái. CHỈ vẽ hiệu ứng, không vẽ nhân vật, không vẽ tay chân, không vẽ vũ khí.
 Lưới 4 cột x 4 hàng, 16 ô vuông bằng nhau, nền ĐEN TUYỀN #000000 toàn ảnh. Không kẻ ô, không chữ, không số, không khung viền. Mỗi hiệu ứng nằm gọn giữa ô, cách mép ít nhất 10%, không tràn sang ô bên.
 Yêu cầu chung: thật ĐƠN GIẢN và nhẹ, một hình chính rõ ràng, rất ít mảnh vụn, không hào quang lớn, không khói dày, không vòng phép, không chữ bùa. Mỗi hàng là 4 khung liên tiếp của MỘT hiệu ứng, cùng tâm, cùng cỡ: (1) vừa hiện, (2) rõ và to nhất, (3) đứt đoạn, (4) gần tan hết.
 
