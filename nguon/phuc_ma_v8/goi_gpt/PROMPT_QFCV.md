@@ -14,7 +14,7 @@ ChatGPT vẽ. Đính kèm `1_NHAN_VAT.png`, `11_BANG_GANG.png`. Vẽ tấm 1 xon
 ## Bộ chiêu mới (chủ game 31/12: "nhiều skill đấm đá cho đã mắt"; bỏ ý quăng tràng hạt, bỏ Q chưởng và F dậm đất)
 - Q PHỤC MA NIỆM CHÂU: ném vòng tràng hạt, xoáy tại chỗ rồi trôi chậm tới (xem BO_CHIEU_CHOT.md).
 - F LIÊN HOÀN PHỤC MA QUYỀN: ~10 cú trong quạt trước mặt, mỗi cú lấn tới, bám mục tiêu; cú cuối móc ngược hất tung, nổ ấn.
-- C MÃNH HỔ PHI CƯỚC, 2 nhịp: bay đá ~340 px xuyên quái thường, dừng sát Tinh Anh/Trùm; bấm lần 2 TOÀN PHONG CƯỚC xoay đá vừa đi vừa hút quái, khắc ấn. Bỏ đá móc.
+- C PHỤC HỔ PHI CƯỚC, 2 nhịp: bay đá choáng mục tiêu; bấm lần 2 dậm chân gom quái. Bỏ toàn phong cước.
 - V KIM CANG NỘ (thay hộ thể): đập găng, xóa khống chế, 6 giây +30% tốc đánh, +20% sát thương, hút máu 8%. Không khiên, không phản đòn.
 - X cự chưởng: giữ hình; bỏ phần cộng theo Máu tối đa và vùng hồi máu, dồn vào sát thương.
 - CLASS = CẬN CHIẾN DPS, không còn tank (chủ game 31/12). Bỏ hết khiên, khiêu khích, sát thương theo Máu tối đa, phản đòn. Sống nhờ đánh nhanh, hút máu, lướt.
@@ -32,29 +32,28 @@ ChatGPT vẽ. Đính kèm `1_NHAN_VAT.png`, `11_BANG_GANG.png`. Vẽ tấm 1 xon
 6. Móc ngược: cả người bật thẳng lên rời đất, tay GẦN đấm vút qua đầu, đầu ngửa nhìn lên, tóc và vạt áo kéo xuống dưới, miệng hét.
 ```
 
-## Tấm 2: C nhịp 2 TOÀN PHONG CƯỚC (6 dáng, 3 cột 2 hàng)
+## Tấm 2: C (6 dáng, 3 cột 2 hàng)
 ```
-1. Lấy đà: xoay người về sau, gối gập, hai tay vung sang một bên.
-Khung 2 đến 5 là một vòng xoay đá liên tục, lặp được: thân xoay theo trục đứng, chân XA làm trụ hơi nhón gót, chân kia luôn duỗi thẳng ngang hông, hai tay dang giữ thăng bằng, tóc, đai, vạt áo xòe tròn theo chiều xoay:
-2. Chân đá duỗi sang PHẢI, thấy mặt nghiêng.
-3. Xoay một phần tư: chân đá hướng về phía người xem, thấy mặt chính diện.
-4. Xoay nửa vòng: chân đá duỗi sang TRÁI, thấy lưng và gáy.
-5. Xoay ba phần tư: chân đá hướng vào trong, khuất sau thân, thấy vai và lưng nghiêng.
-6. Kết: đá tống ngang bằng gót chân GẦN sang phải hết cỡ, thân ngả ra sau, hai tay thu, nghiến răng.
+HÀNG 1 — PHI CƯỚC:
+1. Bật nhảy: chân sau đạp đất, thân lao chếch lên về phải, gối GẦN co lên ngực, hai tay vung ra sau.
+2. Phi cước: cả người bay ngang trên không, chân GẦN duỗi thẳng đâm sang phải, bàn chân dựng đứng, chân XA co dưới thân, một nắm đấm thủ trước ngực, tóc, đai, vạt áo bay thẳng ra sau.
+3. Đáp đất: hai chân vừa chạm đất, gối gập sâu hấp thụ lực, một tay chống về trước giữ thăng bằng, tóc và vạt áo còn tung lên.
+HÀNG 2 — DẬM CHÂN (chân XA làm trụ, cùng một chỗ suốt 3 khung):
+4. Nhấc chân: đứng trên chân XA, gối GẦN nhấc cao ngang ngực, hai tay dang rộng hai bên, bàn tay xòe, hít hơi.
+5. Dậm: chân GẦN đạp thẳng xuống đất, hai chân mở trung bình tấn rất thấp, hai tay giật mạnh từ ngoài vào siết nắm đấm trước bụng như kéo mọi thứ về, mắt trừng, miệng hét, tóc và vạt áo bật tung lên.
+6. Dậy: thân dựng nửa chừng, hai tay về thế thủ, tóc và vạt áo rơi xuống.
 ```
 
-## Tấm 3: Q, C nhịp 1, V (8 dáng, 4 cột 2 hàng)
+## Tấm 3: Q và V (6 dáng, 3 cột 2 hàng)
 ```
-HÀNG 1 — NÉM TRÀNG HẠT (1 đến 3, KHÔNG vẽ tràng hạt, hai bàn chân cùng một chỗ) VÀ BẬT NHẢY (4):
+HÀNG 1 — NÉM TRÀNG HẠT (KHÔNG vẽ tràng hạt, hai bàn chân cùng một chỗ):
 1. Lấy đà: xoay người ra sau, tay GẦN vung ra sau ngang vai, bàn tay hơi khép như giữ vòng dây, tay XA đưa ra trước.
 2. Ném: xoay hông mạnh, tay GẦN vung ngang ra trước hết tầm, bàn tay mở xòe, thân đổ về trước, gối trước gập sâu, vạt áo xoay theo, miệng hét.
 3. Thu: tay GẦN rút về, thân dựng dần, tóc rơi về trước.
-4. Bật nhảy: chân sau đạp đất, thân lao chếch lên về phải, gối GẦN co lên ngực, hai tay vung ra sau.
-HÀNG 2 — PHI CƯỚC (5) VÀ HỘ THỂ (6 đến 8, hai bàn chân cùng một chỗ):
-5. Phi cước: cả người bay ngang trên không, chân GẦN duỗi thẳng đâm sang phải, chân XA co dưới thân, một nắm đấm thủ trước ngực, tóc, đai, vạt áo bay thẳng ra sau.
-6. Xuống trung bình tấn, hai găng dang rộng hai bên, hít hơi, ngực căng.
-7. Hai nắm đấm đập vào nhau trước ngực, thân gồng, mắt trừng, tóc và vạt áo bật tung.
-8. Thu tấn về thế thủ.
+HÀNG 2 — ĐẬP GĂNG (hai bàn chân cùng một chỗ):
+4. Xuống trung bình tấn, hai găng dang rộng hai bên, hít hơi, ngực căng.
+5. Hai nắm đấm đập vào nhau trước ngực, thân gồng, mắt trừng, tóc và vạt áo bật tung.
+6. Thu tấn về thế thủ.
 ```
 
 ## VFX Q: vòng tràng hạt (ChatGPT, đính kèm 15_PHONG_CACH_VFX.png)
