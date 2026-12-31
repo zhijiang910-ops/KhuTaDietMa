@@ -15,7 +15,9 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('C5_chuong',3.70,[('x1',('chan',-52),.44),('x2',('chan',-52),.57)]),
  ('C6_phanh_trung_don',3.18,[('phanh',('chan',-52),.40),('dau1',('chan',-50),.36),('dau2',('chan',-54),.44)]),
  ('C7_guc',2.98,[('guc1',('trai',-90),.41),('guc2',('trai',-102),.48),('guc3',('trai',-120),None)]),
- ('D1_nem_hat',3.03,[('nem1',('chan',-56),.38),('nem2',('chan',-56),.38),('nem3',('chan',-56),.38)])]
+ ('D1_nem_hat',3.03,[('nem1',('chan',-56),.38),('nem2',('chan',-56),.38),('nem3',('chan',-56),.38)]),
+ ('D2a_phi_cuoc',1.82,[('bay1',('trai',-82),.42),('bay2',('trai',-90),.48),('bay3',('trai',-80),.45)]),
+ ('D2b_dam',1.82,[('dam1',('trai',-93),.39),('dam2',('chan',-66),.40),('dam3',('chan',-56),.38)])]
 F={}
 for f,z,K in L:
   q=key(f+'.png');assert len(q)==len(K),(f,len(q))
@@ -29,6 +31,7 @@ for f,z,K in L:
     if n in('a2','b2'):
       al=np.array(m)[...,3]>128;al=al[round(m.height*.3):round(m.height*.55)];x=int(np.where(al.any(0))[0].max());y=np.where(al[:,x-6])[0];r['fist']=[x+ox,round(m.height*.3+(y.min()+y.max())/2)-m.height]
     if n=='da2':al=np.array(m)[...,3]>128;r['fist']=[int(np.where(al[round(m.height*.42):round(m.height*.58)].any(0))[0].max())-10+ox,-round(m.height*.485)]   # mũi bàn chân đá
+    if n=='bay2':r['oy']-=25;A_=np.array(m)[...,3]>128;r['fist']=[m.width-8+ox,-m.height-25+round(m.height*.63)]   # đang trên không; điểm đế giày
     F[n]=r;print(n,m.size,ox,r.get('fist',''))
 def xep(rec,W):
   x=y=h=0
@@ -43,7 +46,7 @@ ten=list(F);rec=[F[n] for n in ten];A=xep(rec,2048);O=R+'game/assets_v2/phuc_ma/
 i=lambda *a:[ten.index(n) for n in a]
 an={'idle':{'f':i('dung1','dung2','dung1','dung3'),'ms':[230,260,230,280]},'run':{'f':i(*['chay%d'%k for k in range(1,7)]),'ms':[80]*6},'run_stop':{'f':i('phanh','dung3'),'ms':[150,140]},
  'punch_left':{'f':i('a1','a2'),'ms':[60,240]},'punch_right':{'f':i('b1','b2'),'ms':[60,240]},'kick':{'f':i('da1','da2','da3'),'ms':[120,200,100]},'hit':{'f':i('dau1','dau2'),'ms':[170,250]},
- 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'slam':{'f':i('x1','x2'),'ms':[380,420]}}
+ 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'bay':{'f':i('bay1','bay2','bay3'),'ms':[70,200,150]},'dam':{'f':i('dam1','dam2','dam3'),'ms':[140,220,130]},'slam':{'f':i('x1','x2'),'ms':[380,420]}}
 D={'f':[[*r['p'],*r['im'].size,r['ox'],r['oy'],*r.get('fist',[])] for r in rec],'an':an}
 # ---- VFX A, B tả thực: mỗi khung 2 lớp (sau người, trước người), điểm gốc = đầu nắm đấm, 2 px ảnh = 1 px sprite
 sys.argv=['x','/tmp'];os.chdir(R)
