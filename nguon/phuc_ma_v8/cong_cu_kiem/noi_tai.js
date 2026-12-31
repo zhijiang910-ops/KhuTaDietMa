@@ -15,8 +15,8 @@ const r=await pg.evaluate(()=>{clearInterval(window.__auto);const E=x=>TDST.EV(x
  P.hp=S().hp*.3;const h0=P.hp;window.Q=e;const m0=e.hp;E("hit(Q,100,H({}),P.x,P.y)");ok('  hut mau 5%',Math.abs((P.hp-h0)/(m0-e.hp)-.05)<.02,((P.hp-h0)/(m0-e.hp)*100).toFixed(1)+'%');P.hp=S().hp;
  e=tha([[60,0]],{armor:50});let h=e.hp;window.Q=e;E("hit(Q,100,H({fcrit:1}),P.x,P.y)");const quaiThuong=e.brkT||0;e.elite=1;E("hit(Q,100,H({fcrit:1}),P.x,P.y)");ok('Ho Trao Liet Giap: bao kich chi xe giap Tinh Anh, 4 giay',!quaiThuong&&Math.abs((e.brkT||0)-4)<.1&&e.brk>=50,'quai thuong '+quaiThuong+', Tinh Anh '+e.brkT);
  C.a=1;P.kit.pas.find(x=>x.def.id==='tc_auto').on=true;E('recalc()');
- const thu=(ten,D,w,mong)=>{const e=tha(D,w);P.hongCd=0;const hs=C.giu.map(q=>q.hp);buoc(40);const tr=C.giu.filter((q,i)=>hs[i]-q.hp>0).length;ok('Phuc Ho Hong: '+ten,(tr>0)===mong,'trung '+tr+', hoi '+P.hongCd.toFixed(1))};
- thu('2 quai sat thi khong gam',[[60,0],[-60,0]],{},false);thu('3 quai sat thi gam',[[60,0],[-60,0],[0,50]],{},true);thu('1 Tinh Anh thi gam',[[120,0]],{elite:true},true);C.a=0;
+ const thu=(ten,D,mau,mong,nghi)=>{const e=tha(D);P.hp=S().hp*mau;P.hongCd=nghi||0;const hs=C.giu.map(q=>q.hp);buoc(40);const tr=C.giu.filter((q,i)=>hs[i]-q.hp>0).length;ok('Phuc Ho Hong: '+ten,(tr>0)===mong,'trung '+tr+', hoi '+P.hongCd.toFixed(1))};
+ thu('mau 50%, 3 quai sat: khong gam',[[60,0],[-60,0],[0,50]],0.5,false);thu('mau 15%, co quai gan: gam',[[60,0]],0.15,true);thu('mau 15% nhung dang hoi: khong gam',[[60,0]],0.15,false,10);thu('mau 15%, quai o xa: khong gam',[[320,0]],0.15,false);P.hp=S().hp;C.a=0;
  tha([[50,0]]);P.shield=null;C.b=1;P.kit.basic.cd=0;P.kit.basic.step=0;E('weaponForge=()=>6');let an=0;buoc(200,()=>{an=Math.max(an,C.giu[0].chuSa||0)});C.b=0;ok('Cu da C: khong khac an, khong khien, co hat chau',an===0&&!(P.shield&&P.shield.hp>0)&&P.chau>0,'an '+an+', hat '+P.chau);
  e=tha([[60,0]],{armor:0});window.Q=e;E('chuSaAdd(Q,1)');ok('Phuc Ma khong tao duoc an',!(e.chuSa>0),'an '+(e.chuSa||0));
  return out});

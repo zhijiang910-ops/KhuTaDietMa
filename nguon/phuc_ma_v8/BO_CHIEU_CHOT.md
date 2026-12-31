@@ -14,7 +14,7 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 | Nội tại 2 | Kim Cang Phá Tà | xuyên 20% giáp, +10% bạo kích |
 | Nội tại 3 | Phục Hổ Trảo (sửa 31/12) | quái thường +10% sát thương; Tinh Anh, Thủ Lĩnh, Trùm: bạo kích gọi vuốt hổ XÉ VỠ SẠCH GIÁP 4 giây, chờ 5 giây mới vỡ lại. Vuốt chỉ hiện lúc xé giáp (chủ game: hay nhưng hiện nhiều sợ nhàm). Không còn cào thêm 40% mỗi bạo kích |
 | Nội tại 4 | Xả Thân Hàng Ma | dưới 40% máu: hút máu gấp đôi, +15% sát thương |
-| Nội tại 5 | Phục Hổ Hống | từ 3 quái áp sát, hoặc có Tinh Anh, Trùm ở gần thì tự gầm: 120% ATK quanh người, choáng 0,6 giây; hồi 9 giây |
+| Nội tại 5 | Phục Hổ Hống | máu dưới 20% và có quái ở gần thì tự gầm: 120% ATK quanh người, choáng 0,6 giây; hồi 20 giây (đổi 02/01, trước là 3 quái áp sát, hồi 9 giây) |
 
 **BỎ ẤN (chủ game 31/12):** nhiều trigger quá lộn xộn, ấn để riêng cho Mao Sơn. Hạt châu là cơ chế duy nhất. Kim Cang Phá Tà luôn có, không cần điều kiện. Khung: 4 chủ động, 1 buff, 5 nội tại (Hổ Hống chủ game chuyển từ trigger sang nội tại), 1 Lướt. Mọi chỗ dưới đây còn nhắc ấn là cũ.
 
