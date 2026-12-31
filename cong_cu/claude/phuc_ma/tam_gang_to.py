@@ -23,7 +23,8 @@ for q in NO.values():cv2.fillPoly(T,[np.array(q,'int32')],(0,255,0))
 # mẫu bát quái: độ tối so với mặt đồng
 c=M[504:576,631:703].mean(2);nen=cv2.GaussianBlur(cv2.dilate(c,np.ones((9,9))),(0,0),6);R=cv2.resize(np.clip(c/nen,0,1),(288,288),interpolation=cv2.INTER_CUBIC)
 def ve(p,w=832,h=1664):
-    x0,y0=p['o'];D=cv2.warpAffine(T,np.float32([[s,0,-x0*s+20],[0,s,-y0*s+360]]),(w,h),flags=cv2.INTER_CUBIC,borderValue=(0,255,0));f=lambda x,y:((x-x0)*s+20,(y-y0)*s+360)
+    x0,y0=p['o'];T_=T.copy();T_[(832 if y0<800 else 1664):]=(0,255,0);T_[:(0 if y0<800 else 870)]=(0,255,0)   # không để đầu hàng dưới lọt vào
+    D=cv2.warpAffine(T_,np.float32([[s,0,-x0*s+20],[0,s,-y0*s+360]]),(w,h),flags=cv2.INTER_CUBIC,borderValue=(0,255,0));f=lambda x,y:((x-x0)*s+20,(y-y0)*s+360)
     if 'xa' in p:
         b,m=lop(M,XA);k=k0*s;X,Y=f(*p['xa']);# xóa tay cũ phần lòi ra
         a_,b_=f(505,412),f(620,528);u=D[int(a_[1]):int(b_[1]),int(a_[0]):];u[:]=(0,255,0);dan(D,b,m,[[k,0,X-975*k],[0,k,Y-533*k]])
