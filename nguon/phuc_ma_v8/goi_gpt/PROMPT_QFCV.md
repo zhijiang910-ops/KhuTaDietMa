@@ -1,32 +1,43 @@
 # Phục Ma nam: khung động tác Q F C V (31/12)
 ChatGPT vẽ. Đính kèm `1_NHAN_VAT.png`, `11_BANG_GANG.png`. Vẽ tấm 1 xong, chốt rồi mới tấm 2. VFX làm sau khi động tác đã chốt.
-Chiêu giữ cơ chế đang có: Q Hàng Ma Chưởng, F Toái Địa Thiên Cước, C Mãnh Hổ Vô Ảnh Cước (2 nhịp), V Kim Cang Hộ Thể.
 
 ## Luật chung (dán đầu mỗi tấm)
 ```
 Ảnh 1 là nhân vật gốc, ảnh 2 là bảng găng đã khóa. Vẽ spritesheet game của ĐÚNG nhân vật này: cùng mặt, tóc, áo, quần, dép, nét vẽ, bảng màu, cỡ đầu.
-- Ảnh ngang 1536x1024, nền xanh thuần #00FF00, 8 dáng chia 4 cột 2 hàng, không chữ, không kẻ khung, không bóng, không hiệu ứng, không khói bụi.
+- Ảnh ngang 1536x1024, nền xanh thuần #00FF00, số dáng và lưới ghi ở dưới, không chữ, không kẻ khung, không bóng, không hiệu ứng, không khói bụi.
 - Mọi dáng quay sang phải, cùng cỡ đầu, cùng tỉ lệ người, không chạm nhau, không chạm mép.
 - Các khung là chuyển động liên tiếp thật: thân, tóc, vạt áo, đai đều phải đổi theo lực. Tóc và vạt áo luôn trễ hơn thân một nhịp.
 - Găng đồng: bàn tay nào cũng đủ 4 ngón và 1 ngón cái (chỗ bị che thì không thấy), mu tay GẦN có tấm bát quái, cỡ găng bằng nhau ở mọi khung.
 - Sọc đỏ chỉ ở chân GẦN người xem.
 ```
 
-## Tấm 1: Q và F
+## Bộ chiêu mới (chủ game 31/12: "nhiều skill đấm đá cho đã mắt"; bỏ ý quăng tràng hạt, bỏ Q chưởng và F dậm đất)
+- Q Liên Hoàn Phục Ma Quyền: đấm liên hoàn ~10 cú trong quạt trước mặt, cú cuối móc ngược hất tung và nổ ấn.
+- F Toàn Phong Cước: xoay đá vòng tròn vừa đá vừa đi, hút quái vào, khắc ấn; cú cuối đá văng.
+- C lao rồi đá móc, V đập găng hộ thể, X cự chưởng: giữ. Số sát thương TẠM. CHƯA vào code, chờ hình.
+
+## Tấm 1: Q LIÊN HOÀN QUYỀN (6 dáng, 3 cột 2 hàng; hai bàn chân bám đất cùng một chỗ suốt khung 1-4)
 ```
-HÀNG 1 — CHƯỞNG ĐẨY (chân bám đất suốt 4 khung, hai bàn chân cùng một chỗ):
-1. Tụ lực: hạ tấn rộng, xoay hông ra sau, hai lòng bàn tay úp vào nhau ở hông sau như ôm quả cầu, đầu cúi, mắt nhìn tới.
-2. Bắt đầu đẩy: hông xoay về trước, hai tay lướt ngang ngực, khuỷu còn gập.
-3. Đẩy hết cỡ: hai tay duỗi thẳng ra trước ngang ngực, hai lòng bàn tay xòe hướng sang phải, ngón chỉ lên, gối trước gập sâu, chân sau đạp thẳng, tóc và vạt áo bị thổi ra sau, miệng hét.
-4. Thu: tay hạ nửa chừng, thân dựng dần, tóc rơi về trước.
-HÀNG 2 — NHẢY GIÁNG GÓT:
-5. Lấy đà: khuỵu gối sâu, hai tay vung ra sau.
-6. Trên không: thân co, chân GẦN giơ cao quá đầu gối, gót chĩa xuống, hai tay dang giữ thăng bằng, vạt áo tung lên.
-7. Giáng: gót chân GẦN vừa chạm đất, gối trước gập sâu, thân đổ về trước, một nắm đấm chống sát gối, tóc dựng ngược lên trên do rơi nhanh.
-8. Dậy: thân dựng nửa chừng, hai tay về thế thủ, tóc và vạt áo rơi xuống.
+1. Lấy đà: tấn thấp, xoay hông ra sau, cả hai nắm đấm thu sát sườn, vai gồng, mắt trừng.
+2. Đấm tay GẦN thẳng ngang ngực hết tầm, vai GẦN xoay ra trước, tay XA thu sát sườn, thân đổ về trước.
+3. Đấm tay XA chếch lên ngang mặt hết tầm, vai XA đẩy ra trước, tay GẦN thu sát sườn, hông xoay ngược lại khung 2.
+4. Đấm tay GẦN chếch xuống ngang bụng hết tầm, thân hạ thấp hơn, tay XA thu trước cằm.
+5. Hạ người lấy đà móc: gối gập rất sâu, tay GẦN kéo xuống sát đất phía sau, tay XA che trước mặt.
+6. Móc ngược: cả người bật thẳng lên rời đất, tay GẦN đấm vút qua đầu, đầu ngửa nhìn lên, tóc và vạt áo kéo xuống dưới, miệng hét.
 ```
 
-## Tấm 2: C và V
+## Tấm 2: F TOÀN PHONG CƯỚC (6 dáng, 3 cột 2 hàng)
+```
+1. Lấy đà: xoay người về sau, gối gập, hai tay vung sang một bên.
+Khung 2 đến 5 là một vòng xoay đá liên tục, lặp được: thân xoay theo trục đứng, chân XA làm trụ hơi nhón gót, chân kia luôn duỗi thẳng ngang hông, hai tay dang giữ thăng bằng, tóc, đai, vạt áo xòe tròn theo chiều xoay:
+2. Chân đá duỗi sang PHẢI, thấy mặt nghiêng.
+3. Xoay một phần tư: chân đá hướng về phía người xem, thấy mặt chính diện.
+4. Xoay nửa vòng: chân đá duỗi sang TRÁI, thấy lưng và gáy.
+5. Xoay ba phần tư: chân đá hướng vào trong, khuất sau thân, thấy vai và lưng nghiêng.
+6. Kết: đá tống ngang bằng gót chân GẦN sang phải hết cỡ, thân ngả ra sau, hai tay thu, nghiến răng.
+```
+
+## Tấm 3: C và V (8 dáng, 4 cột 2 hàng)
 ```
 HÀNG 1 — LAO RỒI ĐÁ MÓC:
 1. Lao: thân gần nằm ngang lao về phải, vai và găng tay XA chắn trước mặt, chân sau duỗi dài, tóc và đai bay thẳng ra sau.
