@@ -7579,7 +7579,7 @@ function loadSharedAssets(){if(window.__sharedP)return window.__sharedP;const jo
 function needVfxFor(w,only){const sid=W2SECT[w];if(sid){loadSectAssets(sid,only);return}const pf=PACKS.vfx[w];if(!pf||_nvf.has(pf))return;_nvf.add(pf);for(const n in SPX)if(n.startsWith(pf)&&n!=='vk_e')VFX[n]}/* god (thần tướng) giữ đường cũ; mọi phái đi qua loadSectAssets */
 var pmT=0;
 /* hiệu ứng gói Wuxia */
-const VFX={};['arc_sheet','wanjian_sword','petal','rulai_crater','taiji','ink_slash','ink_impact','ink_trail','bagua_vang','bua_vang','bagua_do','bua_do','van_vang'].forEach(n=>{const i=new Image();i.src='assets/vfx/'+n+'.png';preDecode(i);VFX[n]=i});
+const VFX={};['arc_sheet','wanjian_sword','petal','rulai_crater','taiji','ink_slash','ink_impact','bagua_vang','bua_vang'].forEach(n=>{const i=new Image();i.src='assets/vfx/'+n+'.png';preDecode(i);VFX[n]=i});
 /* 05/12 VFX Studio (Dev Mode): cửa cho dev/vfx_studio.js, chỉ dùng khi bật ?dev=1 */window.__vrcApi={get ctx(){return ctx},VFX};
 // VFX Tôn Ngộ Không (PixelLab pro): lưới đều, khung theo hàng; px,py = tâm (người/điểm nện/điểm trúng)
 const SPX={wk_arc:{w:187,h:302,c:3,n:9,px:66,py:246},wk_puff2:{w:35,h:24,c:3,n:7,px:20,py:17},wk_slash:{w:192,h:193,c:3,n:9,px:75,py:107},wk_thrust:{w:232,h:80,c:3,n:7,px:29,py:19},wk_hit:{w:85,h:84,c:3,n:9,px:40,py:43},
@@ -7597,7 +7597,7 @@ function drawWkStaff(c,len,k){const I=VFX[k],m=STF[k],w=m.w,x0=-Math.floor(w/2);
 // Hào quang lửa khi Ngộ Không thần giáng: fire_aura_01 của KanaWorks_AI (giấy phép KanaWorks_AI VFX Asset License 1.0, phải ghi công), đã chuyển pixel 0.6x, 20 khung 134x240, chân ở tâm vòng lửa (67,212)
 const AURAF={w:134,h:240,c:10,n:20,ax:67,ay:212,fps:15};{const i=new Image();i.src='assets/vfx/wk_aura_fire.png';preDecode(i);VFX.wk_aura_fire=i}
 {const i=new Image();i.src='assets/vfx/wk_crack.png';preDecode(i);VFX.wk_crack=i}/* vết nứt đất (PixelLab, ép dẹt theo góc nhìn) 128x74 */
-const STF={wk_staff:{w:20,t:65,b:62+3,tile:62},wk_staff_big:{w:35,t:110,b:111}};
+const STF={wk_staff:{w:20,t:65,b:62+3,tile:62}};
 for(const n of Object.keys(STF)){const i=new Image();i.src='assets/vfx/'+n+'.png';preDecode(i);VFX[n]=i}
 for(const n in SPX){const i=new Image();if(LAZY_VFX_RE.test(n))lazyImg(VFX,n,i,'assets/vfx/'+n+'.png',preDecode);else{i.src='assets/vfx/'+n+'.png';preDecode(i);VFX[n]=i}}
 /* 28/11 gói Quyền Cước (nguon/master_amgioi/quyen_cuoc/, dựng bằng cong_cu/claude/quyen_cuoc_build.py): tải lười cùng gói Quyền */
