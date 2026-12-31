@@ -84,8 +84,8 @@ for f,z0,K in L:
     if n=='bay2':r['oy']-=25;A_=np.array(m)[...,3]>128;r['fist']=[m.width-8+ox,-m.height-25+round(m.height*.63)]   # đang trên không; điểm đế giày
     if n in('lh2','lh3','lh4','lh5','lh8'):   # đầu nắm đấm của từng cú (đo trên ảnh gốc 1248x832)
       fx,fy,lx,ty={'lh2':(606,200,355,45),'lh3':(920,162,665,45),'lh4':(1212,290,982,64),'lh5':(306,614,44,460),'lh8':(1165,440,957,435)}[n];r['fist']=[round((fx-lx)/z)+ox,round((fy-ty)/z)-m.height]
-    if n in('mc2','mc3','mc4','mc5','mc6'):   # cổ tay đấm, đo trên ảnh 2496 px so với mép bàn chân sau và mức đất
-      dx,dy={'mc2':(237,152),'mc3':(242,228),'mc4':(235,353),'mc5':(163,493),'mc6':(202,488)}[n];r['fist']=[px+round(dx*1.248/z),-round(dy*1.248/z)]
+    if n in('mc1','mc2','mc3','mc4','mc5','mc6'):   # TÂM nắm đấm, đo trên ảnh 2496 px so với mép bàn chân sau và mức đất
+      dx,dy={'mc1':(256,155),'mc2':(262,110),'mc3':(281,247),'mc4':(235,405),'mc5':(158,543),'mc6':(195,538)}[n];r['fist']=[px+round(dx*1.248/z),-round(dy*1.248/z)]
     F[n]=r;print(n,m.size,ox,r.get('fist',''))
 def xep(rec,W):
   x=y=h=0
