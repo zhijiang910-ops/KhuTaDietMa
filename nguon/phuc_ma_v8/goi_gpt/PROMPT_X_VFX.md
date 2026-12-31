@@ -27,6 +27,25 @@ KHUNG 8, TÀN: đầu hổ cũng tan, chỉ còn vài đốm tàn lửa đỏ v�
 - Mảnh gọn, ít vụn: thu nhỏ còn 1/3 vẫn thấy bàn tay đang rã ra.
 - KHÔNG THÊM: khói dày, chữ, khung, vòng sáng, ngón thừa.
 
+## 2b. Hố bàn tay lộ ra sau khi tay tan (chủ game 01/01). Kèm vfx_qfcv/X_BAN_TAY_THAN_gpt.png. Về thì: hố vẽ DƯỚI bàn tay than ngay từ lúc chạm đất, tay rã tới đâu hố lộ tới đó; lịch dự kiến: chạm 0,48 -> than 1,4 -> rã xong 2,3 -> hố cháy tới 4,9 giây; lửa bốc hơi bốc từ hố; vùng trúng khớp mép hố.
+Ảnh này là bàn tay khổng lồ nằm úp trên đất, 4 khung nguội dần. Sau đó bàn tay tan thành tro và để lộ CÁI HỐ mà nó đã đập lún xuống đất. Hãy vẽ 4 khung của CÁI HỐ đó. Không còn bàn tay, chỉ có hố.
+
+Ảnh 1536x1024, lưới 2x2, nền ĐEN TUYỀN #000000. Hố nằm đúng VỊ TRÍ, đúng hướng, đúng góc nhìn chếch từ trên xuống như bàn tay trong ảnh, từng ô khớp từng ô. Miệng hố rộng hơn bàn tay một chút, vì mép đất bị vỡ.
+
+HÌNH DÁNG: một hố hình BÀN TAY, đếm được đúng 5 ngón, gồm lòng bàn tay rộng lõm sâu nối liền với 5 rãnh ngón. Đầu ngón và gót bàn tay lõm sâu nhất vì đè mạnh nhất. Mỗi ngón có 2 gờ đất ngang ở chỗ khớp ngón.
+
+LÀ HỐ SÂU, KHÔNG PHẢI VẬT NỔI:
+- Thấy rõ THÀNH HỐ: vách đất đá dựng đứng gãy lởm chởm. Vách phía xa sáng lửa, vách phía gần khuất trong bóng tối.
+- Đáy hố tối, đá đen vỡ vụn, có dung nham đỏ cam đọng ở chỗ sâu nhất.
+- Quanh miệng hố có mảng đất bị bật vênh lên và vài tảng đá văng, không đều nhau.
+
+VẾT NỨT: tỏa ra từ đầu ngón và mép hố, giữ đúng chỗ như trong ảnh, đỏ cam là chính, khoảng 1/5 là lửa XANH NGỌC (#3FE0C0).
+
+4 KHUNG: 1 nóng nhất, đáy và vách rực vàng cam; 2 lửa đỏ cam, có lửa xanh ngọc liếm theo vách; 3 than đỏ, tối dần; 4 gần nguội, hố đen, còn vài đốm đỏ và xanh. Hình dáng hố GIỐNG HỆT nhau ở 4 khung, chỉ đổi độ nóng.
+
+KHÔNG VẼ: móng tay, da, vòng giáp, đầu hổ, bàn tay. KHÔNG THÊM: khói, chữ, khung, vòng sáng bao quanh, ngón thừa, khối đá tròn trông giống ngón tay.
+Thu nhỏ còn 1/3 vẫn phải nhận ra ngay là hố hình bàn tay.
+
 ## 3. Lửa đỏ và xanh bốc hơi nhẹ từ vết tay (chủ game 01/01). Kèm vfx_qfcv/F2_DUOI_XOAN_gpt.png. Về thì rải 5-6 lưỡi lệch nhịp trên các kẽ nứt trong 4 giây vết còn cháy, vẽ mờ, không che quái, tắt khi Giảm hiệu ứng.
 Ảnh đính kèm là hiệu ứng lửa của nhân vật, lấy đúng CHẤT LỬA và hai màu đó. Vẽ spritesheet lửa bốc hơi NHẸ lên từ kẽ nứt dưới đất. Chỉ vẽ lửa, KHÔNG vẽ đất, vết nứt, bàn tay.
 
