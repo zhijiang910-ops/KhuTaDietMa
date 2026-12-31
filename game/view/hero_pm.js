@@ -268,7 +268,7 @@
     var q = P._nm; if (!q || P.deadAt) return; var t = G.t - q.t0, con = q.u - G.t, m = rs / RS, k; if (t < NT[0] || con <= -0.3) return;
     c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (t < NT[1]) { if (truoc && S.nok) { k = 0.625 * m * (0.8 + 0.3 * (t - NT[0]) / 0.06); c.translate(0, -52 * m); c.drawImage(S.nimg, 0, 0, 334, 334, -169.4 * k, -187.8 * k, 334 * k, 334 * k); } c.restore(); return; }/* chớp giữa hai găng nằm trước người */
-    if (con > 0) { if (!truoc) hao9(c, m, G, t, con); lua(c, m, G, t, con, truoc); }
+    if (con > 0) { if (!truoc) hao9(c, m, G, t, con); if (window.__vday) lua(c, m, G, t, con, truoc); }
     c.restore();
   };
   /* V đang bật: hào khí bập bùng sau lưng. Lửa chéo mạnh hất ra ở chân và hông, lửa chéo nhẹ ở vai nghiêng chụm lên, cụm ngọn sau đầu; bên trái lật ngang. Gốc đứng yên, mỗi ngọn giật lệch nhịp.
@@ -277,6 +277,7 @@
   function hao9(c, m, G, t, con) {
     if (!S.lcok) return; var g0 = c.globalAlpha, i, u = Math.min(1, (t - 0.26) / 0.18), mo = u * (2 - u);
     for (i = 0; i < LC9.length; i++) {
+      if (!window.__vday && (i === 2 || i === 3 || i === 6 || i === 7 || i === 8)) continue;
       var q = LC9[i], n = G.t * q[5] + q[6], f = Math.floor(n) % 4, h = LG9[q[0]], W = q[4] * m * (0.4 + 0.6 * mo) * (1 + 0.05 * Math.sin(G.t * 17 + i * 2.1)), H = W * (1 + 0.1 * Math.sin(G.t * 23 + i * 1.7));
       c.save(); c.globalAlpha = g0 * mo * Math.min(1, con / 0.3) * (con < 1.2 ? 0.7 + 0.3 * Math.cos((1.2 - con) * 21) : 1); c.translate(q[1] * q[2] * m, q[3] * m); c.scale(q[1], 1); c.drawImage(S.lcimg, f * 240, q[0] * 240, 240, 240, -h[0] * W, -h[1] * H, W, H); c.restore();
     }
@@ -386,7 +387,7 @@
     c.translate(x, y); c.scale(f < 0 ? -1 : 1, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     b = bake(n, s); if (main && P && G) S.last = { G: G, t: G.t, m: c.getTransform(), a: c.globalAlpha, b: b, x: r[4] * rs - 2 / dev, y: r[5] * rs - 2 / dev, w: b.width / dev, h: b.height / dev };
     if (main) { deo(c, rs, 0); if (P && G) { S.noMuc(c, rs, G, P, 0); S.lienChau(c, rs, G, P, 0); } if (P && G) luong(c, rs, 0, G, P); }
-    if (main && P && G && P._nm && P._nm.u > G.t && G.t - P._nm.t0 > 0.24) {/* V đang bật: viền sáng thở nhẹ, còn 1,2 giây thì chớp */ var vc = P._nm.u - G.t, vb = vien(n, s), va = c.globalAlpha; c.globalAlpha = va * Math.min(1, (G.t - P._nm.t0 - 0.24) / 0.15) * Math.min(1, vc / 0.2) * (vc < 1.2 ? 0.6 + 0.3 * Math.cos((1.2 - vc) * 21) : 0.82 + 0.1 * Math.sin(G.t * 4)); c.drawImage(vb, r[4] * rs - (2 + vb._p) / dev, r[5] * rs - (2 + vb._p) / dev, vb.width / dev, vb.height / dev); c.globalAlpha = va; }
+    if (window.__vday && main && P && G && P._nm && P._nm.u > G.t && G.t - P._nm.t0 > 0.24) {/* V đang bật: viền sáng thở nhẹ, còn 1,2 giây thì chớp */ var vc = P._nm.u - G.t, vb = vien(n, s), va = c.globalAlpha; c.globalAlpha = va * Math.min(1, (G.t - P._nm.t0 - 0.24) / 0.15) * Math.min(1, vc / 0.2) * (vc < 1.2 ? 0.6 + 0.3 * Math.cos((1.2 - vc) * 21) : 0.82 + 0.1 * Math.sin(G.t * 4)); c.drawImage(vb, r[4] * rs - (2 + vb._p) / dev, r[5] * rs - (2 + vb._p) / dev, vb.width / dev, vb.height / dev); c.globalAlpha = va; }
     c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev);
     if (main) { deo(c, rs, 1); if (P && G) { luong(c, rs, 1, G, P); S.lienChau(c, rs, G, P, 1); S.noMuc(c, rs, G, P, 1); S.chauLon(c, rs, G, P); } }
     if (hurt) { c.globalAlpha *= 0.28; b = bake(n, s, 'w'); c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev); }
