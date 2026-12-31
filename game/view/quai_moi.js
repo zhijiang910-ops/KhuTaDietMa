@@ -1,21 +1,23 @@
-/* Quái vẽ mới cho Remake 2.0. Chỉ thay HÌNH theo loại quái có sẵn, không đổi máu, tốc độ, đòn đánh. Tắt để so: ?quaicu=1.
+/* Quái vẽ mới cho Remake 2.0. Chỉ thay HÌNH theo loại quái có sẵn, không đổi máu, tốc độ, đòn đánh. Quái đã có hình ở đây thì hình cũ bị gỡ hẳn khỏi game (chủ game 31/12).
  * Đóng gói: cong_cu/claude/phuc_ma/dong_goi_quai.py. f: [x,y,rộng,cao,lệch neo x,lệch neo y] (px ảnh, neo = chân); ảnh gốc quay mặt sang PHẢI. */
 (function () {
   'use strict';
-  var S = window.QM = { on: !/[?&]quaicu=1(&|$)/.test(location.search) }, V = '?v=3112a';
+  var S = window.QM = { on: true }, V = '?v=3112a';
   var D = {
-    /* Vại Ma thay hình Ma Trơi: lao tới, há miệng phồng lửa rồi vỡ tung */
+    /* Vại Ma: áp sát, đếm ngược, há miệng phồng lửa rồi vỡ tung */
     hoa: { src: 'vai_ma', cao: 84, f: [[0,0,101,108,-45,-108],[103,0,100,108,-44,-107],[205,0,110,111,-48,-112],[317,0,104,112,-47,-110],[423,0,109,110,-49,-110],[534,0,104,111,-46,-110],[640,0,118,111,-48,-110],[760,0,108,111,-46,-110],[870,0,104,112,-46,-110],[0,114,116,112,-56,-111],[118,114,128,114,-62,-116],[248,114,116,62,-54,-60]],
       dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7], dau: 9, vo: [10, 11], nhip: 105, bung: 1 },
-    /* Kẻ Dắt Xác: Tinh Anh map Hoang Thôn, giơ chuông qua đầu rồi nện. Khung 4, 5 (chuông sang tay sau) không dùng */
-    elite: { src: 'ke_dat_xac', cao: 130, goc: 178, map: /^(amdia|ht_)/, f: [[0,0,155,179,-75,-178],[157,0,162,178,-69,-177],[321,0,168,179,-74,-178],[491,0,142,180,-72,-178],[635,0,150,178,-87,-178],[787,0,173,177,-98,-176],[0,182,157,200,-72,-199],[159,182,186,160,-89,-159],[347,182,178,180,-97,-179],[527,182,187,198,-89,-196],[716,182,175,130,-115,-128],[0,384,193,74,-96,-68]],
+    /* Kẻ Dắt Xác: Tinh Anh, giơ chuông qua đầu rồi nện. Khung 4, 5 (chuông sang tay sau) không dùng */
+    elite: { src: 'ke_dat_xac', cao: 130, goc: 178, f: [[0,0,155,179,-75,-178],[157,0,162,178,-69,-177],[321,0,168,179,-74,-178],[491,0,142,180,-72,-178],[635,0,150,178,-87,-178],[787,0,173,177,-98,-176],[0,182,157,200,-72,-199],[159,182,186,160,-89,-159],[347,182,178,180,-97,-179],[527,182,187,198,-89,-196],[716,182,175,130,-115,-128],[0,384,193,74,-96,-68]],
       dung: [0, 1], di: [2, 3, 0, 3], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 190 }
   };
+  D.tacvuong = Object.assign({}, D.elite, { cao: 168 });/* Quỷ Tướng: thủ lĩnh, cùng hình nhưng to hơn */
+  S.co = function (t) { return !!D[t]; };
   S.load = function (types, pend) {
     if (S.on) types.forEach(function (t) { var d = D[t]; if (!d || d.img) return; var i = d.img = new Image(); if (pend) pend.add(i);
       i.onload = function () { d.ok = true; if (pend) pend.delete(i); }; i.onerror = function () { d.fail = true; if (pend) pend.delete(i); }; i.src = 'assets_v2/quai/' + d.src + '.webp' + V; });
   };
-  function get(t) { var d = S.on && D[t]; if (!d || d.fail || d.map && !d.map.test(S.mapId ? S.mapId() || '' : '')) return null; if (!d.img) S.load([t]); return d.ok ? d : null; }
+  function get(t) { var d = S.on && D[t]; if (!d || d.fail) return null; if (!d.img) S.load([t]); return d.ok ? d : null; }
   /* bản đúng cỡ màn hình, nướng sẵn để nét và nhẹ */
   var bk = {}, nb = 0;
   function nuong(d, i, s, w) {
