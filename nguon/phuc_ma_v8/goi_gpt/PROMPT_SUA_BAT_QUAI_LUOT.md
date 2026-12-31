@@ -1,0 +1,22 @@
+# Sửa hoa văn bát quái trên găng, 4 dáng Lướt
+Đính kèm theo thứ tự: `71_LUOT_CAN_SUA.png`, `72_BAT_QUAI_DUNG_SAI.png`
+```
+CHỈNH SỬA ảnh 1. Không vẽ lại từ đầu.
+
+CHỈ SỬA MỘT THỨ: hoa văn khắc trên tấm đồng ở mu găng, của cả 4 dáng.
+Hoa văn hiện tại trong ảnh 1 bị sai: nó giống bánh răng hoặc cánh hoa quanh một cục tròn. Xóa sạch rồi khắc lại thành BÁT QUÁI như hàng ĐÚNG ở ảnh 2.
+
+BÁT QUÁI ĐÚNG:
+- Chính giữa: một hình tròn nhỏ, trơn, viền rãnh tối.
+- Quanh nó đúng 8 cụm, cách đều nhau, xếp thành vòng tám cạnh: trên, dưới, trái, phải và 4 góc chéo.
+- Mỗi cụm là đúng 3 VẠCH NGẮN, THẲNG, MẢNH, SONG SONG nhau, xếp từ trong ra ngoài. Vạch trong cùng ngắn nhất, vạch ngoài cùng dài nhất.
+- Vạch là rãnh khắc chìm màu nâu đen trên mặt đồng. Mặt đồng giữa các cụm để trơn.
+- Cả hoa văn chiếm khoảng 3/4 bề ngang tấm đồng, nằm giữa tấm, và nghiêng theo mặt tấm đồng của từng dáng (dáng 2 và 3 mu tay nằm chếch nên vòng bát quái dẹt lại như mẫu chếch ở ảnh 2).
+- KHÔNG răng cưa, KHÔNG cánh hoa, KHÔNG ô hình thang, KHÔNG tia.
+
+GIỮ NGUYÊN 100% mọi thứ khác của ảnh 1: dáng đứng, vị trí 4 người, cỡ người, mặt, tóc, áo, đai đỏ, tay, ngón tay, cỡ găng, hình tấm đồng, chân, màu, nét viền, cỡ ảnh, nền xanh lá phẳng #00FF00.
+Tay còn lại (tay thấy lòng bàn tay) không có tấm đồng thì để yên, KHÔNG thêm bát quái.
+Không chữ, không số, không thêm ngôi sao hay ký hiệu ở góc ảnh.
+
+TỰ KIỂM trước khi trả ảnh: phóng to từng găng, đếm đủ 8 cụm, mỗi cụm 3 vạch.
+```
