@@ -97,7 +97,7 @@ VIỀN: viền nâu đen đều bao quanh ngọn lửa để nổi trên nền x
 
 KHÔNG tàn lửa rời, KHÔNG khói, KHÔNG quầng sáng mờ quanh lửa, KHÔNG sợi mảnh, KHÔNG chữ, KHÔNG khung.
 
-## 6. (BỎ, chủ game 31/12: không cần khói nữa) Khói nhẹ bốc từ hố (chủ game 31/12: vẽ mới, KHÔNG dùng VFX cũ). Kèm vfx_qfcv/X_HO_BAN_TAY_gpt.png. Về thì bốc từ các điểm HO trong hero_pm.js, độ đục thấp.
+## 6. (THỬ, chủ game 31/12: đẹp thì giữ, không thì loại) Khói nhẹ bốc từ hố (chủ game 31/12: vẽ mới, KHÔNG dùng VFX cũ). Kèm vfx_qfcv/X_HO_BAN_TAY_gpt.png. Về thì bốc từ các điểm HO trong hero_pm.js, độ đục thấp.
 Ảnh kèm là hố bàn tay còn cháy trên đất sau đại chiêu. Vẽ KHÓI NHẸ bốc lên từ hố này, tách riêng, KHÔNG vẽ hố.
 
 Ảnh 1536x1024, lưới 4x2, nền ĐEN TUYỀN #000000. Hàng trên một làn khói 4 khung, hàng dưới một làn khói khác dáng 4 khung. Mỗi ô một làn khói, gốc ở giữa đáy ô, gốc đứng yên một chỗ.
