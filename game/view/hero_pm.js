@@ -34,6 +34,7 @@
     var v1 = S.nimg = new Image(), ve1 = function () { if (pend) pend.delete(v1); }; if (pend) pend.add(v1); v1.onload = function () { S.nok = true; ve1(); }; v1.onerror = ve1; v1.src = 'assets_v2/phuc_ma/vfx_v.webp?v=1';
     var b1 = S.bimg = new Image(), be = function () { if (pend) pend.delete(b1); }; if (pend) pend.add(b1); b1.onload = function () { S.bok = true; be(); }; b1.onerror = be; b1.src = 'assets_v2/phuc_ma/vfx_hat.webp?v=3';
     var l1 = S.limg = new Image(), le = function () { if (pend) pend.delete(l1); }; if (pend) pend.add(l1); l1.onload = function () { S.lok = true; le(); }; l1.onerror = le; l1.src = 'assets_v2/phuc_ma/vfx_luot_ho.webp?v=2';
+    var lp1 = S.lpimg = new Image(), lpe = function () { if (pend) pend.delete(lp1); }; if (pend) pend.add(lp1); lp1.onload = function () { S.lpok = true; lpe(); }; lp1.onerror = lpe; lp1.src = 'assets_v2/phuc_ma/vfx_luot_phu.webp?v=2';
     var y1 = S.yimg = new Image(), ye = function () { if (pend) pend.delete(y1); }; if (pend) pend.add(y1); y1.onload = function () { S.yok = true; ye(); }; y1.onerror = ye; y1.src = 'assets_v2/phuc_ma/vfx_vuot.webp?v=1';
     var hg = S.hgimg = new Image(), hge = function () { if (pend) pend.delete(hg); }; if (pend) pend.add(hg); hg.onload = function () { S.hgok = true; hge(); }; hg.onerror = hge; hg.src = 'assets_v2/phuc_ma/vfx_ho_hong.webp?v=1';
     var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=2';
@@ -257,6 +258,16 @@
     if (!S.yok) return; var t = f.t, i = t < 0.035 ? 0 : t < 0.14 ? 1 : 2, k = i < 2 ? 0 : (t - 0.14) / (f.T - 0.14), co = f.co * (i === 1 ? 0.94 + 0.1 * Math.min(1, (t - 0.035) / 0.05) : i ? 1.04 : 1);
     c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.translate(f.x, f.y); c.scale(f.d || 1, 1); c.globalAlpha *= 1 - k * k; c.drawImage(S.yimg, i * 300, 0, 300, 300, 4 * k - co / 2, 6 * k - co / 2, co, co); c.restore();
   };
+  /* phụ họa cho Lướt hổ, vfx_luot_phu.webp 3x2 ô 320, vẽ dưới hổ và người: tàn ảnh hổ trên đường lướt (hàng 1), lửa đạp đất ở chỗ xuất phát (hàng 2) */
+  S.luotPhu = function (c, G, P) {
+    var b = P._bo; if (!b || !S.lpok || P.deadAt) return; var t = G.t - b.t0, g0 = c.globalAlpha, i, u, d = b.d || 1; if (t < 0 || t > 0.4) return;
+    var o = function (n, x, y, k, neoX, neoY, al, lat, xoay) { if (al <= 0) return; c.save(); c.globalAlpha = g0 * Math.min(1, al); c.translate(x, y); c.scale(lat, 1); if (xoay) { c.translate(0, -36); c.rotate(xoay); c.translate(0, 36); } c.drawImage(S.lpimg, n % 3 * 320, (n / 3 | 0) * 320, 320, 320, -neoX * k, -neoY * k, 418 * k, 418 * k); c.restore(); };
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+      if (t < 0.07) o(3, b.x, b.y + SINK, 0.3, 102, 300, 1, -d); else if (t < 0.15) o(4, b.x - 14 * d, b.y + SINK, 0.27, 200, 330, 1, -d); else if (t < 0.32) o(5, b.x - 14 * d, b.y + SINK, 0.28, 204, 320, 1 - (t - 0.15) / 0.17, -d);
+      var L = 0.17 * 780, ng = Math.max(-0.61, Math.min(0.61, Math.atan2(Math.sin(b.a), Math.abs(Math.cos(b.a)))));
+      for (i = 0; i < 2; i++) { u = t - (i ? 0.115 : 0.055); if (u < 0 || u > 0.21) continue; var q = i ? 0.55 : 0.18; o(u < 0.07 ? 0 : u < 0.14 ? 1 : 2, b.x + Math.cos(b.a) * L * q, b.y + Math.sin(b.a) * L * q + SINK, 0.5, 215, 285, (i ? 0.75 : 0.6) * (1 - u / 0.3), d, ng); }
+    c.restore();
+  };
   /* Lướt Phục Ma Bộ: người hóa mãnh hổ lửa phóng đi, hổ tan, lửa cuộn thành cụm đứng rồi tách hai bên cho người bước ra. vfx_luot_ho.webp 3x2 ô 384.
      AN = lúc người hiện ra. Tung chiêu trong lúc ẩn thì hiện ngay. Số TẠM */
   var LB = { AN: 0.27, M: [0, 0.03, 0.105, 0.17, 0.222], DAT: [384, 388, 385, 383, 392], K: 0.4 };
@@ -452,8 +463,9 @@
     if (main && P) y += (P._xLift || 0) - (G ? S.hop || 0 : 0) + SINK;
     if (main && P && G && st.atk && S.vok && !st.atk.v && VT[st.atk.a] && r.length > 6) { st.atk.v = 1; S.vx.push({ G: G, a: st.atk.a, t0: G.t, x: x + r[6] * rs * (f < 0 ? -1 : 1), y: y + r[7] * rs, d: f < 0 ? -1 : 1, P: P, px: P.x, py: P.y }); }
     if (main && P && G && P._bo && S.an(HERO, P, G)) {/* đang là hổ: chỉ vẽ bóng và hổ, không vẽ người, chuỗi hạt hay mắt */
-      c.save(); c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(P.x, P.y, 46, 8, 0, 0, 6.2832); c.fill(); c.restore(); S.last = null; S.hoLuot(c, G, P, true); return true;
+      c.save(); c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(P.x, P.y, 46, 8, 0, 0, 6.2832); c.fill(); c.restore(); S.last = null; S.luotPhu(c, G, P); S.hoLuot(c, G, P, true); return true;
     }
+    if (main && P && G && P._bo) S.luotPhu(c, G, P);
     c.save();
     if (main && P) {/* bóng đổ ôm hai bàn chân, luôn nằm dưới đất dù người nhấc lên */
       var lie = S.clip === 'death' && S.i > 0, F = feet(n), dir = f < 0 ? -1 : 1, up = -(P._xLift || 0) + (G ? S.hop || 0 : 0), k = up > 0 ? Math.max(0.35, 1 - up / 90) : 1; if (G && P._pc && P._pc.dam && G.t - P._pc.t0 > 0.13 && G.t - P._pc.t0 < 0.9) k *= 0.2;/* đứng giữa lửa: bóng đen làm ám xanh */
@@ -472,6 +484,6 @@
     c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev);
     if (main) { deo(c, rs, 1); if (P && G) { luong(c, rs, 1, G, P); S.lienChau(c, rs, G, P, 1); S.noMuc(c, rs, G, P, 1); S.chauLon(c, rs, G, P); } }
     if (hurt) { c.globalAlpha *= 0.28; b = bake(n, s, 'w'); c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev); }
-    c.restore(); if (main && P && G && P._bo) S.hoLuot(c, G, P, false); return true;
+    c.restore(); if (main && P && G && P._bo) { S.hoLuot(c, G, P, false); } return true;
   };
 })();
