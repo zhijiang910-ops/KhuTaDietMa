@@ -18,6 +18,7 @@ Chủ game chê: nhiều hiệu ứng quanh người (rối mắt), viền phát
 - Icon giáp vỡ: khiên nhọn, khe tia chớp, 2 khung (`ICON_GIAP_VO_gpt.png`, `dong_goi_giap_vo.py`).
 - Phục Hổ Hống: `HO_HONG_gpt.png`, `dong_goi_ho_hong.py`, `vfx_ho_hong.webp`. Đầu hổ sau lưng `S.hong` (rộng 122, tâm cao 135), vòng chấn `S.vongHong` lan tới đúng R 170. Vùng trúng dẹt 0,62 -> 0,55 theo hình, trúng lúc 0,12 giây. Bỏ bụi mượn.
 - Lướt đuôi xanh ngọc: `LUOT_DAP_LUA_gpt.png` bản mới.
+- X: viền đỏ vùng quái sắp đánh vẽ lại trên bàn tay (`pmHazVien` trong index.html, chủ game duyệt). Phái khác tính sau, tên chiêu to giữa màn của 3 phái kia cũng để sau.
 - Hình CÒN CHỜ: chỉ bộ icon kỹ năng. Chủ game chưa duyệt lời cho 3 hình trên.
 
 ## F chạy áp sát rồi mới đấm: ĐÃ KIỂM (31/12)
