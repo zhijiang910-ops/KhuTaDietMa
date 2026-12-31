@@ -28,6 +28,7 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('D9a_chay_dam_xa_2',3.05,[('xd4',('trai',-64),.38),('xd5',('trai',-51),.38),('xd6',('trai',-79),.38)]),
  ('D9b_chay_dam_gan_1',3.05,[('gd1',('trai',-64),.38),('gd2',('trai',-53),.38),('gd3',('trai',-71),.38)]),
  ('D9b_chay_dam_gan_2',3.05,[('gd4',('trai',-65),.38),('gd5',('trai',-52),.38),('gd6',('trai',-79),.38)]),
+ ('D11_dam_cuoi',3.4/1.045,[('vs6',('chan',-56),.38)]),   # thay vs6 của D8 (hai dải đỏ sau lưng)
  # Lướt: dùng dáng 1, 3, 4 của tấm (dáng 2 chân sọc đỏ đổi bên)
  ('D10_luot_1',3.5,[('lu1',('trai',-117),.40)]),
  ('D10_luot_2',3.5,[('lu2',('trai',-142),.42),('lu3',('trai',-96),.38)])]
@@ -78,12 +79,14 @@ for f,z0,K in L:
   for m,(n,(kieu,px),yt) in zip(q,K):
     z=z0*KD.get(n,1);m=thu(m.astype('float32'),z);m=rut_chan(m,n) if n in('da1','da2','da3') else m;m=rut_ngang(m,116,146,10,104,160,84) if n=='da2' else tay_b2(m) if n=='b2' else m;m=ha(m,HA[n]) if n in HA else m;a=np.array(m);A=a[...,3]>128;x=np.where(A[-9:].any(0))[0];c=np.where(np.diff(x)>4)[0];x=x[:c[0]+1] if len(c) else x
     ox=px if kieu=='trai' else px-int(x[0]) if kieu=='chan' else px-round((x[0]+x[-1])/2)
+    goc_=np.array(m)
     if yt:a=keo5(a,G,round(m.height*yt))
     else:   # nằm ngang: đầu bên trái, tóc/áo chia theo chiều ngang nên xoay ảnh rồi kéo
       a=np.rot90(keo5(np.ascontiguousarray(np.rot90(a,-1)),G,round(m.width*.44)),1)
     a=np.ascontiguousarray(a)
     a=go_tim(a)
     if GD is None:GD=chinh_do(a)
+    elif n=='vs6':q0_=go_tim(goc_);a=chinh_do(a,GD);k_=round(a.shape[0]*.40);a[:k_]=q0_[:k_]   # tóc dáng này có ánh nâu đỏ, cân màu đỏ ăn nhầm: chỉ cân từ thân xuống
     else:a=chinh_do(a,GD)
     r={'im':Image.fromarray(np.ascontiguousarray(a)),'ox':ox,'oy':-m.height}
     if n in('a2','b2'):
@@ -95,7 +98,7 @@ for f,z0,K in L:
     if n in('lh2','lh3','lh4','lh5','lh8'):   # đầu nắm đấm của từng cú (đo trên ảnh gốc 1248x832)
       fx,fy,lx,ty={'lh2':(606,200,355,45),'lh3':(920,162,665,45),'lh4':(1212,290,982,64),'lh5':(306,614,44,460),'lh8':(1165,440,957,435)}[n];r['fist']=[round((fx-lx)/z)+ox,round((fy-ty)/z)-m.height]
     if n in('vs1','vs2','vs3','vs5','vs6'):   # nắm đấm tay gần: vs1-3 tâm, vs5-6 mặt trước; đo trên ảnh 2000 px so với mép bàn chân sau và mức đất
-      dx,dy={'vs1':(89,205),'vs2':(107,167),'vs3':(-33,200),'vs5':(500,308),'vs6':(522,298)}[n];r['fist']=[px+round(dx*1.248/z),-round(dy*1.248/z)]
+      dx,dy={'vs1':(89,205),'vs2':(107,167),'vs3':(-33,200),'vs5':(500,308),'vs6':(531,303)}[n];r['fist']=[px+round(dx*1.248/z),-round(dy*1.248/z)]
     F[n]=r;print(n,m.size,ox,r.get('fist',''))
 def xep(rec,W):
   x=y=h=0
