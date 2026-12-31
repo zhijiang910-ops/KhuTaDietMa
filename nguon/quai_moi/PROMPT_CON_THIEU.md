@@ -77,3 +77,16 @@ Trang phục: khố bao bố rách, dây rơm buộc quanh cổ, treo lủng l�
 Màu: da xám đất ngả vàng tái, bụng nhợt hơn, khố nâu, bát men xanh cũ. Không áo xanh lam, không bùa, không lửa, không mắt phát sáng đỏ.
 Một con duy nhất, nhìn nghiêng quay mặt sang TRÁI, bốn chi chạm đất, nằm giữa ảnh, trọn người. Nền xám trơn #808080, không chữ, không bóng. Phải nhận ra được khi thu nhỏ còn 54 px cao. Độ phân giải cao nhất.
 ```
+
+### 8b. Quỷ Đói bản 2 · kèm QUY_DOI_mau1.png
+Mẫu 1: dáng bò đạt, nhưng đầu trọc, da thối ra zombie phương Tây (chủ game). Sửa bằng khăn tang, búi tóc, áo vải xô, bát hương.
+```
+Sửa con quái trong ảnh. GIỮ dáng bò bốn chân, góc nhìn, bụng phình, nét vẽ. ĐỔI thiết kế: hiện giờ nó giống zombie phương Tây, phải thành NGẠ QUỶ trong tranh địa ngục Phật giáo Á Đông, hồn một người dân làng chết đói.
+Đầu: KHÔNG trọc. Tóc đen dài rối bết, búi tó lệch sau gáy, tóc rủ hai bên. Quấn KHĂN TANG TRẮNG ngang trán, buộc sau đầu, hai đuôi khăn dài bay ra sau lưng.
+Mặt: người Á Đông gầy hóp, gò má cao, mắt xếch dài, tròng trắng nhỏ, lông mày nhíu lên thảm thương. Vẫn còn da mặt và mũi, KHÔNG lộ sọ, KHÔNG thịt thối, KHÔNG rách má. Miệng há rộng nhưng chỉ vài cái răng nhọn, lưỡi dài.
+Cổ: nhỏ và dài như cọng rơm, chỉ bằng một phần ba bề ngang đầu.
+Trang phục: áo tang bằng vải xô thô màu trắng ngà, rách tả tơi, vạt chéo, hở sườn và bụng, dây rơm thắt ngang eo.
+Bát sành treo trước cổ: thành BÁT HƯƠNG, trong bát cắm ba cây nhang cháy dở, chân nhang đỏ, không lửa.
+Da: xám tro như người bôi tro nhang, bụng nhợt hơn. Không vàng, không xanh lá. Móng tay dài đen.
+Một con duy nhất, quay mặt sang TRÁI, trọn người, nền xám trơn #808080, không chữ, không bóng. Độ phân giải cao nhất.
+```
