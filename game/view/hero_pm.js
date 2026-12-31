@@ -15,8 +15,8 @@
   };
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
-    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101d&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101d';
+    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101e&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101e';
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_trung.webp?v=3112za';
     var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3112pm1';
@@ -314,7 +314,7 @@
     c.restore();
   };
   /* chọn khung cho nhân vật trong trận */
-  var XD = [[0, 'vansuc', 0], [0.1, 'slam', 0], [0.33, 'nem', 1], [0.41, 'slam', 1], [0.47, 'bay', 3], [0.84, 'dam', 1], [0.95, 'dam', 2]];
+  var XD = [[0, 'vansuc', 0], [0.09, 'slam', 0], [0.2, 'slam', 1], [0.39, 'slam', 2], [0.47, 'bay', 3], [0.84, 'dam', 1], [0.95, 'dam', 2]];
   function pick(an, P, G, fi) {
     S.hop = 0;
     if (st.G !== G) { st.G = G; S.vx = S.vx.filter(function (e) { return e.G === G; }); st.atk = null; st.face = 0; st.hitT0 = st.movT0 = st.brkT0 = -9; st.av = st.hurt = st.brk = 0; st.mov = false; }
