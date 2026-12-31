@@ -28,3 +28,26 @@ Giữ nguyên nét vẽ, màu, viền và nền xám trơn. Cả người nằm 
 - Gầm triệu hồi không có hình riêng: rung màn hình. Dây máu từ quan tài về boss dùng lại hàng 3.
 - Vũng máu lặp khung 2 và 3 trong lúc còn hiệu lực.
 - Khung chết vẽ lại ĐẠT: `HUYET_THI_VUONG_chet.png` (1024², sao ≈(904,904) nền trống). Giáp vai rộng gấp ~2 lần tấm A nên thu về ~1/2; thay ô 4 của tấm C.
+
+## 3. Khung chuyển động thêm (chủ game 31/12: chuyển động phải bằng KHUNG VẼ, không dùng code bóp, nghiêng, dịch hình)
+Kèm HUYET_THI_VUONG_CHOT.png và HUYET_THI_VUONG_B.png. Thứ tự phát dự kiến: đập = D1, B1, D2, B2, D3 · cào = E1, B3, E2, B4, E3 · phun = D4, C2 · đi = A3, E4, A4, E4.
+### Tấm D
+```
+Có 2 ảnh kèm. Ảnh 1 là nhân vật đã chốt: giữ Y NGUYÊN thiết kế, nét vẽ, gương mặt, mão có cánh, tỉ lệ, màu. Ảnh 2 là các tư thế đã có của nó, dùng để vẽ tiếp các khung CHUYỂN TIẾP ở giữa.
+Vẽ 4 tư thế, lưới 2 cột x 2 hàng, 4 ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không bóng, không vệt chuyển động, không hiệu ứng. Quay mặt sang TRÁI, bốn hình cùng cỡ đầu và cỡ thân như Ảnh 2, hai bàn chân đứng đúng chỗ như ô 1 của Ảnh 2, trọn tay và áo choàng trong ô. Tay ra đòn luôn là TAY KHỔNG LỒ.
+(1) Bắt đầu nhấc tay đập: tay khổng lồ đang đưa lên, khuỷu gập, bàn tay ngang vai, vai nhô, đầu gối hơi khuỵu dồn lực, mắt nhìn sang trái.
+(2) Đang giáng xuống: giữa chừng của ô 1 và ô 2 trong Ảnh 2, tay khổng lồ duỗi chéo về trước ngang tầm mặt, bàn tay xòe úp xuống, thân đổ tới, áo choàng hất ngược lên.
+(3) Rút tay về sau cú đập: lòng bàn tay vừa rời đất, tay còn thõng phía trước, lưng đang thẳng dậy, đầu cúi, áo choàng rũ xuống.
+(4) Hít hơi trước khi phun máu: đầu và ngực ngửa ra sau, ngực phồng căng, tim sáng rực, hai vai kéo về sau, hai tay co lại hai bên, miệng mím chặt.
+Độ phân giải cao nhất.
+```
+### Tấm E
+```
+Có 2 ảnh kèm. Ảnh 1 là nhân vật đã chốt: giữ Y NGUYÊN thiết kế, nét vẽ, gương mặt, mão có cánh, tỉ lệ, màu. Ảnh 2 là các tư thế đã có của nó, dùng để vẽ tiếp các khung CHUYỂN TIẾP ở giữa.
+Vẽ 4 tư thế, lưới 2 cột x 2 hàng, 4 ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không bóng, không vệt chuyển động, không hiệu ứng. Quay mặt sang TRÁI, bốn hình cùng cỡ đầu và cỡ thân như Ảnh 2, chân trên cùng đường ngang trong mỗi hàng, trọn tay và áo choàng trong ô. Tay ra đòn luôn là TAY KHỔNG LỒ.
+(1) Bắt đầu lấy đà cào: tay khổng lồ đang kéo ngang qua trước bụng về phía bên phải, vai bắt đầu xoay, gối hơi khuỵu, đầu hạ thấp, mắt nhìn sang trái.
+(2) Đang vung cào: giữa chừng của ô 3 và ô 4 trong Ảnh 2, tay khổng lồ quét ngang trước ngực, khuỷu còn gập, năm vuốt mở, thân đang xoay mạnh sang trái, áo choàng xoắn theo.
+(3) Thu tay sau cú cào: tay khổng lồ hạ xuống phía trước, khuỷu gập lại, vuốt còn co, trọng tâm dồn về chân sau, thở dốc.
+(4) Bước đi, lúc hai chân đi ngang qua nhau: hai chân sát nhau ngay dưới thân, một chân nhấc nhẹ khỏi đất, người nhô cao nhất, hai tay buông, áo choàng thả xuôi.
+Độ phân giải cao nhất.
+```
