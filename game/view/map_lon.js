@@ -39,6 +39,11 @@
         var A = KHU[k], B = KHU[k + 1], dx = B[1] - A[1], dy = B[2] - A[2], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, s = 1;
         for (var u = 700; u < L - 600; u += 330) { s = -s; var cong = Math.sin(u / L * Math.PI) * 420 * (k % 2 ? 1 : -1); add('V2_den', A[1] + dx * u / L + nx * (cong + s * 120), A[2] + dy * u / L + ny * (cong + s * 120), 1, false); }
       }
+      /* mảng rải sát đất, không cản: mỗi khu một chuyện. Cổng làng có vết bánh xe bỏ đi, xóm có ngói rơi, đồng có cỏ úa, nghĩa địa và mộ tổ có tiền giấy, nhang tàn, xương lòi */
+      var MR = { 'Cổng Làng': ['xe', 'la', 'soi', 'co1', 'co3', 'tien'], 'Xóm Hoang': ['ngoi', 'ngoi', 'la', 'soi', 'vung', 'co3'], 'Đồng Khô': ['co1', 'co2', 'co2', 'co3', 'nut', 'xe'], 'Nghĩa Địa': ['tien', 'tien', 'nhang', 'xuong', 'co3', 'la'], 'Mộ Tổ': ['xuong', 'xuong', 'nhang', 'tien', 'nut', 'vung'] };
+      var mang = function (n, x, y, s) { var d = add('V2_m_' + n, x, y, s, false); if (d && R() < 0.5) d.lat = 1; };
+      KHU.forEach(function (q) { for (i = 0; i < 76; i++) { var a = rr(0, 6.283), d = Math.sqrt(R()) * 1500; mang(pk(MR[q[0]]), q[1] + Math.cos(a) * d * 1.2, q[2] + Math.sin(a) * d * 0.8, rr(0.8, 1.15)); } });
+      for (i = 0; i < 620; i++) { x = rr(120, W - 120); y = rr(160, H - 120); mang(pk(['co1', 'co1', 'co2', 'co3', 'co3', 'la', 'soi', 'nut', 'vung']), x, y, rr(0.8, 1.2)); if (R() < 0.35) mang(pk(['co1', 'co3', 'soi']), x + rr(90, 150), y + rr(-50, 50), rr(0.7, 1)); }
       /* cổng làng: đường mòn từ sân ải 1 đi qua dưới cổng */
       add('V2_cong', 2170, 6640, 1.15, false); add('V2_den', 2010, 6690, 1, false); add('V2_den', 2350, 6700, 1, false);
       /* rìa thế giới */

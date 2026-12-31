@@ -70,4 +70,4 @@ Map 1 chốt 5 quái thường + Thủ Lĩnh + trùm. Đèn Lồng Ma và Ván Q
 - **Chó Đá Giữ Làng** (`ET.choda`, 62 px) vào ải 1, 2, 5: phi tới, ép đất 0,6 giây, vồ 215 px, khựng 0,75 giây rồi chạy vòng. Thuộc nhóm "nhanh" nên chỉ 6-12% quân số.
 - Quái mỗi ải: 1 Người Giấy, Cương Thi, Chó Đá · 2 Cương Thi, Chó Đá, Vại Ma · 3 Người Giấy, Cương Thi, Ma Nữ · 4 Người Giấy, Kẻ Dắt Xác, Vại Ma, Ma Nữ, Thủ Lĩnh · 5 boss, Người Giấy, Cương Thi, Chó Đá.
 - Boss đủ 20 khung, tấm D (12-15) và E (16-19) đã ráp. Chân mọi khung được khóa một chỗ. **Luật chủ game: chuyển động bằng khung vẽ, không bóp, nghiêng, dịch hình bằng code.**
-- Bóng tiếp đất nướng sẵn trong ảnh đồ vật (`dong_goi_vat.py` hàm `bong`). Nền đất mới `V2_dat` (`nen_dat.py`) đã vào map; quanh sào huyệt boss có máu khô thấm đất. Còn chờ tấm rải nền: `nguon/map_moi/PROMPT_NEN_DAT.md` mục 2.
+- Bóng tiếp đất nướng sẵn trong ảnh đồ vật (`dong_goi_vat.py` hàm `bong`). Nền đất mới `V2_dat` (`nen_dat.py`) đã vào map; quanh sào huyệt boss có máu khô thấm đất. Mảng rải nền 12 món đã vào (`dong_goi_mang.py`). HÌNH MAP 1 ĐÃ ĐỦ. Việc kế: chiêu Q F C V của Phục Ma.
