@@ -12,11 +12,12 @@ ChatGPT vẽ. Đính kèm `1_NHAN_VAT.png`, `11_BANG_GANG.png`. Vẽ tấm 1 xon
 ```
 
 ## Bộ chiêu mới (chủ game 31/12: "nhiều skill đấm đá cho đã mắt"; bỏ ý quăng tràng hạt, bỏ Q chưởng và F dậm đất)
-- Q Liên Hoàn Phục Ma Quyền: đấm liên hoàn ~10 cú trong quạt trước mặt, cú cuối móc ngược hất tung và nổ ấn.
-- F Toàn Phong Cước: xoay đá vòng tròn vừa đá vừa đi, hút quái vào, khắc ấn; cú cuối đá văng.
-- C Mãnh Hổ Phi Cước = chiêu ÁP SÁT: bay đá thẳng ~340 px (cũ lao 225 px, đụng con đầu là dừng), xuyên quái thường, chỉ dừng sát Tinh Anh/Trùm; bấm lần 2 đá móc hất tung. Q mỗi cú đấm lấn tới một chút, tự bám mục tiêu. V đập găng hộ thể, X cự chưởng: giữ. Số sát thương TẠM. CHƯA vào code, chờ hình.
+- Q PHÁ KHÔNG QUYỀN (tầm xa, truy sát): nắm đấm khí bay ~600 px, tự nhắm quái ÍT MÁU NHẤT trong tầm, xuyên quái thường; dưới 25% máu thì hạ luôn (Tinh Anh/Trùm: chỉ thêm sát thương); hạ được thì hồi chiêu ngay, tối đa 3 lần liên tiếp.
+- F LIÊN HOÀN PHỤC MA QUYỀN: ~10 cú trong quạt trước mặt, mỗi cú lấn tới, bám mục tiêu; cú cuối móc ngược hất tung, nổ ấn.
+- C MÃNH HỔ PHI CƯỚC, 2 nhịp: bay đá ~340 px xuyên quái thường, dừng sát Tinh Anh/Trùm; bấm lần 2 TOÀN PHONG CƯỚC xoay đá vừa đi vừa hút quái, khắc ấn. Bỏ đá móc.
+- V đập găng hộ thể, X cự chưởng: giữ. Số TẠM. CHƯA vào code, chờ hình.
 
-## Tấm 1: Q LIÊN HOÀN QUYỀN (6 dáng, 3 cột 2 hàng; hai bàn chân bám đất cùng một chỗ suốt khung 1-4)
+## Tấm 1: F LIÊN HOÀN QUYỀN (6 dáng, 3 cột 2 hàng; hai bàn chân bám đất cùng một chỗ suốt khung 1-4)
 ```
 1. Lấy đà: tấn thấp, xoay hông ra sau, cả hai nắm đấm thu sát sườn, vai gồng, mắt trừng.
 2. Đấm tay GẦN thẳng ngang ngực hết tầm, vai GẦN xoay ra trước, tay XA thu sát sườn, thân đổ về trước.
@@ -26,7 +27,7 @@ ChatGPT vẽ. Đính kèm `1_NHAN_VAT.png`, `11_BANG_GANG.png`. Vẽ tấm 1 xon
 6. Móc ngược: cả người bật thẳng lên rời đất, tay GẦN đấm vút qua đầu, đầu ngửa nhìn lên, tóc và vạt áo kéo xuống dưới, miệng hét.
 ```
 
-## Tấm 2: F TOÀN PHONG CƯỚC (6 dáng, 3 cột 2 hàng)
+## Tấm 2: C nhịp 2 TOÀN PHONG CƯỚC (6 dáng, 3 cột 2 hàng)
 ```
 1. Lấy đà: xoay người về sau, gối gập, hai tay vung sang một bên.
 Khung 2 đến 5 là một vòng xoay đá liên tục, lặp được: thân xoay theo trục đứng, chân XA làm trụ hơi nhón gót, chân kia luôn duỗi thẳng ngang hông, hai tay dang giữ thăng bằng, tóc, đai, vạt áo xòe tròn theo chiều xoay:
@@ -37,16 +38,16 @@ Khung 2 đến 5 là một vòng xoay đá liên tục, lặp được: thân xo
 6. Kết: đá tống ngang bằng gót chân GẦN sang phải hết cỡ, thân ngả ra sau, hai tay thu, nghiến răng.
 ```
 
-## Tấm 3: C và V (8 dáng, 4 cột 2 hàng)
+## Tấm 3: Q, C nhịp 1, V (8 dáng, 4 cột 2 hàng)
 ```
-HÀNG 1 — PHI CƯỚC ÁP SÁT RỒI ĐÁ MÓC:
-1. Bật nhảy: chân sau đạp đất, thân lao chếch lên về phải, gối GẦN co lên ngực, hai tay vung ra sau.
-2. Phi cước: cả người bay ngang trên không, chân GẦN duỗi thẳng đâm sang phải, chân XA co dưới thân, một nắm đấm thủ trước ngực, tóc, đai, vạt áo bay thẳng ra sau.
-3. Đáp đất xoay người: chân XA cắm đất làm trụ, chân GẦN co gối ngang hông, thân ngả ra sau.
-4. Đá móc lên: chân GẦN quét từ dưới lên cao quá đầu về phía phải, thân ngả hẳn ra sau, hai tay dang.
-HÀNG 2 — HỘ THỂ (chân bám đất suốt 4 khung, hai bàn chân cùng một chỗ):
-5. Xuống trung bình tấn, hai găng dang rộng hai bên, hít hơi, ngực căng.
-6. Hai găng đang khép vào trước ngực.
+HÀNG 1 — ĐẤM KHÍ BAY (1 đến 3, hai bàn chân cùng một chỗ) VÀ BẬT NHẢY (4):
+1. Dồn lực: tấn rộng, tay GẦN kéo hết cỡ ra sau tai, tay XA duỗi ra trước ngắm mục tiêu, thân vặn như kéo cung.
+2. Đấm phóng: tay GẦN đấm thẳng ra trước hết tầm ngang vai, cả thân vươn dài theo cú đấm, gối trước gập sâu, chân sau đạp thẳng, tóc và vạt áo bị giật ngược ra sau, miệng hét.
+3. Thu: tay GẦN rút về, thân dựng dần, tóc rơi về trước.
+4. Bật nhảy: chân sau đạp đất, thân lao chếch lên về phải, gối GẦN co lên ngực, hai tay vung ra sau.
+HÀNG 2 — PHI CƯỚC (5) VÀ HỘ THỂ (6 đến 8, hai bàn chân cùng một chỗ):
+5. Phi cước: cả người bay ngang trên không, chân GẦN duỗi thẳng đâm sang phải, chân XA co dưới thân, một nắm đấm thủ trước ngực, tóc, đai, vạt áo bay thẳng ra sau.
+6. Xuống trung bình tấn, hai găng dang rộng hai bên, hít hơi, ngực căng.
 7. Hai nắm đấm đập vào nhau trước ngực, thân gồng, mắt trừng, tóc và vạt áo bật tung.
 8. Thu tấn về thế thủ.
 ```
