@@ -72,3 +72,8 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Đang chờ dáng mới: `PROMPT_VAN_SUC.md` + `52_SO_DO_VAN_SUC.png`. Có dáng rồi mới xin hổ mới.
 - Mẫu tham khảo chủ game gửi: ảnh nhân vật có linh châu quanh người; video "Hổ Quyền" game Where Winds Meet (chỉ lấy ý, không chép hình). Nhịp đo được trong video: 0-0,2 giây chụm quyền, 0,2-0,5 xoay người hạ thấp, dải lửa cuốn quanh thân; 0,6 lóe trắng ở nắm đấm; 0,7-0,9 đầu hổ rất to TRƯỚC nắm đấm, thân hổ là luồng lửa chảy NGƯỢC RA SAU trùm qua người (người nằm trong con hổ); tan: thân lửa rã trước, đầu hổ còn lại lâu nhất, lẫn vài vệt xanh ngọc.
 - Hạt châu quanh người lúc vận sức: xoáy nhanh rồi hút vào nắm đấm (chỉ hình, làm khi ráp dáng mới).
+
+## 31/12 X, Lướt, hạt châu ĐÃ VÀO GAME (số TẠM)
+- X Phục Ma Trấn Ngục Ấn: bỏ phần đỡ đòn (cộng 12% Máu tối đa, vùng hồi máu, vùng làm chậm), bù bằng sát thương ×1,25; vùng trúng = đúng vết bàn tay trên đất (elip 190 x 118, trước là vòng tròn 220); kích nổ mọi ấn trong vùng; vòng sao Bắc Đẩu dưới đất thay bằng vòng lửa.
+- Lướt La Hán Bộ: né và xuyên quái, mỗi con bị xuyên trúng 60% ATK, 1 ấn, có hạt châu. Bỏ giảm 25% sát thương và bỏ bùa nổ. Hình: vệt gió đồng + một vệt ngọc.
+- Hạt châu: tấm `vfx_qfcv/HAT_CHAU_gpt.png` (đủ thường, sáng, cháy 4 khung), mỗi hạt cháy lệch nhịp.
