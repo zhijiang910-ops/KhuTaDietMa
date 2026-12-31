@@ -37,3 +37,4 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Luật gốc VFX (chủ game 31/12): lửa phải đi theo ĐÚNG đường của bộ phận ra đòn. Đấm móc: nắm tay ở ĐẦU NGỌN, kéo vệt lửa từ thấp phía sau lên cao; hổ bật ra khỏi nắm đấm ở đỉnh. Đừng gắn đuôi lửa vào tay (nhìn thành phụt ngang).
 - Cú móc F XONG: `vfx_qfcv/F_cu_moc_9_khung_gpt.png`, 9 khung vẽ sẵn, dùng nguyên khung, gốc lửa dính nắm tay. Bản dựng bằng code đã bỏ theo ý chủ game.
 - Luật prompt VFX (chủ game 31/12): mỗi prompt VFX phải kèm ảnh SƠ ĐỒ từng khung như `goi_gpt/27_SO_DO_DAM_MOC.png` (đường đi, chỗ bắt đầu ở bộ phận ra đòn, đầu nằm đâu, tan từ đâu).
+- (31/12) F cú móc: 12 khung (vfx_f_moc khung 1-3 kéo vệt lửa + vfx_f_ho 9 khung hổ gầm rồi tan, dong_goi_f_ho.py), tổng 1,36 giây, thân hổ chữ S đi qua nắm tay.
