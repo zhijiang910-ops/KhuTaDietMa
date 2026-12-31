@@ -1,45 +1,46 @@
-# Icon Phục Ma, bản TỰ SÁNG TÁC (chủ game 31/12: "mô tả skill rồi cho chatgpt nó tự sáng tạo icon đi, tao thấy icon nhìn xấu quá"). KHÔNG gửi bản ghép 91/92 nữa.
-Kèm 1) 1_NHAN_VAT.png 2) ../vfx_gemini/T5_chuong_x3_ho_gpt.png. Tấm 2 gửi TRONG CÙNG đoạn chat, sau khi tấm 1 đạt.
+# Icon Phục Ma (chủ game 31/12: để ChatGPT tự nghĩ hình, có art tham chiếu, "thống nhất 3 art thôi" = găng đồng, hổ lửa, tràng hạt). KHÔNG gửi bản ghép 91/92.
+Kèm 1) 96_MAU_NET_ICON.png 2) 97_MAU_3_ART_PHUC_MA.png (dựng bằng cong_cu/claude/phuc_ma/bang_mau_icon.py). Tấm 2 gửi trong CÙNG đoạn chat, sau khi tấm 1 đạt.
 Thứ tự tấm 1: basic, q, f, c1, c2, x, v, dash, hống. Tấm 2: pas1 Liên Châu, pas2 Phá Tà, pas3 Hổ Trảo, pas4 Xả Thân.
 
 ## Tấm 1
 ```
-Bạn là họa sĩ icon kỹ năng cho game hành động kiếm hiệp trừ tà, chất lượng ngang game thương mại lớn. Hãy TỰ SÁNG TÁC bộ 9 icon cho nhân vật Phục Ma. Tôi chỉ mô tả kỹ năng, còn hình ảnh, góc nhìn, bố cục do bạn quyết định sao cho đẹp và ấn tượng nhất.
+Vẽ bộ 9 icon kỹ năng cho nhân vật Phục Ma, võ tăng trừ tà, trong một game kiếm hiệp cổ trang.
 
-Ảnh 1 là nhân vật: võ tăng trẻ, hai găng đồng to, đánh cận chiến. Ảnh 2 là đại chiêu của nhân vật, để hiểu chất lửa và khí thế. Không chép lại nguyên hai ảnh này.
-Chất riêng của phái: găng đồng cổ, tràng hạt đồng khắc chữ, mãnh hổ bằng lửa, Kim Cang trợn mắt, trấn áp tà ma.
+ẢNH 1 là icon THẬT đang dùng trong game (của phái khác). Đây là chuẩn ART: vẽ đúng phong cách này. Vật thể kim loại cổ chạm khắc sắc nét, khối 3D rõ, nền đen, năng lượng xoáy quanh, sáng tối tương phản mạnh. Chỉ học NÉT VẼ, không vẽ lại kiếm, bùa, bát quái đồ hay hồ lô.
+ẢNH 2 là 3 HÌNH của phái Phục Ma, từ trái sang: GĂNG ĐỒNG, HỔ LỬA, TRÀNG HẠT ĐỒNG. Giữ đúng thiết kế từng món, nhưng vẽ lại bằng nét của ảnh 1.
 
-9 KỸ NĂNG (lưới 3x3, từ trái sang phải, từ trên xuống dưới):
-1. PHỤC MA TAM THỨC (đánh thường): đấm, đấm rồi đá liên tiếp. Cảm giác nhanh, chắc, nặng tay.
-2. PHỤC MA NIỆM CHÂU: ném vòng tràng hạt đồng ra xa, vòng xoáy tít tại chỗ nghiền nát tà ma rồi đứt dây.
-3. LIÊN HOÀN PHỤC MA QUYỀN: mười cú đấm dồn dập như mưa, cú cuối móc ngược hất tung, hóa thành mãnh hổ lửa.
-4. PHỤC HỔ PHI CƯỚC, nhịp 1: phóng người bay đá xuyên qua đám quái, đáp xuống làm choáng.
-5. PHỤC HỔ PHI CƯỚC, nhịp 2: dậm chân xuống đất, đất nứt, kéo quái xung quanh về sát mình, hạt châu bung ra quét ngang.
-6. PHỤC MA TRẤN NGỤC (đại chiêu): bàn tay hổ khổng lồ từ trời giáng xuống, in hố bàn tay cháy trên đất. Phải là icon oai nhất bộ.
-7. KIM CANG NỘ MỤC: đập hai găng vào nhau, gọi Kim Cang trợn mắt, thoát mọi trói buộc, sức mạnh bùng lên.
-8. PHỤC MA BỘ: lướt né cực nhanh xuyên qua quái, để lại vệt lửa đỏ xanh.
-9. PHỤC HỔ HỐNG: tiếng gầm của hổ chấn động xung quanh, làm mọi kẻ địch choáng váng.
+CẢ BỘ CHỈ DÙNG 3 HÌNH ĐÓ làm chủ đề. Không thêm nhân vật, mặt người, vũ khí hay đồ vật khác. Góc nhìn, dáng và bố cục từng icon do bạn tự sáng tác cho đẹp và mạnh nhất.
+
+9 ICON (lưới 3x3, từ trái sang phải, từ trên xuống dưới):
+1. Đánh thường, đấm nhanh và nặng: GĂNG đấm thẳng về phía người xem.
+2. Ném vòng tràng hạt xoáy nghiền nát tà ma: TRÀNG HẠT xoay tít nghiêng, lửa cuốn theo.
+3. Mười cú đấm liên hoàn, cú cuối móc ngược hất tung: GĂNG móc từ dưới lên, HỔ LỬA vọt lên theo nắm đấm.
+4. Phóng người bay xuyên qua đám quái: HỔ LỬA nguyên con lao vồ chéo từ trên xuống.
+5. Dậm nứt đất, kéo quái lại gần rồi bung hạt ra: các HẠT CHÂU văng tung quanh hố đất nứt cháy.
+6. Đại chiêu, cự chưởng từ trời giáng xuống: bàn tay GĂNG ĐỒNG khổng lồ xòe 5 ngón úp xuống, mặt HỔ nổi trên mu bàn tay. Oai nhất bộ.
+7. Phá trói buộc, bùng sức mạnh: hai GĂNG đập mạnh vào nhau, sóng lửa nổ ở giữa.
+8. Lướt cực nhanh: ba HẠT CHÂU phóng ngang như sao băng, kéo đuôi lửa đỏ và xanh ngọc.
+9. Tiếng gầm làm choáng địch: mặt HỔ LỬA nhìn chính diện, miệng há hết cỡ, sóng âm tỏa ra.
 
 YÊU CẦU:
-- Ảnh vuông 1536x1536, 9 ô bằng nhau sát nhau, mỗi ô 512x512, nền phủ kín từng ô.
-- Mỗi icon MỘT hình chủ đạo thật to, dáng mạnh, có chiều sâu và ánh sáng tương phản. Vẽ như tranh minh họa hoàn chỉnh, không như cắt dán.
-- Trong game icon bị cắt thành HÌNH TRÒN và thu còn 44 pixel. Phần chính phải nằm trong vòng tròn giữa ô, thu nhỏ vẫn nhận ra ngay, ít chi tiết vụn.
-- 9 icon phải KHÁC NHAU rõ về hình dáng và góc nhìn. Không để ba icon cùng là nắm đấm hay cùng là đầu hổ.
-- Cùng một nét vẽ, một bảng màu: nền tối u ám, đồng cổ, lửa cam lõi vàng trắng, điểm chút xanh ngọc (#3FE0C0). Không khí âm phủ, trừ tà.
-- Đúng logic cơ thể: bàn tay 5 ngón, chân mang dép quấn vải như ảnh 1, găng đồng đúng kiểu ảnh 1.
-- KHÔNG khung viền, KHÔNG chữ, số, tên kỹ năng, ký hiệu ở góc ảnh.
+- Ảnh vuông 1536x1536, 9 ô bằng nhau sát nhau, mỗi ô 512x512, nền đen phủ kín từng ô.
+- MÀU: đồng cổ, lửa đỏ cam lõi vàng trắng là chính. Xanh ngọc chỉ là vài nét nhỏ, để khác với phái ở ảnh 1.
+- Trong game icon bị cắt thành HÌNH TRÒN và thu còn 44 pixel. Hình chính to, chiếm khoảng 85% ô, nằm trong vòng tròn giữa ô, thu nhỏ vẫn nhận ra ngay. Ít tia lửa vụn.
+- 9 icon cùng một nét vẽ, một kiểu ánh sáng, nhưng dáng phải khác nhau rõ.
+- Đúng logic: bàn tay 5 ngón, găng đúng chiều, tràng hạt nối thành vòng kín (trừ ô 5 và 8 là hạt rời).
+- KHÔNG khung viền, KHÔNG chữ hay số ngoài chữ cổ khắc sẵn trên hạt châu.
 ```
 
-## Tấm 2 (cùng đoạn chat)
+## Tấm 2 (cùng đoạn chat, không cần kèm ảnh)
 ```
-Tiếp tục đúng nét vẽ và bảng màu của bộ 9 icon vừa rồi. TỰ SÁNG TÁC thêm 4 icon NỘI TẠI (kỹ năng luôn có, không phải bấm).
+Tiếp tục đúng nét vẽ, ánh sáng và 3 HÌNH của bộ 9 icon vừa rồi. Vẽ thêm 4 icon NỘI TẠI (kỹ năng luôn có, không phải bấm).
 
-1. BÁCH BÁT LIÊN CHÂU: mỗi cú đánh trúng gom thêm hạt châu đồng bay quanh người, đủ 108 hạt thì đánh nhanh như gió.
-2. KIM CANG PHÁ TÀ: mọi đòn đánh xuyên thủng giáp của kẻ địch.
-3. PHỤC HỔ TRẢO: đòn chí mạng kèm một vuốt hổ lửa cào thêm.
-4. XẢ THÂN HÀNG MA: khi sắp gục thì liều mình, sức mạnh bùng lên, đánh trúng là hút máu hồi lại.
+1. Đánh trúng thì gom hạt châu, càng nhiều đánh càng nhanh: MỘT HẠT CHÂU đồng thật to ở giữa rực lửa, vài hạt nhỏ bay vòng quanh.
+2. Đòn đánh xuyên giáp: GĂNG ĐỒNG đấm thủng một tấm giáp sắt, mảnh vỡ bung ra.
+3. Bạo kích kèm vuốt hổ cào: ba vết VUỐT HỔ bằng lửa xé chéo màn đen.
+4. Sắp gục thì liều mình, đánh trúng hút máu: GĂNG ĐỒNG nứt nẻ siết chặt, lửa đỏ rực trào ra từ các vết nứt.
 
 - Ảnh vuông 1024x1024, 4 ô bằng nhau sát nhau (2 cột 2 hàng), mỗi ô 512x512.
-- Nền 4 ô này ngả XANH NGỌC RẤT TỐI để phân biệt với icon phải bấm. Hình tĩnh và gọn hơn bộ 9.
-- Các yêu cầu khác giữ như bộ 9: một hình chủ đạo to, nằm trong vòng tròn giữa ô, thu 44 pixel vẫn nhận ra, 4 icon khác nhau rõ, đúng logic, không khung, không chữ.
+- Nền 4 ô này là XANH NGỌC RẤT TỐI thay cho nền đen, để phân biệt với icon phải bấm. Bố cục tĩnh và gọn hơn bộ 9.
+- Các yêu cầu khác giữ như bộ 9: hình to nằm trong vòng tròn giữa ô, thu 44 pixel vẫn nhận ra, không khung, không chữ.
 ```
