@@ -4,9 +4,10 @@
 Ảnh đính kèm là hiệu ứng lửa của nhân vật, lấy đúng CHẤT LỬA và CÁCH QUẤN hai màu đó. Vẽ MỘT vòng lửa tròn nằm dưới đất, nhìn thẳng từ trên xuống, báo chỗ bàn tay khổng lồ sắp giáng.
 
 - Ảnh vuông 1254x1254. Vòng TRÒN ĐỀU, tâm đúng giữa ảnh, đường kính khoảng 1050 px. Không vẽ dẹt, không phối cảnh.
-- Vòng gồm lửa ĐỎ CAM lõi vàng và một dải lửa XANH NGỌC (#3FE0C0, lõi gần trắng) quấn xoắn quanh nhau suốt cả vòng, khoảng 6 nhịp quấn cách đều.
-- Hai đầu sáng đối xứng nhau, mỗi đầu kéo đuôi lửa thon dần theo chiều kim đồng hồ, để khi xoay nhìn như hai luồng lửa đuổi nhau.
-- Bề dày vòng chỗ dày nhất khoảng 110 px, chỗ mỏng khoảng 35 px. Lưỡi lửa hất ngược chiều xoay.
+- Vòng gồm lửa ĐỎ CAM lõi vàng và một dải lửa XANH NGỌC ĐẬM (#1FA98C, sáng nhất #3FE0C0) quấn xoắn quanh nhau suốt cả vòng, khoảng 6 nhịp quấn cách đều.
+- Lửa xanh phải là LỬA trong suốt, có ngọn, tưa ở rìa. Không phải dải lụa hay mảng màu đặc.
+- Vòng quay THEO chiều kim đồng hồ. Hai đầu sáng đối xứng nhau dẫn trước, đuôi lửa thon dần kéo ở PHÍA SAU mỗi đầu (ngược chiều kim đồng hồ), nhìn như hai luồng lửa đuổi nhau.
+- Bề dày vòng chỗ dày nhất khoảng 110 px, chỗ mỏng khoảng 35 px. Lưỡi lửa hất ngược chiều quay và hơi hất ra ngoài vòng.
 - Bên trong vòng TRỐNG đen hoàn toàn. Không chữ, không ký hiệu, không hoa văn.
 - Mảng lớn, ít vụn: thu nhỏ còn 1/5 vẫn đọc ra hai màu quấn nhau.
 - Nền ĐEN TUYỀN #000000. Không quầng sáng nền, không khói.
