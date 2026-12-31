@@ -1,31 +1,50 @@
-# Vừa chạy vừa đấm, dùng cho F và A B lúc di chuyển (31/12)
+# Chạy đấm bản 2: SỬA TAY trên hình chạy thật (31/12)
+Bản 1 dùng sơ đồ ghép 59, 60: Gemini chép luôn mảnh ghép sót (dây đỏ rời, đai gãy, cắt ngang bụng). Bỏ 59, 60. Làm riêng từng tấm, mỗi tấm một chat mới.
 
-## Tấm 1: đấm tay XA. Đính kèm `59_CHAY_DAM_TAY_XA.png`, `1_NHAN_VAT.png`, `11_BANG_GANG.png`
-
+## Tấm A: đấm tay XA. Đính kèm `64_CHAY_SACH.png`, `65_DAM_XA.png`
 ```
-Ảnh 1 là sơ đồ 6 dáng ghép thô từ hình thật trong game (chân và tay đã đúng, chỗ nối ở đai còn gãy). Ảnh 2 là nhân vật gốc, ảnh 3 là bảng găng đã khóa. Vẽ lại spritesheet 6 dáng VỪA CHẠY VỪA ĐẤM của ĐÚNG nhân vật này: cùng mặt, tóc, áo, quần, dép, nét vẽ, bảng màu, cỡ đầu.
+CHỈNH SỬA ảnh 1. KHÔNG vẽ lại từ đầu.
 
-- CHÂN: giữ đúng từng dáng chân trong ảnh 1, đây là 6 nhịp của một vòng chạy: chạm gót, dồn trọng tâm, đạp đất, rồi đổi chân lặp lại. Chân nào trước, chân nào sau phải đúng như ảnh 1.
-- TAY: cả 6 dáng đều đấm thẳng bằng tay XA người xem, tay duỗi hết ngang ngực, độ dài tay bằng nhau. Tay GẦN co, nắm đấm thủ trước hông, thấy trọn.
-- Thân đổ tới, hông và vai nối liền tự nhiên với chân, đai áo liền mạch. Thân nhấp nhô rất nhẹ theo nhịp chạy.
-- Mắt khóa phía trước, nghiến răng. Tóc, dải đai và vạt áo bay ra SAU vì đang chạy, mỗi dáng bay khác nhau một chút.
-- Găng đồng theo ảnh 3: tay GẦN thấy 4 ngón và tấm bát quái, tay XA thấy 4 ngón và 1 ngón cái, cỡ găng bằng nhau ở mọi dáng.
-- Sọc đỏ chỉ ở chân GẦN người xem.
+Ảnh 1: 6 khung chạy của một nhân vật, 3 cột 2 hàng.
+Ảnh 2: tư thế tay khi đấm, chỉ để xem TAY, VAI và NÉT MẶT. Bỏ qua chân của ảnh 2.
 
-Ảnh ngang 1536x1024, 3 cột 2 hàng, đúng thứ tự như ảnh 1, mọi dáng quay sang phải, mỗi hàng cùng một mức đất. Nền xanh thuần #00FF00. Không chữ, không số, không khung, không bóng, không lửa, không hiệu ứng. Các dáng không chạm nhau, không chạm mép.
+Việc duy nhất: ở cả 6 khung của ảnh 1, đổi hai cánh tay từ đang chạy sang đang đấm như ảnh 2.
+
+- TAY ĐẤM: tay XA người xem (tay ở phía ngực, bên PHẢI hình). Vươn thẳng hết cỡ ra trước, ngang ngực, y như ảnh 2.
+- TAY KIA: tay GẦN người xem co lại, nắm đấm có tấm bát quái áp sát hông, y như ảnh 2.
+- Hai cánh tay giống nhau ở cả 6 khung. Mặt nghiến răng như ảnh 2.
+
+GIỮ NGUYÊN của ảnh 1, không được đổi: hai chân, bàn chân, quần, hông, đai lưng, vạt áo, cỡ người, vị trí từng khung, mức đất, màu, nét vẽ.
+
+BẮT BUỘC:
+- Xóa sạch hai cánh tay cũ. Mỗi người chỉ có ĐÚNG HAI cánh tay, HAI găng.
+- Thân từ vai xuống hông là một khối liền, đai lưng liền một vòng. Không có đường cắt ngang bụng, không lệch thân trên với thân dưới.
+- Dây vải đỏ chỉ buộc ở cổ tay. Không có mẩu dây, mảnh vải, mảnh găng nào lơ lửng rời khỏi người.
+- Đủ 6 người, đủ đầu, tay, chân, không ai bị cắt mất phần nào, không chạm nhau, không chạm mép ảnh.
+
+Ảnh ngang 1536x1024, nền xanh thuần #00FF00. Không chữ, không bóng, không hiệu ứng.
 ```
 
-## Tấm 2: đấm tay GẦN. Đính kèm `60_CHAY_DAM_TAY_GAN.png`, `1_NHAN_VAT.png`, `11_BANG_GANG.png`
-
+## Tấm B: đấm tay GẦN. Đính kèm `64_CHAY_SACH.png`, `66_DAM_GAN.png`
 ```
-Ảnh 1 là sơ đồ 6 dáng ghép thô từ hình thật trong game (chân và tay đã đúng, chỗ nối ở đai còn gãy). Ảnh 2 là nhân vật gốc, ảnh 3 là bảng găng đã khóa. Vẽ lại spritesheet 6 dáng VỪA CHẠY VỪA ĐẤM của ĐÚNG nhân vật này: cùng mặt, tóc, áo, quần, dép, nét vẽ, bảng màu, cỡ đầu.
+CHỈNH SỬA ảnh 1. KHÔNG vẽ lại từ đầu.
 
-- CHÂN: giữ đúng từng dáng chân trong ảnh 1, đây là 6 nhịp của một vòng chạy: chạm gót, dồn trọng tâm, đạp đất, rồi đổi chân lặp lại. Chân nào trước, chân nào sau phải đúng như ảnh 1.
-- TAY: cả 6 dáng đều đấm thẳng bằng tay GẦN người xem, tay duỗi hết ngang ngực, độ dài tay bằng nhau, lưng hơi quay về người xem. Tay XA co ra sau, bị thân che gần hết.
-- Thân đổ tới, hông và vai nối liền tự nhiên với chân, đai áo liền mạch. Thân nhấp nhô rất nhẹ theo nhịp chạy.
-- Mắt khóa phía trước, nghiến răng. Tóc, dải đai và vạt áo bay ra SAU vì đang chạy, mỗi dáng bay khác nhau một chút.
-- Găng đồng theo ảnh 3: tay GẦN thấy 4 ngón và tấm bát quái, tay XA thấy 4 ngón và 1 ngón cái, cỡ găng bằng nhau ở mọi dáng.
-- Sọc đỏ chỉ ở chân GẦN người xem.
+Ảnh 1: 6 khung chạy của một nhân vật, 3 cột 2 hàng.
+Ảnh 2: tư thế tay khi đấm, chỉ để xem TAY, VAI và NÉT MẶT. Bỏ qua chân của ảnh 2.
 
-Ảnh ngang 1536x1024, 3 cột 2 hàng, đúng thứ tự như ảnh 1, mọi dáng quay sang phải, mỗi hàng cùng một mức đất. Nền xanh thuần #00FF00. Không chữ, không số, không khung, không bóng, không lửa, không hiệu ứng. Các dáng không chạm nhau, không chạm mép.
+Việc duy nhất: ở cả 6 khung của ảnh 1, đổi hai cánh tay từ đang chạy sang đang đấm như ảnh 2.
+
+- TAY ĐẤM: tay GẦN người xem (tay ở phía lưng, bên TRÁI hình). Vai gần xoay ra trước, tay vươn thẳng hết cỡ ngang ngực, y như ảnh 2.
+- TAY KIA: tay XA người xem kéo ra sau lưng, bị thân che gần hết, y như ảnh 2.
+- Hai cánh tay giống nhau ở cả 6 khung. Mặt nghiến răng như ảnh 2.
+
+GIỮ NGUYÊN của ảnh 1, không được đổi: hai chân, bàn chân, quần, hông, đai lưng, vạt áo, cỡ người, vị trí từng khung, mức đất, màu, nét vẽ.
+
+BẮT BUỘC:
+- Xóa sạch hai cánh tay cũ. Mỗi người chỉ có ĐÚNG HAI cánh tay, HAI găng.
+- Thân từ vai xuống hông là một khối liền, đai lưng liền một vòng. Không có đường cắt ngang bụng, không lệch thân trên với thân dưới.
+- Dây vải đỏ chỉ buộc ở cổ tay. Không có mẩu dây, mảnh vải, mảnh găng nào lơ lửng rời khỏi người.
+- Đủ 6 người, đủ đầu, tay, chân, không ai bị cắt mất phần nào, không chạm nhau, không chạm mép ảnh.
+
+Ảnh ngang 1536x1024, nền xanh thuần #00FF00. Không chữ, không bóng, không hiệu ứng.
 ```
