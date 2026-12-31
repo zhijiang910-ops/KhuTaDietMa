@@ -4,6 +4,19 @@
 (function (root) {
 'use strict';
 const KT = root.KT || (root.KT = {});
+/* 31/12 chủ game: mỗi loại quái một dáng đi. ET[loại].nhip chọn kiểu; dùng chung cho tốc độ thật và hình vẽ nên chân luôn khớp quãng đường.
+ * v: hệ số tốc độ lúc này (trung bình một nhịp = 1) · h: độ cao 0..1 · g: độ nghiêng -1..1 · u: pha nhịp 0..1
+ * nhay: cương thi, chỉ tiến khi trên không · huc: quan tài, nhảy nặng · luot: hồn ma, trượt êm · giat: người giấy, giật cục · le: kẻ dắt xác, lê từng bước · lac: vại, lắc lư */
+KT.nhipDi = function (k, t, ph) {
+  const P = { nhay: 0.72, huc: 0.95, giat: 0.38, le: 1.15, lac: 0.62, luot: 2.6 }[k] || 1, u = ((t / P + (ph || 0)) % 1 + 1) % 1, S = Math.sin, n = Math.floor(t / P + (ph || 0));
+  if (k === 'nhay') return u < 0.56 ? { v: 1 / 0.56, h: S(Math.PI * u / 0.56), g: 0.35, u } : { v: 0, h: 0, g: 0, u };
+  if (k === 'huc') return u < 0.42 ? { v: 1 / 0.42, h: S(Math.PI * u / 0.42), g: 1 - u / 0.21, u } : { v: 0, h: 0, g: 0, u };
+  if (k === 'giat') return { v: u < 0.6 ? 1 / 0.6 : 0, h: u < 0.6 ? 0.5 + 0.5 * S(n * 7.3) : 0, g: S(n * 12.9), u };
+  if (k === 'le') return { v: u < 0.55 ? S(Math.PI * u / 0.55) * Math.PI / 2 / 0.55 : 0, h: 0, g: u < 0.55 ? S(Math.PI * u / 0.55) : 0, u };
+  if (k === 'lac') return { v: 1, h: Math.abs(S(Math.PI * 2 * u)), g: S(Math.PI * 2 * u), u };
+  if (k === 'luot') return { v: 1, h: 0.5 + 0.5 * S(Math.PI * 2 * u), g: 0, u };
+  return { v: 1, h: 0, g: 0, u };
+};
 KT.createAI = function (X, bus, rng) {
 const emit = bus.emit;
 function caiOn(){return X.CAI_CFG.on&&!window.__noCAI}
@@ -131,6 +144,10 @@ function updEnemy(e,dt){
   switch(e.ai){
    case'chase':if(e._cai&&!e._di){const m=caiMelee(e,dt,d,ux,uy,dx,dy,art);mx=m[0];my=m[1]}else{mx=ux;my=uy}break;
    case'bomber':
+    if(X.ET[e.type]&&X.ET[e.type].dem){/* 31/12 Vại Ma: áp sát lần đầu thì đếm ngược, vẫn bám theo; chưa bị giết khi về 0 thì nổ lớn */
+     const D=X.ET[e.type];if(e.demT==null){if(d<D.ganR)e.demT=D.dem}
+     else{e.demT-=dt;if(e.demT<=0){e.dead=true;if(X.G.corpses.length<60)X.G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f,t:0,blast:true});if(Math.hypot(X.P.x-e.x,X.P.y-e.y)<D.noR)X.hurtPlayer(e.dmg*D.noX,null);emit('foe.explode',{e});break}}
+     if(d>e.r+X.P.r+14){mx=ux;my=uy}break}
     if(e.st==='fuse'){e.stT-=dt;if(e.stT<=0){e.dead=true;if(art&&X.G.corpses.length<60)X.G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f,t:0,blast:true});if(Math.hypot(X.P.x-e.x,X.P.y-e.y)<82)X.hurtPlayer(e.dmg,null);emit('foe.explode',{e})}}
     else{const a=Math.atan2(dy,dx)+Math.sin(X.G.t*4+e.ph)*0.6;mx=Math.cos(a);my=Math.sin(a);if(d<62){e.st='fuse';e.stT=0.75}}break;
    case'thrust':
@@ -138,7 +155,7 @@ function updEnemy(e,dt){
     else if(d<125&&e.cd<=0&&(!e._cai||e._di||e._tk)){e.st='wind';e.stT=0.6;e.aAng=Math.atan2(dy,dx);X.G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:140,w:36,T:0.6,t:0,dmg:e.dmg,src:e})}
     else if(d>66){mx=ux;my=uy}break;
    case'ranged':
-    if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2,2.8);const a=Math.atan2(X.P.y-(e.y-18),dx);X.G.eproj.push({x:e.x,y:e.y-18,vx:Math.cos(a)*235,vy:Math.sin(a)*235,r:8,dmg:e.dmg,life:3,pt:e.type==='xa',src:e});emit('foe.shoot',{e})}}
+    if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2,2.8);const a=Math.atan2(X.P.y-(e.y-18),dx);const D=X.ET[e.type]||{},N=D.fan||1,V=D.psp||235;for(let q=0;q<N;q++){const b=a+(q-(N-1)/2)*(D.fsp||0);X.G.eproj.push({x:e.x,y:e.y-18,vx:Math.cos(b)*V,vy:Math.sin(b)*V,r:8,dmg:e.dmg,life:3,pt:e.type==='xa',src:e,dan:D.dan})}emit('foe.shoot',{e})}}
     else if(e._cai&&!e._di){const m=caiRanged(e,dt,d,ux,uy,dx,dy);mx=m[0];my=m[1]}else{if(d>320){mx=ux;my=uy}else if(d<220){mx=-ux;my=-uy}else{mx=-uy*0.5*e.side;my=ux*0.5*e.side}if(d<430&&e.cd<=0){e.st='wind';e.stT=0.45}}break;
    case'charger':
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='dash';e.stT=0.55}}
@@ -153,7 +170,9 @@ function updEnemy(e,dt){
   }
   if(X.G.lure&&X.G.lure.until>X.G.t&&e.ai==='chase'&&!e.boss){const lx=X.G.lure.x-e.x,ly=X.G.lure.y-e.y,ld=Math.hypot(lx,ly);if(ld<130&&ld>8){mx=lx/ld;my=ly/ld}}/* 04/12 ảnh nhử Truy Nguyệt kéo quái cận chiến trong 130 */
   if(e.tauntT>X.G.t&&!e.boss&&e.ai!=='bomber'&&e.st!=='wind'&&e.st!=='dash'&&d>e.r+X.P.r){mx=ux;my=uy}
-  e.x+=mx*sp*dt;e.y+=my*sp*dt;if(e._cai&&!e._di&&e.st==='move')caiStuck(e,mx,my,sp,dt);
+  const nk=(X.ET[e.type]||{}).nhip,nd=nk?KT.nhipDi(nk,X.G.t,e.ph):null,nv=nd?nd.v:1;
+  if(nk==='luot'){const q=Math.min(1,dt*3.2);e._lx=(e._lx||0)+(mx-(e._lx||0))*q;e._ly=(e._ly||0)+(my-(e._ly||0))*q;mx=e._lx;my=e._ly}/* hồn ma đổi hướng từ từ, trượt theo đà */
+  e.x+=mx*sp*nv*dt;e.y+=my*sp*nv*dt;if(e._cai&&!e._di&&e.st==='move'&&nv>0.3)caiStuck(e,mx,my,sp*nv,dt);
   if(Math.abs(mx)>0.1)e.f=mx>0?1:-1;
  }
  e.x+=e.kx*dt;e.y+=e.ky*dt;const dk=Math.max(0,1-7*dt);e.kx*=dk;e.ky*=dk;

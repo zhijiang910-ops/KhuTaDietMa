@@ -55,3 +55,6 @@ Nhân vật toon viền đen, VFX tả thực cho cả game. Nội dung đầy �
 
 ## 30/12: Chiêu thức chỉ mang dấu môn phái (chủ game)
 Luật 8 trong `VFX_STANDARD.md`. Phục Ma dùng đầu hổ. Bàn tay chưởng trời X đã đổi sang đầu hổ (30/12).
+
+## 31/12: Remake không bám bản cũ (chủ game)
+"nói chung là remake mà, bộ kỹ năng skill cũng sẽ đổi hết từ từ, mày đừng có bám theo cái cũ nữa". Vai quái, cách đánh, thành phần map, bộ chiêu được thiết kế lại thẳng cho Remake, không cần xin phép vì khác bản cũ. Vẫn giữ: báo rõ đã đổi gì, số liệu mới ghi TẠM, không merge main khi chưa duyệt. Test parity với bản cũ chỉ còn dùng cho phần lõi trận đấu; chỗ cố ý đổi thì tách bằng cờ `__rngParity`.

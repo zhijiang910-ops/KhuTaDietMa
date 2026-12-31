@@ -2,20 +2,20 @@
  * Đóng gói: cong_cu/claude/phuc_ma/dong_goi_quai.py. f: [x,y,rộng,cao,lệch neo x,lệch neo y] (px ảnh, neo = chân); ảnh gốc quay mặt sang PHẢI. */
 (function () {
   'use strict';
-  var S = window.QM = { on: !/[?&]quaicu=1(&|$)/.test(location.search) }, V = '?v=3012d';
+  var S = window.QM = { on: !/[?&]quaicu=1(&|$)/.test(location.search) }, V = '?v=3112a';
   var D = {
     /* Vại Ma thay hình Ma Trơi: lao tới, há miệng phồng lửa rồi vỡ tung */
     hoa: { src: 'vai_ma', cao: 84, f: [[0,0,101,108,-45,-108],[103,0,100,108,-44,-107],[205,0,110,111,-48,-112],[317,0,104,112,-47,-110],[423,0,109,110,-49,-110],[534,0,104,111,-46,-110],[640,0,118,111,-48,-110],[760,0,108,111,-46,-110],[870,0,104,112,-46,-110],[0,114,116,112,-56,-111],[118,114,128,114,-62,-116],[248,114,116,62,-54,-60]],
       dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7], dau: 9, vo: [10, 11], nhip: 105, bung: 1 },
-    /* Xác Đeo Chuông thay hình Tiểu Cương Thi: lê bước, giơ chuông qua đầu rồi nện. Khung 4, 5 (chuông sang tay sau) không dùng */
-    cuongthi: { src: 'xac_chuong', cao: 96, goc: 111, f: [[0,0,97,112,-47,-111],[99,0,101,112,-43,-111],[202,0,105,112,-46,-111],[309,0,89,112,-45,-111],[400,0,94,112,-54,-111],[496,0,108,110,-61,-110],[606,0,98,125,-45,-124],[706,0,116,100,-56,-99],[824,0,111,112,-61,-112],[0,127,117,124,-56,-123],[119,127,110,82,-72,-80],[231,127,120,46,-60,-43]],
-      dung: [0, 1], di: [2, 3, 0, 3], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 170 }
+    /* Kẻ Dắt Xác: Tinh Anh map Hoang Thôn, giơ chuông qua đầu rồi nện. Khung 4, 5 (chuông sang tay sau) không dùng */
+    elite: { src: 'ke_dat_xac', cao: 130, goc: 178, map: /^(amdia|ht_)/, f: [[0,0,155,179,-75,-178],[157,0,162,178,-69,-177],[321,0,168,179,-74,-178],[491,0,142,180,-72,-178],[635,0,150,178,-87,-178],[787,0,173,177,-98,-176],[0,182,157,200,-72,-199],[159,182,186,160,-89,-159],[347,182,178,180,-97,-179],[527,182,187,198,-89,-196],[716,182,175,130,-115,-128],[0,384,193,74,-96,-68]],
+      dung: [0, 1], di: [2, 3, 0, 3], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 190 }
   };
   S.load = function (types, pend) {
     if (S.on) types.forEach(function (t) { var d = D[t]; if (!d || d.img) return; var i = d.img = new Image(); if (pend) pend.add(i);
       i.onload = function () { d.ok = true; if (pend) pend.delete(i); }; i.onerror = function () { d.fail = true; if (pend) pend.delete(i); }; i.src = 'assets_v2/quai/' + d.src + '.webp' + V; });
   };
-  function get(t) { var d = S.on && D[t]; if (!d || d.fail) return null; if (!d.img) S.load([t]); return d.ok ? d : null; }
+  function get(t) { var d = S.on && D[t]; if (!d || d.fail || d.map && !d.map.test(S.mapId ? S.mapId() || '' : '')) return null; if (!d.img) S.load([t]); return d.ok ? d : null; }
   /* bản đúng cỡ màn hình, nướng sẵn để nét và nhẹ */
   var bk = {}, nb = 0;
   function nuong(d, i, s, w) {
@@ -37,6 +37,7 @@
     if (e._qs === 'wind' && e.st !== 'wind') e._qa = G.t; e._qs = e.st; var sau = e._qa != null ? G.t - e._qa : 9;/* vừa ra đòn xong: giữ khung nện rồi thu */
     if (d.danh.length > 2 && sau >= 0 && sau < 0.42) i = d.danh[sau < 0.2 ? 1 : 2];
     else if (d.danh.length > 2 && e.st === 'wind') i = d.danh[0];
+    else if (e.demT != null) {/* đang đếm ngược: phồng, rung mạnh dần, sắp nổ thì há miệng */ var g = 1 - Math.max(0, e.demT) / 5; i = e.demT < 1.5 ? d.danh[Math.floor(G.t * 12) % 2] : d.di[Math.floor(t / d.nhip) % d.di.length]; sx = 1 + 0.12 * g + (0.02 + 0.06 * g) * Math.sin(G.t * (14 + 34 * g)); sy = 1 + 0.12 * g - (0.02 + 0.06 * g) * Math.sin(G.t * (14 + 34 * g)); }
     else if (e.st === 'fuse' || e.st === 'wind') { i = d.danh[e.st === 'fuse' && e.stT < 0.18 ? 1 : 0]; sx = 1 + 0.05 * Math.sin(G.t * 46); sy = 2 - sx; }
     else if (e.stun > 0 || F) i = d.dau;
     else if ((e._qv || 0) > 12) i = d.di[Math.floor(t / d.nhip) % d.di.length];

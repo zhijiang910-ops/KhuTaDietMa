@@ -96,7 +96,9 @@ KT.createCombatView = function (V, bus) {
   on('foe.poison', ({ e }) => { if (!V.LOWFX && Math.random() < .5) V.part(e.x + rnd(-8, 8), e.y - e.r * 1.2, 0, -40, 0.5, 4, '#7dff6a', 1); });
   on('foe.bleed', ({ e }) => { if (!V.LOWFX && Math.random() < .5) V.part(e.x + rnd(-6, 6), e.y - e.r, rnd(-30, 30), -20, 0.5, 3, '#c01818', 0); });
   on('foe.burn', ({ e }) => { if (Math.random() < .5) V.part(e.x + rnd(-8, 8), e.y - e.r, 0, -60, 0.5, 4, '#ff7a2a', 1); });
-  on('foe.explode', ({ e }) => { V.fireBurst(e.x, e.y, 70); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 10, r1: 80, c: '#ff7a2a', T: 0.3 }); });
+  on('foe.explode', ({ e }) => {
+    if (e.demT != null) {/* Vại Ma: nổ lửa xanh */ shake(9); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 14, r1: 128, c: '#8dffa4', T: 0.34, sy: 0.6, lw: 12 }); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 8, r1: 90, c: '#f2ffe0', T: 0.24, sy: 0.6, lw: 7 }); V.burst(e.x, e.y - 22, '#7dff96', 26); V.burst(e.x, e.y - 14, '#8a6a48', 14); V.sfx('rulai_impact', 0.5, 0.1); return; }
+    V.fireBurst(e.x, e.y, 70); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 10, r1: 80, c: '#ff7a2a', T: 0.3 }); });
   on('foe.shoot', ({ e }) => { if (e.type === 'xa') V.sfx('zanghua_scatter', 0.18, 0.3); });
   on('boss.enter', ({ e }) => { V.bossBar(e.type); V.G.shake = 16; V.burst(e.x, e.y, '#ff6a2a', 40); });
   on('boss.enrage', p => { V.notice(p.name + ' cuồng nộ!', 'Tốc độ và nhịp tấn công tăng'); V.G.shake = 14; });

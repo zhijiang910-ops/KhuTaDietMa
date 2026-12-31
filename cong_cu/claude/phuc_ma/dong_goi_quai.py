@@ -12,7 +12,7 @@ p=Image.fromarray(np.pad(m,1)).copy();ImageDraw.floodfill(p,(0,0),128);k=(np.arr
 trong=np.array(Image.fromarray((k*255).astype('uint8')).filter(ImageFilter.MinFilter(5)))>0
 al=np.where(trong,1,np.clip((d-14)/40,0,1)*k);al[sao&~trong]=0
 C=np.clip((a-g*(1-al[...,None]))/np.maximum(al[...,None],.05),0,255);GM=float(sys.argv[4]) if len(sys.argv)>4 else 1;C=255*(C/255)**GM;C=np.clip(C+(C-C.mean(2,keepdims=True))*(.18 if GM<1 else 0),0,255);o=np.dstack([C,al*255]).astype('uint8');o=Image.fromarray(o)
-Z=2.0  # thu 2 lần cho nét viền mảnh, còn khoảng 105 px cao
+Z=float(os.environ.get('Z','2'))  # thu 2 lần cho nét viền mảnh, còn khoảng 105 px cao
 rec=[];x=y=h=0;A=Image.new('RGBA',(1024,1024));base=[]
 for i in range(12):
   c=o.crop((i%4*W,i//4*H,i%4*W+W,i//4*H+H)).transpose(Image.FLIP_LEFT_RIGHT);v=np.array(c)[...,3]>128;ys=np.where(v.sum(1)>3)[0].max()
