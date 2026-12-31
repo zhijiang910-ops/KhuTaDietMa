@@ -28,3 +28,8 @@ Asset ghi là có/thiếu chỉ là danh sách tham chiếu trao đổi, chưa k
 Chi tiết phân quái từng ải LL02–06 chưa khôi phục đầy đủ từ trao đổi; không tự điền. Khi đến P17 đối chiếu roster và asset, hoàn thiện bảng 5 ải. Ngưu Ma Vương là placeholder ở 3 map đầu, dành cho Hỏa Diệm Sơn. 6 map sau chỉ lưu khung, chưa sản xuất quái.
 ## Loot và nhịp độ
 Gear qua rương; thường EXP/tiền trận/mat hiếm, tinh anh linh hồn, thủ lĩnh/mini rương, boss rương cuối. Baseline phẩm Phàm/Linh/Huyền/Địa/Thiên theo sao: 1★ 55/30/12/2.8/.2; 2★ 45/32/17/5.5/.5; 3★ 32/35/23/9/1; 4★ 22/32/29/15/2; 5★ 12/28/32/24/4 (%). Không mở phẩm khóa. Quota, thời gian, vật thể phá hủy, HP/MP xem GAME_ROADMAP mục 7. Chưa cân bằng, chưa triển khai.
+
+## Hiện trạng LL01 trong Remake 2.0 (31/12, chủ game chốt khi làm)
+Roster đã vẽ mới và vào game: Người Giấy (Trát Chỉ Hình Nhân), Cương Thi, Vại Ma, Ma Nữ, Kẻ Dắt Xác, Thủ Lĩnh Âm Binh (thay Cương Thi Quan). Ải 1 Người Giấy + Cương Thi; 2 thêm Vại Ma; 3 thêm Ma Nữ (nghỉ Vại Ma); 4 Người Giấy, Vại Ma, Ma Nữ, Kẻ Dắt Xác, cuối ải Thủ Lĩnh; 5 Huyết Thi Vương (2 quan tài hồi máu tại 70%). Đèn Lồng Ma, Ván Quan Tài để dành LL02. Không dồn nhiều loại quái vào một map.
+Bậc boss (chủ game 31/12): map nào cũng có boss và phải ra dáng boss; boss Bí Cảnh to hơn, mạnh hơn, nhiều kỹ năng hơn; con cuối Bí Cảnh là super boss.
+

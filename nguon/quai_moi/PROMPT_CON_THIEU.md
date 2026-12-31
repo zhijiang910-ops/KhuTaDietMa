@@ -45,12 +45,12 @@ Hàng 3: (9) dừng lại, dựng ván lên, (10) trúng đòn: ván nứt, mả
 Độ phân giải cao nhất.
 
 
-## 7. Huyết Thi, boss map 1 (4 ý tưởng) · kèm CUONG_THI_mau.png, THU_LINH_AM_BINH_mau4.png
-Chủ game 31/12: phải ra dáng một BOSS thật; boss raid thì cho cảm giác mạnh hơn nữa.
+## 7. Huyết Thi Vương, boss map 1 (4 ý tưởng) · kèm CUONG_THI_mau.png, THU_LINH_AM_BINH_mau4.png
+Theo WORLD_STORY_MASTER: boss LL01, cơ chế 2 quan tài hồi máu tại 70%. Phải ra dáng boss thật.
 ```
-Hai ảnh kèm là quái thường và thủ lĩnh đã có trong game, chỉ để lấy NÉT VẼ và độ chi tiết. Thiết kế BOSS cuối map "Hoang Thôn Nghĩa Địa" cùng game: HUYẾT THI, cái xác chôn trong đất dữ trăm năm, uống máu cả làng mà sống dậy. Đứng cạnh hai con kia phải thấy ngay nó là boss: to lớn, nặng nề, áp đảo.
+Hai ảnh kèm là quái thường và thủ lĩnh đã có trong game, chỉ để lấy NÉT VẼ và độ chi tiết. Thiết kế BOSS cuối map "Hoang Thôn Nghĩa Địa" cùng game: HUYẾT THI VƯƠNG, vua của đám xác sống, chôn trong đất dữ trăm năm, uống máu cả làng mà sống dậy. Đứng cạnh hai con kia phải thấy ngay nó là boss: to lớn, nặng nề, áp đảo.
 Vẽ 4 phương án khác nhau, xếp 1 hàng ngang, 4 ô bằng nhau, đánh số 1 đến 4 ở góc ô, nền xám trơn #808080, không bóng. Nhìn nghiêng, quay mặt sang TRÁI, tư thế đứng hăm dọa, trọn người trong ô, bốn con cao bằng nhau.
 Bắt buộc ở cả 4: thân hình khổng lồ hình tam giác ngược, vai và lưng rất rộng, tay to dài quá gối, móng vuốt lớn; đầu kể cả tóc chiếm khoảng 25% chiều cao; da thịt đỏ máu sẫm lộ gân cơ, vài chỗ trơ xương; mắt đỏ rực, hàm răng lởm chởm; tóc đen dài bết máu; vải liệm trắng ngà thấm máu quấn ngang hông, đuôi vải rách dài; xích sắt chôn xác đứt còn đeo ở cổ tay.
-Mỗi phương án một điểm nhận dạng lớn, nhìn cái bóng đen cũng nhận ra: (1) một cánh tay phình khổng lồ gấp đôi tay kia, vuốt như lưỡi hái; (2) cõng nửa cỗ quan tài vỡ trên lưng, dây xích quấn chéo ngực; (3) lồng ngực mở toang, bên trong có quả tim máu đỏ rực, xương sườn chĩa ra như răng; (4) bảy cây đinh quan tài khổng lồ đóng dọc lưng và vai như gai, bùa trấn cũ cháy dở còn dính trên đinh.
-Phong cách kinh dị dân gian phương Đông. Không cánh, không sừng, không lửa bao quanh, không hào quang, không vũ khí cầm tay, không vương miện (để dành cho bản mạnh hơn). Độ phân giải cao nhất.
+Mỗi phương án một điểm nhận dạng lớn, nhìn cái bóng đen cũng nhận ra: (1) một cánh tay phình khổng lồ gấp đôi tay kia, vuốt như lưỡi hái; (2) cõng nửa cỗ quan tài vỡ trên lưng, dây xích quấn chéo ngực; (3) lồng ngực mở toang, bên trong có quả tim máu đỏ rực, xương sườn chĩa ra như răng; (4) đội mão tang vua chúa mục nát, bảy cây đinh quan tài khổng lồ đóng dọc lưng và vai như gai.
+Phong cách kinh dị dân gian phương Đông. Không cánh, không sừng, không lửa bao quanh, không hào quang, không vũ khí cầm tay. Độ phân giải cao nhất.
 ```

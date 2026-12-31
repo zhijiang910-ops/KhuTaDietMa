@@ -136,3 +136,6 @@ Bản cũ hỏng vì quá nhiều kiểu art. Remake chỉ có BA bộ, không m
 2. Hiệu ứng: MỘT nét chung (sợi mịn như VFX main), khác nhau chỉ ở màu.
 3. HUD và icon: một bộ khung, một kiểu icon.
 Quái dùng chung MỘT sheet `vfx_quai.webp`; quái mới lấy lại hình trong đó, không vẽ thêm. Chỉ trùm được có hình riêng. Có hình mới thì gỡ hình cũ, không để hai kiểu cùng tồn tại. Trước khi xin vẽ thêm phải hỏi: dùng lại cái đang có được không?
+
+## Roadmap (chủ game 31/12)
+Theo roadmap đã lưu: `GAME_ROADMAP.md`, `WORLD_STORY_MASTER.md` (12 map, 4 hồi), `RAID_DESIGN_MASTER.md` (8 Bí Cảnh). Hỏi về map, boss, bí cảnh thì đọc ba file này trước, không lập roadmap mới.
