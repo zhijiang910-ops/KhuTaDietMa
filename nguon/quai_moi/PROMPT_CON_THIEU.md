@@ -65,3 +65,15 @@ Nhân vật trong ảnh đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ, g�
 (1) Gầm: dang rộng hai tay, ngửa mặt lên trời, ngực căng, tim sáng nhất. (2) Phun: đầu và cổ chúc mạnh tới trước sang trái, miệng há hết cỡ, hai tay hất ra sau. (3) Quỵ: một gối chạm đất, tay khổng lồ chống xuống, đầu gục, tim mờ. (4) Chết: đổ sập nằm dài trên đất, mão rơi bên cạnh, tim tắt đen.
 Độ phân giải cao nhất.
 ```
+
+
+## 8. Quỷ Đói (Ngạ Quỷ), dáng mẫu · Gemini, kèm CUONG_THI_mau.png (chỉ lấy nét vẽ)
+Chủ game 31/12: ải 1 cần 3 loại quái. Vai trò: con duy nhất BÒ THẤP và CHẠY NHANH, máu ít, đi nhóm 2-3 con. Có mẫu rồi mới xin 12 khung.
+```
+Ảnh kèm chỉ để lấy NÉT VẼ, không lấy thiết kế. Thiết kế một con quái mới cùng game: "Quỷ Đói" (Ngạ Quỷ), hồn người chết đói trong làng hoang, không ai cúng cơm.
+Dáng: BÒ BỐN CHÂN sát đất như con nhện, KHÔNG đứng thẳng. Thấp và dài: bề ngang gấp rưỡi chiều cao. Khuỷu tay và đầu gối gập nhọn, nhô cao hơn lưng. Bụng phình tròn to gần chạm đất, xương sườn và xương sống lộ rõ, cổ dài và nhỏ như cọng rơm. Đầu to so với thân, trọc, chỉ còn vài sợi tóc dài.
+Mặt: má hóp, miệng há rộng quá mang tai, răng lởm chởm, lưỡi dài thè ra, hai mắt trũng sâu có đốm trắng đục.
+Trang phục: khố bao bố rách, dây rơm buộc quanh cổ, treo lủng lẳng MỘT cái bát cơm cúng bằng sành đã mẻ, trống rỗng. Đây là điểm nhận dạng, phải thấy rõ.
+Màu: da xám đất ngả vàng tái, bụng nhợt hơn, khố nâu, bát men xanh cũ. Không áo xanh lam, không bùa, không lửa, không mắt phát sáng đỏ.
+Một con duy nhất, nhìn nghiêng quay mặt sang TRÁI, bốn chi chạm đất, nằm giữa ảnh, trọn người. Nền xám trơn #808080, không chữ, không bóng. Phải nhận ra được khi thu nhỏ còn 54 px cao. Độ phân giải cao nhất.
+```
