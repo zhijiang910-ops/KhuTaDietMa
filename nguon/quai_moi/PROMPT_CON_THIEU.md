@@ -45,11 +45,12 @@ Hàng 3: (9) dừng lại, dựng ván lên, (10) trúng đòn: ván nứt, mả
 Độ phân giải cao nhất.
 
 
-## 7. Huyết Thi, mini boss map 1 (4 ý tưởng) · kèm CUONG_THI_mau.png, THU_LINH_AM_BINH_mau4.png
+## 7. Huyết Thi, boss map 1 (4 ý tưởng) · kèm CUONG_THI_mau.png, THU_LINH_AM_BINH_mau4.png
+Chủ game 31/12: phải ra dáng một BOSS thật; boss raid thì cho cảm giác mạnh hơn nữa.
 ```
-Hai ảnh kèm là quái đã có trong game, chỉ để lấy NÉT VẼ và độ chi tiết. Thiết kế mini boss cuối map "Hoang Thôn Nghĩa Địa" cùng game: HUYẾT THI, cái xác chôn nhầm đất dữ, da lột hết còn thịt đỏ sẫm, sống dậy vì uống máu.
-Vẽ 4 phương án khác nhau, xếp 1 hàng ngang, 4 ô bằng nhau, đánh số 1 đến 4 ở góc ô, nền xám trơn #808080, không bóng. Nhìn nghiêng, quay mặt sang TRÁI, đứng yên, trọn người trong ô, bốn con cao bằng nhau.
-Bắt buộc ở cả 4: vóc người cao lớn, vai rộng, lưng hơi gù, hai tay dài quá gối, móng vuốt lớn; đầu kể cả tóc chiếm khoảng 27% chiều cao; thịt đỏ máu sẫm lộ gân, vài chỗ thấy xương; mắt trắng đục; còn quấn vải liệm trắng ngà thấm máu rách tả tơi; tóc đen bết lưa thưa.
-Khác nhau ở MỘT điểm nhận dạng: (1) một cánh tay phình to gấp đôi, vuốt dài; (2) dây thừng khiêng quan còn quấn ngang người, kéo theo một mảnh ván quan tài; (3) miệng rách tới mang tai, lưỡi dài, ngực thủng một lỗ rỉ máu; (4) bảy cây đinh quan tài đóng dọc lưng và vai.
-Đây là mini boss, KHÔNG phải vua: không mũ miện, không áo giáp, không áo choàng, không vàng ngọc, không cánh, không lửa, không hào quang. Đáng sợ nhờ vóc dáng và da thịt, không nhờ phụ kiện. Độ phân giải cao nhất.
+Hai ảnh kèm là quái thường và thủ lĩnh đã có trong game, chỉ để lấy NÉT VẼ và độ chi tiết. Thiết kế BOSS cuối map "Hoang Thôn Nghĩa Địa" cùng game: HUYẾT THI, cái xác chôn trong đất dữ trăm năm, uống máu cả làng mà sống dậy. Đứng cạnh hai con kia phải thấy ngay nó là boss: to lớn, nặng nề, áp đảo.
+Vẽ 4 phương án khác nhau, xếp 1 hàng ngang, 4 ô bằng nhau, đánh số 1 đến 4 ở góc ô, nền xám trơn #808080, không bóng. Nhìn nghiêng, quay mặt sang TRÁI, tư thế đứng hăm dọa, trọn người trong ô, bốn con cao bằng nhau.
+Bắt buộc ở cả 4: thân hình khổng lồ hình tam giác ngược, vai và lưng rất rộng, tay to dài quá gối, móng vuốt lớn; đầu kể cả tóc chiếm khoảng 25% chiều cao; da thịt đỏ máu sẫm lộ gân cơ, vài chỗ trơ xương; mắt đỏ rực, hàm răng lởm chởm; tóc đen dài bết máu; vải liệm trắng ngà thấm máu quấn ngang hông, đuôi vải rách dài; xích sắt chôn xác đứt còn đeo ở cổ tay.
+Mỗi phương án một điểm nhận dạng lớn, nhìn cái bóng đen cũng nhận ra: (1) một cánh tay phình khổng lồ gấp đôi tay kia, vuốt như lưỡi hái; (2) cõng nửa cỗ quan tài vỡ trên lưng, dây xích quấn chéo ngực; (3) lồng ngực mở toang, bên trong có quả tim máu đỏ rực, xương sườn chĩa ra như răng; (4) bảy cây đinh quan tài khổng lồ đóng dọc lưng và vai như gai, bùa trấn cũ cháy dở còn dính trên đinh.
+Phong cách kinh dị dân gian phương Đông. Không cánh, không sừng, không lửa bao quanh, không hào quang, không vũ khí cầm tay, không vương miện (để dành cho bản mạnh hơn). Độ phân giải cao nhất.
 ```
