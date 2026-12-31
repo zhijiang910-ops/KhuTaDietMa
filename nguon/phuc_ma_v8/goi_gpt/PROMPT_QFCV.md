@@ -15,7 +15,12 @@ ChatGPT vẽ. Đính kèm `1_NHAN_VAT.png`, `11_BANG_GANG.png`. Vẽ tấm 1 xon
 - Q PHÁ KHÔNG QUYỀN (tầm xa, truy sát): nắm đấm khí bay ~600 px, tự nhắm quái ÍT MÁU NHẤT trong tầm, xuyên quái thường; dưới 25% máu thì hạ luôn (Tinh Anh/Trùm: chỉ thêm sát thương); hạ được thì hồi chiêu ngay, tối đa 3 lần liên tiếp.
 - F LIÊN HOÀN PHỤC MA QUYỀN: ~10 cú trong quạt trước mặt, mỗi cú lấn tới, bám mục tiêu; cú cuối móc ngược hất tung, nổ ấn.
 - C MÃNH HỔ PHI CƯỚC, 2 nhịp: bay đá ~340 px xuyên quái thường, dừng sát Tinh Anh/Trùm; bấm lần 2 TOÀN PHONG CƯỚC xoay đá vừa đi vừa hút quái, khắc ấn. Bỏ đá móc.
-- V đập găng hộ thể, X cự chưởng: giữ. Số TẠM. CHƯA vào code, chờ hình.
+- V KIM CANG NỘ (thay hộ thể): đập găng, xóa khống chế, 6 giây +30% tốc đánh, +20% sát thương, hút máu 8%. Không khiên, không phản đòn.
+- X cự chưởng: giữ hình; bỏ phần cộng theo Máu tối đa và vùng hồi máu, dồn vào sát thương.
+- CLASS = CẬN CHIẾN DPS, không còn tank (chủ game 31/12). Bỏ hết khiên, khiêu khích, sát thương theo Máu tối đa, phản đòn. Sống nhờ đánh nhanh, hút máu, lướt.
+  - Nội tại 1 Chu Sa: giữ khắc và nổ ấn, bỏ hồi máu/khiên. 2 Thất Tinh: đánh liên tục tăng dần tốc đánh, ngừng 2 giây thì mất. 3 Phá Ma: xuyên 20% giáp, +10% bạo kích. 4 Bạch Hổ: đòn bạo kích có vuốt hổ cào thêm. 5 Cuồng Quyền: dưới 40% máu hút máu gấp đôi.
+  - Tự động 2 Hổ Khiếu: sát thương và choáng ngắn, bỏ khiên.
+- Số TẠM. Chỉ sửa ở nhánh Remake (!PARITY). CHƯA vào code, chờ hình.
 
 ## Tấm 1: F LIÊN HOÀN QUYỀN (6 dáng, 3 cột 2 hàng; hai bàn chân bám đất cùng một chỗ suốt khung 1-4)
 ```
