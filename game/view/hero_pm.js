@@ -23,6 +23,7 @@
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_abc' + (CU ? '_cu' : '') + '.webp?v=3112pm1';
     var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3112pm1';
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_dat.webp?v=3112pm1';
+    var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=1';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
   function bake(n, s, kind) {
@@ -104,6 +105,14 @@
       c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(S.vimg, r[0], r[1], r[2], r[3], r[4] * s, r[5] * s, r[2] * s, r[3] * s); c.restore();
     }
   }
+  /* Q Phục Ma Niệm Châu: vòng tràng hạt. Khung 1-4 xoáy, 5-6 đứt dây. truoc=0 vẽ nửa sau (dưới quái), 1 vẽ nửa trước (đè quái) nên quái nằm lọt trong vòng */
+  S.hat = function (c, z, x, y, truoc) {
+    if (!S.hok) return; var t = z.t, W = 285, i, a = 1, k = t < 0.12 ? 0.45 + 0.55 * t / 0.12 : 1, v = t - z.vo;
+    if (v < 0) i = Math.floor(t * 22) % 4; else { i = v < 0.13 ? 4 : 5; if (v > 0.2) a = Math.max(0, 1 - (v - 0.2) / 0.16); }
+    var w = W * k; y -= 26; if (!truoc) { c.save(); c.globalAlpha *= 0.3 * a; c.fillStyle = '#000'; c.beginPath(); c.ellipse(x, y + 34, w * 0.38, w * 0.15, 0, 0, 6.3); c.fill(); c.restore(); }
+    c.save(); c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    c.drawImage(S.himg, i % 3 * 384, (i / 3 | 0) * 384 + (truoc ? 192 : 0), 384, 192, x - w / 2, truoc ? y : y - w / 2, w, w / 2); c.restore();
+  };
   S.front = function (c, G) { if (S.vx.length && S.vok) vdraw(c, G, 1); };/* lớp trước vẽ sau mọi quái (index.html gọi trước drawFx) để quái đứng sát không che */
   /* chọn khung cho nhân vật trong trận */
   function pick(an, P, G, fi) {
