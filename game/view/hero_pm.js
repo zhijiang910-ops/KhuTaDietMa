@@ -21,6 +21,7 @@
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_trung.webp?v=3112za';
     var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3112pm1';
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_dat.webp?v=3112pm1';
+    var h2 = S.hoimg = new Image(), h2e = function () { if (pend) pend.delete(h2); }; if (pend) pend.add(h2); h2.onload = function () { S.hoiok = true; h2e(); }; h2.onerror = h2e; h2.src = 'assets_v2/phuc_ma/vfx_x_hoi.webp?v=1';
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=2';
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
     var m1 = S.mimg = new Image(), md = function () { if (pend) pend.delete(m1); }; if (pend) pend.add(m1); m1.onload = function () { S.mok = true; md(); }; m1.onerror = md; m1.src = 'assets_v2/phuc_ma/vfx_f_ho.webp?v=4';
@@ -86,8 +87,22 @@
   var XT = [0, 0.32, 0.48, 0.60, 0.80, 0.93], XE = 1.08, XW = 275;
   /* quái đứng sát: dời hình (tay + hố) ra xa người tối đa 62 px để không che nhân vật; vùng sát thương giữ nguyên */
   S.palmDx = function (HERO, P, x) { if (!S.xok || !S.active(HERO, P)) return 0; var d = x - P.x; return Math.max(0, Math.min(62, 150 - Math.abs(d))) * (Math.abs(d) < 8 ? (P.facing < 0 ? -1 : 1) : d < 0 ? -1 : 1); };
-  S.palm = function (c, HERO, P, t, x, y) {
-    if (!S.xok || !S.active(HERO, P)) return false; if (t < 0.14 || t >= XE) return true;
+  /* lửa đỏ, lửa xanh bốc hơi nhẹ từ kẽ ngón và mép vết tay suốt lúc đất còn cháy. Mờ, mảnh, lệch nhịp; vết nguội thì thấp dần rồi tắt. HO: chỗ bốc (px từ điểm chạm) */
+  var HO = [[-84, 44], [38, 66], [-34, 68], [92, 30], [-62, 6], [62, 0], [4, 84]], HT0 = 0.7, HT1 = 4.5;
+  function bocHoi(c, t, x, y, it) {
+    if (!S.hoiok || t < HT0) return; var g0 = c.globalAlpha, i, n, u, q, f, h, k, a, sx, R = function (m, j) { var v = Math.sin(m * 12.9898 + j * 78.233) * 43758.5453; return v - Math.floor(v); };
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium';
+    for (i = 0; i < HO.length; i++) {
+      if (it && i % 2) continue; q = (t - HT0) / 1.05 - i * 0.37; if (q < 0) continue; n = Math.floor(q); u = q - n; if (HT0 + (n + i * 0.37) * 1.05 > HT1 - 0.75) continue;/* sắp nguội thì không bốc lưỡi mới */
+      f = u < 0.16 ? 0 : u < 0.5 ? 1 : u < 0.78 ? 2 : 3; h = [0, 0.16, 0.5, 0.78, 1]; h = (u - h[f]) / (h[f + 1] - h[f]);
+      k = 0.4 * (0.8 + 0.4 * R(n, i)) * (1 - 0.35 * Math.max(0, (t - 2.2) / 2.3)); a = 0.85 * Math.min(1, u / 0.06) * (u > 0.88 ? (1 - u) / 0.12 : 1); sx = R(n, i + 9) < 0.5 ? -1 : 1;
+      var row = (n + i) % 3 === 1 ? 230 : 0, ve = function (j, al) { if (al > 0.02) { c.globalAlpha = g0 * a * al; c.drawImage(S.hoimg, j * 90, row, 90, 230, -45 * k, -220 * k, 90 * k, 230 * k); } };
+      c.save(); c.translate(x + HO[i][0] + 12 * (R(n, i + 5) - 0.5), y + HO[i][1] - (f === 2 ? 5 * h : f === 3 ? 5 + 9 * h : 0)); c.scale(sx, 1); ve(f, h > 0.7 && f < 3 ? 1 - (h - 0.7) / 0.3 : 1); if (h > 0.7 && f < 3) ve(f + 1, (h - 0.7) / 0.3); c.restore();
+    }
+    c.restore();
+  }
+  S.palm = function (c, HERO, P, t, x, y, it) {
+    if (!S.xok || !S.active(HERO, P)) return false; if (t >= XE) bocHoi(c, t, x, y, it); if (t < 0.14 || t >= XE) return true;
     var j = 0, up = 0, k = 1, a = 1, u; while (j < 5 && t >= XT[j + 1]) j++;
     if (t < 0.32) { u = (t - 0.14) / 0.18; a = u; up = 128 + 26 * (1 - u); k = 0.80 + 0.05 * u; }
     else if (t < 0.48) { u = (t - 0.32) / 0.16; u = u * u; up = 128 * (1 - u); k = 0.85 + 0.23 * u; }
