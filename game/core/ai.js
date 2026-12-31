@@ -129,6 +129,22 @@ function taChieu(e,dt,d){/* trả true khi đang bay, bỏ qua AI thường */
  if(k==='nhay'&&d<380&&d>70){e._bay={x0:e.x,y0:e.y,x1:X.P.x,y1:X.P.y,t:0,T:1.05};X.G.haz.push({kind:'circle',x:X.P.x,y:X.P.y,r:88,T:1.05,t:0,dmg:e.dmg*1.5,src:e,slam:1,bay:1});return true}
  if(k==='goi'&&d<420){e.taT=9;let n=0;for(const o of X.G.enemies)if(!o.dead&&o._phu)n++;if(n<4){taPhu(e,'cuongthi',2);emit('foe.bell',{e})}}
  return false}
+/* Thủ Lĩnh Âm Binh, 3 đòn (số TẠM): dam đâm thẳng · ba (dưới nửa máu) ba nhát xòe · lao từ xa lao tới đâm. Sát thương đều đi qua G.haz nên vệt đỏ báo trước luôn đúng vùng trúng */
+function thuLinhDanh(e,dt,d,ux,uy,dx,dy){
+ const D=X.ET[e.type],C=Math.cos,N=Math.sin,vet=(a,len,w,T,m)=>X.G.haz.push({kind:'line',x:e.x,y:e.y,ang:a,len,w,T,t:0,dmg:e.dmg*m,src:e});
+ if(e._lao){const L=e._lao;L.t+=dt;const u=Math.min(1,L.t/L.T),q=1-(1-u)*(1-u);e.x=L.x0+(L.x1-L.x0)*q;e.y=L.y0+(L.y1-L.y0)*q;if(u>=1){e._lao=null;e.st='move';e.artStart=null;e.cd=rng.range('ai',1.9,2.5)}return[0,0]}
+ if(e.st==='wind'){e.stT-=dt;if(e.stT>0)return[0,0];
+  if(e._don==='lao'){const g=Math.max(40,e._len-70);e._lao={x0:e.x,y0:e.y,x1:X.clamp(e.x+C(e.aAng)*g,40,X.AW-40),y1:X.clamp(e.y+N(e.aAng)*g,60,X.AH-40),t:0,T:0.24};e.st='lao';e.artStart=null;emit('foe.thrust',{e,ang:e.aAng,len:e._len,big:1})}
+  else if(e._don==='ba'){const a=e._ba.shift();e.aAng=a;emit('foe.thrust',{e,ang:a,len:D.damL});if(e._ba.length)e.stT=0.25;else{e.st='move';e.cd=rng.range('ai',2.1,2.8)}}
+  else{e.st='move';e.cd=rng.range('ai',1.5,2);e.kx+=C(e.aAng)*150;e.ky+=N(e.aAng)*150;emit('foe.thrust',{e,ang:e.aAng,len:D.damL})}
+  return[0,0]}
+ const a=Math.atan2(dy,dx);
+ if(e.cd<=0&&d<340&&(d>D.dam||d<D.dam)){e.aAng=a;e.f=dx<0?-1:1;
+  if(d>D.dam){e._don='lao';e._len=Math.min(360,d+70);e.stT=0.85;vet(a,e._len,50,0.97,1.25)}
+  else if(e.hp<e.mhp*0.5&&rng.ai()<0.6){e._don='ba';const s=e.side*0.34;e._ba=[a-s,a+s,a];e.stT=0.7;e._ba.forEach((b,i)=>vet(b,D.damL,D.damW,0.7+i*0.25,0.75))}
+  else{e._don='dam';e.stT=D.damT;vet(a,D.damL,D.damW,D.damT,1)}
+  e.st='wind';return[0,0]}
+ e.f=dx<0?-1:1;const g=D.giu;return d>g+18?[ux,uy]:d<g-18?[-ux*0.7,-uy*0.7]:[0,0]}
 function spawnEnemy(type,x,y){
  if(type==='elite'){const p=X.taPool();if(p.length){const e=spawnEnemy(rng.pick('ai',p),x,y);return e&&taNang(e)}}
  if(type!=='coc'&&X.ht2On()&&X.HT2.sdf){const _p=X.ht2SpawnPt(x,y,(X.ET[type]&&X.ET[type].r||14)*0.8);x=_p[0];y=_p[1]}/* 10/12 Ải 2 DEV: quái chỉ xuất hiện ở ô đi được */
@@ -154,7 +170,7 @@ function updEnemy(e,dt){
  if(e.burnT>0){e.burnT-=dt;e.burnAcc+=dt;if(e.burnAcc>=0.5){e.burnAcc=0;X.rawDmg(e,e.burnD,1);emit('foe.burn',{e})}if(e.dead)return}
  const dx=X.P.x-e.x,dy=X.P.y-e.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
  let mx=0,my=0;
- if(e.stun>0&&!e._bay)e.stun-=dt;/* đang bay giữa trời thì đáp xuống rồi mới choáng */
+ if(e.stun>0&&!e._bay){e.stun-=dt;if(e._lao){e._lao=null;e.st='move'}}/* đang bay giữa trời thì đáp xuống rồi mới choáng */
  else{
   const sup=e.supT>X.G.t?0.75:e.s20T>X.G.t?0.8:1;if(e.ta&&!e._di&&taChieu(e,dt,d))return;const sp=e.spd*(e.slowT>0?1-e.slowF:1)*(e.enr?1.3:1)*((e.rootT>0||e._cg)?0:1)*sup;e.cd-=dt*sup;
   switch(e.ai){
@@ -166,7 +182,7 @@ function updEnemy(e,dt){
      if(d>e.r+X.P.r+14){mx=ux;my=uy}break}
     if(e.st==='fuse'){e.stT-=dt;if(e.stT<=0){e.dead=true;if(art&&X.G.corpses.length<60)X.G.corpses.push({type:e.type,x:e.x,y:e.y,f:e.f,t:0,blast:true});if(Math.hypot(X.P.x-e.x,X.P.y-e.y)<82)X.hurtPlayer(e.dmg,null);emit('foe.explode',{e})}}
     else{const a=Math.atan2(dy,dx)+Math.sin(X.G.t*4+e.ph)*0.6;mx=Math.cos(a);my=Math.sin(a);if(d<62){e.st='fuse';e.stT=0.75}}break;
-   case'thrust':
+   case'thrust':if((X.ET[e.type]||{}).bo){const r=thuLinhDanh(e,dt,d,ux,uy,dx,dy);mx=r[0];my=r[1];break}
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=1.8;e.kx+=Math.cos(e.aAng)*220;e.ky+=Math.sin(e.aAng)*220}}
     else if(d<((X.ET[e.type]||{}).dam||125)&&e.cd<=0&&(!e._cai||e._di||e._tk)){const D=X.ET[e.type]||{};e.st='wind';e.stT=D.damT||0.6;e.aAng=Math.atan2(dy,dx);X.G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:D.damL||140,w:D.damW||36,T:D.damT||0.6,t:0,dmg:e.dmg,src:e})}
     else{const g=(X.ET[e.type]||{}).giu;if(g){if(d>g+18){mx=ux;my=uy}else if(d<g-18){mx=-ux*0.7;my=-uy*0.7}if(e.st==='move')e.f=dx<0?-1:1}else if(d>66){mx=ux;my=uy}}break;/* giu: khoảng cách ưa thích của kẻ cầm vũ khí dài */

@@ -13,7 +13,7 @@ Vẽ khung bằng Gemini, đóng gói `cong_cu/claude/phuc_ma/dong_goi_quai.py`,
 | Bắn xa 2, chùm 3 | Đèn Lồng Ma | `denma` | lướt | AI đã vào game, hình tạm; mẫu cần đổi vì giống Vại Ma |
 | Trâu, nện chuông trước mặt | Kẻ Dắt Xác | `datxac` | lê bước | đã vào game, từ ải 2 |
 | Tinh Anh | một con trong bầy hóa mạnh | `elite` → `taPool` | theo con gốc | đã vào game |
-| Thủ Lĩnh | Thủ Lĩnh Âm Binh (nón lá, cầm thương, cờ đỏ; chủ game chốt 31/12, lấy từ quái cũ) | `tacvuong` | đi bộ | đã vào game, hình mới |
+| Thủ Lĩnh | Thủ Lĩnh Âm Binh (nón lá, cầm thương, cờ đỏ; chủ game chốt 31/12, lấy từ quái cũ) | `tacvuong` | đi bộ | đã vào game, 12 khung mới (khăn quàng rách, nón lá, thương), mắt đỏ, 3 đòn thương |
 | Trùm ải 5 | Huyết Thi Vương (chủ game chốt) | `boss` | | tên đã đổi, hình còn là Ngưu Ma Vương cũ, chờ hình mới |
 
 Dáng đi: khai báo `ET[loại].nhip`, công thức một chỗ ở `KT.nhipDi` (`game/core/ai.js`), dùng chung cho tốc độ và hình (`dangDi` trong `index.html`). Quái mới PHẢI chọn dáng đi; linh hồn thì `luot`.
@@ -30,3 +30,7 @@ Quái đã có hình mới thì hình cũ gỡ hẳn khỏi game (đã gỡ Ma T
 ## Thang độ ngầu (chủ game 31/12)
 Quái thường < Tinh Anh < Thủ Lĩnh (chỉ nhỉnh hơn quái thường một chút, vẫn cùng dáng) << Trùm. Chi tiết hoành tráng nhất, cỡ lớn nhất, màu riêng để dành cho Huyết Thi Vương.
 Chiều cao từng con: `cong_cu/claude/phuc_ma/bang_cao.json` (mỗi con một chiều cao riêng).
+
+## Đòn của Thủ Lĩnh Âm Binh (số TẠM, `thuLinhDanh` trong `core/ai.js`)
+- Đâm thẳng: báo 0,75 giây. Lao thương: người chơi ở xa 195–340 px, báo 0,85 giây rồi lao tới. Ba nhát xòe: khi dưới nửa máu, ba vệt lần lượt 0,70 / 0,95 / 1,20 giây.
+- Vệt đâm: `vet_dam.webp` (dựng bằng `cong_cu/claude/phuc_ma/vet_dam.py`), vẽ ở `QM.veDam`. Choáng thì ngắt được cú lao.

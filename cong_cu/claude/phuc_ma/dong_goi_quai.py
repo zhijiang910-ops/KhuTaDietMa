@@ -12,7 +12,7 @@ sao=np.zeros(lum.shape,bool);y0,x0,y1,x1=[round(t) for t in (im.height*.822,im.w
 d=np.abs(a-g).max(2);d[sao]=0;m=np.array(Image.fromarray(((d>20)*255).astype('uint8')).filter(ImageFilter.MaxFilter(3)))
 p=Image.fromarray(np.pad(m,1)).copy();ImageDraw.floodfill(p,(0,0),128);k=(np.array(p)!=128)[1:-1,1:-1]
 if os.environ.get('LO'):  # LO=1: khoét khe nền bị vây kín (giữa vũ khí và thân): mảng phẳng đúng màu nền, đủ lớn
-  f=(d<9)&(sat<9)&k;q=Image.fromarray((f*255).astype('uint8')).copy();n=0
+  f=(d<max(9,float(os.environ['LO'])))&(sat<12)&k;q=Image.fromarray((f*255).astype('uint8')).copy();n=0
   for yy,xx in zip(*np.where(f)):
     if q.getpixel((int(xx),int(yy)))!=255:continue
     ImageDraw.floodfill(q,(int(xx),int(yy)),77);z=np.array(q)==77;s_=int(z.sum());q=Image.fromarray(np.where(z,0,np.array(q)).astype('uint8')).copy()
