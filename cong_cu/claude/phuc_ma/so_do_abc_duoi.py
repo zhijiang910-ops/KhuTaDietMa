@@ -34,11 +34,18 @@ def day(w,h):   # đuôi xoắn tạm: ghép 3 dải lửa đỏ xanh nằm ngan
     return m
 # 94: đuôi lửa xoắn NGẮN, mẫu = đuôi X Mao Sơn bản 02/12 (goi_0212_ms_upg): mũi nhọn bám nắm đấm, đầu to chui vào bờm hổ
 ms=Image.open(R+'nguon/master_amgioi/goi_0212_ms_upg/assets/vfx/ms_x_tail.webp').convert('RGBA')
-W,H=1000,500;o=Image.new('RGB',(W*2,H*2));N=['1 BẬT: hổ vừa bung, đuôi rất ngắn','2 GẦM: mũi đuôi bám nắm đấm, đầu to hòa vào bờm hổ','3 LAO: đuôi rời tay, đi theo hổ, vẫn ngắn','4 TAN: đuôi đứt cùng thân hổ']
+# chủ game: đúng kiểu này nhưng NGẮN, đòn đánh gần: cắt đoạn xoắn 12%-78%, dồn ngắn cho mập
+ng=ms.crop((52,18,345,166));mo=Image.linear_gradient('L').rotate(90).resize(ng.size).point(lambda v:min(255,v*3))
+if mo.getpixel((0,9))<mo.getpixel((ng.width-1,9)):mo=mo.transpose(Image.FLIP_LEFT_RIGHT)
+from PIL import ImageChops
+ng.putalpha(ImageChops.multiply(ng.getchannel('A'),mo))
+W,H=1000,500;o=Image.new('RGB',(W*2,H*2));N=['1 BẬT: hổ bung ngay trên nắm đấm','2 GẦM: đuôi xoắn NGẮN, MẬP, nối nắm đấm với gáy hổ','3 GẦM MẠNH: hổ to hơn, vẫn sát tay, vòng xoắn đã xoay','4 TAN: tắt tại chỗ']
 for i in range(4):
-    c=Image.new('RGB',(W,H));fx,fy=nv(c,'vansuc',2 if i==0 else 3,215,410,1.5);hx=fx+(120,235,320,420)[i];hw=(210,330,330,330)[i];w=(170,300,300,0)[i];x0=fx+(-25,-35,50,0)[i]
-    if w:t=ms.resize((w,int(w*180/440)),Image.LANCZOS);c.paste(t,(int(x0),int(fy-t.height//2)),t)
-    hinh(c,ho.crop(((0,400,800,1200)[i],250,(0,400,800,1200)[i]+400,500)),hx,fy-8,hw)
+    c=Image.new('RGB',(W,H));fx,fy=nv(c,'vansuc',2 if i==0 else 3,215,410,1.5);hx=fx+(75,185,205,215)[i];hw=(210,320,350,340)[i];w,h=((95,75),(165,130),(180,140),(0,0))[i];x0=fx-(40,42,42,0)[i]
+    if w:
+        t=ng.resize((w,h),Image.LANCZOS);t=t.transpose(Image.FLIP_TOP_BOTTOM) if i==2 else t
+        hinh(c,ho.crop(((0,400,800,1200)[i],250,(0,400,800,1200)[i]+400,500)),hx,fy-8,hw);c.paste(t,(int(x0),int(fy-h//2)),t)
+    else:hinh(c,ho.crop((1200,250,1600,500)),hx,fy-8,hw)
     o.paste(c,(i%2*W,i//2*H));d=ImageDraw.Draw(o);d.rectangle([i%2*W,i//2*H,i%2*W+W-1,i//2*H+H-1],outline=(90,90,95),width=2);d.text((i%2*W+12,i//2*H+H-42),N[i],font=F,fill='white')
 o.save(G+'94_SO_DO_DUOI_XOAN_F.png')
 z=ms.resize((1320,540),Image.LANCZOS);b=Image.new('RGB',z.size,(0,0,0));b.paste(z,(0,0),z);b.save(G+'95_MAU_DUOI_XOAN_X.png')
