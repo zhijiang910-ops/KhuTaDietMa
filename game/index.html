@@ -7301,7 +7301,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm7"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm5"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pm8"></script><script src="view/hero_pm.js?v=3112pm8"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm5"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8295,8 +8295,8 @@ function pmQPos(z,t){const c=Math.cos(z.a),s=Math.sin(z.a);let d;if(t<PMQ.bay){c
 function pmQCo(t){if(t<PMQ.bay){const v=Math.min(1,t/0.16);return 0.2+0.26*v*(2-v)}/* rời cổ tay cỡ vòng đeo, vừa ném đã to hơn */const u=Math.min(1,(t-PMQ.bay)/PMQ.bung);return 0.46+0.54*(0.5-0.5*Math.cos(Math.PI*Math.pow(u,0.8)))}
 function pmQNem(tg,l,sk){let q=tg&&tg.aimed?tg:null;if(!q){let b=9;for(const e of enemiesIn(P.x,P.y,PMQ.tam)){if(e.dead||e.isBrk)continue;const h=e.hp/e.mhp;if(h<b){b=h;q=e}}}
  const a=q?Math.atan2(q.y-P.y,q.x-P.x):(P.facing===-1?Math.PI:0),d=q?clamp(Math.hypot(q.x-P.x,q.y-P.y),90,PMQ.tam):260,dmg=WEAPONS.quyen.kit.find(k=>k.id==='y1').power*lv(l)*pw()/5;
- P.avAnim='attack2';swing(a,1);sfx('sword_wave',0.45,0.1);
- later(0.08,()=>{const z={kind:'pmq',x:P.x,y:P.y,x0:P.x,y0:P.y,a,d0:46,bay:PMQ.bay,d,bn:0,co:pmQCo};const m={x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d};z.xo=enemiesIn(m.x,m.y,160).some(e=>e.boss&&!e.dead)?PMQ.xoayTrum:PMQ.xoay;z.vo=PMQ.bay+z.xo+PMQ.troi;z.T=z.vo+PMQ.tan;addZone(z);
+ P.avAnim='attack2';swing(a,1);if(Math.abs(Math.cos(a))>0.15)P.facing=Math.cos(a)>=0?1:-1;P._nem={t0:G.t,f:P.facing===-1?-1:1};sfx('sword_wave',0.45,0.1);
+ later(0.14,()=>{const z={kind:'pmq',x:P.x,y:P.y,x0:P.x,y0:P.y,a,d0:60,bay:PMQ.bay,d,bn:0,co:pmQCo};const m={x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d};z.xo=enemiesIn(m.x,m.y,160).some(e=>e.boss&&!e.dead)?PMQ.xoayTrum:PMQ.xoay;z.vo=PMQ.bay+z.xo+PMQ.troi;z.T=z.vo+PMQ.tan;addZone(z);
   for(let t=0.1;t<z.vo;t+=PMQ.nhip)later(t,()=>{const p=pmQPos(z,t);z.x=p.x;z.y=p.y;for(const e of enemiesIn(p.x,p.y,PMQ.ban+30)){if(e.dead)continue;const B=Math.max(26,PMQ.ban*pmQCo(t)),u=(e.x-p.x)/(B+e.r*0.6),w=(e.y-p.y)/(B*0.64+e.r*0.6);if(u*u+w*w>1)continue;
     hit(e,dmg,H({slow:0.65,slowT:0.4,nofx:1,noflash:1}),p.x,p.y);if(!e.dead&&!e.isBrk&&!e.boss&&!e.elite&&!e.nm&&e.hp<e.mhp*PMQ.ket)rawDmg(e,e.hp+1);
     if(e.dead&&z.bn<3&&sk){z.bn++;sk.cd=Math.max(0,sk.cd-1)}}},'h')},'h')}

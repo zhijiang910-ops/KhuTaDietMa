@@ -14,7 +14,8 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('C8_da',3.36,[('da1',('giua',-22),.36),('da2',('giua',-22),.36),('da3',('giua',-22),.36)]),
  ('C5_chuong',3.70,[('x1',('chan',-52),.44),('x2',('chan',-52),.57)]),
  ('C6_phanh_trung_don',3.18,[('phanh',('chan',-52),.40),('dau1',('chan',-50),.36),('dau2',('chan',-54),.44)]),
- ('C7_guc',2.98,[('guc1',('trai',-90),.41),('guc2',('trai',-102),.48),('guc3',('trai',-120),None)])]
+ ('C7_guc',2.98,[('guc1',('trai',-90),.41),('guc2',('trai',-102),.48),('guc3',('trai',-120),None)]),
+ ('D1_nem_hat',3.03,[('nem1',('chan',-56),.38),('nem2',('chan',-56),.38),('nem3',('chan',-56),.38)])]
 F={}
 for f,z,K in L:
   q=key(f+'.png');assert len(q)==len(K),(f,len(q))
@@ -42,7 +43,7 @@ ten=list(F);rec=[F[n] for n in ten];A=xep(rec,2048);O=R+'game/assets_v2/phuc_ma/
 i=lambda *a:[ten.index(n) for n in a]
 an={'idle':{'f':i('dung1','dung2','dung1','dung3'),'ms':[230,260,230,280]},'run':{'f':i(*['chay%d'%k for k in range(1,7)]),'ms':[80]*6},'run_stop':{'f':i('phanh','dung3'),'ms':[150,140]},
  'punch_left':{'f':i('a1','a2'),'ms':[60,240]},'punch_right':{'f':i('b1','b2'),'ms':[60,240]},'kick':{'f':i('da1','da2','da3'),'ms':[120,200,100]},'hit':{'f':i('dau1','dau2'),'ms':[170,250]},
- 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'slam':{'f':i('x1','x2'),'ms':[380,420]}}
+ 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'slam':{'f':i('x1','x2'),'ms':[380,420]}}
 D={'f':[[*r['p'],*r['im'].size,r['ox'],r['oy'],*r.get('fist',[])] for r in rec],'an':an}
 # ---- VFX A, B tả thực: mỗi khung 2 lớp (sau người, trước người), điểm gốc = đầu nắm đấm, 2 px ảnh = 1 px sprite
 sys.argv=['x','/tmp'];os.chdir(R)
