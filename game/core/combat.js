@@ -51,7 +51,7 @@ function hit(e,dmg,o,sx,sy){
  if(o.poison){e.poisT=Math.max(e.poisT||0,o.poisT||4);e.poisD=Math.max(e.poisD||0,o.poison)}
  if(o.bleed){e.bleedT=Math.max(e.bleedT||0,o.bleedT||4);e.bleedD=Math.max(e.bleedD||0,o.bleed)}
  if(X.P.kit&&X.P.kit.w==='liem'&&o.src==='h'&&!o.phb)e.bleedT=Math.max(e.bleedT||0,3),e.bleedD=Math.max(e.bleedD||0,X.qcP(6)*X.pw());/* 30/11 Song Liềm Xích rạch: Chảy Máu 3 s */
- X.tcPassHit(e,d,o);if(X.dhOn()&&o.src==='h'){if(o.ty&&!e.dead&&e.hp>0)X.tyBleed(e,o.ty);if(X.tyVOn())heal(d*0.08,true);if(e.boss&&X.P.pf.ty_pas1)X.tyBossChunk(e)}
+ X.tcPassHit(e,d,o,crit);if(X.dhOn()&&o.src==='h'){if(o.ty&&!e.dead&&e.hp>0)X.tyBleed(e,o.ty);if(X.tyVOn())heal(d*0.08,true);if(e.boss&&X.P.pf.ty_pas1)X.tyBossChunk(e)}
  emit('hit.resolved',{e,o,sx,sy,amount:d,crit:!!crit});
  if(o.swordBasic&&o.stop)X.G.hitstop=Math.max(X.G.hitstop||0,o.stop);
  if(o.mp2)X.qcMpBack(o.mp2);if(X.msOn()&&o.src==='h'&&!o.msbd&&!o.detn&&e.msBindT>X.G.t)later(0,()=>X.msBindBoom(e),'h');/* 05/12 F Định Thân: đòn Mao Sơn đầu tiên kích nổ bùa */
