@@ -11,26 +11,24 @@
 - Mảng lớn, ít vụn: thu nhỏ còn 1/5 vẫn đọc ra hai màu quấn nhau.
 - Nền ĐEN TUYỀN #000000. Không quầng sáng nền, không khói.
 
-## 2. Vết tay cháy: đúng 5 ngón, bỏ viền bao quanh (chủ game 01/01: hai cục đá hai bên + viền sáng nhìn như 7 ngón), thêm kẽ nứt xanh. Kèm vfx_gemini/T6_vet_dat_x_gpt.png. Về thì đóng gói lại vfx_x_dat.webp bằng dong_goi_vet.py; vùng trúng PMX.rx/ry phải khớp mép nứt mới.
-Ảnh này là 4 khung vết bàn tay hổ cháy dưới đất, nguội dần. Bàn tay và đầu hổ đẹp, nhưng vành đá phồng và viền sáng bao quanh làm nó trông như có 7 ngón. Hãy CHỈNH SỬA ảnh này.
+## 2. Vết in bàn chưởng. Đã hỏng: T6 (viền đá quanh nhìn như 7 ngón), 103 (ngón tròn trơn, thiếu lòng bàn tay, như 5 cây xúc xích). Kèm 102_BAN_CHUONG.png rồi 103_VET_TAY_XUC_XICH.png. Về thì đóng gói vfx_x_dat.webp bằng dong_goi_vet.py; vùng trúng PMX.rx/ry khớp mép nứt mới.
+Ảnh 1 là bàn tay khổng lồ bằng đồng vừa giáng xuống đất. Ảnh 2 là bản nháp 4 khung vết in của nó, bị SAI: năm ngón tròn trơn như xúc xích, mọc thẳng từ cằm hổ, không có lòng bàn tay. Hãy vẽ lại vết in cho đúng là DẤU CỦA BÀN TAY ở ảnh 1, lún xuống đất.
 
-GIỮ NGUYÊN: khung ảnh, 4 khung cùng vị trí, đầu hổ, 5 ngón tay (hình, vị trí, cỡ), chất đá, độ nguội dần từ khung 1 tới khung 4, nền đen.
+GIỮ TỪ ẢNH 2: khung ảnh 1536x1024, lưới 2x2, vị trí và cỡ từng khung, mắt hổ xanh ngọc, các vết nứt đỏ cam và xanh ngọc tỏa ra ngoài, độ nguội dần từ khung 1 tới khung 4, nền đen.
 
-BỎ Ở CẢ 4 KHUNG:
-- Đường viền sáng cong chạy vòng quanh phía trên và hai bên bàn tay.
-- Hai khối đá phồng tròn ở ngoài cùng bên trái và bên phải (chúng trông như ngón tay thừa), và mọi khối đá phồng dọc theo viền đó.
+BÀN TAY VẼ LẠI, chép hình dáng từ ảnh 1:
+- Có LÒNG BÀN TAY rõ ràng: một mảng rộng, liền khối, lún sâu, nằm giữa bàn tay, rộng bằng khoảng 3 ngón. Đầu hổ là dấu ấn NẰM TRONG lòng bàn tay, không phải ngón tay mọc ra từ cằm hổ.
+- Phía trên lòng bàn tay là cổ tay với vòng giáp, chỉ in mờ.
+- Đúng 5 ngón, gốc ngón rộng và NỐI LIỀN vào lòng bàn tay, giữa các ngón có màng kẽ ngón.
+- Mỗi ngón có 3 ĐỐT giáp như ảnh 1: hai khe khớp ngang rõ, đốt ngoài cùng có móng tay. Ngón thon dần về đầu, đầu ngón hơi vuông. Cạnh ngón gãy khúc theo đốt, KHÔNG tròn trơn, KHÔNG phình giữa.
+- Ngón cái ngắn hơn, to hơn, chĩa ngang, mọc từ cạnh lòng bàn tay. Ngón giữa dài nhất, ngón út nhỏ nhất. Năm ngón KHÔNG giống nhau.
 
-THAY BẰNG: mặt đất PHẲNG tối màu, có vết nứt đỏ cam mảnh tỏa ra từ bàn tay như tia nứt kính, thưa và nhỏ dần rồi tắt ở mép. Vết nứt chỉ là đường gãy nhọn, không khép thành ô tròn hay bầu dục. Vùng nứt rộng bằng vùng cũ, mép ngoài lởm chởm, không có viền.
+LÀ VẾT LÚN, không phải vật nổi:
+- Trong lòng ngón và lòng bàn tay TỐI, là đất đá đen vỡ vụn bị ép xuống, chỉ có vài đường nứt đỏ mảnh.
+- Ánh lửa chỉ sáng ở MÉP vết lún, khe khớp và kẽ ngón. Không tô lửa đầy trong ngón.
+- Mép vết lún vỡ lởm chởm, có vài mảnh đá nhỏ bật ra.
 
-BÀN TAY: nhìn vào phải đếm được ĐÚNG 5 NGÓN: ngón cái, trỏ, giữa, áp út, út. Mép lòng bàn tay nối liền từ đầu hổ xuống gốc 5 ngón, sáng nhất ở kẽ ngón và quanh từng ngón. Ngoài bàn tay không có gì phồng lên.
-
-THÊM lửa XANH NGỌC (#3FE0C0, lõi gần trắng):
-- Chạy trong khoảng 1/5 số vết nứt, chủ yếu ở kẽ giữa các ngón và vài tia nứt ngoài. Vị trí giống nhau ở cả 4 khung.
-- Khung 1 sáng rõ, khung 2 sáng nhất, khung 3 dịu, khung 4 chỉ còn vài đốm mờ.
-- Hai mắt hổ màu xanh ngọc, mờ dần theo khung.
-- Đỏ cam vẫn là màu chính. Không trộn xanh với đỏ thành nâu hay xám.
-
-KHÔNG THÊM: khói, chữ, khung, vòng tròn, tia sét.
+KHÔNG THÊM: viền sáng bao quanh cả bàn tay, đá phồng tròn, ngón thừa, khói, chữ, khung, vòng tròn.
 
 ## 3. Lửa đỏ và xanh bốc hơi nhẹ từ vết tay (chủ game 01/01). Kèm vfx_qfcv/F2_DUOI_XOAN_gpt.png. Về thì rải 5-6 lưỡi lệch nhịp trên các kẽ nứt trong 4 giây vết còn cháy, vẽ mờ, không che quái, tắt khi Giảm hiệu ứng.
 Ảnh đính kèm là hiệu ứng lửa của nhân vật, lấy đúng CHẤT LỬA và hai màu đó. Vẽ spritesheet lửa bốc hơi NHẸ lên từ kẽ nứt dưới đất. Chỉ vẽ lửa, KHÔNG vẽ đất, vết nứt, bàn tay.
