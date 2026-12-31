@@ -126,3 +126,6 @@ ART DIRECTION LOCK (08/12, chủ game duyệt): bắt buộc phân loại theo s
 
 ## Đo trước khi đưa art vào game (chủ game 31/12)
 Nhận ảnh mới là đo ngay bằng `cong_cu/claude/phuc_ma/do_quai.py`, đạt mới đóng gói. Không đạt thì báo số và đưa prompt sửa, KHÔNG đưa vào game. Cấm nói "ổn" khi chưa có số. Chi tiết: `DECISIONS.md` mục 31/12.
+
+## Đồng phát triển (chủ game 31/12)
+Ý chủ game đưa ra là đề xuất. Claude phải xét: hay thì duyệt, không hợp thì loại hoặc sửa, và nói rõ lý do ngắn gọn cho chủ game hiểu. Không gật theo mọi ý.
