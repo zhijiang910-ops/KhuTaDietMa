@@ -1,0 +1,59 @@
+{
+ "dat": true,
+ "cao": 112.0,
+ "dau_px_game": 42.6,
+ "muc": {
+  "đầu trong game so với đầu main 41,6 px": [
+   42.6,
+   true
+  ],
+  "cao trong game": [
+   112.0,
+   true
+  ],
+  "bề ngang vai / chiều cao": [
+   30.8,
+   true
+  ],
+  "bề ngang eo / chiều cao": [
+   18.4,
+   true
+  ],
+  "đúng chiều cao trong bảng": [
+   112.0,
+   true
+  ],
+  "cách con gần nhất (van_quan_tai)": [
+   8.0,
+   true
+  ],
+  "độ nét: px nguồn / px trên iPhone": [
+   1.39,
+   true
+  ],
+  "chừa mép ô, chỗ hẹp nhất": [
+   3.5,
+   true
+  ],
+  "chân lệch mặt đất giữa các khung": [
+   2.1,
+   true
+  ],
+  "cỡ người khung 9 so với khung 1": [
+   0.0,
+   true
+  ],
+  "khung tụ đòn giống khung ra đòn": [
+   23,
+   true
+  ],
+  "độ sáng trung bình": [
+   101,
+   true
+  ],
+  "độ đậm viền (điểm tối nhất)": [
+   16,
+   true
+  ]
+ }
+}

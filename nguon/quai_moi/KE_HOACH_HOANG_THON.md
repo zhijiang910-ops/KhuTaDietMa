@@ -7,11 +7,11 @@ Vẽ khung bằng Gemini, đóng gói `cong_cu/claude/phuc_ma/dong_goi_quai.py`,
 |---|---|---|---|---|
 | Bầy đông, yếu | Người Giấy | `giaynhan` | giật cục | đã vào game |
 | Trâu, áp sát | Cương Thi | `cuongthi` | NHẢY cà tưng, chỉ tiến khi trên không | đã vào game |
-| Húc thẳng, có giáp | Ván Quan Tài | `can` | nhảy nặng | chờ 12 khung, tạm rút khỏi map 1 |
+| Húc thẳng, có giáp | Ván Quan Tài | `can` | nhảy nặng | để dành map 2 |
 | Đếm ngược rồi nổ | Vại Ma | `hoa` | lắc lư | đã vào game: áp sát 120 px thì đếm 5 giây, nổ bán kính 125, 42 sát thương (TẠM) |
-| Bắn xa 1 | Ma Nữ | `manu` | lướt | AI đã vào game, hình tạm, chờ 12 khung |
-| Bắn xa 2, chùm 3 | Đèn Lồng Ma | `denma` | lướt | AI đã vào game, hình tạm; mẫu cần đổi vì giống Vại Ma |
-| Trâu, nện chuông trước mặt | Kẻ Dắt Xác | `datxac` | lê bước | đã vào game, từ ải 2 |
+| Bắn xa | Ma Nữ | `manu` | lướt | đã vào game, 12 khung (31/12), đạn bay ngang tay |
+| Bắn xa 2, chùm 3 | Đèn Lồng Ma | `denma` | lướt | để dành map 2 |
+| Trâu, nện chuông trước mặt | Kẻ Dắt Xác | `datxac` | lê bước | đã vào game, thêm 4 khung đi (31/12) |
 | Tinh Anh | một con trong bầy hóa mạnh | `elite` → `taPool` | theo con gốc | đã vào game |
 | Thủ Lĩnh | Thủ Lĩnh Âm Binh (nón lá, cầm thương, cờ đỏ; chủ game chốt 31/12, lấy từ quái cũ) | `tacvuong` | đi bộ | đã vào game, 12 khung mới (khăn quàng rách, nón lá, thương), mắt đỏ, 3 đòn thương |
 | Trùm ải 5 | Huyết Thi Vương (chủ game chốt) | `boss` | | tên đã đổi, hình còn là Ngưu Ma Vương cũ, chờ hình mới |
@@ -49,3 +49,14 @@ Luật ở `core/ai.js`: `theoHong` (dí tới hai bên hông), `giuKC` (đẩy 
 
 ## Báo đòn (chủ game 31/12)
 Chỉ Thủ Lĩnh, kẻ canh tầng và trùm hiện vùng tấn công đỏ. Quái thường và Tinh Anh không vẽ vùng: đọc đòn qua tư thế lấy đà (Kẻ Dắt Xác giơ chuông, Vại Ma có số đếm trên đầu). Luật ở `hazHien` trong `index.html`.
+
+## Chia quái theo ải (chủ game 31/12: không dồn nhiều loại vào một map)
+Map 1 chốt 5 quái thường + Thủ Lĩnh + trùm. Đèn Lồng Ma và Ván Quan Tài để dành map 2 (trùng vai với Ma Nữ và Kẻ Dắt Xác).
+| Ải | Quái | Mối lo mới |
+|---|---|---|
+| 1 | Người Giấy, Cương Thi | làm quen |
+| 2 | + Vại Ma | né nổ |
+| 3 | Người Giấy, Cương Thi, Ma Nữ | né đạn |
+| 4 | Người Giấy, Kẻ Dắt Xác, Vại Ma, Ma Nữ | đánh vùng; hạ 85% thì Thủ Lĩnh ra, phải hạ nó mới xong ải |
+| 5 | Huyết Thi Vương + Người Giấy, Cương Thi | trùm |
+

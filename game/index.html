@@ -7300,7 +7300,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  </div>
 </section>
 
-<script src="view/quai_moi.js?v=3112u"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm3"></script><script src="core/ai.js?v=rm12"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm10"></script>
+<script src="view/quai_moi.js?v=3112v"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm3"></script><script src="core/ai.js?v=rm14"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm10"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -9071,8 +9071,8 @@ function taPool(){if(PARITY||!G)return[];const F=G.am&&G.am.F,L=F&&F.pool||(G.ro
 if(!PARITY)for(const [k,v] of Object.entries({nhay:'cuongthi cuongthi2 linhcuongthi',huc:'can',luot:'manu denma tieu xa tacxa dieutu',giat:'giaynhan',le:'datxac',lac:'hoa'}))for(const t of v.split(' '))if(ET[t])ET[t].nhip=k;
 /* Thủ Lĩnh (chủ game 31/12): Âm Binh nón lá cầm thương, cắm cờ đỏ. Đâm thương dài. Số TẠM */
 if(!PARITY)for(const [k,tam,kc] of [['giaynhan',62,52],['cuongthi',70,58],['datxac',0,76],['hoa',0,60],['manu',0,105],['denma',0,105],['tacvuong',0,92],['can',74,64]])if(ET[k]){if(tam)ET[k].tam=tam;ET[k].kc=kc}/* tầm đánh và khoảng cách đứng riêng từng quái (px, TẠM) */
-if(!PARITY){Object.assign(ET.tacvuong,{ai:'thrust',bo:1,giu:118,dam:195,damL:235,damW:46,damT:0.75});}
-ESPR.manu=[ESPR.tieu[0],112/77];ESPR.denma=[ESPR.hoaquy[0],ESPR.hoaquy[1]*0.7];/* hình tạm, chờ ảnh mới */
+if(!PARITY){ET.manu.nang=50;/* đạn vẽ ngang tay, vùng trúng vẫn ở mặt đất; quái có nang luôn quay mặt về người chơi */Object.assign(ET.tacvuong,{ai:'thrust',bo:1,giu:118,dam:195,damL:235,damW:46,damT:0.75});}
+ESPR.denma=[ESPR.hoaquy[0],ESPR.hoaquy[1]*0.7];/* hình tạm, chờ ảnh mới */
 const AM_THU_LINH={
  linhambinh:['linh_01_am_binh','Âm Binh Thương','can'],
  linhcuongthi:['linh_02_cuong_thi','Hắc Giáp Cương Thi','cuongthi'],
@@ -9129,7 +9129,7 @@ const WAVE_TYPES=[['tieu','tieu','tieu','tieu','can'],['tieu','tieu','hoa','toc'
    Khóa mới dự kiến: tuyetmothi (Tuyết Mộ Thi), bangtiquychu (Băng Ti Quỷ Chu), danglung (Đăng Lung Oán Linh), thachtuong (Thạch Tượng Hộ Miếu), tacno (Sơn Tặc Nỏ Thi), phongky (Phong Kỳ Quỷ), sadu (Huyết Sa Du Kỵ), sadon (Sa Cốt Độn Quỷ), chuthiet (Chú Thiết Thi), lohoa (Lô Hỏa Đồng Tử), chailuoi (Thủy Thi Chài Lưới), quydo (Quỷ Đò Mù), trinhsat (Hắc Linh Trinh Sát), cotduc (Cốt Dực Sơn Quỷ).
    Tuần Sơn Tiểu Yêu (tuanson) dành cho Sơn Đà Lĩnh, KHÔNG đưa vào các map này. Giai đoạn 1 = 8 map; map 4-8 chưa có MAPS nên chưa vào ROUTE_MAPS (chỉ khai báo quái). */
 /* Remake map 1 (31/12): Người Giấy là bầy đông, Ma Nữ và Đèn Lồng bắn xa, bỏ Vong Hồn áp sát và Địa Ngục Khuyển */
-const MAP1_REMAKE=[['giaynhan','giaynhan','giaynhan','cuongthi','cuongthi','manu'],['giaynhan','giaynhan','cuongthi','cuongthi','manu','hoa','datxac'],...[0,0,0].map(()=>['giaynhan','giaynhan','cuongthi','cuongthi','manu','hoa','denma','datxac'])];/* thêm lại 'can' khi có hình Ván Quan Tài: hình tạm của nó là lính thương, trùng Thủ Lĩnh */
+const MAP1_REMAKE=[['giaynhan','giaynhan','cuongthi'],['giaynhan','giaynhan','cuongthi','hoa'],['giaynhan','cuongthi','cuongthi','manu'],['giaynhan','giaynhan','datxac','hoa','manu'],['giaynhan','giaynhan','cuongthi']];/* chủ game 31/12: chia quái ra, mỗi ải thêm một mối lo mới; ải 4 kết bằng Thủ Lĩnh, ải 5 là trùm. Đèn Lồng (denma), Ván Quan Tài (can) để dành map 2 */
 const ROUTE_SUB={tuyetmothi:'tieu'};/* quái thay tạm khi khóa chưa có ET; khóa không có ở đây thì bị bỏ */
 const rmFix=t=>ET[t]?t:(ROUTE_SUB[t]&&ET[ROUTE_SUB[t]]?ROUTE_SUB[t]:null);
 const ROUTE_MOBS={
@@ -9387,7 +9387,7 @@ function startWave(sw){
  P.hp=S.hp;P.mp=Math.max(P.mp,S.mp*0.6);P.hidden=0;P.dash=0;P.vx=0;P.vy=0;P.inv=Math.max(P.inv||0,0.85);{const ms=mapStart(sw);P.x=ms[0];P.y=ms[1];P._hx=null;if(MAPS[G.cfg.map]&&MAPS[G.cfg.map].mask)ht2Dst()}G.cam.x=P.x;G.cam.y=P.y;if(sw>1)fx({k:'ring',x:P.x,y:P.y,r0:14,r1:115,c:'#6ef5c8',T:0.42});
  if(G.route&&G.path==='ven'&&sw>=3&&sw<5)G.wTarget=Math.round(G.wTarget*0.72);
  caiInitWave(G.wTarget);
- G.eliteT=[];const ne=ELITES[n-1]+(G.route&&G.path==='trai'&&sw>=3&&sw<5?2:0);for(let i=0;i<ne;i++)G.eliteT.push(Math.round(G.wTarget*(0.25+0.6*i/Math.max(1,ne))));G.eliteMarks=G.eliteT.slice();
+ G.tl=!PARITY&&!!G.route&&sw===4&&ROUTE_MOBS[curMap()]===MAP1_REMAKE;/* Thủ Lĩnh chốt ải 4 */G.eliteT=[];const ne=ELITES[n-1]+(G.route&&G.path==='trai'&&sw>=3&&sw<5?2:0);for(let i=0;i<ne;i++)G.eliteT.push(Math.round(G.wTarget*(0.25+0.6*i/Math.max(1,ne))));G.eliteMarks=G.eliteT.slice();
  spawnBrk(true);G.heal=null;if(G.danNext){const k=G.danNext;G.danNext=null;later(0.6,()=>useDan(k,true))}
  if(G.route){const rp=rprog();rp.best[G.star]=Math.max(rp.best[G.star]||0,sw);persist();
   if(G.path==='ven'&&sw>=3&&sw<5){const a=RNG.range('ai',0,TAU);G.heal={x:clamp(P.x+Math.cos(a)*230,160,AW-160),y:clamp(P.y+Math.sin(a)*170,200,AH-140),r:72,t:0};[G.heal.x,G.heal.y]=htPt(G.heal.x,G.heal.y,72)}
@@ -11195,7 +11195,7 @@ function render(){
   for(const z of G.zones)if(z.kind==='whirl'||z.kind==='blades'||z.kind==='staff'||z.kind==='staffx'||z.kind==='vkx2'||z.kind==='vkbig'||z.kind==='txk'||z.kind==='qypalm'||z.kind==='qcult'||z.kind==='tcwhirl'||z.kind==='mslk'||z.kind==='msbind'||z.kind==='msx'||z.kind==='ward'||z.kind==='msc'||z.kind==='msq'||z.kind==='dhx'||z.kind==='dhph'||z.kind==='dhaura'||z.kind==='dhgh'||z.kind==='cumin'||z.kind==='cufx'||z.kind==='psbar'||z.kind==='psz'||z.kind==='tnz')drawZone(z);if(tnOn()){tnPrismDraw(ctx);tnHalo(ctx)}if(psOn())psTopP(ctx);
   for(const p of G.pproj)if(!vpOut(p.x,p.y,120))drawProj(p);
   pm('nhãn/đạn/zone');if(window.PM8&&PM8.front)PM8.front(c,G);for(const f of G.fx)if(!f.gr)drawFx(f);drawMapTrapsTop(c,cx,cy,VW/ZOOM/2+200,VH/ZOOM/2+200);heroSilPass(c);if(window.__colDbg)colDbgDraw(c);ht2DbgDraw(c);pm('hiệu ứng (fx)');
-  for(const p of G.eproj){if(p.dan){/* đạn hồn: đầu sáng, đuôi mờ dần, viền tối để rõ trên mọi nền */c.save();const L=Math.hypot(p.vx,p.vy)||1,ux=p.vx/L,uy=p.vy/L,s=hdSpr(p.dan);c.globalAlpha=0.5;c.fillStyle='#05080c';circle(p.x,p.y,p.r+3);c.globalCompositeOperation='lighter';for(let i=5;i--;){const q=(p.r+9)*(1-i*0.15),w=Math.sin(G.t*16+i*1.3+p.x*0.02)*i*1.4;c.globalAlpha=0.85*(1-i*0.17);c.drawImage(s,p.x-ux*i*9-uy*w-q,p.y-uy*i*9+ux*w-q,q*2,q*2)}c.globalAlpha=1;c.fillStyle='#fff';circle(p.x,p.y,p.r*0.42);c.restore();continue}if(p.pt&&vok('petal')){c.save();c.translate(p.x,p.y);c.rotate(G.t*9+p.x*0.01);c.drawImage(VFX.petal,-14,-14,28,28);c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,140,180,.25)';circle(0,0,12);c.restore();continue}c.save();c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,90,20,.45)';circle(p.x,p.y,p.r+5);c.fillStyle='#ffd07a';circle(p.x,p.y,p.r*0.6);c.restore()}
+  for(const p of G.eproj){if(p.dan){/* đạn hồn: đầu sáng, đuôi mờ dần, viền tối để rõ trên mọi nền */c.save();if(p.nang)c.translate(0,-p.nang);const L=Math.hypot(p.vx,p.vy)||1,ux=p.vx/L,uy=p.vy/L,s=hdSpr(p.dan);c.globalAlpha=0.5;c.fillStyle='#05080c';circle(p.x,p.y,p.r+3);c.globalCompositeOperation='lighter';for(let i=5;i--;){const q=(p.r+9)*(1-i*0.15),w=Math.sin(G.t*16+i*1.3+p.x*0.02)*i*1.4;c.globalAlpha=0.85*(1-i*0.17);c.drawImage(s,p.x-ux*i*9-uy*w-q,p.y-uy*i*9+ux*w-q,q*2,q*2)}c.globalAlpha=1;c.fillStyle='#fff';circle(p.x,p.y,p.r*0.42);c.restore();continue}if(p.pt&&vok('petal')){c.save();c.translate(p.x,p.y);c.rotate(G.t*9+p.x*0.01);c.drawImage(VFX.petal,-14,-14,28,28);c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,140,180,.25)';circle(0,0,12);c.restore();continue}c.save();c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,90,20,.45)';circle(p.x,p.y,p.r+5);c.fillStyle='#ffd07a';circle(p.x,p.y,p.r*0.6);c.restore()}
 
   drawLights(c,performance.now()/1000);hdTorch(c,performance.now()/1000);pm('ánh sáng map');
   c.save();for(const p of G.parts){c.globalCompositeOperation=p.add?'lighter':'source-over';c.globalAlpha=1-p.t/p.T;c.fillStyle=p.c;c.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}c.restore();
