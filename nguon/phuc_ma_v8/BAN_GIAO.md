@@ -55,4 +55,6 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 ## Cách làm việc với chủ game
 Đưa prompt thì in đủ trong tin nhắn cuối và gửi ảnh đính kèm cùng lúc; hình xấu cho ChatGPT vẽ lại, không vá code; tầm đánh = đúng hình; làm từng skill một, nói ngắn.
 
-**Lướt hóa hổ, chủ game chốt thứ tự:** hổ lướt gây sát thương -> hổ tan -> người hiện ra. Prompt bản 2 và nhịp ráp ở `goi_gpt/PROMPT_LUOT_HO.md` (thay nhịp ráp cũ). Chờ hình.
+**Lướt hóa hổ ĐÃ VÀO GAME (thay vệt lửa gót chân):** `vfx_luot_ho.webp`, `S.hoLuot`/`S.an` trong `hero_pm.js`, `pmBo`/`pmAn` trong `index.html`, đóng gói `dong_goi_luot_ho.py`. 0-0,03 giây tụ, tới 0,17 hổ lao (giữ nguyên tốc độ và quãng cũ), 0,22 tan, 0,27 người hiện, lửa tách hai bên tắt trong 0,2 giây. Vùng trúng = thân hổ (dài ~160 px), 60% ATK mỗi con một lần. Đang ẩn thì không tự đánh thường, bấm chiêu là hiện ngay; vẫn nằm trong 0,3 giây bất tử cũ. Kiểm: `cong_cu_kiem/luot_ho.js`. Số TẠM.
+
+**Icon:** ABC, Q, F, C, X, Hổ Khiếu lấy bộ v4 (`ICON_9_gpt_v4.png`); C2 và V giữ v3; Lướt = hổ vồ (`PA=1`).

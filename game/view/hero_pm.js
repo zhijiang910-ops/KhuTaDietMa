@@ -33,7 +33,7 @@
     var a1 = S.aimg = new Image(), ae = function () { if (pend) pend.delete(a1); }; if (pend) pend.add(a1); a1.onload = function () { S.aok = true; ae(); }; a1.onerror = ae; a1.src = 'assets_v2/phuc_ma/vfx_abc_don.webp?v=2';
     var v1 = S.nimg = new Image(), ve1 = function () { if (pend) pend.delete(v1); }; if (pend) pend.add(v1); v1.onload = function () { S.nok = true; ve1(); }; v1.onerror = ve1; v1.src = 'assets_v2/phuc_ma/vfx_v.webp?v=1';
     var b1 = S.bimg = new Image(), be = function () { if (pend) pend.delete(b1); }; if (pend) pend.add(b1); b1.onload = function () { S.bok = true; be(); }; b1.onerror = be; b1.src = 'assets_v2/phuc_ma/vfx_hat.webp?v=3';
-    var l1 = S.limg = new Image(), le = function () { if (pend) pend.delete(l1); }; if (pend) pend.add(l1); l1.onload = function () { S.lok = true; le(); }; l1.onerror = le; l1.src = 'assets_v2/phuc_ma/vfx_dap_lua.webp?v=2';
+    var l1 = S.limg = new Image(), le = function () { if (pend) pend.delete(l1); }; if (pend) pend.add(l1); l1.onload = function () { S.lok = true; le(); }; l1.onerror = le; l1.src = 'assets_v2/phuc_ma/vfx_luot_ho.webp?v=1';
     var y1 = S.yimg = new Image(), ye = function () { if (pend) pend.delete(y1); }; if (pend) pend.add(y1); y1.onload = function () { S.yok = true; ye(); }; y1.onerror = ye; y1.src = 'assets_v2/phuc_ma/vfx_vuot.webp?v=1';
     var hg = S.hgimg = new Image(), hge = function () { if (pend) pend.delete(hg); }; if (pend) pend.add(hg); hg.onload = function () { S.hgok = true; hge(); }; hg.onerror = hge; hg.src = 'assets_v2/phuc_ma/vfx_ho_hong.webp?v=1';
     var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=2';
@@ -257,19 +257,26 @@
     if (!S.yok) return; var t = f.t, i = t < 0.035 ? 0 : t < 0.14 ? 1 : 2, k = i < 2 ? 0 : (t - 0.14) / (f.T - 0.14), co = f.co * (i === 1 ? 0.94 + 0.1 * Math.min(1, (t - 0.035) / 0.05) : i ? 1.04 : 1);
     c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.translate(f.x, f.y); c.scale(f.d || 1, 1); c.globalAlpha *= 1 - k * k; c.drawImage(S.yimg, i * 300, 0, 300, 300, 4 * k - co / 2, 6 * k - co / 2, co, co); c.restore();
   };
-  /* Lướt Phục Ma Bộ: vành gió nén trước ngực, đuôi kéo sau. Bám người suốt cú lướt, dừng thì ở lại chỗ dừng rồi tan. Vẽ sau người */
-  /* Lướt: gót chân sau đạp xuống nổ lửa, người bắn đi kéo vệt lửa sát đất, vệt vỡ ra rồi tàn. Lửa nằm yên trên đất, vẽ dưới người */
-  S.gio = function (c, G, P) {
-    var b = P && P._bo; if (!b || !S.lok || P.deadAt) return; var t = G.t - b.t0, T = 0.17, d = Math.cos(b.a) < 0 ? -1 : 1; if (t < 0 || t > 0.56) return;
-    var g = d < 0 ? Math.atan2(Math.sin(b.a), -Math.cos(b.a)) : b.a, L = Math.hypot((b.x1 != null ? b.x1 : P.x) - b.x, (b.y1 != null ? b.y1 : P.y) - b.y), GOT = 0, K = 0.3, ga = c.globalAlpha;
-    var o = function (f, sx, sw, x, w, h, al) { if (al <= 0) return; c.globalAlpha = ga * Math.min(1, al); c.drawImage(S.limg, f % 2 * 720 + sx, (f >> 1) * 200, sw, 200, x, -184 * h, w, 200 * h); };
-    c.save(); c.translate(b.x - 50 * d, b.y + SINK); c.scale(d, 1);/* gót chân sau luôn cách tâm người 50 px, lướt hướng nào cũng vậy */ if (Math.abs(g) < 0.75) c.transform(Math.cos(g), Math.sin(g), 0, 1, 0, 0); else c.rotate(g);/* gần ngang: vệt nằm chéo mà ngọn lửa vẫn dựng đứng */
-    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-    if (t < 0.13) { var k = K * (0.75 + 0.3 * Math.min(1, t / 0.04)); o(0, 0, 720, GOT - 528 * k, 720 * k, k, t < 0.06 ? 1 : 1 - (t - 0.06) / 0.07); }/* mũi nổ đặt đúng gót */
-    var x0 = GOT - 34, w = L + 40;
-    if (t > 0.025 && t < T + 0.1) o(1, 4, 692, x0, w, K * (t < T ? 1 : 1 - 2.5 * (t - T)), Math.min(1, (t - 0.025) / 0.03) * (t < T + 0.03 ? 1 : 1 - (t - T - 0.03) / 0.07));
-    if (t > T + 0.03 && t < T + 0.24) o(2, 60, 610, x0, w, K * 1.05, Math.min(1, (t - T - 0.03) / 0.05) * (t < T + 0.13 ? 1 : 1 - (t - T - 0.13) / 0.11));
-    if (t > T + 0.14) o(3, 60, 610, x0, w, K * 1.1, Math.min(1, (t - T - 0.14) / 0.06) * (1 - Math.max(0, t - T - 0.24) / 0.15));
+  /* Lướt Phục Ma Bộ: người hóa mãnh hổ lửa phóng đi, hổ tan, lửa cuộn thành cụm đứng rồi tách hai bên cho người bước ra. vfx_luot_ho.webp 3x2 ô 384.
+     AN = lúc người hiện ra. Tung chiêu trong lúc ẩn thì hiện ngay. Số TẠM */
+  var LB = { AN: 0.27, M: [0, 0.03, 0.105, 0.17, 0.222], DAT: [388, 360, 360, 362, 389], K: 0.34 };
+  S.an = function (HERO, P, G) {
+    var b = P && P._bo, t = b && G ? G.t - b.t0 : 9; if (!(t >= 0 && t < LB.AN) || b.ra != null || !S.lok || P.deadAt || !S.active(HERO, P) || !S.ok) return false;
+    var m = function (q) { return q && q.t0 > b.t0; }; return !(P.av > 0 || P.hurt > 0 && t > 0.17 || m(P._nem) || m(P._pc) || m(P._nm) || m(P._xp));
+  };
+  S.hoLuot = function (c, G, P, an) {
+    var b = P._bo; if (!b || !S.lok || P.deadAt) return; var t = G.t - b.t0, d = b.d, i, k = LB.K, g0 = c.globalAlpha; if (t < 0 || t > 0.6) return;
+    if (!d) d = b.d = Math.abs(Math.cos(b.a)) > 0.15 ? (Math.cos(b.a) < 0 ? -1 : 1) : st.face || 1;
+    var ng = Math.max(-0.61, Math.min(0.61, Math.atan2(Math.sin(b.a), Math.abs(Math.cos(b.a)))));/* hổ chỉ ngẩng, cúi tối đa 35 độ */
+    c.save(); c.translate(P.x, P.y + SINK); c.scale(d, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    var o = function (n, al, xoay) { if (al <= 0) return; var w = 512 * k; c.save(); c.globalAlpha = g0 * Math.min(1, al); if (xoay) { c.translate(0, -36); c.rotate(ng * xoay); c.translate(0, 36); } c.drawImage(S.limg, n % 3 * 384, (n / 3 | 0) * 384, 384, 384, -256 * k + (n ? 0 : 24), -LB.DAT[n] * k, w, w); c.restore(); };
+    if (an) {
+      for (i = 4; i && t < LB.M[i];) i--;
+      if (i === 4) { var h = (t - LB.M[4]) / 0.034; o(3, 0.8 * (1 - h), 0.4); o(4, 0.45 + h, 0); } else o(i, 1, i === 3 ? 0.7 : i ? 1 : 0);
+    } else {
+      if (b.ra == null) b.ra = G.t; var u = (G.t - b.ra) / 0.2;/* hai cánh lửa trôi ra hai bên người rồi tắt */
+      if (u < 1) { c.globalAlpha = g0 * (1 - u * u); var x = 2 + 20 * Math.sqrt(u), y = -389 * k, q = 512 * k; c.drawImage(S.limg, 768, 384, 194, 384, -256 * k - x, y, q * 194 / 384, q); c.drawImage(S.limg, 962, 384, 190, 384, (-256 + 194 * 512 / 384) * k + x, y, q * 190 / 384, q); }
+    }
     c.restore();
   };
   S.front = function (c, G) { if (S.vx.length && S.vok) vdraw(c, G, 1); };/* lớp trước vẽ sau mọi quái (index.html gọi trước drawFx) để quái đứng sát không che */
@@ -407,8 +414,7 @@
     if (P.hurt > st.hurt + 1e-6 && !st.atk && t - st.hitT0 > 0.4) st.hitT0 = t;/* đang ra đòn mà bị đánh: giữ đòn, chỉ chớp sáng */ st.hurt = P.hurt > 0 ? P.hurt : 0;
     if (P.moving && !st.mov) st.movT0 = t; st.mov = !!P.moving;
     if (P.brakeT > st.brk + 1e-6) st.brkT0 = t; st.brk = P.brakeT > 0 ? P.brakeT : 0;
-    if (P.dashT > 0) { st.atk = null; st.lu = t; return set('luot', P.dashT > 0.13 ? 0 : P.dashT > 0.07 ? 1 : 2); }/* Lướt: nhún, bật, sải */
-    if (st.lu != null && t - st.lu < 0.13 && t >= st.lu && !P.moving && !st.atk) return set('luot', 3);/* lướt xong đứng lại: phanh chân */
+    if (P.dashT > 0) { st.atk = null; if (!S.lok) return set('luot', 1); return set('idle', 0); }/* Lướt: người đang là hổ (S.hoLuot) */
     if (st.atk) {/* đang chạy thì cắt phần thu tay, chuyển sang chạy ngay khi hết đòn */
       if (P.moving && !(P.av > 0) || an === 'run') { if (t - st.atk.t0 > 0.02) st.atk = null; }
       if (st.atk && (n = atkFrame((t - st.atk.t0) * 1000)) != null) {/* vừa chạy vừa đấm A, B: chân vẫn chạy đủ nhịp, chỉ đổi tay */
@@ -433,7 +439,7 @@
     return st.face || (st.face = g);
   }
   /* đang ra đòn: vẽ người sau quái đứng cùng hàng để nắm đấm, bàn chân nằm trước thân quái */
-  S.reach = function (HERO, P) { return S.ok && !!st.atk && !P.deadAt && S.active(HERO, P) ? 22 : 0; };
+  S.reach = function (HERO, P) { return S.ok && (!!st.atk || P.dashT > 0) && !P.deadAt && S.active(HERO, P) ? 22 : 0; };
   /* nắm tay của khung đang vẽ, tính theo px thế giới từ chân (cho ánh sáng, hiệu ứng) */
   S.fist = function () { var r = D && D.f[S.cur]; return r && r.length > 6 ? [r[6] * RS, r[7] * RS] : null; };
   S.active = function (HERO, P) { return S.on && !S.fail && !!HERO && HERO.id === 'hero_nam_qy' && !(P && P.form === 'god'); };
@@ -445,7 +451,9 @@
     var r = D.f[n], m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, rs = RS * sc / (HERO.SC || 1), s = rs * dev, ga = c.globalAlpha, b;
     if (main && P) y += (P._xLift || 0) - (G ? S.hop || 0 : 0) + SINK;
     if (main && P && G && st.atk && S.vok && !st.atk.v && VT[st.atk.a] && r.length > 6) { st.atk.v = 1; S.vx.push({ G: G, a: st.atk.a, t0: G.t, x: x + r[6] * rs * (f < 0 ? -1 : 1), y: y + r[7] * rs, d: f < 0 ? -1 : 1, P: P, px: P.x, py: P.y }); }
-    if (main && P && G) S.gio(c, G, P);
+    if (main && P && G && P._bo && S.an(HERO, P, G)) {/* đang là hổ: chỉ vẽ bóng và hổ, không vẽ người, chuỗi hạt hay mắt */
+      c.save(); c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(P.x, P.y, 46, 8, 0, 0, 6.2832); c.fill(); c.restore(); S.last = null; S.hoLuot(c, G, P, true); return true;
+    }
     c.save();
     if (main && P) {/* bóng đổ ôm hai bàn chân, luôn nằm dưới đất dù người nhấc lên */
       var lie = S.clip === 'death' && S.i > 0, F = feet(n), dir = f < 0 ? -1 : 1, up = -(P._xLift || 0) + (G ? S.hop || 0 : 0), k = up > 0 ? Math.max(0.35, 1 - up / 90) : 1; if (G && P._pc && P._pc.dam && G.t - P._pc.t0 > 0.13 && G.t - P._pc.t0 < 0.9) k *= 0.2;/* đứng giữa lửa: bóng đen làm ám xanh */
@@ -464,6 +472,6 @@
     c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev);
     if (main) { deo(c, rs, 1); if (P && G) { luong(c, rs, 1, G, P); S.lienChau(c, rs, G, P, 1); S.noMuc(c, rs, G, P, 1); S.chauLon(c, rs, G, P); } }
     if (hurt) { c.globalAlpha *= 0.28; b = bake(n, s, 'w'); c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev); }
-    c.restore(); return true;
+    c.restore(); if (main && P && G && P._bo) S.hoLuot(c, G, P, false); return true;
   };
 })();

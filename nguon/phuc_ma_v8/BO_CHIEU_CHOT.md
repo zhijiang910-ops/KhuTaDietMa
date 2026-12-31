@@ -4,7 +4,7 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 | Ô | Tên | Cơ chế |
 |---|---|---|
 | Đánh thường | Phục Ma Tam Thức | đấm, đấm, đá (hình đã có) |
-| Lướt | Phục Ma Bộ | né, xuyên quái |
+| Lướt | Phục Ma Bộ | hóa mãnh hổ lửa xuyên quái, 60% ATK |
 | Q | Phục Ma Niệm Châu | ném vòng tràng hạt đồng ~420 px (ngắm được; bấm nhanh thì tự nhắm quái ít máu nhất trong tầm); tới nơi xoáy tại chỗ ~0,6 giây nghiền nhiều nhịp, làm chậm, rồi trôi chậm tới thêm ~150 px và tan; quái thường dưới 10% máu bị nghiền chết; mỗi con chết giảm 1 giây hồi chiêu Q, tối đa 3 giây. Trùm: xoáy tại chỗ lâu hơn, không chết ngay |
 | C | Phục Hổ Phi Cước | nhịp 1 bay đá ~340 px, xuyên quái thường, dừng ở mục tiêu và làm CHOÁNG ~0,8 giây (Tinh Anh nửa, Trùm chỉ khựng); nhịp 2 (bấm lại trong ~2,5 giây) DẬM CHÂN: kéo quái thường quanh ~240 px về sát mình, chậm ngắn |
 | F | Liên Hoàn Phục Ma Quyền | ~10 cú lấn tới, cú cuối hất tung |
