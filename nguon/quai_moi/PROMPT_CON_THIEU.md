@@ -1,8 +1,8 @@
 # Prompt các con Hoang Thôn còn thiếu (31/12/2026)
 Thứ tự: 1 Thủ Lĩnh · 2 Ma Nữ · 3 Kẻ Dắt Xác (4 khung đi) · 4 Đèn Lồng (dáng đứng) · 5 Huyết Thi Vương (ý tưởng) · 6 Ván Quan Tài. Mỗi con mở cuộc trò chuyện mới, kèm đúng ảnh ghi ở đầu.
 
-## 1. Thủ Lĩnh Âm Binh, 12 khung · kèm THU_LINH_AM_BINH_mau2.png
-Nhân vật này đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ và tỉ lệ cơ thể trong ảnh: cao gầy, tay chân là xương, đầu kể cả nón chiếm 28% chiều cao. Vẽ sprite sheet 12 khung. Lưới 4 cột x 3 hàng, các ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không số, không bóng, không hiệu ứng. Nhìn nghiêng, quay mặt sang TRÁI. 12 khung cùng cỡ đầu, cùng cỡ người, chân đứng trên cùng một đường ngang. Thương và cờ nằm trọn trong ô.
+## 1. Thủ Lĩnh Âm Binh, 12 khung · kèm THU_LINH_AM_BINH_mau3.png
+Nhân vật này đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ và tỉ lệ cơ thể trong ảnh: cao gầy, tay chân là xương, đầu kể cả nón chiếm 30% chiều cao. Vẽ sprite sheet 12 khung. Lưới 4 cột x 3 hàng, các ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không số, không bóng, không hiệu ứng. Nhìn nghiêng, quay mặt sang TRÁI. 12 khung cùng cỡ đầu, cùng cỡ người, chân đứng trên cùng một đường ngang. Thương và cờ nằm trọn trong ô.
 Hàng 1: (1) đứng yên y như mẫu, (2) đứng yên, người hạ nhẹ, cờ bay, (3) đi: CHÂN TRÁI bước hẳn ra trước, chân phải duỗi sau, thương nhấc khỏi đất, (4) hai chân sát nhau, người nhô lên.
 Hàng 2: (5) đi: CHÂN PHẢI bước hẳn ra trước, chân trái duỗi sau, (6) hai chân sát nhau, (7) tụ đòn: hạ thấp, hai tay kéo thương lùi hẳn ra sau, mũi thương mới ngang ngực, (8) ra đòn: chồm tới, hai tay duỗi hết, thương nằm ngang, mũi vươn xa sang trái.
 Hàng 3: (9) thu đòn, (10) trúng đòn: giật ngửa, nón bật lên, (11) quỵ gối, bám thương, (12) đổ sập thành đống xương và giáp, nón và cờ rơi bên cạnh.
