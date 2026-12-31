@@ -38,7 +38,7 @@ function hit(e,dmg,o,sx,sy){
  d=Math.max(1,d*rng.range('combat',0.92,1.08));if(tyEx)d=Math.max(d,e.hp+1);d*=X.ttMul(e);/* P03 Trấn Tà: sau giáp, bạo kích, nhiễu; trước khiên/hút máu */
  if(e.shield>0){e.shT=0;const sd=d*(o.mark?2:1);e.shield-=sd;if(e.shield>0){e.flash=0.06;emit('shield.hit',{e,amount:sd});X.addCombo();return}d=Math.max(1,-e.shield);e.shield=0;e.stun=Math.max(e.stun,1.6);emit('shield.break',{e})}
  if(e.boss&&!X.ET[e.type].htv&&X.G.route&&X.G.star>=5&&!e.phase2&&e.hp-d<e.mhp*0.5){e.phase2=true;X.bossPhase2(e)}
- e.hp-=d;if(o.src==='h'&&X.S.lsteal>0)heal(d*X.S.lsteal/100,true);if(!o.noflash){e.flash=0.09;e.artHit=X.G.t;}X.G.dmgDealt+=d;X.G.wD+=d;emit('hit.impact',{e,o,sx,sy,amount:d,crit:!!crit});
+ e.hp-=d;{const hm=X.S.lsteal+(X.P.nmT>X.G.t?8:0);/* +8: Kim Cang Nộ Mục */if(o.src==='h'&&hm>0)heal(d*hm/100,true)};if(!o.noflash){e.flash=0.09;e.artHit=X.G.t;}X.G.dmgDealt+=d;X.G.wD+=d;emit('hit.impact',{e,o,sx,sy,amount:d,crit:!!crit});
  const ct=X.P.pf.conthe&&o.src==='h';
  if(o.kb&&!e.boss){const a=Math.atan2(e.y-sy,e.x-sx);const k=o.kb*(ct?1.4:1)*(e.elite?0.3:1)*3;e.kx+=Math.cos(a)*k;e.ky+=Math.sin(a)*k}
  if(o.pull&&!e.boss){/* giật tụ về phía người chơi (kx tắt dần 7/s nên vận tốc = quãng × 7), không kéo dính vào người */const dx=X.P.x-e.x,dy=X.P.y-e.y,dd=Math.hypot(dx,dy)||1,m=Math.min(o.pull*(e.elite?0.5:1),Math.max(0,dd-e.r-X.P.r-30));e.kx+=dx/dd*m*7;e.ky+=dy/dd*m*7}

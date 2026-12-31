@@ -7301,7 +7301,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pq3"></script><script src="view/hero_pm.js?v=3112r3"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm5"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pq3"></script><script src="view/hero_pm.js?v=3112s3"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112s1"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8486,7 +8486,7 @@ function wardEnd(broke,silent){const w=P.ward;if(!w)return;P.ward=null;if(w.k===
  if(w.k==='bell'){const R=130*Ar();fx({k:'ring',x,y,r0:20,r1:R,c:'#ffcf7a',T:0.35,sy:0.45,lw:3});for(const e of enemiesIn(x,y,R)){if(e.boss||e.dead)continue;const dx=e.x-x,dy=e.y-y,dd=Math.hypot(dx,dy)||1;e.kx+=dx/dd*260;e.ky+=dy/dd*260}G.shake=Math.max(G.shake||0,4);sfx('rulai_impact',0.45,0.1)}
  else if(broke){const R=160*Ar();if(vok('set_no_vang'))fx({k:'sp',s:'set_no_vang',x,y:y+4,sc:1.3,T:0.7,al:0.85});fx({k:'ring',x,y,r0:20,r1:R,c:'#ffd45a',T:0.4,sy:0.45,lw:3});later(0,()=>{for(const e of enemiesIn(x,y,R))hit(e,qcP(60)*pw(),H({kb:373,mark:1,nofx:1,noflash:1}),x,y)},'h');G.shake=Math.max(G.shake||0,6);sfx('sword_hit',0.6,0.1)}}
 function wardTick(){if(P.ward&&G.t>=P.ward.until)wardEnd(false)}
-function wardAuto(){if(!(P.hp>0&&P.hp<S.hp*0.35)||P.ward||P.form==='god')return;const s=wardSk();if(!s||!s.lvl||s.cd>0)return;P.mp=Math.max(0,P.mp-(s.def.mp||0));s.def.cast(null,s.lvl,s);s.cd=s.cdMax=humanSkillCooldown(s);s.fl=0.3;notice(s.def.name,'Tự bật cứu mạng')}
+function wardAuto(){if(!PARITY&&qcOn())return;/* V Phục Ma là chiêu tấn công, người chơi tự bấm */if(!(P.hp>0&&P.hp<S.hp*0.35)||P.ward||P.form==='god')return;const s=wardSk();if(!s||!s.lvl||s.cd>0)return;P.mp=Math.max(0,P.mp-(s.def.mp||0));s.def.cast(null,s.lvl,s);s.cd=s.cdMax=humanSkillCooldown(s);s.fl=0.3;notice(s.def.name,'Tự bật cứu mạng')}
 function msBuaNo(e){/* Chu Sa Phù Ấn: kích nổ Ấn Bùa */const x=e.x,y=e.y;if(vok('bagua_vang')&&G.fx.length<(MOBILE?60:150))fx({k:'img',n:'bagua_vang',x,y:y+2,s0:0.15,s1:0.42,sy:0.42,spin:4,T:0.32,add:1,al:0.8,gr:1});later(0,()=>{for(const q of enemiesIn(x,y,85)){if(q.dead)continue;hit(q,qcP(75)*pw(),H({nofx:1,noflash:1}),x,y);q.slowT=Math.max(q.slowT||0,1.5);q.slowF=Math.max(q.slowF||0,0.25)}},'h');P.mp=Math.min(S.mp,P.mp+3);if(P.pf.ms_pas3_nguloi){P.nlN=(P.nlN||0)+1;if(P.nlN%4===0)later(0.1,msBolt,'h')}}
 function msNL(){/* P3 đếm: mỗi 4 lần kích nổ Linh Phù Ấn hoặc 4 nhát Linh Kiếm chí mạng */if(!P.pf.ms_pas3_nguloi)return;P.nlN=(P.nlN||0)+1;if(P.nlN%4===0)later(0.1,msBolt,'h')}
 function msBolt(){/* P3 Ngũ Lôi Dẫn Pháp: tia Thiên Lôi vàng giáng từ trời xuống mục tiêu GẦN NHẤT trong 280, 135% Công Phép */let b=null,bd=1e9;for(const e of enemiesIn(P.x,P.y,280)){if(e.dead)continue;const d=(e.x-P.x)**2+(e.y-P.y)**2;if(d<bd){bd=d;b=e}}if(!b)return;const x=b.x,y=b.y;if(vok('ms_pas3'))fx({k:'msnl',x,y,T:0.34});else if(vok('set_bolt_vang')){fx({k:'sp',s:'set_bolt_vang',x,y,sc:1.9,T:0.6,al:1})}
@@ -8933,6 +8933,13 @@ const WEAPONS={
    cast(tg,l){notice('Thiên Phù Đại Trận');addZone({kind:'array',x:P.x,y:P.y,T:6,r:240*Ar(),tick:0.5,dmg:18*lv(l)*pw(),o:H({t:'m',slow:0.4,slowT:1}),c:'#ffe28a'})}}
  ]}
 };
+/* 31/12 V Kim Cang Nộ Mục: buff tấn công, không khiên. Số TẠM */
+const PMV={T:6,dg:0.2,td:0.3};
+const nmOn=()=>P.nmT>G.t&&qcOn();
+function pmNoMuc(){clearCC();P._pc=null;P._nm={t0:G.t,u:G.t+PMV.T};P.nmT=G.t+PMV.T;P._gRoot=Math.max(P._gRoot||0,G.t+0.4);P.av=P.avTotal=0.45;P.saUntil=Math.max(P.saUntil||0,G.t+0.5);if(P.kit.basic)P.kit.basic.cd=Math.max(P.kit.basic.cd,0.5);
+ later(0.2,()=>{if(P.deadAt)return;sfx('rulai_impact',0.55,0.08);G.shake=Math.max(G.shake||0,4)},'h')}
+if(!PARITY)Object.assign(WEAPONS.quyen.kit.find(k=>k.id==='y_bell'),{name:'Kim Cang Nộ Mục',g:'怒',cd:16,tl:'Cường hóa · bấm được cả khi bị khống chế',desc:'Đập hai găng vào nhau, gọi Kim Cang trợn mắt: xóa sạch khống chế, trong 6 giây tăng 30% tốc đánh, 20% sát thương và hút máu 8% sát thương gây ra.',
+ qi(){return ['Bản thân, 6 giây','+20% sát thương, +30% tốc đánh','Xóa khống chế, hút máu 8% sát thương gây ra.']},cast(){pmNoMuc()}});
 if(!PARITY)Object.assign(WEAPONS.quyen.kit.find(k=>k.id==='y3'),{name:'Phục Hổ Phi Cước',range:340,tl:'Áp sát · 2 nhịp',desc:'Nhịp 1: bay đá xuyên qua quái thường tới mục tiêu, làm choáng 0,8 giây quanh điểm đáp; Tinh Anh và Trùm chặn đường thì dừng sát nó. Nhịp 2 (bấm lại trong 2,5 giây): dậm chân, kéo quái xung quanh về sát mình, làm chậm và khắc ấn.',
  qi(l){return ['Bay tối đa 340; dậm chân kéo quái trong 240',hudNumber(26*1.4*lv(l)*pw())+' mục tiêu · '+hudNumber(26*0.6*lv(l)*pw())+' quái trên đường · dậm '+hudNumber(16*lv(l)*pw()),'Choáng 0,8 giây (Tinh Anh một nửa, Trùm không choáng). Dậm: chậm 50%, khắc 1 ấn; Trùm không bị kéo.']},cast(tg,l,sk){pmPhi(tg,l,sk)}});
 if(!PARITY)Object.assign(WEAPONS.quyen.kit.find(k=>k.id==='y2'),{name:'Liên Hoàn Phục Ma Quyền',g:'拳',range:200,tl:'Cận chiến · bấm để dùng',desc:'Đấm liên hoàn 10 cú trong quạt trước mặt, vừa đấm vừa lấn tới và bám mục tiêu, không bị khống chế ngắt. Cú cuối móc ngược hất tung, choáng 0,7 giây và nổ ấn. Lướt hoặc dùng chiêu khác thì ngắt loạt đấm.',
@@ -9434,7 +9441,7 @@ function recalc(){
 }
 /* 30/11 Ngoại công/Nội công là điểm CỘNG THẲNG (không %): sát thương chiêu x(1+điểm/ATK_BASE). ATK_BASE=100 giữ đúng cân bằng cũ (+30 điểm = x1,3); muốn chỉnh độ mạnh của điểm công sau này chỉ đổi số này. */
 const ATK_BASE=100;
-function pw(){const m=WEAPONS[P.kit.w].magic;let v=(1+S.atk/ATK_BASE+S.atkPct/100)*(bfOn('cuong')?1.25:1);if(P.pf.huyetchien)v*=1+0.5*(1-P.hp/S.hp);if(P.pf.kiemy)v*=1+Math.min(0.3,Math.floor(P.combo/5)*0.01);if(chOn()&&P.chDmgT>G.t)v*=1.15;if(dhOn()&&P.pf.ty_pas4)v*=1+Math.min(0.35,0.05*Math.floor((1-P.hp/S.hp)*10));return v}
+function pw(){const m=WEAPONS[P.kit.w].magic;let v=(1+S.atk/ATK_BASE+S.atkPct/100)*(bfOn('cuong')?1.25:1);if(P.pf.huyetchien)v*=1+0.5*(1-P.hp/S.hp);if(P.pf.kiemy)v*=1+Math.min(0.3,Math.floor(P.combo/5)*0.01);if(chOn()&&P.chDmgT>G.t)v*=1.15;if(dhOn()&&P.pf.ty_pas4)v*=1+Math.min(0.35,0.05*Math.floor((1-P.hp/S.hp)*10));if(nmOn())v*=1+PMV.dg;return v}
 function gp(){const h=1+S.atk/ATK_BASE+S.atkPct/100;return P.god.def.mult*(1+0.7*(h-1))*(1+S.godDmg/100)*(bfOn('cuong')?1.25:1)}
 
 /* ================= WAVES ================= */
@@ -9901,7 +9908,7 @@ const BASIC_BASE_CD=0.85;
 const PM_NHIP={3:[0.7,0.76,1.54],2:[0.74,1.26]};
 function pmNhip(){if(PARITY||P.form==='god'||P.kit.w!=='quyen'||!P.swordCut||!P.swordCut.fist)return 1;return PM_NHIP[P.swordCut.plus6?3:2][P.swordCut.step]||1}
 function castHuman(dt){
- cultSync();const k=P.kit,asp=1+S.aspd/100+S.bSpd/100+(tyVOn()?0.25:0)+(psOn()&&psBanner()?0.25:0)+(dhOn()&&P.tyAsT>G.t?0.04*(P.tyAsN||0):0)+(tnOn()&&P.tnVT>G.t?0.3:0)+(tnOn()&&P.pf.tn_pas4&&P.tnP4T>G.t?0.2:0)+(msOn()&&P.pf.ms_pas5_palm&&P.dlT>G.t?0.04*(P.dlN||0):0);
+ cultSync();const k=P.kit,asp=1+S.aspd/100+S.bSpd/100+(tyVOn()?0.25:0)+(nmOn()?PMV.td:0)+(psOn()&&psBanner()?0.25:0)+(dhOn()&&P.tyAsT>G.t?0.04*(P.tyAsN||0):0)+(tnOn()&&P.tnVT>G.t?0.3:0)+(tnOn()&&P.pf.tn_pas4&&P.tnP4T>G.t?0.2:0)+(msOn()&&P.pf.ms_pas5_palm&&P.dlT>G.t?0.04*(P.dlN||0):0);
  if(msOn())msGuard();
  k.basic.cd-=dt;
  for(const s of k.act)if(s.lvl){if(s._hold){const qz=G.zones.find(q=>q.kind==='msq'&&q.sk===s);if(qz){if(!qz.tp&&qz.t<1.84)continue;s._hold=false;s.cd=Math.max(0,s.cd-(qz.bn||0))}else{if(P._c2&&P._c2.until>G.t&&P._c2.sk===s)continue;if(P.psC2&&P.psC2.until>G.t&&P.psC2.sk===s)continue;if(P.tnC2&&P.tnC2.until>G.t&&P.tnC2.sk===s)continue;if(P.tyHook&&P.tyHook.sk===s&&s._hold)continue;s._hold=false;s.cd=Math.max(0,s.cd-((P._c2&&P._c2.sk===s&&P._c2.bonus)||0))}}s.cd-=dt*(1+S.aspd/300)}
@@ -12210,8 +12217,9 @@ const SKD={
  tn_pas5:{s:'Tên nảy hoặc khúc xạ đủ số lần thì cộng minh.',g:['3 đòn thường kế: +30% tốc tên, +25% sát thương','+1 lần nảy'],a:'Bản thân',n:'Không áp dụng',t:['Mỗi 6 lần tên nảy hoặc khúc xạ','Hồi 8 giây']},
  __dash_cung:{s:'Lướt đi và tự bắn một mũi truy dấu.',d:[['Mũi truy dấu',60,1]],a:'Bắn kẻ gần nhất trong 420 px',n:'1 mục tiêu',t:['Nội tại 2: đòn thường kế nảy 2 lần','Nội tại 4: +20% tốc đánh 2 giây']}
 };
+if(!PARITY)SKD.y_bell={s:'Đập găng gọi Kim Cang nộ mục: đánh nhanh, đau và hút máu.',a:'Bản thân, 6 giây',n:'Không đánh trực tiếp',t:['Xóa khống chế, bấm được khi đang bị choáng','+30% tốc đánh, +20% sát thương','Hút máu 8% sát thương gây ra']};
 if(!PARITY)SKD.y3={s:'Bay đá áp sát làm choáng; bấm lại để dậm chân gom quái.',d:[['Cú đá vào mục tiêu',182,1,0,1],['Đá quái trên đường',78,1,0,1],['Dậm chân',80,1,0,1]],a:'Bay tối đa 340 px, dậm kéo trong 240 px',n:'Mọi quái trúng',t:['Choáng 0,8 giây quanh điểm đáp','Tinh Anh, Trùm chặn đường thì dừng sát nó','Dậm: kéo quái về, chậm 50%, khắc 1 ấn']};
-if(!PARITY)SKD.y2={s:'Đấm liên hoàn 10 cú rồi móc ngược hất tung.',d:[['Mỗi cú đấm',40,10,0,1],['Cú móc ngược',190,1,0,1]],a:'Quạt trước mặt, tầm 138 px',n:'Mọi quái trong quạt',t:['Không bị khống chế ngắt khi đang đấm','Cú móc: choáng 0,7 giây, hất tung, nổ ấn','Lướt để ngắt']};
+if(!PARITY)SKD.y2={s:'Đấm liên hoàn 10 cú rồi móc ngược hất tung.',d:[['Mỗi cú đấm',40,10,0,1],['Cú móc ngược',190,1,0,1]],a:'Trước mặt, tầm 62 đến 112 px',n:'Mọi quái trong quạt',t:['Không bị khống chế ngắt khi đang đấm','Cú móc: choáng 0,7 giây, hất tung, nổ ấn','Lướt để ngắt']};
 if(!PARITY)SKD.y1={s:'Ném vòng tràng hạt xoáy tại chỗ nghiền quái, rồi trôi tới thêm một đoạn.',d:[['Tràng hạt nghiền',32,7,0,1]],a:'Ném tối đa 420 px, vòng nghiền bán kính 87 px',n:'Mọi quái trong vòng',t:['Làm chậm 65%, đẩy lùi nhẹ; cuối đường nổ hất quái ra','Quái thường dưới 10% máu chết ngay','Mỗi con chết giảm 1 giây hồi chiêu, tối đa 3 giây']};
 /* 05/12 TU LUYỆN CHIÊU PHÁI (Cấp 1→5, Linh Thạch) TÁCH KHỎI BÍ TỊCH: save.skc[id]=cấp; Cấp 2/3/4/5 mở ở Lv nhân vật 5/15/25/40; Cấp 3 và 5 cần Tín Vật Môn Phái.
    Cấp chiêu vào chiến đấu: cultSync() nâng s.lvl (hệ số lv(L), hồi chiêu −6%/cấp); Cấp 3+: Bá Thể khi thi triển; Cấp 5: thêm −20% sát thương nhận + Phá Định Lực nâng 1 bậc. KHÔNG tiêu Bí Tịch. Số TẠM, chưa cân bằng. */
@@ -13618,6 +13626,7 @@ function drawAmPortalArrow(c){const pts=activePortals(),p=pts[0];if(!p)return;co
 function drawAmPortal(c){drawAmPortalBase(c);drawAmPortalVortex(c);drawAmPortalArrow(c)}
 /* ================= STATUS ICONS (#avaFx) ================= */
 const STX={
+ nomuc:{g:'怒',n:'Kim Cang Nộ Mục',c:'#ff9a3c',b:1,d:'+30% tốc đánh, +20% sát thương, hút máu 8%'},
  god:{g:'聖',n:'Thần Giáng',b:1,c:'#ffd36a'},
  toc:{g:'疾',n:'Thần tốc: +60% tốc chạy',b:1,c:'#7ad7ff'},
  don:{g:'遁',n:'Độn thổ: miễn thương',b:1,c:'#d8b47a'},
@@ -13631,6 +13640,7 @@ const STX={
 function updStatus(dt){wardTick();dhTick(dt);psTick(dt);tnTick(dt);cuTick(dt);chTick(dt);if(P.hoiPhong>0)P.hoiPhong-=dt;if(P.bf)for(const k in P.bf){P.bf[k]-=dt;if(P.bf[k]<=0)delete P.bf[k]}statusTick(dt)}
 function fxList(){const L=[];
  if(P.form==='god')L.push(['god',P.rage/100,P.rage/100*P.godDur]);
+ if(P.nmT>G.t)L.push(['nomuc',(P.nmT-G.t)/PMV.T,P.nmT-G.t]);
  if(P.buffSpd>0)L.push(['toc',P.buffSpd/3,P.buffSpd]);
  if(P.hidden>0)L.push(['don',P.hidden,P.hidden]);
  if(P.bf)for(const k in P.bf)if(P.bf[k]>0)L.push([k,P.bf[k]/DAN[k].T,P.bf[k]]);

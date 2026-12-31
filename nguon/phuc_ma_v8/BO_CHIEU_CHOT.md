@@ -52,3 +52,9 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - C đánh thường: 96 px, quạt 110 độ phía trước (trước 135 px, 200 độ). Sát thương mỗi đòn giữ nguyên, tổng sát thương thực tế giảm vì trúng ít quái hơn, để dành lúc cân bằng.
 - F: lửa nằm SAU tay, găng và cánh tay hiện trọn, chỉ hắt sáng nhẹ lên cẳng tay (chủ game chê lửa đè lên tay nhìn như cụt tay).
 - A B C dùng tấm riêng `ABC_vfx_rieng_gpt.png` (đóng gói `dong_goi_abc.py`), bỏ nắm đấm lửa và hổ đồng cũ.
+
+## 31/12 V Kim Cang Nộ Mục ĐÃ VÀO GAME (số TẠM)
+- Bấm: dang tay, chụm, đập găng gầm (0,2 giây), chớp giữa găng, lửa bung, mặt Kim Cang gầm trên đầu, rồi vòng lửa + dải ngọc xoay quanh người suốt 6 giây (dấu hiệu còn buff), 1,5 giây cuối chớp tắt. Lửa vẽ sau người. Biểu tượng 怒 đếm giây ở hàng trạng thái.
+- Xóa khống chế, 6 giây: +30% tốc đánh, +20% sát thương, hút máu 8%. Hồi 16 giây, 15 Nội lực. Không khiên, không tự bật khi máu thấp.
+- F cú móc: chủ game chốt giữ 6 dáng cũ, chỉ mở rộng cánh tay (`PROMPT_MO_TAY_MOC.md`), sau đó hổ phóng chéo ra trước và lan xa hơn.
+- Các nội tại cũ còn dựa vào khiên/chuông V (Bạch Hổ Phản Chấn, Huyền Vũ, Thất Tinh) chưa đổi, làm cùng đợt nội tại mới.
