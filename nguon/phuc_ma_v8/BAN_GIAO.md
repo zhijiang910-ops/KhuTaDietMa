@@ -14,6 +14,12 @@ VIỆC TIẾP, theo thứ tự (dựng sẵn tấm găng to từ MASTER_GANG r�
 Hình về: chép vào `bo_gang/`, xóa dấu sao Gemini góc phải dưới và 4 px mép (mép có thể tối làm tách nhầm), thêm vào `L` trong `dong_goi_gang.py`, chạy `do_dau.py` (đầu 98-102%, mặt cách đất liền nhau giữa các dáng, đứng = 140), tăng `?v=`.
 Chủ game chê: nhiều hiệu ứng quanh người (rối mắt), viền phát sáng, tự nhuộm màu hình, tự vẽ hình bằng code, người lùn hoặc găng to nhỏ không đều.
 
+## 02/01 Ba hình cuối ĐÃ VÀO GAME (mâu thuẫn với trên thì theo mục này)
+- Icon giáp vỡ: khiên nhọn, khe tia chớp, 2 khung (`ICON_GIAP_VO_gpt.png`, `dong_goi_giap_vo.py`).
+- Phục Hổ Hống: `HO_HONG_gpt.png`, `dong_goi_ho_hong.py`, `vfx_ho_hong.webp`. Đầu hổ sau lưng `S.hong` (rộng 122, tâm cao 135), vòng chấn `S.vongHong` lan tới đúng R 170. Vùng trúng dẹt 0,62 -> 0,55 theo hình, trúng lúc 0,12 giây. Bỏ bụi mượn.
+- Lướt đuôi xanh ngọc: `LUOT_DAP_LUA_gpt.png` bản mới.
+- Hình CÒN CHỜ: chỉ bộ icon kỹ năng. Chủ game chưa duyệt lời cho 3 hình trên.
+
 ## F chạy áp sát rồi mới đấm: ĐÃ KIỂM (31/12)
 Unit 20/20, p0 14/14, parity quyen_kit lệch 0. Đo bằng `cong_cu_kiem/truot.js` (px dời khi hình không phải khung chạy): F từ 170-200 còn 25 px, là cú lao cuối có chủ ý; giữ phím chạy lúc bấm F từ 77 còn 28. Clip `nguon/tham_chieu/pm_f_ho_quyen_31-12.mp4` (phải, trái, rồi chậm 3 lần), chờ chủ game xem.
 

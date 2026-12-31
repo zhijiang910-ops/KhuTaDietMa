@@ -33,8 +33,9 @@
     var a1 = S.aimg = new Image(), ae = function () { if (pend) pend.delete(a1); }; if (pend) pend.add(a1); a1.onload = function () { S.aok = true; ae(); }; a1.onerror = ae; a1.src = 'assets_v2/phuc_ma/vfx_abc_don.webp?v=2';
     var v1 = S.nimg = new Image(), ve1 = function () { if (pend) pend.delete(v1); }; if (pend) pend.add(v1); v1.onload = function () { S.nok = true; ve1(); }; v1.onerror = ve1; v1.src = 'assets_v2/phuc_ma/vfx_v.webp?v=1';
     var b1 = S.bimg = new Image(), be = function () { if (pend) pend.delete(b1); }; if (pend) pend.add(b1); b1.onload = function () { S.bok = true; be(); }; b1.onerror = be; b1.src = 'assets_v2/phuc_ma/vfx_hat.webp?v=3';
-    var l1 = S.limg = new Image(), le = function () { if (pend) pend.delete(l1); }; if (pend) pend.add(l1); l1.onload = function () { S.lok = true; le(); }; l1.onerror = le; l1.src = 'assets_v2/phuc_ma/vfx_dap_lua.webp?v=1';
+    var l1 = S.limg = new Image(), le = function () { if (pend) pend.delete(l1); }; if (pend) pend.add(l1); l1.onload = function () { S.lok = true; le(); }; l1.onerror = le; l1.src = 'assets_v2/phuc_ma/vfx_dap_lua.webp?v=2';
     var y1 = S.yimg = new Image(), ye = function () { if (pend) pend.delete(y1); }; if (pend) pend.add(y1); y1.onload = function () { S.yok = true; ye(); }; y1.onerror = ye; y1.src = 'assets_v2/phuc_ma/vfx_vuot.webp?v=1';
+    var hg = S.hgimg = new Image(), hge = function () { if (pend) pend.delete(hg); }; if (pend) pend.add(hg); hg.onload = function () { S.hgok = true; hge(); }; hg.onerror = hge; hg.src = 'assets_v2/phuc_ma/vfx_ho_hong.webp?v=1';
     var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=2';
     var n1 = S.vcimg = new Image(), ne = function () { if (pend) pend.delete(n1); }; if (pend) pend.add(n1); n1.onload = function () { S.vcok = true; ne(); }; n1.onerror = ne; n1.src = 'assets_v2/phuc_ma/vfx_chau_vo.webp?v=1';
     var e1 = S.eyimg = new Image(), ee = function () { if (pend) pend.delete(e1); }; if (pend) pend.add(e1); e1.onload = function () { S.eyok = true; ee(); }; e1.onerror = ee; e1.src = 'assets_v2/phuc_ma/vfx_chau_mat.webp?v=1';
@@ -332,6 +333,24 @@
     if (t < NT[1]) { if (truoc && S.nok) { k = 0.625 * m * (0.8 + 0.3 * (t - NT[0]) / 0.06); c.translate(0, -52 * m); c.drawImage(S.nimg, 0, 0, 334, 334, -169.4 * k, -187.8 * k, 334 * k, 334 * k); } c.restore(); return; }/* chớp giữa hai găng nằm trước người */
     c.restore();
   };
+  /* Phục Hổ Hống: đầu hổ lửa SAU lưng, trên đầu người: tụ, há miệng gầm, rã thành lửa bay lên. vfx_ho_hong.webp ô 384, hàng 0 */
+  var HGW = 122, HGY = -135;/* miệng hổ nằm trên đỉnh tóc, đỉnh đầu hổ dưới thanh tiến độ ở iPhone ngang */
+  S.hong = function (c, rs, G, P) {
+    var t = P._hh != null ? G.t - P._hh : 9; if (!S.hgok || t < 0 || t > 0.66 || P.deadAt) return; var m = rs / RS, g0 = c.globalAlpha;
+    var O = function (i, a, k, dy) { if (a <= 0) return; var w = HGW * k * m; c.globalAlpha = g0 * Math.min(1, a) * 0.95; c.drawImage(S.hgimg, i * 384, 0, 384, 384, -w / 2, (HGY + dy) * m - w / 2, w, w); };
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    if (t < 0.13) O(0, Math.min(1, t / 0.05) * Math.min(1, (0.13 - t) / 0.03), 0.92 + 1.2 * t, 0);
+    if (t > 0.10 && t < 0.42) { var b = Math.min(1, (t - 0.10) / 0.08); O(1, Math.min(1, (t - 0.10) / 0.03) * Math.min(1, (0.42 - t) / 0.08), 0.8 + 0.3 * b - 0.06 * Math.min(1, Math.max(0, t - 0.18) / 0.2), t < 0.34 ? Math.sin(t * 95) * 1.2 : 0); }
+    if (t > 0.34) { var u = (t - 0.34) / 0.32; O(2, Math.min(1, u / 0.25) * (1 - u * u), 1.04 + 0.14 * u, -16 * u); }
+    c.restore();
+  };
+  /* Vòng chấn của Hống, dưới đất: mép lửa lan liền mạch từ 0,35R tới R trong 0,24 s rồi tắt. NM = nửa bề ngang mép lửa của từng khung (px ô 384), nên mép luôn trùng vùng trúng R x 0,55R */
+  var NM = [108, 175, 171];
+  S.vongHong = function (c, f) {
+    if (!S.hgok) return; var t = f.t, e = 1 - Math.pow(1 - Math.min(1, t / 0.24), 3), r = f.R * (0.35 + 0.65 * e) * (1 + 0.05 * Math.max(0, t - 0.24) / 0.22);
+    var O = function (i, a) { if (a <= 0) return; var w = 384 * r / NM[i]; c.globalAlpha = a; c.drawImage(S.hgimg, i * 384, 384, 384, 384, f.x - w / 2, f.y - w * 0.488, w, w); };
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; O(0, Math.min(1, t / 0.03) * Math.min(1, (0.09 - t) / 0.03)); O(1, Math.min(1, (t - 0.05) / 0.03) * Math.min(1, (0.27 - t) / 0.08)); O(2, Math.min(1, (t - 0.19) / 0.06) * Math.min(1, (f.T - t) / 0.18)); c.restore();
+  };
   /* Nội tại Xả Thân Hàng Ma (dưới 40% máu): CHỈ báo trạng thái. Vệt lửa li ti đỏ đan xanh (màu gốc của tấm hình, đừng nhuộm) bốc sau lưng, sát rìa người, để mờ (LMO). Lúc vừa bật: bùng rõ và cao hơn một nhịp. Hết: tắt dần. Không viền găng, không viền người (chủ game bỏ), không đè lên mặt. P._xa đặt ở index (pmXa()). vfx_xa_than.webp ô 80x240 */
   var xa = { G: null, a: 0, t: 0, t0: -9, on: false }, LMO = 0.42;
   function xaBuoc(G, P) { if (xa.G !== G) { xa.G = G; xa.a = 0; xa.on = false; xa.t0 = -9; xa.t = G.t; } var d = Math.max(0, G.t - xa.t), on = !!P._xa && !P.deadAt; xa.t = G.t; if (on && !xa.on && xa.a < 0.05) xa.t0 = G.t; xa.on = on; xa.a = Math.max(0, Math.min(1, xa.a + (on ? d / 0.1 : -d / 0.6))); if (P.deadAt) xa.a = 0; }
@@ -439,7 +458,7 @@
     if (main && G && S.vok) { c.save(); if (S.base) c.setTransform(S.base); vdraw(c, G, 0); c.restore(); }/* lớp sau dùng hệ tọa độ chưa nghiêng theo dáng, nếu không sẽ lệch lớp trước thành hình kép */
     c.translate(x, y); c.scale(f < 0 ? -1 : 1, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     b = bake(n, s); if (main && P && G) S.last = { G: G, t: G.t, m: c.getTransform(), a: c.globalAlpha, b: b, x: r[4] * rs - 2 / dev, y: r[5] * rs - 2 / dev, w: b.width / dev, h: b.height / dev };
-    if (main) { deo(c, rs, 0); if (P && G) { xaBuoc(G, P); S.xaThan(c, rs, G); S.noMuc(c, rs, G, P, 0); S.lienChau(c, rs, G, P, 0); } if (P && G) luong(c, rs, 0, G, P); }
+    if (main) { deo(c, rs, 0); if (P && G) { xaBuoc(G, P); S.hong(c, rs, G, P); S.xaThan(c, rs, G); S.noMuc(c, rs, G, P, 0); S.lienChau(c, rs, G, P, 0); } if (P && G) luong(c, rs, 0, G, P); }
     if (main && P && G && P._nm && P._nm.u > G.t && G.t - P._nm.t0 > 0.24) {/* V đang bật: viền sáng thở nhẹ, còn 1,2 giây thì chớp */ var vc = P._nm.u - G.t, vb = vien(n, s), va = c.globalAlpha; c.globalAlpha = va * Math.min(1, (G.t - P._nm.t0 - 0.24) / 0.15) * Math.min(1, vc / 0.2) * (vc < 1.2 ? 0.6 + 0.3 * Math.cos((1.2 - vc) * 21) : 0.82 + 0.1 * Math.sin(G.t * 4)); c.drawImage(vb, r[4] * rs - (2 + vb._p) / dev, r[5] * rs - (2 + vb._p) / dev, vb.width / dev, vb.height / dev); c.globalAlpha = va; }
     c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev);
     if (main) { deo(c, rs, 1); if (P && G) { luong(c, rs, 1, G, P); S.lienChau(c, rs, G, P, 1); S.noMuc(c, rs, G, P, 1); S.chauLon(c, rs, G, P); } }
