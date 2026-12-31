@@ -14,7 +14,7 @@ ChatGPT vẽ. Đính kèm `1_NHAN_VAT.png`, `11_BANG_GANG.png`. Vẽ tấm 1 xon
 ## Bộ chiêu mới (chủ game 31/12: "nhiều skill đấm đá cho đã mắt"; bỏ ý quăng tràng hạt, bỏ Q chưởng và F dậm đất)
 - Q Liên Hoàn Phục Ma Quyền: đấm liên hoàn ~10 cú trong quạt trước mặt, cú cuối móc ngược hất tung và nổ ấn.
 - F Toàn Phong Cước: xoay đá vòng tròn vừa đá vừa đi, hút quái vào, khắc ấn; cú cuối đá văng.
-- C lao rồi đá móc, V đập găng hộ thể, X cự chưởng: giữ. Số sát thương TẠM. CHƯA vào code, chờ hình.
+- C Mãnh Hổ Phi Cước = chiêu ÁP SÁT: bay đá thẳng ~340 px (cũ lao 225 px, đụng con đầu là dừng), xuyên quái thường, chỉ dừng sát Tinh Anh/Trùm; bấm lần 2 đá móc hất tung. Q mỗi cú đấm lấn tới một chút, tự bám mục tiêu. V đập găng hộ thể, X cự chưởng: giữ. Số sát thương TẠM. CHƯA vào code, chờ hình.
 
 ## Tấm 1: Q LIÊN HOÀN QUYỀN (6 dáng, 3 cột 2 hàng; hai bàn chân bám đất cùng một chỗ suốt khung 1-4)
 ```
@@ -39,11 +39,11 @@ Khung 2 đến 5 là một vòng xoay đá liên tục, lặp được: thân xo
 
 ## Tấm 3: C và V (8 dáng, 4 cột 2 hàng)
 ```
-HÀNG 1 — LAO RỒI ĐÁ MÓC:
-1. Lao: thân gần nằm ngang lao về phải, vai và găng tay XA chắn trước mặt, chân sau duỗi dài, tóc và đai bay thẳng ra sau.
-2. Phanh, xoay người: chân XA cắm đất làm trụ, chân GẦN co gối ngang hông, thân ngả ra sau.
-3. Đá móc lên: chân GẦN quét thẳng từ dưới lên cao quá đầu về phía phải, thân ngả hẳn ra sau, hai tay dang.
-4. Hạ chân: chân GẦN rơi xuống phía trước, thân dựng lại, tay về thế thủ.
+HÀNG 1 — PHI CƯỚC ÁP SÁT RỒI ĐÁ MÓC:
+1. Bật nhảy: chân sau đạp đất, thân lao chếch lên về phải, gối GẦN co lên ngực, hai tay vung ra sau.
+2. Phi cước: cả người bay ngang trên không, chân GẦN duỗi thẳng đâm sang phải, chân XA co dưới thân, một nắm đấm thủ trước ngực, tóc, đai, vạt áo bay thẳng ra sau.
+3. Đáp đất xoay người: chân XA cắm đất làm trụ, chân GẦN co gối ngang hông, thân ngả ra sau.
+4. Đá móc lên: chân GẦN quét từ dưới lên cao quá đầu về phía phải, thân ngả hẳn ra sau, hai tay dang.
 HÀNG 2 — HỘ THỂ (chân bám đất suốt 4 khung, hai bàn chân cùng một chỗ):
 5. Xuống trung bình tấn, hai găng dang rộng hai bên, hít hơi, ngực căng.
 6. Hai găng đang khép vào trước ngực.
