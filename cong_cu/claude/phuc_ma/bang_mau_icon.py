@@ -12,7 +12,7 @@ def lay(f,b,xanh=0):
     q=np.array(a).astype('float32');g=q[...,1]-np.maximum(q[...,0],q[...,2]);k=np.clip(1-g/60,0,1)[...,None];q[...,1]=np.minimum(q[...,1],np.maximum(q[...,0],q[...,2]));a=Image.fromarray((q*k+np.array([22,20,24])*(1-k)).astype('uint8'))
   return a
 W=lambda f:Image.open(N+f).size
-V=[lay('goi_gpt/11_BANG_GANG.png',(30,140,470,440),1),lay('vfx_qfcv/F_ho_quyen_2_gpt.png',(724,300,1086,680)),lay('vfx_qfcv/Q_trang_hat_gpt.png',(0,0,W('vfx_qfcv/Q_trang_hat_gpt.png')[0]//3,W('vfx_qfcv/Q_trang_hat_gpt.png')[1]//2))]   # chỉ 3 hình của phái (chủ game: thống nhất 3 art thôi)
+V=[lay('goi_gpt/22_MAU_NAM_TAY.png',(330,40,1280,660)),lay('vfx_qfcv/F_ho_quyen_2_gpt.png',(724,300,1086,680)),lay('vfx_qfcv/Q_trang_hat_gpt.png',(0,0,W('vfx_qfcv/Q_trang_hat_gpt.png')[0]//3,W('vfx_qfcv/Q_trang_hat_gpt.png')[1]//2))]   # nắm tay TRẦN, không găng (găng bát quái chỉ là vũ khí tạm, chủ game nhắc nhiều lần). Chỉ 3 hình của phái (chủ game: thống nhất 3 art thôi)
 o=Image.new('RGB',(1536,512),(22,20,24))
 for i,a in enumerate(V):
   k=min(490/a.width,490/a.height);a=a.resize((int(a.width*k),int(a.height*k)),3);o.paste(a,(i%3*512+(512-a.width)//2,i//3*512+(512-a.height)//2))
