@@ -45,7 +45,7 @@ KT.createCombatView = function (V, bus) {
 
   on('kill', ({ e }) => { if (e.elite) { V.sfx('moying_impact', 0.5, 0.1); V.fx({ k: 'ink', x: e.x, y: e.y - 30, T: 0.45 }); } if (e.boss) V.sfx('rulai_fall', 0.7, 0); });
   on('kill.end', ({ e }) => V.burst(e.x, e.y - 10, e.type === 'hoa' ? '#ff8a2a' : '#8a2a1a', e.elite ? 24 : 6));
-  on('boss.down', ({ e }) => { V.notice('Ngưu Ma Vương bại trận!'); V.burst(e.x, e.y - 40, '#ffcf4a', 60); V.G.shake = 20; });
+  on('boss.down', ({ e }) => { V.notice(V.bossTen() + ' bại trận!'); V.burst(e.x, e.y - 40, '#ffcf4a', 60); V.G.shake = 20; });
   on('dismiss', ({ e }) => V.burst(e.x, e.y - 10, '#553322', 4));
   on('blast', p => V.fireBurst(p.x, p.y, p.r));
   on('wager.done', p => V.notice(p.ok ? 'Kèo săn trùm thành công' : 'Kèo săn trùm thất bại', p.ok ? 'Rương trùm thêm 1 lượt roll dược liệu' : 'Chưa phá đủ cột băng trước khi trùm ngã'));
