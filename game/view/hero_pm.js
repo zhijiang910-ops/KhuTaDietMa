@@ -23,7 +23,7 @@
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_abc' + (CU ? '_cu' : '') + '.webp?v=3112pm1';
     var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3112pm1';
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_dat.webp?v=3112pm1';
-    var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=1';
+    var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
   function bake(n, s, kind) {
@@ -108,13 +108,11 @@
   /* Q Phục Ma Niệm Châu: vòng tràng hạt. Khung 1-4 xoáy, 5-6 đứt dây. truoc=0 vẽ nửa sau (dưới quái), 1 vẽ nửa trước (đè quái) nên quái nằm lọt trong vòng */
   S.hat = function (c, z, x, y, truoc) {
     if (!S.hok) return; var t = z.t, W = 212, i, k = z.co ? z.co(t) : 1, g = Math.min(1, Math.max(0, (k - 0.46) / 0.45)), a = 1 - g * (truoc ? 0.2 : 0.38),/* nhỏ thì rõ như chuỗi hạt trên cổ tay, to ra mới nhạt */ v = t - z.vo;
-    if (v < 0) i = Math.floor(t * 22) % 4; else { i = v < 0.13 ? 4 : 5; if (v > 0.2) a *= Math.max(0, 1 - (v - 0.2) / 0.16); }
+    if (v < 0) i = Math.floor(t * 22) % 4; else {/* đứt dây rồi nổ: chớp, vòng lửa bung, hạt và tàn lửa tản */ i = v < 0.07 ? 6 : v < 0.18 ? 7 : 8; a = v < 0.18 ? 1 : 0.95 * Math.max(0, 1 - Math.max(0, v - 0.26) / 0.18); }
     var w = W * k; y -= 20 + 32 * (1 - Math.min(1, t / (z.bay || 0.34)));/* rời cổ tay rồi hạ xuống */ if (!truoc) { c.save(); c.globalAlpha *= 0.26 * a; c.fillStyle = '#000'; c.beginPath(); c.ellipse(x, y + 10 + 14 * k, w * 0.38, w * 0.15, 0, 0, 6.3); c.fill(); c.restore(); }
     c.save(); c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     c.drawImage(S.himg, i % 3 * 384, (i / 3 | 0) * 384 + (truoc ? 192 : 0), 384, 192, x - w / 2, truoc ? y : y - w / 2, w, w / 2); c.restore();
   };
-  /* nổ nhẹ lúc tràng hạt đứt dây (dùng chớp trúng đòn phóng to) */
-  S.noHat = function (G, x, y) { if (S.vok) S.vx.push({ G: G, a: 'hit', t0: G.t, x: x, y: y - 26, d: 1, sc: 2.3 }); };
   /* chuỗi hạt còn đeo ở cổ tay lúc lấy đà: truoc=0 nửa vòng sau cánh tay, 1 nửa vòng trước */
   function deo(c, rs, truoc) { if (!S.hok || S.clip !== 'nem' || S.i) return; var w = 62 * rs; c.save(); c.translate(-50 * rs, -110 * rs); c.rotate(-0.12); c.drawImage(S.himg, 0, truoc ? 192 : 0, 384, 192, -w / 2, truoc ? 0 : -w / 2, w, w / 2); c.restore(); }
   S.front = function (c, G) { if (S.vx.length && S.vok) vdraw(c, G, 1); };/* lớp trước vẽ sau mọi quái (index.html gọi trước drawFx) để quái đứng sát không che */

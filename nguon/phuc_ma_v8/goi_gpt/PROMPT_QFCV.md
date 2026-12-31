@@ -75,3 +75,9 @@ Vẽ spritesheet hiệu ứng game: một VÒNG TRÀNG HẠT nhà Phật bằng 
 - Khung C: lửa rách thành sợi mỏng và tàn lửa, giữa đã trống, 6 hạt bay xa hơn nữa, tối dần.
 - Nổ gọn và sắc, không khói dày, không xanh, không tím.
 ```
+
+## VFX C (đính kèm 15_PHONG_CACH_VFX.png)
+Luật chung: phong cách như ảnh đính kèm, không chép hình; 1536x1024, nền đen tuyền, 6 khung 3 cột 2 hàng, không chữ, không khung, không người, không chân tay; lõi vàng, rìa đỏ thẫm, không xanh tím, không khói dày.
+Tấm C1 phi cước: 1-3 luồng lửa bay (lặp), 4-6 cú đá trúng.
+Tấm C2 dậm chân: vòng lửa dẹt HÚT VÀO TÂM (trái ngược X nổ tung ra), vết nứt nguội dần.
+(prompt đầy đủ đã gửi chủ game trong chat 31/12)
