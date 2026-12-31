@@ -7302,7 +7302,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112y8"></script><script src="view/hero_pm.js?v=3112z9"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112y4"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112y8"></script><script src="view/hero_pm.js?v=3112za"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112y4"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8966,7 +8966,7 @@ const pmDinhCC=()=>Object.keys(P.st||{}).some(k=>k!=='doc'&&P.st[k].t>0);
 const nmOn=()=>P.nmT>G.t&&qcOn();
 function pmNoMuc(){const don=!pmDinhCC();clearCC();P._pc=null;P._nm={t0:G.t,u:G.t+PMV.T,don};if(don&&chauOn()){const c=P.chau||0;P.chau=Math.min(PMH.max,c+PMV.chau);P.chauG=G.t;if(c<PMH.max&&P.chau>=PMH.max)P.chauDay=G.t}P.nmT=G.t+PMV.T;P._gRoot=Math.max(P._gRoot||0,G.t+0.4);P.av=P.avTotal=0.45;P.saUntil=Math.max(P.saUntil||0,G.t+0.5);if(P.kit.basic)P.kit.basic.cd=Math.max(P.kit.basic.cd,0.5);
  later(0.2,()=>{if(P.deadAt)return;sfx('rulai_impact',0.55,0.08);G.shake=Math.max(G.shake||0,4)},'h')}
-if(!PARITY)Object.assign(WEAPONS.quyen.kit.find(k=>k.id==='y_bell'),{name:'Kim Cang Nộ Mục',g:'怒',cd:16,tl:'Giải khống chế hoặc dồn sát thương',desc:'Đập hai găng vào nhau, gọi Kim Cang trợn mắt: 6 giây tăng 30% tốc đánh, hút máu 8% sát thương gây ra. Bấm lúc đang bị khống chế: xóa sạch khống chế. Bấm lúc không bị khống chế: nhận ngay 54 hạt Liên Châu và tăng 20% sát thương, có hạt châu lớn treo trên đầu. Mỗi lần chỉ được một trong hai.',
+if(!PARITY)Object.assign(WEAPONS.quyen.kit.find(k=>k.id==='y_bell'),{name:'Kim Cang Nộ Mục',g:'怒',cd:16,tl:'Giải khống chế hoặc dồn sát thương',desc:'Đập hai găng vào nhau, gọi Kim Cang trợn mắt: 6 giây tăng 30% tốc đánh, hút máu 8% sát thương gây ra. Bấm lúc đang bị khống chế: xóa sạch khống chế. Bấm lúc không bị khống chế: nhận ngay 54 hạt Liên Châu và tăng 20% sát thương, có Châu Mắt Kim Cang treo trên đầu. Mỗi lần chỉ được một trong hai.',
  qi(){return ['Bản thân, 6 giây','+30% tốc đánh, hút máu 8%','Đang bị khống chế: xóa khống chế. Không bị: +54 hạt châu, +20% sát thương.']},cast(){pmNoMuc()}});
 if(!PARITY)Object.assign(WEAPONS.quyen.kit.find(k=>k.id==='tc_pas2_thattinh'),{start:1,name:'Bách Bát Liên Châu',g:'珠',desc:'Mỗi cú đánh trúng quái thêm 3 hạt châu, bạo kích thêm 5 hạt, tối đa 108. Càng nhiều hạt đánh càng nhanh, đủ 108 hạt tăng 20% tốc đánh. Ném Phục Ma Niệm Châu sẽ tiêu hết hạt: càng nhiều hạt vòng càng to, càng đau, xoáy càng lâu, đủ 108 hạt thì sát thương gấp đôi. Ngừng đánh 2 giây thì hạt rụng dần.'});
 if(!PARITY){const K=id=>WEAPONS.quyen.kit.find(k=>k.id===id);
