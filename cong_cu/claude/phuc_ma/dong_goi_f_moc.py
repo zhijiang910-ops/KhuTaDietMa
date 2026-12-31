@@ -1,5 +1,5 @@
-# Cú móc chiêu F: 14 khung liên tục dựng từ F_cu_moc_ho_gpt.webp. Vệt lửa quét theo chữ J -> thân dày lên -> đầu hổ mọc ra -> gầm -> cháy tan từ đầu xuống đuôi.
-# Ra vfx_f_moc.webp 5x3 ô 400 (gốc đuôi neo 56,446 theo hệ 512, tức 43.75,348.4 trong ô)
+# Cú móc chiêu F: 20 khung liên tục dựng từ F_cu_moc_ho_gpt.webp. Vệt lửa quét theo chữ J -> thân dày lên -> đầu hổ mọc ra -> gầm -> cháy tan từ đầu xuống đuôi.
+# Ra vfx_f_moc.webp 5x4 ô 400 (gốc đuôi neo 56,446 theo hệ 512, tức 43.75,348.4 trong ô)
 import numpy as np,cv2,os
 from PIL import Image
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'
@@ -49,8 +49,8 @@ def khung(ph,fv,fh,z,g=1,av=1):
 F.append(khung(0,.30,.12,1));F.append(khung(.9,.62,.32,1));F.append(khung(1.8,.98,.52,1))        # vệt kéo lên
 F.append(khung(2.7,1.3,.80,.5,.9,.9));F.append(khung(3.6,1.4,1.05,.76,.5,.6));F.append(khung(4.5,2,2,1.09,0,.25))  # mọc đầu
 F.append(khung(5.5,2,2,1.03,0,0));F.append(khung(6.5,2,2,1,0,0));F.append(khung(7.5,2,2,1.01,0,0))   # gầm
-for i,f in enumerate((.92,.74,.55,.36,.18)):F.append(tan(rung(ho,8.4+i,6,sh),sh,f,i))            # tan từ đầu xuống
-Z=400;out=np.zeros((Z*3,Z*5,4),np.float32)
+for i,f in enumerate((1.02,.92,.82,.72,.62,.52,.42,.32,.22,.12,.03)):F.append(tan(rung(ho,8.3+i*.7,6,sh),sh,f,i*.5))            # tan từ đầu xuống
+Z=400;out=np.zeros((Z*4,Z*5,4),np.float32)
 for i,x in enumerate(F):out[i//5*Z:i//5*Z+Z,i%5*Z:i%5*Z+Z]=cv2.resize(x,(Z,Z),interpolation=cv2.INTER_AREA)
 al=out[...,3:]/255;L=out[...,:3].mean(2,keepdims=True)/np.maximum(al,.01)/255;out[...,:3]*=.93-.1*np.clip((L-.55)/.35,0,1)
 im=Image.fromarray(np.dstack([out[...,:3]/np.maximum(al,1e-2),out[...,3]]).round().clip(0,255).astype('uint8'),'RGBA');im.save(R+'game/assets_v2/phuc_ma/vfx_f_moc.webp',quality=88,method=6)
