@@ -20,7 +20,7 @@ Chủ game chê: nhiều hiệu ứng quanh người (rối mắt), viền phát
 - Lướt đuôi xanh ngọc: `LUOT_DAP_LUA_gpt.png` bản mới.
 - X: viền đỏ vùng quái sắp đánh vẽ lại trên bàn tay (`pmHazVien` trong index.html, chủ game duyệt). Phái khác tính sau, tên chiêu to giữa màn của 3 phái kia cũng để sau.
 - **TÊN CHIÊU MỚI (chủ game chốt qua ChatGPT 02/01, thay mọi tên cũ trong tài liệu):** ABC Phục Ma Tam Thức · Q Niệm Châu Toái Ma · F Phục Hổ Liên Quyền · C1 Vô Ảnh Cước · C2 Chấn Địa Nhiếp Ma · X Phục Ma Trấn Ngục Ấn · V Nộ Mục Hàng Ma · Lướt Phục Ma Bộ · Bách Bát Liên Châu · Thấu Giáp Kình · Hổ Trảo Liệt Giáp · Xả Thân Hàng Ma · Hổ Khiếu Chấn Hồn. Phái hiện tên "Phục Ma" (khóa code vẫn `thiencuong`).
-- Huy hiệu phái: CHỜ HÌNH, 4 phương án, `PROMPT_HUY_HIEU.md`.
+- Huy hiệu phái ĐÃ VÀO GAME: `HUY_HIEU_4_phuong_an_gpt.png`, đang dùng phương án 1 (đầu hổ + 3 hạt), chờ chủ game chọn; đổi `PA` trong `dong_goi_huy_hieu.py`. Huy hiệu Thiên Cương cũ còn ở `nguon/master_amgioi/goi_30_11ac`.
 - 13 icon ĐÃ VÀO GAME (`dong_goi_icon.py`): `ICON_9_gpt_v3.png` + `ICON_4_noi_tai_gpt_v2.png`; RIÊNG X chủ game giữ bàn tay lửa của `ICON_9_gpt_v2.png`, đừng thay. Lướt: `ICON_LUOT_4_phuong_an_gpt.png`, đang dùng phương án 1 (hổ phóng), CHỜ chủ game chọn, đổi số `PA` trong `dong_goi_icon.py`.
 - Hình không còn thiếu cái nào cho bộ chiêu. Chủ game chưa duyệt lời cho 3 hình trên.
 

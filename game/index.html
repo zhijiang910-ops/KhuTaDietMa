@@ -7543,7 +7543,7 @@ const CUR_ICONS={dong:'assets/drops/drop_coin_copper.png?v=0812cur',hon:'assets/
 (function(){const r=document.documentElement.style;r.setProperty('--ic-dong','url('+CUR_ICONS.dong+')');r.setProperty('--ic-hon','url('+CUR_ICONS.hon+')')})();
 const _curI={};function curIconImg(k){let i=_curI[k];if(!i){i=_curI[k]=new Image();i.src=CUR_ICONS[k]}return i}window.curIconImg=curIconImg;
 const SHARED_ASSETS={
- crests:SECT_IDS.map(k=>'assets/ui/phai/'+k+'_c.png?v='+(k==='cuuu'?'0512b2':k==='phasat'||k==='truynguyet'||k==='tramyeu'?'0412fin':'3011phai7final')),/* 7 huy hiệu phái (màn tạo nhân vật) */
+ crests:SECT_IDS.map(k=>k==='thiencuong'?'assets/ui/phai/phucma_quyen_c.png?v=3011phai7final':'assets/ui/phai/'+k+'_c.png?v='+(k==='cuuu'?'0512b2':k==='phasat'||k==='truynguyet'||k==='tramyeu'?'0412fin':'3011phai7final')),/* 7 huy hiệu phái (màn tạo nhân vật) */
  hud:[['ui_bar_frame','3011uihud'],['ui_btn_ring_basic','3011arcui'],['ui_btn_ring_skill','3011arcui'],['ui_btn_ring_ult','3011uiv2'],['ui_icon_hp','3011uiv2'],['ui_icon_mana','3011uiv2'],['ui_joystick_base','3011uihud'],['ui_joystick_knob','3011uihud'],['ui_thangiang_frame','3011uihud'],['ui_wave_bar_frame','3011huddrops2']].map(([n,v])=>'assets/ui/hud/'+n+'.png?v='+v).concat([CUR_ICONS.hon,CUR_ICONS.dong]),/* sprite HUD Carbon */
  target:['line','cone','circle','lock'],/* khung ngắm kỹ năng: TGT[n] */
  status:['armor_break','bleed','burn','detonate_ready','freeze','poison','root','slow','stun'],/* icon trạng thái + vòng điểm nổ: stImg(n) */
@@ -9220,7 +9220,7 @@ const AM_ENC={3:{tier:'boss',types:['nguudau','madien'],pair:1},4:{tier:'mini',t
 /* ===== 6 MÔN PHÁI (chủ game chốt 24/11): chỉ là dữ liệu, CHƯA nối vào game (chưa có màn chọn phái, chưa có bộ chiêu ngoài Kiếm) =====
    avatar = chân dung đại diện nam/nữ (ảnh ChatGPT do chủ game đưa, cắt từ tấm tổng hợp). Chỉ Mao Sơn Phái (Kiếm) đã có trong game. */
 /* 30/11 huy hiệu Carbon: khóa code (doanhon, phucma, huyenlinh, truyhon) -> tên file chính thức mới */
-const SECT_CREST={maoson:'maoson',thiencuong:'thiencuong',phucma:'phasat',truyhon:'truynguyet'};
+const SECT_CREST={maoson:'maoson',thiencuong:'phucma_quyen',phucma:'phasat',truyhon:'truynguyet'};
 const SECTS={
  maoson:{n:'Mao Sơn Phái',zh:'茅山派',weapon:'Kiếm & Phù chú',role:'Tầm xa, phù chú',color:'Xanh đậm, vàng'},
  phucma:{n:'Phá Sát Doanh',zh:'破煞營',weapon:'Trường Thương',role:'Cận chiến, xuyên phá',color:'Đỏ sẫm, đồng'},
