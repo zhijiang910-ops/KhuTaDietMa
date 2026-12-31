@@ -270,13 +270,13 @@
     c.restore();
   };
   /* Nội tại Xả Thân Hàng Ma (dưới 40% máu): CHỈ báo trạng thái. Vệt lửa li ti đỏ đan xanh (màu gốc của tấm hình, đừng nhuộm) bốc sau lưng, sát rìa người, để mờ (LMO). Lúc vừa bật: bùng rõ và cao hơn một nhịp. Hết: tắt dần. Không viền găng, không viền người (chủ game bỏ), không đè lên mặt. P._xa đặt ở index (pmXa()). vfx_xa_than.webp ô 80x240 */
-  var xa = { G: null, a: 0, t: 0, t0: -9, on: false }, LMO = 0.7;
+  var xa = { G: null, a: 0, t: 0, t0: -9, on: false }, LMO = 0.42;
   function xaBuoc(G, P) { if (xa.G !== G) { xa.G = G; xa.a = 0; xa.on = false; xa.t0 = -9; xa.t = G.t; } var d = Math.max(0, G.t - xa.t), on = !!P._xa && !P.deadAt; xa.t = G.t; if (on && !xa.on && xa.a < 0.05) xa.t0 = G.t; xa.on = on; xa.a = Math.max(0, Math.min(1, xa.a + (on ? d / 0.1 : -d / 0.6))); if (P.deadAt) xa.a = 0; }
   S.xaThan = function (c, rs, G) {
     if (!S.luok || xa.a <= 0) return; var i, g0 = c.globalAlpha, m = rs / RS, t = G.t, bg = Math.max(0, 1 - (t - xa.t0) / 0.45), R = function (n, i, s) { var v = Math.sin(n * 12.9898 + i * 78.233 + s * 37.719) * 43758.5453; return v - Math.floor(v); };
-    for (i = 0; i < 12; i++) {
-      var T = 0.62 + 0.017 * i, k = t / T - i * 0.083, n = Math.floor(k), u = k - n, h = (i + n) % 3, d = (i + n) % 2 ? -1 : 1, x = d * (24 + 24 * R(n % 997, i, 1)), y = (-4 - 66 * R(n % 997, i, 2)) - 20 * u, H = 58 * (0.85 + 0.4 * R(n % 997, i, 3)) * (1 + 0.35 * bg), W = H / 3 * 1.25, f = u < 0.16 ? 0 : u < 0.52 ? 1 : u < 0.78 ? 2 : 3;
-      c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.globalAlpha = g0 * xa.a * (LMO + (1 - LMO) * bg) * Math.min(1, u / 0.08) * (u > 0.85 ? (1 - u) / 0.15 : 1); c.translate(x * m, y * m); c.rotate(d * 0.12); c.scale(d * m, m); c.drawImage(S.luimg, f * 80, h * 240, 80, 240, -W / 2, -H * 0.92, W, H); c.restore();
+    for (i = 0; i < 5; i++) {
+      var T = 0.8 + 0.03 * i, k = t / T - i * 0.2, n = Math.floor(k), u = k - n, h = (i + n) % 3, d = i % 2 ? -1 : 1, x = d * (24 + 24 * R(n % 997, i, 1)), y = (-4 - 66 * R(n % 997, i, 2)) - 20 * u, H = 50 * (0.85 + 0.4 * R(n % 997, i, 3)) * (1 + 0.15 * bg), W = H / 3 * 1.25, f = u < 0.16 ? 0 : u < 0.52 ? 1 : u < 0.78 ? 2 : 3;
+      c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.globalAlpha = g0 * xa.a * (LMO + 0.25 * bg) * Math.min(1, u / 0.08) * (u > 0.85 ? (1 - u) / 0.15 : 1); c.translate(x * m, y * m); c.rotate(d * 0.12); c.scale(d * m, m); c.drawImage(S.luimg, f * 80, h * 240, 80, 240, -W / 2, -H * 0.92, W, H); c.restore();
     }
   };
   /* Nội tại Bách Bát Liên Châu: hạt châu lớn lơ lửng quay quanh người, cứ 6 điểm là một bước: 6-36 hiện lần lượt 6 hạt, 42-72 lần lượt từng hạt sáng nhẹ, 78-108 lần lượt từng hạt bốc lửa. Hạt vừa lên mức thì phồng chớp một cái.
