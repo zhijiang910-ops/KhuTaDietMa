@@ -19,5 +19,5 @@ Bên trong cả ba vòng RỖNG hoàn toàn, thấy nền đen.
 YÊU CẦU:
 - Đầu hổ dữ và oai, mảng lửa lớn, ít chi tiết vụn: thu nhỏ còn 90 px vẫn nhận ra hổ đang gầm. Không giống sư tử, không giống mặt nạ, không hoạt hình dễ thương.
 - Màu: lõi trắng vàng, thân cam, rìa đỏ thẫm, một nét mảnh XANH NGỌC #3FE0C0 chạy dọc mép trong vòng chấn.
-- KHÔNG người, KHÔNG thân hổ, KHÔNG chân hổ, KHÔNG răng cưa đều như bánh răng, KHÔNG chữ, KHÔNG số, KHÔNG đường kẻ ô, KHÔNG khói xám.
+- KHÔNG người, KHÔNG thân hổ, KHÔNG chân hay vuốt hổ, KHÔNG tia sao ở mũi như ảnh 1, KHÔNG răng cưa đều như bánh răng, KHÔNG chữ, KHÔNG số, KHÔNG đường kẻ ô, KHÔNG khói xám.
 ```
