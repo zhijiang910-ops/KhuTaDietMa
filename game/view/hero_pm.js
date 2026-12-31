@@ -150,14 +150,23 @@
   /* F Liên Hoàn Phục Ma Quyền: a lấy đà, b nhịp mỗi cú, n số cú; f khung từng cú (số âm: mượn cú đấm vươn của đòn thường) */
   var LH = S.LH = { a: 0.09, b: 0.082, n: 10, e: 1.43, f: [1, 4, 1, 2, -2, 3, 1, -1, 1, 2] };
   /* F: bão nắm đấm theo từng cú, rồi cú móc kéo cột lửa lên. Vẽ trên quái, sau đó vẽ lại người lên trên cùng nên không bao giờ che nhân vật */
-  var LC = [0, -40, 30, -16, 40, -44, 14, -30, 36, -4];/* độ cao từng quyền */
+var LC = [4, -34, 28, -14, 36, -38, 16, -28, 34, 0];/* mỗi quyền xòe một góc, luôn từ găng ra */
+  /* một quyền: bật ra đúng đầu găng của khung đang đấm, đuôi lửa kéo dài nối liền từ găng, tới tầm thì khựng, nổ vòng khí rồi tan */
+  function quyen(c, i, u, x, y, d) {
+    var f = LH.f[i], A = f === -1 ? D.an.punch_left.f[1] : f === -2 ? D.an.punch_right.f[1] : D.an.lien.f[f], r = D.f[A], hx = (r[6] || 74) * RS, hy = (r[7] || -112) * RS, cuoi = i === LH.n - 1 ? 1.2 : 1;
+    var v = Math.min(1, u / 0.055), ra = 1 - Math.pow(1 - v, 3), g = Math.max(0, (u - 0.08) / 0.08), k = (0.2 + 0.19 * ra) * (1 + 0.1 * Math.max(0, 1 - Math.abs(u - 0.06) / 0.025)) * (1 + 0.1 * g) * cuoi, al = Math.pow(1 - g, 1.4);
+    var xa = 26 + (178 - hx) * ra * (i % 2 ? 1 : 0.9) + 10 * g, dy = LC[i % LC.length] + (hy + 66) * 0.2, C = Math.floor(i + u * 26) % 3 * 512, w = 178 * k/* nắm tay */, noi = Math.max(20, xa - w + 14)/* đuôi: từ găng tới sau nắm tay */;
+    var g0 = c.globalAlpha; c.save(); c.translate(x + d * hx, y + hy); c.scale(d, 1); c.rotate(Math.atan2(dy, Math.max(60, xa)));
+    c.globalAlpha = g0 * 0.92 * al; c.drawImage(S.fimg, C + 150, 120, 170, 220, xa - w - noi, -110 * k, noi, 220 * k); c.drawImage(S.fimg, C + 320, 120, 178, 220, xa - w, -110 * k, w, 220 * k);
+    if (S.cok) { if (u < 0.05) { k = 0.15 * cuoi; c.globalAlpha = g0 * 0.85 * (1 - u / 0.05 * 0.5); c.drawImage(S.cimg, 0, 240, 512, 450, -195 * k, -225 * k, 512 * k, 450 * k); }/* lóe ở găng */
+      if (u > 0.045 && u < 0.145) { var t = (u - 0.045) / 0.1; k = (0.13 + 0.09 * Math.sqrt(t)) * cuoi; c.globalAlpha = g0 * 0.7 * (1 - t * t); c.drawImage(S.cimg, 512, 240, 512, 450, xa - 195 * k, -225 * k, 512 * k, 450 * k); } }/* vòng khí nổ ở điểm chạm */
+    c.restore();
+  }
   S.lienVe = function (c, G, P, HERO, tren) {/* tren: lượt vẽ trên lớp số sát thương, chỉ dành cho mãnh hổ */
     var q = P && P._pc; if (!S.fok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, x = P.x, y = P.y + SINK, W, a;
     if (n < 0 || n > T + 0.75 || (tren ? n < T : n > T + 0.2)) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (n < T + (tren ? 0 : 0.2)) { if (P.dashT > 0) { c.restore(); return; }/* mỗi cú đấm một quyền: phóng từ nắm tay, hết tầm thì mờ, cú sau nối vào ở độ cao khác */
-      for (i = 0; i < LH.n; i++) { u = (n - i * LH.b) / 0.165; if (u < 0 || u >= 1) continue; var ra = 1 - Math.pow(1 - Math.min(1, u / 0.6), 2.2), cao = LC[i % LC.length];
-        k = (0.27 + 0.1 * ra) * (i % 2 ? 1 : 0.88); a = Math.min(1, u / 0.08) * (u < 0.42 ? 1 : Math.pow(1 - (u - 0.42) / 0.58, 1.3));
-        c.save(); c.translate(x + d * (62 + 118 * ra), y - 72 + cao * ra); c.scale(d, 1); c.rotate(cao * 0.005); c.globalAlpha *= 0.92 * a; c.drawImage(S.fimg, Math.floor(i + u * 4) % 3 * 512, 0, 512, 440, -478 * k, -230 * k, 512 * k, 440 * k); c.restore(); }
+      for (i = 0; i < LH.n; i++) { u = n - i * LH.b; if (u < 0 || u >= 0.16) continue; quyen(c, i, u, x, y, d); }
     }
     if (tren) { u = n - T - 0.12; if (u < 0) { c.restore(); return; }/* bắt đầu ngay trước lúc nắm đấm lên hết tầm */
       i = u < 0.07 ? 0 : u < 0.33 ? 1 : 2; a = i === 2 ? Math.max(0, 1 - (u - 0.33) / 0.24) : 1; if (!q.mx) { q.mx = x + d * 72; q.my = y + 10; }
