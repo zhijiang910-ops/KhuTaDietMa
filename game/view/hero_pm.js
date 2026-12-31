@@ -15,8 +15,8 @@
   };
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
-    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101a&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101a';
+    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101d&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101d';
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_trung.webp?v=3112za';
     var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3112pm1';
@@ -27,7 +27,7 @@
     var a1 = S.aimg = new Image(), ae = function () { if (pend) pend.delete(a1); }; if (pend) pend.add(a1); a1.onload = function () { S.aok = true; ae(); }; a1.onerror = ae; a1.src = 'assets_v2/phuc_ma/vfx_abc_don.webp?v=1';
     var v1 = S.nimg = new Image(), ve1 = function () { if (pend) pend.delete(v1); }; if (pend) pend.add(v1); v1.onload = function () { S.nok = true; ve1(); }; v1.onerror = ve1; v1.src = 'assets_v2/phuc_ma/vfx_v.webp?v=1';
     var b1 = S.bimg = new Image(), be = function () { if (pend) pend.delete(b1); }; if (pend) pend.add(b1); b1.onload = function () { S.bok = true; be(); }; b1.onerror = be; b1.src = 'assets_v2/phuc_ma/vfx_hat.webp?v=3';
-    var l1 = S.limg = new Image(), le = function () { if (pend) pend.delete(l1); }; if (pend) pend.add(l1); l1.onload = function () { S.lok = true; le(); }; l1.onerror = le; l1.src = 'assets_v2/phuc_ma/vfx_luot.webp?v=1';
+    var l1 = S.limg = new Image(), le = function () { if (pend) pend.delete(l1); }; if (pend) pend.add(l1); l1.onload = function () { S.lok = true; le(); }; l1.onerror = le; l1.src = 'assets_v2/phuc_ma/vfx_dap_lua.webp?v=1';
     var y1 = S.yimg = new Image(), ye = function () { if (pend) pend.delete(y1); }; if (pend) pend.add(y1); y1.onload = function () { S.yok = true; ye(); }; y1.onerror = ye; y1.src = 'assets_v2/phuc_ma/vfx_vuot.webp?v=1';
     var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=2';
     var n1 = S.vcimg = new Image(), ne = function () { if (pend) pend.delete(n1); }; if (pend) pend.add(n1); n1.onload = function () { S.vcok = true; ne(); }; n1.onerror = ne; n1.src = 'assets_v2/phuc_ma/vfx_chau_vo.webp?v=1';
@@ -206,11 +206,19 @@
     c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.translate(f.x, f.y); c.scale(f.d || 1, 1); c.globalAlpha *= 1 - k * k; c.drawImage(S.yimg, i * 300, 0, 300, 300, 4 * k - co / 2, 6 * k - co / 2, co, co); c.restore();
   };
   /* Lướt Phục Ma Bộ: vành gió nén trước ngực, đuôi kéo sau. Bám người suốt cú lướt, dừng thì ở lại chỗ dừng rồi tan. Vẽ sau người */
-  var BO = [0, 0.03, 0.065, 0.17, 0.215, 0.27, 0.33];
+  /* Lướt: gót chân sau đạp xuống nổ lửa, người bắn đi kéo vệt lửa sát đất, vệt vỡ ra rồi tàn. Lửa nằm yên trên đất, vẽ dưới người */
   S.gio = function (c, G, P) {
-    var b = P && P._bo; if (!b || !S.lok) return; var t = G.t - b.t0, i = 0, d = Math.cos(b.a) < 0 ? -1 : 1; if (t < 0 || t >= BO[6] || P.deadAt) return; while (t >= BO[i + 1]) i++;
-    c.save(); c.translate(b.x1 != null ? b.x1 : P.x, (b.y1 != null ? b.y1 : P.y) - 52); c.rotate(d < 0 ? b.a - Math.PI : b.a); c.scale(d, 1); if (i > 3) c.globalAlpha *= 1 - 0.5 * (t - BO[4]) / (BO[6] - BO[4]);
-    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(S.limg, i % 3 * 470, (i / 3 | 0) * 170, 470, 170, 74 - 455 * 0.4, -85 * 0.56, 470 * 0.4, 170 * 0.56); c.restore();
+    var b = P && P._bo; if (!b || !S.lok || P.deadAt) return; var t = G.t - b.t0, T = 0.17, d = Math.cos(b.a) < 0 ? -1 : 1; if (t < 0 || t > 0.56) return;
+    var g = d < 0 ? Math.atan2(Math.sin(b.a), -Math.cos(b.a)) : b.a, L = Math.hypot((b.x1 != null ? b.x1 : P.x) - b.x, (b.y1 != null ? b.y1 : P.y) - b.y), GOT = 0, K = 0.3, ga = c.globalAlpha;
+    var o = function (f, sx, sw, x, w, h, al) { if (al <= 0) return; c.globalAlpha = ga * Math.min(1, al); c.drawImage(S.limg, f % 2 * 720 + sx, (f >> 1) * 200, sw, 200, x, -184 * h, w, 200 * h); };
+    c.save(); c.translate(b.x - 50 * d, b.y + SINK); c.scale(d, 1);/* gót chân sau luôn cách tâm người 50 px, lướt hướng nào cũng vậy */ if (Math.abs(g) < 0.75) c.transform(Math.cos(g), Math.sin(g), 0, 1, 0, 0); else c.rotate(g);/* gần ngang: vệt nằm chéo mà ngọn lửa vẫn dựng đứng */
+    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    if (t < 0.13) { var k = K * (0.75 + 0.3 * Math.min(1, t / 0.04)); o(0, 0, 720, GOT - 528 * k, 720 * k, k, t < 0.06 ? 1 : 1 - (t - 0.06) / 0.07); }/* mũi nổ đặt đúng gót */
+    var x0 = GOT - 34, w = L + 40;
+    if (t > 0.025 && t < T + 0.1) o(1, 4, 692, x0, w, K * (t < T ? 1 : 1 - 2.5 * (t - T)), Math.min(1, (t - 0.025) / 0.03) * (t < T + 0.03 ? 1 : 1 - (t - T - 0.03) / 0.07));
+    if (t > T + 0.03 && t < T + 0.24) o(2, 60, 610, x0, w, K * 1.05, Math.min(1, (t - T - 0.03) / 0.05) * (t < T + 0.13 ? 1 : 1 - (t - T - 0.13) / 0.11));
+    if (t > T + 0.14) o(3, 60, 610, x0, w, K * 1.1, Math.min(1, (t - T - 0.14) / 0.06) * (1 - Math.max(0, t - T - 0.24) / 0.15));
+    c.restore();
   };
   S.front = function (c, G) { if (S.vx.length && S.vok) vdraw(c, G, 1); };/* lớp trước vẽ sau mọi quái (index.html gọi trước drawFx) để quái đứng sát không che */
   /* F Liên Hoàn Phục Ma Quyền: a lấy đà, b nhịp mỗi cú, n số cú; f khung từng cú (số âm: mượn cú đấm vươn của đòn thường) */

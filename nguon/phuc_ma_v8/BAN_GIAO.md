@@ -6,8 +6,7 @@ Bộ chiêu đã chốt và có trong game: 4 chủ động Q F C X, buff V, Lư
 Vừa xong: Q 3 dáng ném, F 2 dáng gồng, C2 dậm chân, loạt đấm F đều đã dùng găng to (`bo_gang/D13..D16`). Xả Thân báo bằng 5 vệt lửa mờ sau lưng.
 VIỆC TIẾP, theo thứ tự (dựng sẵn tấm găng to từ MASTER_GANG rồi nhờ AI LÀM SẠCH NÉT, mẫu: `tam_nem.py`, `tam_gong_f.py`; prompt mẫu `goi_gpt/PROMPT_Q_NEM.md`; đúng 5/5 lần. Bảo AI phóng găng bằng lời thì luôn hỏng):
 1. V đập găng: XONG 01/01, đã vào game (`bo_gang/D17_dap_gang.png`, thay D5; đầu 100-104%, mặt cách đất 128-133).
-2. Lướt: chủ game chê khung sải mở chân quá rộng như sắp té. Trong game đã bỏ khung đó (`lu2`), nay 4 khung nhún, bật, sải, phanh (khung 2, 3 mượn `chay3`, `chay4`). ĐÃ DỰNG tấm 4 dáng chân khép + găng to `gui_tung_viec/LUOT_4_nguoi.png`, prompt `PROMPT_LUOT_DANG_SACH.md`, CHỜ HÌNH.
-2b. Vệt lửa đạp chân (chủ game: đạp một vệt lửa rồi bắn đi): `PROMPT_DAP_LUA.md` + `90_SO_DO_DAP_LUA.png`, CHỜ HÌNH, về thì thay vệt gió `vfx_luot.webp`.
+2. Lướt: XONG 01/01. 4 dáng găng to `bo_gang/D18_luot.png` (gốc AI `D18_luot_goc.png`, thiếu sọc đỏ, găng sau, mảnh vải; lấy lại từ tấm gửi đi bằng `va_luot.py`). Vệt lửa đạp chân `vfx_dap_lua.webp` (`S.gio`, đóng gói `dong_goi_dap_lua.py`) thay vệt gió cũ, neo ở gót sau cho mọi hướng.
 3. Hình Phục Hổ Hống (`PROMPT_HO_HONG.md`). Sau đó: thêm dáng cho X, icon cả bộ, tên "Thiên Cương Môn" còn sót trong UI, thử iPhone thật.
 Hình về: chép vào `bo_gang/`, xóa dấu sao Gemini góc phải dưới và 4 px mép (mép có thể tối làm tách nhầm), thêm vào `L` trong `dong_goi_gang.py`, chạy `do_dau.py` (đầu 98-102%, mặt cách đất liền nhau giữa các dáng, đứng = 140), tăng `?v=`.
 Chủ game chê: nhiều hiệu ứng quanh người (rối mắt), viền phát sáng, tự nhuộm màu hình, tự vẽ hình bằng code, người lùn hoặc găng to nhỏ không đều.
