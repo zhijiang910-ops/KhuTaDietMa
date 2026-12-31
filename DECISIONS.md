@@ -77,3 +77,7 @@ Thay cho khoảng chung 38-46 % ở trên. Đo: `LOAI=<xac_song|linh_xuong|linh_
 
 ### Mỗi quái một chiều cao riêng (chủ game 31/12)
 Người, thú, linh hồn, đồ vật không được cao bằng nhau; chiều cao phải có lý do ngoài đời. Bảng chuẩn `cong_cu/claude/phuc_ma/bang_cao.json`: khai chiều cao TRƯỚC khi soạn prompt, cách con gần nhất trong map từ 5 px, thú bốn chân 50-68 px (thay 55-80 ở trên). `do_quai.py` kiểm cả hai. Tinh Anh to hơn con gốc 1,25 lần (trước 1,35) để không vượt Thủ Lĩnh.
+
+### Đầu loài gốc người theo đầu nhân vật chính (chủ game 31/12, THAY cột "Đầu %" ở bảng khuôn loài)
+Người, xác sống, lính xương, người chết thành ma: đầu (kể cả mũ, tóc) trong game bằng đầu main 41,6 px hoặc nhỏ hơn vài px: 35-43 px. Con cao hơn là do thân và chân dài, đầu KHÔNG to theo. Hình nhân, thú, đồ vật, trùm, con cần đầu to: tự do, theo thiết kế. Tinh Anh phóng cả con 1,25 lần là ngoại lệ có chủ ý.
+Đo: Cương Thi 39, Kẻ Dắt Xác 42,5, Thủ Lĩnh mẫu 2 36 px (đạt).
