@@ -7301,7 +7301,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pn6"></script><script src="view/hero_pm.js?v=3112pn8"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm5"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pp1"></script><script src="view/hero_pm.js?v=3112pp1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm5"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8299,6 +8299,17 @@ function pmPhi(tg,l,sk){const mt=tg&&!tg.aimed&&tg.hp>0?tg:null,a=tg?angTo(tg):(
   for(let i=1;i<=4;i++)later(T+0.09+i*0.0175,()=>{if(P._pc&&!P._pc.dam)P._xLift=-8*(1-i*i/16)},'h');P._gRoot=Math.max(P._gRoot||0,G.t+T+0.2);
   later(T,()=>{P._xLift=-8;P.x=clamp(P.x,40,AW-40);const x=P.x+ca*58,y=P.y+sa*40;let co=0;for(const e of enemiesIn(x,y,78)){if(e.dead)continue;co=1;hit(e,e===ch||!ch?dmg*1.4:dmg,H({stun:PMC.choang,kb:40,cb:{n:2},nofx:1}),P.x,P.y)}
    if(co){addZone({kind:'pmi',T:0.33,x:P.x+f*66,y:P.y-62,f});sfx('rulai_impact',0.45,0.1);G.hs2=Math.max(G.hs2||0,0.05);G.shake=Math.max(G.shake||0,5)}},'h')},'h')}
+/* 31/12 F Liên Hoàn Phục Ma Quyền: 10 cú trong quạt trước mặt, mỗi cú lấn tới, bám mục tiêu; cú cuối móc ngược hất tung, nổ ấn. Số TẠM. Nhịp phải khớp LH trong view/hero_pm.js */
+const PMF={a:0.09,b:0.082,n:10,tam:138,goc:0.95};
+function pmLien(tg,l){const k=lv(l)*pw(),T=PMF.a+PMF.b*PMF.n;let a=tg?angTo(tg):(P.facing===-1?Math.PI:0);const quay=()=>{const e=nearest(P.x,P.y,230);if(e)a=angTo(e);if(Math.abs(Math.cos(a))>0.15)P.facing=Math.cos(a)<0?-1:1;pc.f=P.facing===-1?-1:1;P.atkAng=a};
+ const pc=P._pc={t0:G.t,lien:1,f:1};quay();const con=()=>P._pc===pc&&!P.deadAt&&!pc.huy&&!(P.dashT>0&&(pc.huy=1))&&!(P._nem&&P._nem.t0>pc.t0&&(pc.huy=1))&&!(P._xp&&(pc.huy=1));
+ P._gRoot=Math.max(P._gRoot||0,G.t+0.02);P.av=P.avTotal=T+0.4;if(P.kit.basic)P.kit.basic.cd=Math.max(P.kit.basic.cd,T+0.45);P.saUntil=Math.max(P.saUntil||0,G.t+T+0.4);
+ const giu=()=>{P._gRoot=G.t+PMF.b+0.02},no=(R,g,f)=>{let n=0;for(const e of enemiesIn(P.x,P.y,R)){if(e.dead)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d>e.r+P.r+14&&Math.abs(angDiff(Math.atan2(e.y-P.y,e.x-P.x),a))>g)continue;f(e);n++}return n};
+ for(let i=0;i<PMF.n;i++)later(PMF.a+PMF.b*i,()=>{if(!con())return;quay();giu();const t0=nearest(P.x,P.y,230),d=t0?Math.hypot(t0.x-P.x,t0.y-P.y)-t0.r-P.r:99;if(d>16){const b=Math.min(12,d-16);P.x+=Math.cos(a)*b;P.y+=Math.sin(a)*b}
+  if(i%2===0)sfx('sword_wave',0.22,0.2);if(no(PMF.tam,PMF.goc,e=>hit(e,8*k,H({kb:5,stun:0.12,nofx:1,noflash:i%2}),P.x,P.y)))G.shake=Math.max(G.shake||0,1.6)},'h');
+ later(T,()=>{if(con()){quay();P._gRoot=G.t+0.36}},'h');
+ later(T+0.17,()=>{if(!con())return;for(let i=0;i<=8;i++)later(i*0.028,()=>{if(P._pc===pc)P._xLift=-24*Math.sin(Math.PI*i/8)},'h');sfx('rulai_impact',0.55,0.1);let mp=0;const cb={n:3};
+  if(no(PMF.tam+22,1.2,e=>{hit(e,38*k,H({stun:0.7,kb:70,cb,nofx:1}),P.x,P.y);if(!e.dead&&!e.boss)e._liftT0=G.t;mp+=detonateChuSa(e)})){G.hs2=Math.max(G.hs2||0,0.06);G.shake=Math.max(G.shake||0,7)}qcMpBack(mp)},'h')}
 function pmDam(q){const dmg=16*lv(q.l)*pw(),f=P.facing===-1?-1:1;P._gFly=null;P._xLift=0;P._pc={t0:G.t,dam:1,f};P._gRoot=Math.max(P._gRoot||0,G.t+0.36);P.inv=Math.max(P.inv,0.2);P.av=P.avTotal=0.36;P.atkAng=f<0?Math.PI:0;
  later(0.14,()=>{if(P.deadAt)return;sfx('rulai_impact',0.6,0.1);G.hs2=Math.max(G.hs2||0,0.045);G.shake=Math.max(G.shake||0,7);addZone({kind:'pmd',T:2.4,x:P.x+f*10,y:P.y,f});
   for(const e of enemiesIn(P.x,P.y,PMC.hut)){if(e.dead||e.isBrk)continue;hit(e,dmg,H({pull:PMC.hut,slow:0.5,slowT:0.9,chuSa:1,cb:{n:1},nofx:1}),P.x,P.y)}},'h')}
@@ -8920,6 +8931,8 @@ const WEAPONS={
 };
 if(!PARITY)Object.assign(WEAPONS.quyen.kit.find(k=>k.id==='y3'),{name:'Phục Hổ Phi Cước',range:340,tl:'Áp sát · 2 nhịp',desc:'Nhịp 1: bay đá xuyên qua quái thường tới mục tiêu, làm choáng 0,8 giây quanh điểm đáp; Tinh Anh và Trùm chặn đường thì dừng sát nó. Nhịp 2 (bấm lại trong 2,5 giây): dậm chân, kéo quái xung quanh về sát mình, làm chậm và khắc ấn.',
  qi(l){return ['Bay tối đa 340; dậm chân kéo quái trong 240',hudNumber(26*1.4*lv(l)*pw())+' mục tiêu · '+hudNumber(26*0.6*lv(l)*pw())+' quái trên đường · dậm '+hudNumber(16*lv(l)*pw()),'Choáng 0,8 giây (Tinh Anh một nửa, Trùm không choáng). Dậm: chậm 50%, khắc 1 ấn; Trùm không bị kéo.']},cast(tg,l,sk){pmPhi(tg,l,sk)}});
+if(!PARITY)Object.assign(WEAPONS.quyen.kit.find(k=>k.id==='y2'),{name:'Liên Hoàn Phục Ma Quyền',g:'拳',range:200,tl:'Cận chiến · bấm để dùng',desc:'Đấm liên hoàn 10 cú trong quạt trước mặt, vừa đấm vừa lấn tới và bám mục tiêu, không bị khống chế ngắt. Cú cuối móc ngược hất tung, choáng 0,7 giây và nổ ấn. Lướt hoặc dùng chiêu khác thì ngắt loạt đấm.',
+ qi(l){const k=lv(l)*pw();return ['Quạt trước mặt, tầm 138',hudNumber(8*k)+' x 10 cú, móc ngược '+hudNumber(38*k),'Cú móc: choáng 0,7 giây, hất tung, nổ ấn.']},cast(tg,l){pmLien(tg,l)}});
 if(!PARITY)Object.assign(WEAPONS.quyen.kit.find(k=>k.id==='y1'),{name:'Phục Ma Niệm Châu',g:'珠',range:420,tl:'Tầm xa · bấm để dùng',desc:'Ném vòng tràng hạt đồng tới điểm ngắm (bấm nhanh: tự nhắm quái ít máu nhất). Vòng xoáy tại chỗ nghiền liên tục và làm chậm, rồi trôi tới thêm một đoạn mới đứt dây. Quái thường dưới 10% máu chết ngay; mỗi con chết giảm 1 giây hồi chiêu, tối đa 3 giây.',
  qi(l){const n=hudNumber(this.power*lv(l)*pw()/5);return ['Ném xa tối đa 420, vòng nghiền bán kính 87',n+' mỗi 0,2 giây / mục tiêu','Làm chậm 65%, đẩy lùi nhẹ, đứt dây thì nổ hất ra. Quái thường dưới 10% máu chết ngay (Tinh Anh, Trùm không chết ngay). Có Trùm: vòng xoáy tại chỗ lâu hơn.']},cast(tg,l,sk){pmQNem(tg,l,sk)}});
 const GOD=o=>Object.assign({src:'g',t:'w'},o);
@@ -12190,6 +12203,7 @@ const SKD={
  __dash_cung:{s:'Lướt đi và tự bắn một mũi truy dấu.',d:[['Mũi truy dấu',60,1]],a:'Bắn kẻ gần nhất trong 420 px',n:'1 mục tiêu',t:['Nội tại 2: đòn thường kế nảy 2 lần','Nội tại 4: +20% tốc đánh 2 giây']}
 };
 if(!PARITY)SKD.y3={s:'Bay đá áp sát làm choáng; bấm lại để dậm chân gom quái.',d:[['Cú đá vào mục tiêu',182,1,0,1],['Đá quái trên đường',78,1,0,1],['Dậm chân',80,1,0,1]],a:'Bay tối đa 340 px, dậm kéo trong 240 px',n:'Mọi quái trúng',t:['Choáng 0,8 giây quanh điểm đáp','Tinh Anh, Trùm chặn đường thì dừng sát nó','Dậm: kéo quái về, chậm 50%, khắc 1 ấn']};
+if(!PARITY)SKD.y2={s:'Đấm liên hoàn 10 cú rồi móc ngược hất tung.',d:[['Mỗi cú đấm',40,10,0,1],['Cú móc ngược',190,1,0,1]],a:'Quạt trước mặt, tầm 138 px',n:'Mọi quái trong quạt',t:['Không bị khống chế ngắt khi đang đấm','Cú móc: choáng 0,7 giây, hất tung, nổ ấn','Lướt để ngắt']};
 if(!PARITY)SKD.y1={s:'Ném vòng tràng hạt xoáy tại chỗ nghiền quái, rồi trôi tới thêm một đoạn.',d:[['Tràng hạt nghiền',32,7,0,1]],a:'Ném tối đa 420 px, vòng nghiền bán kính 87 px',n:'Mọi quái trong vòng',t:['Làm chậm 65%, đẩy lùi nhẹ; cuối đường nổ hất quái ra','Quái thường dưới 10% máu chết ngay','Mỗi con chết giảm 1 giây hồi chiêu, tối đa 3 giây']};
 /* 05/12 TU LUYỆN CHIÊU PHÁI (Cấp 1→5, Linh Thạch) TÁCH KHỎI BÍ TỊCH: save.skc[id]=cấp; Cấp 2/3/4/5 mở ở Lv nhân vật 5/15/25/40; Cấp 3 và 5 cần Tín Vật Môn Phái.
    Cấp chiêu vào chiến đấu: cultSync() nâng s.lvl (hệ số lv(L), hồi chiêu −6%/cấp); Cấp 3+: Bá Thể khi thi triển; Cấp 5: thêm −20% sát thương nhận + Phá Định Lực nâng 1 bậc. KHÔNG tiêu Bí Tịch. Số TẠM, chưa cân bằng. */

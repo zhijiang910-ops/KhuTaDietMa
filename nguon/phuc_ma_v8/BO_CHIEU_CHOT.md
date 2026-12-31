@@ -19,4 +19,4 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 
 **Cân bằng (chủ game 31/12):** không để Phục Ma bá hơn 4 class khác. Lúc ráp đo sát thương trong cùng một ải với các class kia, lệch nhiều thì hạ Phục Ma, không nâng class khác.
 
-**Tiến độ:** Q, C XONG trong game 31/12 (hình `bo_gang/D1`, `D2`; VFX `vfx_qfcv/`). Q còn thiếu vòng khổng lồ 108 hạt, làm cùng nội tại. Kế tiếp: F.
+**Tiến độ:** Q, C xong; F đã có động tác và cơ chế, chờ VFX (đang mượn vòng khí đòn A). Q còn thiếu vòng khổng lồ 108 hạt, làm cùng nội tại. Kế tiếp: V, rồi nội tại, Hổ Hống, icon, đo cân bằng.

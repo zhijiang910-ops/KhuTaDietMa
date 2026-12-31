@@ -18,7 +18,9 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('D1_nem_hat',3.03,[('nem1',('chan',-56),.38),('nem2',('chan',-56),.38),('nem3',('chan',-56),.38)]),
  ('D2a_phi_cuoc',1.82,[('bay1',('trai',-82),.42),('bay2',('trai',-90),.48),('bay3',('trai',-80),.45)]),
  ('D2b_dam',1.82,[('dam1',('trai',-93),.39),('dam2',('chan',-66),.40),('dam3',('chan',-56),.38)]),
- ('D3_trung_gian',3.45,[('bay2b',('trai',-72),.40),('dam1b',('trai',-68),.43)])]
+ ('D3_trung_gian',3.45,[('bay2b',('trai',-72),.40),('dam1b',('trai',-68),.43)]),
+ ('D4a_lien_hoan',1.73,[('lh1',('chan',-56),.39),('lh2',('chan',-56),.39),('lh3',('chan',-56),.39),('lh4',('chan',-56),.42)]),
+ ('D4b_lien_hoan',1.73,[('lh5',('chan',-56),.39),('lh6',('chan',-56),.43),('lh7',('chan',-56),.39),('lh8',('trai',-80),.38)])]
 F={}
 for f,z,K in L:
   q=key(f+'.png');assert len(q)==len(K),(f,len(q))
@@ -33,6 +35,8 @@ for f,z,K in L:
       al=np.array(m)[...,3]>128;al=al[round(m.height*.3):round(m.height*.55)];x=int(np.where(al.any(0))[0].max());y=np.where(al[:,x-6])[0];r['fist']=[x+ox,round(m.height*.3+(y.min()+y.max())/2)-m.height]
     if n=='da2':al=np.array(m)[...,3]>128;r['fist']=[int(np.where(al[round(m.height*.42):round(m.height*.58)].any(0))[0].max())-10+ox,-round(m.height*.485)]   # mũi bàn chân đá
     if n=='bay2':r['oy']-=25;A_=np.array(m)[...,3]>128;r['fist']=[m.width-8+ox,-m.height-25+round(m.height*.63)]   # đang trên không; điểm đế giày
+    if n in('lh2','lh3','lh4','lh5','lh8'):   # đầu nắm đấm của từng cú (đo trên ảnh gốc 1248x832)
+      fx,fy,lx,ty={'lh2':(606,200,355,45),'lh3':(920,162,665,45),'lh4':(1212,290,982,64),'lh5':(306,614,44,460),'lh8':(1165,440,957,435)}[n];r['fist']=[round((fx-lx)/1.73)+ox,round((fy-ty)/1.73)-m.height]
     F[n]=r;print(n,m.size,ox,r.get('fist',''))
 def xep(rec,W):
   x=y=h=0
@@ -47,7 +51,7 @@ ten=list(F);rec=[F[n] for n in ten];A=xep(rec,2048);O=R+'game/assets_v2/phuc_ma/
 i=lambda *a:[ten.index(n) for n in a]
 an={'idle':{'f':i('dung1','dung2','dung1','dung3'),'ms':[230,260,230,280]},'run':{'f':i(*['chay%d'%k for k in range(1,7)]),'ms':[80]*6},'run_stop':{'f':i('phanh','dung3'),'ms':[150,140]},
  'punch_left':{'f':i('a1','a2'),'ms':[60,240]},'punch_right':{'f':i('b1','b2'),'ms':[60,240]},'kick':{'f':i('da1','da2','da3'),'ms':[120,200,100]},'hit':{'f':i('dau1','dau2'),'ms':[170,250]},
- 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'bay':{'f':i('bay1','bay2','bay2b','bay3'),'ms':[70,200,70,130]},'dam':{'f':i('dam1','dam1b','dam2','dam3'),'ms':[90,50,220,130]},'slam':{'f':i('x1','x2'),'ms':[380,420]}}
+ 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'bay':{'f':i('bay1','bay2','bay2b','bay3'),'ms':[70,200,70,130]},'dam':{'f':i('dam1','dam1b','dam2','dam3'),'ms':[90,50,220,130]},'lien':{'f':i(*['lh%d'%k for k in range(1,9)]),'ms':[90]*8},'slam':{'f':i('x1','x2'),'ms':[380,420]}}
 D={'f':[[*r['p'],*r['im'].size,r['ox'],r['oy'],*r.get('fist',[])] for r in rec],'an':an}
 # ---- VFX A, B tả thực: mỗi khung 2 lớp (sau người, trước người), điểm gốc = đầu nắm đấm, 2 px ảnh = 1 px sprite
 sys.argv=['x','/tmp'];os.chdir(R)
