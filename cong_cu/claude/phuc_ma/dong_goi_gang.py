@@ -25,6 +25,8 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('D13_dam_2',3.4*1.42/1.01,[('lh4',('chan',-56),.42),('lh5',('chan',-56),.39)]),
  ('D5_dap_gang',4.0,[('vg1',('chan',-56),.40),('vg3',('chan',-56),.40),('vg4',('chan',-56),.40),('vg2',('chan',-56),.40)]),
  ('D8_van_suc',3.2,[('vs4',('chan',-56),.38),('vs1',('chan',-56),.38),('vs5',('chan',-56),.38),('vs2',('chan',-56),.44),('vs3',('chan',-56),.44),('vs6',('chan',-56),.38)]),
+ # F gồng tay găng to (31/12), thay vs1, vs3 của D8; tấm gửi đi phóng 1,35 lần tấm 3,4 px, về 2048 px
+ ('D16_gong_f',3.4*1.35/1.01*2048/1664,[('vs1',('chan',-56),.39),('vs3',('chan',-56),.42)]),
  # chạy đấm: chân trùng khít 6 khung chạy (số lấy từ tach_chay_dam.py)
  ('D9a_chay_dam_xa_1',3.05,[('xd1',('trai',-65),.38),('xd2',('trai',-53),.38),('xd3',('trai',-71),.38)]),
  ('D9a_chay_dam_xa_2',3.05,[('xd4',('trai',-64),.38),('xd5',('trai',-51),.38),('xd6',('trai',-79),.38)]),
@@ -38,7 +40,7 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('D10_luot_2',3.5,[('lu2',('trai',-142),.42),('lu3',('trai',-96),.38)])]
 # chỉnh tỉ lệ từng khung cho CỠ ĐẦU bằng khung đứng 1 (đo bằng do_dau.py; > 1 = đầu đang to, thu thêm). Thêm khung mới phải đo lại
 KD={'dung2':.985,'chay1':1.01,'chay2':1.02,'chay3':.99,'chay5':.98,'chay6':.98,'a1':.99,'a2':1.02,'b1':.99,'b2':.99,'da1':.965,'da2':.965,'da3':.965,'phanh':1.02,'x2':1.01,
- **{'vs%d'%k:1.045 for k in range(1,7)},**{'vg%d'%k:1.085 for k in range(1,5)},'xd1':1.014,'xd2':1.021,'xd3':.998,'xd4':1.003,'xd5':.996,'xd6':.999,'gd1':1.012,'gd2':1.019,'gd3':.998,'gd4':1.001,'gd5':.995,'gd6':.998}
+ 'vs5':1.045,'vs6':1.045,**{'vg%d'%k:1.085 for k in range(1,5)},'xd1':1.014,'xd2':1.021,'xd3':.998,'xd4':1.003,'xd5':.996,'xd6':.999,'gd1':1.012,'gd2':1.019,'gd3':.998,'gd4':1.001,'gd5':.995,'gd6':.998}
 import cv2
 def chinh_do(a,g=None):   # kéo màu đỏ (đai, sọc, dây tay) về đúng khung đứng; g=None thì trả màu mẫu
     o=a[...,3]>220;Lb=cv2.cvtColor((a[...,:3]/255).astype('float32'),cv2.COLOR_RGB2LAB);l,x,y=Lb[...,0],Lb[...,1],Lb[...,2];h=np.degrees(np.arctan2(y,x))
@@ -73,7 +75,7 @@ def tay_b2(m):   # cú đấm vươn tay gần: cả cánh tay dài 117 px, cùn
     # đường viền cằm/má nằm trên hàng 79 giữ nguyên
     o[ta]=0;q=cv2.resize(b[81:108,XA:129],(X1-XA-9,27),interpolation=cv2.INTER_AREA);g=b[Y0:Y1,X1:];k=.87;g=cv2.resize(g,(round(g.shape[1]*k),round(g.shape[0]*k)),interpolation=cv2.INTER_AREA)
     de(o,q,XA,81);de(o,g,X1-9-1,round(88-(88-Y0)*k));o=bo(o);w=np.where((o[...,3]>8).any(0))[0].max()+1;return Image.fromarray(o[:,:w],'RGBA')
-HA={'dung2':4,'chay3':2,'chay5':3,'chay6':4,'da1':3,'da2':3,'da3':3}   # hạ người: nén nhẹ ống chân (hàng 18..70 từ đất) cho mặt ngang tầm khung đứng; đo cột 'mặt cách đất' của do_dau.py
+HA={'dung2':4,'chay3':2,'chay5':3,'chay6':4,'da1':3,'da2':3,'da3':3,'vs1':-4,'vs3':-7}   # số âm = kéo dài ống chân (vs1, vs3: chủ game chê lùn). hạ người: nén nhẹ ống chân (hàng 18..70 từ đất) cho mặt ngang tầm khung đứng; đo cột 'mặt cách đất' của do_dau.py
 def ha(m,r):
     b=nhan(np.array(m));H,W=b.shape[:2];q=cv2.resize(b[H-70:H-18],(W,52-r),interpolation=cv2.INTER_AREA);return Image.fromarray(bo(np.vstack([b[:H-70],q,b[H-18:]])),'RGBA')
 GD=None
@@ -90,7 +92,8 @@ for f,z0,K in L:
     a=np.ascontiguousarray(a)
     a=go_tim(a)
     if GD is None:GD=chinh_do(a)
-    elif n in('lh1','lh2','lh3','lh4','lh5','dam1','dam2','nem1','nem2','nem3','vs6','bay1','bay2','bay2b','bay3'):   # tóc các tấm sửa có ánh nâu đỏ, cân màu đỏ ăn nhầm: tóc giữ màu gốc
+    elif n=='vs1' and f=='D16_gong_f':a=go_tim(goc_)   # hình gốc đã đúng màu, cân nữa thì đỏ gắt
+    elif n in('lh1','lh2','lh3','lh4','lh5','dam1','dam2','nem1','nem2','nem3','vs1','vs3','vs6','bay1','bay2','bay2b','bay3'):   # tóc các tấm sửa có ánh nâu đỏ, cân màu đỏ ăn nhầm: tóc giữ màu gốc
       q0_=go_tim(goc_);a=chinh_do(a,GD);k_=round(a.shape[0]*.46);u_=cv2.cvtColor((q0_[:k_,:,:3]/255).astype('float32'),cv2.COLOR_RGB2LAB);w_=np.clip((23-u_[...,1])/4,0,1)*np.clip((52-u_[...,0])/6,0,1);a[:k_,:,:3]=np.round(q0_[:k_,:,:3]*w_[...,None]+a[:k_,:,:3]*(1-w_[...,None]))
     else:a=chinh_do(a,GD)
     r={'im':Image.fromarray(np.ascontiguousarray(a)),'ox':ox,'oy':-m.height}
@@ -103,7 +106,7 @@ for f,z0,K in L:
     if n in('lh2','lh3','lh4','lh5'):   # mặt trước nắm đấm của từng cú, đo thẳng trên hình
       al=np.array(m)[...,3]>128;al=al[:round(m.height*(.72 if n=='lh4' else .55))];x=int(np.where(al.any(0))[0].max());y=np.where(al[:,x-6])[0];r['fist']=[x+ox,round((y.min()+y.max())/2)-m.height]
     if n in('vs1','vs2','vs3','vs5','vs6'):   # nắm đấm tay gần: vs1-3 tâm, vs5-6 mặt trước; đo trên ảnh 2000 px so với mép bàn chân sau và mức đất
-      dx,dy={'vs1':(89,205),'vs2':(107,167),'vs3':(-33,200),'vs5':(500,308),'vs6':(531,303)}[n];r['fist']=[px+round(dx*1.248/z),-round(dy*1.248/z)]
+      dx,dy={'vs5':(500,308),'vs6':(531,303)}.get(n,(0,0));r['fist']={'vs1':[-56+41,-85],'vs3':[-56-14,-83]}.get(n) or [px+round(dx*1.248/z),-round(dy*1.248/z)]   # vs1, vs3 đo trên D16
     F[n]=r;print(n,m.size,ox,r.get('fist',''))
 def xep(rec,W):
   x=y=h=0

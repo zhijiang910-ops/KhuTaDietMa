@@ -112,4 +112,5 @@ Sát thương (số TẠM): cú đấm tầm 165 như cũ; con chưa trúng mà 
 - V chọn một trong hai: đang bị khống chế thì GIẢI; người sạch thì DỒN (+54 châu, +20% sát thương, hạt châu lớn trên đầu). Cả hai đều có +30% tốc đánh và hút máu 8% trong 6 giây.
 - Q theo số châu (chủ game duyệt, ĐÃ VÀO GAME): 0/36/72/108 châu: tầm 240/320/400/480, xoáy 0,6/1,1/1,6/2,1 giây, vòng x1 đến x1,28; sát thương mỗi nhịp không đổi; khung ngắm dài ngắn theo số châu. Kiểm: `q_chau.js`.
 - Kiểm: `cong_cu_kiem/no_chau.js <ra> [WxH] so|hinh`.
-- (31/12) Q: 3 dáng ném găng to ĐÃ VÀO GAME (`bo_gang/D15_nem.png`, thay D1). Đang chờ hình: 2 dáng gồng tay của F (`gui_tung_viec/F_GONG_2_nguoi.png`).
+- (31/12) Q: 3 dáng ném găng to ĐÃ VÀO GAME (`bo_gang/D15_nem.png`, thay D1).
+- (31/12) F: 2 dáng gồng tay găng to ĐÃ VÀO GAME (`bo_gang/D16_gong_f.png`, thay vs1, vs3 của D8): hết tóc dựng, găng hở ngón, dải đai. Chủ game chê lùn: ống chân kéo dài 4 và 7 px (`HA` trong dong_goi_gang.py), mặt cách đất 140/135 cho liền với dáng đứng 140 và cú đấm 135.
