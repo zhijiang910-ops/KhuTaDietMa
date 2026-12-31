@@ -27,3 +27,4 @@ Giữ nguyên nét vẽ, màu, viền và nền xám trơn. Cả người nằm 
 ## Cách ráp
 - Gầm triệu hồi không có hình riêng: rung màn hình. Dây máu từ quan tài về boss dùng lại hàng 3.
 - Vũng máu lặp khung 2 và 3 trong lúc còn hiệu lực.
+- Khung chết vẽ lại ĐẠT: `HUYET_THI_VUONG_chet.png` (1024², sao ≈(904,904) nền trống). Giáp vai rộng gấp ~2 lần tấm A nên thu về ~1/2; thay ô 4 của tấm C.
