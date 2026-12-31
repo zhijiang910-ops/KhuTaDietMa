@@ -1,14 +1,14 @@
 {
  "dat": true,
- "cao": 90.0,
- "dau_px_game": 38.2,
+ "cao": 92.0,
+ "dau_px_game": 39.0,
  "muc": {
   "đầu / chiều cao": [
    42.4,
    true
   ],
   "cao trong game": [
-   90.0,
+   92.0,
    true
   ],
   "bề ngang vai / chiều cao": [
@@ -19,8 +19,16 @@
    26.1,
    true
   ],
+  "đúng chiều cao trong bảng": [
+   92.0,
+   true
+  ],
+  "cách con gần nhất (ke_dat_xac)": [
+   8.0,
+   true
+  ],
   "độ nét: px nguồn / px trên iPhone": [
-   3.53,
+   3.45,
    true
   ],
   "chừa mép ô, chỗ hẹp nhất": [

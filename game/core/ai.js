@@ -117,7 +117,7 @@ function edgePos(){if(X.HT.on&&X.HT.ready)return X.htEdgePos();
 /* 31/12 chủ game: Tinh Anh = một con trong bầy được nâng cấp (to hơn, trâu hơn, thêm một chiêu riêng). X.taPool() rỗng thì dùng luật cũ.
  * ET[loại].ta = {n tên, k chiêu, fan, fsp}. k: nhay (nhảy cao đè xuống chỗ người chơi) · tach (chết thì tách 3 con nhỏ) · goi (rung chuông gọi 2 cương thi) · quan (chết thì 2 cương thi chui ra) */
 function taNang(e){
- const D=X.ET[e.type],T=D.ta||{},B=X.ET.elite;e.ta=1;e.elite=true;e.trSc=1.35;e.r=Math.round(e.r*1.3);e.hp=e.mhp=Math.max(e.hp*3,e.hp/D.hp*B.hp*(T.hp||1));e.dmg*=1.4;e.armor=Math.max(e.armor,B.armor*0.7);e.xp=B.xp;e._rw=0;e.taT=2.6;
+ const D=X.ET[e.type],T=D.ta||{},B=X.ET.elite;e.ta=1;e.elite=true;e.trSc=1.25;/* giữ Tinh Anh thấp hơn Thủ Lĩnh */e.r=Math.round(e.r*1.3);e.hp=e.mhp=Math.max(e.hp*3,e.hp/D.hp*B.hp*(T.hp||1));e.dmg*=1.4;e.armor=Math.max(e.armor,B.armor*0.7);e.xp=B.xp;e._rw=0;e.taT=2.6;
  if(T.fan){e.fan=T.fan;e.fsp=T.fsp}if(X.G.route&&X.G.star>=3){e.shMax=e.shield=e.hp*0.35;e.shT=0}return e}
 function taPhu(e,type,n){/* quái phụ do Tinh Anh sinh ra: không tính vào số quái phải diệt, gần như không rơi đồ */
  for(let i=0;i<n;i++){const a=(i+0.5)/n*X.TAU+e.ph;X.G.spawnQ.push({x:X.clamp(e.x+Math.cos(a)*52,40,X.AW-40),y:X.clamp(e.y+Math.sin(a)*36,60,X.AH-40),type,t:0.35+i*0.08,phu:1})}}

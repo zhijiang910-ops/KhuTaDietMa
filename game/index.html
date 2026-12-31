@@ -7300,7 +7300,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  </div>
 </section>
 
-<script src="view/quai_moi.js?v=3112k"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm3"></script><script src="core/ai.js?v=rm8"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm6"></script>
+<script src="view/quai_moi.js?v=3112m"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm3"></script><script src="core/ai.js?v=rm9"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm6"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -9070,7 +9070,7 @@ function taPool(){if(PARITY||!G)return[];const F=G.am&&G.am.F,L=F&&F.pool||(G.ro
 if(!PARITY)for(const [k,v] of Object.entries({nhay:'cuongthi cuongthi2 linhcuongthi',huc:'can',luot:'manu denma tieu xa tacxa dieutu',giat:'giaynhan',le:'datxac',lac:'hoa'}))for(const t of v.split(' '))if(ET[t])ET[t].nhip=k;
 /* Thủ Lĩnh (chủ game 31/12): Âm Binh nón lá cầm thương, cắm cờ đỏ. Đâm thương dài. Số TẠM */
 if(!PARITY){Object.assign(ET.tacvuong,{ai:'thrust',giu:118,dam:195,damL:235,damW:46,damT:0.75});}
-ESPR.manu=[...ESPR.tieu];ESPR.denma=[...ESPR.hoaquy];/* hình tạm, chờ ảnh mới */
+ESPR.manu=[ESPR.tieu[0],112/77];ESPR.denma=[ESPR.hoaquy[0],ESPR.hoaquy[1]*0.7];/* hình tạm, chờ ảnh mới */
 const AM_THU_LINH={
  linhambinh:['linh_01_am_binh','Âm Binh Thương','can'],
  linhcuongthi:['linh_02_cuong_thi','Hắc Giáp Cương Thi','cuongthi'],

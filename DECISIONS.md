@@ -74,3 +74,6 @@ Bề ngang so với chiều cao (đo trên khung đứng, không tính áo choà
 | Đồ vật thành tinh (Vại Ma, Ván Quan Tài, Đèn Lồng) | không đo đầu | | | 75-100 px | giữ hình đồ vật |
 | Trùm | 22-32 % | 45-65 % | 28-48 % | 200-220 px | khổng lồ, đầu nhỏ so với thân |
 Thay cho khoảng chung 38-46 % ở trên. Đo: `LOAI=<xac_song|linh_xuong|linh_hon|thu|do_vat|trum> VAI=px EO=px python3 do_quai.py ...`.
+
+### Mỗi quái một chiều cao riêng (chủ game 31/12)
+Người, thú, linh hồn, đồ vật không được cao bằng nhau; chiều cao phải có lý do ngoài đời. Bảng chuẩn `cong_cu/claude/phuc_ma/bang_cao.json`: khai chiều cao TRƯỚC khi soạn prompt, cách con gần nhất trong map từ 5 px, thú bốn chân 50-68 px (thay 55-80 ở trên). `do_quai.py` kiểm cả hai. Tinh Anh to hơn con gốc 1,25 lần (trước 1,35) để không vượt Thủ Lĩnh.

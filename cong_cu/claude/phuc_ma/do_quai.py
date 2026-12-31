@@ -18,7 +18,7 @@ O=[M[i//4*h:i//4*h+h,i%4*w:i%4*w+w] for i in range(12)];bb=[]
 for o in O:
   y=np.where(o.sum(1)>3)[0];x=np.where(o.sum(0)>3)[0];bb.append((x.min(),y.min(),x.max(),y.max()))
 # khuôn người theo LOÀI (chủ game 31/12: người, thú, linh hồn phải khác nhau): (đầu, vai, eo) % chiều cao, (cao) px trong game
-KH={'xac_song':((38,46),(30,41),(18,27),(75,96)),'linh_xuong':((34,39),(32,40),(16,24),(100,135)),'linh_hon':((28,36),(22,34),(12,24),(85,115)),'thu':(None,None,None,(55,80)),'do_vat':(None,None,None,(75,100)),'trum':((22,32),(45,65),(28,48),(200,220))}
+KH={'xac_song':((38,46),(30,41),(18,27),(75,96)),'linh_xuong':((34,39),(32,40),(16,24),(100,135)),'linh_hon':((28,36),(22,34),(12,24),(85,115)),'thu':(None,None,None,(50,68)),'do_vat':(None,None,None,(55,125)),'trum':((22,32),(45,65),(28,48),(200,220))}
 if os.environ.get('LOAI') not in KH:sys.exit('Đặt LOAI= '+' | '.join(KH))
 D_,V_,E_,C_=KH[os.environ['LOAI']];CAM=CAM if D_ else 0
 chan=bb[0][3];than=chan-(DINH if CAM else bb[0][1]);K=[]
@@ -30,6 +30,11 @@ for bien,t,(lo,hi) in(('VAI','bề ngang vai / chiều cao',V_ or(0,0)),('EO','b
   if not D_:break  # biến môi trường: bề ngang px khung 1, đọc trên ảnh thước
   if os.environ.get(bien):v=float(os.environ[bien])/than*100;ghi(t,round(v,1),lo<=v<=hi,f'{lo} đến {hi} %')
   elif CAM:ghi(t,'CHƯA ĐO',False,f'{lo} đến {hi} %, đặt {bien}=px')
+B=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/bang_cao.json'))  # mỗi quái một chiều cao riêng trong map
+for mp,q in B.items():
+  if mp[0]!='_' and N in q:
+    ghi('đúng chiều cao trong bảng',CAO,CAO==q[N][0],f'{q[N][0]} px ({q[N][1]})');gan=min((abs(CAO-v[0]),k) for k,v in q.items() if k!=N);ghi('cách con gần nhất ('+gan[1]+')',gan[0],gan[0]>=5,'từ 5 px')
+if not any(N in q for m,q in B.items() if m[0]!='_'):ghi('có tên trong bang_cao.json','không',False,'phải khai chiều cao trước')
 ghi('độ nét: px nguồn / px trên iPhone',round(than/(CAO*1.5),2),than/(CAO*1.5)>=1,'từ 1,00')
 le=min(min(x0,w-1-x1,h-1-y1,y0) for x0,y0,x1,y1 in bb)/h*100;ghi('chừa mép ô, chỗ hẹp nhất',round(le,1),le>=.5,'từ 0,5 %')
 dc=max(abs(bb[i][3]-(bb[0][3] if i<4 else bb[6][3] if i<8 else bb[8][3])) for i in(1,2,6,7,8,9))/than*100;ghi('chân lệch mặt đất giữa các khung',round(dc,1),dc<=2.5,'tới 2,5 %')
