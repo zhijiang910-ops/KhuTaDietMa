@@ -146,7 +146,7 @@
   S.damDat = function (c, z) {
     if (!S.cok) return; var t = z.t, i = 0, k = 0.92; while (i < 5 && t >= DT[i + 1]) i++;
     var u = i < 5 ? (t - DT[i]) / (DT[i + 1] - DT[i]) : 1, n = DK[Math.min(5, i + 1)]; k *= i > 0 && i < 4 ? DK[i] + (Math.min(DK[i], n) - DK[i]) * u : DK[i];
-    var g0 = c.globalAlpha; c.save(); c.translate(z.x, z.y); c.scale(z.f, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    var g0 = c.globalAlpha; c.save(); c.translate(z.x, z.y); c.scale(z.f * 1.2 * (z.k || 1), 1.2 * (z.k || 1));/* phóng cho vết nứt chạm đúng mép vùng trúng (200 px x mốc châu) */ c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (S.zok) {/* đất cháy nứt nằm dưới lửa, còn lại lâu hơn lửa */ var b = 0.55 + 0.35 * Math.min(1, t / 0.1); c.globalAlpha = g0 * Math.min(1, t / 0.06) * Math.max(0, 1 - Math.max(0, t - 1.5) / 0.9); c.drawImage(S.zimg, -256 * b, -155 * b, 512 * b, 310 * b); }
     c.globalCompositeOperation = 'lighter'; var L = t < 0.46 ? 1 : Math.max(0, 1 - (t - 0.46) / 0.7);
     if (L > 0) { c.save(); c.scale(1, 0.56); c.globalAlpha = g0 * 0.34 * L; var q = c.createRadialGradient(0, 0, 10, 0, 0, 250); q.addColorStop(0, '#ff9a3c'); q.addColorStop(0.45, 'rgba(210,92,24,.55)'); q.addColorStop(1, 'rgba(120,40,8,0)'); c.fillStyle = q; c.beginPath(); c.arc(0, 0, 250, 0, 6.3); c.fill(); c.restore(); }/* lửa hắt sáng xuống đất */
@@ -158,6 +158,27 @@
       k *= 0.8; c.globalCompositeOperation = 'source-over'; ve(S.sem, i, k * 1.03, 0.86, 3, 0.75); c.globalCompositeOperation = 'lighter'; ve(S.cimg, i, k, 0.86, 0, 0.6);
     }
     c.restore();
+  };
+  /* C2 bung châu: ĐÚNG các hạt đang lơ lửng (cùng hình, cùng cỡ 0,19, cùng chỗ đứng, cùng chiều quay của lienChau) lao ra thành vòng elip thấp tới mép vùng trúng rồi vỡ. truoc=0 nửa sau (dưới quái), 1 nửa trước.
+   * Lúc vỡ đang TẠM dùng chùm nổ vfx_trung có sẵn, chờ tấm hạt nứt vỡ của ChatGPT (goi_gpt/PROMPT_CHAU_NUT_VO.md) */
+  S.noChau = function (c, z, truoc) {
+    if (!S.bok || !(z.N > 0) || z.t > 0.8) return; var t = z.t, u = Math.min(1, t / z.bung), e = 1 - Math.pow(1 - u, 2.4), g0 = c.globalAlpha, i, vo = t - z.vo;
+    c.save(); c.translate(z.x, z.y); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    for (i = 0; i < Math.min(6, z.N); i++) {
+      var a = z.q + i * 1.0472 + 1.5 * e, s = Math.sin(a), x = Math.cos(a) * (56 + (z.R - 56) * e), y = s * (17 + (z.R * z.dep - 17) * e) - 50 + 36 * e; if (s >= 0 !== !!truoc) continue;
+      var muc = Math.min(2, Math.floor((z.N - 1 - i) / 6)), w = 0.19 * (1 + 0.16 * s);
+      if (vo < 0) { var fr = muc < 2 ? muc : 2 + Math.floor(t * 22 + i * 1.7) % 4; c.drawImage(S.bimg, fr * 108, 0, 108, 124, x - 54 * w, y - 74 * w, 108 * w, 124 * w); }
+      else if (vo < 0.18 && S.vok) { var r = D.v[D.vd[Math.min(5, Math.floor(vo / 0.03))]], k = RS / D.vk * (muc === 2 ? 0.62 : muc ? 0.46 : 0.36); c.drawImage(S.vimg, r[0], r[1], r[2], r[3], x + r[4] * k, y + r[5] * k, r[2] * k, r[3] * k); }
+    }
+    if (z.m === 3 && S.cok && vo > 0 && vo < 0.22) {/* mốc 108: một đợt lửa bùng (khung vòng lửa của tấm C) đúng mép vòng lúc châu vỡ */
+      var q = vo / 0.22, g = 0.93 + 0.09 * Math.sqrt(q), kx = z.R / 228 * g, ky = z.R * z.dep / 123 * g; c.globalCompositeOperation = 'lighter'; c.globalAlpha = g0 * 0.95 * (1 - q * q); c.beginPath(); c.rect(-400, truoc ? 0 : -300, 800, 300); c.clip(); c.drawImage(S.cimg, 512, 690, 512, 310, -256 * kx, -155 * ky, 512 * kx, 310 * ky); }
+    c.restore();
+  };
+  /* V dồn sát thương: một hạt châu lớn (cùng hình hạt Liên Châu lúc cháy) treo trên đầu suốt thời gian tăng sát thương, sắp hết thì chớp */
+  S.chauLon = function (c, rs, G, P) {
+    var q = P._nm; if (!q || !q.don || !S.bok || P.deadAt) return; var t = G.t - q.t0 - 0.3, con = q.u - G.t; if (t < 0 || con <= 0) return;
+    var m = rs / RS, h = Math.min(1, t / 0.22), w = 0.42 * m * (h < 1 ? 0.3 + 0.95 * h * (2 - h) - 0.25 * h * h : 1), y = (-146 + 2.5 * Math.sin(G.t * 2.6)) * m, a = Math.min(1, con / 0.2) * (con < 1.5 ? 0.62 + 0.38 * Math.cos((1.5 - con) * 21) : 1), fr = 2 + Math.floor(G.t * 11) % 4;
+    c.save(); c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(S.bimg, fr * 108, 0, 108, 124, -54 * w, y - 74 * w, 108 * w, 124 * w); c.restore();
   };
   /* chuỗi hạt còn đeo ở cổ tay lúc lấy đà: truoc=0 nửa vòng sau cánh tay, 1 nửa vòng trước */
   function deo(c, rs, truoc) { if (!S.hok || S.clip !== 'nem' || S.i) return; var w = 62 * rs; c.save(); c.translate(-50 * rs, -110 * rs); c.rotate(-0.12); c.drawImage(S.himg, 0, truoc ? 192 : 0, 384, 192, -w / 2, truoc ? 0 : -w / 2, w, w / 2); c.restore(); }
@@ -333,7 +354,7 @@
     b = bake(n, s); if (main && P && G) S.last = { G: G, t: G.t, m: c.getTransform(), a: c.globalAlpha, b: b, x: r[4] * rs - 2 / dev, y: r[5] * rs - 2 / dev, w: b.width / dev, h: b.height / dev };
     if (main) { deo(c, rs, 0); if (P && G) { S.noMuc(c, rs, G, P, 0); S.lienChau(c, rs, G, P, 0); } if (P && G) luong(c, rs, 0, G, P); }
     c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev);
-    if (main) { deo(c, rs, 1); if (P && G) { luong(c, rs, 1, G, P); S.lienChau(c, rs, G, P, 1); S.noMuc(c, rs, G, P, 1); } }
+    if (main) { deo(c, rs, 1); if (P && G) { luong(c, rs, 1, G, P); S.lienChau(c, rs, G, P, 1); S.noMuc(c, rs, G, P, 1); S.chauLon(c, rs, G, P); } }
     if (hurt) { c.globalAlpha *= 0.28; b = bake(n, s, 'w'); c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev); }
     c.restore(); return true;
   };

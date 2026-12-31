@@ -102,6 +102,11 @@ A, B: nắm đấm tới 80 px, vùng trúng 78, khớp. Q: vòng rộng 96 px m
 Hình (`hoBay` trong hero_pm.js): hạ 21 px cho miệng hổ ngang nắm đấm; đứng ở tay 0,11 giây rồi lao thêm 120 px chậm dần; thân rã, đầu nhạt, tàn lửa, tổng 1,45 giây. Hổ sống riêng, người lướt đi vẫn bay hết.
 Sát thương (số TẠM): cú đấm tầm 165 như cũ; con chưa trúng mà hổ quét tới (tối đa ~270 px) ăn 60%, mỗi con một lần. Hai bên phải khớp: `HX`/3.2 với `PMF.lao`. Kiểm: `cong_cu_kiem/ho_lao.js`.
 
-## 31/12 HƯỚNG LIÊN CHÂU (chủ game nói, CHƯA làm code)
-- Hổ là biểu tượng, Liên Châu là dấu ấn của Phục Ma. Q sẽ có thời gian, tầm bay, phạm vi theo số châu (bảng số chờ duyệt).
-- Chủ game muốn thêm một chiêu nữa xài châu. Hình ý tưởng ở `y_tuong_no_chau/`: dậm chân, vòng châu bung rộng, từng hạt nứt rồi nổ thành mảnh; 4 bậc theo số châu. Chưa chốt ô phím và số liệu. Q chờ chiêu này để cân cùng lúc.
+## 31/12 LIÊN CHÂU LÀ DẤU ẤN: C2 VÀ V ĐÃ VÀO GAME (số TẠM, `PMCH`, `PMV`)
+- Chủ game: hổ là biểu tượng, Liên Châu là dấu ấn. Hai chiêu xài hết châu: Q (xa) và C2 (gần).
+- C2: dậm chân, châu bung thành vòng quét rồi vỡ. Tiêu hết châu đúng lúc chân chạm đất; C2 không tự tích lại châu; 0 châu vẫn dậm được. Mốc 0/36/72/108: tầm x1/1,05/1,1/1,2, sát thương x1/1,1/1,2/1,3; 108 thiêu đốt 2 giây lúc châu vỡ. Vẫn kéo quái và làm chậm.
+- Vùng trúng C2 nay là elip khớp hình (ngang 200, dọc 110, đo 200/210/220/240). Trước là vòng tròn 240 rộng hơn hình vẽ.
+- Hạt bung ra là đúng hạt đang quay quanh người, một cỡ, một hình. Lúc vỡ đang tạm dùng `vfx_trung`; chờ tấm ChatGPT (`goi_gpt/PROMPT_CHAU_NUT_VO.md`). Chủ game: KHÔNG tự cắt chỉnh hình, để AI vẽ.
+- V chọn một trong hai: đang bị khống chế thì GIẢI; người sạch thì DỒN (+54 châu, +20% sát thương, hạt châu lớn trên đầu). Cả hai đều có +30% tốc đánh và hút máu 8% trong 6 giây.
+- Q: thời gian, tầm bay, phạm vi theo số châu: bảng số CHƯA duyệt, chưa làm.
+- Kiểm: `cong_cu_kiem/no_chau.js <ra> [WxH] so|hinh`.
