@@ -23,6 +23,7 @@
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_ho.webp?v=2';
     var lc = S.lcimg = new Image(), lce = function () { if (pend) pend.delete(lc); }; if (pend) pend.add(lc); lc.onload = function () { S.lcok = true; lce(); }; lc.onerror = lce; lc.src = 'assets_v2/phuc_ma/vfx_x_lua.webp?v=1';
     var vg = S.vgimg = new Image(), vge = function () { if (pend) pend.delete(vg); }; if (pend) pend.add(vg); vg.onload = function () { S.vgok = true; vge(); }; vg.onerror = vge; vg.src = 'assets_v2/phuc_ma/vfx_x_vong.webp?v=1';
+    var kh = S.khimg = new Image(), khe = function () { if (pend) pend.delete(kh); }; if (pend) pend.add(kh); kh.onload = function () { S.khok = true; khe(); }; kh.onerror = khe; kh.src = 'assets_v2/phuc_ma/vfx_x_khoi.webp?v=2';
     var th = S.thimg = new Image(), the = function () { if (pend) pend.delete(th); }; if (pend) pend.add(th); th.onload = function () { S.thok = true; the(); }; th.onerror = the; th.src = 'assets_v2/phuc_ma/vfx_x_ra.webp?v=1';
     var h2 = S.hoimg = new Image(), h2e = function () { if (pend) pend.delete(h2); }; if (pend) pend.add(h2); h2.onload = function () { S.hoiok = true; h2e(); }; h2.onerror = h2e; h2.src = 'assets_v2/phuc_ma/vfx_x_hoi.webp?v=1';
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=2';
@@ -112,6 +113,17 @@
     var ve = function (i, a) { if (a > 0.01) { c.globalAlpha = g0 * a; c.drawImage(S.thimg, i % 4 * 448, (i >> 2) * 448, 448, 448, -XW * 0.5, -XW * 0.62, XW, XW); } };
     c.save(); c.translate(x, y); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (t < 0.92) luaCoTay(c, t); ve(j, v); if (u > 0 && j < 15) ve(j + 1, u * v * 0.9); c.restore();
   }
+  /* khói nhẹ bốc từ hố, chỉ khi bàn tay đã rụi gần hết và hố nguội dần */
+  function khoi(c, t, x, y) {
+    if (!S.khok || t < 1.9 || t > 4.95 || window.__noKhoi) return; var g0 = c.globalAlpha, i, q, n, u, f, h, p, K = Math.min(1, (t - 1.9) / 0.5) * Math.min(1, (4.95 - t) / 0.6), k = 0.8;
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium';
+    for (i = 0; i < 5; i++) {
+      q = (t - 1.9) / 2.1 - i * 0.17; if (q < 0) continue; n = Math.floor(q); u = q - n; p = HO[(i * 2 + n * 3) % HO.length]; f = Math.min(2, Math.floor(u * 3)); h = u * 3 - f;
+      var row = (i + n) % 2 * 256, ve = function (j, al) { if (al > 0.01) { c.globalAlpha = g0 * al * K * 0.95 * Math.min(1, u / 0.12) * Math.min(1, (1 - u) / 0.2); c.drawImage(S.khimg, j * 192, row, 192, 256, -97 * k, -232 * k, 192 * k, 256 * k); } };
+      c.save(); c.translate(x + p[0] * 0.9, y + p[1] - 14 * u); if (i % 2) c.scale(-1, 1); ve(f, 1 - h); ve(f + 1, h); c.restore();
+    }
+    c.restore();
+  }
   /* người đứng trước bàn tay, không bao giờ bị che */
   function nguoiTruoc(c) { var q = S.last; if (q) { c.save(); c.setTransform(q.m); c.globalAlpha = q.a; c.imageSmoothingEnabled = true; c.drawImage(q.b, q.x, q.y, q.w, q.h); c.restore(); } }
   /* luồng lửa kéo sau cổ tay (toạ độ trong khung bàn chưởng): vẽ TRƯỚC bàn tay nên gốc lửa khuất sau đầu hổ. 0 bùng, 1 đang lao, 2 chạm đất, 3 tàn */
@@ -122,7 +134,7 @@
     if (u > 0) ve(j + 1, Math.min(1, 2 * u), j === 0 ? 0.86 : 1); ve(j, Math.min(1, 2 - 2 * u), sy); c.globalAlpha = g0;
   }
   S.palm = function (c, HERO, P, t, x, y, it) {
-    if (!S.xok || !S.active(HERO, P)) return false; if (t >= XE) { tayThan(c, t, x, y); if (t < TT[1]) nguoiTruoc(c); bocHoi(c, t, x, y, it); } if (t < 0.02 || t >= XE) return true;
+    if (!S.xok || !S.active(HERO, P)) return false; if (t >= XE) { tayThan(c, t, x, y); if (t < TT[1]) nguoiTruoc(c); bocHoi(c, t, x, y, it); if (!it) khoi(c, t, x, y); } if (t < 0.02 || t >= XE) return true;
     var j = 0, up = 0, k = 1, a = 1, u; while (j < 5 && t >= XT[j + 1]) j++;
     /* hạ xuống chậm, đè nặng dần (0,36 giây) rồi sập nhanh (0,12 giây) */if (t < 0.36) { u = (t - 0.02) / 0.34; a = Math.min(1, u / 0.4); up = 112 + 58 * (1 - u) * (1 - u); k = 0.76 + 0.10 * u; }
     else if (t < 0.48) { u = (t - 0.36) / 0.12; u = u * u; up = 112 * (1 - u); k = 0.86 + 0.22 * u; }
