@@ -1,0 +1,34 @@
+"""ĐO quái mới TRƯỚC khi đưa vào game (luật chủ game 31/12: đo ra số, đạt mới đóng gói).
+python3 do_quai.py <ảnh 12 khung 4x3> <tên đóng gói> <cao trong game px> <y đỉnh đầu> <y cằm> [thư mục ảnh kiểm]
+y đỉnh đầu (kể cả mũ), y cằm: px trong Ô khung 1, đọc trên ảnh thước do lệnh `python3 do_quai.py thuoc <ảnh> <ra.png>` tạo.
+Không có đầu tách khỏi thân (Vại Ma): ghi 0 0. Kết quả lưu nguon/quai_moi/do/<tên>.json; thoát mã 1 nếu có mục KHÔNG ĐẠT."""
+import sys,os,json,numpy as np
+from PIL import Image,ImageDraw
+R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'
+def mo(p):
+  im=Image.open(p).convert('RGB');a=np.array(im).astype(float);g=np.median(a[:8].reshape(-1,3),0);return im,a,g
+if sys.argv[1]=='thuoc':
+  im,a,g=mo(sys.argv[2]);w,h=im.width//4,im.height//3;k=1100/h;c=im.crop((0,0,w,h)).resize((int(w*k),1100));d=ImageDraw.Draw(c);b=max(1,h//48)
+  for t in range(0,h,b):
+    y=int(t*k);d.line((0,y,c.width,y),fill=(255,255,0) if t//b%5==0 else (150,150,95));t//b%5==0 and d.text((2,y),str(t),fill='white')
+  c.save(sys.argv[3]);sys.exit()
+P,N,CAO,DINH,CAM=sys.argv[1],sys.argv[2],float(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5])
+im,a,g=mo(P);w,h=im.width//4,im.height//3;M=np.abs(a-g).max(2)>24;M[int(im.height*.8):,int(im.width*.86):]&=((a.max(2)-a.min(2))[int(im.height*.8):,int(im.width*.86):]>14)|(a.mean(2)[int(im.height*.8):,int(im.width*.86):]<g.mean())  # bỏ dấu sao Gemini
+O=[M[i//4*h:i//4*h+h,i%4*w:i%4*w+w] for i in range(12)];bb=[]
+for o in O:
+  y=np.where(o.sum(1)>3)[0];x=np.where(o.sum(0)>3)[0];bb.append((x.min(),y.min(),x.max(),y.max()))
+chan=bb[0][3];than=chan-(DINH if CAM else bb[0][1]);K=[]
+def ghi(t,v,dk,chuan):K.append([t,v,bool(dk),chuan])
+if CAM:ghi('đầu / chiều cao',round((CAM-DINH)/than*100,1),38<=(CAM-DINH)/than*100<=46,'38 đến 46 %')
+ghi('độ nét: px nguồn / px trên iPhone',round(than/(CAO*1.5),2),than/(CAO*1.5)>=1,'từ 1,00')
+le=min(min(x0,w-1-x1,h-1-y1,y0) for x0,y0,x1,y1 in bb)/h*100;ghi('chừa mép ô, chỗ hẹp nhất',round(le,1),le>=.5,'từ 0,5 %')
+dc=max(abs(bb[i][3]-(bb[0][3] if i<4 else bb[6][3] if i<8 else bb[8][3])) for i in(1,2,6,7,8,9))/than*100;ghi('chân lệch mặt đất giữa các khung',round(dc,1),dc<=2.5,'tới 2,5 %')
+dt=abs((bb[8][3]-bb[8][1])-(bb[0][3]-bb[0][1]))/than*100;ghi('cỡ người khung 9 so với khung 1',round(dt,1),dt<=4,'lệch tới 4 %')
+def giong(i,j):
+  s=lambda o,b:o[max(0,b[1]):b[3]+1,max(0,b[0]):b[2]+1];p,q=s(O[i],bb[i]),s(O[j],bb[j]);H,W=max(p.shape[0],q.shape[0]),max(p.shape[1],q.shape[1]);A,B=np.zeros((H,W),bool),np.zeros((H,W),bool);A[H-p.shape[0]:,:p.shape[1]]=p;B[H-q.shape[0]:,:q.shape[1]]=q;return (A&B).sum()/(A|B).sum()*100
+u=giong(6,7);ghi('khung tụ đòn giống khung ra đòn',round(u),u<=85,'tới 85 %')
+px=a[:h,:w][O[0]];L=px.mean(1);sang=L.mean();ghi('độ sáng trung bình',round(sang),55<=sang<=150,'55 đến 150')
+ghi('độ đậm viền (điểm tối nhất)',round(np.percentile(L,3)),np.percentile(L,3)<=32,'tới 32')
+print(f'{N}: thân {than:.0f} px nguồn, {CAO:.0f} px trong game, đầu {(CAM-DINH)/than*CAO:.0f} px')
+for t,v,ok,c in K:print(('ĐẠT      ' if ok else 'KHÔNG ĐẠT'),t,'=',v,'| chuẩn',c)
+dat=all(k[2] for k in K);os.makedirs(R+'nguon/quai_moi/do',exist_ok=True);json.dump({'dat':dat,'cao':CAO,'dau_px_game':round((CAM-DINH)/than*CAO,1),'muc':{k[0]:[k[1],k[2]] for k in K}},open(R+f'nguon/quai_moi/do/{N}.json','w'),ensure_ascii=False,indent=1);sys.exit(0 if dat else 1)

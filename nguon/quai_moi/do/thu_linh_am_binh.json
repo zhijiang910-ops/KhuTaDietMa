@@ -1,0 +1,39 @@
+{
+ "dat": false,
+ "cao": 122.0,
+ "dau_px_game": 40.0,
+ "muc": {
+  "đầu / chiều cao": [
+   32.8,
+   false
+  ],
+  "độ nét: px nguồn / px trên iPhone": [
+   1.11,
+   true
+  ],
+  "chừa mép ô, chỗ hẹp nhất": [
+   1.4,
+   true
+  ],
+  "chân lệch mặt đất giữa các khung": [
+   1.0,
+   true
+  ],
+  "cỡ người khung 9 so với khung 1": [
+   0.5,
+   true
+  ],
+  "khung tụ đòn giống khung ra đòn": [
+   60,
+   true
+  ],
+  "độ sáng trung bình": [
+   67,
+   true
+  ],
+  "độ đậm viền (điểm tối nhất)": [
+   10,
+   true
+  ]
+ }
+}

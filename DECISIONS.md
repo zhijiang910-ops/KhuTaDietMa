@@ -58,3 +58,7 @@ Luật 8 trong `VFX_STANDARD.md`. Phục Ma dùng đầu hổ. Bàn tay chưởn
 
 ## 31/12: Remake không bám bản cũ (chủ game)
 "nói chung là remake mà, bộ kỹ năng skill cũng sẽ đổi hết từ từ, mày đừng có bám theo cái cũ nữa". Vai quái, cách đánh, thành phần map, bộ chiêu được thiết kế lại thẳng cho Remake, không cần xin phép vì khác bản cũ. Vẫn giữ: báo rõ đã đổi gì, số liệu mới ghi TẠM, không merge main khi chưa duyệt. Test parity với bản cũ chỉ còn dùng cho phần lõi trận đấu; chỗ cố ý đổi thì tách bằng cờ `__rngParity`.
+
+## 31/12/2026 · Đo trước, đạt mới vào game (chủ game)
+Ảnh quái, nhân vật mới: PHẢI đo ra số trước, đạt hết mới đóng gói và đưa vào game. Không kết luận bằng cảm giác. Công cụ `cong_cu/claude/phuc_ma/do_quai.py` (tỉ lệ đầu 38-46 %, độ nét, chừa mép, chân lệch, cỡ giữa các khung, khung đòn trùng nhau, độ sáng, viền); `dong_goi_quai.py` từ chối nếu chưa đạt. Báo cáo cho chủ game phải kèm số đo.
+Chuẩn tỉ lệ đầu lấy từ: nhân vật chính 39,6 %, Cương Thi 42,4 %, Kẻ Dắt Xác 42,5 %, Người Giấy 39,5 %. Thủ Lĩnh Âm Binh bản đầu 32,8 % = KHÔNG ĐẠT, chờ vẽ lại (đang để tạm trong game).

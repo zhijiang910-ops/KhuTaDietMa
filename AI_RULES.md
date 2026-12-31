@@ -123,3 +123,6 @@ ART DIRECTION LOCK (08/12, chủ game duyệt): bắt buộc phân loại theo s
 - Quy trình: Story/Level Design → đối chiếu tỷ lệ nhân vật, camera, hitbox và world thực tế → concept mỹ thuật → chủ game duyệt → collision overlay trên đúng ảnh master, đo diện tích đi được và kiểm điểm nghẽn → playtest Map Studio hoặc công cụ tương đương → tích hợp và benchmark. Không dùng tỷ lệ diện tích giả định làm bằng chứng nghiệm thu.
 - Context First, Environmental Logic/Storytelling, Combat First, Readability First, Collision Review First, Performance First: giữ bối cảnh hợp lý, đạo cụ có mục đích, đủ chỗ đánh/né/gom quái, ưu tiên khả năng quan sát và không suy giảm FPS so baseline tương đương. Không hy sinh bối cảnh để ép toàn bộ ải vào một sân chung.
 - Action Roguelike là trọng tâm: cốt truyện qua Trấn Tà Lệnh lần đầu vào map, thu nhỏ về Cáo Thị hiện có; tối đa 3 slot, nhiệm vụ chỉ hỗ trợ chiến đấu. Tận dụng Dị Sự hiện có, không tự thêm NPC giao nhiệm vụ, chuỗi nhiệm vụ MMORPG hay hệ thống chồng chéo. Chi tiết UI, thưởng, số quái và kích thước world chưa duyệt phải ghi là đề xuất, không tự khóa.
+
+## Đo trước khi đưa art vào game (chủ game 31/12)
+Nhận ảnh mới là đo ngay bằng `cong_cu/claude/phuc_ma/do_quai.py`, đạt mới đóng gói. Không đạt thì báo số và đưa prompt sửa, KHÔNG đưa vào game. Cấm nói "ổn" khi chưa có số. Chi tiết: `DECISIONS.md` mục 31/12.
