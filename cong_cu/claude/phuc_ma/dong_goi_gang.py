@@ -21,11 +21,14 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('D3_trung_gian',3.45,[('bay2b',('trai',-72),.40),('dam1b',('trai',-68),.43)]),
  ('D4a_lien_hoan',1.73,[('lh1',('chan',-56),.39),('lh2',('chan',-56),.39),('lh3',('chan',-56),.39),('lh4',('chan',-56),.42)]),
  ('D4b_lien_hoan',1.73,[('lh5',('chan',-56),.39),('lh6',('chan',-56),.43),('lh7',('chan',-56),.39),('lh8',('trai',-80),.38)])]
+# chỉnh tỉ lệ từng khung cho CỠ ĐẦU bằng khung đứng 1 (đo bằng do_dau.py; > 1 = đầu đang to, thu thêm). Thêm khung mới phải đo lại
+KD={'dung2':.985,'chay1':1.01,'chay2':1.02,'chay3':.99,'chay5':.98,'chay6':.98,'a1':.99,'a2':1.02,'b1':.99,'b2':.99,'da1':.965,'da2':.965,'da3':.965,'phanh':1.02,'x2':1.01,
+ 'nem1':1.045,'nem2':1.045,'nem3':1.045,'bay1':1.06,'bay2':1.06,'bay3':1.06,'dam1':1.035,'dam2':1.065,'dam3':1.06,'bay2b':1.02,'dam1b':1.04,**{'lh%d'%k:1.048 for k in range(1,9)}}
 F={}
-for f,z,K in L:
+for f,z0,K in L:
   q=key(f+'.png');assert len(q)==len(K),(f,len(q))
   for m,(n,(kieu,px),yt) in zip(q,K):
-    m=thu(m.astype('float32'),z);a=np.array(m);A=a[...,3]>128;x=np.where(A[-9:].any(0))[0];c=np.where(np.diff(x)>4)[0];x=x[:c[0]+1] if len(c) else x
+    z=z0*KD.get(n,1);m=thu(m.astype('float32'),z);a=np.array(m);A=a[...,3]>128;x=np.where(A[-9:].any(0))[0];c=np.where(np.diff(x)>4)[0];x=x[:c[0]+1] if len(c) else x
     ox=px if kieu=='trai' else px-int(x[0]) if kieu=='chan' else px-round((x[0]+x[-1])/2)
     if yt:a=keo5(a,G,round(m.height*yt))
     else:   # nằm ngang: đầu bên trái, tóc/áo chia theo chiều ngang nên xoay ảnh rồi kéo
@@ -36,7 +39,7 @@ for f,z,K in L:
     if n=='da2':al=np.array(m)[...,3]>128;r['fist']=[int(np.where(al[round(m.height*.42):round(m.height*.58)].any(0))[0].max())-10+ox,-round(m.height*.485)]   # mũi bàn chân đá
     if n=='bay2':r['oy']-=25;A_=np.array(m)[...,3]>128;r['fist']=[m.width-8+ox,-m.height-25+round(m.height*.63)]   # đang trên không; điểm đế giày
     if n in('lh2','lh3','lh4','lh5','lh8'):   # đầu nắm đấm của từng cú (đo trên ảnh gốc 1248x832)
-      fx,fy,lx,ty={'lh2':(606,200,355,45),'lh3':(920,162,665,45),'lh4':(1212,290,982,64),'lh5':(306,614,44,460),'lh8':(1165,440,957,435)}[n];r['fist']=[round((fx-lx)/1.73)+ox,round((fy-ty)/1.73)-m.height]
+      fx,fy,lx,ty={'lh2':(606,200,355,45),'lh3':(920,162,665,45),'lh4':(1212,290,982,64),'lh5':(306,614,44,460),'lh8':(1165,440,957,435)}[n];r['fist']=[round((fx-lx)/z)+ox,round((fy-ty)/z)-m.height]
     F[n]=r;print(n,m.size,ox,r.get('fist',''))
 def xep(rec,W):
   x=y=h=0
