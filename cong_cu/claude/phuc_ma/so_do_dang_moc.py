@@ -20,6 +20,7 @@ for i,(t,h,n,p,g1,c1,g2,c2,e1,f1,e2,f2) in enumerate(K):
   for c in(c1,c2):d.ellipse((c[0]-22,c[1]-10,c[0]+34,c[1]+12),fill=(120,76,54))
   d.ellipse((h[0]-52,h[1]-50,h[0]+52,h[1]+50),fill=(226,186,150));d.polygon([(h[0]+50,h[1]-6),(h[0]+66,h[1]+6),(h[0]+50,h[1]+16)],fill=(226,186,150))
   L([(n[0]-14,n[1]+6),e2,f2],(105,108,120),26);d.ellipse((f2[0]-29,f2[1]-27,f2[0]+29,f2[1]+27),fill=(125,128,140))
+  d.ellipse((f1[0]-31,f1[1]-29,f1[0]+31,f1[1]+29),fill=(63,224,192))
   if i in(1,2,3):# hướng đi của nắm đấm
     a=f1;b=K[i+1][9];x,y=b[0]-a[0],b[1]-a[1];l=(x*x+y*y)**.5;x/=l;y/=l;s=(a[0]+x*38,a[1]+y*38);z=(a[0]+x*92,a[1]+y*92);d.line([s,z],fill=(255,255,255),width=6);d.polygon([(z[0]-y*13,z[1]+x*13),(z[0]+y*13,z[1]-x*13),(z[0]+x*24,z[1]+y*24)],fill=(255,255,255))
   d.rectangle((1,1,N-2,N-2),outline=(95,95,105),width=2);ox,oy=i%3*N,i//3*(N+40);W.paste(C,(ox,oy));ImageDraw.Draw(W).text((ox+12,oy+N+8),t,font=F,fill=(235,235,235))

@@ -16,6 +16,7 @@
 - Ảnh ngang 1536x1024, nền xanh thuần #00FF00, 6 dáng, 3 cột 2 hàng. Không chữ, không khung, không bóng, không hiệu ứng, không lửa.
 - Mọi dáng quay sang phải như ảnh 1, CÙNG cỡ đầu. Dáng 1, 2 thấp hơn vì khuỵu gối, KHÔNG phải vì vẽ nhỏ lại.
 - Ở dáng 1, 2, 3, 4 hai bàn chân đứng yên đúng một chỗ. Chân mỗi hàng cùng một mức đất, riêng dáng 5 nhấc khỏi đất một chút.
+- Nắm đấm của tay đấm luôn thấy TRỌN, không bị gối hay đầu che, kể cả lúc hạ thấp ở dáng 1, 2.
 - Các dáng không chạm nhau, không chạm mép.
 - Găng đồng theo ảnh 2: tay GẦN thấy 4 ngón và tấm bát quái, tay XA thấy 4 ngón và 1 ngón cái, cổ tay thẳng, cỡ găng bằng nhau ở mọi dáng.
 - Sọc đỏ chỉ ở chân GẦN người xem.
