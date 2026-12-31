@@ -83,3 +83,6 @@ Người, thú, linh hồn, đồ vật không được cao bằng nhau; chiều
 ### Đầu loài gốc người theo đầu nhân vật chính (chủ game 31/12, THAY cột "Đầu %" ở bảng khuôn loài)
 Người, xác sống, lính xương, người chết thành ma: đầu (kể cả mũ, tóc) trong game bằng đầu main 41,6 px hoặc nhỏ hơn vài px: 35-43 px. Con cao hơn là do thân và chân dài, đầu KHÔNG to theo. Hình nhân, thú, đồ vật, trùm, con cần đầu to: tự do, theo thiết kế. Tinh Anh phóng cả con 1,25 lần là ngoại lệ có chủ ý.
 Đo: Cương Thi 39, Kẻ Dắt Xác 42,5, Thủ Lĩnh mẫu 2 36 px (đạt).
+
+### Số sát thương chung mọi phái (chủ game duyệt 02/01)
+Mỗi quái một số: đòn liền nhau cộng dồn; cháy, độc, chảy máu gộp thành một số nhỏ riêng. Số chồng nhau thì chỉ vẽ số quan trọng hơn (cú mạnh, Trùm, Tinh Anh). Chữ BẠO KÍCH chỉ cho cú từ 240% công trở lên, mỗi 0,5 giây tối đa một chữ. Code `game/view/so_dam.js`, kiểm `cong_cu/claude/remake/so_dam.js`. Chỉ để nhìn, sát thương thật không đổi.

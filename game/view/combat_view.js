@@ -12,7 +12,7 @@ KT.createCombatView = function (V, bus) {
   on('block', () => V.num(V.P.x, V.P.y - 60, 'Chặn', 'd'));
   on('guard.save', () => V.num(V.P.x, V.P.y - 80, 'Hộ Thể!', 'ne'));
   on('heal', p => { if (!p.quiet && p.amount >= 1) V.num(V.P.x, V.P.y - 60, '+' + Math.round(p.amount), 'h'); });
-  on('dot', p => V.num(p.e.x, top(p.e, 10), Math.round(p.amount), 'b'));
+  on('dot', p => { if (!V.PARITY) { if (V.numOn) KT.soDam.them(V.G, p.e, p.amount, { dot: 1, x: p.e.x - side(p.e) * 0.7, y: Math.max(V.eTopY(p.e) + 12, p.e.y - 150) }); return; } V.num(p.e.x, top(p.e, 10), Math.round(p.amount), 'b'); });
   on('player.hurt', p => {/* Cương Thi cào: vệt nhỏ mờ, chỉ khi cào TRÚNG, cả bầy tối đa một vệt mỗi 0,7 giây (chủ game: bầy đông nhìn rối mắt) */
     if (window.QM && p.src && p.src.type === 'cuongthi' && !(V.G.t - V.G._caoT < 0.7)) V.G._caoT = V.G.t, QM.vfx('cao', V.P.x, V.P.y - 40, 40, V.G.t, { al: 0.6, f: p.src.x < V.P.x ? -1 : 1 }); shake(5); V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'); });
   on('player.dot', p => V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'));
@@ -35,7 +35,8 @@ KT.createCombatView = function (V, bus) {
   /* số sát thương: cạnh đỉnh đầu quái, phía xa người đánh, không đè chỗ va chạm;   chỉ dời lúc vẽ (ox, oy) nên không đổi thứ tự số ngẫu nhiên của trận */
   const side = e => (e.x < V.P.x ? -1 : 1) * Math.min(30, 12 + e.r * 0.8), crown = e => Math.min(0, Math.max(V.eTopY(e) - 10, e.y - 170) - top(e, 14));
   on('hit.resolved', ({ e, o, amount: d, crit }) => {
-    V.num(e.x, top(e, 14), Math.round(d), crit || o.detn ? 'c' : o.t === 'm' ? 'm' : 'w', o.swordBasic ? 1 + Math.min(0.45, (V.P.combo || 0) / 120) + (o.numUp || 0) : 1, !!o.big || d >= V.qcP(240) * V.pw(), side(e), crown(e));
+    if (!V.PARITY) { if (V.numOn) KT.soDam.them(V.G, e, d, { crit: crit || o.detn, manh: !!o.big || d >= V.qcP(240) * V.pw(), t: o.t, x: e.x + side(e), y: Math.max(V.eTopY(e) - 10, e.y - 170) }); }
+    else V.num(e.x, top(e, 14), Math.round(d), crit || o.detn ? 'c' : o.t === 'm' ? 'm' : 'w', o.swordBasic ? 1 + Math.min(0.45, (V.P.combo || 0) / 120) + (o.numUp || 0) : 1, !!o.big || d >= V.qcP(240) * V.pw(), side(e), crown(e));
     if (!o.swordBasic || V.LOWFX || !o.cutFx) return;
     if (o.cutFx.n < 1 && V.vok('wx_slash')) o.cutFx.n++;
     else if (o.cutFx.n++ < 3) {
