@@ -25,7 +25,7 @@
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_dat.webp?v=3112pm1';
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=2';
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
-    var f1 = S.fimg = new Image(), fend = function () { if (pend) pend.delete(f1); }; if (pend) pend.add(f1); f1.onload = function () { S.fok = true; fend(); }; f1.onerror = fend; f1.src = 'assets_v2/phuc_ma/vfx_f.webp?v=3';
+    var f1 = S.fimg = new Image(), fend = function () { if (pend) pend.delete(f1); }; if (pend) pend.add(f1); f1.onload = function () { S.fok = true; fend(); }; f1.onerror = fend; f1.src = 'assets_v2/phuc_ma/vfx_f.webp?v=7';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
@@ -150,15 +150,15 @@
   /* F Liên Hoàn Phục Ma Quyền: a lấy đà, b nhịp mỗi cú, n số cú; f khung từng cú (số âm: mượn cú đấm vươn của đòn thường) */
   var LH = S.LH = { a: 0.09, b: 0.082, n: 10, e: 1.43, f: [1, 4, 1, 2, -2, 3, 1, -1, 1, 2] };
   /* F: bão nắm đấm theo từng cú, rồi cú móc kéo cột lửa lên. Vẽ trên quái, sau đó vẽ lại người lên trên cùng nên không bao giờ che nhân vật */
-  S.lienVe = function (c, G, P, HERO) {
+  S.lienVe = function (c, G, P, HERO, tren) {/* tren: lượt vẽ trên lớp số sát thương, chỉ dành cho mãnh hổ */
     var q = P && P._pc; if (!S.fok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, x = P.x, y = P.y + SINK, W, a;
-    if (n < 0 || n > T + 0.5) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    if (n < 0 || n > T + 0.75 || !tren !== n < T) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (n < T) { if (P.dashT > 0) { c.restore(); return; }
-      i = Math.floor(n / LH.b); u = n / LH.b - i; k = 0.37 * (i % 2 ? 1 : 0.94); W = 512 * k; c.translate(x + d * (150 + 34 * u), y - 70 + (i % 3 - 1) * 5); c.scale(d, i % 2 ? 1 : -1); c.rotate((i % 2 ? 1 : -1) * 0.05); c.scale(1, i % 2 ? 1 : -1); c.globalAlpha *= 0.9 - 0.25 * u;
+      i = Math.floor(n / LH.b); u = n / LH.b - i; k = 0.37 * (i % 2 ? 1 : 0.94); W = 512 * k; c.translate(x + d * (150 + 34 * u), y - 70 + (i % 3 - 1) * 5); c.scale(d, i % 2 ? 1 : -1); c.rotate((i % 2 ? 1 : -1) * 0.05); c.scale(1, i % 2 ? 1 : -1); c.globalAlpha *= 0.84 - 0.24 * u;
       c.drawImage(S.fimg, i % 3 * 512, 0, 512, 440, -478 * k, -230 * k, W, 440 * k);
     } else { u = n - T - 0.12; if (u < 0) { c.restore(); return; }/* bắt đầu ngay trước lúc nắm đấm lên hết tầm */
-      i = u < 0.06 ? 0 : u < 0.18 ? 1 : 2; a = i === 2 ? Math.max(0, 1 - (u - 0.18) / 0.2) : 1; if (!q.mx) { q.mx = x + d * 40; q.my = y - 118; }
-      k = 0.44; c.translate(q.mx, q.my - (i ? 14 : 0)); c.scale(d, 1); c.globalAlpha *= a; c.drawImage(S.fimg, i * 512, 512, 512, 512, -330 * k, -130 * k, 512 * k, 512 * k); }
+      i = u < 0.07 ? 0 : u < 0.33 ? 1 : 2; a = i === 2 ? Math.max(0, 1 - (u - 0.33) / 0.24) : 1; if (!q.mx) { q.mx = x + d * 72; q.my = y + 10; }
+      k = 0.39; c.translate(q.mx, q.my); c.scale(d, 1); c.globalAlpha *= a * 0.9; c.drawImage(S.fimg, i * 512, 512, 512, 512, -215 * k, -490 * k, 512 * k, 512 * k); }
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }
   };
   function q0(q, P) { return q.dam ? (P.moving ? 0.38 : 0.5) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }

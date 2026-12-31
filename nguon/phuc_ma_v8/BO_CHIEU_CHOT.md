@@ -24,5 +24,5 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 ## Biểu tượng phái và VFX (chủ game chốt 31/12)
 - Biểu tượng cố định của Phục Ma: con HỔ đồng chạm vằn, nanh phát sáng của đòn C (`goi_gpt/19_BIEU_TUONG_HO.png`, chủ game chọn) + TRÀNG HẠT + nắm tay TRẦN. VFX quyền KHÔNG vẽ găng, đổi găng không phải đổi VFX. BỎ hẳn đầu hổ cũ (huy hiệu `17_HUY_HIEU_PHUC_MA.png`, `F_dau_ho_gpt_DE_DANH.png`).
 - Không khoét, cắt, dán găng vào VFX bằng code (đã thử, chủ game chê xấu).
-- Chiêu F: VFX là QUYỀN PHONG xé gió, sóng chấn động nén khí bốc lửa; không vẽ tay, găng hay hổ. Đang tạm dùng hình bát quái, chờ hình theo `goi_gpt/PROMPT_VFX_F_HO.md`. Hổ để cho đòn C đánh thường, Phục Hổ Hống và huy hiệu phái (mẫu số 3 trong `vfx_qfcv/BIEU_TUONG_4_PHUONG_AN_gpt.webp`).
-- Tiến độ: Q, C xong; F chờ VFX mới; tiếp theo V.
+- Chiêu F XONG (31/12): `vfx_qfcv/F_ho_tay_tran_gpt.webp`, 10 cú = nắm tay trần đeo tràng hạt, cú móc = mãnh hổ lửa vồ lên (vẽ trên lớp số sát thương). Chủ game dặn lửa đừng gắt: sáng .93, đục .9. Bản quyền phong xé gió (`goi_gpt/PROMPT_VFX_F_HO.md`) để dành nếu muốn đổi loạt đấm.
+- Tiến độ: Q, C xong; F xong; tiếp theo V.
