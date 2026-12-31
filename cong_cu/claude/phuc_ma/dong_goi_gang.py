@@ -25,10 +25,12 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('D8_van_suc',3.2,[('vs4',('chan',-56),.38),('vs1',('chan',-56),.38),('vs5',('chan',-56),.38),('vs2',('chan',-56),.44),('vs3',('chan',-56),.44),('vs6',('chan',-56),.38)]),
  # chạy đấm: chân trùng khít 6 khung chạy (số lấy từ tach_chay_dam.py)
  ('D9a_chay_dam_xa_1',3.05,[('xd1',('trai',-65),.38),('xd2',('trai',-53),.38),('xd3',('trai',-71),.38)]),
- ('D9a_chay_dam_xa_2',3.05,[('xd4',('trai',-64),.38),('xd5',('trai',-51),.38),('xd6',('trai',-79),.38)])]
+ ('D9a_chay_dam_xa_2',3.05,[('xd4',('trai',-64),.38),('xd5',('trai',-51),.38),('xd6',('trai',-79),.38)]),
+ ('D9b_chay_dam_gan_1',3.05,[('gd1',('trai',-64),.38),('gd2',('trai',-53),.38),('gd3',('trai',-71),.38)]),
+ ('D9b_chay_dam_gan_2',3.05,[('gd4',('trai',-65),.38),('gd5',('trai',-52),.38),('gd6',('trai',-79),.38)])]
 # chỉnh tỉ lệ từng khung cho CỠ ĐẦU bằng khung đứng 1 (đo bằng do_dau.py; > 1 = đầu đang to, thu thêm). Thêm khung mới phải đo lại
 KD={'dung2':.985,'chay1':1.01,'chay2':1.02,'chay3':.99,'chay5':.98,'chay6':.98,'a1':.99,'a2':1.02,'b1':.99,'b2':.99,'da1':.965,'da2':.965,'da3':.965,'phanh':1.02,'x2':1.01,
- 'nem1':1.045,'nem2':1.045,'nem3':1.045,'bay1':1.06,'bay2':1.06,'bay3':1.06,'dam1':1.035,'dam2':1.065,'dam3':1.06,'bay2b':1.02,'dam1b':1.04,**{'lh%d'%k:1.048 for k in range(1,9)},**{'vs%d'%k:1.045 for k in range(1,7)},**{'vg%d'%k:1.085 for k in range(1,5)},'xd1':1.014,'xd2':1.021,'xd3':.998,'xd4':1.003,'xd5':.996,'xd6':.999}
+ 'nem1':1.045,'nem2':1.045,'nem3':1.045,'bay1':1.06,'bay2':1.06,'bay3':1.06,'dam1':1.035,'dam2':1.065,'dam3':1.06,'bay2b':1.02,'dam1b':1.04,**{'lh%d'%k:1.048 for k in range(1,9)},**{'vs%d'%k:1.045 for k in range(1,7)},**{'vg%d'%k:1.085 for k in range(1,5)},'xd1':1.014,'xd2':1.021,'xd3':.998,'xd4':1.003,'xd5':.996,'xd6':.999,'gd1':1.012,'gd2':1.019,'gd3':.998,'gd4':1.001,'gd5':.995,'gd6':.998}
 import cv2
 def chinh_do(a,g=None):   # kéo màu đỏ (đai, sọc, dây tay) về đúng khung đứng; g=None thì trả màu mẫu
     o=a[...,3]>220;Lb=cv2.cvtColor((a[...,:3]/255).astype('float32'),cv2.COLOR_RGB2LAB);l,x,y=Lb[...,0],Lb[...,1],Lb[...,2];h=np.degrees(np.arctan2(y,x))
@@ -118,7 +120,7 @@ ten=list(F);rec=[F[n] for n in ten];A=xep(rec,2048);O=R+'game/assets_v2/phuc_ma/
 i=lambda *a:[ten.index(n) for n in a]
 an={'idle':{'f':i('dung1',*['tho%d'%k for k in range(1,SO)]),'ms':[170]*SO},'run':{'f':i(*['chay%d'%k for k in range(1,7)]),'ms':[80]*6},'run_stop':{'f':i('phanh','dung1'),'ms':[150,140]},
  'punch_left':{'f':i('a1','a2'),'ms':[60,240]},'punch_right':{'f':i('lh1','b2'),'ms':[60,240]},'kick':{'f':i('da1','da2','da3'),'ms':[120,200,100]},'hit':{'f':i('dau1','dau2'),'ms':[170,250]},
- 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'bay':{'f':i('bay1','bay2','bay2b','bay3'),'ms':[70,200,70,130]},'dam':{'f':i('dam1','dam1b','dam2','dam3'),'ms':[90,50,220,130]},'lien':{'f':i(*['lh%d'%k for k in range(1,9)]),'ms':[90]*8},'slam':{'f':i('x1','x2'),'ms':[380,420]},'dapgang':{'f':i('vg1','vg2','vg3','vg4'),'ms':[150,60,300,190]},'cdx':{'f':i(*['xd%d'%k for k in range(1,7)]),'ms':[80]*6},'vansuc':{'f':i('vs1','vs2','vs3','vs5','vs6'),'ms':[80,110,170,160,300]}}
+ 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'bay':{'f':i('bay1','bay2','bay2b','bay3'),'ms':[70,200,70,130]},'dam':{'f':i('dam1','dam1b','dam2','dam3'),'ms':[90,50,220,130]},'lien':{'f':i(*['lh%d'%k for k in range(1,9)]),'ms':[90]*8},'slam':{'f':i('x1','x2'),'ms':[380,420]},'dapgang':{'f':i('vg1','vg2','vg3','vg4'),'ms':[150,60,300,190]},'cdx':{'f':i(*['xd%d'%k for k in range(1,7)]),'ms':[80]*6},'cdg':{'f':i(*['gd%d'%k for k in range(1,7)]),'ms':[80]*6},'vansuc':{'f':i('vs1','vs2','vs3','vs5','vs6'),'ms':[80,110,170,160,300]}}
 D={'f':[[*r['p'],*r['im'].size,r['ox'],r['oy'],*r.get('fist',[])] for r in rec],'an':an}
 # ---- VFX A, B tả thực: mỗi khung 2 lớp (sau người, trước người), điểm gốc = đầu nắm đấm, 2 px ảnh = 1 px sprite
 sys.argv=['x','/tmp'];os.chdir(R)

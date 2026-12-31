@@ -5,11 +5,10 @@ Nhánh `remake-2.0`. Không đẩy `main`, không gọi PixelLab, không tạo P
 Unit 20/20, p0 14/14, parity quyen_kit lệch 0. Đo bằng `cong_cu_kiem/truot.js` (px dời khi hình không phải khung chạy): F từ 170-200 còn 25 px, là cú lao cuối có chủ ý; giữ phím chạy lúc bấm F từ 77 còn 28. Clip `nguon/tham_chieu/pm_f_ho_quyen_31-12.mp4` (phải, trái, rồi chậm 3 lần), chờ chủ game xem.
 
 ## Trượt chân khi chạy
-A B: XONG phần hình tay XA (`bo_gang/D9a_chay_dam_xa.png`, clip `cdx`, chân trùng khít 6 khung chạy), đo còn 0 px. B đang mượn tay xa; có tấm tay GẦN bản tay ngắn thì tách bằng `tach_chay_dam.py`, thêm khung `gd1..6` + clip `cdg` trong `dong_goi_gang.py`, `hero_pm.js` tự dùng.
+A B: XONG cả hai tay (`bo_gang/D9a_chay_dam_xa.png` clip `cdx`, `D9b_chay_dam_gan.png` clip `cdg`), chân trùng khít 6 khung chạy, đo còn 0 px.
 C (đá) lúc chạy còn trượt ~50 px mỗi cú, chưa có hình. Quay: `chay_ab.js`.
 
 ## Chờ hình
-1. Chạy đấm tấm B (tay GẦN): chờ bản tay ngắn, ảnh 68 + 67, prompt cuối `PROMPT_CHAY_DAM.md`.
 2. Hổ quyền F: ĐÃ VÀO GAME (31/12, `vfx_qfcv/F_ho_quyen_tach_gpt.png`, `dong_goi_f_ho.py`): gồng lửa một tay 3 cỡ, chớp, hổ bật, gầm, rã. Trong game bỏ dáng tóc dựng hai tay (`vansuc` 1), gồng 0,28 giây. Chờ chủ game xem clip.
 3. Dáng 4 vận sức: `PROMPT_DANG_4.md`: 57, 11, 1. Có thì thêm vào giữa dáng 3 và 5 của `vansuc`.
 4. Ấn + vuốt (`PROMPT_AN_VUOT.md`: 55, 50), hổ hống (`PROMPT_HO_HONG.md`: 56, 25). Chủ game chưa nhận nội dung hai prompt này.
