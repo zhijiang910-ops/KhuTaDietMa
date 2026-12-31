@@ -43,3 +43,13 @@ Hàng 1: (1) đứng yên, (2) đứng yên, con mắt liếc, ván nghiêng nh�
 Hàng 2: (5) trên không, chân co, dải vải bay lên, (6) tiếp đất nặng, gối khuỵu sâu, (7) tụ đòn: ngả hẳn ra sau, mắt trợn, (8) ra đòn: lao húc, tấm ván ngả về trước gần 45 độ, hai chân đạp phía sau.
 Hàng 3: (9) dừng lại, dựng ván lên, (10) trúng đòn: ván nứt, mảnh gỗ văng, (11) ván vỡ đôi, tay chân buông thõng, (12) đống ván vụn và vải liệm trên đất.
 Độ phân giải cao nhất.
+
+
+## 7. Huyết Thi, mini boss map 1 (4 ý tưởng) · kèm CUONG_THI_mau.png, THU_LINH_AM_BINH_mau4.png
+```
+Hai ảnh kèm là quái đã có trong game, chỉ để lấy NÉT VẼ và độ chi tiết. Thiết kế mini boss cuối map "Hoang Thôn Nghĩa Địa" cùng game: HUYẾT THI, cái xác chôn nhầm đất dữ, da lột hết còn thịt đỏ sẫm, sống dậy vì uống máu.
+Vẽ 4 phương án khác nhau, xếp 1 hàng ngang, 4 ô bằng nhau, đánh số 1 đến 4 ở góc ô, nền xám trơn #808080, không bóng. Nhìn nghiêng, quay mặt sang TRÁI, đứng yên, trọn người trong ô, bốn con cao bằng nhau.
+Bắt buộc ở cả 4: vóc người cao lớn, vai rộng, lưng hơi gù, hai tay dài quá gối, móng vuốt lớn; đầu kể cả tóc chiếm khoảng 27% chiều cao; thịt đỏ máu sẫm lộ gân, vài chỗ thấy xương; mắt trắng đục; còn quấn vải liệm trắng ngà thấm máu rách tả tơi; tóc đen bết lưa thưa.
+Khác nhau ở MỘT điểm nhận dạng: (1) một cánh tay phình to gấp đôi, vuốt dài; (2) dây thừng khiêng quan còn quấn ngang người, kéo theo một mảnh ván quan tài; (3) miệng rách tới mang tai, lưỡi dài, ngực thủng một lỗ rỉ máu; (4) bảy cây đinh quan tài đóng dọc lưng và vai.
+Đây là mini boss, KHÔNG phải vua: không mũ miện, không áo giáp, không áo choàng, không vàng ngọc, không cánh, không lửa, không hào quang. Đáng sợ nhờ vóc dáng và da thịt, không nhờ phụ kiện. Độ phân giải cao nhất.
+```
