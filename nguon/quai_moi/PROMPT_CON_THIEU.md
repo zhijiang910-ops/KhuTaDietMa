@@ -1,12 +1,14 @@
 # Prompt các con Hoang Thôn còn thiếu (31/12/2026)
 Thứ tự: 1 Thủ Lĩnh · 2 Ma Nữ · 3 Kẻ Dắt Xác (4 khung đi) · 4 Đèn Lồng (dáng đứng) · 5 Huyết Thi Vương (ý tưởng) · 6 Ván Quan Tài. Mỗi con mở cuộc trò chuyện mới, kèm đúng ảnh ghi ở đầu.
 
-## 1. Thủ Lĩnh Âm Binh, 12 khung · kèm THU_LINH_AM_BINH_mau3.png
-Nhân vật này đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ và tỉ lệ cơ thể trong ảnh: cao gầy, tay chân là xương, đầu kể cả nón chiếm 30% chiều cao. Vẽ sprite sheet 12 khung. Lưới 4 cột x 3 hàng, các ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không số, không bóng, không hiệu ứng. Nhìn nghiêng, quay mặt sang TRÁI. 12 khung cùng cỡ đầu, cùng cỡ người, chân đứng trên cùng một đường ngang. Thương và cờ nằm trọn trong ô.
-Hàng 1: (1) đứng yên y như mẫu, (2) đứng yên, người hạ nhẹ, cờ bay, (3) đi: CHÂN TRÁI bước hẳn ra trước, chân phải duỗi sau, thương nhấc khỏi đất, (4) hai chân sát nhau, người nhô lên.
-Hàng 2: (5) đi: CHÂN PHẢI bước hẳn ra trước, chân trái duỗi sau, (6) hai chân sát nhau, (7) tụ đòn: hạ thấp, hai tay kéo thương lùi hẳn ra sau, mũi thương mới ngang ngực, (8) ra đòn: chồm tới, hai tay duỗi hết, thương nằm ngang, mũi vươn xa sang trái.
-Hàng 3: (9) thu đòn, (10) trúng đòn: giật ngửa, nón bật lên, (11) quỵ gối, bám thương, (12) đổ sập thành đống xương và giáp, nón và cờ rơi bên cạnh.
-Thương luôn ở bàn tay phía trước khi đi, dài bằng nhau ở mọi khung; không vừa thì thu nhỏ đều cả 12 khung. Con mắt đỏ luôn sáng rõ. Độ phân giải cao nhất.
+## 1. Thủ Lĩnh Âm Binh, 12 khung · kèm THU_LINH_AM_BINH_mau4.png
+Nhân vật này đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ và tỉ lệ cơ thể trong ảnh: cao gầy, tay chân là xương, đầu kể cả nón chiếm 30% chiều cao. Vẽ sprite sheet 12 khung của đúng nhân vật này.
+Lưới 4 cột x 3 hàng, các ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không số, không bóng dưới đất, không hiệu ứng. Nhìn nghiêng, quay mặt sang TRÁI. 12 khung cùng cỡ đầu, cùng cỡ người, chân đứng trên cùng một đường ngang. Thương, cờ và đuôi khăn nằm trọn trong ô, không chạm mép.
+Các chi tiết này phải có mặt và ở ĐÚNG MỘT CHỖ trong mọi khung: một mũi tên duy nhất cắm ngực phía trước, lỗ giáp thủng lòi xương sườn, khóa đai đồng giữa bụng, khăn quàng đỏ quấn cổ có HAI đuôi thả sau lưng, con mắt đỏ, lá cờ đỏ sau lưng. Không thêm, không bớt chi tiết. Vết máu giữ nguyên.
+Hàng 1: (1) đứng yên y như mẫu, (2) đứng yên, người hạ nhẹ, cờ và đuôi khăn bay, (3) đi: CHÂN TRÁI bước hẳn ra trước, chân phải duỗi sau, thương nhấc khỏi đất, (4) hai chân sát nhau, người nhô lên.
+Hàng 2: (5) đi: CHÂN PHẢI bước hẳn ra trước, chân trái duỗi sau, (6) hai chân sát nhau, (7) tụ đòn: hạ thấp, hai tay kéo thương lùi hẳn ra sau, mũi thương mới ngang ngực, (8) ra đòn: chồm tới, hai tay duỗi hết, thương nằm ngang, mũi vươn xa sang trái, đuôi khăn bay thẳng ra sau.
+Hàng 3: (9) thu đòn, đứng dậy kéo thương về, (10) trúng đòn: giật ngửa, nón bật lên, (11) quỵ gối, bám vào thương, (12) đổ sập thành đống xương và giáp, nón và cờ rơi bên cạnh.
+Khung 3 và 5 phải đổi chân rõ ràng. Khung 7 và 8 phải khác nhau rõ rệt. Thương luôn ở bàn tay phía trước khi đi, dài bằng nhau ở mọi khung; không vừa ô thì thu nhỏ đều cả 12 khung, đừng rút ngắn thương. Xuất ảnh độ phân giải cao nhất.
 
 ## 2. Ma Nữ, 12 khung · kèm MA_NU_mau.png
 Nhân vật này đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ, tỉ lệ, cỡ đầu trong ảnh. Vẽ sprite sheet 12 khung. Lưới 4 cột x 3 hàng, các ô bằng nhau, nền xám trơn #808080, không kẻ ô, không chữ, không số, không bóng. Nhìn nghiêng, quay mặt sang TRÁI. 12 khung cùng cỡ đầu, cùng cỡ người, trọn người và tóc trong ô.

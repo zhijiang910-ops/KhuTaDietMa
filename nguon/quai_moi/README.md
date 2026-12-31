@@ -11,3 +11,4 @@
 - 4 khung đi Kẻ Dắt Xác vẽ lần 1 (31/12): KHÔNG ĐẠT. Khung 1 và 3 giống nhau 88 %, không đổi chân; mọc thêm thẻ gỗ ở ngực và xích thừa sau lưng không có ở các khung khác.
 - Mẫu Ma Nữ và Ván Quan Tài đo 31/12: Ma Nữ cao 112, đầu 42 px (bằng main 41,6) đạt; Quan Tài 120 đạt, phải bỏ chữ giả. Prompt mọi con còn thiếu: `PROMPT_CON_THIEU.md`.
 - `THU_LINH_AM_BINH_mau3.png` (31/12): CHỐT (chủ game chọn), bản dày dạn chiến trận: giáp thủng, tên cắm ngực, khóa đai đồng. Đầu 39 px, vai 34,8 %, eo 20,7 % đạt. Thay mau2.
+- `THU_LINH_AM_BINH_mau4.png` (31/12): như mau3, thay mảnh vải vai bằng khăn quàng lính có hai đuôi. Dùng làm ảnh kèm vẽ 12 khung.
