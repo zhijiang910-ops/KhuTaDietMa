@@ -76,5 +76,9 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 ## 31/12 X, Lướt, hạt châu ĐÃ VÀO GAME (số TẠM)
 - X Phục Ma Trấn Ngục Ấn: bỏ phần đỡ đòn (cộng 12% Máu tối đa, vùng hồi máu, vùng làm chậm), bù bằng sát thương ×1,25; vùng trúng = đúng vết bàn tay trên đất (elip 190 x 118, trước là vòng tròn 220); kích nổ mọi ấn trong vùng; vòng sao Bắc Đẩu dưới đất thay bằng vòng lửa.
 - Lướt Phục Ma Bộ: né và xuyên quái, mỗi con bị xuyên trúng 60% ATK, 1 ấn, có hạt châu. Bỏ giảm 25% sát thương và bỏ bùa nổ. Hình: vệt gió đồng + một vệt ngọc.
-- Hạt châu: tấm `vfx_qfcv/HAT_CHAU_gpt.png` (đủ thường, sáng, cháy 4 khung), mỗi hạt cháy lệch nhịp.
+- Hạt châu: tấm `vfx_qfcv/HAT_CHAU_2_gpt.png` (đủ thường, sáng, cháy 4 khung), mỗi hạt cháy lệch nhịp.
 - Hạt châu thu nhỏ còn 2/3 (chủ game: to quá che quái và nhân vật).
+
+## 31/12 Ấn, vuốt, hổ hống: ý hình (đã gửi chủ game, CHỜ DUYỆT cơ chế 4 nội tại + hổ hống)
+- Ấn = con dấu đồng dấu chân hổ, 3 mức theo tầng (mờ, sáng cam, rực cháy), cùng ngôn ngữ với hạt châu. Vuốt = 3 vệt cào chéo. Hống = mặt hổ chính diện sau lưng + vòng chấn dưới đất (khác hổ nghiêng của F, bàn tay của X, mặt Kim Cang của V). Prompt: `PROMPT_AN_VUOT.md`, `PROMPT_HO_HONG.md`.
+- Đề xuất đang chờ: Kim Cang Phá Tà chỉ có tác dụng lên quái đang có ấn; Phục Hổ Trảo +40% sát thương khi bạo kích, mỗi con 0,5 giây/lần; Xả Thân dưới 40% máu +15% sát thương, hút máu 5%; Hổ Hống bật khi từ 3 con áp sát hoặc có Trùm, Tinh Anh, hồi 9 giây, 120%, choáng 0,6.

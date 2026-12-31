@@ -28,7 +28,7 @@
     var m1 = S.mimg = new Image(), md = function () { if (pend) pend.delete(m1); }; if (pend) pend.add(m1); m1.onload = function () { S.mok = true; md(); }; m1.onerror = md; m1.src = 'assets_v2/phuc_ma/vfx_f_ho.webp?v=1';
     var a1 = S.aimg = new Image(), ae = function () { if (pend) pend.delete(a1); }; if (pend) pend.add(a1); a1.onload = function () { S.aok = true; ae(); }; a1.onerror = ae; a1.src = 'assets_v2/phuc_ma/vfx_abc_don.webp?v=1';
     var v1 = S.nimg = new Image(), ve1 = function () { if (pend) pend.delete(v1); }; if (pend) pend.add(v1); v1.onload = function () { S.nok = true; ve1(); }; v1.onerror = ve1; v1.src = 'assets_v2/phuc_ma/vfx_v.webp?v=1';
-    var b1 = S.bimg = new Image(), be = function () { if (pend) pend.delete(b1); }; if (pend) pend.add(b1); b1.onload = function () { S.bok = true; be(); }; b1.onerror = be; b1.src = 'assets_v2/phuc_ma/vfx_hat.webp?v=2';
+    var b1 = S.bimg = new Image(), be = function () { if (pend) pend.delete(b1); }; if (pend) pend.add(b1); b1.onload = function () { S.bok = true; be(); }; b1.onerror = be; b1.src = 'assets_v2/phuc_ma/vfx_hat.webp?v=3';
     var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=2';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
@@ -240,7 +240,7 @@
       a = q + i * 1.0472; sn = Math.sin(a); if (sn >= 0 !== !!truoc) continue; muc = Math.min(2, Math.floor((N - 1 - i) / 6)); bat = (N - 1) % 6 === i && G.t - hT < 0.3 && G.t >= hT ? 1 - (G.t - hT) / 0.3 : 0;
       z = (1 + 0.16 * sn) * (1 + 0.35 * bat); x0 = Math.cos(a) * 56 * (1 + 0.25 * day); y0 = sn * 17 + 5 * Math.sin(G.t * 2.4 + i * 2.1);
       if (muc || bat) { w = (muc === 2 ? 26 : 19) * z; c.globalCompositeOperation = 'lighter'; c.globalAlpha = g0 * (muc === 2 ? 0.5 + 0.12 * Math.sin(G.t * 9 + i) : 0.32); c.drawImage(hao, x0 - w / 2, y0 - w / 2, w, w); c.globalCompositeOperation = 'source-over'; }
-      w = 0.19 * z * (1 + 0.2 * day); c.globalAlpha = g0; var fr = muc < 2 ? muc : 2 + Math.floor(G.t * 11 + i * 1.7) % 4; c.drawImage(S.bimg, fr * 100, 0, 100, 148, x0 - 50 * w, y0 - 108 * w, 100 * w, 148 * w);/* mỗi hạt lệch nhịp lửa */
+      w = 0.19 * z * (1 + 0.2 * day); c.globalAlpha = g0; var fr = muc < 2 ? muc : 2 + Math.floor(G.t * 11 + i * 1.7) % 4; c.drawImage(S.bimg, fr * 108, 0, 108, 124, x0 - 54 * w, y0 - 74 * w, 108 * w, 124 * w);/* mỗi hạt lệch nhịp lửa */
     }
     c.restore();
   };
