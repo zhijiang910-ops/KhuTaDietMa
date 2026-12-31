@@ -28,7 +28,7 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Tiến độ: Q, C xong; F xong; tiếp theo V.
 - Mẫu tham khảo chủ game thích (31/12): hổ lửa nguyên con trong Where Winds Meet, youtube pptZE8f0rQk phút 6:30. Học cái hay (vằn tối trên thân lửa, viền sáng, đủ thân và chân), không chép hình. Đề xuất dùng cho Phục Hổ Hống, chờ chốt.
 - Soi video mẫu (31/12): lúc trúng đòn là chùm lửa trắng nóng nổ TRƯỚC nắm tay, rồi mới hiện đầu hổ trong chùm nổ; lửa bám theo cánh tay; hổ nguyên con phóng riêng bên cạnh; mép màn hình ửng đỏ. Áp cho Phục Hổ Hống và V sau này.
-- Loạt đấm F: chờ hình từng quyền theo `goi_gpt/PROMPT_VFX_F_TUNG_QUYEN.md` (mỗi ô một quyền: bật ra, chạm, tan).
+- Loạt đấm F XONG: `vfx_qfcv/F_tung_quyen_gpt.webp`, mỗi quyền 3 khung bật ra, chạm, tan; gốc lửa dính đầu găng; đấm thẳng xen đấm vòng.
 - Bảng màu lửa Phục Ma (chủ game đề xuất 31/12): vàng cam đỏ + điểm nhấn XANH NGỌC mảnh ở chóp đuôi, khoảng 10%, không lên lõi hay nắm tay (tránh lẫn lửa ma Cửu U).
 - Mẫu hào quang chủ game gửi (31/12, `goi_gpt/23_MAU_HAO_QUANG_V.png`, chỉ tham khảo, không chép hình): hai dải lửa ôm hai bên người chừa trống thân ở giữa, dải xanh ngọc mảnh TÁCH RIÊNG khỏi lửa, mặt nạ lửa lơ lửng cạnh vai. Đề xuất dùng cho V Kim Cang Nộ Mục: mặt Kim Cang giận dữ bằng lửa hiện trên vai.
 - Mẫu đầu hổ lao tới chủ game gửi (31/12, `goi_gpt/24_MAU_DAU_HO_LAO.webp`, chỉ tham khảo, không chép hình): đầu hổ KHỔNG LỒ bằng lửa cỡ hơn thân người, phóng từ cánh tay ra; chỉ mắt, nanh và viền hàm là trắng rực, còn lại là mảng lửa. Đề xuất dùng cho Phục Hổ Hống (thay ý hổ nguyên con đứng cạnh).

@@ -25,7 +25,7 @@
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_dat.webp?v=3112pm1';
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=2';
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
-    var f1 = S.fimg = new Image(), fend = function () { if (pend) pend.delete(f1); }; if (pend) pend.add(f1); f1.onload = function () { S.fok = true; fend(); }; f1.onerror = fend; f1.src = 'assets_v2/phuc_ma/vfx_f.webp?v=8';
+    var f1 = S.fimg = new Image(), fend = function () { if (pend) pend.delete(f1); }; if (pend) pend.add(f1); f1.onload = function () { S.fok = true; fend(); }; f1.onerror = fend; f1.src = 'assets_v2/phuc_ma/vfx_f.webp?v=9';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
@@ -151,26 +151,23 @@
   var LH = S.LH = { a: 0.09, b: 0.082, n: 10, e: 1.43, f: [1, 4, 1, 2, -2, 3, 1, -1, 1, 2] };
   /* F: bão nắm đấm theo từng cú, rồi cú móc kéo cột lửa lên. Vẽ trên quái, sau đó vẽ lại người lên trên cùng nên không bao giờ che nhân vật */
 var LC = [4, -34, 28, -14, 36, -38, 16, -28, 34, 0];/* mỗi quyền xòe một góc, luôn từ găng ra */
-  /* một quyền: bật ra đúng đầu găng của khung đang đấm, đuôi lửa kéo dài nối liền từ găng, tới tầm thì khựng, nổ vòng khí rồi tan */
+  /* một quyền = 3 khung vẽ (bật ra, chạm, tan), gốc lửa dính đúng đầu găng của khung đang đấm. Xen kẽ đấm thẳng (hàng 1) và đấm vòng (hàng 2, lật trên dưới cho đỡ lặp) */
   function quyen(c, i, u, x, y, d) {
-    var f = LH.f[i], A = f === -1 ? D.an.punch_left.f[1] : f === -2 ? D.an.punch_right.f[1] : D.an.lien.f[f], r = D.f[A], hx = (r[6] || 74) * RS, hy = (r[7] || -112) * RS, cuoi = i === LH.n - 1 ? 1.2 : 1;
-    var v = Math.min(1, u / 0.055), ra = 1 - Math.pow(1 - v, 3), g = Math.max(0, (u - 0.08) / 0.08), k = (0.2 + 0.19 * ra) * (1 + 0.1 * Math.max(0, 1 - Math.abs(u - 0.06) / 0.025)) * (1 + 0.1 * g) * cuoi, al = Math.pow(1 - g, 1.4);
-    var xa = 26 + (178 - hx) * ra * (i % 2 ? 1 : 0.9) + 10 * g, dy = LC[i % LC.length] + (hy + 66) * 0.2, C = Math.floor(i + u * 26) % 3 * 512, w = 178 * k/* nắm tay */, noi = Math.max(20, xa - w + 14)/* đuôi: từ găng tới sau nắm tay */;
-    var g0 = c.globalAlpha; c.save(); c.translate(x + d * hx, y + hy); c.scale(d, 1); c.rotate(Math.atan2(dy, Math.max(60, xa)));
-    c.globalAlpha = g0 * 0.92 * al; c.drawImage(S.fimg, C + 150, 120, 170, 220, xa - w - noi, -110 * k, noi, 220 * k); c.drawImage(S.fimg, C + 320, 120, 178, 220, xa - w, -110 * k, w, 220 * k);
-    if (S.cok) { if (u < 0.05) { k = 0.15 * cuoi; c.globalAlpha = g0 * 0.85 * (1 - u / 0.05 * 0.5); c.drawImage(S.cimg, 0, 240, 512, 450, -195 * k, -225 * k, 512 * k, 450 * k); }/* lóe ở găng */
-      if (u > 0.045 && u < 0.145) { var t = (u - 0.045) / 0.1; k = (0.13 + 0.09 * Math.sqrt(t)) * cuoi; c.globalAlpha = g0 * 0.7 * (1 - t * t); c.drawImage(S.cimg, 512, 240, 512, 450, xa - 195 * k, -225 * k, 512 * k, 450 * k); } }/* vòng khí nổ ở điểm chạm */
-    c.restore();
+    var f = LH.f[i], A = f === -1 ? D.an.punch_left.f[1] : f === -2 ? D.an.punch_right.f[1] : D.an.lien.f[f], r = D.f[A], hx = (r[6] || 74) * RS, hy = (r[7] || -112) * RS;
+    var vong = i % 3 === 2, lat = i % 2 ? -1 : 1, j = u < 0.028 ? 0 : u < 0.092 ? 1 : 2, g = Math.max(0, (u - 0.092) / 0.078), k = (vong ? 0.27 : 0.31) * (92 - hx > 0 ? 1 + (92 - hx) / 150 : 1) * (i === LH.n - 1 ? 1.15 : 1);
+    if (j === 1) k *= 1.07 - 0.07 * Math.min(1, (u - 0.028) / 0.03);
+    c.save(); c.translate(x + d * (hx - 5), y + hy); c.scale(d, 1); c.rotate((LC[i] + (hy + 66) * 0.2) / 150); if (vong) c.scale(1, lat); c.globalAlpha *= 0.94 * (1 - g);
+    c.drawImage(S.fimg, j * 512, vong ? 512 : 0, 512, 512, -50 * k, -256 * k, 512 * k, 512 * k); c.restore();
   }
   S.lienVe = function (c, G, P, HERO, tren) {/* tren: lượt vẽ trên lớp số sát thương, chỉ dành cho mãnh hổ */
     var q = P && P._pc; if (!S.fok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, x = P.x, y = P.y + SINK, W, a;
     if (n < 0 || n > T + 0.75 || (tren ? n < T : n > T + 0.2)) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (n < T + (tren ? 0 : 0.2)) { if (P.dashT > 0) { c.restore(); return; }/* mỗi cú đấm một quyền: phóng từ nắm tay, hết tầm thì mờ, cú sau nối vào ở độ cao khác */
-      for (i = 0; i < LH.n; i++) { u = n - i * LH.b; if (u < 0 || u >= 0.16) continue; quyen(c, i, u, x, y, d); }
+      for (i = 0; i < LH.n; i++) { u = n - i * LH.b; if (u < 0 || u >= 0.17) continue; quyen(c, i, u, x, y, d); }
     }
     if (tren) { u = n - T - 0.12; if (u < 0) { c.restore(); return; }/* bắt đầu ngay trước lúc nắm đấm lên hết tầm */
       i = u < 0.07 ? 0 : u < 0.33 ? 1 : 2; a = i === 2 ? Math.max(0, 1 - (u - 0.33) / 0.24) : 1; if (!q.mx) { q.mx = x + d * 72; q.my = y + 10; }
-      k = 0.39; c.translate(q.mx, q.my); c.scale(d, 1); c.globalAlpha *= a * 0.9; c.drawImage(S.fimg, i * 512, 512, 512, 512, -215 * k, -490 * k, 512 * k, 512 * k); }
+      k = 0.39; c.translate(q.mx, q.my); c.scale(d, 1); c.globalAlpha *= a * 0.9; c.drawImage(S.fimg, i * 512, 1024, 512, 512, -215 * k, -490 * k, 512 * k, 512 * k); }
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }
   };
   function q0(q, P) { return q.dam ? (P.moving ? 0.38 : 0.5) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }
