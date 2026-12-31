@@ -30,6 +30,7 @@
     var l1 = S.limg = new Image(), le = function () { if (pend) pend.delete(l1); }; if (pend) pend.add(l1); l1.onload = function () { S.lok = true; le(); }; l1.onerror = le; l1.src = 'assets_v2/phuc_ma/vfx_luot.webp?v=1';
     var y1 = S.yimg = new Image(), ye = function () { if (pend) pend.delete(y1); }; if (pend) pend.add(y1); y1.onload = function () { S.yok = true; ye(); }; y1.onerror = ye; y1.src = 'assets_v2/phuc_ma/vfx_vuot.webp?v=1';
     var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=2';
+    var n1 = S.vcimg = new Image(), ne = function () { if (pend) pend.delete(n1); }; if (pend) pend.add(n1); n1.onload = function () { S.vcok = true; ne(); }; n1.onerror = ne; n1.src = 'assets_v2/phuc_ma/vfx_chau_vo.webp?v=1';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
@@ -159,16 +160,17 @@
     }
     c.restore();
   };
-  /* C2 bung châu: ĐÚNG các hạt đang lơ lửng (cùng hình, cùng cỡ 0,19, cùng chỗ đứng, cùng chiều quay của lienChau) lao ra thành vòng elip thấp tới mép vùng trúng rồi vỡ. truoc=0 nửa sau (dưới quái), 1 nửa trước.
-   * Lúc vỡ đang TẠM dùng chùm nổ vfx_trung có sẵn, chờ tấm hạt nứt vỡ của ChatGPT (goi_gpt/PROMPT_CHAU_NUT_VO.md) */
+  /* C2 bung châu: ĐÚNG các hạt đang lơ lửng (cùng hình, cùng cỡ 0,19, cùng chỗ đứng, cùng chiều quay của lienChau) lao ra thành vòng elip thấp tới mép vùng trúng rồi vỡ. truoc=0 nửa sau (dưới quái), 1 nửa trước. Nứt, nổ, tan: vfx_chau_vo.webp (3 mức x 3 khung ô 160, đường kính hạt 61 như vfx_hat) */
   S.noChau = function (c, z, truoc) {
     if (!S.bok || !(z.N > 0) || z.t > 0.8) return; var t = z.t, u = Math.min(1, t / z.bung), e = 1 - Math.pow(1 - u, 2.4), g0 = c.globalAlpha, i, vo = t - z.vo;
     c.save(); c.translate(z.x, z.y); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     for (i = 0; i < Math.min(6, z.N); i++) {
       var a = z.q + i * 1.0472 + 1.5 * e, s = Math.sin(a), x = Math.cos(a) * (56 + (z.R - 56) * e), y = s * (17 + (z.R * z.dep - 17) * e) - 50 + 36 * e; if (s >= 0 !== !!truoc) continue;
       var muc = Math.min(2, Math.floor((z.N - 1 - i) / 6)), w = 0.19 * (1 + 0.16 * s);
-      if (vo < 0) { var fr = muc < 2 ? muc : 2 + Math.floor(t * 22 + i * 1.7) % 4; c.drawImage(S.bimg, fr * 108, 0, 108, 124, x - 54 * w, y - 74 * w, 108 * w, 124 * w); }
-      else if (vo < 0.18 && S.vok) { var r = D.v[D.vd[Math.min(5, Math.floor(vo / 0.03))]], k = RS / D.vk * (muc === 2 ? 0.62 : muc ? 0.46 : 0.36); c.drawImage(S.vimg, r[0], r[1], r[2], r[3], x + r[4] * k, y + r[5] * k, r[2] * k, r[3] * k); }
+      if (t < z.bung || !S.vcok) { if (vo < 0) { var fr = muc < 2 ? muc : 2 + Math.floor(t * 22 + i * 1.7) % 4; c.drawImage(S.bimg, fr * 108, 0, 108, 124, x - 54 * w, y - 74 * w, 108 * w, 124 * w); } continue; }
+      var o = vo < 0 ? 0 : vo < 0.15 ? 1 : 2, h = o === 1 ? vo / 0.15 : o ? (vo - 0.15) / 0.25 : 0; if (h >= 1) continue;
+      var k = w * (o === 1 ? 0.82 + 0.36 * Math.sqrt(h) : o ? 1.18 + 0.3 * h : 1); c.globalAlpha = g0 * (o === 2 ? 1 - h * h : 1);/* mảnh văng ra xa dần rồi tắt */
+      c.drawImage(S.vcimg, o * 160, muc * 160, 160, 160, x - 80 * k, y - 80 * k + (o === 2 ? 5 * h : 0), 160 * k, 160 * k); c.globalAlpha = g0;
     }
     if (z.m === 3 && S.cok && vo > 0 && vo < 0.22) {/* mốc 108: một đợt lửa bùng (khung vòng lửa của tấm C) đúng mép vòng lúc châu vỡ */
       var q = vo / 0.22, g = 0.93 + 0.09 * Math.sqrt(q), kx = z.R / 228 * g, ky = z.R * z.dep / 123 * g; c.globalCompositeOperation = 'lighter'; c.globalAlpha = g0 * 0.95 * (1 - q * q); c.beginPath(); c.rect(-400, truoc ? 0 : -300, 800, 300); c.clip(); c.drawImage(S.cimg, 512, 690, 512, 310, -256 * kx, -155 * ky, 512 * kx, 310 * ky); }
