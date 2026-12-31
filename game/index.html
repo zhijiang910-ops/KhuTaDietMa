@@ -7302,7 +7302,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pq3"></script><script src="view/hero_pm.js?v=3112u3"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112u1"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pq3"></script><script src="view/hero_pm.js?v=3112u4"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112u1"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8274,7 +8274,7 @@ function tcShieldAdd(v,dur,cap){if(P.pf&&P.pf.tc_pas5&&qcOn()){v*=1.2;if(cap!=nu
 function tcShieldRefresh(){if(P.shield&&P.shield.until>G.t)P.shield.until=G.t+4;if(P.ward&&P.ward.k==='bell')P.ward.until=Math.max(P.ward.until,G.t+1)}
 function tcHeal(f){const v=S.hp*f;P.hp=Math.min(S.hp,P.hp+v);num(P.x,P.y-70,'+'+Math.round(v),'h')}
 function tcP1(f){/* P1 Chu Sa Trấn Hồn: kích nổ ấn (F hoặc C2) hồi Máu + làm mới thời gian khiên */if(!P.pf.chusa)return;tcHeal(f);tcShieldRefresh()}
-/* 31/12 Nội tại Bách Bát Liên Châu (chủ game): mỗi cú trúng quái +3 hạt, có bạo kích +5 (một cú trúng nhiều con vẫn tính một lần). Tối đa 108. Mốc 36: chuỗi hạt thường, 72: sáng nhẹ, 108: rực kèm lửa và Q kế to gấp đôi, xoáy lâu gấp đôi. Ngừng 2 giây thì rụng 10 hạt mỗi giây. Số TẠM */
+/* 31/12 Nội tại Bách Bát Liên Châu (chủ game): mỗi cú trúng quái +3 hạt, có bạo kích +5 (một cú trúng nhiều con vẫn tính một lần). Tối đa 108. Cứ 6 điểm lên một bước: đủ 36 có 6 hạt, tới 72 từng hạt sáng nhẹ, tới 108 từng hạt bốc lửa; đủ 108 thì Q kế to gấp đôi, xoáy lâu gấp đôi. Ngừng 2 giây thì rụng 10 hạt mỗi giây. Số TẠM */
 const PMH={max:108,trung:3,bao:5,nghi:2,rung:10,td:0.2,to:2,lau:2};
 const chauOn=()=>!PARITY&&qcOn()&&!!P.pf.tc_pas2_thattinh;
 function chauTrung(crit){const n=crit?PMH.bao:PMH.trung;P.chauG=G.t;if(P.chauL===G.t){if(n>P.chauN){P.chau=Math.min(PMH.max,P.chau+n-P.chauN);P.chauN=n}return}P.chauL=G.t;P.chauN=n;const c=P.chau||0;P.chau=Math.min(PMH.max,c+n);if(c<PMH.max&&P.chau>=PMH.max){P.chauDay=G.t;sfx('taiji_open',0.4,0.1)}}
@@ -12225,7 +12225,7 @@ const SKD={
  tn_pas5:{s:'Tên nảy hoặc khúc xạ đủ số lần thì cộng minh.',g:['3 đòn thường kế: +30% tốc tên, +25% sát thương','+1 lần nảy'],a:'Bản thân',n:'Không áp dụng',t:['Mỗi 6 lần tên nảy hoặc khúc xạ','Hồi 8 giây']},
  __dash_cung:{s:'Lướt đi và tự bắn một mũi truy dấu.',d:[['Mũi truy dấu',60,1]],a:'Bắn kẻ gần nhất trong 420 px',n:'1 mục tiêu',t:['Nội tại 2: đòn thường kế nảy 2 lần','Nội tại 4: +20% tốc đánh 2 giây']}
 };
-if(!PARITY)SKD.tc_pas2_thattinh={s:'Đánh trúng thì gom hạt châu quanh người, đủ 108 hạt thì Q thành vòng khổng lồ.',g:['+3 hạt mỗi cú trúng, bạo kích +5','Tối đa +20% tốc đánh'],a:'Quanh người',n:'Bản thân',t:['36, 72, 108 hạt: chuỗi hạt sáng dần','Đủ 108: Q kế to và xoáy lâu gấp đôi','Ngừng đánh 2 giây: rụng 10 hạt mỗi giây']};
+if(!PARITY)SKD.tc_pas2_thattinh={s:'Đánh trúng thì gom hạt châu quanh người, đủ 108 hạt thì Q thành vòng khổng lồ.',g:['+3 hạt mỗi cú trúng, bạo kích +5','Tối đa +20% tốc đánh'],a:'Quanh người',n:'Bản thân',t:['Mỗi 6 điểm hiện một hạt, rồi từng hạt sáng lên, bốc lửa','Đủ 108: Q kế to và xoáy lâu gấp đôi','Ngừng đánh 2 giây: rụng 10 hạt mỗi giây']};
 if(!PARITY)SKD.y_bell={s:'Đập găng gọi Kim Cang nộ mục: đánh nhanh, đau và hút máu.',a:'Bản thân, 6 giây',n:'Không đánh trực tiếp',t:['Xóa khống chế, bấm được khi đang bị choáng','+30% tốc đánh, +20% sát thương','Hút máu 8% sát thương gây ra']};
 if(!PARITY)SKD.y3={s:'Bay đá áp sát làm choáng; bấm lại để dậm chân gom quái.',d:[['Cú đá vào mục tiêu',182,1,0,1],['Đá quái trên đường',78,1,0,1],['Dậm chân',80,1,0,1]],a:'Bay tối đa 340 px, dậm kéo trong 240 px',n:'Mọi quái trúng',t:['Choáng 0,8 giây quanh điểm đáp','Tinh Anh, Trùm chặn đường thì dừng sát nó','Dậm: kéo quái về, chậm 50%, khắc 1 ấn']};
 if(!PARITY)SKD.y2={s:'Đấm liên hoàn 10 cú rồi móc ngược hất tung.',d:[['Mỗi cú đấm',40,10,0,1],['Cú móc ngược',190,1,0,1]],a:'Trước mặt, tầm 62 đến 112 px',n:'Mọi quái trong quạt',t:['Không bị khống chế ngắt khi đang đấm','Cú móc: choáng 0,7 giây, hất tung, nổ ấn','Lướt để ngắt']};

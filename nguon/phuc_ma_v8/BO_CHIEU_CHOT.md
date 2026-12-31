@@ -62,6 +62,6 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 
 ## 31/12 Nội tại Bách Bát Liên Châu ĐÃ VÀO GAME (số TẠM, `PMH`)
 - Mỗi cú trúng +3 hạt, bạo kích +5; một cú trúng nhiều con chỉ tính một lần. Tối đa 108, đủ thì +20% tốc đánh. Ngừng 2 giây rụng 10 hạt/giây. Đo: chỉ đánh thường đầy sau 26 giây, có thêm F đầy sau 9 giây.
-- Hình (theo ý chủ game, quả cầu lơ lửng quanh người): 1 hạt vẽ = 18 hạt tích. 36: 2 hạt thường, 72: 4 hạt sáng nhẹ, 108: 6 hạt rực có lửa. Đuôi lửa đang mượn `vfx_f_quyen`, chờ tấm riêng (`PROMPT_HAT_CHAU.md`).
+- Hình (theo ý chủ game, quả cầu lơ lửng quanh người): cứ 6 điểm một bước (chủ game chốt): 6-36 hiện lần lượt 6 hạt, 42-72 lần lượt từng hạt sáng nhẹ, 78-108 lần lượt từng hạt bốc lửa; hạt vừa lên mức thì phồng chớp. Đuôi lửa đang mượn `vfx_f_quyen`, chờ tấm riêng (`PROMPT_HAT_CHAU.md`).
 - Đủ 108: nút Q viền lửa, Q kế to gấp đôi, xoáy lâu gấp đôi, ném cách người tối thiểu 190 px, tiêu hết hạt, vòng khổng lồ không tự tích hạt.
 - Thay nội tại Thất Tinh Hộ Thể (giữ id `tc_pas2_thattinh` để không lệch bản lưu), mở sẵn từ đầu.

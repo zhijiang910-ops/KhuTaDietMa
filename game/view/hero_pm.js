@@ -211,19 +211,19 @@
     }
     c.restore();
   };
-  /* Nội tại Bách Bát Liên Châu: hạt châu lớn lơ lửng quay quanh người, 1 hạt vẽ = 18 hạt tích (36: 2 hạt, 72: 4 hạt sáng nhẹ, 108: 6 hạt rực, đuôi lửa bốc lên).
+  /* Nội tại Bách Bát Liên Châu: hạt châu lớn lơ lửng quay quanh người, cứ 6 điểm là một bước: 6-36 hiện lần lượt 6 hạt, 42-72 lần lượt từng hạt sáng nhẹ, 78-108 lần lượt từng hạt bốc lửa. Hạt vừa lên mức thì phồng chớp một cái.
    * truoc=0: nửa sau, vẽ dưới người; 1: nửa trước */
-  var hao = null;
+  var hao = null, hN = 0, hT = -9;
   S.lienChau = function (c, rs, G, P, truoc) {
-    var n = P.chau || 0, N = Math.floor(n / 18 + 0.001), le = n / 18 - N, i, a, sn, z, w, x0, y0, al, muc = n >= 108 ? 2 : n >= 72 ? 1 : 0, m = rs / RS, q = G.t * (muc === 2 ? 2.7 : 2); if (!S.bok || n <= 0 || P.deadAt) return;
+    var n = P.chau || 0, N = Math.floor(n / 6 + 0.001), i, a, sn, z, w, x0, y0, muc, bat, m = rs / RS, q = G.t * 2.2; if (N !== hN) { hT = N > hN ? G.t : -9; hN = N; } if (!S.bok || N < 1 || P.deadAt) return;
     if (!hao) { hao = document.createElement('canvas'); hao.width = hao.height = 48; var g = hao.getContext('2d'), r = g.createRadialGradient(24, 24, 2, 24, 24, 24); r.addColorStop(0, 'rgba(255,200,90,1)'); r.addColorStop(0.45, 'rgba(255,125,35,.42)'); r.addColorStop(1, 'rgba(255,80,10,0)'); g.fillStyle = r; g.fillRect(0, 0, 48, 48); }
     var g0 = c.globalAlpha, day = P.chauDay ? Math.max(0, 1 - (G.t - P.chauDay) / 0.45) : 0; c.save(); c.translate(0, -50 * m); c.scale(m, m); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-    for (i = 0; i < Math.min(6, N + (le > 0.05 ? 1 : 0)); i++) {
-      a = q + i * 1.0472; sn = Math.sin(a); if (sn >= 0 !== !!truoc) continue; al = i < N ? 1 : 0.25 + 0.5 * le;/* hạt đang tụ: mờ và nhỏ, đầy dần */
-      z = (1 + 0.16 * sn) * (i < N ? 1 : 0.5 + 0.5 * le); x0 = Math.cos(a) * 56 * (1 + 0.25 * day); y0 = sn * 17 + 5 * Math.sin(G.t * 2.4 + i * 2.1);
-      if (muc) { w = (muc === 2 ? 46 : 31) * z; c.globalCompositeOperation = 'lighter'; c.globalAlpha = g0 * al * (muc === 2 ? 0.75 + 0.15 * Math.sin(G.t * 9 + i) : 0.5); c.drawImage(hao, x0 - w / 2, y0 - w / 2, w, w); c.globalCompositeOperation = 'source-over'; }
+    for (i = 0; i < Math.min(6, N); i++) {
+      a = q + i * 1.0472; sn = Math.sin(a); if (sn >= 0 !== !!truoc) continue; muc = Math.min(2, Math.floor((N - 1 - i) / 6)); bat = (N - 1) % 6 === i && G.t - hT < 0.3 && G.t >= hT ? 1 - (G.t - hT) / 0.3 : 0;
+      z = (1 + 0.16 * sn) * (1 + 0.55 * bat); x0 = Math.cos(a) * 56 * (1 + 0.25 * day); y0 = sn * 17 + 5 * Math.sin(G.t * 2.4 + i * 2.1);
+      if (muc || bat) { w = (muc === 2 ? 46 : 31) * z; c.globalCompositeOperation = 'lighter'; c.globalAlpha = g0 * (muc === 2 ? 0.75 + 0.15 * Math.sin(G.t * 9 + i) : 0.5); c.drawImage(hao, x0 - w / 2, y0 - w / 2, w, w); c.globalCompositeOperation = 'source-over'; }
       if (muc === 2 && S.kok) { w = 0.15 * z * (1 + 0.1 * Math.sin(G.t * 17 + i * 1.7) + 0.4 * day); c.save(); c.translate(x0, y0 + 5 * z); c.rotate(1.5708 + 0.13 * Math.sin(G.t * 6 + i * 2)); c.globalAlpha = g0; c.drawImage(S.kimg, 440, 0, 440, 340, -286 * w, -172 * w, 440 * w, 340 * w); c.restore(); }
-      w = 17 * z * (1 + 0.2 * day); c.globalAlpha = g0 * al; c.drawImage(S.bimg, muc * 48, 0, 48, 48, x0 - w / 2, y0 - w / 2, w, w);
+      w = 17 * z * (1 + 0.2 * day); c.globalAlpha = g0; c.drawImage(S.bimg, muc * 48, 0, 48, 48, x0 - w / 2, y0 - w / 2, w, w);
     }
     c.restore();
   };
