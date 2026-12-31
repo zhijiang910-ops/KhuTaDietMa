@@ -26,8 +26,8 @@
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=2';
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
     var m1 = S.mimg = new Image(), md = function () { if (pend) pend.delete(m1); }; if (pend) pend.add(m1); m1.onload = function () { S.mok = true; md(); }; m1.onerror = md; m1.src = 'assets_v2/phuc_ma/vfx_f_moc.webp?v=5';
+    var a1 = S.aimg = new Image(), ae = function () { if (pend) pend.delete(a1); }; if (pend) pend.add(a1); a1.onload = function () { S.aok = true; ae(); }; a1.onerror = ae; a1.src = 'assets_v2/phuc_ma/vfx_abc.webp?v=1';
     var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=2';
-    var f1 = S.fimg = new Image(), fend = function () { if (pend) pend.delete(f1); }; if (pend) pend.add(f1); f1.onload = function () { S.fok = true; fend(); }; f1.onerror = fend; f1.src = 'assets_v2/phuc_ma/vfx_f.webp?v=11';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
@@ -102,13 +102,11 @@
     for (var i = S.vx.length; i--;) {
       var e = S.vx[i], ms = (G.t - e.t0) * 1000, T = VT[e.a], j = 0, r;
       if (e.G !== G || ms < 0 || ms >= T[2]) { S.vx.splice(i, 1); continue; }
-      if (S.fok && !CU && (e.a === 'attack' || e.a === 'attack2')) {/* A, B: quyền nhỏ bật khỏi găng, cùng hình với chiêu F nhưng ngắn (tầm 80 px). A thẳng, B vòng */
-        if (k) { var o = ms < 25 ? 0 : ms < 125 ? 1 : 2, h = 0.205 * (o === 1 ? 1.08 - 0.08 * Math.min(1, (ms - 25) / 40) : 1); if (ms >= 225) continue;
-          c.save(); c.translate(e.x - 4 * e.d, e.y); c.scale(e.d, 1); c.globalAlpha *= 0.94 * (o === 2 ? 1 - (ms - 125) / 100 : 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-          c.drawImage(S.fimg, o * 512, e.a === 'attack' ? 0 : 512, 512, 512, -50 * h, -256 * h, 512 * h, 512 * h); c.restore(); } continue; }
-      if (S.fok && !CU && e.a === 'attack3' && !k && ms < 260) {/* C: hai dải xanh ngọc mảnh trôi sau đuôi hổ */
-        c.save(); c.translate(e.x + 19 * e.d * Math.min(1, ms / 170), e.y); c.scale(e.d, 1); c.globalAlpha *= 0.85 * Math.min(1, ms / 40) * Math.min(1, (260 - ms) / 110);
-        c.drawImage(S.fimg, 1116, 808, 170, 42, -78 - ms * 0.05, 16, 74, 18); c.rotate(0.12); c.scale(1, -1); c.drawImage(S.fimg, 1116, 808, 170, 42, -62 - ms * 0.05, 14, 60, 15); c.restore(); }
+      if (S.aok && !CU && e.a !== 'hit') {/* A, B, C: khung 1 gió lúc vươn, 2 chạm, 3 tan. Gốc ở mặt trước nắm đấm / đế chân */
+        if (!k) continue; var h9 = e.a === 'attack' ? 0 : e.a === 'attack2' ? 1 : 2, o = ms < 30 ? 0 : ms < 135 ? 1 : 2, g = o === 2 ? (ms - 135) / 95 : 0, h = [0.2, 0.18, 0.175][h9]; if (g >= 1) continue;
+        if (o === 1) h *= 0.8 + 0.2 * Math.min(1, (ms - 30) / 35);
+        c.save(); c.translate(e.x + e.d * (3 + 5 * g), e.y); c.scale(e.d, 1); c.globalAlpha *= 1 - g * g; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+        c.drawImage(S.aimg, o * 300, h9 * 310, 300, 310, -185 * h, -158 * h, 300 * h, 310 * h); c.restore(); continue; }
       while (j < T[1].length - 1 && ms >= T[1][j + 1]) j++;
       r = D.v[D[T[0]][j][k]]; if (!r) continue;
       var s = RS / D.vk, q = T[2] - ms, z = e.sc || 1, u; c.save();
@@ -159,31 +157,26 @@
   /* F Liên Hoàn Phục Ma Quyền: a lấy đà, b nhịp mỗi cú, n số cú; f khung từng cú (số âm: mượn cú đấm vươn của đòn thường) */
   var LH = S.LH = { a: 0.09, b: 0.082, n: 10, e: 1.43, f: [1, 4, 2, 1, 4, 3, 1, 2, 4, 2] };
   /* F: bão nắm đấm theo từng cú, rồi cú móc kéo cột lửa lên. Vẽ trên quái, sau đó vẽ lại người lên trên cùng nên không bao giờ che nhân vật */
-var LC = [4, -34, 28, -14, 36, -38, 16, -28, 34, 0];/* mỗi quyền xòe một góc, luôn từ găng ra */
   /* một quyền = 3 khung vẽ (bật ra, chạm, tan), gốc lửa dính đúng đầu găng của khung đang đấm. Xen kẽ đấm thẳng (hàng 1) và đấm vòng (hàng 2, lật trên dưới cho đỡ lặp) */
-  var QCU = /[?&]fcu=1/.test(location.search), KQ = [0, 0.01, 0.14, 0.14, 0.14, 0.14], KN = [0, 0.008, 0.02, 0.036, 0.084, 0.165], QT = 0.165;/* ?fcu=1: xem lại bản nắm đấm lửa cũ */
+  var KQ = [0, 0.01, 0.14, 0.14, 0.14, 0.14], KN = [0, 0.008, 0.02, 0.036, 0.08, 0.165], QT = 0.165;
   /* một cú đấm: lửa kéo dọc cánh tay về nắm đấm, nén trước mặt găng, nổ gai, tan. (x,y) = mặt trước nắm đấm, ng = góc cánh tay, M = mốc 5 khung, lat = lật trên dưới cho đỡ lặp */
-  function dam(c, u, x, y, d, ng, k, M, lat, cat) {/* cat: chỉ phần từ cẳng tay ra trước */
+  function dam(c, u, x, y, d, ng, k, M, lat, cat) {/* cat: ánh lửa phủ nhẹ lên cẳng tay, găng luôn để trống cho thấy rõ nắm đấm */
     var n = 0; if (u < 0 || u >= M[5]) return; while (n < 4 && u >= M[n + 1]) n++; if (M[n + 1] === M[n]) n++;
     var h = (u - M[n]) / (M[n + 1] - M[n]); var nhe = M[2] === M[5], toi = n < 2 ? (nhe && n ? 16 * h : 0) : n === 2 ? 5 * h : n === 3 ? 5 + 9 * h : 10 + 8 * h, ky = 1; if (n === 3) { k *= 0.86 + 0.2 * Math.sqrt(h); ky = 0.84; }/* lực lao tới trước, chùm gai dẹt lại theo hướng đấm */
-    c.save(); c.translate(x, y); c.scale(d, 1); c.rotate(ng); if (cat) { c.beginPath(); c.rect(-27, -200, 400, 400); c.clip(); } c.translate(toi, 0); c.scale(1, lat * ky); if (n === 4) c.globalAlpha *= 1 - h * h; else if (nhe && n === 1) c.globalAlpha *= 1 - Math.pow(Math.max(0, (h - 0.35) / 0.65), 1.5);/* cú nhẹ: chỉ lửa cháy dọc tay lao tới rồi tắt, không cung sáng (khác đòn B) */
+    c.save(); c.translate(x, y); c.scale(d, 1); c.rotate(ng); if (cat) { c.beginPath(); c.rect(-44, -200, 23, 400); c.clip(); c.globalAlpha *= 0.42; } c.translate(toi, 0); c.scale(1, lat * ky); if (n === 4) c.globalAlpha *= 1 - h * h; else if (nhe && n === 1) c.globalAlpha *= 1 - Math.pow(Math.max(0, (h - 0.35) / 0.65), 1.5);/* cú nhẹ: chỉ lửa cháy dọc tay lao tới rồi tắt, không cung sáng (khác đòn B) */
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(S.kimg, n % 3 * 440, (n / 3 | 0) * 340, 440, 340, -292 * k, -172 * k, 440 * k, 340 * k); c.restore();
   }
   function quyen(c, i, u, x, y, d, cat) {
     var f = LH.f[i], A = f === -1 ? D.an.punch_left.f[1] : f === -2 ? D.an.punch_right.f[1] : D.an.lien.f[f], r = D.f[A], hx = (r[6] || 74) * RS, hy = (r[7] || -112) * RS;
-    if (S.kok && !QCU) {/* nhịp nhẹ, nhẹ, NẶNG: cú nhẹ chỉ nén rồi tan, cú thứ 3, 6 nổ gai, cú cuối nổ to nhất */
+    if (S.kok) {/* nhịp nhẹ, nhẹ, NẶNG: cú nhẹ chỉ nén rồi tan, cú thứ 3, 6 nổ gai, cú cuối nổ to nhất */
       var het = i === LH.n - 1, nang = het || i === 2 || i === 5, gt = Math.max(-0.22, Math.min(0.26, Math.atan2(hy + 70, hx - 4) * 0.6));
-      dam(c, u, x + d * (hx + 1), y + hy, d, gt, het ? 0.54 : nang ? 0.43 : [0.33, 0.36, 0, 0.34, 0.38, 0, 0.35, 0.33, 0.37][i], nang ? KN : KQ, i % 2 ? -1 : 1, cat); return;
+      dam(c, u, x + d * (hx + 1), y + hy, d, gt, het ? 0.54 : nang ? 0.43 : [0.4, 0.43, 0, 0.41, 0.45, 0, 0.42, 0.4, 0.44][i], nang ? KN : KQ, i % 2 ? -1 : 1, cat); return;
     }
-    var vong = i % 3 === 2, lat = i % 2 ? -1 : 1, j = u < 0.028 ? 0 : u < 0.092 ? 1 : 2, g = Math.max(0, (u - 0.092) / 0.078), k = (vong ? 0.27 : 0.31) * (92 - hx > 0 ? 1 + (92 - hx) / 150 : 1) * (i === LH.n - 1 ? 1.15 : 1);
-    if (j === 1) k *= 1.07 - 0.07 * Math.min(1, (u - 0.028) / 0.03);
-    c.save(); c.translate(x + d * (hx - 5), y + hy); c.scale(d, 1); c.rotate((LC[i] + (hy + 66) * 0.2) / 150); if (vong) c.scale(1, lat); c.globalAlpha *= 0.94 * (1 - g);
-    c.drawImage(S.fimg, j * 512, vong ? 512 : 0, 512, 512, -50 * k, -256 * k, 512 * k, 512 * k); c.restore();
   }
   /* cú móc = 11 khung, tâm nắm đấm ở (180,264) mỗi ô 340x370: 0-2 lửa ôm nắm đấm đang đi lên, 3 hổ mọc, 4-5 gầm, 6-10 rã dần */
   var MT = [0, 0.03, 0.065, 0.1, 0.14, 0.22, 0.47, 0.6, 0.75, 0.92, 1.08, 1.22];
   S.lienVe = function (c, G, P, HERO, tren) {/* tren: lượt vẽ trên lớp số sát thương, chỉ dành cho mãnh hổ */
-    var q = P && P._pc; if (!S.fok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, x = P.x, y = P.y + SINK, W, a;
+    var q = P && P._pc; if (!S.kok || !q || !q.lien || q.huy || P.deadAt || !S.active(HERO, P)) return; var n = G.t - q.t0 - LH.a, T = LH.b * LH.n, d = q.f, i, k, u, x = P.x, y = P.y + SINK, W, a;
     if (n < 0 || n > T + 1.3 || (tren ? n < T : n > T + 0.2)) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (n < T + (tren ? 0 : 0.2)) { if (P.dashT > 0) { c.restore(); return; }/* mỗi cú đấm một quyền: phóng từ nắm tay, hết tầm thì mờ, cú sau nối vào ở độ cao khác */
       for (i = 0; i < LH.n; i++) { u = n - i * LH.b; if (u < 0 || u >= QT) continue; quyen(c, i, u, x, y, d); }
@@ -198,7 +191,7 @@ var LC = [4, -34, 28, -14, 36, -38, 16, -28, 34, 0];/* mỗi quyền xòe một 
       var tr = i >= 5 ? Math.max(0, (h9 - 0.6) / 0.4) : 0; ve(i, i === 10 ? 1 - h9 : 1 - tr * tr); if (i >= 5 && i < 10) ve(i + 1, tr);/* đoạn rã: khung sau hiện dần lên khung trước */
     }
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }
-    if (!tren && S.kok && !QCU && !(P.dashT > 0)) { i = Math.floor(n / LH.b); if (i >= 0 && i < LH.n) quyen(c, i, n - i * LH.b, x, y, d, 1); }/* đuôi lửa nằm sau người, từ cẳng tay ra trước thì bọc ngoài tay */
+    if (!tren && S.kok && !(P.dashT > 0)) { i = Math.floor(n / LH.b); if (i >= 0 && i < LH.n) quyen(c, i, n - i * LH.b, x, y, d, 1); }/* lửa nằm sau người nên cánh tay và găng hiện trọn, chỉ hắt sáng lên cẳng tay */
   };
   function q0(q, P) { return q.dam ? (P.moving ? 0.38 : 0.5) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }
   /* chọn khung cho nhân vật trong trận */

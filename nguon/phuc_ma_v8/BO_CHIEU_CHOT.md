@@ -46,3 +46,9 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - (31/12) Lửa 40_MAU_DAM_CHOT CHỈ dùng cho F (chủ game không cho dùng chung với A, B). Tấm lửa riêng đã vào game (dong_goi_f_quyen.py): đuôi sau người, từ cẳng tay ra trước bọc ngoài tay. A, B, C chờ PROMPT_VFX_ABC_TU_DO: gió, nét chém nhỏ, nhẹ hơn hẳn F.
 - (31/12) CHỐT A, B, C = `45_MAU_ABC_CHOT.png`: gió và tia lóe nhỏ, khác hẳn F. Chờ tấm riêng PROMPT_VFX_ABC_TACH (gốc = giữa ô, mặt trước nắm đấm / đế chân).
 - (31/12) F XONG phần hình: loạt đấm nhẹ, nhẹ, nặng (cú nhẹ chỉ lửa dọc tay, không cung sáng; chỉ dùng dáng riêng của F, không mượn A, B); cú móc 6 dáng + 11 khung lửa hổ (dong_goi_f_moc.py, tâm nắm đấm (180,264)), camera nhấc 46 px lúc hổ hiện. Sát thương vẫn TẠM. Gồng tay nào đấm tay đó.
+
+## 31/12 Tầm đánh khớp hình (luật hàng đầu của chủ game)
+- Vung tới đâu trúng tới đó. F: cú nhẹ 62 px, cú 3 và 6: 92, cú 10: 112, cú móc 74 (`PMF`), làn ngang ±30, chỉ phía trước; mép thân quái phải chạm tới mốc mới trúng. Trước đó 138 và 160. Mỗi cú tự áp sát tối đa 14 px, trước cú móc trượt vào sát.
+- C đánh thường: 96 px, quạt 110 độ phía trước (trước 135 px, 200 độ). Sát thương mỗi đòn giữ nguyên, tổng sát thương thực tế giảm vì trúng ít quái hơn, để dành lúc cân bằng.
+- F: lửa nằm SAU tay, găng và cánh tay hiện trọn, chỉ hắt sáng nhẹ lên cẳng tay (chủ game chê lửa đè lên tay nhìn như cụt tay).
+- A B C dùng tấm riêng `ABC_vfx_rieng_gpt.png` (đóng gói `dong_goi_abc.py`), bỏ nắm đấm lửa và hổ đồng cũ.
