@@ -147,7 +147,7 @@
   S.damDat = function (c, z) {
     if (!S.cok) return; var t = z.t, i = 0, k = 0.92; while (i < 5 && t >= DT[i + 1]) i++;
     var u = i < 5 ? (t - DT[i]) / (DT[i + 1] - DT[i]) : 1, n = DK[Math.min(5, i + 1)]; k *= i > 0 && i < 4 ? DK[i] + (Math.min(DK[i], n) - DK[i]) * u : DK[i];
-    var g0 = c.globalAlpha; c.save(); c.translate(z.x, z.y); c.scale(z.f * 1.2 * (z.k || 1), 1.2 * (z.k || 1));/* phóng cho vết nứt chạm đúng mép vùng trúng (200 px x mốc châu) */ c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    var g0 = c.globalAlpha; c.save(); c.translate(z.x, z.y); c.scale(z.f * z.R * 0.006, z.R * 0.006);/* vết nứt chạm đúng mép vùng trúng z.R */ c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (S.zok) {/* đất cháy nứt nằm dưới lửa, còn lại lâu hơn lửa */ var b = 0.55 + 0.35 * Math.min(1, t / 0.1); c.globalAlpha = g0 * Math.min(1, t / 0.06) * Math.max(0, 1 - Math.max(0, t - 1.5) / 0.9); c.drawImage(S.zimg, -256 * b, -155 * b, 512 * b, 310 * b); }
     c.globalCompositeOperation = 'lighter'; var L = t < 0.46 ? 1 : Math.max(0, 1 - (t - 0.46) / 0.7);
     if (L > 0) { c.save(); c.scale(1, 0.56); c.globalAlpha = g0 * 0.34 * L; var q = c.createRadialGradient(0, 0, 10, 0, 0, 250); q.addColorStop(0, '#ff9a3c'); q.addColorStop(0.45, 'rgba(210,92,24,.55)'); q.addColorStop(1, 'rgba(120,40,8,0)'); c.fillStyle = q; c.beginPath(); c.arc(0, 0, 250, 0, 6.3); c.fill(); c.restore(); }/* lửa hắt sáng xuống đất */

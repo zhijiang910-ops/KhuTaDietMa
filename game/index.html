@@ -7302,7 +7302,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112y8"></script><script src="view/hero_pm.js?v=3112z8"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112y4"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112y8"></script><script src="view/hero_pm.js?v=3112z9"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=3112y4"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8325,7 +8325,7 @@ function pmLien(tg,l){const k=lv(l)*pw(),T=PMF.a+PMF.b*PMF.n;let a=tg?angTo(tg):
   if(no(PMF.cuoi,PMF.ngang+12,e=>{da.add(e);hit(e,38*k,H({stun:0.7,kb:70,cb,nofx:1}),P.x,P.y);if(!e.dead&&!e.boss)e._liftT0=G.t;mp+=detonateChuSa(e)})){G.hs2=Math.max(G.hs2||0,0.06);G.shake=Math.max(G.shake||0,7)}qcMpBack(mp)},'h')}
 function pmCamY(){return 0}
 /* 31/12 C2 bung châu (chủ game): dậm chân, tiêu hết Liên Châu ĐÚNG lúc chân chạm đất, các hạt đang quanh người bung thành vòng quét rồi nứt, vỡ. 4 mốc 0/36/72/108: tầm, sát thương; 108 thêm thiêu đốt lúc châu vỡ. Vùng trúng là elip bằng đúng vết nứt và vòng châu. C2 không tự tích lại châu. Số TẠM */
-const PMCH={R:200,dep:0.55,tam:[1,1.05,1.1,1.2],st:[1,1.1,1.2,1.3],bung:0.26,vo:0.38,chay:2,chayD:6};
+const PMCH={R:170,dep:0.55,tam:[1,1.05,1.1,1.2],st:[1,1.1,1.2,1.3],bung:0.26,vo:0.38,chay:2,chayD:6};
 const pmChauMoc=n=>n>=PMH.max?3:n>=72?2:n>=36?1:0;
 function pmDam(q){const f=P.facing===-1?-1:1;P._gFly=null;P._xLift=0;P._pc={t0:G.t,dam:1,f};P._gRoot=Math.max(P._gRoot||0,G.t+0.36);P.inv=Math.max(P.inv,0.2);P.av=P.avTotal=0.36;P.atkAng=f<0?Math.PI:0;
  later(0.14,()=>{if(P.deadAt)return;const n=chauOn()?(P.chau||0):0,m=pmChauMoc(n),R=PMCH.R*PMCH.tam[m],dmg=16*lv(q.l)*pw()*PMCH.st[m],x=P.x,y=P.y,qt=G.t*2.2;P.chau=0;P.chauDay=0;

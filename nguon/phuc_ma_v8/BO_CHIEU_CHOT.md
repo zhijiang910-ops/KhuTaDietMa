@@ -105,7 +105,7 @@ Sát thương (số TẠM): cú đấm tầm 165 như cũ; con chưa trúng mà 
 ## 31/12 LIÊN CHÂU LÀ DẤU ẤN: C2 VÀ V ĐÃ VÀO GAME (số TẠM, `PMCH`, `PMV`)
 - Chủ game: hổ là biểu tượng, Liên Châu là dấu ấn. Hai chiêu xài hết châu: Q (xa) và C2 (gần).
 - C2: dậm chân, châu bung thành vòng quét rồi vỡ. Tiêu hết châu đúng lúc chân chạm đất; C2 không tự tích lại châu; 0 châu vẫn dậm được. Mốc 0/36/72/108: tầm x1/1,05/1,1/1,2, sát thương x1/1,1/1,2/1,3; 108 thiêu đốt 2 giây lúc châu vỡ. Vẫn kéo quái và làm chậm.
-- Vùng trúng C2 nay là elip khớp hình (ngang 200, dọc 110, đo 200/210/220/240). Trước là vòng tròn 240 rộng hơn hình vẽ.
+- Vùng trúng C2 nay là elip khớp hình (ngang 170, dọc 94; chủ game bảo giảm bớt từ 200; tầm 170/179/187/204). Trước là vòng tròn 240 rộng hơn hình vẽ.
 - Hạt bung ra là đúng hạt đang quay quanh người, một cỡ, một hình. Lúc vỡ từng tạm dùng `vfx_trung`. (XONG 31/12: đã thay bằng `vfx_chau_vo.webp` từ tấm ChatGPT CHAU_NUT_VO_gpt.png.) Chủ game: KHÔNG tự cắt chỉnh hình, để AI vẽ.
 - Hạt lớn của V phải KHÁC hạt Liên Châu (chủ game): châu ngọc xanh có mắt Kim Cang, prompt `goi_gpt/PROMPT_CHAU_V.md`; đang mượn hạt Liên Châu cháy.
 - V chọn một trong hai: đang bị khống chế thì GIẢI; người sạch thì DỒN (+54 châu, +20% sát thương, hạt châu lớn trên đầu). Cả hai đều có +30% tốc đánh và hút máu 8% trong 6 giây.
