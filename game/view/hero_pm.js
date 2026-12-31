@@ -33,6 +33,7 @@
     var n1 = S.vcimg = new Image(), ne = function () { if (pend) pend.delete(n1); }; if (pend) pend.add(n1); n1.onload = function () { S.vcok = true; ne(); }; n1.onerror = ne; n1.src = 'assets_v2/phuc_ma/vfx_chau_vo.webp?v=1';
     var e1 = S.eyimg = new Image(), ee = function () { if (pend) pend.delete(e1); }; if (pend) pend.add(e1); e1.onload = function () { S.eyok = true; ee(); }; e1.onerror = ee; e1.src = 'assets_v2/phuc_ma/vfx_chau_mat.webp?v=1';
     var u1 = S.luimg = new Image(), ue = function () { if (pend) pend.delete(u1); }; if (pend) pend.add(u1); u1.onload = function () { S.luok = true; ue(); }; u1.onerror = ue; u1.src = 'assets_v2/phuc_ma/vfx_lua_v.webp?v=1';
+    var w1 = S.liimg = new Image(), we = function () { if (pend) pend.delete(w1); }; if (pend) pend.add(w1); w1.onload = function () { S.liok = true; we(); }; w1.onerror = we; w1.src = 'assets_v2/phuc_ma/vfx_mat_liec.webp?v=1';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
@@ -184,11 +185,18 @@
       var q = vo / 0.22, g = 0.93 + 0.09 * Math.sqrt(q), kx = z.R / 228 * g, ky = z.R * z.dep / 123 * g; c.globalCompositeOperation = 'lighter'; c.globalAlpha = g0 * 0.95 * (1 - q * q); c.beginPath(); c.rect(-400, truoc ? 0 : -300, 800, 300); c.clip(); c.drawImage(S.cimg, 512, 690, 512, 310, -256 * kx, -155 * ky, 512 * kx, 310 * ky); }
     c.restore();
   };
-  /* V dồn sát thương: Châu Mắt Kim Cang treo trên đầu suốt thời gian tăng sát thương. Khung 1-4 lửa lặp, 5 khép mắt lúc sắp hết, 6 vỡ khi hết. vfx_chau_mat.webp 3x2 ô 180 */
+  /* V dồn sát thương: Châu Mắt Kim Cang treo trên đầu suốt thời gian tăng sát thương. Khung 1-4 lửa lặp (mắt vẽ đè bằng vfx_mat_liec), 5 khép mắt lúc sắp hết, 6 vỡ khi hết. vfx_chau_mat.webp 3x2 ô 180 */
   S.chauLon = function (c, rs, G, P) {
     var q = P._nm; if (!q || !q.don || !S.eyok || P.deadAt) return; var t = G.t - q.t0 - 0.3, con = q.u - G.t; if (t < 0 || con <= -0.32) return;
     var m = rs / RS, h = Math.min(1, t / 0.22), v = -con / 0.32, no = con <= 0, w = 52 * m * (h < 1 ? 0.3 + 0.95 * h * (2 - h) - 0.25 * h * h : 1) * (no ? 1 + 0.35 * v : 1), y = (-147 + 2.5 * Math.sin(G.t * 2.6)) * m, i = no ? 5 : con < 0.45 ? 4 : Math.floor(G.t * 9) % 4;
-    c.save(); if (no) c.globalAlpha *= 1 - v * v; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(S.eyimg, i % 3 * 180, (i / 3 | 0) * 180, 180, 180, -w / 2, y - w / 2, w, w); c.restore();
+    c.save(); if (no) c.globalAlpha *= 1 - v * v; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.translate(0, y); if (c.getTransform().a < 0) c.scale(-1, 1);/* người quay trái thì mắt không lật theo */ c.rotate(0.05 * Math.sin(G.t * 1.7));
+    c.drawImage(S.eyimg, i % 3 * 180, (i / 3 | 0) * 180, 180, 180, -w / 2, -w / 2, w, w);
+    if (i < 4 && S.liok) {/* mắt liếc: nhìn theo quái gần nhất, không có quái thì đảo qua đảo lại; vừa mở thì nheo dữ, thỉnh thoảng chớp. Vẽ đè lên khung lửa, cùng tâm */
+      var e, g = null, dm = 460 * 460, dt = Math.max(0, Math.min(0.1, G.t - (S.gzT || 0))), v2, ch = (G.t - q.t0) % 2.7, k2; for (k2 = 0; k2 < G.enemies.length; k2++) { e = G.enemies[k2]; if (e.dead) continue; v2 = (e.x - P.x) * (e.x - P.x) + (e.y - P.y) * (e.y - P.y); if (v2 < dm) { dm = v2; g = e; } }
+      var toi = g ? Math.max(-1, Math.min(1, (g.x - P.x) / 95)) : Math.max(-1, Math.min(1, 1.7 * Math.sin((G.t - q.t0) * 2.1))); if (S.gzQ !== q) { S.gzQ = q; S.gz = 0; } S.gzT = G.t; S.gz += (toi - S.gz) * (1 - Math.exp(-dt * 11));
+      k2 = t < 0.4 || ch > 2.58 ? 5 : S.gz < -0.72 ? 0 : S.gz < -0.22 ? 1 : S.gz <= 0.22 ? 2 : S.gz <= 0.72 ? 3 : 4; c.drawImage(S.liimg, k2 % 3 * 180, (k2 / 3 | 0) * 180, 180, 180, -w / 2, -w / 2, w, w);
+    }
+    c.restore();
   };
   /* chuỗi hạt còn đeo ở cổ tay lúc lấy đà: truoc=0 nửa vòng sau cánh tay, 1 nửa vòng trước */
   function deo(c, rs, truoc) { if (!S.hok || S.clip !== 'nem' || S.i) return; var w = 62 * rs; c.save(); c.translate(-50 * rs, -110 * rs); c.rotate(-0.12); c.drawImage(S.himg, 0, truoc ? 192 : 0, 384, 192, -w / 2, truoc ? 0 : -w / 2, w, w / 2); c.restore(); }
