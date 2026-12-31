@@ -1,3 +1,25 @@
+# Icon giáp vỡ bản 2 (chủ game muốn dáng khiên dễ nhận). Kèm 98_MAU_KHIEN_VO.png
+Bản tròn ICON_GIAP_VO_gpt.png đang trong game làm bản tạm. Về thì đóng gói bằng dong_goi_giap_vo.py (2 ô, khe sáng và khe tối).
+Dáng tham khảo: game-icons.net "cracked-shield", CC BY 3.0, chỉ lấy ý dáng, không đưa hình đó vào game.
+
+```
+Ảnh kèm: bên TRÁI là mẫu DÁNG (khiên bị nứt đôi). Bên PHẢI là mẫu CHẤT LIỆU (sắt xám, viền đồng, khe nứt lửa) bạn vừa vẽ.
+
+Vẽ một biểu tượng KHIÊN VỠ: lấy ý dáng bên trái, chất liệu bên phải. Trong game nó chỉ cao 26 pixel nên phải nhìn một cái là ra khiên vỡ.
+
+Ảnh ngang 2048x1024, 2 ô vuông 1024x1024 cạnh nhau, nền ĐEN TUYỀN #000000.
+
+- Dáng khiên: vai rộng, hai bên hơi thắt, đáy NHỌN. Không vẽ tròn.
+- Một khe nứt TO hình tia chớp chẻ từ mép trên xuống gần đáy. Chỗ rộng nhất bằng khoảng 1/5 bề ngang khiên. Khe cắt đứt luôn viền trên, hai nửa khiên hơi hở ra.
+- Mặt khiên sắt xám SÁNG, trơn, chỉ một mảng sáng và một mảng tối. Không hoa văn, không đinh tán, không vết xước nhỏ.
+- Viền đồng dày, trơn, không mây, không chạm trổ. Ngoài cùng là một đường nâu sẫm #3A1A10 dày.
+- Không mảnh vụn, không khói, không quầng sáng ra nền, không chữ, không khung.
+
+Ô 1: khe nứt rực lửa vàng cam.
+Ô 2: Y HỆT ô 1, cùng chỗ, cùng cỡ, từng đường nét trùng nhau. Chỉ khác khe nứt đỏ sẫm, gần tắt.
+```
+
+# Bản 1 (cũ, đã dùng)
 # Hình giáp vỡ (chủ game 31/12: "vfx 1 cái giáp bị phá kéo dài 3-5s"). Kèm gui_tung_viec/PHA_GIAP_hien_tai.png
 Về thì: ô 1-4 nổ một lần tại thân quái lúc vuốt hổ xé (pmVoGiap), ô 5-6 thay biểu tượng status_armor_break.png trên đầu quái suốt 4 giây.
 
