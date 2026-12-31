@@ -22,15 +22,8 @@ ChatGPT vẽ. Đính kèm `1_NHAN_VAT.png`, `11_BANG_GANG.png`. Vẽ tấm 1 xon
   - Tự động 2 Hổ Khiếu: sát thương và choáng ngắn, bỏ khiên.
 - Số TẠM. Chỉ sửa ở nhánh Remake (!PARITY). CHƯA vào code, chờ hình.
 
-## Tấm 1: F LIÊN HOÀN QUYỀN (6 dáng, 3 cột 2 hàng; hai bàn chân bám đất cùng một chỗ suốt khung 1-4)
-```
-1. Lấy đà: tấn thấp, xoay hông ra sau, cả hai nắm đấm thu sát sườn, vai gồng, mắt trừng.
-2. Đấm tay GẦN thẳng ngang ngực hết tầm, vai GẦN xoay ra trước, tay XA thu sát sườn, thân đổ về trước.
-3. Đấm tay XA chếch lên ngang mặt hết tầm, vai XA đẩy ra trước, tay GẦN thu sát sườn, hông xoay ngược lại khung 2.
-4. Đấm tay GẦN chếch xuống ngang bụng hết tầm, thân hạ thấp hơn, tay XA thu trước cằm.
-5. Hạ người lấy đà móc: gối gập rất sâu, tay GẦN kéo xuống sát đất phía sau, tay XA che trước mặt.
-6. Móc ngược: cả người bật thẳng lên rời đất, tay GẦN đấm vút qua đầu, đầu ngửa nhìn lên, tóc và vạt áo kéo xuống dưới, miệng hét.
-```
+## Tấm 1: F LIÊN HOÀN QUYỀN (8 dáng, 4 cột 2 hàng; đính kèm 1_NHAN_VAT, 11_BANG_GANG)
+Khung 2-5 lặp nhanh thành loạt đấm, 6-8 là cú móc kết. Prompt đầy đủ trong chat 31/12: lấy đà · gần ngang ngực · xa ngang mặt · gần xuống bụng · xa ngang ngực · hạ người · móc nửa chừng · móc hết tầm rời đất.
 
 ## Tấm 2: C (6 dáng, 3 cột 2 hàng)
 ```
