@@ -27,7 +27,7 @@
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
     var m1 = S.mimg = new Image(), md = function () { if (pend) pend.delete(m1); }; if (pend) pend.add(m1); m1.onload = function () { S.mok = true; md(); }; m1.onerror = md; m1.src = 'assets_v2/phuc_ma/vfx_f_moc.webp?v=4';
     var m2 = S.gimg = new Image(), mh = function () { if (pend) pend.delete(m2); }; if (pend) pend.add(m2); m2.onload = function () { S.gok = true; mh(); }; m2.onerror = mh; m2.src = 'assets_v2/phuc_ma/vfx_f_ho.webp?v=1';
-    var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=1';
+    var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=2';
     var f1 = S.fimg = new Image(), fend = function () { if (pend) pend.delete(f1); }; if (pend) pend.add(f1); f1.onload = function () { S.fok = true; fend(); }; f1.onerror = fend; f1.src = 'assets_v2/phuc_ma/vfx_f.webp?v=11';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
@@ -162,14 +162,17 @@
   /* F: bão nắm đấm theo từng cú, rồi cú móc kéo cột lửa lên. Vẽ trên quái, sau đó vẽ lại người lên trên cùng nên không bao giờ che nhân vật */
 var LC = [4, -34, 28, -14, 36, -38, 16, -28, 34, 0];/* mỗi quyền xòe một góc, luôn từ găng ra */
   /* một quyền = 3 khung vẽ (bật ra, chạm, tan), gốc lửa dính đúng đầu găng của khung đang đấm. Xen kẽ đấm thẳng (hàng 1) và đấm vòng (hàng 2, lật trên dưới cho đỡ lặp) */
-  var QCU = /[?&]fcu=1/.test(location.search), KQ = [0, 0.012, 0.024, 0.036, 0.08, 0.108, 0.135, 0.165, 0.19], QT = QCU ? 0.17 : 0.21;/* ?fcu=1: xem lại bản nắm đấm lửa cũ */
-  function quyen(c, i, u, x, y, d) {
+  var QCU = /[?&]fcu=1/.test(location.search), KQ = [0, 0.012, 0.024, 0.042, 0.092, 0.17], QT = 0.17;/* ?fcu=1: xem lại bản nắm đấm lửa cũ */
+  /* một cú đấm: lửa kéo dọc cánh tay về nắm đấm, nén trước mặt găng, nổ gai, tan. (x,y) = mặt trước nắm đấm, ng = góc cánh tay, M = mốc 5 khung, lat = lật trên dưới cho đỡ lặp */
+  function dam(c, u, x, y, d, ng, k, M, lat, cat) {/* cat: chỉ phần từ cẳng tay ra trước */
+    var n = 0; if (u < 0 || u >= M[5]) return; while (n < 4 && u >= M[n + 1]) n++; if (M[n + 1] === M[n]) n++;
+    var h = (u - M[n]) / (M[n + 1] - M[n]); if (n === 3) k *= 0.94 + 0.1 * Math.sin(Math.min(1, h * 2) * 1.57);
+    c.save(); c.translate(x, y); c.scale(d, 1); c.rotate(ng); if (cat) { c.beginPath(); c.rect(-27, -200, 400, 400); c.clip(); } if (lat < 0) c.scale(1, -1); if (n === 4) c.globalAlpha *= 1 - h * h;
+    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(S.kimg, n % 3 * 440, (n / 3 | 0) * 340, 440, 340, -292 * k, -172 * k, 440 * k, 340 * k); c.restore();
+  }
+  function quyen(c, i, u, x, y, d, cat) {
     var f = LH.f[i], A = f === -1 ? D.an.punch_left.f[1] : f === -2 ? D.an.punch_right.f[1] : D.an.lien.f[f], r = D.f[A], hx = (r[6] || 74) * RS, hy = (r[7] || -112) * RS;
-    if (S.kok && !QCU) {/* bản tia lửa 31/12: 9 khung, nổ ở đầu xa đúng lúc trúng */
-      var n = 0; while (n < 8 && u >= KQ[n + 1]) n++; var z = (i === LH.n - 1 ? 0.66 : 0.54) * (1 + Math.max(0, 92 - hx) / 330);
-      c.save(); c.translate(x + d * (hx - 4), y + hy); c.scale(d, 1); c.rotate((LC[i] + (hy + 66) * 0.2) / 150); if (i % 2) c.scale(1, -1);
-      c.drawImage(S.kimg, n % 3 * 260, (n / 3 | 0) * 230, 260, 230, -24 * z, -118 * z, 260 * z, 230 * z); c.restore(); return;
-    }
+    if (S.kok && !QCU) { var nh = i === LH.n - 1; dam(c, u, x + d * (hx + 1), y + hy, d, Math.max(-0.5, Math.min(0.55, Math.atan2(hy + 70, hx - 4))), nh ? 0.52 : 0.4, KQ, i % 2 ? -1 : 1, cat); return; }
     var vong = i % 3 === 2, lat = i % 2 ? -1 : 1, j = u < 0.028 ? 0 : u < 0.092 ? 1 : 2, g = Math.max(0, (u - 0.092) / 0.078), k = (vong ? 0.27 : 0.31) * (92 - hx > 0 ? 1 + (92 - hx) / 150 : 1) * (i === LH.n - 1 ? 1.15 : 1);
     if (j === 1) k *= 1.07 - 0.07 * Math.min(1, (u - 0.028) / 0.03);
     c.save(); c.translate(x + d * (hx - 5), y + hy); c.scale(d, 1); c.rotate((LC[i] + (hy + 66) * 0.2) / 150); if (vong) c.scale(1, lat); c.globalAlpha *= 0.94 * (1 - g);
@@ -198,6 +201,7 @@ var LC = [4, -34, 28, -14, 36, -38, 16, -28, 34, 0];/* mỗi quyền xòe một 
         ve(i - 3, i === 11 ? 1 - h9 : 1 - tr * tr); if (i >= 6 && i < 11) ve(i - 2, tr);
       } }
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }
+    if (!tren && S.kok && !QCU && !(P.dashT > 0)) for (i = 0; i < LH.n; i++) { u = n - i * LH.b; if (u >= 0 && u < QT) quyen(c, i, u, x, y, d, 1); }/* đuôi lửa nằm sau người, từ cẳng tay ra trước thì bọc ngoài tay */
   };
   function q0(q, P) { return q.dam ? (P.moving ? 0.38 : 0.5) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }
   /* chọn khung cho nhân vật trong trận */
