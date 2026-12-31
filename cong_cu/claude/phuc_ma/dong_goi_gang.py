@@ -23,7 +23,8 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  # loạt đấm F găng to (31/12): tấm gửi đi phóng 1,42 lần tấm 3,4 px
  ('D13_dam_3',3.4*1.42/1.01,[('lh1',('chan',-56),.39),('lh2',('chan',-56),.39),('lh3',('chan',-56),.39)]),
  ('D13_dam_2',3.4*1.42/1.01,[('lh4',('chan',-56),.42),('lh5',('chan',-56),.39)]),
- ('D5_dap_gang',4.0,[('vg1',('chan',-56),.40),('vg3',('chan',-56),.40),('vg4',('chan',-56),.40),('vg2',('chan',-56),.40)]),
+ # V đập găng, găng to (01/01), thay D5; tấm gửi đi phóng 1,25 lần tấm 4 px, về 2048 px
+ ('D17_dap_gang',3.4*1.25*2048/1664,[('vg1',('chan',-56),.40),('vg3',('chan',-56),.40),('vg4',('chan',-56),.40),('vg2',('chan',-56),.40)]),
  ('D8_van_suc',3.2,[('vs4',('chan',-56),.38),('vs1',('chan',-56),.38),('vs5',('chan',-56),.38),('vs2',('chan',-56),.44),('vs3',('chan',-56),.44),('vs6',('chan',-56),.38)]),
  # F gồng tay găng to (31/12), thay vs1, vs3 của D8; tấm gửi đi phóng 1,35 lần tấm 3,4 px, về 2048 px
  ('D16_gong_f',3.4*1.35/1.01*2048/1664,[('vs1',('chan',-56),.39),('vs3',('chan',-56),.42)]),
@@ -40,7 +41,7 @@ L=[('B3_dung',3.52,[('dung1',('chan',-56),.38),('dung2',('chan',-56),.38),('dung
  ('D10_luot_2',3.5,[('lu2',('trai',-142),.42),('lu3',('trai',-96),.38)])]
 # chỉnh tỉ lệ từng khung cho CỠ ĐẦU bằng khung đứng 1 (đo bằng do_dau.py; > 1 = đầu đang to, thu thêm). Thêm khung mới phải đo lại
 KD={'dung2':.985,'chay1':1.01,'chay2':1.02,'chay3':.99,'chay5':.98,'chay6':.98,'a1':.99,'a2':1.02,'b1':.99,'b2':.99,'da1':.965,'da2':.965,'da3':.965,'phanh':1.02,'x2':1.01,
- 'vs5':1.045,'vs6':1.045,**{'vg%d'%k:1.085 for k in range(1,5)},'xd1':1.014,'xd2':1.021,'xd3':.998,'xd4':1.003,'xd5':.996,'xd6':.999,'gd1':1.012,'gd2':1.019,'gd3':.998,'gd4':1.001,'gd5':.995,'gd6':.998}
+ 'vs5':1.045,'vs6':1.045,**{'vg%d'%k:.985 for k in range(1,5)},'xd1':1.014,'xd2':1.021,'xd3':.998,'xd4':1.003,'xd5':.996,'xd6':.999,'gd1':1.012,'gd2':1.019,'gd3':.998,'gd4':1.001,'gd5':.995,'gd6':.998}
 import cv2
 def chinh_do(a,g=None):   # kéo màu đỏ (đai, sọc, dây tay) về đúng khung đứng; g=None thì trả màu mẫu
     o=a[...,3]>220;Lb=cv2.cvtColor((a[...,:3]/255).astype('float32'),cv2.COLOR_RGB2LAB);l,x,y=Lb[...,0],Lb[...,1],Lb[...,2];h=np.degrees(np.arctan2(y,x))
@@ -75,7 +76,7 @@ def tay_b2(m):   # cú đấm vươn tay gần: cả cánh tay dài 117 px, cùn
     # đường viền cằm/má nằm trên hàng 79 giữ nguyên
     o[ta]=0;q=cv2.resize(b[81:108,XA:129],(X1-XA-9,27),interpolation=cv2.INTER_AREA);g=b[Y0:Y1,X1:];k=.87;g=cv2.resize(g,(round(g.shape[1]*k),round(g.shape[0]*k)),interpolation=cv2.INTER_AREA)
     de(o,q,XA,81);de(o,g,X1-9-1,round(88-(88-Y0)*k));o=bo(o);w=np.where((o[...,3]>8).any(0))[0].max()+1;return Image.fromarray(o[:,:w],'RGBA')
-HA={'dung2':4,'chay3':2,'chay5':3,'chay6':4,'da1':3,'da2':3,'da3':3,'vs1':-4,'vs3':-7}   # số âm = kéo dài ống chân (vs1, vs3: chủ game chê lùn). hạ người: nén nhẹ ống chân (hàng 18..70 từ đất) cho mặt ngang tầm khung đứng; đo cột 'mặt cách đất' của do_dau.py
+HA={'vg1':-7,'vg2':-7,'vg3':-7,'vg4':-7,'dung2':4,'chay3':2,'chay5':3,'chay6':4,'da1':3,'da2':3,'da3':3,'vs1':-4,'vs3':-7}   # số âm = kéo dài ống chân (vs1, vs3: chủ game chê lùn). hạ người: nén nhẹ ống chân (hàng 18..70 từ đất) cho mặt ngang tầm khung đứng; đo cột 'mặt cách đất' của do_dau.py
 def ha(m,r):
     b=nhan(np.array(m));H,W=b.shape[:2];q=cv2.resize(b[H-70:H-18],(W,52-r),interpolation=cv2.INTER_AREA);return Image.fromarray(bo(np.vstack([b[:H-70],q,b[H-18:]])),'RGBA')
 GD=None
@@ -130,12 +131,13 @@ for k in range(1,SO):
 del F['dung2'],F['dung3']
 for n in('vs2',):del F[n]   # bỏ: không dáng nào dùng (31/12)
 del F['vs4']   # bỏ: vẽ nhầm tay xa đấm
+del F['lu2']   # sải chân quá rộng, chủ game chê như sắp té
 del F['b1']   # bỏ: dáng dài người, tay to; đòn đấm tay gần lấy đà bằng lh1
 ten=list(F);rec=[F[n] for n in ten];A=xep(rec,2048);O=R+'game/assets_v2/phuc_ma/';A.save(O+'atlas.webp',lossless=True,quality=90,method=6)
 i=lambda *a:[ten.index(n) for n in a]
 an={'idle':{'f':i('dung1',*['tho%d'%k for k in range(1,SO)]),'ms':[170]*SO},'run':{'f':i(*['chay%d'%k for k in range(1,7)]),'ms':[80]*6},'run_stop':{'f':i('phanh','dung1'),'ms':[150,140]},
  'punch_left':{'f':i('a1','a2'),'ms':[60,240]},'punch_right':{'f':i('a1','b2'),'ms':[60,240]},'kick':{'f':i('da1','da2','da3'),'ms':[120,200,100]},'hit':{'f':i('dau1','dau2'),'ms':[170,250]},
- 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'bay':{'f':i('bay1','bay2','bay2b','bay3'),'ms':[70,200,70,130]},'dam':{'f':i('dam1','dam2','lh1'),'ms':[140,240,120]},'lien':{'f':i(*['lh%d'%k for k in range(1,6)]),'ms':[90]*5},'slam':{'f':i('x1','x2'),'ms':[380,420]},'dapgang':{'f':i('vg1','vg2','vg3','vg4'),'ms':[150,60,300,190]},'luot':{'f':i('lu1','lu2','lu3'),'ms':[50,120,110]},'cdx':{'f':i(*['xd%d'%k for k in range(1,7)]),'ms':[80]*6},'cdg':{'f':i(*['gd%d'%k for k in range(1,7)]),'ms':[80]*6},'vansuc':{'f':i('vs1','vs3','vs5','vs6'),'ms':[80,170,160,300]}}
+ 'death':{'f':i('guc1','guc2','guc3'),'ms':[170,190,600]},'nem':{'f':i('nem1','nem2','nem3'),'ms':[130,170,120]},'bay':{'f':i('bay1','bay2','bay2b','bay3'),'ms':[70,200,70,130]},'dam':{'f':i('dam1','dam2','lh1'),'ms':[140,240,120]},'lien':{'f':i(*['lh%d'%k for k in range(1,6)]),'ms':[90]*5},'slam':{'f':i('x1','x2'),'ms':[380,420]},'dapgang':{'f':i('vg1','vg2','vg3','vg4'),'ms':[150,60,300,190]},'luot':{'f':i('lu1','chay3','chay4','lu3'),'ms':[40,65,65,130]},'cdx':{'f':i(*['xd%d'%k for k in range(1,7)]),'ms':[80]*6},'cdg':{'f':i(*['gd%d'%k for k in range(1,7)]),'ms':[80]*6},'vansuc':{'f':i('vs1','vs3','vs5','vs6'),'ms':[80,170,160,300]}}
 D={'f':[[*r['p'],*r['im'].size,r['ox'],r['oy'],*r.get('fist',[])] for r in rec],'an':an}
 # ---- VFX A, B tả thực: mỗi khung 2 lớp (sau người, trước người), điểm gốc = đầu nắm đấm, 2 px ảnh = 1 px sprite
 sys.argv=['x','/tmp'];os.chdir(R)

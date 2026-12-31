@@ -15,8 +15,8 @@
   };
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
-    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=3112zt&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
-    i.src = 'assets_v2/phuc_ma/atlas.webp?v=3112zt';
+    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101a&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
+    i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101a';
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_trung.webp?v=3112za';
     var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3112pm1';
@@ -322,8 +322,8 @@
     if (P.hurt > st.hurt + 1e-6 && !st.atk && t - st.hitT0 > 0.4) st.hitT0 = t;/* đang ra đòn mà bị đánh: giữ đòn, chỉ chớp sáng */ st.hurt = P.hurt > 0 ? P.hurt : 0;
     if (P.moving && !st.mov) st.movT0 = t; st.mov = !!P.moving;
     if (P.brakeT > st.brk + 1e-6) st.brkT0 = t; st.brk = P.brakeT > 0 ? P.brakeT : 0;
-    if (P.dashT > 0) { st.atk = null; st.lu = t; return set('luot', P.dashT > 0.13 ? 0 : 1); }/* Lướt: đạp đất, lao */
-    if (st.lu != null && t - st.lu < 0.13 && t >= st.lu && !P.moving && !st.atk) return set('luot', 2);/* lướt xong đứng lại: phanh chân */
+    if (P.dashT > 0) { st.atk = null; st.lu = t; return set('luot', P.dashT > 0.13 ? 0 : P.dashT > 0.07 ? 1 : 2); }/* Lướt: nhún, bật, sải */
+    if (st.lu != null && t - st.lu < 0.13 && t >= st.lu && !P.moving && !st.atk) return set('luot', 3);/* lướt xong đứng lại: phanh chân */
     if (st.atk) {/* đang chạy thì cắt phần thu tay, chuyển sang chạy ngay khi hết đòn */
       if (P.moving && !(P.av > 0) || an === 'run') { if (t - st.atk.t0 > 0.02) st.atk = null; }
       if (st.atk && (n = atkFrame((t - st.atk.t0) * 1000)) != null) {/* vừa chạy vừa đấm A, B: chân vẫn chạy đủ nhịp, chỉ đổi tay */
