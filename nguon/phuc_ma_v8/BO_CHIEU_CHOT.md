@@ -22,7 +22,7 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 **Tiến độ:** Q, C xong; F đã có động tác và cơ chế, chờ VFX (đang mượn vòng khí đòn A). Q còn thiếu vòng khổng lồ 108 hạt, làm cùng nội tại. Kế tiếp: V, rồi nội tại, Hổ Hống, icon, đo cân bằng.
 
 ## Biểu tượng phái và VFX (chủ game chốt 31/12)
-- Biểu tượng cố định của Phục Ma: ĐẦU HỔ thiết kế MỚI + nắm đấm TRẦN đeo TRÀNG HẠT (mẫu: chờ `goi_gpt/PROMPT_BIEU_TUONG_HO.md`). Đầu hổ cũ (huy hiệu `17_HUY_HIEU_PHUC_MA.png`, `F_dau_ho_gpt_DE_DANH.png`) chủ game BỎ, không dùng lại, kể cả cho Phục Hổ Hống. VFX quyền chỉ dùng biểu tượng này, KHÔNG vẽ găng: đổi găng không phải đổi VFX.
+- Biểu tượng cố định của Phục Ma: con HỔ đồng chạm vằn, nanh phát sáng của đòn C (`goi_gpt/19_BIEU_TUONG_HO.png`, chủ game chọn) + TRÀNG HẠT + nắm tay TRẦN. VFX quyền KHÔNG vẽ găng, đổi găng không phải đổi VFX. BỎ hẳn đầu hổ cũ (huy hiệu `17_HUY_HIEU_PHUC_MA.png`, `F_dau_ho_gpt_DE_DANH.png`).
 - Không khoét, cắt, dán găng vào VFX bằng code (đã thử, chủ game chê xấu).
-- Chiêu F đang tạm dùng bản bát quái; chờ hình mới theo `goi_gpt/PROMPT_VFX_F_HO.md`. Chiêu X sau cũng đổi bàn tay lớn theo biểu tượng này.
+- Chiêu F: 10 cú = nắm tay tràng hạt, cú móc cuối = mãnh hổ vồ lên (dáng con rồng cũ, thay bằng hổ). Đang tạm dùng hình bát quái, chờ hình theo `goi_gpt/PROMPT_VFX_F_HO.md`. Chiêu X sau cũng đổi bàn tay lớn theo biểu tượng này.
 - Tiến độ: Q, C xong; F chờ VFX mới; tiếp theo V.
