@@ -32,4 +32,4 @@ Gear qua rương; thường EXP/tiền trận/mat hiếm, tinh anh linh hồn, t
 ## Hiện trạng LL01 trong Remake 2.0 (31/12, chủ game chốt khi làm)
 Roster đã vẽ mới và vào game: Người Giấy (Trát Chỉ Hình Nhân), Cương Thi, Vại Ma, Ma Nữ, Kẻ Dắt Xác, Thủ Lĩnh Âm Binh (thay Cương Thi Quan). Ải 1 Người Giấy + Cương Thi; 2 thêm Vại Ma; 3 thêm Ma Nữ (nghỉ Vại Ma); 4 Người Giấy, Vại Ma, Ma Nữ, Kẻ Dắt Xác, cuối ải Thủ Lĩnh; 5 Huyết Thi Vương (2 quan tài hồi máu tại 70%). Đèn Lồng Ma, Ván Quan Tài để dành LL02. Không dồn nhiều loại quái vào một map.
 Bậc boss (chủ game 31/12): map nào cũng có boss và phải ra dáng boss; boss Bí Cảnh to hơn, mạnh hơn, nhiều kỹ năng hơn; con cuối Bí Cảnh là super boss.
-
+Map LL01 (chủ game 31/12: map cũ quá ngắn, phải siêu to): MỘT thế giới liền 14000x9000 cho cả 5 ải (`ht_mod9`, `game/view/map_lon.js`), 5 khu Cổng Làng → Xóm Hoang → Đồng Khô → Nghĩa Địa → Mộ Tổ. Đất trống là chính, vật cản gom thành khu. Các map sau làm theo kiểu này.

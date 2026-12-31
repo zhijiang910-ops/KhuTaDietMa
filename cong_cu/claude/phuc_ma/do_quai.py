@@ -19,7 +19,7 @@ for o in O:
   y=np.where(o.sum(1)>3)[0];x=np.where(o.sum(0)>3)[0];bb.append((x.min(),y.min(),x.max(),y.max()))
 # khuôn người theo LOÀI (chủ game 31/12: người, thú, linh hồn phải khác nhau): (đầu, vai, eo) % chiều cao, (cao) px trong game
 MAIN=41.6  # đầu nhân vật chính trong game (px, kể cả tóc búi). Chủ game 31/12: loài gốc NGƯỜI lấy đầu main làm chuẩn, bằng hoặc nhỏ hơn vài px; loài khác để tự do
-KH={'hinh_nhan':((36,50),(30,41),(18,27),(70,85)),'xac_song':((MAIN-7,MAIN+1.4),(30,41),(18,27),(75,96)),'linh_xuong':((MAIN-7,MAIN+1.4),(32,40),(16,24),(100,135)),'linh_hon':((MAIN-7,MAIN+1.4),(22,34),(12,24),(85,115)),'thu':(None,None,None,(50,68)),'do_vat':(None,None,None,(55,125)),'trum':((22,32),(45,65),(28,48),(200,220))}
+KH={'hinh_nhan':((36,50),(30,41),(18,27),(70,85)),'xac_song':((MAIN-7,MAIN+1.4),(30,41),(18,27),(75,96)),'linh_xuong':((MAIN-7,MAIN+1.4),(32,40),(16,24),(100,135)),'linh_hon':((MAIN-7,MAIN+1.4),(22,34),(12,24),(85,115)),'thu':(None,None,None,(50,68)),'do_vat':(None,None,None,(55,125)),'trum':((16,23),(45,65),(28,48),(200,220))}
 if os.environ.get('LOAI') not in KH:sys.exit('Đặt LOAI= '+' | '.join(KH))
 D_,V_,E_,C_=KH[os.environ['LOAI']];CAM=CAM if D_ else 0
 chan=bb[0][3];than=chan-(DINH if CAM else bb[0][1]);K=[]

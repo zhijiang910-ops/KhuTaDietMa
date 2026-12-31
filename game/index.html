@@ -7300,7 +7300,8 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  </div>
 </section>
 
-<script src="view/quai_moi.js?v=3112v"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm3"></script><script src="core/ai.js?v=rm14"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm10"></script>
+<script src="view/map_lon.js?v=3"></script>
+<script src="view/quai_moi.js?v=3112v"></script><script src="view/hero_pm_data.js?v=3112pm1"></script><script src="view/hero_pm.js?v=3112pm1"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm3"></script><script src="core/ai.js?v=rm15"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm10"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -7700,10 +7701,14 @@ MAPS.ht_a1={name:'Hoang Thôn · Ngoại Vi (DEV)',zh:'荒村外圍',desc:'Ải 
 const HTM_V=(()=>{const m=/[?&]hmap=([abc])(&|$)/i.exec(location.search);return m?m[1].toUpperCase():'C'})();
 const HTM_K={A:1,B:1.5,C:2}[HTM_V],HTM_W=Math.round(1670*HTM_K),HTM_H=Math.round(942*HTM_K);
 for(const[id,nm,seed,zh]of[['ht_mod1','Hoang Thôn · Ngoại Vi',1,'荒村外圍'],['ht_mod2','Hoang Thôn · Nội Vi',2,'荒村內圍']])MAPS[id]={name:nm,zh,desc:'Hoang Thôn (map modular): chiến trường rộng, kiến trúc ở rìa.',hidden:1,mod:seed,ground:'g_amdia',patch:'g_amdia_co',edge:'#0b0a0c',camBound:1,world:[HTM_W,HTM_H],spawn:[HTM_W/2,HTM_H*0.5],border:[],inner:[],dens:1,xt:MAPS.amdia.xt,amb:MAPS.amdia.amb,grade:MAPS.amdia.grade,dec:MAPS.amdia.dec};
+/* 31/12 map lớn liền một thế giới cho 5 ải (Remake). lon=1: quái tụt lại xa được đưa về quanh người chơi, vật phá rải gần người chơi */
+MAPS.ht_mod9=Object.assign({},MAPS.ht_mod1,{name:'Hoang Thôn Nghĩa Địa',zh:'荒村義地',mod:9,lon:1,world:[MAPLON.W,MAPLON.H],spawn:MAPLON.bat[0],starts:MAPLON.bat,dec:Object.assign({},MAPS.amdia.dec||{})});
+for(const k of['crack','puddle','stain','moss'])if(MAPS.ht_mod9.dec[k])MAPS.ht_mod9.dec[k]=Math.round(MAPS.ht_mod9.dec[k]*9);
 function htmRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function buildModular(M){const R=htmRng(M.mod*7919+HTM_W),rr=(a,b)=>a+(b-a)*R(),pk=a=>a[Math.floor(R()*a.length)],W=AW,H=AH,BT=Math.round(0.17*Math.min(W,H)),cx=W/2,cy=H/2,CR=0.24*Math.min(W,H);
  const add=(n,x,y,sc,solid)=>{const d=makeProp(n,x,y);if(sc&&sc!==1){d.sc=sc;if(d.col)d.col=d.col.map(v=>v*sc)}if(solid===false)delete d.col;decor.push(d);return d};
  const far=(x,y,rad)=>decor.every(d=>Math.hypot(d.x-x,d.y-y)>rad);
+ if(M.lon){MAPLON.dung(add,R);return}
  /* lớp Object (rìa): kiến trúc + vật lớn dọc 4 cạnh, nằm trong dải rìa BT; ải 2 (nội vi) nhiều nhà hơn */
  const big=M.mod===2?['Am_nha1','Am_nha2','Am_nha1','Am_nha2','Dp_tuongvo','Am_quantai1']:['Dp_tuongvo','Am_nha2','Dp_tuongvo','Am_caykho1','Dp_vac2','Dp_da'],mid=['Am_caykho1','Am_caykho2','Dp_caychet','Dp_cotden','Dp_phuonrach','Dp_da','Am_bia2'];
  const side=(x0,y0,x1,y1,nx,ny)=>{const L=Math.hypot(x1-x0,y1-y0);for(let t=rr(0,90);t<L;t+=rr(150,250)){const u=t/L,off=rr(0.15,1)*BT*0.85,x=x0+(x1-x0)*u+nx*off,y=y0+(y1-y0)*u+ny*off,n=R()<0.55?pk(big):pk(mid);add(n,clamp(x,30,W-30),clamp(y,30,H-30),/nha/.test(n)?rr(1.05,1.3):rr(0.9,1.2))}};
@@ -7829,7 +7834,7 @@ function htEdgePos(){/* vị trí sinh quái: xa người chơi như edgePos cũ
  const k=G2[(Math.random()*G2.length)|0];return{x:(k%HT.gw+0.5)*HT.C,y:((k/HT.gw|0)+0.5)*HT.C}}
 /* World theo map: mặc định 3200×2280; map HTND 1600×1200. Gọi ở buildDecor và khi rời Sào Huyệt */
 function setWorld(id){const M=MAPS[id];HT.on=!!(M&&M.htnd);const w=M&&M.world?M.world:(HT.on?[HT.W,HT.H]:[3200,2280]);AW=w[0];AH=w[1];if(HT.on)htLoad();if(M&&M.mask&&HT2.D[id])ht2Use(id)}
-function mapStart(sw){/* điểm đứng đầu ải: map HTND ải 1 ở cổng làng, ải 2–4 ở giữa làng, ải Trùm ở lối vào sân Trùm; map khác giữa world như cũ */if(HT.on){return sw===5?HT.A.transition:sw>1?HT.A.village:HT.A.spawn}{const M=G&&MAPS[G.cfg.map];if(M&&M.spawn)return M.spawn}return[AW/2,AH/2]}
+function mapStart(sw){/* điểm đứng đầu ải: map HTND ải 1 ở cổng làng, ải 2–4 ở giữa làng, ải Trùm ở lối vào sân Trùm; map khác giữa world như cũ */if(HT.on){return sw===5?HT.A.transition:sw>1?HT.A.village:HT.A.spawn}{const M=G&&MAPS[G.cfg.map];if(M&&M.starts)return M.starts[clamp((sw||1)-1,0,M.starts.length-1)];if(M&&M.spawn)return M.spawn}return[AW/2,AH/2]}
 function htDbgDraw(c){if(!HT.on||!HT.ready)return;if(!HT.dbg){const cv=document.createElement('canvas');cv.width=HT.gw;cv.height=HT.gh;const g=cv.getContext('2d'),id=g.createImageData(HT.gw,HT.gh);for(let k=0;k<HT.gw*HT.gh;k++){const s=HT.sdf[k];let r=0,gg=0,b=0,a=0;if(s<0){r=230;gg=40;b=40;a=110}else if(s<14){r=255;gg=210;b=40;a=110}else if(s<28){r=255;gg=255;b=120;a=40}id.data[k*4]=r;id.data[k*4+1]=gg;id.data[k*4+2]=b;id.data[k*4+3]=a}g.putImageData(id,0,0);HT.dbg=cv}
  c.save();c.imageSmoothingEnabled=false;c.drawImage(HT.dbg,0,0,HT.W,HT.H);c.fillStyle='#fff';c.font='bold 14px sans-serif';for(const k in HT.A){const[a,b]=HT.A[k];c.beginPath();c.arc(a,b,6,0,TAU);c.fill();c.fillText(k,a+8,b-6)}
  const D=[['D01',272,621],['D02',1152,867],['D03',438,758],['D04',1277,467],['D05',317,885],['D06',368,586],['D07',496,219],['D08',1365,234]];c.strokeStyle='#ffd34d';c.setLineDash([4,3]);for(const[n,x,y]of D){c.strokeRect(x-14,y-10,28,20);c.fillText(n+' (tắt)',x+16,y+4)}c.setLineDash([]);
@@ -8119,7 +8124,7 @@ function drawGroundMap(M,cx,cy,hw,hh){const c=X,pat=(M.mod&&!window.__mapLite&&h
  if(M.tile&&M.field&&mok(M.tile))drawTileField(M,c,cx,cy,hw,hh);
  if(M.ground==='g_snow'){c.fillStyle='rgba(30,44,60,.16)';c.fillRect(cx-hw,cy-hh,hw*2,hh*2)}
  const pp=M.patch&&gPat(M.patch);
- if(pp){for(const p of patches){if(Math.abs(p.x-cx)>hw+p.r||Math.abs(p.y-cy)>hh+p.r)continue;if(!p.cv){const w=Math.ceil(p.r*2),h=Math.ceil(p.r*1.4),cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.translate(-(p.x-p.r),-(p.y-p.r*0.7));g.fillStyle=pp;g.fillRect(p.x-p.r,p.y-p.r*0.7,w,h);g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';g.translate(w/2,h/2);g.scale(1,0.7);const rg=g.createRadialGradient(0,0,p.r*0.35,0,0,p.r);rg.addColorStop(0,'rgba(0,0,0,.95)');rg.addColorStop(0.6,'rgba(0,0,0,.6)');rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.beginPath();g.arc(0,0,p.r,0,TAU);g.fill();p.cv=cv}c.drawImage(p.cv,p.x-p.r,p.y-p.r*0.7)}}
+ if(pp){for(const p of patches){if(Math.abs(p.x-cx)>hw+p.r||Math.abs(p.y-cy)>hh+p.r)continue;if(!p.cv&&M.lon){const n=(p.seed|0)%8,V=M._pv||(M._pv=[]);if(V[n])p.cv=V[n];else p._n=n}if(!p.cv){const w=Math.ceil(p.r*2),h=Math.ceil(p.r*1.4),cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.translate(-(p.x-p.r),-(p.y-p.r*0.7));g.fillStyle=pp;g.fillRect(p.x-p.r,p.y-p.r*0.7,w,h);g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';g.translate(w/2,h/2);g.scale(1,0.7);const rg=g.createRadialGradient(0,0,p.r*0.35,0,0,p.r);rg.addColorStop(0,'rgba(0,0,0,.95)');rg.addColorStop(0.6,'rgba(0,0,0,.6)');rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.beginPath();g.arc(0,0,p.r,0,TAU);g.fill();p.cv=cv;if(M.lon)M._pv[p._n]=cv}if(M.lon)c.drawImage(p.cv,p.x-p.r,p.y-p.r*0.7,p.r*2,p.r*1.4);else c.drawImage(p.cv,p.x-p.r,p.y-p.r*0.7)}}
  drawDecals(c);
  drawStains(M,c,cx,cy,hw,hh);
  drawFloorFx(M,c,cx,cy,hw,hh);
@@ -9315,10 +9320,10 @@ let grid=new Map();
 
 function warmGPU(){const c=ctx;c.save();c.globalAlpha=0.003;const L=[...Object.values(VFX)];for(const h of Object.values(CH)){L.push(h.img);if(h._flash)L.push(h._flash)}const M=MAPS[sel.map];if(M&&M.ground)for(const k in MIMG)if(k.startsWith(M.houses?'City':M.ground==='g_snow'?'Snow':'Forest')||k===M.ground||k===M.patch)L.push(MIMG[k]);for(const im of L){try{if(im.width||im.naturalWidth)c.drawImage(im,0,0,4,4)}catch(e){}}c.restore()}
 /* 12/12 HOANG THÔN NGOẠI VI → NỘI VI làm 2 ải đầu của Lịch Luyện "Hoang Thôn Nghĩa Địa" (map amdia): ải 1 = Ngoại Vi, ải 2 = Nội Vi, ải 3–5 = Nghĩa Địa cũ. KHÔNG đổi tiến độ/save: G.rmap giữ 'amdia', chỉ G.cfg.map (thế giới) đổi theo ải. Chỉ chạy khi dữ liệu 2 map đã nạp xong (nạp nền ở sảnh); chưa nạp kịp thì chơi bản Nghĩa Địa như cũ. */
-ROUTE_MOBS.ht_mod1=ROUTE_MOBS.amdia;ROUTE_MOBS.ht_mod2=ROUTE_MOBS.amdia;
+ROUTE_MOBS.ht_mod9=ROUTE_MOBS.ht_mod1=ROUTE_MOBS.amdia;ROUTE_MOBS.ht_mod2=ROUTE_MOBS.amdia;
 const htChainReady=()=>true;/* 12/12: chuỗi Hoang Thôn dùng map modular (ht_mod1/2), không cần nạp nền/mặt nạ */
 async function ht2Ensure(){for(const id of['ht_a1','ht_a2'])await ht2Load(id);for(const id of['ht_a1','ht_a2'])ROUTE_MOBS[id]=ROUTE_MOBS.amdia}
-function newRun(skip){if(!HT2_ON&&sel.map==='amdia'&&window.__monKind!=='none'&&!window.__noChain&&htChainReady()){const m0=sel.map;sel.map='ht_mod1';HT2.chain=true;try{newRun0(skip)}finally{sel.map=m0}if(G&&G.route){G.cfg.map='ht_mod1';G.rmap=m0;G.htc=1}return}HT2.chain=false;return newRun0(skip)}
+function newRun(skip){if(!HT2_ON&&sel.map==='amdia'&&window.__monKind!=='none'&&!window.__noChain&&htChainReady()){const m0=sel.map,m1=PARITY?'ht_mod1':'ht_mod9';sel.map=m1;HT2.chain=true;try{newRun0(skip)}finally{sel.map=m0}if(G&&G.route){G.cfg.map=m1;G.rmap=m0;G.htc=1}return}HT2.chain=false;return newRun0(skip)}
 function newRun0(skip){
  MAP_SEED=(skip===true&&window.__resumeCp&&save.cp&&save.cp.mapSeed)||(PARITY?'':Date.now().toString(36)+Math.random().toString(36).slice(2,8));
  G=null;
@@ -9380,7 +9385,7 @@ function gp(){const h=1+S.atk/ATK_BASE+S.atkPct/100;return P.god.def.mult*(1+0.7
 function startWave(sw){
  cancelSkillAim();P.manualQueue=null;P.swordGuard=null;if(P.cutC)endCutC();
  if(G.nextStage){G.stage++;G.nextStage=false;sw=1}
- if(G.htc&&G.route&&htChainReady()){const id=sw===1?'ht_mod1':sw===2?'ht_mod2':'amdia';if(G.cfg.map!==id){G.cfg.map=id;buildDecor(id)}}/* 12/12 chuỗi sản xuất: map theo ải, giữ G.rmap */
+ if(G.htc&&G.route&&htChainReady()){const id=!PARITY?'ht_mod9':sw===1?'ht_mod1':sw===2?'ht_mod2':'amdia';if(G.cfg.map!==id){G.cfg.map=id;buildDecor(id)}}/* 12/12 chuỗi sản xuất: map theo ải, giữ G.rmap */
  if(HT2_ON&&G.route&&(sw===1||sw===2)&&HT2.D.ht_a2){const id=sw===1?'ht_a1':'ht_a2';if(G.cfg.map!==id){G.cfg.map=id;G.rmap=id;sel.map=id;buildDecor(id)}}/* DEV chuỗi: ải 1 Ngoại Vi → Portal → ải 2 Nội Vi (hai khu độc lập, không ghép map) */
  G.sw=sw;const n=sw===5?10:Math.min(9,(G.stage-1)*2+sw);
  G.wave=n;G.waveT=0;G.ambush=0;G.waveDur=n<10?WAVE_DUR[n-1]:Infinity;G.wTarget=n<10?Math.round(WAVE_DUR[n-1]*((0.9+n*0.5)*G.diff.spawn+(5+n)/9.5)*0.62):Infinity;G.spawnAcc=0;G.packT=6;G.wK=0;G.wGear=0;G.wC=0;G.wD=0;G.wT=0;G.lvWave=0;G.waveChest=null;G.wavePortals=null;G._waveLooted=false;G._portalBusy=false;
@@ -10829,13 +10834,13 @@ const BRK_MAP={
  tran:['vase','vase','jar','jar','barrel','barrel','crates','ruong'],
  hoa:['jar','jar','jar','barrel','barrel','crates','ruong']};
 const BIMG={};for(const k in BRK){const i=new Image();i.src=BRK[k].src;BIMG[k]=i}
-function brkSpot(far){for(let t=0;t<40;t++){const x=RNG.range('event',160,AW-160),y=RNG.range('event',220,AH-140);const dp=Math.hypot(x-P.x,y-P.y);if(dp<(far?Math.min(Math.max(VW,VH)/ZOOM*0.6,HT.on?420:1e9):140))continue;if(HT.on&&HT.ready&&htS(x,y)<34)continue;/* 09/12 MAP-HTND */
+function brkSpot(far){for(let t=0;t<40;t++){const lon=MAPS[G.cfg.map]&&MAPS[G.cfg.map].lon,x=lon?clamp(P.x+RNG.range('event',-1300,1300),160,AW-160):RNG.range('event',160,AW-160),y=lon?clamp(P.y+RNG.range('event',-900,900),220,AH-140):RNG.range('event',220,AH-140);const dp=Math.hypot(x-P.x,y-P.y);if(dp<(far?Math.min(Math.max(VW,VH)/ZOOM*0.6,HT.on?420:1e9):140))continue;if(HT.on&&HT.ready&&htS(x,y)<34)continue;/* 09/12 MAP-HTND */
   if(G.brk.some(b=>!b.dead&&Math.hypot(b.x-x,b.y-y)<90))continue;
   if(decor.some(d=>d.col&&x>d.x+d.col[0]-30&&x<d.x+d.col[2]+30&&y>d.y+d.col[1]-30&&y<d.y+d.col[3]+30))continue;return{x,y}}return null}
 function addBrk(far,cluster){if(MAPS[G.cfg.map]&&MAPS[G.cfg.map].mask)return;const L=BRK_MAP[G.cfg.map]||BRK_MAP.hoa;const p=brkSpot(far);if(!p)return;const n=cluster?1+((RNG.event()*3)|0):1;
  for(let i=0;i<n;i++){const k=RNG.pick('event',L),d=BRK[k];G.brk.push({isBrk:1,k,x:p.x+(i?RNG.range('event',-34,34):0),y:p.y+(i?RNG.range('event',-18,18):0),r:d.r,hp:d.hp,mhp:d.hp,fl:0,iv:0,dead:false,bt:0,kx:0,ky:0})}}
 function spawnBrk(){G.brk=[];if(ht2On()){ht2Dst();return}/* map DEV có mặt nạ: chỉ 6 vật phá cố định (trước đây chế độ Lịch Luyện bị xóa mất ở đây) */for(let i=0;i<3;i++)addBrk(false,false);G.brkT=RNG.range('event',14,20)}
-function brkDirector(dt){G.brkT-=dt;if(G.brkT<=0){G.brkT=RNG.range('event',16,24);if(G.brk.filter(b=>!b.dead).length<5)addBrk(true,RNG.event()<.15)}}
+function brkDirector(dt){if(MAPS[G.cfg.map]&&MAPS[G.cfg.map].lon)for(const b of G.brk)if(!b.dead&&Math.hypot(b.x-P.x,b.y-P.y)>2400)b.dead=true;/* map lớn: bỏ lại quá xa thì thôi, để rải cái mới gần người chơi */G.brkT-=dt;if(G.brkT<=0){G.brkT=RNG.range('event',16,24);if(G.brk.filter(b=>!b.dead).length<5)addBrk(true,RNG.event()<.15)}}
 function nearBrk(x,y,R){let b=null,bd=R*R;for(const o of G.brk){if(o.dead)continue;const d=(o.x-x)**2+(o.y-10-y)**2;if(d<bd){bd=d;b=o}}return b}
 function hitBrk(b){if(b.dst)return hitDst(b);if(b.dead||b.iv>0)return;b.iv=0.14;b.hp--;b.fl=0.22;const d=BRK[b.k];if(b.k==='cotbang'&&b.hp<=0){G.keoN=(G.keoN||0)+1;notice('Cột băng vỡ',G.keoN+'/2');renderQuests()}
  for(let i=0;i<5;i++)part(b.x+rnd(-8,8),b.y-14,rnd(-110,110),rnd(-200,-60),rnd(.35,.6),rnd(2,3.5),pick(d.sh),0,700);
@@ -13610,7 +13615,7 @@ function hud(dt){if(P&&!Number.isFinite(P.hp)&&!window.__hpNaN){window.__hpNaN={
    isClearUi=true;wRatio=1;wCenter='Mở Bảo Rương Đại Trùm';wPctTxt='100%';wTimeLbl='Chiến thắng';
   }else{
    isBossUi=true;wRatio=G.boss?clamp(G.boss.hp/Math.max(1,G.boss.mhp),0,1):1;
-   wCenter=G.boss?(Math.ceil(G.boss.hp).toLocaleString('vi-VN')+' / '+Math.round(G.boss.mhp).toLocaleString('vi-VN')):'Yêu Vương giáng lâm…';
+   wCenter=G.boss?(Math.ceil(G.boss.hp).toLocaleString('vi-VN')+' / '+Math.round(G.boss.mhp).toLocaleString('vi-VN')):(PARITY?'Yêu Vương':bossTen())+' giáng lâm…';
    wPctTxt=G.boss?(Math.ceil(wRatio*100)+'%'):'100%';
    wTimeLbl=(G.route&&G.keo&&!G.keoDone)?('Phá cột băng: '+(G.keoN||0)+'/2'):'Hạ '+bossTen();
   }

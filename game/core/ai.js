@@ -73,6 +73,7 @@ function caiTick(dt){/* mỗi khung, trước vòng updEnemy: cấp Melee/Ranged
   if(e._tr){if(e.st==='wind')hr++;else e._tr=false}
   if(e._caiM&&!e._tk&&e.st==='move'&&e.stun<=0&&!(e.rec>0)&&e.cd<=0){const d=Math.hypot(X.P.x-e.x,X.P.y-e.y);if(d<(X.ET[e.type].tam?tamDanh(e)+130:e.r+X.P.r+100))cand.push([d,e])}}
  if(hm<tm&&cand.length){cand.sort((a,b)=>a[0]-b[0]);for(let i=0;i<cand.length&&hm<tm;i++){cand[i][1]._tk=true;cand[i][1]._tkT=2.2;hm++}}
+ if((X.MAPS[X.G.cfg.map]||{}).lon)for(const e of X.G.enemies){/* map lớn: chạy bỏ xa thì quái hiện lại ngoài mép màn hình, không mất mạng nào */if(e.dead||e.dummy||e._di||e._bay||e._lao||Math.hypot(e.x-X.P.x,e.y-X.P.y)<(e.boss?1700:1250))continue;const q=edgePos();e.x=q.x;e.y=q.y;e.kx=e.ky=0;e._px=null;e._qx=null}
  X.G._amC=amc;C.tm=hm;C.rf=hr;C.maxTm=Math.max(C.maxTm,hm);C.maxRf=Math.max(C.maxRf,hr);C.rfMax=rf;C.tmMax=tm}
 /* TẦM ĐÁNH RIÊNG (chủ game 31/12): ET[loại].tam = khoảng cách ra đòn, ET[loại].kc = khoảng cách gần nhất được đứng cạnh người chơi. Tinh Anh to hơn nên x1,2 */
 function tamDanh(e){return X.ET[e.type].tam*(e.ta?1.2:1)}
