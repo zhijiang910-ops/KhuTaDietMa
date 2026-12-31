@@ -20,6 +20,9 @@ for o in O:
 chan=bb[0][3];than=chan-(DINH if CAM else bb[0][1]);K=[]
 def ghi(t,v,dk,chuan):K.append([t,v,bool(dk),chuan])
 if CAM:ghi('đầu / chiều cao',round((CAM-DINH)/than*100,1),38<=(CAM-DINH)/than*100<=46,'38 đến 46 %')
+for bien,t,lo,hi in(('VAI','bề ngang vai / chiều cao',30,41),('EO','bề ngang eo / chiều cao',18,27)):  # biến môi trường: bề ngang px khung 1, đọc trên ảnh thước
+  if os.environ.get(bien):v=float(os.environ[bien])/than*100;ghi(t,round(v,1),lo<=v<=hi,f'{lo} đến {hi} %')
+  elif CAM:ghi(t,'CHƯA ĐO',False,f'{lo} đến {hi} %, đặt {bien}=px')
 ghi('độ nét: px nguồn / px trên iPhone',round(than/(CAO*1.5),2),than/(CAO*1.5)>=1,'từ 1,00')
 le=min(min(x0,w-1-x1,h-1-y1,y0) for x0,y0,x1,y1 in bb)/h*100;ghi('chừa mép ô, chỗ hẹp nhất',round(le,1),le>=.5,'từ 0,5 %')
 dc=max(abs(bb[i][3]-(bb[0][3] if i<4 else bb[6][3] if i<8 else bb[8][3])) for i in(1,2,6,7,8,9))/than*100;ghi('chân lệch mặt đất giữa các khung',round(dc,1),dc<=2.5,'tới 2,5 %')

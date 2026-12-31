@@ -62,3 +62,4 @@ Luật 8 trong `VFX_STANDARD.md`. Phục Ma dùng đầu hổ. Bàn tay chưởn
 ## 31/12/2026 · Đo trước, đạt mới vào game (chủ game)
 Ảnh quái, nhân vật mới: PHẢI đo ra số trước, đạt hết mới đóng gói và đưa vào game. Không kết luận bằng cảm giác. Công cụ `cong_cu/claude/phuc_ma/do_quai.py` (tỉ lệ đầu 38-46 %, độ nét, chừa mép, chân lệch, cỡ giữa các khung, khung đòn trùng nhau, độ sáng, viền); `dong_goi_quai.py` từ chối nếu chưa đạt. Báo cáo cho chủ game phải kèm số đo.
 Chuẩn tỉ lệ đầu lấy từ: nhân vật chính 39,6 %, Cương Thi 42,4 %, Kẻ Dắt Xác 42,5 %, Người Giấy 39,5 %. Thủ Lĩnh Âm Binh bản đầu 32,8 % = KHÔNG ĐẠT, chờ vẽ lại (đang để tạm trong game).
+Bề ngang so với chiều cao (đo trên khung đứng, không tính áo choàng): vai 30-41 % (Cương Thi 31, nhân vật chính 34, Người Giấy 39), eo 18-27 % (nhân vật chính 19, Cương Thi 26, Người Giấy 26). Mẫu Thủ Lĩnh 31/12: vai 45, eo 28 = KHÔNG ĐẠT (chủ game thấy thân hơi to), chờ sửa.
