@@ -32,7 +32,6 @@
     var m3 = S.kimg = new Image(), mk = function () { if (pend) pend.delete(m3); }; if (pend) pend.add(m3); m3.onload = function () { S.kok = true; mk(); }; m3.onerror = mk; m3.src = 'assets_v2/phuc_ma/vfx_f_quyen.webp?v=2';
     var n1 = S.vcimg = new Image(), ne = function () { if (pend) pend.delete(n1); }; if (pend) pend.add(n1); n1.onload = function () { S.vcok = true; ne(); }; n1.onerror = ne; n1.src = 'assets_v2/phuc_ma/vfx_chau_vo.webp?v=1';
     var e1 = S.eyimg = new Image(), ee = function () { if (pend) pend.delete(e1); }; if (pend) pend.add(e1); e1.onload = function () { S.eyok = true; ee(); }; e1.onerror = ee; e1.src = 'assets_v2/phuc_ma/vfx_chau_mat.webp?v=1';
-    var q1 = S.hqimg = new Image(), qe = function () { if (pend) pend.delete(q1); }; if (pend) pend.add(q1); q1.onload = function () { S.hqok = true; qe(); }; q1.onerror = qe; q1.src = 'assets_v2/phuc_ma/vfx_hao_quang.webp?v=1';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
@@ -49,6 +48,12 @@
       g.drawImage(e, o, 0); g.drawImage(e, -o, 0); g.drawImage(e, 0, -o); g.drawImage(e, 0, o);
     }
     if (++nb > 150) { bk = {}; nb = 1; } return bk[key] = a;
+  }
+  /* V: viền sáng vàng ôm sát dáng đang đứng, 2 lớp (rộng mờ, sát rõ), nướng sẵn theo khung */
+  function vien(n, s) {
+    var key = n + '|' + s.toFixed(3) + 'v', b = bk[key]; if (b) return b; var w0 = bake(n, s, 'w'), p = Math.max(4, Math.round(6 * s / RS * 0.59)), a = document.createElement('canvas'), e = document.createElement('canvas'), g, q, i, k; a.width = e.width = w0.width + 2 * p; a.height = e.height = w0.height + 2 * p; q = e.getContext('2d'); q.drawImage(w0, p, p); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#ffb02e'; q.fillRect(0, 0, e.width, e.height); g = a.getContext('2d');
+    for (k = 2; k; k--) { g.globalAlpha = k === 2 ? 0.10 : 0.5; var o = k === 2 ? p : p * 0.45; for (i = 0; i < 12; i++) g.drawImage(e, Math.cos(i * 0.5236) * o, Math.sin(i * 0.5236) * o); }
+    a._p = p; if (++nb > 150) { bk = {}; nb = 1; } return bk[key] = a;
   }
   /* chỗ đế giày chạm đất của từng khung: [x giữa, y đáy, nửa bề rộng] theo px nguồn, tính từ neo chân */
   var ft = {};
@@ -181,7 +186,7 @@
   /* V dồn sát thương: Châu Mắt Kim Cang treo trên đầu suốt thời gian tăng sát thương. Khung 1-4 lửa lặp, 5 khép mắt lúc sắp hết, 6 vỡ khi hết. vfx_chau_mat.webp 3x2 ô 180 */
   S.chauLon = function (c, rs, G, P) {
     var q = P._nm; if (!q || !q.don || !S.eyok || P.deadAt) return; var t = G.t - q.t0 - 0.3, con = q.u - G.t; if (t < 0 || con <= -0.32) return;
-    var m = rs / RS, h = Math.min(1, t / 0.22), v = -con / 0.32, no = con <= 0, w = 52 * m * (h < 1 ? 0.3 + 0.95 * h * (2 - h) - 0.25 * h * h : 1) * (no ? 1 + 0.35 * v : 1), y = (-152 + 2.5 * Math.sin(G.t * 2.6)) * m, i = no ? 5 : con < 0.45 ? 4 : Math.floor(G.t * 9) % 4;
+    var m = rs / RS, h = Math.min(1, t / 0.22), v = -con / 0.32, no = con <= 0, w = 52 * m * (h < 1 ? 0.3 + 0.95 * h * (2 - h) - 0.25 * h * h : 1) * (no ? 1 + 0.35 * v : 1), y = (-147 + 2.5 * Math.sin(G.t * 2.6)) * m, i = no ? 5 : con < 0.45 ? 4 : Math.floor(G.t * 9) % 4;
     c.save(); if (no) c.globalAlpha *= 1 - v * v; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(S.eyimg, i % 3 * 180, (i / 3 | 0) * 180, 180, 180, -w / 2, y - w / 2, w, w); c.restore();
   };
   /* chuỗi hạt còn đeo ở cổ tay lúc lấy đà: truoc=0 nửa vòng sau cánh tay, 1 nửa vòng trước */
@@ -253,12 +258,6 @@
     var q = P._nm; if (!q || P.deadAt) return; var t = G.t - q.t0, con = q.u - G.t, m = rs / RS, k; if (t < NT[0] || con <= -0.3) return;
     c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (t < NT[1]) { if (truoc && S.nok) { k = 0.625 * m * (0.8 + 0.3 * (t - NT[0]) / 0.06); c.translate(0, -52 * m); c.drawImage(S.nimg, 0, 0, 334, 334, -169.4 * k, -187.8 * k, 334 * k, 334 * k); } c.restore(); return; }/* chớp giữa hai găng nằm trước người */
-    if (!truoc && S.hqok) {/* Hào Quang Kim Cang: vầng đồng lửa đứng yên SAU LƯNG. Ô 1 bùng, 2-5 lửa lặp (chuyển khung mềm), 6 vòng đứt lúc hết. Bán kính vòng 102 px ảnh = 50 px thế giới */
-      var g0 = c.globalAlpha, u = t - NT[1], v = -con / 0.3, W = 340 * 50 / 102 * m, i, h, ve = function (i, al, z) { if (al < 0.02) return; c.globalAlpha = g0 * al; c.drawImage(S.hqimg, i % 3 * 340, (i / 3 | 0) * 340, 340, 340, -W * z / 2, -56 * m - W * z / 2, W * z, W * z); };
-      if (con <= 0) ve(5, 1 - v * v, 1 + 0.18 * v);
-      else if (u < 0.26) ve(0, Math.min(1, u / 0.05), u < 0.09 ? 0.55 + 0.55 * u / 0.09 : 1.1 - 0.1 * Math.min(1, (u - 0.09) / 0.12));
-      else { h = (u - 0.26) * 8; i = Math.floor(h) % 4; h -= Math.floor(h); h = Math.max(0, (h - 0.5) / 0.5); var chop = con < 1.2 ? 0.7 + 0.3 * Math.cos((1.2 - con) * 21) : 1; ve(1 + i, chop, 1); ve(1 + (i + 1) % 4, chop * h, 1); }
-    }
     c.restore();
   };
   /* Nội tại Bách Bát Liên Châu: hạt châu lớn lơ lửng quay quanh người, cứ 6 điểm là một bước: 6-36 hiện lần lượt 6 hạt, 42-72 lần lượt từng hạt sáng nhẹ, 78-108 lần lượt từng hạt bốc lửa. Hạt vừa lên mức thì phồng chớp một cái.
@@ -357,6 +356,7 @@
     c.translate(x, y); c.scale(f < 0 ? -1 : 1, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     b = bake(n, s); if (main && P && G) S.last = { G: G, t: G.t, m: c.getTransform(), a: c.globalAlpha, b: b, x: r[4] * rs - 2 / dev, y: r[5] * rs - 2 / dev, w: b.width / dev, h: b.height / dev };
     if (main) { deo(c, rs, 0); if (P && G) { S.noMuc(c, rs, G, P, 0); S.lienChau(c, rs, G, P, 0); } if (P && G) luong(c, rs, 0, G, P); }
+    if (main && P && G && P._nm && P._nm.u > G.t && G.t - P._nm.t0 > 0.24) {/* V đang bật: viền sáng thở nhẹ, còn 1,2 giây thì chớp */ var vc = P._nm.u - G.t, vb = vien(n, s), va = c.globalAlpha; c.globalAlpha = va * Math.min(1, (G.t - P._nm.t0 - 0.24) / 0.15) * Math.min(1, vc / 0.2) * (vc < 1.2 ? 0.6 + 0.3 * Math.cos((1.2 - vc) * 21) : 0.82 + 0.1 * Math.sin(G.t * 4)); c.drawImage(vb, r[4] * rs - (2 + vb._p) / dev, r[5] * rs - (2 + vb._p) / dev, vb.width / dev, vb.height / dev); c.globalAlpha = va; }
     c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev);
     if (main) { deo(c, rs, 1); if (P && G) { luong(c, rs, 1, G, P); S.lienChau(c, rs, G, P, 1); S.noMuc(c, rs, G, P, 1); S.chauLon(c, rs, G, P); } }
     if (hurt) { c.globalAlpha *= 0.28; b = bake(n, s, 'w'); c.drawImage(b, r[4] * rs - 2 / dev, r[5] * rs - 2 / dev, b.width / dev, b.height / dev); }
