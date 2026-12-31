@@ -6,3 +6,4 @@
 - `VAI_MA_12_khung.png` (30/12): 12 khung, đã vào game thay HÌNH của Ma Trơi (`hoa`) bằng `game/view/quai_moi.js`; hình cũ đã gỡ 31/12.
 - `Y_TUONG_3_hac_giap_gemini.png` (31/12): 4 ý tưởng Thủ Lĩnh Hắc Giáp Cương Thi. Chủ game: quá ngầu cho Thủ Lĩnh, sẽ lấn trùm. KHÔNG dùng; Thủ Lĩnh chỉ nhỉnh hơn quái thường một chút (cương thi thường mặc thêm giáp).
 - `AM_BINH_THUONG_mau.png` (31/12): mẫu Thủ Lĩnh Âm Binh phóng từ hình pixel cũ, gửi Gemini vẽ lại nét mới (đứng + đâm thương).
+- `THU_LINH_AM_BINH_mau.png` (31/12): mẫu mới, ĐẠT đo: đầu 335/782 = 42,8 %. Dùng làm ảnh kèm vẽ 12 khung. Bộ 12 khung cũ (đầu 32,8 %) bỏ khi có bộ mới.
