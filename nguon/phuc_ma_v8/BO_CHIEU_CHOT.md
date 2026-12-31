@@ -92,3 +92,7 @@ Tấm `bo_gang/D8_van_suc.png`: dùng dáng 1, 2, 3, 5, 6. Bỏ dáng 4 (vẽ nh
 F tự áp sát quái nhưng chân đứng im. Vá tạm: chỉ dời người lúc hiện dáng bước, chạm đất rồi mới đấm; bỏ trượt 35 px lúc gồng. A B khi đang chạy vẫn trượt. Sửa dứt: 12 dáng chạy đấm (`PROMPT_CHAY_DAM.md`), khi có thì F cho chạy trong lúc đấm.
 
 Cập nhật: vá nhích từng cú bị giật khung. Nay quái ngoài tầm thì chạy hẳn tới rồi mới đấm, trong tầm thì đứng đấm. Chờ 4 dáng tấn bộ (`PROMPT_TAN_BO.md`), thay cho 12 dáng chạy đấm.
+
+
+## 31/12 · Soát tầm theo pixel
+A, B: nắm đấm tới 80 px, vùng trúng 78, khớp. Q: vòng rộng 96 px mỗi bên, trúng 87 + thân quái, nổ 105, khớp. C đánh thường: đế chân 51, tia chạm và bước nhích tới ~75 mà vùng trúng 96, hạ còn 78 (mục "C đánh thường: 96 px" ở trên hết hiệu lực).
