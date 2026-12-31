@@ -5,7 +5,7 @@ Nhánh `remake-2.0`. Không đẩy `main`, không gọi PixelLab, không tạo P
 Bộ chiêu đã chốt và có trong game: 4 chủ động Q F C X, buff V, Lướt, đánh thường ABC, 5 nội tại. Không ấn (ấn của Mao Sơn). Hổ = biểu tượng, Liên Châu = dấu ấn; Q (xa) và C2 (gần) xài hết châu. Chi tiết ở cuối `BO_CHIEU_CHOT.md`.
 Vừa xong: Q 3 dáng ném, F 2 dáng gồng, C2 dậm chân, loạt đấm F đều đã dùng găng to (`bo_gang/D13..D16`). Xả Thân báo bằng 5 vệt lửa mờ sau lưng.
 VIỆC TIẾP, theo thứ tự (dựng sẵn tấm găng to từ MASTER_GANG rồi nhờ AI LÀM SẠCH NÉT, mẫu: `tam_nem.py`, `tam_gong_f.py`; prompt mẫu `goi_gpt/PROMPT_Q_NEM.md`; đúng 5/5 lần. Bảo AI phóng găng bằng lời thì luôn hỏng):
-1. V đập găng: 4 dáng găng còn nhỏ, tấm gốc `goi_gpt/85_V_CAN_SUA.png`. Chưa dựng.
+1. V đập găng: 4 dáng găng còn nhỏ, ĐÃ DỰNG `gui_tung_viec/V_DAP_4_nguoi.png`, prompt `PROMPT_V_DAP_GANG.md`, CHỜ HÌNH VỀ. Về thì thay 4 dáng `dapgang`.
 2. Lướt: `goi_gpt/71_LUOT_CAN_SUA`: sửa bát quái, bỏ dải đai, thêm nơ. Chưa dựng.
 3. Hình Phục Hổ Hống (`PROMPT_HO_HONG.md`). Sau đó: thêm dáng cho X, icon cả bộ, tên "Thiên Cương Môn" còn sót trong UI, thử iPhone thật.
 Hình về: chép vào `bo_gang/`, xóa dấu sao Gemini góc phải dưới và 4 px mép (mép có thể tối làm tách nhầm), thêm vào `L` trong `dong_goi_gang.py`, chạy `do_dau.py` (đầu 98-102%, mặt cách đất liền nhau giữa các dáng, đứng = 140), tăng `?v=`.
