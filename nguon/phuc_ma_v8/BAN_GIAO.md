@@ -59,4 +59,4 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 
 **Icon:** F = nắm đấm lửa bộ v2 (chủ game đổi, hổ để riêng cho Lướt); ABC, Q, C, X, Hổ Khiếu lấy bộ v4 (`ICON_9_gpt_v4.png`); C2 và V giữ v3; Lướt = hổ vồ (`PA=1`).
 
-**Đuôi lửa quanh hổ (chủ game xin thêm):** `S.gio` viết lại, dùng khung 0, 1 của `vfx_dap_lua.webp` (tấm ChatGPT đuôi ngọc): bật ở chỗ đạp đất, vệt kéo tới chân sau hổ, hổ dừng thì rút dần rồi tắt trong 0,2 giây; thêm tàn lửa văng khỏi mình hổ (tắt khi Giảm hiệu ứng).
+**Lướt hổ bản 2 (hình `LUOT_HO_gpt_v2.png`, lửa ngọc quấn quanh hổ vẽ sẵn):** thay bản 1; bỏ hẳn vệt lửa sát đất `vfx_dap_lua` vì lửa đã nằm trong mình hổ; hổ dài ~190 px cả lửa (K 0,4), vùng trúng nới theo. Còn ít tàn lửa văng (tắt khi Giảm hiệu ứng).
