@@ -39,4 +39,4 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Luật prompt VFX (chủ game 31/12): mỗi prompt VFX phải kèm ảnh SƠ ĐỒ từng khung như `goi_gpt/27_SO_DO_DAM_MOC.png` (đường đi, chỗ bắt đầu ở bộ phận ra đòn, đầu nằm đâu, tan từ đâu).
 - (31/12) F cú móc: 12 khung (vfx_f_moc khung 1-3 kéo vệt lửa + vfx_f_ho 9 khung hổ gầm rồi tan, dong_goi_f_ho.py), tổng 1,36 giây, thân hổ chữ S đi qua nắm tay.
 - (31/12) LUẬT chủ game: hổ/lửa của cú móc phải đi THEO HƯỚNG CÁNH TAY, đầu hổ phóng ra từ nắm đấm chếch lên; cấm cổ bẻ ngược chữ S. Bản chữ S trong game là tạm, chờ tấm mới theo 30_SO_DO_HO_THEO_TAY.
-- (31/12) CHỐT cú móc F: vệt LƯỠI LIỀM sắc theo đường nắm đấm + hổ leo dọc lòng vệt, đầu ngửa lên (khung 3 của MAU_6_KIEU_chu_game_gui.png). Sơ đồ 32, prompt PROMPT_VFX_F_MOC_LUOI_LIEM.
+- (31/12) CHỐT cú móc F theo nét chủ game vẽ tay: vệt sắc dựng GẦN THẲNG ĐỨNG ngay trước cánh tay, từ ngang gối lên quá đầu, hổ vọt dọc vệt, đầu lên trời. Cấm vòng dưới chân, cấm phình tròn. Sơ đồ 33, PROMPT_VFX_F_MOC_THANG.
