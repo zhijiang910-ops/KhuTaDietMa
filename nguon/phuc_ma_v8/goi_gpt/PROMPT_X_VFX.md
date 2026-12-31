@@ -17,11 +17,11 @@
 GIỮ TỪ ẢNH 2: khung ảnh 1536x1024, lưới 2x2, vị trí và cỡ từng khung, mắt hổ xanh ngọc, các vết nứt đỏ cam và xanh ngọc tỏa ra ngoài, độ nguội dần từ khung 1 tới khung 4, nền đen.
 
 BÀN TAY VẼ LẠI, chép hình dáng từ ảnh 1:
-- Có LÒNG BÀN TAY rõ ràng: một mảng rộng, liền khối, lún sâu, nằm giữa bàn tay, rộng bằng khoảng 3 ngón. Đầu hổ là dấu ấn NẰM TRONG lòng bàn tay, không phải ngón tay mọc ra từ cằm hổ.
+- Có LÒNG BÀN TAY rõ ràng: một mảng rộng, liền khối, lún sâu, nằm giữa bàn tay, rộng bằng khoảng 3 ngón (ở ảnh 1 nó bị đầu hổ che, hãy vẽ rõ ra). Đầu hổ là dấu ấn NẰM TRONG lòng bàn tay, không phải ngón tay mọc ra từ cằm hổ.
 - Phía trên lòng bàn tay là cổ tay với vòng giáp, chỉ in mờ.
 - Đúng 5 ngón, gốc ngón rộng và NỐI LIỀN vào lòng bàn tay, giữa các ngón có màng kẽ ngón.
 - Mỗi ngón có 3 ĐỐT giáp như ảnh 1: hai khe khớp ngang rõ, đốt ngoài cùng có móng tay. Ngón thon dần về đầu, đầu ngón hơi vuông. Cạnh ngón gãy khúc theo đốt, KHÔNG tròn trơn, KHÔNG phình giữa.
-- Ngón cái ngắn hơn, to hơn, chĩa ngang, mọc từ cạnh lòng bàn tay. Ngón giữa dài nhất, ngón út nhỏ nhất. Năm ngón KHÔNG giống nhau.
+- Hướng xòe của 5 ngón theo ảnh 1. Ngón ngoài cùng bên trái là ngón cái: ngắn và to hơn. Ngón giữa dài nhất, ngón ngoài cùng bên phải là ngón út: nhỏ nhất. Năm ngón KHÔNG giống nhau.
 
 LÀ VẾT LÚN, không phải vật nổi:
 - Trong lòng ngón và lòng bàn tay TỐI, là đất đá đen vỡ vụn bị ép xuống, chỉ có vài đường nứt đỏ mảnh.
