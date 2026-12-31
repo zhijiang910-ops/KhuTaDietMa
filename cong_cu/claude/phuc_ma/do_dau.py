@@ -18,6 +18,6 @@ if __name__=='__main__':
                 M=cv2.getRotationMatrix2D((w/2,hh/2),g,s);t=cv2.warpAffine(T,M,(w,hh),borderMode=cv2.BORDER_REPLICATE);c=int(w*.14),int(hh*.12);t=t[c[1]:-c[1],c[0]:-c[0]]
                 q=im[:int(im.shape[0]*.75)]
                 if q.shape[0]<t.shape[0]:continue
-                m=cv2.matchTemplate(q,t,cv2.TM_CCOEFF_NORMED).max()
-                if m>best[0]:best=(m,s,g)
-        r[i]=best;print(f'{i:2d} {TEN.get(i,"?"):14s} đầu {best[1]*100:5.0f}%  nghiêng {best[2]:3d}  khớp {best[0]:.2f}  cao {D["f"][i][3]}')
+                _,m,_,v=cv2.minMaxLoc(cv2.matchTemplate(q,t,cv2.TM_CCOEFF_NORMED))
+                if m>best[0]:best=(m,s,g,D['f'][i][3]+20-(v[1]+t.shape[0]/2)/3)
+        r[i]=best;print(f'{i:2d} {TEN.get(i,"?"):14s} đầu {best[1]*100:5.0f}%  nghiêng {best[2]:3d}  khớp {best[0]:.2f}  cao {D["f"][i][3]}  mặt cách đất {best[3]:.0f}')

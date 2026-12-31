@@ -56,14 +56,17 @@ def rut_ngang(m,x0,x1,n,y0,y1,yb):   # rút ngắn đoạn x0..x1 đi n px trong
 def tay_b2(m):   # cú đấm vươn tay gần: cả cánh tay dài 117 px, cùng cú đấm ở chiêu F chỉ 90. Rút bắp tay, thu nhỏ bao tay + găng
     b=nhan(np.array(m));H,W=b.shape[:2];X1,XA,Y0,Y1=134,109,70,113;o=b.copy();ta=np.zeros((H,W),bool);ta[81:108,XA:X1]=1;ta[Y0:Y1,X1:]=1;ta[60:Y0,165:]=1
     # đường viền cằm/má nằm trên hàng 79 giữ nguyên
-    o[ta]=0;q=cv2.resize(b[81:108,XA:X1],(X1-XA-9,27),interpolation=cv2.INTER_AREA);g=b[Y0:Y1,X1:];k=.87;g=cv2.resize(g,(round(g.shape[1]*k),round(g.shape[0]*k)),interpolation=cv2.INTER_AREA)
+    o[ta]=0;q=cv2.resize(b[81:108,XA:129],(X1-XA-9,27),interpolation=cv2.INTER_AREA);g=b[Y0:Y1,X1:];k=.87;g=cv2.resize(g,(round(g.shape[1]*k),round(g.shape[0]*k)),interpolation=cv2.INTER_AREA)
     de(o,q,XA,81);de(o,g,X1-9-1,round(88-(88-Y0)*k));o=bo(o);w=np.where((o[...,3]>8).any(0))[0].max()+1;return Image.fromarray(o[:,:w],'RGBA')
+HA={'dung2':4,'chay3':2,'chay5':3,'chay6':4,'da1':3,'da2':3,'da3':3}   # hạ người: nén nhẹ ống chân (hàng 18..70 từ đất) cho mặt ngang tầm khung đứng; đo cột 'mặt cách đất' của do_dau.py
+def ha(m,r):
+    b=nhan(np.array(m));H,W=b.shape[:2];q=cv2.resize(b[H-70:H-18],(W,52-r),interpolation=cv2.INTER_AREA);return Image.fromarray(bo(np.vstack([b[:H-70],q,b[H-18:]])),'RGBA')
 GD=None
 F={}
 for f,z0,K in L:
   q=key(f+'.png');assert len(q)==len(K),(f,len(q))
   for m,(n,(kieu,px),yt) in zip(q,K):
-    z=z0*KD.get(n,1);m=thu(m.astype('float32'),z);m=rut_chan(m,n) if n in('da1','da2','da3') else m;m=rut_ngang(m,116,146,10,104,160,84) if n=='da2' else tay_b2(m) if n=='b2' else m;a=np.array(m);A=a[...,3]>128;x=np.where(A[-9:].any(0))[0];c=np.where(np.diff(x)>4)[0];x=x[:c[0]+1] if len(c) else x
+    z=z0*KD.get(n,1);m=thu(m.astype('float32'),z);m=rut_chan(m,n) if n in('da1','da2','da3') else m;m=rut_ngang(m,116,146,10,104,160,84) if n=='da2' else tay_b2(m) if n=='b2' else m;m=ha(m,HA[n]) if n in HA else m;a=np.array(m);A=a[...,3]>128;x=np.where(A[-9:].any(0))[0];c=np.where(np.diff(x)>4)[0];x=x[:c[0]+1] if len(c) else x
     ox=px if kieu=='trai' else px-int(x[0]) if kieu=='chan' else px-round((x[0]+x[-1])/2)
     if yt:a=keo5(a,G,round(m.height*yt))
     else:   # nằm ngang: đầu bên trái, tóc/áo chia theo chiều ngang nên xoay ảnh rồi kéo
@@ -89,6 +92,7 @@ def xep(rec,W):
   A=Image.new('RGBA',(W,y+h))
   for r in rec:A.paste(r['im'],r['p'])
   return A
+del F['b1']   # bỏ: dáng dài người, tay to; đòn đấm tay gần lấy đà bằng lh1
 ten=list(F);rec=[F[n] for n in ten];A=xep(rec,2048);O=R+'game/assets_v2/phuc_ma/';A.save(O+'atlas.webp',lossless=True,quality=90,method=6)
 i=lambda *a:[ten.index(n) for n in a]
 an={'idle':{'f':i('dung1','dung2','dung1','dung3'),'ms':[230,260,230,280]},'run':{'f':i(*['chay%d'%k for k in range(1,7)]),'ms':[80]*6},'run_stop':{'f':i('phanh','dung3'),'ms':[150,140]},

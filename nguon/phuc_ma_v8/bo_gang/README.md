@@ -33,3 +33,4 @@
 
 ## Luật cỡ đầu (31/12, chủ game soi ra đầu lúc to lúc nhỏ)
 Mỗi khung mới vào atlas phải chạy `soat_khung.py` (chân, màu, viền xanh, đốm rời) và `do_dau.py`, sạch lỗi mới gửi chủ game; đầu lệch khung đứng quá 2% thì chỉnh hệ số trong `KD` của `dong_goi_gang.py`. Không co giãn hình nhân vật bằng code (đã gỡ nén 12% lúc hạ chân sau Lướt).
+- Đo thêm cột "mặt cách đất" của `do_dau.py`: các khung đứng phải nằm trong 135-145 (đứng 1 = 140). Khung nào chỉnh bằng code (rút tay, chân) phải phóng to 14 lần soi mối nối.
