@@ -65,3 +65,13 @@ Vẽ spritesheet hiệu ứng game: một VÒNG TRÀNG HẠT nhà Phật bằng 
 - Khung 1 đến 4 là vòng xoay lặp: vòng cùng cỡ, cùng độ nghiêng, chỉ các hạt nhích đều theo chiều kim đồng hồ và lửa đổi hình.
 - Khung 5: dây đứt, hạt bắt đầu văng ra. Khung 6: hạt tản xa, lửa tàn, mờ gần hết.
 ```
+
+## VFX Q: khung nổ khi đứt dây (đính kèm vfx_qfcv/Q_trang_hat_gpt.png)
+```
+Ảnh đính kèm là spritesheet vòng tràng hạt bạn đã vẽ. Vẽ THÊM 3 khung nổ nối giữa khung 5 (dây đứt) và khung 6 (hạt tản xa). Cùng hạt, cùng chữ khắc, cùng cỡ hạt, cùng góc nhìn, cùng kiểu lửa và màu như ảnh đính kèm.
+- Ảnh ngang 1536x512, nền ĐEN TUYỀN #000000, 3 khung một hàng, mỗi ô 512x512, tâm nổ đúng giữa ô, không chạm mép ô, không chữ chú thích, không khung, không người.
+- Khung A: chớp nổ trắng vàng nhỏ, sắc ở giữa, 8 hạt vừa bị hất khỏi vòng, dây đỏ đứt thành từng đoạn.
+- Khung B: vụ nổ to nhất, vòng lửa dẹt nằm ngang bung ra (rộng gấp 1,6 lần cao), tia lửa nhọn tỏa đều, 7 hạt văng xa hơn khung A, vài mảnh đồng vỡ.
+- Khung C: lửa rách thành sợi mỏng và tàn lửa, giữa đã trống, 6 hạt bay xa hơn nữa, tối dần.
+- Nổ gọn và sắc, không khói dày, không xanh, không tím.
+```

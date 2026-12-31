@@ -113,6 +113,8 @@
     c.save(); c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     c.drawImage(S.himg, i % 3 * 384, (i / 3 | 0) * 384 + (truoc ? 192 : 0), 384, 192, x - w / 2, truoc ? y : y - w / 2, w, w / 2); c.restore();
   };
+  /* nổ nhẹ lúc tràng hạt đứt dây (dùng chớp trúng đòn phóng to) */
+  S.noHat = function (G, x, y) { if (S.vok) S.vx.push({ G: G, a: 'hit', t0: G.t, x: x, y: y - 26, d: 1, sc: 2.3 }); };
   /* chuỗi hạt còn đeo ở cổ tay lúc lấy đà: truoc=0 nửa vòng sau cánh tay, 1 nửa vòng trước */
   function deo(c, rs, truoc) { if (!S.hok || S.clip !== 'nem' || S.i) return; var w = 62 * rs; c.save(); c.translate(-50 * rs, -110 * rs); c.rotate(-0.12); c.drawImage(S.himg, 0, truoc ? 192 : 0, 384, 192, -w / 2, truoc ? 0 : -w / 2, w, w / 2); c.restore(); }
   S.front = function (c, G) { if (S.vx.length && S.vok) vdraw(c, G, 1); };/* lớp trước vẽ sau mọi quái (index.html gọi trước drawFx) để quái đứng sát không che */
