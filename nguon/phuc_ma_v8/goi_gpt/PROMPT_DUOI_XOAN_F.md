@@ -1,18 +1,20 @@
-# F cú cuối: đuôi lửa xoắn đỏ xanh nối nắm đấm với hổ (chủ game 01/01). Hổ và mọi thứ khác giữ nguyên.
-Đính kèm: 94_SO_DO_DUOI_XOAN_F.png, nguon/tham_chieu/pm_vfx_f.jpg. Về thì kéo dài theo khoảng cách nắm đấm -> bờm hổ, vẽ dưới hổ.
+# F cú cuối: dải lửa đỏ + xanh QUẤN quanh nắm đấm, NGẮN (chủ game 01/01: cận chiến, không cần đuôi dài; mẫu là dải xanh quấn cự kiếm X Mao Sơn). Hổ và mọi thứ khác giữ nguyên.
+Đính kèm: 94_SO_DO_DUOI_XOAN_F.png, 95_MAU_DAI_QUAN_X.png, nguon/tham_chieu/pm_vfx_f.jpg. Về thì đặt tâm vòng quấn vào cẳng tay + nắm đấm, vẽ TRÊN người và hổ; khung 3 đi theo gáy hổ.
 
-Ảnh 1 là sơ đồ 4 khung: võ tăng đấm ra mãnh hổ lửa, có một ĐUÔI LỬA XOẮN đỏ và xanh ngọc nối từ nắm đấm tới hổ (đuôi chỉ vẽ tạm). Ảnh 2 là chất lửa của con hổ. Chỉ vẽ CÁI ĐUÔI. KHÔNG vẽ người, KHÔNG vẽ hổ.
+Ảnh 1 là sơ đồ 4 khung: võ tăng đấm ra hổ lửa, hai dải lửa ĐỎ và XANH NGỌC quấn quanh cẳng tay và nắm đấm (dải lửa chỉ vẽ tạm để chỉ vị trí). Ảnh 2 là cách quấn cần theo: dải xanh cuộn quanh thân cự kiếm, bám sát, mềm và thon nhọn hai đầu. Ảnh 3 là chất lửa của con hổ. Chỉ vẽ HAI DẢI LỬA. KHÔNG vẽ người, tay, kiếm, hổ.
 
-Ảnh ngang 1536x1024, 4 khung xếp thành 4 HÀNG, mỗi hàng cao 256 px. Mỗi đuôi nằm ngang giữa hàng, dài khoảng 1400 px, cao nhất khoảng 170 px. Đầu TRÁI là phía nắm đấm, đầu PHẢI là phía hổ.
+Ảnh vuông 1024x1024, lưới 2 cột x 2 hàng, mỗi ô 512x512. Dải lửa nằm ngang giữa ô, dài khoảng 400 px, cao khoảng 200 px, cách mép ô ít nhất 40 px. Bên TRÁI là phía cẳng tay (vòng quấn nhỏ), bên PHẢI là phía hổ (vòng quấn rộng dần).
 
-Đuôi gồm HAI dải lửa: một dải ĐỎ CAM lõi vàng, một dải XANH NGỌC (#3FE0C0) lõi xanh nhạt gần trắng, XOẮN vào nhau như dây thừng, khoảng 4 vòng xoắn, chỗ giao nhau dải này đè lên dải kia rõ ràng.
+Hai dải lửa quấn xoắn ốc quanh một trục ngang VÔ HÌNH, khoảng 1,5 vòng, ở giữa để TRỐNG đen (chỗ đó là tay và nắm đấm). Phần vòng phía TRƯỚC dày và sáng. Phần vòng phía SAU không vẽ, vì bị tay che.
 
-1. BÁM: đuôi vừa hình thành, đầu trái cuộn thành 2 vòng lửa ôm quanh một khoảng TRỐNG tròn đường kính khoảng 110 px (chỗ nắm đấm), thân đuôi còn ngắn và dày, tới giữa hàng là thon lại.
-2. CĂNG: đuôi kéo dài hết hàng, căng và sáng nhất, đầu trái vẫn 2 vòng ôm khoảng trống tròn, dày ở đầu trái, tỏa thành vài lưỡi lửa ở đầu phải để hòa vào bờm hổ.
-3. CĂNG, NHỊP XOẮN KHÁC: giống khung 2 nhưng các vòng xoắn dịch đi nửa nhịp, đảo dải đỏ và xanh, để chạy luân phiên với khung 2 thành chuyển động xoáy.
-4. ĐỨT: đuôi vỡ thành 4 đến 5 khúc xoắn ngắn mờ dần, đầu trái không còn vòng ôm.
+1. BẬT: hai dải vừa bùng lên, vòng quấn chặt và ngắn, khoảng 280 px.
+2. GẦM: quấn đủ dài và sáng nhất, đầu phải tỏa thành vài lưỡi lửa để hòa vào bờm hổ.
+3. LAO: cùng cỡ khung 2 nhưng vòng xoắn đã xoay đi nửa nhịp, đầu trái vuốt nhọn như đuôi sao chổi.
+4. TAN: đứt thành 4 đến 5 sợi lửa cong ngắn, mờ dần.
 
-- Lửa sắc, uốn mềm, có lưỡi lửa nhỏ hất về bên trái dọc thân. Không phải dây, không phải ruy băng vải.
-- Hai màu phân biệt rõ, đỏ và xanh ngang nhau, không trộn thành màu nâu.
-- Mảng lớn, ít chi tiết vụn: thu nhỏ còn 1/5 vẫn đọc ra hai dải xoắn.
-- Nền ĐEN TUYỀN #000000. Không chữ, không số, không khung, không khói. Các hàng không chạm nhau.
+- Dải đỏ: đỏ cam lõi vàng. Dải xanh: xanh ngọc #3FE0C0 lõi gần trắng. Hai màu ngang nhau, tách rõ, không trộn thành nâu.
+- Là LỬA uốn mềm như dải lụa, đầu thon nhọn, có vài lưỡi lửa nhỏ hất về bên trái. Không phải dây thừng, không phải ống tròn đều.
+- NGẮN và gọn: đây là đòn cận chiến, không kéo thành tia dài.
+- Mảng lớn, ít vụn: thu nhỏ còn 1/5 vẫn đọc ra hai dải quấn.
+- Không viền phát sáng, không quầng, không khói, không tia sét, không lá bùa.
+- Nền ĐEN TUYỀN #000000. Không chữ, không số, không khung kẻ.
