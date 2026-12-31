@@ -3,7 +3,7 @@
 /* Chiều cao từng con: theo cong_cu/claude/phuc_ma/bang_cao.json, mỗi con một chiều cao riêng, đừng sửa lẻ ở đây */
 (function () {
   'use strict';
-  var S = window.QM = { on: true }, V = '?v=3112s';
+  var S = window.QM = { on: true }, V = '?v=3112t';
   var D = {
     /* Vại Ma: áp sát, đếm ngược, há miệng phồng lửa rồi vỡ tung */
     hoa: { src: 'vai_ma', cao: 68, f: [[0,0,101,108,-45,-108],[103,0,100,108,-44,-107],[205,0,110,111,-48,-112],[317,0,104,112,-47,-110],[423,0,109,110,-49,-110],[534,0,104,111,-46,-110],[640,0,118,111,-48,-110],[760,0,108,111,-46,-110],[870,0,104,112,-46,-110],[0,114,116,112,-56,-111],[118,114,128,114,-62,-116],[248,114,116,62,-54,-60]],
@@ -75,13 +75,18 @@
       quang(c, m[0], m[1], 13 + 1.5 * Math.sin(G.t * 9) + 5 * lo, 0.85); if (lo) quang(c, m[0], m[1], 26, 0.2 + 0.12 * Math.sin(G.t * 40));/* lóe báo đòn, vừa đủ để vẫn thấy mặt */ c.restore();
     }
   };
-  /* Vệt đâm thương: ảnh vẽ sẵn vet_dam.webp, phóng nhanh ra rồi rách tan từ đuôi */
-  var VD = []; S.dam = function (e, a, len, big, t) { if (!S.vd) { S.vd = new Image(); S.vd.src = 'assets_v2/quai/vet_dam.webp?v=3112r'; } e._qa = t; VD.push({ x: e.x, y: e.y - 62, a: a, len: len, big: big, t: t }); if (VD.length > 8) VD.shift(); };
-  S.veDam = function (c, G) {
-    for (var i = VD.length - 1; i >= 0; i--) { var v = VD[i], u = (G.t - v.t) / (v.big ? 0.42 : 0.3); if (u >= 1 || u < 0) { VD.splice(i, 1); continue; } if (!S.vd.naturalWidth) continue;
-      var r = 1 - Math.pow(1 - Math.min(1, u / 0.35), 3), q = Math.max(0, (u - 0.35) / 0.65), L = v.len - 34, W = 512, x0 = W * 0.75 * q, w = W * Math.max(0.05, r) - x0, h = (v.big ? 58 : 44) * (1 - 0.45 * q); if (w <= 4) continue;
-      c.save(); c.translate(v.x + Math.cos(v.a) * 34, v.y + Math.sin(v.a) * 34); c.rotate(v.a); c.globalAlpha = 1 - q * q; c.imageSmoothingEnabled = true; c.drawImage(S.vd, W - w, 0, w, 120, L * (r - w / W), -h / 2, L * w / W, h); c.restore(); }
+  /* VFX quái (ChatGPT vẽ, sheet 4x4 quay TRÁI, đóng gói bằng dong_goi_vfx_quai.py). Mỗi loại: hàng, thời gian, neo trong ô 256 (px), bề ngang hình to nhất (px), lớp nền hay lớp trên */
+  var VL = { cao: { r: 0, T: 0.24, ax: 133, ay: 134, w: 202 }, vai: { r: 1, T: 0.5, ax: 127, ay: 186, w: 227, nen: 1 }, chuong: { r: 2, T: 0.46, ax: 131, ay: 134, w: 238, nen: 1 }, dam: { r: 3, T: 0.3, ax: 14, ay: 117, w: 232 } }, VD = [], MOC = [0.14, 0.5, 0.76];
+  /* w: bề ngang muốn vẽ (px thế giới); a: góc xoay (vệt đâm); f: -1 lật ngang */
+  S.vfx = function (loai, x, y, w, t, o) { if (!S.vq) { S.vq = new Image(); S.vq.src = 'assets_v2/quai/vfx_quai.webp?v=3112t'; } o = o || {}; if (VD.length > 23) VD.shift(); VD.push({ l: VL[loai], x: x, y: y, w: w, t: t, a: o.a || 0, f: o.f || 1, h: o.h || 1, al: o.al || 1, T: o.T || VL[loai].T }); };
+  S.veVfx = function (c, G, nen) {
+    for (var i = VD.length - 1; i >= 0; i--) {
+      var v = VD[i], l = v.l, u = (G.t - v.t) / v.T; if (u >= 1 || u < 0) { VD.splice(i, 1); continue; } if (!!l.nen !== !!nen || !S.vq.naturalWidth) continue;
+      var n = u < MOC[0] ? 0 : u < MOC[1] ? 1 : u < MOC[2] ? 2 : 3, k = v.w / l.w; c.save(); c.translate(v.x, v.y); c.rotate(v.a); c.scale(v.f * k, k * v.h); c.globalAlpha *= v.al * Math.min(1, (1 - u) / 0.15);
+      c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(S.vq, n * 256, l.r * 256, 256, 256, -l.ax, -l.ay, 256, 256); c.restore();
+    }
   };
+  S.dam = function (e, a, len, big, t) { e._qa = t; var L = len - 20; S.vfx('dam', e.x + Math.cos(a) * len, e.y - 62 + Math.sin(a) * len, L, t, { a: a + Math.PI, h: Math.min(1, 200 / L), T: big ? 0.4 : 0.3 }); };
   S.corpse = function (c, q) {
     var d = get(q.type); if (!d) return false; var u = q.t, i = u < (d.bung ? 0.2 : 0.26) ? d.vo[0] : d.vo[1], k = d.cao / (d.goc || 108) * (q.sc || 1);
     c.save(); c.translate(q.x, q.y); c.scale(q.f < 0 ? -1 : 1, 1); if (d.bung && i === d.vo[0]) { var z = 0.9 + 0.35 * Math.min(1, u / 0.2); c.scale(z, z); } if (u > 1.1) c.globalAlpha *= Math.max(0, (1.8 - u) / 0.7);

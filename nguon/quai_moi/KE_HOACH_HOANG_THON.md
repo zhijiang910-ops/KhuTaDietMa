@@ -33,4 +33,4 @@ Chiều cao từng con: `cong_cu/claude/phuc_ma/bang_cao.json` (mỗi con một 
 
 ## Đòn của Thủ Lĩnh Âm Binh (số TẠM, `thuLinhDanh` trong `core/ai.js`)
 - Đâm thẳng: báo 0,75 giây. Lao thương: người chơi ở xa 195–340 px, báo 0,85 giây rồi lao tới. Ba nhát xòe: khi dưới nửa máu, ba vệt lần lượt 0,70 / 0,95 / 1,20 giây.
-- Vệt đâm: `vet_dam.webp` (dựng bằng `cong_cu/claude/phuc_ma/vet_dam.py`), vẽ ở `QM.veDam`. Choáng thì ngắt được cú lao.
+- Vệt đâm: hàng 4 của `vfx_quai.webp`, vẽ ở `QM.veVfx`. Choáng thì ngắt được cú lao.

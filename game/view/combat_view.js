@@ -13,7 +13,8 @@ KT.createCombatView = function (V, bus) {
   on('guard.save', () => V.num(V.P.x, V.P.y - 80, 'Hộ Thể!', 'ne'));
   on('heal', p => { if (!p.quiet && p.amount >= 1) V.num(V.P.x, V.P.y - 60, '+' + Math.round(p.amount), 'h'); });
   on('dot', p => V.num(p.e.x, top(p.e, 10), Math.round(p.amount), 'b'));
-  on('player.hurt', p => { shake(5); V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'); });
+  on('player.hurt', p => {/* Cương Thi cào: vệt nhỏ mờ, chỉ khi cào TRÚNG, cả bầy tối đa một vệt mỗi 0,7 giây (chủ game: bầy đông nhìn rối mắt) */
+    if (window.QM && p.src && p.src.type === 'cuongthi' && !(V.G.t - V.G._caoT < 0.7)) V.G._caoT = V.G.t, QM.vfx('cao', V.P.x, V.P.y - 40, 40, V.G.t, { al: 0.6, f: p.src.x < V.P.x ? -1 : 1 }); shake(5); V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'); });
   on('player.dot', p => V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'));
   on('shield.hit', p => V.num(p.e.x, top(p.e, 14), Math.round(p.amount), 'b'));
   on('shield.break', ({ e }) => { shake(6); V.burst(e.x, e.y - e.r, '#9fe8ff', 18); V.notice('Phá Cương Khí', 'Tinh anh choáng 1,6 giây'); });
@@ -59,7 +60,8 @@ KT.createCombatView = function (V, bus) {
   on('area.line', ({ x, y, ang, len, w, c }) => V.fx({ k: 'line', x, y, ang, len, w, c, T: 0.18 }));
 
   on('haz.land', ({ h }) => {
-    if (h.slam) {
+    if (h.slam && window.QM && h.src && h.src.type === 'datxac') {/* Kẻ Dắt Xác nện chuông */ V.sfx('rulai_impact', 0.45, 0.15); QM.vfx('chuong', h.x, h.y, h.r * 2.25, V.G.t); shake(6);
+    } else if (h.slam) {
       V.sfx('rulai_impact', 0.45, 0.15); if (V.G.decals.length < 40) V.G.decals.push({ img: 'rulai_crater', x: h.x, y: h.y, w: h.r * 2.1, h: h.r * 1.7, t: 0, T: 2.2 });
       V.fx({ k: 'ring', x: h.x, y: h.y, r0: h.ring || 10, r1: h.r, c: '#ff8a3a', T: 0.35 }); V.cracks(h.x, h.y, h.r); shake(6);
     } else if (h.fire) V.fireBurst(h.x, h.y, h.r);
@@ -97,7 +99,7 @@ KT.createCombatView = function (V, bus) {
   on('foe.bleed', ({ e }) => { if (!V.LOWFX && Math.random() < .5) V.part(e.x + rnd(-6, 6), e.y - e.r, rnd(-30, 30), -20, 0.5, 3, '#c01818', 0); });
   on('foe.burn', ({ e }) => { if (Math.random() < .5) V.part(e.x + rnd(-8, 8), e.y - e.r, 0, -60, 0.5, 4, '#ff7a2a', 1); });
   on('foe.explode', ({ e }) => {
-    if (e.demT != null) {/* Vại Ma: nổ lửa xanh */ shake(9); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 14, r1: 128, c: '#8dffa4', T: 0.34, sy: 0.6, lw: 12 }); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 8, r1: 90, c: '#f2ffe0', T: 0.24, sy: 0.6, lw: 7 }); V.burst(e.x, e.y - 22, '#7dff96', 26); V.burst(e.x, e.y - 14, '#8a6a48', 14); V.sfx('rulai_impact', 0.5, 0.1); return; }
+    if (e.demT != null) {/* Vại Ma: nổ lửa xanh */ shake(9); QM.vfx('vai', e.x, e.y + 6, 262, V.G.t); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 60, r1: 125, c: 'rgba(141,255,164,.6)', T: 0.26, sy: 0.6, lw: 3 });/* vòng mảnh = đúng tầm nổ */ V.sfx('rulai_impact', 0.5, 0.1); return; }
     V.fireBurst(e.x, e.y, 70); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 10, r1: 80, c: '#ff7a2a', T: 0.3 }); });
   on('foe.land', ({ e }) => { V.G.shake = Math.max(V.G.shake, 8); V.burst(e.x, e.y, '#8a7358', 16); });
   on('foe.bell', ({ e }) => { V.sfx('sword_hit', 0.4, 0.1); V.fx({ k: 'ring', x: e.x, y: e.y - 40, r0: 10, r1: 90, c: '#d8a860', T: 0.45, sy: 0.6, lw: 5 }); });
