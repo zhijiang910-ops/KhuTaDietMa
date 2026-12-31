@@ -115,7 +115,7 @@
   }
   /* khói nhẹ bốc từ hố, chỉ khi bàn tay đã rụi gần hết và hố nguội dần */
   function khoi(c, t, x, y) {
-    if (!S.khok || t < 1.9 || t > 4.95 || window.__noKhoi) return; var g0 = c.globalAlpha, i, q, n, u, f, h, p, K = Math.min(1, (t - 1.9) / 0.5) * Math.min(1, (4.95 - t) / 0.6), k = 0.8;
+    if (!S.khok || t < 1.9 || t > 4.95) return; var g0 = c.globalAlpha, i, q, n, u, f, h, p, K = Math.min(1, (t - 1.9) / 0.5) * Math.min(1, (4.95 - t) / 0.6), k = 0.8;
     c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium';
     for (i = 0; i < 5; i++) {
       q = (t - 1.9) / 2.1 - i * 0.17; if (q < 0) continue; n = Math.floor(q); u = q - n; p = HO[(i * 2 + n * 3) % HO.length]; f = Math.min(2, Math.floor(u * 3)); h = u * 3 - f;
