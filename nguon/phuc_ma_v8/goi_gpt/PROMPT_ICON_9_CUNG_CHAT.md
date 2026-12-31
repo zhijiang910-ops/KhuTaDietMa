@@ -1,3 +1,5 @@
+> ĐÃ XONG 02/01, hình về là ICON_9_gpt_v3.png.
+
 # 9 icon cùng chất với 4 nội tại bản 2. Kèm 1) vfx_qfcv/ICON_4_noi_tai_gpt_v2.png 2) vfx_qfcv/ICON_9_gpt_v2.png
 
 ```
