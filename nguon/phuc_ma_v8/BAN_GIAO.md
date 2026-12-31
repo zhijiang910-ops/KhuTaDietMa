@@ -18,7 +18,7 @@ C lúc chạy = nhảy đá (4 dáng `bay` có sẵn, `S.hop` nhấc người), 
 Phục Hổ Hống (`tc_auto`, `pmHong`), Hàng Ma Ấn (`chusa`), Kim Cang Phá Tà (`tc_pas3_phamacuong`, `pmPha`), Phục Hổ Trảo (`tc_pas4_bachho`, `pmTrao`), Xả Thân Hàng Ma (`tc_pas5`, `pmXa`), bỏ khiên + sát thương theo máu ở cú đá C. Id cũ giữ để không lệch bản lưu. Kiểm: `cong_cu_kiem/noi_tai.js` (10/10). Hình ấn (`qc_mark`), vuốt (`tc_p4_claws`), hống (`pmgam` vẽ code) đang mượn đồ cũ, chờ hình riêng.
 
 ## Cân bằng: Phục Ma đang YẾU nhất (`cong_cu_kiem/can_bang.js`, bia đứng yên, 40 giây, đủ chiêu)
-ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệt 132 | 125, Phục Ma 124 | 50. Chờ chủ game cho chỉnh.
+ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệt 132 | 125, Phục Ma 124 | 50. Chủ game (31/12): đang remake nên yếu là bình thường, KHÔNG tăng bây giờ. Ba phái kia còn số cũ, cân bằng một lượt sau khi remake xong; đừng hỏi lại.
 
 ## Còn lại
 (Xong 31/12: tầm C đánh thường 96 → 78 theo hình, Q đã khớp, gỡ `vfx_f_moc.webp`.) Icon cả bộ; cân bằng so 4 phái qua 5 ải; thử iPhone thật.
