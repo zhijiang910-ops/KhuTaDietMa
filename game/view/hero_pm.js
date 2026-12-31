@@ -25,7 +25,7 @@
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_dat.webp?v=3112pm1';
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=2';
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
-    var f1 = S.fimg = new Image(), fend = function () { if (pend) pend.delete(f1); }; if (pend) pend.add(f1); f1.onload = function () { S.fok = true; fend(); }; f1.onerror = fend; f1.src = 'assets_v2/phuc_ma/vfx_f.webp?v=9';
+    var f1 = S.fimg = new Image(), fend = function () { if (pend) pend.delete(f1); }; if (pend) pend.add(f1); f1.onload = function () { S.fok = true; fend(); }; f1.onerror = fend; f1.src = 'assets_v2/phuc_ma/vfx_f.webp?v=10';
     var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
@@ -100,6 +100,13 @@
     for (var i = S.vx.length; i--;) {
       var e = S.vx[i], ms = (G.t - e.t0) * 1000, T = VT[e.a], j = 0, r;
       if (e.G !== G || ms < 0 || ms >= T[2]) { S.vx.splice(i, 1); continue; }
+      if (S.fok && !CU && (e.a === 'attack' || e.a === 'attack2')) {/* A, B: quyền nhỏ bật khỏi găng, cùng hình với chiêu F nhưng ngắn (tầm 80 px). A thẳng, B vòng */
+        if (k) { var o = ms < 25 ? 0 : ms < 125 ? 1 : 2, h = 0.205 * (o === 1 ? 1.08 - 0.08 * Math.min(1, (ms - 25) / 40) : 1); if (ms >= 225) continue;
+          c.save(); c.translate(e.x - 4 * e.d, e.y); c.scale(e.d, 1); c.globalAlpha *= 0.94 * (o === 2 ? 1 - (ms - 125) / 100 : 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+          c.drawImage(S.fimg, o * 512, e.a === 'attack' ? 0 : 512, 512, 512, -50 * h, -256 * h, 512 * h, 512 * h); c.restore(); } continue; }
+      if (S.fok && !CU && e.a === 'attack3' && !k && ms < 260) {/* C: hai dải xanh ngọc mảnh trôi sau đuôi hổ */
+        c.save(); c.translate(e.x + 19 * e.d * Math.min(1, ms / 170), e.y); c.scale(e.d, 1); c.globalAlpha *= 0.85 * Math.min(1, ms / 40) * Math.min(1, (260 - ms) / 110);
+        c.drawImage(S.fimg, 1116, 808, 170, 42, -78 - ms * 0.05, 16, 74, 18); c.rotate(0.12); c.scale(1, -1); c.drawImage(S.fimg, 1116, 808, 170, 42, -62 - ms * 0.05, 14, 60, 15); c.restore(); }
       while (j < T[1].length - 1 && ms >= T[1][j + 1]) j++;
       r = D.v[D[T[0]][j][k]]; if (!r) continue;
       var s = RS / D.vk, q = T[2] - ms, z = e.sc || 1, u; c.save();
@@ -166,8 +173,8 @@ var LC = [4, -34, 28, -14, 36, -38, 16, -28, 34, 0];/* mỗi quyền xòe một 
       for (i = 0; i < LH.n; i++) { u = n - i * LH.b; if (u < 0 || u >= 0.17) continue; quyen(c, i, u, x, y, d); }
     }
     if (tren) { u = n - T - 0.12; if (u < 0) { c.restore(); return; }/* bắt đầu ngay trước lúc nắm đấm lên hết tầm */
-      i = u < 0.07 ? 0 : u < 0.33 ? 1 : 2; a = i === 2 ? Math.max(0, 1 - (u - 0.33) / 0.24) : 1; if (!q.mx) { q.mx = x + d * 72; q.my = y + 10; }
-      k = 0.39; c.translate(q.mx, q.my); c.scale(d, 1); c.globalAlpha *= a * 0.9; c.drawImage(S.fimg, i * 512, 1024, 512, 512, -215 * k, -490 * k, 512 * k, 512 * k); }
+      i = u < 0.07 ? 0 : u < 0.33 ? 1 : 2; a = i === 2 ? Math.max(0, 1 - (u - 0.33) / 0.24) : 1; if (!q.mx) { q.mx = x + d * 12; q.my = y - 6; }
+      k = 0.42; c.translate(q.mx, q.my); c.scale(d, 1); c.globalAlpha *= a * 0.9; c.drawImage(S.fimg, i * 512, 1024, 512, 512, -56 * k, -446 * k, 512 * k, 512 * k); }
     c.restore(); var h = S.last; if (h) { c.save(); c.setTransform(h.m); c.globalAlpha = h.a; c.imageSmoothingEnabled = true; c.drawImage(h.b, h.x, h.y, h.w, h.h); c.restore(); }
   };
   function q0(q, P) { return q.dam ? (P.moving ? 0.38 : 0.5) : 0.23 + q.T + (P.moving ? 0.04 : 0.15); }

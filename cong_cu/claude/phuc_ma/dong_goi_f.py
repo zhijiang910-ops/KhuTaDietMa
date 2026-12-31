@@ -1,6 +1,6 @@
 # Đóng gói VFX chiêu F ra vfx_f.webp 3x3 ô 512:
 #  hàng 1 đấm thẳng, hàng 2 đấm vòng (F_tung_quyen_gpt.webp): bật ra, chạm, tan; gốc lửa neo (50,256)
-#  hàng 3 mãnh hổ vồ lên (F_ho_tay_tran_gpt.webp), neo chân lửa (215,490), gắn thêm vệt xanh ngọc lấy từ tấm từng quyền
+#  hàng 3 cú móc mãnh hổ cong chữ J (F_cu_moc_ho_gpt.webp, 2000x667), gốc đuôi neo (56,446)
 import numpy as np,cv2,os
 from PIL import Image
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/';N=R+'nguon/phuc_ma_v8/vfx_qfcv/'
@@ -18,17 +18,10 @@ for j,G in enumerate([[(62,252),(555,252),(1070,250)],[(62,765),(553,765),(1070,
     for i,(x,y) in enumerate(G):
         t=np.zeros_like(q);y0,y1=(0,480) if j==0 else (490,1024);x0,x1=[(0,500),(515,1030),(1032,1536)][i];t[y0:y1,x0:x1]=q[y0:y1,x0:x1]
         out[j*512:j*512+512,i*512:i*512+512]=cv2.warpAffine(t,np.float32([[1,0,50-x],[0,1,256-y]]),(512,512))
-h,_=lop('F_ho_tay_tran_gpt.webp',[(300,660,110,88),(860,610,140,125)])
-xanh=np.clip((qa[...,1]-qa[...,0]*1.05-10)/40,0,1);xanh=cv2.GaussianBlur(xanh.astype(np.float32),(0,0),.8)[...,None]*q
-def dan(o,hop,cx,cy,k,goc,al):# dán một vệt xanh (cắt theo hộp) vào dưới lửa
-    x,y,x1,y1=hop;c=xanh[y:y1,x:x1];h_,w_=c.shape[:2];M=cv2.getRotationMatrix2D((w_/2,h_/2),goc,k);M[:,2]+=(cx-w_/2,cy-h_/2);c=cv2.warpAffine(c,M,(512,512),flags=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC).clip(0,255)*al
-    return o+c*(1-o[...,3:]/255)
-D,T,B=(560,850,760,935),(1100,305,1310,360),(1075,830,1160,910)# vệt lớn cong đáy, vệt ngang, vệt chéo ngắn
-VX=[[(D,95,425,.95,-12,.95),(B,52,330,.9,-35,.9),(T,215,265,.6,150,.8)],[(D,95,430,1.15,-10,1),(B,38,290,1.2,-40,.95),(T,190,100,.8,152,.9),(T,300,330,.6,60,.85)],[(D,95,415,1.05,-14,.9),(T,150,170,.8,140,.85),(B,45,290,1,-45,.8)]]
-for i in range(3):
-    t=h[468:980,i*512:i*512+512]
-    for z in VX[i]:t=dan(t,*z)
-    out[1024:,i*512:i*512+512]=t
+h,_=lop('F_cu_moc_ho_gpt.webp',[(500,350,115,95),(1110,180,205,155)],600)
+for i,(x,y,x0,x1) in enumerate([(75,567,0,650),(738,565,670,1345),(1412,567,1350,2000)]):
+    t=np.zeros_like(h);t[:,x0:x1]=h[:,x0:x1];k=.768;t=cv2.GaussianBlur(t,(0,0),.45)
+    out[1024:,i*512:i*512+512]=cv2.warpAffine(t,np.float32([[k,0,56-x*k],[0,k,446-y*k]]),(512,512),flags=cv2.INTER_LINEAR)
 SANG=.93 # chủ game: lửa hơi gắt, hạ sáng; phần chói nhất hạ nhiều hơn
 al=out[...,3:]/255;L=out[...,:3].mean(2,keepdims=True)/np.maximum(al,.01)/255;out[...,:3]*=SANG-.1*np.clip((L-.55)/.35,0,1)
 Image.fromarray(np.dstack([out[...,:3]/np.maximum(al,1e-2),out[...,3]]).round().clip(0,255).astype('uint8'),'RGBA').save(R+'game/assets_v2/phuc_ma/vfx_f.webp',quality=90,method=6)
