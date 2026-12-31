@@ -7301,7 +7301,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pn6"></script><script src="view/hero_pm.js?v=3112pn6"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm5"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=3112pn6"></script><script src="view/hero_pm.js?v=3112pn8"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=rm5"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/combat_view.js?v=rm12"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -8300,7 +8300,7 @@ function pmPhi(tg,l,sk){const mt=tg&&!tg.aimed&&tg.hp>0?tg:null,a=tg?angTo(tg):(
   later(T,()=>{P._xLift=-8;P.x=clamp(P.x,40,AW-40);const x=P.x+ca*58,y=P.y+sa*40;let co=0;for(const e of enemiesIn(x,y,78)){if(e.dead)continue;co=1;hit(e,e===ch||!ch?dmg*1.4:dmg,H({stun:PMC.choang,kb:40,cb:{n:2},nofx:1}),P.x,P.y)}
    if(co){addZone({kind:'pmi',T:0.33,x:P.x+f*66,y:P.y-62,f});sfx('rulai_impact',0.45,0.1);G.hs2=Math.max(G.hs2||0,0.05);G.shake=Math.max(G.shake||0,5)}},'h')},'h')}
 function pmDam(q){const dmg=16*lv(q.l)*pw(),f=P.facing===-1?-1:1;P._gFly=null;P._xLift=0;P._pc={t0:G.t,dam:1,f};P._gRoot=Math.max(P._gRoot||0,G.t+0.36);P.inv=Math.max(P.inv,0.2);P.av=P.avTotal=0.36;P.atkAng=f<0?Math.PI:0;
- later(0.14,()=>{if(P.deadAt)return;sfx('rulai_impact',0.6,0.1);G.hs2=Math.max(G.hs2||0,0.045);G.shake=Math.max(G.shake||0,7);addZone({kind:'pmd',T:1.05,x:P.x+f*10,y:P.y,f});
+ later(0.14,()=>{if(P.deadAt)return;sfx('rulai_impact',0.6,0.1);G.hs2=Math.max(G.hs2||0,0.045);G.shake=Math.max(G.shake||0,7);addZone({kind:'pmd',T:2.4,x:P.x+f*10,y:P.y,f});
   for(const e of enemiesIn(P.x,P.y,PMC.hut)){if(e.dead||e.isBrk)continue;hit(e,dmg,H({pull:PMC.hut,slow:0.5,slowT:0.9,chuSa:1,cb:{n:1},nofx:1}),P.x,P.y)}},'h')}
 /* 31/12 Q Phục Ma Niệm Châu (nguon/phuc_ma_v8/BO_CHIEU_CHOT.md): ném vòng tràng hạt, xoáy tại chỗ, trôi chậm tới, đứt dây. Số TẠM */
 const PMQ={tam:420,ban:87,bay:0.34,bung:1,xoay:1.05,xoayTrum:1.5,troi:0.7,xa:105,tan:0.44,nhip:0.2,ket:0.10,no:105};

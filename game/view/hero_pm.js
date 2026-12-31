@@ -25,6 +25,7 @@
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_dat.webp?v=3112pm1';
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=2';
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
+    var z1 = S.zimg = new Image(), zend = function () { if (pend) pend.delete(z1); }; if (pend) pend.add(z1); z1.onload = function () { S.zok = true; zend(); }; z1.onerror = zend; z1.src = 'assets_v2/phuc_ma/vfx_c_dat.webp?v=2';
   };
   /* khung nướng sẵn đúng cỡ màn hình: thân + viền sáng mảnh để không chìm vào nền tối */
   function bake(n, s, kind) {
@@ -125,12 +126,22 @@
     c.save(); c.translate(z.x, z.y); c.scale(z.f * k, k); if (i === 2) c.globalAlpha *= Math.max(0, 1 - Math.max(0, t - 0.2) / 0.13); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(S.cimg, i * 512, 240, 512, 450, -195, -225, 512, 450); c.restore();
   };
   /* C dậm chân: vòng lửa dưới đất hút vào tâm rồi vết nứt nguội dần */
-  var DT = [0, 0.07, 0.16, 0.25, 0.35, 0.46], DK = [0.9, 1, 0.92, 0.78, 0.9, 0.9];
+  var DT = [0, 0.07, 0.16, 0.25, 0.35, 0.46], DK = [0.9, 0.98, 0.9, 0.74, 0.9, 0.9];
   S.damDat = function (c, z) {
     if (!S.cok) return; var t = z.t, i = 0, k = 0.92; while (i < 5 && t >= DT[i + 1]) i++;
     var u = i < 5 ? (t - DT[i]) / (DT[i + 1] - DT[i]) : 1, n = DK[Math.min(5, i + 1)]; k *= i > 0 && i < 4 ? DK[i] + (Math.min(DK[i], n) - DK[i]) * u : DK[i];
-    c.save(); c.translate(z.x, z.y); c.scale(k * z.f, k); c.globalAlpha *= i < 5 ? 0.92 : 0.85 * Math.max(0, 1 - Math.max(0, t - 0.6) / 0.45); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-    c.drawImage(S.cimg, i % 3 * 512, i < 3 ? 690 : 1000, 512, 310, -256, -155, 512, 310); c.restore();
+    var g0 = c.globalAlpha; c.save(); c.translate(z.x, z.y); c.scale(z.f, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    if (S.zok) {/* đất cháy nứt nằm dưới lửa, còn lại lâu hơn lửa */ var b = 0.55 + 0.35 * Math.min(1, t / 0.1); c.globalAlpha = g0 * Math.min(1, t / 0.06) * Math.max(0, 1 - Math.max(0, t - 1.5) / 0.9); c.drawImage(S.zimg, -256 * b, -155 * b, 512 * b, 310 * b); }
+    c.globalCompositeOperation = 'lighter'; var L = t < 0.46 ? 1 : Math.max(0, 1 - (t - 0.46) / 0.7);
+    if (L > 0) { c.save(); c.scale(1, 0.56); c.globalAlpha = g0 * 0.34 * L; var q = c.createRadialGradient(0, 0, 10, 0, 0, 250); q.addColorStop(0, '#ff9a3c'); q.addColorStop(0.45, 'rgba(210,92,24,.55)'); q.addColorStop(1, 'rgba(120,40,8,0)'); c.fillStyle = q; c.beginPath(); c.arc(0, 0, 250, 0, 6.3); c.fill(); c.restore(); }/* lửa hắt sáng xuống đất */
+    var ve = function (im, i, k, ky, dy, a) { c.globalAlpha = g0 * a; c.drawImage(im, i % 3 * 512, i < 3 ? 690 : 1000, 512, 310, -256 * k, -155 * k * ky + dy, 512 * k, 310 * k * ky); };
+    ve(S.cimg, 5, 0.9, 1, 0, (t < 0.46 ? 1 : 0.9) * Math.max(0, 1 - Math.max(0, t - 0.7) / 0.7));/* vết nứt cháy suốt, trùng khít rãnh đen bên dưới */
+    if (i === 0 || i === 4) ve(S.cimg, i, 0.6, 1, 0, 0.75);
+    else if (i < 4) {/* vòng xoáy: nhỏ, dẹt sát đất, có vệt sém đen ngay dưới lửa */
+      if (!S.sem) { var m = S.sem = document.createElement('canvas'), g; m.width = 1536; m.height = 1310; g = m.getContext('2d'); g.drawImage(S.cimg, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#160a05'; g.fillRect(0, 0, 1536, 1310); }
+      k *= 0.8; c.globalCompositeOperation = 'source-over'; ve(S.sem, i, k * 1.03, 0.86, 3, 0.75); c.globalCompositeOperation = 'lighter'; ve(S.cimg, i, k, 0.86, 0, 0.6);
+    }
+    c.restore();
   };
   /* chuỗi hạt còn đeo ở cổ tay lúc lấy đà: truoc=0 nửa vòng sau cánh tay, 1 nửa vòng trước */
   function deo(c, rs, truoc) { if (!S.hok || S.clip !== 'nem' || S.i) return; var w = 62 * rs; c.save(); c.translate(-50 * rs, -110 * rs); c.rotate(-0.12); c.drawImage(S.himg, 0, truoc ? 192 : 0, 384, 192, -w / 2, truoc ? 0 : -w / 2, w, w / 2); c.restore(); }
