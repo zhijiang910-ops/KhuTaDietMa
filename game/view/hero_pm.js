@@ -320,7 +320,7 @@
     if (st.G !== G) { st.G = G; S.vx = S.vx.filter(function (e) { return e.G === G; }); st.atk = null; st.face = 0; st.hitT0 = st.movT0 = st.brkT0 = -9; st.av = st.hurt = st.brk = 0; st.mov = false; }
     var t = G.t, pose = P.attackPose, n, i;
     if (P.deadAt) return set('death', byMs('death', performance.now() - P.deadAt));
-    if (P._xp) { st.atk = null; n = t - P._xp.t0; S.vx = []; for (i = 0; i < XD.length - 1 && n >= XD[i + 1][0];) i++; P._xLift = -Math.round(9 * Math.sin(Math.PI * Math.max(0, Math.min(1, (n - 0.1) / 0.31))));/* chỉ nhấc người lúc bật vung tay */ return set(XD[i][1], XD[i][2]); }
+    if (P._xp) { st.atk = null; n = t - P._xp.t0; S.vx = []; for (i = 0; i < XD.length - 1 && n >= XD[i + 1][0];) i++; P._xLift = 0;/* không nhấc người bằng code (chủ game: sượng), muốn nhún thì phải có khung nhón chân */ return set(XD[i][1], XD[i][2]); }
     /* X: khuỵu lấy đà, bật vung tay gọi chưởng, bổ tay, chống tay xuống đất đúng lúc chưởng chạm (0,48 s), ghì, đứng dậy */
     n = P._nem ? t - P._nem.t0 : 9; if (n >= 0 && n < (P.moving ? 0.3 : 0.42) && !(P.dashT > 0)) { st.atk = null; st.av = P.av > 0 ? P.av : 0; st.mov = !!P.moving; st.movT0 = -9; st.hurt = P.hurt; st.face = P._nem.f; return set('nem', n < 0.13 ? 0 : n < 0.3 ? 1 : 2); }/* Q: lấy đà, ném, thu */
     n = P._nm ? t - P._nm.t0 : 9; if (n < (P.moving ? 0.42 : 0.62) && !(P.dashT > 0)) { st.atk = null; st.av = P.av > 0 ? P.av : 0; st.mov = !!P.moving; st.movT0 = -9; st.hurt = P.hurt; st.face = P.facing < 0 ? -1 : 1; return set('dapgang', n < 0.14 ? 0 : n < 0.2 ? 1 : n < 0.44 ? 2 : 3); }/* V: dang tay, chụm, đập găng gầm, gồng */
