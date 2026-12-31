@@ -36,3 +36,4 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 - Luật VFX lớn từ nay: đủ 3 pha hiện ra, bùng, tan. Không hiện nguyên hình một phát rồi mờ (chủ game: "như bức ảnh tĩnh gắn vô").
 - Luật gốc VFX (chủ game 31/12): lửa phải bắt từ ĐÚNG bộ phận ra đòn. Đấm móc: gốc dính nắm tay từ hông theo tay lên, thu tay thì hổ rời tay lao tới rồi tan. Chỉ đòn đá mới bắt từ chân.
 - Cú móc F: chủ game chưa ưng bản dựng bằng code (31/12: "cho ChatGPT vẽ lại đi đừng cố sửa"). Chờ tấm 9 khung theo `goi_gpt/PROMPT_VFX_F_CU_MOC.md`, về thì thay `vfx_f_moc.webp`, dùng nguyên khung vẽ, không bẻ hình bằng code.
+- Luật prompt VFX (chủ game 31/12): mỗi prompt VFX phải kèm ảnh SƠ ĐỒ từng khung như `goi_gpt/27_SO_DO_DAM_MOC.png` (đường đi, chỗ bắt đầu ở bộ phận ra đòn, đầu nằm đâu, tan từ đâu).
