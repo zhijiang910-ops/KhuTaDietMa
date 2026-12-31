@@ -5,7 +5,7 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 |---|---|---|
 | Đánh thường | Phục Ma Tam Thức | đấm, đấm, đá (hình đã có); cú đá khắc 1 Hàng Ma Ấn |
 | Lướt | La Hán Bộ | né, xuyên quái |
-| Q | Phục Ma Niệm Châu | ném vòng tràng hạt đồng ~420 px (ngắm được; bấm nhanh thì tự nhắm quái ít máu nhất trong tầm); tới nơi xoáy tại chỗ ~0,6 giây nghiền nhiều nhịp, làm chậm, rồi trôi chậm tới thêm ~150 px và tan; quái thường dưới 25% máu bị nghiền chết; mỗi con chết giảm 1 giây hồi chiêu Q, tối đa 3 giây. Trùm: xoáy tại chỗ lâu hơn, không chết ngay |
+| Q | Phục Ma Niệm Châu | ném vòng tràng hạt đồng ~420 px (ngắm được; bấm nhanh thì tự nhắm quái ít máu nhất trong tầm); tới nơi xoáy tại chỗ ~0,6 giây nghiền nhiều nhịp, làm chậm, rồi trôi chậm tới thêm ~150 px và tan; quái thường dưới 10% máu bị nghiền chết; mỗi con chết giảm 1 giây hồi chiêu Q, tối đa 3 giây. Trùm: xoáy tại chỗ lâu hơn, không chết ngay |
 | C | Phục Hổ Phi Cước | nhịp 1 bay đá ~340 px, xuyên quái thường, dừng ở mục tiêu và làm CHOÁNG ~0,8 giây (Tinh Anh nửa, Trùm chỉ khựng); nhịp 2 (bấm lại trong ~2,5 giây) DẬM CHÂN: kéo quái thường quanh ~240 px về sát mình, chậm ngắn, khắc 1 ấn |
 | F | Liên Hoàn Phục Ma Quyền | ~10 cú lấn tới, cú cuối móc ngược hất tung, nổ ấn |
 | V | Kim Cang Nộ Mục | gỡ khống chế; 6 giây +30% tốc đánh, +20% sát thương, hút máu 8% |
@@ -16,3 +16,5 @@ Cận chiến DPS, võ tăng trừ tà. Thay toàn bộ tên và cơ chế Thiê
 | Nội tại 3 | Kim Cang Phá Tà | xuyên 20% giáp, +10% bạo kích |
 | Nội tại 4 | Phục Hổ Trảo | bạo kích kèm vuốt hổ cào thêm |
 | Nội tại 5 | Xả Thân Hàng Ma | dưới 40% máu: hút máu gấp đôi, +15% sát thương |
+
+**Cân bằng (chủ game 31/12):** không để Phục Ma bá hơn 4 class khác. Lúc ráp đo sát thương trong cùng một ải với các class kia, lệch nhiều thì hạ Phục Ma, không nâng class khác.
