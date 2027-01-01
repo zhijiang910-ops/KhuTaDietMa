@@ -89,3 +89,6 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 ## 01/01 · Liên kích + số sát thương (mọi phái, chỉ hình)
 - Liên kích: GIỮ chữ pixel `TDST Pixel`, 6 mốc màu 0/100/250/500/1000/2000, tiếng, thưởng (`COMBO_CFG`, chủ game thích). Khôi phục màu tối tràn từ trên xuống (`--cd` trên `#comboDigits`, tính từ `P.comboIdle`, bắt đầu sau 0,5 giây, kín lúc 3 giây rồi chuỗi mới tụt); mất từ 08/12. Cỡ trên điện thoại .62→.85 (≤300 px cao: .4→.62), dòng thưởng hết viền lem.
 - Số sát thương: cùng font với Liên kích. Đòn thường ngà 14, bạo kích vàng cam 20, cú mạnh 26, cháy/độc cam nhỏ 11. Gộp số và chữ BẠO KÍCH giữ luật 02/01.
+
+## 01/01 · Thanh tiến độ: làm lại
+- Khuôn phẳng (107/109) bị chê xấu hơn thanh hiện tại, đã xóa. Game vẫn dùng thanh cũ. Đang chờ 3 mẫu ý tưởng: `goi_gpt/PROMPT_THANH_TIEN_DO.md` + `110_THANH_HIEN_TAI.png` + `108_MAU_CHAT_DONG.png`. Chọn mẫu xong mới tách lớp và làm khung máu + nội lực cùng kiểu.
