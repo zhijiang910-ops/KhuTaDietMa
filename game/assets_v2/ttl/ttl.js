@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var Q = location.search;
-  var V = '?v=0101ke', BASE = 'assets_v2/ttl/';
+  var V = '?v=0101kg', BASE = 'assets_v2/ttl/';
   var CFG = {
     on: true,
     when: 'run',            /* 'run' = ải đầu mỗi lượt Lịch Luyện (DEV) */
@@ -90,7 +90,7 @@
       'html body #hud #ava.av4 .av4v{position:absolute;left:calc(50% - var(--u)*242);top:calc(50% + var(--u)*-222.5 + var(--vy,0px));width:calc(var(--u)*484);height:calc(var(--u)*436);z-index:6;pointer-events:none;background:url('+BASE+'khung/ka_vong.webp'+V+') 0 0/100% 100% no-repeat}',
       /* Khung bảng tên + EXP Huyền Thiết (gói avatar_hud, thay khung tên/EXP cũ): toạ độ theo % ảnh 520x162 */
       'html body #hud #ava.av4 .avn{position:absolute!important;left:var(--plx,60px)!important;top:var(--ply,0px)!important;width:var(--plw,150px)!important;height:var(--plh,48px)!important;margin:0!important;padding:0!important;display:block!important;gap:0!important;z-index:4;pointer-events:none;border:0!important;box-shadow:none!important;filter:none!important;background:url('+BASE+'khung/ka_dau.webp'+V+') 100% 0/var(--pdw,45px) var(--plh,48px) no-repeat,linear-gradient(#000,#000) 0 0/0 0 no-repeat!important}',
-      'html body #hud #ava.av4 .avn::before{content:""!important;display:block!important;position:absolute;left:0;top:0;height:100%;width:calc(100% - var(--pdw,45px) + .5px);background:url('+BASE+'khung/ka_giua.webp'+V+') 100% 0/calc(var(--pdw,45px)*2.1818) var(--plh,48px) repeat-x;z-index:0}',
+      'html body #hud #ava.av4 .avn::before{content:""!important;display:block!important;position:absolute;left:0;top:0;height:100%;width:calc(100% - var(--pdw,45px) + .5px);background:url('+BASE+'khung/ka_giua.webp'+V+') 100% 0/calc(var(--pdw,45px)*2.4242) var(--plh,48px) repeat-x;z-index:0}',
       'html body #hud #ava.av4 .avn #avaName{position:absolute!important;left:var(--pnl,15%)!important;width:var(--pnw,65%)!important;top:calc(var(--u)*41)!important;height:calc(var(--u)*102)!important;display:block!important;margin:0!important;padding:0!important;font:700 var(--plf,12px)/calc(var(--u)*100) "Noto Serif",serif!important;color:#f3e3bf!important;text-shadow:0 1px 2px #000!important;text-align:center!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}',
       'html body #hud #ava.av4 .avn .axp{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;display:block!important;margin:0!important;padding:0!important;gap:0!important}',
       'html body #hud #ava.av4 .avn #lvlv{display:none!important}',
@@ -413,17 +413,17 @@
     a.style.setProperty('--av4bb', by.toFixed(1) + 'px'); a.style.setProperty('--av4b', (by + 0.012 * iw).toFixed(1) + 'px');
     /* 01/01 khung đồng: u = tỉ lệ ảnh khung (vòng ngoài 177 đơn vị = 0,5625 cỡ nút); tâm vòng = tâm vòng cũ trong ảnh chân dung (283/512) */
     var u = 0.5625 * w / 177, vy = (283 / 512 - 0.535) * iw, tr = $('#topRow'), ar = a.getBoundingClientRect(), st = a.style, hz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz')) || 1;
-    var cx = b.offsetLeft + w / 2, cy = b.offsetTop + w / 2 + vy, px = cx + 150 * u, nm = $('#avaName'), nl0 = nm ? [...nm.textContent].length : 8, pf = Math.max(10, 66 * u), pw = Math.max(790 * u, 270 * u + nl0 * pf * 0.7 + 6);/* đủ chỗ cho tên, không cắt … */
+    var cx = b.offsetLeft + w / 2, cy = b.offsetTop + w / 2 + vy, px = cx + 150 * u, nm = $('#avaName'), nl0 = nm ? [...nm.textContent].length : 8, pf = Math.max(10, 66 * u), pw = Math.max(520 * u, 246 * u + nl0 * pf * 0.66 + 4);/* gọn vừa tên, không cắt …, không vươn tới thanh tiến độ */
     var hb = $('#hb2') || tr;/* hình thanh thật, không phải ô chứa (ô chứa rộng hơn nhiều ở máy tính) */ if (hb) { var t = hb.getBoundingClientRect(); if (t.width > 0) pw = Math.min(pw, (t.left - ar.left) / hz - 4 - px); }
     pw = Math.max(400 * u, pw);
     st.setProperty('--u', u.toFixed(4) + 'px'); st.setProperty('--vy', vy.toFixed(2) + 'px');
     /* cỡ và chỗ đặt là pixel nguyên: số lẻ làm nẹp đồng lệch nửa pixel ở chỗ nối */
     var ph = Math.round(236 * u); pw = Math.round(pw);
-    st.setProperty('--plh', ph + 'px'); st.setProperty('--pdw', Math.round(220 * u) + 'px');
+    st.setProperty('--plh', ph + 'px'); st.setProperty('--pdw', Math.round(198 * u) + 'px');
     st.setProperty('--plx', Math.round(px) + 'px'); st.setProperty('--ply', Math.round(cy - 120.5 * u) + 'px'); st.setProperty('--plw', pw + 'px');
     st.setProperty('--plf', Math.max(10, 66 * u).toFixed(1) + 'px');
-    var nl = 92 * u, nr = pw - 166 * u; st.setProperty('--pnl', nl.toFixed(1) + 'px'); st.setProperty('--pnw', (nr - nl).toFixed(1) + 'px');
-    st.setProperty('--pxl', (22 * u).toFixed(1) + 'px'); st.setProperty('--axw', (nr - 22 * u).toFixed(1) + 'px');
+    var nl = 92 * u, nr = pw - 144 * u; st.setProperty('--pnl', nl.toFixed(1) + 'px'); st.setProperty('--pnw', (nr - nl).toFixed(1) + 'px');
+    st.setProperty('--pxl', '0px'); st.setProperty('--axw', (nr + 2 * u).toFixed(1) + 'px');
     S.av4k = (tr && tr.getBoundingClientRect().width > 0) ? innerWidth + 'x' + innerHeight + (nm ? nm.textContent : '') + !!$('#hb2') : '';
   }
   function av4Apply() {
