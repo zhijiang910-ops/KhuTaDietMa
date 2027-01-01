@@ -147,3 +147,6 @@ Lỗi do 9 khung thở bóp méo bằng code (khung 60–68): diện tích đầ
 **Link chơi thử GitHub (01/01/2027, chủ game duyệt):** https://zhijiang910-ops.github.io/KhuTaDietMa/v2/ ; `main` có `pages-2.yml` dựng từ remake-2.0, nhánh này có `goi-pages-2.yml` gọi nó sau mỗi lần đẩy game. Bản cũ vẫn ở gốc.
 
 **HUD mọi máy:** sửa HUD trong trận xong chạy `node cong_cu/claude/remake/hud_moi_may.js - 0/3` (1/3, 2/3): 23 cỡ máy có tai thỏ thật, báo đè, ra mép, lệch giữa.
+
+## 02/01/2027 · Menu ngang (theo sơ đồ khung của chủ game)
+`<style id="menuNgang">`: 7 thẻ nằm ngang trên đầu + nút ✕, bỏ cột menu trái, nội dung trải hết bề ngang (khung ảo nở 1,199 lần nên toạ độ % cũ giữ nguyên). Màn không thuộc 7 thẻ (Lịch Luyện, Sự Kiện, Thỉnh Thần, Hành Nang mở từ Lịch Luyện) ẩn thẻ và hiện tiêu đề. Hành Nang 3 cột 28:34:36 (`SLP`, `CELL`). Giữ theo lời chủ game dù sơ đồ vẽ khác: Luyện Khí dải đồ ở dưới, Luyện Đan nguyên liệu bên trái.
