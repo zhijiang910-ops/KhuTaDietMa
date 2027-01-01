@@ -110,7 +110,7 @@
   /* VFX quái (ChatGPT vẽ, sheet 4x4 quay TRÁI, đóng gói bằng dong_goi_vfx_quai.py). Mỗi loại: hàng, thời gian, neo trong ô 256 (px), bề ngang hình to nhất (px), lớp nền hay lớp trên */
   var VL = { cao: { r: 0, T: 0.24, ax: 133, ay: 134, w: 202 }, vai: { r: 1, T: 0.5, ax: 127, ay: 186, w: 227, nen: 1 }, chuong: { r: 2, T: 0.46, ax: 131, ay: 134, w: 238, nen: 1 }, dam: { r: 3, T: 0.3, ax: 14, ay: 117, w: 232 },
     /* boss (vfx_boss.webp, ô 312, dong_goi_vfx_boss.py) */
-    bdap: { b: 1, r: 0, T: 0.7, ax: 156, ay: 178, w: 278, nen: 1 }, bcao: { b: 1, r: 1, T: 0.24, ax: 46, ay: 172, w: 280 }, bphun: { b: 1, r: 2, T: 0.55, ax: 296, ay: 148, w: 281 } }, VD = [], MOC = [0.14, 0.5, 0.76];
+    bdap: { b: 1, r: 0, T: 0.7, ax: 156, ay: 178, w: 278, nen: 1 }, bcao: { b: 1, r: 1, T: 0.24, ax: 46, ay: 172, w: 280 }, bphun: { b: 1, r: 2, T: 0.55, ax: 296, ay: 148, w: 281 }, bhuc: { b: 1, r: 2, T: 0.3, ax: 156, ay: 148, w: 281, nen: 1 }, bdam: { b: 1, r: 0, T: 0.6, ax: 156, ay: 178, w: 278 } }, VD = [], MOC = [0.14, 0.5, 0.76];
   /* w: bề ngang muốn vẽ (px thế giới); a: góc xoay (vệt đâm); f: -1 lật ngang */
   function anhBoss() { if (!S.vb) { S.vb = new Image(); S.vb.src = 'assets_v2/quai/vfx_boss.webp' + V; } return S.vb; }
   /* Máu khô thấm đất quanh sào huyệt Huyết Thi Vương (chủ game 31/12): dày ở giữa, thưa dần ra ngoài; boss đi tới đâu nhỏ thêm tới đó rồi khô mờ. Chỉ là hình, không làm chậm; tối và không bóng để khác hẳn vũng máu tươi gây chậm */
@@ -151,6 +151,8 @@
   };
   /* vết cào boss: phủ tới mép vùng trúng (quạt 235 px), ngang thân người chơi, lệch lên xuống theo hướng cào; bám theo người khi nó còn trượt tới */
   S.vuot = function (e, t) { var f = e.f < 0 ? -1 : 1; S.vfx('bcao', f * 232, -78 + Math.sin(e.aAng || 0) * 80, 205, t, { f: -f, e: e, T: 0.3 }); };
+  /* cú húc: luồng máu quấn quanh người, loe ở phía tay húc, đuôi kéo ra sau; mỗi bước chân giẫm nứt đất một phát */
+  S.huc = function (e, t, buoc) { var a = e.aAng; S.vfx('bhuc', -Math.cos(a) * 6, -82 - Math.sin(a) * 6, 350, t, { a: a + Math.PI, h: 0.95, al: 0.85, e: e }); if (buoc) S.vfx('bdap', e.x - Math.cos(a) * 20, e.y - Math.sin(a) * 14, 150, t, { al: 0.6, T: 0.5 }); };
   S.dam = function (e, a, len, big, t) { e._qa = t; var L = len - 20; S.vfx('dam', e.x + Math.cos(a) * len, e.y - 62 + Math.sin(a) * len, L, t, { a: a + Math.PI, h: Math.min(1, 200 / L), T: big ? 0.4 : 0.3 }); };
   S.corpse = function (c, q) {
     var d = get(q.type); if (!d) return false; var u = q.t, i = u < (d.xac || (d.bung ? 0.2 : 0.26)) ? d.vo[0] : d.vo[1], k = d.cao / (d.goc || 108) * (q.sc || 1);

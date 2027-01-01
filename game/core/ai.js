@@ -261,7 +261,7 @@ function huyetThi(e,dt,d,ux,uy,dx,dy){
   const H=e._huc;H.t+=dt;const v=680*Math.min(1,0.35+H.t*2.6)*dt,nx=e.x+C(e.aAng)*v,ny=e.y+N(e.aAng)*v;
   if(H.di>90&&caiSolid(nx+C(e.aAng)*58,ny+N(e.aAng)*34,20)||nx<70||nx>X.AW-70||ny<110||ny>X.AH-50){e._huc=null;e.st='quy';e.stT=1.7;emit('htv.dam',{e});return[0,0]}
   e.x=nx;e.y=ny;H.di+=v;emit('htv.huc',{e,dt});
-  if(!H.trung&&Math.hypot(X.P.x-e.x-C(e.aAng)*34,(X.P.y-e.y-N(e.aAng)*34)*1.15)<72+X.P.r){H.trung=1;if(!(X.P.inv>0||X.P.hidden>0)){X.P.kx+=C(e.aAng)*1100;X.P.ky+=N(e.aAng)*900;emit('htv.hucTrung',{e})}X.hurtPlayer(e.dmg*1.25,e)}
+  if(!H.trung&&Math.hypot(X.P.x-e.x-C(e.aAng)*34,(X.P.y-e.y-N(e.aAng)*34)*1.15)<72+X.P.r){H.trung=1;if(!(X.P.inv>0||X.P.hidden>0)){const be=(C(e.aAng)*(X.P.y-e.y)-N(e.aAng)*(X.P.x-e.x))<0?-1:1,ga=e.aAng+be*1.05;X.P.kx+=C(ga)*1250;X.P.ky+=N(ga)*1250/* hất chéo sang bên, không dính theo thân nó */;emit('htv.hucTrung',{e})}X.hurtPlayer(e.dmg*1.25,e)}
   if(H.di>=H.len){e._huc=null;e.st='thu';e.stT=0.6}
   return[0,0]}
  if(e.st==='wind'){e.stT-=dt;if(e.stT>0)return[0,0];

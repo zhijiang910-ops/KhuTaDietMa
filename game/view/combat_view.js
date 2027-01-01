@@ -136,9 +136,9 @@ KT.createCombatView = function (V, bus) {
   on('boss.enrage', p => { V.notice(p.name + ' cuồng nộ!', 'Tốc độ và nhịp tấn công tăng'); V.G.shake = 14; });
   on('boss.charge', ({ e }) => { if (Math.random() < .6) V.part(e.x, e.y, rnd(-40, 40), rnd(-60, -10), 0.5, 6, 'rgba(120,80,60,.6)', 0); });
   on('htv.lao', ({ e }) => { if (window.QM) QM.vuot(e, V.G.t); V.sfx('sword_wave', 0.6, 0.1); shake(9); });
-  on('htv.huc', ({ e, bat }) => {/* bụi đất tung sau gót */ if (bat) { V.sfx('rulai_fall', 0.5, 0.1); shake(6); } V.G.shake = Math.max(V.G.shake, 2.6);
+  on('htv.huc', ({ e, bat }) => {/* bụi đất tung sau gót */ if (bat) { V.sfx('rulai_fall', 0.5, 0.1); shake(6); } V.G.shake = Math.max(V.G.shake, 2.6); if (window.QM) { const t = V.G.t; if (bat) e._hv = e._hb = -9; if (t - e._hv > 0.14) { e._hv = t; const b = t - e._hb > 0.27; if (b) e._hb = t; QM.huc(e, t, b); } }
     if (V.LOWFX && Math.random() < 0.6) return; const c = Math.cos(e.aAng), s = Math.sin(e.aAng); for (let i = 0; i < 2; i++) V.part(e.x - c * 40 + rnd(-26, 26), e.y - s * 30 + rnd(-8, 8), -c * rnd(40, 120) + rnd(-20, 20), -s * 50 - rnd(20, 70), rnd(.35, .7), rnd(5, 10), 'rgba(96,82,70,.55)', 0); });
-  on('htv.hucTrung', ({ e }) => { V.sfx('rulai_impact', 0.6, 0.1); shake(14); V.burst(V.P.x, V.P.y - 30, '#c8a890', 10); });
+  on('htv.hucTrung', ({ e }) => { if (window.QM) QM.vfx('bdam', V.P.x, V.P.y - 34, 210, V.G.t, { T: 0.4 }); V.sfx('rulai_impact', 0.6, 0.1); shake(14); V.burst(V.P.x, V.P.y - 30, '#c8a890', 10); });
   on('htv.dam', ({ e }) => { const x = e.x + Math.cos(e.aAng) * 60, y = e.y + Math.sin(e.aAng) * 34; if (window.QM) QM.vfx('bdap', x, y, 190, V.G.t, { al: 0.8 }); V.sfx('rulai_impact', 0.8, 0); V.G.shake = 18; V.burst(x, y - 40, '#8a7a68', 20); V.num(e.x, e.y - 215, 'Choáng!', 'b'); });
   on('htv.gam', ({ e }) => { V.notice('Quan tài huyết trì trồi lên!', 'Phá cả hai để cắt nguồn máu của ' + V.bossTen()); V.sfx('rulai_fall', 0.8, 0); V.G.shake = 20; for (const b of e._quan) V.burst(b.x, b.y - 10, '#5a4a3a', 22); });
   on('htv.hoi', ({ e, quan }) => { if (!window.QM) return; const p = nguc(e); for (const b of quan) { const y0 = b.y - 50, dx = p[0] - b.x, dy = p[1] - y0; QM.vfx('bphun', b.x, y0, Math.min(460, Math.hypot(dx, dy)), V.G.t, { a: Math.atan2(dy, dx) + Math.PI, h: 0.4, al: 0.85, T: 0.6 }); } });
