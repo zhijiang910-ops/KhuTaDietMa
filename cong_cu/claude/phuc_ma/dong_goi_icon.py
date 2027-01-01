@@ -3,7 +3,7 @@ import os,numpy as np
 from PIL import Image
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/';i=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_9_gpt_v3.png').convert('RGB');assert i.size==(1254,1254)
 V4=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_9_gpt_v4.png').convert('RGB')
-for k in(0,1,3,5,8):b=(k%3*418,k//3*418,k%3*418+418,k//3*418+418);i.paste(V4.crop(b),b[:2])# 02/01 so 3 bộ ở cỡ nút thật: ABC, Q, C, X, Hổ Khiếu lấy bộ v4; C2 và V giữ v3
+for k in(0,1,2,3,5,8):b=(k%3*418,k//3*418,k%3*418+418,k//3*418+418);i.paste(V4.crop(b),b[:2])# 02/01 so 3 bộ ở cỡ nút thật: ABC, Q, C, X, Hổ Khiếu lấy bộ v4; C2 và V giữ v3
 for k,t in enumerate(['qc_basic','qc_q','qc_f','tc_c','tc_c2','tc_x','tc_ic_bell2','qc_dash','tc_auto']):
   c=i.crop((k%3*418,k//3*418,k%3*418+418,k//3*418+418));L=np.array(c).max(2).astype(int);ys,xs=np.nonzero(L>60);b=[np.quantile(xs,.001),np.quantile(xs,.999),np.quantile(ys,.001),np.quantile(ys,.999)];d=max(b[1]-b[0],b[3]-b[2]);s=d+6 if t=='tc_auto' else d/.9;x,y=(b[0]+b[1]-s)/2,(b[2]+b[3]-s)/2
   o=Image.new('RGB',(round(s),)*2);o.paste(c,(round(-x),round(-y)));o=o.resize((256,256),Image.LANCZOS);F=R+f'game/assets/ui/quyen/{t}.webp';o.save(F,quality=93,method=6);print(t,'hình',[round(q) for q in b],'ô cắt',round(s),os.path.getsize(F)//1024,'KB')
@@ -21,11 +21,12 @@ def luot(k):
   o=Image.new('RGB',(round(s),)*2);o.paste(c,(round(s/2-(a+b)/2),round(s/2-(u+v)/2)));return o.resize((256,256),Image.LANCZOS)
 luot(0).save(R+'game/assets/ui/quyen/qc_dash_ho.webp',quality=93,method=6)# hiện khi V đang bật
 luot(PA-1).save(R+'game/assets/ui/quyen/qc_dash.webp',quality=93,method=6);print('qc_dash phương án',PA)
-"""F Phục Hổ Liên Quyền: 4 phương án liên hoàn quyền (2x2 ô 627). PF = số đang dùng (1 ba quyền nối đuôi, 2 bão quyền, 3 hai tay thay nhau, 4 vòng quyền). Nút cắt tròn, nên lấy vòng tròn nhỏ nhất chứa đủ các nắm tay rồi chừa mép như 9 icon kia. OF = (tâm x, tâm y, đường kính) đo trên hình"""
-PF=1;OF={1:(328,310,560),2:(316,305,560),3:(312,300,560),4:(314,305,585)}
+"""F Phục Hổ Liên Quyền: 4 phương án liên hoàn quyền (2x2 ô 627). PF = số đang dùng (0 = không dùng tấm này, lấy hổ gầm kèm nắm đấm ô 3 của ICON_9_gpt_v4: chủ game chê ba quyền giống Phục Ma Tam Thức; 1 ba quyền nối đuôi, 2 bão quyền, 3 hai tay thay nhau, 4 vòng quyền). Nút cắt tròn, nên lấy vòng tròn nhỏ nhất chứa đủ các nắm tay rồi chừa mép như 9 icon kia. OF = (tâm x, tâm y, đường kính) đo trên hình"""
+PF=0;OF={1:(328,310,560),2:(316,305,560),3:(312,300,560),4:(314,305,585)}
 def quyen(k):
   i=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_F_4_phuong_an_gpt.png').convert('RGB');c=i.crop(((k-1)%2*627,(k-1)//2*627,(k-1)%2*627+627,(k-1)//2*627+627));x,y,d=OF[k];s=round(d/.9);o=Image.new('RGB',(s,s));o.paste(c,(round(s/2-x),round(s/2-y)));return o.resize((256,256),Image.LANCZOS)
-quyen(PF).save(R+'game/assets/ui/quyen/qc_f.webp',quality=93,method=6);print('qc_f phương án',PF)
+if PF:quyen(PF).save(R+'game/assets/ui/quyen/qc_f.webp',quality=93,method=6)
+print('qc_f phương án',PF)
 """Nội tại vẽ 4 phương án (2x2 ô 627), số = phương án đang dùng.
 N3 Đoạn Nghiệp Quyền: 1 đầu lâu chẻ đôi (chủ game chọn), 2 đứt xích, 3 hồn lửa bị chém, 4 đầu lâu nứt; ghi vào tc_pas_iron_body.
 N4 Niệm Châu Hồi Nguyên: 1 hạt châu nứt trào sinh khí, 2 vòng châu ôm giọt máu, 3 bàn tay, 4 tim và ba hạt; ghi vào tc_pas5"""
