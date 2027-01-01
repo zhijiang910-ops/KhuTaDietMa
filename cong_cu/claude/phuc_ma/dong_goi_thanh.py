@@ -79,3 +79,9 @@ def thu(rgb,al,ten):
 thu(P_,oct_,'tb_an')
 v_=np.clip((yy-180)/900,0,1);vang=np.dstack([255-v_*8,214-v_*40,128-v_*62]);soi=np.ones_like(xx,float);quang=np.array(Image.fromarray((xanh*255).astype('uint8')).filter(ImageFilter.GaussianBlur(16))).astype(float)/255*.55
 thu(vang*soi[...,None],np.maximum(xanh,quang)*oct_,'tb_que')
+# mặt quỷ đầu thanh Trùm (đỏ) / Thủ Lĩnh, Hung Linh (tím): hình cũ 138x152 phóng 2 lần, làm nét mép
+import colorsys
+M=Image.open('nguon/phuc_ma_v8/goc/thanh_tien_do/mat_quy_cu.webp').convert('RGBa').resize((276,304),Image.LANCZOS).convert('RGBA');M.putalpha(M.getchannel('A'));M=Image.merge('RGBA',(*M.convert('RGB').filter(ImageFilter.UnsharpMask(2,110,2)).split(),M.getchannel('A')))
+M.save('game/assets_v2/hud/tb_mat_do.webp',quality=92,method=6)
+m_=np.array(M).astype(float);r_,g_,b_=m_[...,0].copy(),m_[...,1].copy(),m_[...,2].copy();m_[...,0]=r_*.66+g_*.1;m_[...,1]=g_*.72;m_[...,2]=r_*.98+b_*.05
+Image.fromarray(m_.clip(0,255).astype('uint8')).save('game/assets_v2/hud/tb_mat_tim.webp',quality=92,method=6)

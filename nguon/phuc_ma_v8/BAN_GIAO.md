@@ -103,3 +103,6 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 - **Lửa đầu thanh: bỏ mọi bản vẽ tay, dùng lửa thủ tục `cong_cu/claude/phuc_ma/mo_phong_lua.py`** (24 khung, 20 khung/giây, lặp khít, gốc nằm trong ống, màu cùng ruột). Bài học: lửa phải mô phỏng rồi ghi khung, đừng bắt ChatGPT vẽ rời 6 tấm.
 - Lửa bản 2 theo video breakdown chủ game gửi (chỉ học cách chia lớp): lửa tơi đứt khúc + 2 ngọn phụ rớt lại + tàn lửa (trong `tb_lua`, 320x200, 6x4) + ánh lửa hắt lên khung đồng (`.sg`, tâm `--fx`).
 - **4 màu ruột (chủ game duyệt, thay 6 màu 08/12):** cam dọn quái (cả Âm Giới) · tím Thủ Lĩnh + Hung Linh (`tb_ruot_tim`) · đỏ máu Trùm · đỏ đen nứt vàng Đại Hung (`tb_ruot_dh`). Theo `hv5Rank` → `#hb2[data-rk]`.
+
+## 01/01 · Icon Trùm / Thủ Lĩnh: dùng lại mặt quỷ cũ
+Chủ game chê huy hiệu quỷ + mũ trụ mới (vành tròn giống icon chọn phái, mũ trụ kiểu phương Tây) và hỏi sao không dùng icon cũ. Lấy lại `boss_emblem` từ git (gốc `goc/thanh_tien_do/mat_quy_cu.webp`), phóng 2 lần + làm nét → `tb_mat_do.webp` (Trùm, Đại Hung), `tb_mat_tim.webp` (Thủ Lĩnh, Hung Linh). Thay icon chủng tộc pixel; giáng xuống đầu thanh lúc 0,2–0,42 giây rồi lóe. Mũi giáo ẩn ở chế độ Trùm. Không cần vẽ icon này nữa.
