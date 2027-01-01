@@ -222,3 +222,29 @@ Kèm: THI_QUAN_mau1.png, CUONG_THI_mau.png
 4. Áo phải cũ: vết máu khô sẫm ở gấu và hai ống tay, vài lỗ thủng, viền trắng ngà ố bẩn, sứt chỉ. Hiện áo sạch như đồ mới may.
 Không đổi gì khác. Một nhân vật, nền xám trơn #808080, không bóng đổ, không hiệu ứng, cách mép ít nhất 60 px. Ảnh vuông 1536x1536.
 ```
+
+### 10c. Thi Quan, MẪU 2 ĐẠT (THI_QUAN_mau2.png; đầu 29 % = 42 px trong game, sáng 68). Khung chia 3 tấm x 6, tấm trước đạt mới vẽ tấm sau
+Mỗi tấm kèm THI_QUAN_mau2.png; tấm 2, 3 kèm thêm tấm 1 đã đạt. Phần LUẬT dùng chung.
+**Tấm 1, đứng và nhảy**
+```
+Ảnh kèm là MẪU GỐC ĐÃ CHỐT của quái "Thi Quan" trong game tôi. Chép đúng con này, không thiết kế lại. Vẽ MỘT tấm 6 khung chuyển động.
+
+LUẬT, số nhỏ thắng số lớn:
+1. ĐÚNG MỘT CON ở cả 6 khung: mũ quan đen vành ngà, chóp đỏ, đầu lâu trên đỉnh mũ; chùm lông đỏ sau mũ; lá bùa vàng chữ đỏ che mắt PHẢI của nó (bên trái hình), mắt kia đỏ rực; răng nhe; tóc bạc sau gáy; áo đỏ rách gấu viền hoa văn ngà; thân trước đen; huy hiệu tròn trước ngực; hai bàn tay xương vuốt đen; giày đen đế trắng. Đúng hai tay, hai chân. Quay mặt sang TRÁI ở mọi khung.
+2. CỠ KHÔNG ĐỔI. Đầu từ đỉnh đầu lâu tới cằm cao 96 px ở mọi khung, lệch không quá 3 px. Thân không dài ra, không lùn đi, chỉ gập ở khớp. Khung cúi thấp thì người thấp xuống vì gập gối, không phải vì vẽ nhỏ lại.
+3. TẤM ẢNH 1536x1024, lưới 3 cột x 2 hàng, ô 512x512, đọc trái sang phải rồi xuống hàng. Khi đứng thẳng, người cao 330 px từ đỉnh đầu lâu tới đế giày. Mặt đất là đường ngang cách đỉnh ô 440 px, giống nhau ở cả 6 ô. Mỗi con nằm trọn trong ô, cách mép ô ít nhất 20 px kể cả lông mũ, vuốt, tà áo.
+4. NÉT, màu, độ sáng y như mẫu: tranh vẽ mịn, viền đen dày ngoài. Nền xám trơn #808080. Không kẻ ô, không chữ ngoài lá bùa, không số, không bóng đổ, không bụi, không vệt, không hiệu ứng.
+5. Nó là XÁC CỨNG: hai chân luôn sát nhau, di chuyển bằng NHẢY, không bao giờ bước. Tà áo, tay áo, lông mũ đi trễ hơn thân.
+
+SÁU KHUNG, thân và tay đổi rõ theo từng khung, không chỉ đổi chân:
+(1) đứng yên y như mẫu.
+(2) đứng yên, người hơi chùng, hai tay hạ thấp một chút, lông mũ và tà áo đung đưa sang phía khác.
+(3) nhún lấy đà: hai gối khuỵu, người thấp hẳn xuống, hai tay hạ xuống, tà áo chạm đất. Giày chạm đất.
+(4) bật lên: hai chân duỗi thẳng, mũi giày vừa rời đất 20 px, người ngả tới trước, hai tay vung lên, tà áo bị kéo xuống dưới.
+(5) đỉnh cú nhảy: đế giày cách đất 60 px, hai chân co nhẹ, hai tay duỗi thẳng ra trước, tà áo và lông mũ tung ra sau.
+(6) đáp đất: giày chạm đất, gối khuỵu sâu, người chúi tới trước, tà áo bung lên, lông mũ văng lên.
+
+Vẽ xong tự soi từng ô: cỡ đầu, đường chân, hai tay hai chân, lá bùa đúng bên. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.
+```
+**Tấm 2, hai đòn** (thay đoạn SÁU KHUNG): (1) vồ, lấy đà: khuỵu sâu, hai tay rút về sát ngực, vuốt xòe, mặt ngẩng nhìn mục tiêu (2) vồ, đang bay: cả người ngả tới gần ngang, đế giày cách đất 60 px, hai tay phóng hết ra trước, vuốt mở (3) vồ, đáp: gối khuỵu, hai bộ vuốt cắm chém xuống sát đất phía trước (4) quét, lấy đà: vặn người, tay gần và ống tay áo kéo hẳn ra SAU lưng (5) quét: tay gần vung ngang hết tầm ra trước, ống tay áo xòe như cánh quạt ngang ngực (6) quét, thu: tay đã qua sang bên kia, ống tay áo quấn trễ trước thân.
+**Tấm 3, gọi lính và chết**: (1) gọi lính, lấy đà: cúi gập, hai tay chụm trước ngực (2) gọi lính: ngửa mặt gào, hai tay giơ thẳng lên trời, tay áo xòe (3) trúng đòn: giật ngửa ra sau, lá bùa tung lên lộ nốt con mắt kia, mũ bật (4) quỵ hai gối, tay chống đất (5) đổ sấp, mũ rơi trước đầu (6) chỉ còn đống áo đỏ xẹp với bộ xương, mũ quan và lá bùa nằm cạnh.
