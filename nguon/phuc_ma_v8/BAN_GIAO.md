@@ -80,3 +80,8 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 **Gộp Thấu Giáp vào Hổ Trảo, thêm Đoạn Nghiệp Quyền (chủ game duyệt):** `pmDoan` (index) + `combat.js`; bỏ +10% lên quái thường và bỏ phần giết quái dưới 10% máu riêng của Q (Q vẫn giảm hồi chiêu theo số con chết). Không VFX. Icon Đoạn Nghiệp = đầu lâu chẻ đôi, chủ game chọn số 1 (`ICON_DOAN_NGHIEP_4_phuong_an_gpt.png`), ghi vào `tc_pas_iron_body.webp`.
 
 **Số hút máu gộp (mọi phái, chủ game duyệt):** hồi máu nhỏ theo từng cú đánh (`heal(v,true)`) gộp thành một số xanh mỗi giây trên đầu, dưới 0,5% máu thì để dành; `KT.hutTick` trong `combat_view.js`. Hồi Nguyên và hút máu KHÔNG có VFX riêng (chủ game muốn bớt hình).
+
+## 01/01 · Vành nút đồng cổ dùng chung mọi phái (ĐÃ RÁP)
+- Gốc `goc/vanh_nut/`, dựng `cong_cu/claude/phuc_ma/dong_goi_vanh_nut.py` → `game/assets_v2/combat_hud/vanh_{thuong,dai,nho}{,_ranh}.webp` (192 px). Nút thường + Lướt = vành A, X = vành đại chiêu, AUTO = vành nhỏ (vành B chưa dùng).
+- `hud_v2_btn.css` viết lại: `::after` = đồng (trên icon), `::before` = rãnh tô `--sect-glow-rgb`, đầy dần theo `--ring-offset`; đang hồi mờ .55, đủ thì sáng; chưa học thì xỉn. Lướt bật V: rãnh vàng trắng + quầng, thay viền vàng cũ.
+- Đã xóa `btn_*.webp`, `ui_btn_ring_*.png`. Kiểm 852×393, 550×278, 1280×720, Mao Sơn 852×393. Chưa thử iPhone thật.

@@ -20,7 +20,7 @@ if(matchMedia('(any-pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.te
 </script>
 
 
-<script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+"?v=0912n";document.head.appendChild(l)}
+<script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+(f.indexOf("_btn")>0?"?v=0101":"?v=0912n");document.head.appendChild(l)}
 if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0912n";s.async=false;document.head.appendChild(s)}
 if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)css("combat_hud/hud_v2_joy.css");if(off.indexOf("btn")<0)css("combat_hud/hud_v2_btn.css")}catch(e){}})();</script>
 <script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=1212av3";s.async=false;document.head.appendChild(s)})();</script>
@@ -2881,22 +2881,16 @@ html body .sk.ult5{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 2px #E8B84B,
 #joy:not([hidden]) i{opacity:1!important;box-shadow:0 0 10px rgba(232,196,122,.55)}
 </style>
 <style id="arcHud">/* 30/11 cụm nút VÒNG CUNG + sprite HUD Carbon (gói cum-nut-vong-cung-tru-ta + ui-hud-carbon-hd). Vòng viền đè lên icon tròn; cảm ứng hoặc màn thấp xếp vòng cung góc dưới phải quanh tâm (ô Đánh thường ảo, game tự đánh nên không có nút ABC). */
-:root{--rb:url(assets/ui/hud/ui_btn_ring_basic.png?v=3011arcui);--rs:url(assets/ui/hud/ui_btn_ring_skill.png?v=3011arcui);--ru:url(assets/ui/hud/ui_btn_ring_ult.png?v=3011uiv2)}
 html body #hud #skills .sk:not(.emp),html body #hud #dashBtn{border-radius:50%!important;clip-path:none!important;overflow:visible!important;background-color:#0b0907!important;box-shadow:none!important;border:0!important;filter:none;transition:transform .08s}
 html body #hud #skills .sk.emp{border-radius:50%!important;clip-path:none!important;box-shadow:none!important}
 html body #hud #skills .sk:not(.emp)>b:has(>.skic){inset:9%;border-radius:50%}
-html body #hud #skills .sk:not(.emp)::after,html body #hud #dashBtn::after{content:""!important;display:block!important;position:absolute;inset:0;border-radius:0;background:var(--rs) center/100% 100% no-repeat!important;z-index:6;pointer-events:none;width:auto;height:auto;opacity:1;transform:none;clip-path:none}
-html body #hud #skills .sk.ult5::after{background-image:var(--ru)!important}
+html body #hud #skills .sk:not(.emp)::after,html body #hud #dashBtn::after{content:""!important;display:block!important;position:absolute;inset:0;border-radius:0;z-index:6;pointer-events:none;width:auto;height:auto;opacity:1;transform:none;clip-path:none}
 html body #hud #skills .sk.ult5:not(.off){animation:arcBreath 2.2s ease-in-out infinite}
 @keyframes arcBreathOld{0%,100%{opacity:.85}50%{opacity:1}}
 html body #hud #skills .sk:not(.emp):not(.off):active,html body #hud #dashBtn:active,html body #hud #godBtn:active{transform:scale(.92)}
 html body #hud #dashBtn{box-sizing:border-box}
 html body #hud #dashBtn.qc,html body #hud #dashBtn.ms,html body #hud #dashBtn[class*="sx-"]{background-size:82% 82%!important;background-position:center!important;background-repeat:no-repeat!important}
 html body #hud #dashBtn.qc{background-size:97% 97%!important;background-color:#000!important}/* vệt lửa nền đen: phủ kín nút, không lộ ô vuông */
-/* V đang bật: Lướt hóa hổ. Icon giữ nguyên, chỉ vành nút sáng vàng (chủ game); nhịp thở chỉ đổi opacity */
-html body #hud #dashBtn.qc.hoV{overflow:visible!important}
-html body #hud #dashBtn.qc.hoV::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid #ffc64a;box-shadow:0 0 10px 2px rgba(255,150,40,.85),inset 0 0 7px rgba(255,190,80,.7);pointer-events:none;z-index:7;animation:dashHoV 1s ease-in-out infinite alternate}
-@keyframes dashHoV{from{opacity:1}to{opacity:.6}}
 html body #hud #dashBtn i{inset:9%;border-radius:50%}
 html body #hud #skills .sk:not(.emp)::before{content:"";position:absolute;inset:9%;border-radius:50%;z-index:4;pointer-events:none;background:conic-gradient(rgba(6,5,4,.66) calc((100 - var(--ring-offset,100))*1%),transparent 0)}
 html body #hud #skills .sk.off::before{display:none}
@@ -7548,7 +7542,7 @@ const CUR_ICONS={dong:'assets/drops/drop_coin_copper.png?v=0812cur',hon:'assets/
 const _curI={};function curIconImg(k){let i=_curI[k];if(!i){i=_curI[k]=new Image();i.src=CUR_ICONS[k]}return i}window.curIconImg=curIconImg;
 const SHARED_ASSETS={
  crests:SECT_IDS.map(k=>k==='thiencuong'?'assets/ui/phai/phucma_quyen_c.png?v=3011phai7final':'assets/ui/phai/'+k+'_c.png?v='+(k==='cuuu'?'0512b2':k==='phasat'||k==='truynguyet'||k==='tramyeu'?'0412fin':'3011phai7final')),/* 7 huy hiệu phái (màn tạo nhân vật) */
- hud:[['ui_bar_frame','3011uihud'],['ui_btn_ring_basic','3011arcui'],['ui_btn_ring_skill','3011arcui'],['ui_btn_ring_ult','3011uiv2'],['ui_icon_hp','3011uiv2'],['ui_icon_mana','3011uiv2'],['ui_joystick_base','3011uihud'],['ui_joystick_knob','3011uihud'],['ui_thangiang_frame','3011uihud'],['ui_wave_bar_frame','3011huddrops2']].map(([n,v])=>'assets/ui/hud/'+n+'.png?v='+v).concat([CUR_ICONS.hon,CUR_ICONS.dong]),/* sprite HUD Carbon */
+ hud:[['ui_bar_frame','3011uihud'],['ui_icon_hp','3011uiv2'],['ui_icon_mana','3011uiv2'],['ui_joystick_base','3011uihud'],['ui_joystick_knob','3011uihud'],['ui_thangiang_frame','3011uihud'],['ui_wave_bar_frame','3011huddrops2']].map(([n,v])=>'assets/ui/hud/'+n+'.png?v='+v).concat([CUR_ICONS.hon,CUR_ICONS.dong]),/* sprite HUD Carbon */
  target:['line','cone','circle','lock'],/* khung ngắm kỹ năng: TGT[n] */
  status:['armor_break','bleed','burn','detonate_ready','freeze','poison','root','slow','stun'],/* icon trạng thái + vòng điểm nổ: stImg(n) */
  mapEnemy:{vfx:['qc_puff'],ver:{default:'0512m3'}}/* VFX nhỏ dùng chung (khói mềm của mọi phái). Nền map và sheet quái vẫn tải theo map/tầng (prefetchMap, needMons, chEnsure) vì nặng */
@@ -13877,7 +13871,7 @@ function hud(dt){if(P&&!Number.isFinite(P.hp)&&!window.__hpNaN){window.__hpNaN={
  const godLabel=el.godTxt.textContent+(meter?' · '+(st===''?'Nộ ':'')+meter:'');
  if(last.godLabel!==godLabel){last.godLabel=godLabel;el.godBtn.setAttribute('aria-label',godLabel)}
  renderFx();
- if(!PARITY){const h=nmOn();if(el.dashBtn._ho!==h){el.dashBtn._ho=h;el.dashBtn.classList.toggle('hoV',h)}}el.dashBtn.firstChild.style.setProperty('--cd',Math.max(0,P.dashCd/(dashBase()*(1-S.dashCdr/100))));
+ if(!PARITY){const h=nmOn();if(el.dashBtn._ho!==h){el.dashBtn._ho=h;el.dashBtn.classList.toggle('hoV',h)}}el.dashBtn.firstChild.style.setProperty('--cd',Math.max(0,P.dashCd/(dashBase()*(1-S.dashCdr/100))));if(!PARITY){const q=Math.round(100*(1-clamp(P.dashCd/(dashBase()*(1-S.dashCdr/100)),0,1)));if(el.dashBtn._rg!==q){el.dashBtn._rg=q;el.dashBtn.style.setProperty('--ring-offset',q);el.dashBtn.classList.toggle('hoi',q<100)}}
  updateSkillRings();
 }
 function paintGodIcon(){const cn=$('#godIcon'),g=cn.getContext('2d');g.clearRect(0,0,160,160);const gr=g.createRadialGradient(80,70,10,80,80,80);gr.addColorStop(0,'#5a3510');gr.addColorStop(1,'#140a05');g.fillStyle=gr;g.fillRect(0,0,160,160);const gd=GODS[sel.god];if(godBust(g,gd.look))return;X=g;drawChar(80,150,LOOK[gd.look],{f:1,t:0,w:gd.wpn,atk:-1,aa:0,sc:2.3});X=ctx}

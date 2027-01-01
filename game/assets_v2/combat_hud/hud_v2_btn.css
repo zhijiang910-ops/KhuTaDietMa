@@ -1,14 +1,18 @@
-/* ---------- Nút: khung là ĐẾ ĐẶC đặt PHÍA SAU icon; icon GIỮ NGUYÊN cỡ V1, khung nở ra ngoài (pointer-events none) để lòng đĩa vừa icon; vùng chạm không đổi ---------- */
-html[data-hud="v2"] #hud #skills .sk:not(.emp)::after{background:none!important}
-html[data-hud="v2"] #hud #skills .sk:not(.emp)::before{content:""!important;display:block!important;position:absolute;inset:-5.5%;z-index:0;pointer-events:none;background:url(btn_skill_frame.webp?v=0912) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;animation:none!important;transform:none!important}
-html[data-hud="v2"] #hud #skills .sk:not(.emp):active::before{background-image:url(btn_skill_pressed.webp?v=0912)!important}
-html[data-hud="v2"] #hud #skills .sk.off:not(.emp)::before{background-image:url(btn_skill_disabled.webp?v=0912)!important}
-html[data-hud="v2"] #hud #skills .sk.au[data-i="b"]::before{background-image:url(btn_attack_frame.webp?v=0912)!important}
-html[data-hud="v2"] #hud #skills .sk.au:not([data-i="b"])::before{background-image:url(btn_secondary_frame.webp?v=0912)!important}
-/* Ultimate: đế vàng "sẵn sàng" chỉ khi không đang hồi chiêu (thay cho animation) */
-html[data-hud="v2"] #hud #skills .sk.ult5{animation:none!important}
-html[data-hud="v2"] #hud #skills .sk.ult5:not(.emp)::before{background-image:url(btn_ultimate_ready.webp?v=0912)!important}
-html[data-hud="v2"] #hud #skills .sk.ult5.cooling:not(.emp)::before{background-image:url(btn_ultimate_cooldown.webp?v=0912)!important}
-/* Lướt: icon là nền của nút → khung đặt TRÊN với lỗ khoét tròn (mask tĩnh) */
-html[data-hud="v2"] #hud #dashBtn::after{inset:-14%!important;background:url(btn_secondary_ring.webp?v=0912) center/100% 100% no-repeat!important}
-html[data-hud="v2"] #hud #skills .sk.ult5:not(.emp)::before{inset:-7.5%!important}
+/* ---------- Vành nút đồng cổ dùng chung mọi phái (ChatGPT, 01/01). Vành nằm TRÊN icon; ::after = đồng, ::before = rãnh đổ màu phái (--sect-glow-rgb).
+   Rãnh đầy dần theo hồi chiêu (--ring-offset 0→100, đầy = dùng được). Vùng chạm không đổi. Dựng ảnh: cong_cu/claude/phuc_ma/dong_goi_vanh_nut.py ---------- */
+html[data-hud="v2"] #hud #skills .sk,html[data-hud="v2"] #hud #dashBtn{--vd:url(vanh_thuong.webp?v=0101);--vr:url(vanh_thuong_ranh.webp?v=0101);--vi:-5.5%;--rc:rgb(var(--sect-glow-rgb))}
+html[data-hud="v2"] #hud #skills .sk.ult5{--vd:url(vanh_dai.webp?v=0101);--vr:url(vanh_dai_ranh.webp?v=0101);--vi:-9%;animation:none!important}
+html[data-hud="v2"] #hud #skills .sk.au{--vd:url(vanh_nho.webp?v=0101);--vr:url(vanh_nho_ranh.webp?v=0101);--vi:-2%}
+html[data-hud="v2"] #hud #skills .sk:not(.emp)::after,html[data-hud="v2"] #hud #dashBtn::after{content:""!important;display:block!important;position:absolute;inset:var(--vi)!important;z-index:5;pointer-events:none;background:var(--vd) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;animation:none!important;transform:none!important}
+html[data-hud="v2"] #hud #skills .sk:not(.emp)::before,html[data-hud="v2"] #hud #dashBtn::before{content:""!important;display:block!important;position:absolute;inset:var(--vi)!important;left:var(--vi)!important;top:var(--vi)!important;z-index:6;pointer-events:none;border:0!important;box-shadow:none!important;border-radius:0!important;animation:none!important;transform:none!important;
+ background:conic-gradient(var(--rc) calc(var(--ring-offset,100)*1%),rgba(0,0,0,0) 0)!important;-webkit-mask:var(--vr) center/100% 100% no-repeat;mask:var(--vr) center/100% 100% no-repeat}
+/* chưa lĩnh ngộ: vành xỉn, rãnh tắt */
+html[data-hud="v2"] #hud #skills .sk.off:not(.emp)::after{filter:grayscale(.6) brightness(.6)}
+html[data-hud="v2"] #hud #skills .sk.off:not(.emp)::before{display:none!important}
+/* đang hồi: phần rãnh đã đầy còn mờ, đầy hẳn mới sáng */
+html[data-hud="v2"] #hud #skills .sk.cooling:not(.emp)::before,html[data-hud="v2"] #hud #dashBtn.hoi::before{opacity:.55}
+/* V đang bật: rãnh nút Lướt rực sáng thay viền vàng */
+html[data-hud="v2"] #hud #dashBtn.hoV{--rc:#fff0b8;box-shadow:0 0 12px 2px rgba(255,150,40,.85)!important}
+/* nhãn AUTO và 3 chấm nhịp nằm trên vành; vệt tối hồi Lướt co cùng chiều rãnh đầy */
+html[data-hud="v2"] #hud #skills .sk .autag,html[data-hud="v2"] #hud #skills .sk .abc{z-index:8!important}
+html[data-hud="v2"] #hud #dashBtn i{transform:scaleX(-1)}

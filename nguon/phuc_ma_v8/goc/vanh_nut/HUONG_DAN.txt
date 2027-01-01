@@ -1,0 +1,7 @@
+VÀNH NÚT KỸ NĂNG – ĐỒNG CỔ
+Master 1254×1254 PNG RGB, 2×2, 627×627 mỗi ô. Thứ tự A / B / đại chiêu / nhỏ.
+Mask hình học và rãnh xanh được khóa từ khuôn gốc. Mọi pixel thuộc vùng xanh đã được chuẩn hóa #00FF00, nền và lòng đen #000000.
+tiles_black: 4 PNG từng ô nền đen như yêu cầu.
+tiles_alpha: 4 PNG RGBA, vùng ngoài và lòng vành trong suốt, đồng và rãnh nguyên màu; có thể đặt trực tiếp lên icon.
+masks: 4 ảnh nhị phân, trắng là rãnh cần đổi màu, đen là phần còn lại. Nên đổi màu trước khi thu nhỏ hoặc dùng mask trong shader, không key màu sau khi bilinear resize vì pixel biên sẽ trộn màu.
+VanhNut_QA_45px.png: mô phỏng vành khoảng 45px trên nền tối. Chưa tích hợp hoặc chạy thử trong game.
