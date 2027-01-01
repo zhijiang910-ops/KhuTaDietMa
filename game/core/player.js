@@ -61,6 +61,7 @@ function updPlayer(dt, frozen) {
   if (P.moving && !(P.dashT > 0)) emit('player.step', { dt });
 
   const spd = moveSpeed(dt);
+  const x0 = P.x, y0 = P.y; let chay = 0; /* chay = quãng đi bộ của nhịp này */
   if (P._gFly && G.t - P._gFly.t0 > P._gFly.d + 0.3) P._gFly = null;
   if (P._gFly) {
     const F = P._gFly, k = Math.min(1, (G.t - F.t0) / F.d), q = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -70,10 +71,24 @@ function updPlayer(dt, frozen) {
     P.dashT -= dt; P.x += Math.cos(P.dashAng) * v * dt; P.y += Math.sin(P.dashAng) * v * dt; emit('player.dash.fly');
   } else if (P.cutC) { if (!stun && G.state === 'play') X.updCutC(dt); else X.endCutC(); }
   else if (G.t < (P._gRoot || 0)) P.runPh = P.runPh || 0;
-  else { P.x += ix * spd * dt; P.y += iy * spd * dt; if (P.moving) P.runPh = (P.runPh || 0) + spd * Math.min(1, len) * dt; }
+  else { chay = spd * Math.min(1, len) * dt; P.x += ix * spd * dt; P.y += iy * spd * dt; if (P.moving) P.runPh = (P.runPh || 0) + spd * Math.min(1, len) * dt; }
   P.x += P.kx * dt; P.y += P.ky * dt; const dk = Math.max(0, 1 - MOVE.drag * dt); P.kx *= dk; P.ky *= dk;
   const m = X.MAPS[G.cfg.map];
   P.x = X.clamp(P.x, MOVE.edge, X.AW - MOVE.edge); P.y = X.clamp(P.y, (m && m.minY) || MOVE.edge, X.AH - MOVE.edge); X.solidPush(P, P.r);
+  /* 02/01/2027 chạy chạm đá, cây, nhà: trước kẹt lết 25–70 px/giây tới khi trượt hết cạnh (chủ game: 'như bị dính slow'). Nay lượn theo cạnh vật gần như hết tốc lực */
+  if (MOVE.luon && chay > 0 && P.kx * P.kx + P.ky * P.ky < 400) {
+    const L = P._luon || (P._luon = { x: 0, y: 0, t: -9, nghi: 0 }), nhin = () => { const dx = P.x - x0, dy = P.y - y0; return { dx, dy, d: Math.hypot(dx, dy) }; };
+    for (let i = 0; i < 2 && L.nghi <= G.t; i++) {
+      const { dx, dy, d } = nhin(), c = d / chay, can = chay * Math.min(1, 0.5 + c * 1.5);
+      if (c < 0.02 || d >= can * 0.97) break;
+      const ux = dx / d, uy = dy / d;
+      if (G.t - L.t < 0.3 && ux * L.x + uy * L.y < -0.2) { L.nghi = G.t + 0.4; break; } /* hốc giữa hai vật: đứng lại, không nảy qua nảy lại */
+      L.x = ux; L.y = uy; L.t = G.t;
+      P.x += ux * (can - d); P.y += uy * (can - d);
+      P.x = X.clamp(P.x, MOVE.edge, X.AW - MOVE.edge); P.y = X.clamp(P.y, (m && m.minY) || MOVE.edge, X.AH - MOVE.edge); X.solidPush(P, P.r);
+    }
+    const q = nhin(), tran = chay * 1.3; if (q.d > tran) { P.x = x0 + q.dx / q.d * tran; P.y = y0 + q.dy / q.d * tran; } /* bị đẩy bật khỏi vật: ra từ từ, không giật */
+  }
 
   P.hp = Math.min(S.hp, P.hp + S.regen * 0.2 * dt); P.mp = Math.min(S.mp, P.mp + S.mpR * dt);
   X.updateCombo(dt);

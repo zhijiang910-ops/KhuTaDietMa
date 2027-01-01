@@ -21,16 +21,16 @@ html[data-hud="v2"] #hud #dashBtn i{transform:scaleX(-1)}
    Thanh máu còn 90% (01/01 chủ game chơi thử xin dài thêm 12%); Thần Giáng + ô AUTO (không cần bấm gấp) sang cạnh thanh máu. Số: tâm nút cách mép phải/dưới --cx --cy, cỡ --c, nhân --k. ---------- */
 @media (pointer:coarse),(max-height:520px){
 /* 01/01 chủ game (iPhone 17 Pro Max): thanh máu nằm ĐÚNG GIỮA màn; Thần Giáng + AUTO ở khoảng giữa thanh máu và cụm nút (--sau). Mép dưới chỉ chừa 45% vùng thanh Home cho cụm nút và thanh máu thấp xuống. */
-html[data-hud="v2"] body #hud#hud{--sr:env(safe-area-inset-right,0px);--sb:calc(env(safe-area-inset-bottom,0px)*.45);--sau:96px;
- --vbw:max(188px,min(calc(100vw - 2*((172px + var(--sau))*var(--k) + var(--sr) + 4px)),calc(min(360px,42vw,100vw - 400px - var(--sr))*.9)));
+html[data-hud="v2"] body #hud#hud{--sr:calc(env(safe-area-inset-right,0px)*.76);--sb:calc(env(safe-area-inset-bottom,0px)*.45);--sau:96px;
+ --vbw:max(188px,min(calc(100vw - 2*((177px + var(--sau))*var(--k) + var(--sr) + 4px)),calc(min(360px,42vw,100vw - 400px - var(--sr))*.9)));
  --gx:calc(50vw - var(--vbw)/2)}
-html[data-hud="v2"] body #hud#hud #skills .skr:first-child>*,html[data-hud="v2"] body #hud#hud #dashBtn{--d:calc(var(--c)*var(--k));--r:calc((var(--cx) - var(--c)/2)*var(--k));--b:calc((var(--cy) - var(--c)/2)*var(--k));bottom:calc(var(--b)*1px + var(--sb))!important}
-html[data-hud="v2"] body #hud#hud #dashBtn{--c:58;--cx:42;--cy:38}
-html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(4){--c:62;--cx:42;--cy:109}/* X */
-html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(1){--c:44;--cx:101;--cy:32}/* Q */
-html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(3){--c:44;--cx:101;--cy:82}/* C */
-html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(2){--c:44;--cx:150;--cy:82}/* F */
-html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(5){--c:44;--cx:150;--cy:32}/* V */
+html[data-hud="v2"] body #hud#hud #skills .skr:first-child>*,html[data-hud="v2"] body #hud#hud #dashBtn{--d:calc(var(--c)*var(--k));--r:calc((var(--cx) - var(--c)/2)*var(--k));--b:calc((var(--cy) - var(--c)/2)*var(--k));right:calc(var(--r)*1px + var(--sr))!important;bottom:calc(var(--b)*1px + var(--sb))!important}
+html[data-hud="v2"] body #hud#hud #dashBtn{--c:58;--cx:41;--cy:38}
+html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(4){--c:62;--cx:41;--cy:111}/* X */
+html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(1){--c:44;--cx:103;--cy:32}/* Q */
+html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(3){--c:44;--cx:103;--cy:84}/* C */
+html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(2){--c:44;--cx:155;--cy:84}/* F */
+html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(5){--c:44;--cx:155;--cy:32}/* V */
 html[data-hud="v2"] body #hud#hud #vbars{left:var(--gx)!important;right:auto!important;transform:none!important;width:var(--vbw)!important;bottom:calc(25px + var(--sb) - var(--vbw)*.074)!important}
 html[data-hud="v2"] body #hud#hud #godBtn{--d:calc(44*var(--k));--b:calc(33 - 22*var(--k));bottom:calc(var(--b)*1px + var(--sb))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 14px*var(--k))!important}
 html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{--d:calc(25*var(--k))!important;--b:calc(33 - 6*var(--k))!important;bottom:calc(var(--b)*1px + var(--sb))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 67px*var(--k))!important}
@@ -83,8 +83,15 @@ html[data-hud="v2"] body #hud#hud #topRow #curRow#curRow{margin-top:5px!importan
 html[data-hud="v2"] body #hud#hud #topRow #pauseBtn#pauseBtn{margin-top:3px!important}
 /* tiền tệ + nút dừng dời sát mép phải hơn; chừa góc bo của iPhone */
 html[data-hud="v2"] body #hud#hud #topRow#topRow{right:max(6px,calc(env(safe-area-inset-right)*.76))!important}
+/* Liên kích to hơn 8%, sát mép phải hơn */
+html[data-hud="v2"] body #hud#hud #killbox#killbox{right:max(8px,calc(env(safe-area-inset-right,0px)*.62))!important;transform-origin:100% 0!important;transform:scale(1.08)!important}
+/* ấn Trấn Tà: trước quá tối và nhỏ nên coi như mất */
+html[data-hud="v2"] body #hud#hud #quests#quests#quests .ttlSeal{width:25px!important;height:25px!important;left:-17px!important;top:-31px!important;filter:brightness(1.9) saturate(1.35)}
+html[data-hud="v2"] body #hud#hud #quests#quests#quests.min .ttlSeal{left:-32px!important;top:4px!important}
 /* Trấn Tà Lệnh nhỏ lại 12% */
 html[data-hud="v2"] body #hud#hud #quests#quests{--qs:.704}
 }
 @media (max-height:520px) and (max-width:700px){html[data-hud="v2"] body #hud#hud #quests#quests{--qs:.62}}
 @media (max-height:300px){html[data-hud="v2"] body #hud#hud #quests#quests{--qs:.57}}
+@media (max-height:430px) and (min-height:301px){html[data-hud="v2"] body #hud#hud #killbox#killbox{transform:scale(.92)!important}}
+@media (max-height:300px),(max-height:520px) and (max-width:700px){html[data-hud="v2"] body #hud#hud #killbox#killbox{transform:scale(.72)!important}}
