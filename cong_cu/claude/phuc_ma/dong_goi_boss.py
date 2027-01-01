@@ -42,7 +42,8 @@ for i,r in enumerate(rec):
     if i in(0,11):continue
     e=[(np.abs((q:=duoi(r,d)[:,170:390])[...,:3]*q[...,3:]/255-goc[...,:3]*goc[...,3:]/255).mean()+np.abs(q[...,3]-goc[...,3]).mean()*.5,d) for d in range(-70,71)];r[4]+=min(e)[1];print(i,min(e))
 for r in rec[:11]+rec[12:]:r[4]+=8
-T=T.crop((0,0,2048,y+h));T.save('game/assets_v2/quai/huyet_thi_vuong.webp',quality=94,method=6,alpha_quality=100)
+T=T.crop((0,0,2048,y+h));T=T.point([round(255*(i/255)**.87) for i in range(256)]*3+list(range(256)))  # 02/01 nâng sáng nhẹ, chủ game muốn vẫn tối cho rùng rợn
+T.save('game/assets_v2/quai/huyet_thi_vuong.webp',quality=94,method=6,alpha_quality=100)
 print(T.size,json.dumps(rec,separators=(',',':')))
 bg=Image.new('RGB',(4*460,5*400),(70,62,54))
 for i,r in enumerate(rec):
