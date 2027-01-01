@@ -23,7 +23,7 @@ function nhuom(ten, bang) {
 }
 var CAM = [[0, 0, 0], [120, 22, 4], [255, 92, 14], [255, 178, 70], [255, 240, 190]], KHOI = [[0, 0, 0], [22, 40, 42], [70, 110, 108], [150, 190, 180], [220, 240, 230]];
 /* tranh: cỡ gốc, phần tranh phải giữ khi khung cắt bớt (0..1), vùng than, vệt than hắt xuống nền. Đo trên nguon/lo_luyen/LO_*_CHOT.png */
-var TR = { dan: { f: 'lo_dan_canh.webp', w: 1044, h: 1507, gx: 0.5, gy: 0.62, than: [[405, 985, 222, 95], [290, 1195, 290, 90]], tan: [420, 615, 1040] },
+var TR = { dan: { f: 'lo_dan_canh.webp', w: 1044, h: 1507, gx: 0.5, gy: 1, than: [[405, 985, 222, 95], [290, 1195, 290, 90]], tan: [420, 615, 1040] },
   ren: { f: 'lo_ren_canh.webp', w: 1711, h: 919, gx: 0, gy: 0.7, than: [[235, 470, 475, 70], [400, 795, 380, 90]], tan: [280, 670, 505] } };
 function tan(c, T, s, ox, oy, dt, bung) {
   var n = bung > 0 ? 30 : 8, p, i; while (SP.length < n && Math.random() < (bung > 0 ? 0.9 : 0.22)) SP.push({ x: T.tan[0] + Math.random() * (T.tan[1] - T.tan[0]), y: T.tan[2], vx: (Math.random() - 0.5) * 50, vy: -(110 + Math.random() * 170) * (1 + bung), t: 0, T: 0.8 + Math.random() * 1, r: 1.6 + Math.random() * 2 });

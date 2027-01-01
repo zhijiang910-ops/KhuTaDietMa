@@ -150,3 +150,5 @@ Lỗi do 9 khung thở bóp méo bằng code (khung 60–68): diện tích đầ
 
 ## 02/01/2027 · Menu ngang (theo sơ đồ khung của chủ game)
 `<style id="menuNgang">`: 7 thẻ nằm ngang trên đầu + nút ✕, bỏ cột menu trái, nội dung trải hết bề ngang (khung ảo nở 1,199 lần nên toạ độ % cũ giữ nguyên). Màn không thuộc 7 thẻ (Lịch Luyện, Sự Kiện, Thỉnh Thần, Hành Nang mở từ Lịch Luyện) ẩn thẻ và hiện tiêu đề. Hành Nang 3 cột 28:34:36 (`SLP`, `CELL`). Giữ theo lời chủ game dù sơ đồ vẽ khác: Luyện Khí dải đồ ở dưới, Luyện Đan nguyên liệu bên trái.
+
+Luyện Đan theo đúng sơ đồ chủ game gửi lại (`renderLD`, `<style id="ldSoDo">`): thẻ loại | danh sách đan | lò + nguyên liệu + số lượng + nút | chi tiết. Sơ đồ ĐÃ nhận: Nhân Vật, Hành Nang, Luyện Đan, Luyện Khí (Cường hóa, Hợp nhất, Tẩy luyện), Vạn Tượng Lục, Bí Cảnh (trang tầng). CHƯA nhận: Bí Cảnh trang chọn, Cài Đặt, Kỹ Năng, Ngoại Hình, Lịch Luyện, Sự Kiện, Thỉnh Thần. Chưa làm theo sơ đồ: Nhân Vật 3 thẻ + 2 nút, Luyện Khí kho đồ bên trái + thẻ Tẩy luyện, Bí Cảnh trang tầng 3 cột.
