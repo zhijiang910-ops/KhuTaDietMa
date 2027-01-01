@@ -1,0 +1,14 @@
+# Mỗi lần đổi game ở remake-2.0: gọi main đăng lại https://zhijiang910-ops.github.io/KhuTaDietMa/v2/
+name: Cập nhật link 2.0
+on:
+  push:
+    branches: [remake-2.0]
+    paths: ['game/**', .github/workflows/goi-pages-2.yml]
+permissions:
+  actions: write
+jobs:
+  goi:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run pages-2.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }
