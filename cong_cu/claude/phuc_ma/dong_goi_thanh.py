@@ -30,7 +30,14 @@ mk=Image.new('L',(1536,1024),0);ImageDraw.Draw(mk).rounded_rectangle((xl,y0+1,xr
 def ruot(f,ten):   # chủ game chọn ruột của thanh cũ
     i=np.array(Image.open('nguon/phuc_ma_v8/goc/thanh_tien_do/'+f+'.webp').convert('RGB').resize((xr-xl,y1-y0),Image.LANCZOS)).astype(float);r=np.zeros_like(A);r[y0:y1,xl:xr]=i
     luu(r[Y0:Y0+H,X0:X0+W],mem(v)[Y0:Y0+H,X0:X0+W],ten,(0,y0-Y0-2,W,y1-Y0+2))
-ruot('ruot_vang_cu','tb_ruot');ruot('ruot_do_cu','tb_ruot_do')
+# ruột tiến độ: 'moi' = cam lửa theo mẫu A (chủ game chọn lại), 'sang' = cam lửa pha sáng, 'cu' = vàng đồng thanh cũ. Đổi: python3 -I dong_goi_thanh.py cu
+import sys;KR=sys.argv[1] if len(sys.argv)>1 else 'moi'
+if KR=='cu':ruot('ruot_vang_cu','tb_ruot')
+else:
+    src=A[y0:y1,232:700];l=src.mean(1,keepdims=True);src=l+(src-l)*.9;m=np.concatenate([src,src[:,::-1]],1);r=np.zeros_like(A);r[y0:y1,xl:xr]=np.tile(m,(1,2,1))[:,:xr-xl]
+    if KR=='sang':r=np.dstack([r[...,0]*1.05,r[...,1]*1.22+8,r[...,2]*1.3+34])
+    luu(r[Y0:Y0+H,X0:X0+W],mem(v)[Y0:Y0+H,X0:X0+W],'tb_ruot',(0,y0-Y0-2,W,y1-Y0+2))
+ruot('ruot_do_cu','tb_ruot_do')
 # xóa vệt cam còn sót ở mép ống nửa trái
 for a0,a1 in((246,254),(303,313)):
     n=B[a0:a1,760:1060].copy();n=np.concatenate([n,n[:,::-1]],1);B[a0:a1,232:728]=n[:,:496]
