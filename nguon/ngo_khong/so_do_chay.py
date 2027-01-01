@@ -31,4 +31,4 @@ for i,(ten,p) in enumerate(P):
         if not(ox+12<e[0]<ox+500 and oy+30<e[1]<oy+500):print('ra ngoài',ten,[round(v) for v in (e[0]-ox,e[1]-oy)])
     L(q['co'],q['kg'],GAN,17);L(q['kg'],q['tg'],GAN,17);O(q['tg'],14,GAN);O(q['tx'],13,XA)
     d.text((2*(ox+14),2*(oy+10)),ten,fill='black',font=F(20))
-im.resize((W,H),Image.LANCZOS).save('nguon/ngo_khong/04_SO_DO_CHAY.png')
+im.resize((W,H),Image.LANCZOS).save('nguon/ngo_khong/05_SO_DO_CHAY.png')
