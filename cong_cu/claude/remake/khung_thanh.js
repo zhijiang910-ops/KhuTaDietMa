@@ -12,7 +12,7 @@ for(const [w,h] of CO){const tho=h<=450&&w>800?59:0;/* iPhone ngang có tai th�
   const r=await pg.evaluate(async kich=>{const P=TDST.P,S=TDST.S,G=TDST.G;G.ttlHold=0;
    if(kich==='trum'&&!G.boss){G.wave=10;G.boss=TDST.spawnEnemy('boss',P.x+260,P.y)}
    for(let i=0;i<14;i++){P.hp=S.hp*(kich==='khien'?.9:1);P.mp=S.mp;P.ward=kich==='khien'?{k:'x',hp:S.hp*2,until:1e9}:null;if(G.boss)G.boss.hp=G.boss.mhp;if(kich!=='trum'&&!G.boss)G.wK=G.wTarget-1;__step(1000/60)}
-   await new Promise(r=>setTimeout(r,kich==='day'?700:60));for(let i=0;i<8;i++){P.hp=S.hp*(kich==='khien'?.9:1);P.mp=S.mp;if(G.boss)G.boss.hp=G.boss.mhp;__step(1000/60)}
+   await new Promise(r=>setTimeout(r,kich==='day'?1300:60));for(let i=0;i<8;i++){P.hp=S.hp*(kich==='khien'?.9:1);P.mp=S.mp;if(G.boss)G.boss.hp=G.boss.mhp;__step(1000/60)}
    const R=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return r.width?r:null},loi=[],V=R('#vbars'),k=V.width/1488;
    // lòng ống thật trong ảnh khung 1488x220: x 196..1372, máu y 45..112, nội lực 115..167 (sai số 1px khung)
    const ong={'#hpfill':[45,112],'#hpshd':[45,112],'#mpfill':[115,167]};
