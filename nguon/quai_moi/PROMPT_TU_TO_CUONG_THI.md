@@ -126,7 +126,9 @@ Hết giống Hậu Khanh, hết giống ma nữ, đúng bộ. Đầu 1/8,2 (nh�
 ### Hạn Bạt gần chốt (`HAN_BAT_CHOT.png`), chủ game soi: cổ to, chim giống hạc và chân mọc từ cánh → tin 3f
 Đầu 1/6,7 · mặt 36 px · sáng thân 57 · 231x282 px. Một Tam Túc Ô đủ ba chân trong đĩa, mắt trán khép hờ, đồng chảy ở gương. Mẫu mắt mở: `HAN_BAT_DE_NGHI_CHOT.png`. Khi đóng gói nâng sáng nhẹ lên khoảng 65.
 
-## Tin 3f: Hạn Bạt sửa cổ và con quạ (DÙNG BẢN NÀY) · kèm HAN_BAT_CHOT.png
+**Chủ game bực vì sửa mẫu hoài.** Dừng vòng sửa mẫu Hạn Bạt ở `HAN_BAT_CHOT.png`; cổ thon và quạ đúng dáng gộp vào prompt vẽ KHUNG sau này, không đòi vẽ lại riêng.
+
+## Tin 3f: Hạn Bạt sửa cổ và con quạ (để dành, gộp khi vẽ khung) · kèm HAN_BAT_CHOT.png
 ```
 Ảnh kèm là HẠN BẠT bạn vừa vẽ, tôi đã ưng. GIỮ NGUYÊN: gương mặt, cỡ đầu, mắt thứ ba khép hờ, tóc, lễ phục, vòng cổ, gương đồng, đai và ngọc bội, hai tay, đuôi váy, đĩa mặt trời, vết nứt than, chỗ mẻ viền, màu, độ tối, nét vẽ, khung hình. CHỈ SỬA đúng ba chỗ:
 
