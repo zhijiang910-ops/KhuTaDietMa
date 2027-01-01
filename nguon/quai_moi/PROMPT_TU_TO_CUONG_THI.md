@@ -116,6 +116,28 @@ Nền xám trơn #808080, trọn người kể cả bia, cách mép ít nhất 4
 
 **Chủ game chốt ý (02/01): mắt thứ ba bình thường KHÉP HỜ, tung chiêu thì MỞ BỪNG và bắn chiêu ra.** Dùng làm dấu báo đòn: khe sáng dần, mí mở, khựng một nhịp rồi mới ra chiêu, xong khép lại. Lúc vẽ khung cần: khép hờ (đứng, lướt, đánh thường) · hé nửa · mở to (mẫu mắt mở: `HAN_BAT_DE_NGHI_CHOT.png`). Cuồng nộ: mắt không khép lại nữa.
 
+## Tin 3d: Hạn Bạt nữ hoàng tế trời (DÙNG BẢN NÀY, bỏ 3c và 3) · kèm HAN_BAT_DE_NGHI_CHOT.png (ảnh 1) rồi HAN_BAT_lua_xanh_khong_dung.png (ảnh 2)
+Bản lụa xanh theo 3c bị loại: khác Hậu Khanh rồi nhưng thành ma nữ thường (giống cả con Ma Nữ Hoang Thôn), mất uy, mất đồ cổ, lạc bộ. Đầu 1/6,8 · mặt 35 px · sáng 50 · đậm 5 · 224x285 px.
+```
+VẼ MỚI nhân vật HẠN BẠT, nữ thần hạn hán đã chết khô, một trong bốn thủy tổ cương thi. Gộp hai ảnh kèm:
+- ẢNH 1 lấy: gương mặt, mão phượng, vòng mặt trời LỚN sau đầu, chất đồng cổ, hoa văn to, viền đen dày, độ nặng và sự UY NGHI.
+- ẢNH 2 chỉ lấy: đuôi váy dài lượn cong và việc không thấy bàn chân.
+Ảnh 1 sai ở chỗ mặc giáp như võ tướng nam. Ảnh 2 sai ở chỗ thành một con ma nữ thường: quá mảnh, quá trơn, mất uy, mất đồ cổ. Cần ở giữa: một NỮ HOÀNG TẾ TRỜI thượng cổ.
+
+1. KHÔNG giáp vai, KHÔNG váy giáp xếp lớp, KHÔNG vạt giáp nhọn. Thay bằng LỄ PHỤC tế trời nhiều lớp, dày và nặng, lụa XANH LAM CỔ nhìn rõ là xanh, viền bản to dệt hồi văn màu đồng cũ chạy theo cổ áo, tay áo và mép váy.
+2. CỔ ÁO VAI: một tấm YẾM VAI tròn bằng đồng xâu ngọc ôm quanh cổ và vai như vòng cổ tế lễ, mép bên trái người xem bị nóng chảy rủ vài giọt đồng nguội. Ngực đeo một tấm gương đồng tròn có hoa văn mặt thú.
+3. ĐAI bản to, giữa là ngọc mặt thú rạn một đường, từ đai rủ xuống hai dải ngọc bội to.
+4. HAI TAY ÁO rất rộng, dài gần chạm gấu váy. Tay trái người xem ngửa giơ ngang ngực, lòng bàn tay nứt ánh than. Tay phải người xem hạ xuống, bàn tay khô khẳng khiu.
+5. VÁY dài trùm kín chân, xòe rộng, đuôi váy lượn sang phải, gấu cháy thành than rách tua. Không thấy chân, nàng lơ lửng.
+6. VÒNG MẶT TRỜI đồng đen dựng sau đầu như ảnh 1: năm con quạ ba chân to trên viền, lòng vòng nứt than hồng, viền mẻ một chỗ.
+7. TÓC khô cháy xõa dài, bị hơi nóng nâng bốc lên trước nền vòng, ngả sang phải.
+8. MẮT THỨ BA trên trán, dưới mão: KHÉP HỜ, to bằng mắt thứ ba ở ảnh 1, mí khô nứt, hở một khe dọc rỉ ánh cam rõ. Không thấy con ngươi.
+9. MẶT xác khô, má hóp, da nứt ánh than, buồn và khinh người, liếc XUỐNG sang trái. Đầu khoảng 1/6 chiều cao người.
+10. DÁNG thẳng lưng, cao quý như tượng thờ, thân nghiêng 3/4 sang TRÁI. Vóc nữ, vai hẹp, kín đáo.
+
+Nếp áo ít và to. Không lửa bốc thành ngọn, không hở hang. Nền xám trơn #808080, trọn người kể cả vòng và đuôi váy, cách mép ít nhất 50 px, không hiệu ứng rời. Ảnh vuông, độ phân giải cao nhất.
+```
+
 ## Tin 3c: Hạn Bạt khác dáng Hậu Khanh (DÙNG BẢN NÀY, bỏ tin 3) · chỉ kèm HAN_BAT_DE_NGHI_CHOT.png, KHÔNG kèm Hậu Khanh
 Bài học: cùng bộ chỉ cần chung nét vẽ, cỡ đầu, độ tối, chất xác khô. Dáng, đồ mặc, tóc, chỗ đặt vật thần phải khác. Đừng kèm ảnh con cũ làm khuôn thân nữa.
 ```
