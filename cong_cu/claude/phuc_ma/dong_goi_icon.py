@@ -19,7 +19,6 @@ PA=3
 def luot(k):
   i=Image.open(R+'nguon/phuc_ma_v8/vfx_qfcv/ICON_LUOT_4_phuong_an_gpt_v2.png').convert('RGB');c=i.crop((k%2*627,k//2*627,k%2*627+627,k//2*627+627));L=np.array(c).max(2);ys,xs=np.nonzero(L>60);q=lambda v:(np.quantile(v,.001),np.quantile(v,.999));a,b=q(xs);u,v=q(ys);s=max(b-a,v-u)*1.03
   o=Image.new('RGB',(round(s),)*2);o.paste(c,(round(s/2-(a+b)/2),round(s/2-(u+v)/2)));return o.resize((256,256),Image.LANCZOS)
-luot(0).save(R+'game/assets/ui/quyen/qc_dash_ho.webp',quality=93,method=6)# hiện khi V đang bật
 luot(PA-1).save(R+'game/assets/ui/quyen/qc_dash.webp',quality=93,method=6);print('qc_dash phương án',PA)
 """F Phục Hổ Liên Quyền: 4 phương án liên hoàn quyền (2x2 ô 627). PF = số đang dùng (0 = không dùng tấm này, lấy hổ gầm kèm nắm đấm ô 3 của ICON_9_gpt_v4: chủ game chê ba quyền giống Phục Ma Tam Thức; 1 ba quyền nối đuôi, 2 bão quyền, 3 hai tay thay nhau, 4 vòng quyền). Nút cắt tròn, nên lấy vòng tròn nhỏ nhất chứa đủ các nắm tay rồi chừa mép như 9 icon kia. OF = (tâm x, tâm y, đường kính) đo trên hình"""
 PF=0;OF={1:(328,310,560),2:(316,305,560),3:(312,300,560),4:(314,305,585)}

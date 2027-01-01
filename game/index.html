@@ -2893,7 +2893,10 @@ html body #hud #skills .sk:not(.emp):not(.off):active,html body #hud #dashBtn:ac
 html body #hud #dashBtn{box-sizing:border-box}
 html body #hud #dashBtn.qc,html body #hud #dashBtn.ms,html body #hud #dashBtn[class*="sx-"]{background-size:82% 82%!important;background-position:center!important;background-repeat:no-repeat!important}
 html body #hud #dashBtn.qc{background-size:97% 97%!important;background-color:#000!important}/* vệt lửa nền đen: phủ kín nút, không lộ ô vuông */
-html body #hud #dashBtn.qc.hoV{background-image:url(assets/ui/quyen/qc_dash_ho.webp?v=0201pm17)!important}/* V đang bật: Lướt hóa hổ */
+/* V đang bật: Lướt hóa hổ. Icon giữ nguyên, chỉ vành nút sáng vàng (chủ game); nhịp thở chỉ đổi opacity */
+html body #hud #dashBtn.qc.hoV{overflow:visible!important}
+html body #hud #dashBtn.qc.hoV::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid #ffc64a;box-shadow:0 0 10px 2px rgba(255,150,40,.85),inset 0 0 7px rgba(255,190,80,.7);pointer-events:none;z-index:7;animation:dashHoV 1s ease-in-out infinite alternate}
+@keyframes dashHoV{from{opacity:1}to{opacity:.6}}
 html body #hud #dashBtn i{inset:9%;border-radius:50%}
 html body #hud #skills .sk:not(.emp)::before{content:"";position:absolute;inset:9%;border-radius:50%;z-index:4;pointer-events:none;background:conic-gradient(rgba(6,5,4,.66) calc((100 - var(--ring-offset,100))*1%),transparent 0)}
 html body #hud #skills .sk.off::before{display:none}
