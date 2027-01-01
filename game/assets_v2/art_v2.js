@@ -14,7 +14,7 @@
  function hzUpd(){var d=innerWidth>=1000&&innerHeight>=640&&window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches,z=d?Math.min(1.75,Math.max(1,Math.min(innerHeight/720,innerWidth/1280))):1;z=Math.round(z*100)/100;var r=document.documentElement.style;if(r.getPropertyValue('--hz')!==String(z)){r.setProperty('--hz',String(z));C.lay=null}}
  hzUpd();addEventListener('resize',function(){hzUpd()});
  function layout(){var h5=document.getElementById('hb5');if(!h5)return;var W=h5.parentNode.clientWidth||h5.offsetWidth||400;
-  var hz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz'))||1,vh=innerHeight/hz,Hmax=Math.max(44,Math.min(112,vh*(vh<=520?.168:.145))),k=Math.max(.1,Math.min(W/1494,Hmax/295));
+  var hz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz'))||1,vh=innerHeight/hz,Hmax=Math.max(vh<=520?40:44,Math.min(112,vh*(vh<=520?.133:.145))),k=Math.max(.1,Math.min(W/1494,Hmax/295));
   var key=W+'|'+Hmax;if(C.lay===key)return;C.lay=key;
   T.r.style.setProperty('--k',k.toFixed(4));document.documentElement.style.setProperty('--seal',(180*k).toFixed(1)+'px');var hh=Math.round(295*k);T.r.style.setProperty('--h2',hh+'px');h5.style.setProperty('--h2',hh+'px');
   T.r.style.width=Math.round(1494*k)+'px';T.r.style.left=Math.round((W-1494*k)/2)+'px';

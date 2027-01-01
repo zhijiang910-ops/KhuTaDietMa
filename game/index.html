@@ -19,8 +19,8 @@ if(matchMedia('(any-pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.te
 }
 </script>
 
-<script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+(f.indexOf("_btn")>0||f==="art_v2.css"?"?v=0201w":"?v=0101d");document.head.appendChild(l)}
-if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0101u";s.async=false;document.head.appendChild(s)}
+<script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+(f.indexOf("_btn")>0||f==="art_v2.css"?"?v=0201y":"?v=0101d");document.head.appendChild(l)}
+if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0201a";s.async=false;document.head.appendChild(s)}
 if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)css("combat_hud/hud_v2_joy.css");if(off.indexOf("btn")<0)css("combat_hud/hud_v2_btn.css")}catch(e){}})();</script>
 <script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=0101pn";s.async=false;document.head.appendChild(s)})();</script>
 <link rel="preload" as="image" href="assets/ui/lobby/sanh_nen.webp"><link rel="preload" as="image" href="assets_v2/phuc_ma/dung.webp"><link rel="preload" as="image" href="assets/ui/loading/logo.webp">
@@ -1207,7 +1207,7 @@ html,body,#cv{touch-action:none!important;-webkit-touch-callout:none;-webkit-use
  .sk-info{width:16px!important;height:16px!important;font-size:11px!important;line-height:16px!important}
  #dashBtn{width:70px!important;height:70px!important}#dashBtn svg{width:28px!important;height:21px!important}#dashBtn span{font-size:13px!important}
  #godBtn{position:fixed!important;left:auto!important;top:auto!important;right:calc(max(10px,env(safe-area-inset-right)) + 242px)!important;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 52px)!important;margin:0!important}
- #tut.hint{top:auto!important;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 132px)!important}
+ #tut.hint{top:auto!important;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 84px)!important}
  #godHelp{display:none!important}
  #hud #hptxt{font-size:11px!important}#hud #mptxt{font-size:10px!important}#hud #xptxt,#hud #lvlv,#hud #avaLv{font-size:10px!important}
  #godBtn #godMeter,#godBtn #godTxt{font-size:11px!important}
@@ -5963,6 +5963,7 @@ html body #tut#tut#tut i{background:#c8823c}
 html body #hud#hud #diBar#diBar{border-radius:0!important;border:1px solid #5b4630!important;border-image:var(--kN)!important;background:none!important;box-shadow:none!important}
 </style>
 <style id="sanhMoi">/* 01/01/2027 sảnh Tru Ma: tranh + hiệu ứng ở view/sanh.js, đây chỉ là lớp chữ và nút. --u do SANH.boCuc đặt */
+html.veo #lobby:not([hidden]){height:100%!important}
 #lobby:not([hidden]){position:fixed;inset:0 0 auto 0;height:100vh;height:100dvh;margin:0;padding:0;overflow:hidden;display:block;background:#04060a;color:#f3e3bd;font-family:"Be Vietnam Pro",sans-serif;--l:max(calc(var(--u)*3.4),env(safe-area-inset-left));--r:max(calc(var(--u)*3.4),env(safe-area-inset-right));--t:max(calc(var(--u)*2.8),env(safe-area-inset-top));--b:max(calc(var(--u)*2.4),calc(env(safe-area-inset-bottom)*.6))}
 #lobby>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #lobby .snToi{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 46% 52% at 0 0,rgba(3,5,9,.8),transparent),linear-gradient(90deg,transparent 72%,rgba(3,5,9,.55)),linear-gradient(0deg,rgba(3,5,9,.62),transparent 20%)}
@@ -8956,15 +8957,25 @@ function mqMatch(txt,w,h){ // null = không tự tính được (giữ nguyên)
  return any}
 function mediaSync(){for(const q of MQ){let t=q.orig;if(VIEW.on){const m=mqMatch(q.orig,VIEW.rot?VIEW.H:VIEW.W,VIEW.rot?VIEW.W:VIEW.H);if(m!==null)t=m?'all':'not all'}
  if(q.r.media.mediaText!==t)q.r.media.mediaText=t}}
+/* 01/01/2027 iPhone mở từ biểu tượng ngoài màn hình: mở lúc cầm dọc rồi xoay ngang thì iOS giữ chiều cao trừ thanh trạng thái (956x440 chỉ còn 378) => dải đen dưới đáy.
+   Cách chữa: (1) gạt viewport-fit cho iOS tính lại; (2) chưa hết thì tự lấy cạnh ngắn của màn làm chiều cao, VIEW dựng khung đúng cỡ đó. Safari thường: lấy chiều cao đang thấy thật. Thử: window.__ipTest={w,h} */
+const IPHONE=/iPhone|iPod/.test(navigator.userAgent);let doDvh=null,gatT=0;
+function manCao(){let h=innerHeight;const t=window.__ipTest,w=innerWidth;if(!(IPHONE||t)||w<=h)return h;
+ if(!doDvh&&document.body){doDvh=document.createElement('div');doDvh.style.cssText='position:fixed;top:0;left:0;width:0;height:100dvh;visibility:hidden;pointer-events:none';document.documentElement.appendChild(doDvh)}
+ const vv=window.visualViewport;h=Math.round(Math.max(h,doDvh?doDvh.offsetHeight:0,vv&&vv.scale<1.01?vv.height:0));
+ const st=t||navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches,sw=t?t.h:Math.min(screen.width,screen.height),sl=t?t.w:Math.max(screen.width,screen.height);
+ if(st&&Math.abs(w-sl)<3&&sw-h>2&&sw-h<90){const k=performance.now();if(k-gatT>4000){gatT=k;const m=document.querySelector('meta[name=viewport]');if(m){const c=m.getAttribute('content');m.setAttribute('content',c.replace('viewport-fit=cover','viewport-fit=auto'));setTimeout(()=>m.setAttribute('content',c),60)}}h=sw}
+ return h}
+addEventListener('scroll',()=>{if(scrollY||scrollX)scrollTo(0,0)},{passive:true});
 function viewApply(){
- const iw=innerWidth,ih=innerHeight;let L=0,T=0,W=iw,H=ih;const v=VIEW.vis;
+ const iw=innerWidth,ih=innerHeight;let L=0,T=0,W=iw,H=manCao();const v=VIEW.vis;
  if(v&&v.width>=200&&v.height>=160&&(v.height<ih-2||v.width<iw-2||v.top>1||v.left>1)){L=Math.round(v.left);T=Math.round(v.top);W=Math.round(v.width);H=Math.round(v.height)}
  const rot=false,on=rot||L!==0||T!==0||W!==iw||H!==ih;
  if(on===VIEW.on&&L===VIEW.L&&T===VIEW.T&&W===VIEW.W&&H===VIEW.H&&rot===VIEW.rot)return;
  Object.assign(VIEW,{L,T,W,H,rot,on});const b=document.body.style;
  if(on){Object.assign(b,{position:'fixed',left:L+'px',top:T+'px',width:(rot?H:W)+'px',height:(rot?W:H)+'px',overflow:'hidden',transformOrigin:'0 0',transform:rot?`translate(${W}px,0) rotate(90deg)`:'translateZ(0)'})}
  else for(const k of['position','left','top','width','height','overflow','transformOrigin','transform'])b[k]='';
- document.documentElement.classList.toggle('vrot',rot);{const rs=document.documentElement.style;if(on){rs.setProperty('--vw',((rot?H:W)/100)+'px');rs.setProperty('--vh',((rot?W:H)/100)+'px')}else{rs.removeProperty('--vw');rs.removeProperty('--vh')}}mediaSync();
+ document.documentElement.classList.toggle('vrot',rot);document.documentElement.classList.toggle('veo',on);{const rs=document.documentElement.style;if(on){rs.setProperty('--vw',((rot?H:W)/100)+'px');rs.setProperty('--vh',((rot?W:H)/100)+'px')}else{rs.removeProperty('--vw');rs.removeProperty('--vh')}}mediaSync();
  if(window.__rotReady)updateRotation();
  if(typeof resize==='function')resize();dispatchEvent(new Event('resize'))}
 try{if(window.top!==window){new IntersectionObserver(es=>{const e=es[es.length-1];VIEW.vis=e.isIntersecting?e.intersectionRect:null;viewApply()},{threshold:Array.from({length:101},(_,i)=>i/100)}).observe(document.documentElement)}}catch(e){}
@@ -9248,6 +9259,8 @@ function resize(){
   const VIEW=window.__noSnap?'gan':(SET.view||'vua');
   /* 01/12 chủ game: 'Vừa nhìn như Gần'. Nguyên nhân: mức zoom tính theo DPR đang dùng, mà DPR bị hạ khi máy lag (tự hạ độ nét 2->1,5->1) nên Vừa nhảy 0,5->0,67->1 (bằng Gần cũ). Nay tính zoom theo DPR tham chiếu (thiết bị, tối đa 2), độ nét chỉ đổi số điểm ảnh vẽ, KHÔNG đổi vùng nhìn. */const DPRr=DPR;DPR=Math.min(window.devicePixelRatio||1,2);
   if(!window.__noSnap){const n0=ZOOM*DPR,f=VIEW==='xa'?0.8:VIEW==='gan'?1.35:1.12;const cap=Math.max(2,Math.floor(1.5*DPR));/* 26/11 chủ game thử trên web: hơi vỡ nét. Nguyên nhân: các bậc 1/4 (Z=1,25/1,5/0,75, hoặc 2,75 ở iPhone) làm mỗi pixel ảnh chiếm số pixel màn hình LẺ. Nay MỌI bậc là SỐ NGUYÊN pixel màn hình: Vừa=làm tròn, Xa=làm tròn xuống (nhỏ hơn Vừa nếu còn chỗ), Gần=lớn hơn Vừa ít nhất 1 bậc (tối đa cap). *//* 01/12 chủ game: 'Vừa' nhìn như Gần -> zoom out thêm, Xa cũng xa hơn: Vừa hạ xuống nửa bậc (DPR>=2) hoặc làm tròn xuống, Xa = Vừa-1 bậc (tối thiểu 1, hoặc 0,75 nếu Vừa đã =1) */let vua=DPR>=2?Math.max(1,Math.min(cap,Math.floor(n0*2)/2)):Math.max(1,Math.min(cap,Math.floor(n0*1.12))),xa=Math.max(1,vua-1);if(xa>=vua)xa=0.75;const n=VIEW==='gan'?Math.max(vua+1,Math.min(cap,Math.ceil(n0*1.35-0.001))):VIEW==='xa'?xa:vua;ZOOM=clamp(n/DPR,0.33,3)}
+  /* 01/01/2027 chủ game: 'roguelike mà không có khoảng không chiến đấu để nhìn'. Điện thoại: lùi camera theo vùng nhìn cố định (cao bao nhiêu px thế giới), máy nào cũng thấy rộng như nhau; hình giờ vẽ nét cao nên không cần bậc nguyên pixel */
+  if(!PARITY&&Math.min(VW,VH)<=520)ZOOM=Math.min(VW,VH)/(VIEW==='gan'?440:VIEW==='xa'?680:560);
   DPR=DPRr;
  /* 25/11 chủ game: main bé -> chỉ phóng NHÂN VẬT CHÍNH (vùng nhìn giữ nguyên) theo SỐ NGUYÊN pixel màn hình mỗi pixel ảnh để vẫn nét: k=round(0,98×n×1,3), HERO.SC=k/n (n=ZOOM×DPR). n<2 (desktop DPR1) giữ nguyên. Tắt: window.__hboost=1 */
  {const n=ZOOM*DPR;let hs=1;if(n>=2&&(window.__hboost||1)>1){const k=Math.max(1,Math.round(0.98*n*window.__hboost));hs=k/(0.98*n)}/* 25/11 chủ game: quay lại góc nhìn và cỡ nhân vật cũ -> mặc định KHÔNG phóng nhân vật (đặt window.__hboost=1.3 để bật lại) */for(const id in CH)if(id.startsWith('hero_'))CH[id].SC=0.98*hs}

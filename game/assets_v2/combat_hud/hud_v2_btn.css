@@ -31,7 +31,7 @@ html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(1){--c:44;
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(3){--c:44;--cx:101;--cy:82}/* C */
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(2){--c:44;--cx:150;--cy:82}/* F */
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(5){--c:44;--cx:150;--cy:32}/* V */
-html[data-hud="v2"] body #hud#hud #vbars{left:var(--gx)!important;right:auto!important;transform:none!important;width:var(--vbw)!important;bottom:calc(33px + var(--sb) - var(--vbw)*.074)!important}
+html[data-hud="v2"] body #hud#hud #vbars{left:var(--gx)!important;right:auto!important;transform:none!important;width:var(--vbw)!important;bottom:calc(25px + var(--sb) - var(--vbw)*.074)!important}
 html[data-hud="v2"] body #hud#hud #godBtn{--d:calc(44*var(--k));--b:calc(33 - 22*var(--k));bottom:calc(var(--b)*1px + var(--sb))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 14px*var(--k))!important}
 html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{--d:calc(25*var(--k))!important;--b:calc(33 - 6*var(--k))!important;bottom:calc(var(--b)*1px + var(--sb))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 67px*var(--k))!important}
 html[data-hud="v2"] body #hud#hud #skills .skr.s2:has(.au2)>.sk.au.au1{--b:calc(33 - 20*var(--k))!important}
@@ -75,3 +75,16 @@ html[data-hud="v2"] body #hud#hud #killbox{margin-top:-16px!important}
 @media (pointer:coarse) and (max-width:600px),(max-height:520px) and (max-width:600px){html[data-hud="v2"] body #hud#hud{--k:.76;--sau:78px}}
 @media (pointer:coarse) and (max-width:700px),(max-height:520px) and (max-width:700px){html[data-hud="v2"] body #hud#hud #vbars .vr.hp .vt>span.vt1,html[data-hud="v2"] body #hud#hud #vbars .vr.hp .vt>span{font-size:10px!important}html[data-hud="v2"] body #hud#hud #vbars .vr.mp .vt>span{font-size:8px!important}}
 @media (pointer:coarse) and (max-width:600px),(max-height:520px) and (max-width:600px){html[data-hud="v2"] body #hud#hud #godBtn #godTxt#godTxt{font-size:8px!important;padding:1px 3px!important}}
+
+/* 01/01 chủ game: thanh tiến độ nhỏ lại và sát mép trên, thanh máu sát đáy, chừa khoảng giữa để nhìn trận */
+@media (pointer:coarse),(max-height:520px){
+html[data-hud="v2"] body #hud#hud #topRow#topRow{top:max(4px,env(safe-area-inset-top))!important}
+html[data-hud="v2"] body #hud#hud #topRow #curRow#curRow{margin-top:5px!important}
+html[data-hud="v2"] body #hud#hud #topRow #pauseBtn#pauseBtn{margin-top:3px!important}
+/* tiền tệ + nút dừng dời sát mép phải hơn; chừa góc bo của iPhone */
+html[data-hud="v2"] body #hud#hud #topRow#topRow{right:max(6px,calc(env(safe-area-inset-right)*.42))!important}
+/* Trấn Tà Lệnh nhỏ lại 12% */
+html[data-hud="v2"] body #hud#hud #quests#quests{--qs:.704}
+}
+@media (max-height:520px) and (max-width:700px){html[data-hud="v2"] body #hud#hud #quests#quests{--qs:.62}}
+@media (max-height:300px){html[data-hud="v2"] body #hud#hud #quests#quests{--qs:.57}}
