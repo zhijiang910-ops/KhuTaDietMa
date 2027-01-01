@@ -62,8 +62,8 @@
    setTxt('pc',q.pc,o.pct||'')
   }
   {
-   var show=!boss&&((!o.isClear&&o.center!=null)||(AN&&e<.62)),X=XL+Math.max(24,XW*p),Y=200,sc=1;
-   if(AN&&e>=.35&&e<.62){var w=(e-.35)/.27;X=1242+123*w;Y=200+10*w-90*Math.sin(Math.PI*w);sc=1-.45*w}
+   var show=!boss&&((!o.isClear&&o.center!=null)||(AN&&e<.62)),X=XL+Math.max(24,XW*p),Y=175,sc=1;
+   if(AN&&e>=.35&&e<.62){var w=(e-.35)/.27;X=1242+123*w;Y=175-10*w-80*Math.sin(Math.PI*w);sc=1-.45*w}
    var fk=show?X.toFixed(1)+'|'+Y.toFixed(1):'-';if(C.fm!==fk){C.fm=fk;q.fm.style.display=show?'':'none';q.fm.style.transform='translate('+X.toFixed(1)+'px,'+Y.toFixed(1)+'px) scale('+sc.toFixed(2)+')'}
    if(!boss)setTxt('ct',q.ct,(o.center||'').replace(/^Đã diệt đủ /,''));else if(rut)setTxt('ct',q.ct,'')}
   if(!rut)setTxt('tl',q.tl,o.label||'');vua();marks(o,G,p);

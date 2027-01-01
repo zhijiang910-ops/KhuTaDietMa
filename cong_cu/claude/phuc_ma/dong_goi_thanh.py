@@ -59,17 +59,7 @@ for ten,pts,c in(('tb_nem_t',[(473,215),(518,215),(495,253)],(470,212,521,255)),
     q=Image.new('L',(1536,1024),0);ImageDraw.Draw(q).polygon(pts,fill=255);luu(A,mem(np.array(q)>0),ten,c)
 q=Image.new('L',(1536,1024),0);ImageDraw.Draw(q).polygon([(1338,150),(1428,150),(1501,223),(1501,327),(1432,396),(1338,396),(1267,327),(1267,221)],fill=255)
 luu(A,mem((np.array(q)>0)&full_),'tb_an',(1260,145,1510,401))
-import os;LUA=os.environ.get('LUA','ruot')
-# lửa 6 khung: nền đen -> trong suốt, gốc lửa khóa (210,415) trong khung 320x450, thu .6
-L=Image.open('nguon/phuc_ma_v8/goc/thanh_tien_do/lua_6_khung.png').convert('RGB');o=Image.new('RGBA',(192*6,270))
-for n in range(6):
-    x,y=512*(n%3)+130,512*(n//3)+10;c=np.array(L.crop((x,y,x+320,y+450))).astype(float);al=np.clip((c.max(-1)-8)/70,0,1);rgb=np.clip(c/np.maximum(al,.05)[...,None],0,255)
-    if LUA=='ruot':   # kéo về bảng màu ruột: than nâu -> cam cháy -> hổ phách -> vàng kem; mép mềm, gốc tan vào ống
-        sg=(rgb@np.array([.3,.6,.1]))/255;rgb=np.dstack([np.interp(sg,[0,.18,.42,.7,1],M_) for M_ in([40,150,226,255,255],[14,58,128,190,226],[6,10,20,70,140])])
-        al=np.array(Image.fromarray((al*255).astype('uint8')).filter(ImageFilter.GaussianBlur(5))).astype(float)/255*np.interp(sg,[0,.12,.35],[.35,.75,1]);al*=np.interp(np.arange(450),[0,350,430],[.9,1,.25])[:,None]
-    pm_=np.dstack([rgb*al[...,None],al*255]);q=np.dstack([np.array(Image.fromarray(pm_[...,k].astype('float32')).resize((192,270),Image.LANCZOS)) for k in range(4)]);aa=np.clip(q[...,3:],0,255);q=np.dstack([np.where(aa>1,q[...,:3]*255/np.maximum(aa,1),0),aa])
-    o.paste(Image.fromarray(np.clip(q,0,255).astype('uint8')),(192*n,0))
-o.save(R+'tb_lua.webp',quality=92,method=6)
+# lửa đầu ruột: mo_phong_lua.py (tb_lua.webp)
 # ấn bát quái ChatGPT: quẻ xanh -> rãnh tối (tb_an) + lớp quẻ vàng (tb_que), game mở từng quẻ bằng mặt nạ quạt 45 độ. Tâm ấn (124,128) trong khung 250x256
 I=np.array(Image.open('nguon/phuc_ma_v8/goc/thanh_tien_do/an_bat_quai.png').convert('RGB')).astype(float)
 xanh=np.clip((I[...,1]-np.maximum(I[...,0],I[...,2])-20)/120,0,1);rong=np.array(Image.fromarray((xanh*255).astype('uint8')).filter(ImageFilter.MaxFilter(5))).astype(float)/255

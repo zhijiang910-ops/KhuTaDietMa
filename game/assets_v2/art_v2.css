@@ -21,9 +21,9 @@ html[data-art="v2"] #hb5{visibility:hidden!important;height:var(--h2,64px)!impor
 /* tám quẻ: mỗi 1/8 tiến độ (hoặc 1/8 máu Trùm đã mất) sáng một quẻ, từ quẻ trên cùng theo chiều kim đồng hồ */
 #hb2 .qe{left:1240px;top:40px;width:250px;height:256px;background-image:url(hud/tb_que.webp?v=3);z-index:3;transform:scale(var(--an,1));--qm:conic-gradient(from -22.5deg at 49.4% 50.2%,#000 calc(var(--q,0)*45deg),transparent 0);-webkit-mask:var(--qm);mask:var(--qm)}
 #hb2 .qf{left:1240px;top:40px;width:250px;height:256px;background-image:url(hud/tb_que.webp?v=3);z-index:3;opacity:0;transform-origin:49.4% 50.2%;filter:brightness(1.5);--qm:conic-gradient(from var(--ql,-22.5deg) at 49.4% 50.2%,#000 45deg,transparent 0);-webkit-mask:var(--qm);mask:var(--qm)}
-#hb2 .fm{left:0;top:0;width:128px;height:180px;margin:-166px 0 0 -94px;transform-origin:84px 166px;background:url(hud/tb_lua.webp?v=2) 0 0/768px 180px no-repeat;z-index:4;animation:tbLua .6s steps(6) infinite}
+#hb2 .fm{left:0;top:0;width:240px;height:200px;margin:-160px 0 0 -183px;transform-origin:190px 160px;background:url(hud/tb_lua.webp?v=3) 0 0/1920px 600px no-repeat;z-index:4;animation:tbLx .4s steps(8) infinite,tbLy 1.2s steps(3) infinite}/* 24 khung, 20 khung/giây, 8x3 */
 #hb2[data-m="b"] .fm{display:none!important}
-@keyframes tbLua{to{background-position:-768px 0}}
+@keyframes tbLx{to{background-position-x:-1920px}}@keyframes tbLy{to{background-position-y:-600px}}
 /* tấm biển 3 khúc: hai đầu giữ nguyên, khúc giữa dài theo chữ (--bg) */
 #hb2 .bt,#hb2 .bg,#hb2 .bp{top:5px;height:116px;z-index:5}
 #hb2 .bt{width:190px;left:calc(765px - var(--bg,280px)/2 - 189px);background-image:url(hud/tb_bien_t.webp?v=1)}

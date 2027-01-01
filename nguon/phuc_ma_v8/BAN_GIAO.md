@@ -100,3 +100,4 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 - Ruột Trùm: nhuộm đỏ máu từ chính ruột cam lửa (chủ game duyệt), bỏ ruột đỏ thanh cũ.
 - Ấn bát quái ChatGPT ĐÃ RÁP (`goc/thanh_tien_do/an_bat_quai.png`). Lửa 6 khung bị chê khác art: đang nhuộm tạm về màu ruột (`LUA=ruot`), chờ bản vẽ lại `PROMPT_LINH_HOA_2.md`.
 - Màu ruột theo repo (08/12, `hv5Rank`/`MON_RANK`): tiến độ hổ phách; Âm Giới ngọc; Thủ Lĩnh lam, Hung Linh tím, Quỷ Vương vàng, Đại Hung đỏ. Thanh mới hiện chỉ có cam và đỏ; đã hỏi chủ game.
+- **Lửa đầu thanh: bỏ mọi bản vẽ tay, dùng lửa thủ tục `cong_cu/claude/phuc_ma/mo_phong_lua.py`** (24 khung, 20 khung/giây, lặp khít, gốc nằm trong ống, màu cùng ruột). Bài học: lửa phải mô phỏng rồi ghi khung, đừng bắt ChatGPT vẽ rời 6 tấm.
