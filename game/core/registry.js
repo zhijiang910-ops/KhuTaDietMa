@@ -5,7 +5,7 @@
   var KT = root.KT || (root.KT = {});
   var SECTS = {
     maoson_kiem:                { name: 'Mao Sơn Phái',     runtime: 'maoson',     weapon: 'kiem',   roster: true,  status: 'playable' },
-    remake_phucma_quyen:        { name: 'Phục Ma',          runtime: null,         weapon: 'quyen',  roster: true,  status: 'milestone3', logicFrom: 'legacy_thiencuong_quyen' },
+    remake_phucma_quyen:        { name: 'Phục Ma Tự',       runtime: null,         weapon: 'quyen',  roster: true,  status: 'milestone3', logicFrom: 'legacy_thiencuong_quyen' },
     remake_thiencuong_songgian: { name: 'Thiên Cương Môn',  runtime: null,         weapon: null,     roster: true,  status: 'milestone3' },
     remake_vanlinh_doc:         { name: 'Vạn Linh Cốc',     runtime: null,         weapon: null,     roster: true,  status: 'milestone3' },
     legacy_thiencuong_quyen:    { name: 'Thiên Cương (bản cũ, quyền)', runtime: 'thiencuong', weapon: 'quyen',  roster: false, status: 'archived' },

@@ -8955,7 +8955,7 @@ const SECT_CREST={maoson:'maoson',thiencuong:'phucma_quyen',phucma:'phasat',truy
 const SECTS={
  maoson:{n:'Mao Sơn Phái',zh:'茅山派',weapon:'Kiếm & Phù chú',role:'Tầm xa, phù chú',color:'Xanh đậm, vàng'},
  phucma:{n:'Phá Sát Doanh',zh:'破煞營',weapon:'Trường Thương',role:'Cận chiến, xuyên phá',color:'Đỏ sẫm, đồng'},
- thiencuong:{n:'Phục Ma',zh:'伏魔',weapon:'Quyền Cước',role:'Cận chiến, sát thương',color:'Vàng cam, đỏ'},
+ thiencuong:{n:'Phục Ma Tự',zh:'伏魔寺',weapon:'Quyền Cước',role:'Cận chiến, sát thương',color:'Vàng cam, đỏ'},
  truyhon:{n:'Truy Nguyệt Các',zh:'追月閣',weapon:'Cung Tiễn',role:'Tầm xa, xạ thủ',color:'Bạc nguyệt, xanh lam'},
 };
 for(const k in SECTS)SECTS[k].avatar={nam:'assets/portraits/phai-'+k+'-nam.webp',nu:'assets/portraits/phai-'+k+'-nu.webp'};
@@ -11005,7 +11005,7 @@ function trMonBind(b){
  })}
 function trPanel(){let b=document.getElementById('trP');if(b)b.remove();b=document.createElement('div');b.id='trP';
  const P0=prof()||{},curSect=P0.sect||'maoson',S0=SECTS[curSect]||SECTS.maoson,pasN=(P&&P.kit&&P.kit.pas||[]).length,pasOnN=(P&&P.kit&&P.kit.pas||[]).filter(x=>x.on).length;
- const shortN={maoson:'Mao Sơn',thiencuong:'Phục Ma',tramyeu:'Trảm Yêu',phucma:'Phá Sát',huyenlinh:'Cửu U',truyhon:'Truy Nguyệt',cauhon:'Câu Hồn',bachcot:'Bạch Cốt'};
+ const shortN={maoson:'Mao Sơn',thiencuong:'Phục Ma Tự',tramyeu:'Trảm Yêu',phucma:'Phá Sát',huyenlinh:'Cửu U',truyhon:'Truy Nguyệt',cauhon:'Câu Hồn',bachcot:'Bạch Cốt'};
  b.innerHTML=`<style>body.playing #trP~#quests{display:none}html body #trP.mon .trDrw>.trRow:not(.trMon):not(.trMonH){display:none!important}html body #trP select{max-width:230px;font:600 11px/1.1 'Be Vietnam Pro',sans-serif!important;color:#ecdcc0!important;background:#241912!important;border:1px solid #735530;border-radius:5px;padding:2px 3px!important;min-height:22px;height:24px}html body #trP .trMi{color:#9fd8ff;font:600 10px/1 sans-serif;padding:0 4px}</style>
  <div class="trBar">
   <b class="trTitle">Luyện Công</b>
@@ -13801,7 +13801,7 @@ function eqMigrate(sv,opt){opt=opt||{};const r={ok:false,doi:0,tong:0,loi:[],bac
 /* hoàn tác: khôi phục từ bản sao lưu (nếu có) bằng cách GỠ các trường nhãn (chỉ-thêm nên gỡ là về nguyên trạng); xóa cờ phiên bản */
 function eqMigRollback(sv){let n=0;for(const L of eqMigLists(sv))for(const it of L){if(it&&it.eqm){for(const f of EQ_MIG_FIELDS)delete it[f];n++}}delete sv.eqMigV;return n}
 /* 54 vũ khí: 6 phái chính, mỗi phái 7 thường (Lv1/30/60/90/120/150/180) + 2 boss (2 lối chơi). Phái ẩn (cauhon, bachcot) không tính. */
-const EQ_WFAM={maoson:{fam:'kiem',n:'Mao Sơn Phái'},thiencuong:{fam:'quyen',n:'Phục Ma'},tramyeu:{fam:'dao',n:'Trảm Yêu Ty'},phasat:{fam:'thuong',n:'Phá Sát Doanh'},cuuu:{fam:'phien',n:'Cửu U Tông'},truynguyet:{fam:'cung',n:'Truy Nguyệt Các'}};
+const EQ_WFAM={maoson:{fam:'kiem',n:'Mao Sơn Phái'},thiencuong:{fam:'quyen',n:'Phục Ma Tự'},tramyeu:{fam:'dao',n:'Trảm Yêu Ty'},phasat:{fam:'thuong',n:'Phá Sát Doanh'},cuuu:{fam:'phien',n:'Cửu U Tông'},truynguyet:{fam:'cung',n:'Truy Nguyệt Các'}};
 const EQ_WLV=[1,30,60,90,120,150,180],EQ_ALPHA_SECTS=['maoson','thiencuong','tramyeu','truynguyet'];
 const EQ_WSRC={lichluyen:'Lịch Luyện',amgioi:'Âm Giới / Raid',disu:'Dị Sự'};
 const EQ_ANIM={kiem:'anim.kiem',quyen:'anim.quyen',dao:'anim.dao',thuong:'anim.thuong',phien:'anim.phien',cung:'anim.cung'};/* mỗi họ 1 animationProfile, dùng chung mọi phẩm/mốc */

@@ -78,3 +78,5 @@ Bắt buộc: phần ba bên trái và phần ba bên phải phải tối và í
 Cấm: người, quái, Ma Hoàng, chữ ngoài hai lá bùa, logo, khung, nút bấm, đèn lồng, đầu lâu, máu, màu vàng cam rực.
 
 **Kết quả prompt B (01/01): đạt**, `NEN_TAO_NV_gpt_v2.png` đã vào game (`ui/creation/nen-dien.webp`), tâm bệ (50%; 76,7%) neo theo chân nhân vật, sáng thêm bằng CSS filter.
+
+Tên phái chốt (chủ game 01/01): **Phục Ma Tự** (nhân vật là đệ tử tục gia, còn để tóc).
