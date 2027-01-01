@@ -272,3 +272,19 @@ Thẻ 3: bùa tím sẫm, thêm một vòng dây đỏ buộc ở góc trên ph�
 Thẻ 4: bùa đen chữ đỏ chu sa, viền đồng sáng nhất, dây đỏ buộc ở hai góc trên, mây cuốn lớn hơn một chút.
 Nhìn thẳng, không nghiêng. Nền xanh lá phẳng #00FF00. Ảnh ngang 1536x1024.
 Cấm: lửa, khói, hào quang, xương, đầu lâu, băng, đá quý phát sáng, chữ, số, nút bấm, icon, xanh lá trong khung, bóng đổ xuống nền.
+
+## Thẻ tu luyện ĐÃ CHỐT: the_tu_luyen/01..04 (dựng `cong_cu/claude/the_tu_luyen.py`)
+
+## Sáu ảnh đại diện (kèm nguon/thu_3d/ANH_1_PHUC_MA_DUNG.png)
+Lý do vẽ lại: bộ cũ là chân dung tả thực kiểu khác, lệch với nhân vật trong game (thành kiểu art thứ tư) và không ai giống nhân vật Phục Ma.
+Vẽ sáu ảnh đại diện cho một game trấn tà cổ trang, xếp lưới 3 cột 2 hàng, mỗi ô 512x512, ảnh ngang 1536x1024. Ảnh 1 là nhân vật chính trong game: lấy đúng cách vẽ này cho cả sáu người: viền mực đen đậm, mảng màu gọn, tô bóng ít, mắt sắc, tỉ lệ đầu to.
+Mỗi ô là một nam thanh niên trấn tà, chụp từ ngực trở lên, mặt quay ba phần tư sang phải, đầu chiếm khoảng 70% chiều cao ô, đỉnh tóc không bị cắt. Ảnh sẽ hiện trong vòng tròn nhỏ cỡ 60 pixel nên mặt phải to, nét phải rõ, mỗi người nhận ra ngay nhờ tóc và một món đồ.
+1: chính nhân vật ở ảnh 1, tóc nâu buộc đuôi ngựa dây đỏ, áo nâu đen cổ chéo.
+2: tóc bạc dài xõa, trán buộc dải vải đen, áo xám đen.
+3: bịt mắt bằng dải vải trắng ngà có một chữ bùa đỏ trừu tượng, tóc đen ngắn.
+4: đầu cạo, chuỗi hạt gỗ lớn đeo cổ, áo nâu, vết sẹo qua chân mày.
+5: đội nón lá rộng che nửa trán, khăn đỏ sẫm quấn cổ.
+6: tóc đen búi cao cài trâm gỗ, một lọn bạc trước trán, áo xanh đen.
+Biểu cảm: lạnh, tập trung, mỗi người một vẻ, không cười.
+Nền mỗi ô: màu xanh đen rất tối, phẳng, không cảnh vật. Ánh sáng lạnh từ trên trái, một vệt viền ấm mảnh bên phải như nhân vật ảnh 1.
+Cấm: tả thực, tranh sơn dầu, khung viền, chữ, vũ khí, găng đồng, tay che mặt, máu, hào quang, khói, hai người giống mặt nhau.
