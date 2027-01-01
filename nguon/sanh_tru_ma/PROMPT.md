@@ -120,3 +120,22 @@ MÀU: u tối, xanh thép và xám tro như ảnh 1, chỉ vài đốm ấm nh�
 CẤM: góc xéo, thêm người hay ma, đốm lửa ma trơi (game tự làm động), thêm đèn, thêm bùa chỗ khác, đầu lâu, máu, chữ khác, logo, khung, nút bấm.
 
 Ý chuông của chủ game (01/01): bấm Lịch Luyện = RUNG CHUÔNG chứ không phải đèn lồng; dây chuông lớn nhỏ giăng bằng chu sa, yêu ma qua thì reo cảnh báo người dân. Động (làm bằng code): chuông rung lần lượt từ phía rừng ra, dây căng giật, dải vải bay, tiếng chuông lớn nhỏ khác cao độ, ma trơi lướt qua dưới dây rồi vào rừng.
+
+### Prompt sảnh v6 (kèm `SANH_gpt_v5.png`; chủ game khen đẹp, sửa 3 chỗ: chuông còn 3 quả lành/sứt/nứt, bùa mòn theo năm tháng, Ma Hoàng xa hơn + xích đúng logic có bùa và ma văn li ti)
+Sửa tiếp đúng bức tranh đính kèm. GIỮ NGUYÊN góc nhìn chính diện, nét vẽ, tông màu, ánh sáng, khổ 1536x1024 và vị trí, kích thước của: cổng, tường, đàn thờ, cầu, hai trụ gỗ, đèn lồng, hai bệ đá, sân, rừng tre, cành cây, hoa. CHỈ sửa 3 chỗ sau:
+
+1. DÂY CHUÔNG: bỏ 7 quả chuông đều nhau, chỉ còn 3 QUẢ, mỗi quả một cỡ, một số phận, treo cao thấp và cách nhau KHÔNG đều:
+- Quả lớn nhất, còn lành, đồng xỉn, treo lệch về bên trái điểm giữa dây, thấp nhất.
+- Quả vừa, miệng chuông sứt một mảng lớn, treo lệch bên phải.
+- Quả nhỏ nhất, thân nứt một đường dài từ miệng lên, hơi nghiêng vì dây buộc sờn, treo gần trụ phải.
+Dây thừng chu sa sờn tưa vài chỗ, võng xuống theo sức nặng của quả lớn. Vải đỏ dưới chuông bạc màu, dài ngắn khác nhau, một quả đã mất vải. Ba quả tách rời hẳn nhau, không chạm trụ, phía sau là rừng tối.
+
+2. HAI LÁ BÙA TRÊN CỔNG: vẫn dán chéo chữ X đúng vị trí và cỡ cũ nhưng đã bị mưa gió bào mòn nhiều năm, phải nhìn ra là GIẤY chứ không phải ván: mép rách nham nhở, có lỗ thủng nhỏ nhìn thấy gỗ cửa phía sau, mặt giấy nhăn và bạc màu không đều, chữ chu sa phai loang, có đoạn mất nét. Lá nằm trên bị xé toạc một đường gần giữa nhưng chưa đứt hẳn. Một góc dưới của lá kia đã bong, rũ xuống. Còn đọc được hai chữ "敕令" trên ít nhất một lá. Hai lá rách khác nhau.
+
+3. MA HOÀNG VÀ XIỀNG XÍCH:
+a) Đẩy Ma Hoàng ra XA hơn: nhỏ lại còn khoảng 70% cỡ hiện tại, vẫn thẳng trục với cổng, đỉnh mũ miện ở khoảng 22% chiều cao tranh. Thân dưới khuất sau phế tích và sương dày. Nhạt và mờ hơn vì ở xa, có vài lớp sương và nhà đổ nằm giữa hắn và cổng. Hắn vẫn phải to hơn hẳn mọi tòa tháp. Trăng đỏ thu nhỏ theo, nằm sau đầu. Giữ mặt nạ, vết nứt có chấm đỏ, khói đen bốc lên.
+b) Bốn trấn ma điện đứng thành thế VÂY BỐN GÓC quanh hắn, không xếp hàng ngang: hai tòa SAU lưng hắn ở xa, nhỏ, mờ, đứng trên núi cao hơn, gần hắn hơn theo bề ngang; hai tòa PHÍA TRƯỚC hắn ở gần, lớn, rõ hơn, đứng thấp hơn và dang rộng ra hai bên.
+c) Bốn sợi xích, mỗi tòa đúng MỘT sợi, đi thẳng từ thân tháp tới Ma Hoàng: hai sợi từ tháp sau khóa hai vai, hai sợi từ tháp trước khóa hai bên ngực. Xích CĂNG THẲNG vì đang ghì, chỉ võng rất nhẹ. Đúng phối cảnh: đoạn gần người xem thì to, càng ra xa càng nhỏ. Không sợi nào cắt nhau, không sợi nào chạy ngang trước mặt một tòa tháp khác, không sợi nào dừng lơ lửng giữa trời. Đầu xích quấn một vòng quanh thân tháp; đầu kia siết vào người hắn làm áo choàng hằn nhăn.
+d) Trên xích có ít bùa: mỗi sợi chỉ 1 lá bùa giấy đen nhỏ, cũ rách, buộc ở chỗ khác nhau, bay nhẹ theo gió. Trên vài mắt xích ở đoạn gần có khắc ma văn li ti, ánh đỏ sẫm rất mờ, nhìn kỹ mới thấy. Không phát sáng cả sợi.
+
+Cấm: góc xéo, thêm người hay ma, ma trơi, thêm đèn, thêm bùa ngoài những lá đã nói, đầu lâu, máu, chữ khác, logo, khung. Không làm tranh sáng lên.
