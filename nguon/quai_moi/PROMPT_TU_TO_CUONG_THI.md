@@ -96,6 +96,8 @@ Soi lại theo nguồn (chủ game nhắc 02/01): Hậu Khanh không cần sửa
 
 **Chủ game chốt: GIỮ bia đá, và dùng bia làm BINH KHÍ** (tháo xuống cầm đập). Bỏ ý cương xoa. Chiêu đề xuất, chưa chốt: (1) Trấn Hải: tháo bia khỏi lưng giơ cao rồi nện thẳng xuống, vòng chấn lan ra, nước Hoàng Tuyền phun theo vết nứt; (2) quật xích: nắm xích quăng bia một vòng quanh người; (3) dựng bia trước mặt làm khiên, chặn đòn phía trước, phải vòng ra sau; (4) cuồng nộ: bia nứt, ba chữ cổ sáng vàng. Khi vẽ khung cần hai kiểu: bia trên lưng và bia trong tay.
 
+**Cỡ người (chủ game hỏi 02/01):** không nguồn nào ghi Doanh Câu cao lớn hơn ba tổ kia; chỉ ghi thân cứng, khó hủy, có bài còn tả gầy như thịt khô. Đề xuất, chờ chủ game: Doanh Câu BÈ và nặng nhất nhưng cao ngang Hậu Khanh, Hạn Bạt (khoảng 240 px); Tướng Thần cao nhất (khoảng 270 px) vì là thân xác Hống, trùm cuối.
+
 ## Tin 2b: sửa Doanh Câu · kèm DOANH_CAU_DE_NGHI_CHOT.png
 ```
 Ảnh kèm là DOANH CÂU bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN: thân bè, dáng đứng, cỡ đầu, mũ trụ, râu tóc, TẤM BIA ĐÁ sau lưng và xích buộc bia, tay trái người xem nắm xích, đai, vạt giữa, đao gãy trên vai, hà biển, màu sắc, nét vẽ, khung hình. CHỈ SỬA năm chỗ:
