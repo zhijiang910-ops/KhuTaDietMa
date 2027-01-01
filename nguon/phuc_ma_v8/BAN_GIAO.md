@@ -112,3 +112,6 @@ Gốc `goc/thanh_tien_do/bon_ruot.png`, dựng `dong_goi_ruot.py` (chạy SAU `d
 
 ## 01/01 · Mặt quỷ 3 cấp do ChatGPT vẽ (đã ráp, thay mặt quỷ cũ)
 Gốc `goc/thanh_tien_do/mat_quy_6.png`, dựng `dong_goi_mat_quy.py`, dùng HÀNG TRÊN: tím đội mũ quan (Thủ Lĩnh, Hung Linh), đỏ hai sừng (Trùm), đen nứt vàng có vương miện (Đại Hung). Hàng dưới không dùng (nhiều nét vuông rối, cằm con cuối giống chữ G).
+
+## 01/01 · Khung máu + nội lực mới (đã ráp)
+Chủ game gửi 8 mẫu (`goc/mau_noi_luc/khung_1.png`, `khung_2.png`); chọn mẫu 2 của khung_2 (Thái Cực viền bát giác, ăn với ấn bát quái). Dựng `dong_goi_mau_noi_luc.py` → `combat_hud/mn_{khung,mau,noi}.webp`, CSS `hud_v2_hp.css` viết lại. Ruột lam nhuộm từ dải đỏ. Nẹp giữa nâng 12px cho ống nội lực đủ chỗ số. Dài tối thiểu 200px ở màn rất nhỏ. Đã xóa `hp_*`, `mp_*` cũ. Còn: khung ảnh đại diện + tiền tệ + Trấn Tà Lệnh chưa cùng tông đồng.
