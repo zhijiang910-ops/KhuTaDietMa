@@ -118,6 +118,9 @@ Nền xám trơn #808080, trọn người kể cả bia, cách mép ít nhất 4
 
 **Tam Túc Ô (chủ game nhắc 02/01):** quạ ba chân ở trong mặt trời và CHỞ mặt trời đi, nên phải khổng lồ. Đổi năm con chim nhỏ trên viền thành MỘT con lớn chiếm cả đĩa. Ý chiêu: quạ rời đĩa bay ra, lửa đen quét sân; cuồng nộ thì gọi nó đậu sau lưng.
 
+### Hạn Bạt tế trời (`HAN_BAT_te_troi.png`): HƯỚNG ĐÚNG, gom lỗi chờ chủ game rồi mới viết MỘT bản sửa
+Hết giống Hậu Khanh, hết giống ma nữ, đúng bộ. Đầu 1/8,2 (nhỏ) · mặt 29 px · sáng thân 55 · 239x293 px. Lỗi gom: (1) đầu nhỏ, cần khoảng 1/6,5; (2) vẫn năm chim nhỏ, chưa phải một Tam Túc Ô khổng lồ; (3) cục đồng chảy ở vai trái người xem không dính vào miếng yếm nào. Mắt khép hờ đạt.
+
 ## Tin 3d: Hạn Bạt nữ hoàng tế trời (DÙNG BẢN NÀY, bỏ 3c và 3) · kèm HAN_BAT_DE_NGHI_CHOT.png (ảnh 1) rồi HAN_BAT_lua_xanh_khong_dung.png (ảnh 2)
 Bản lụa xanh theo 3c bị loại: khác Hậu Khanh rồi nhưng thành ma nữ thường (giống cả con Ma Nữ Hoang Thôn), mất uy, mất đồ cổ, lạc bộ. Đầu 1/6,8 · mặt 35 px · sáng 50 · đậm 5 · 224x285 px.
 ```
