@@ -221,3 +221,6 @@ HAI LÁ BÙA TRÊN CỔNG (theo ảnh 3, không theo ảnh 1): giấy ĐEN cũ, 
 Cấm: thêm người, chữ ngoài chữ trên bùa, logo, khung, ma trơi, đèn. Không làm tranh sáng lên.
 
 ### Tranh v10 (vẽ mới): đề xuất CHỐT. Bùa đạt, hết chấm trắng; độ nét 0,78 (bằng v7a, chưa bằng v5 1,06). Trăng chưa bị che nửa, áo choàng xòe rộng: xử bằng mây trôi + sương động trong code. CHỜ chủ game gật
+
+### CHỐT 01/01/2027: `SANH_CHOT.png` (v10). Đã ráp vào game
+`game/view/sanh.js` (tranh + một canvas hiệu ứng, tọa độ theo pixel tranh 1536x1024), lớp chữ/nút ở `<style id="sanhMoi">`. Chuông tách bằng `cong_cu/claude/sanh_chuong.py`. Tranh gốc không sửa.
