@@ -321,3 +321,5 @@ Mỗi icon phải đọc được ngay khi thu nhỏ còn 40 px: một chủ th�
 
 Ảnh 1536x1024, 3 cột 2 hàng, nền đen tuyệt đối #000000. Mỗi vòng tròn đường kính khoảng 460 px, nằm đúng giữa ô của nó, không chạm nhau. Không chữ, không số, không khung, không viền kim loại quanh vòng tròn.
 ```
+
+**Bước 9 đạt:** `ICON_6.png` (`ngo_khong_icon.py`), đã ráp nút chiêu, nút Lướt, ô AUTO, thư viện. Ngộ Không xong phần hình.

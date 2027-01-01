@@ -4,7 +4,7 @@ name: Link chơi thử 2.0
 on:
   push:
     branches: [remake-2.0]
-    paths: ['game/**', .github/workflows/pages-2.yml]
+    paths: [.github/workflows/pages-2.yml]
   workflow_dispatch:
 permissions:
   contents: read
