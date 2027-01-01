@@ -126,7 +126,7 @@ Không vẽ lông bay, không vẽ luồng gió.
 
 **Ráp vào trận (01/01/2027):** `cong_cu/claude/ngo_khong_dong_goi.py` gom MASTER, `DANH_6`, `CHAY_6` thành `game/assets_v2/ngo_khong/atlas.webp` (+ `gay.webp` cho X, R; `ui/ava_wukong.webp`), in số đo khung để dán vào `game/view/ngo_khong.js`. Khỉ con cũng dùng hình này thu nhỏ. Bảng phép về: lưu `PHEP_6.png` + `PHEP_6.neo.json` (6 cặp hông x, đất y), chạy lại, dán số; khung 13–18 tự bật. Tạm: bay mây dùng dáng nhảy, gọi gậy dùng dáng giơ gậy. Hào quang lửa pixel cũ đã bỏ. VFX `wk_*` còn kiểu pixel.
 
-**Kết quả bước 4:** `PHEP_6.png` đạt (gậy cong nhiều nhất 1,4 px), đã ráp: thổi lông 4 nhịp, cưỡi mây, chỉ trời.
+**Kết quả bước 4:** `PHEP_6.png` đạt, bản vẽ lại lần 2 (gậy dựng thẳng, ô cưỡi mây lệch ~3 px), đã ráp: thổi lông 4 nhịp, cưỡi mây, chỉ trời.
 
 ## Bước 5: hiệu ứng đòn đánh (nền đen)
 Đính kèm theo thứ tự `vfx_qfcv/ABC_LUA_gpt.png` (mẫu nét), `07_SO_DO_VFX.png` (`so_do_vfx.py`). Sau đó tới bảng mây + khói (nền xanh) và bốn icon chiêu.
