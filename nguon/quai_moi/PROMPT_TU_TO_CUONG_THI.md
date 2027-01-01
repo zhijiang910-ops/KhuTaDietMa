@@ -231,6 +231,28 @@ NGƯỜI NÀY: HẠN BẠT, vẽ đúng theo cổ thư. Sơn Hải Kinh: "có ng
 Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng rời.
 ```
 
+## Tin 5: ĐỔI NÉT VẼ ba tổ cho khớp Hung Thi (02/01, chủ game thấy ba con "hơi giống tả thực") · kèm HUYET_THI_VUONG_CHOT.png (ảnh 1) rồi hình của con cần đổi (ảnh 2)
+Soi cạnh nhau: Hung Thi viền mực đậm nhạt, tô mảng phẳng, sáng tối tách rõ, mặt cường điệu. Ba tổ thì mặt đúng tỉ lệ người thật, bóng chuyển mịn, vân sạn phủ khắp nên giống tượng đá chạm. Thử Hậu Khanh trước; đạt thì dùng y prompt cho Doanh Câu, Hạn Bạt, rồi Tướng Thần. Thiết kế đã chốt giữ nguyên.
+```
+VẼ LẠI nhân vật ở ẢNH 2 bằng đúng NÉT VẼ của ẢNH 1. Chỉ đổi cách vẽ, KHÔNG đổi thiết kế.
+
+- ẢNH 1 chỉ để lấy nét vẽ và cách tô. KHÔNG lấy nhân vật, máu, tim, áo choàng, lá bùa, màu đỏ, ngôi sao ở góc.
+- ẢNH 2 là nhân vật đã chốt. GIỮ NGUYÊN: dáng đứng, hướng nhìn, tỉ lệ đầu và thân, trang phục, hoa văn, vũ khí, mọi món đồ, vị trí từng thứ, màu chủ đạo.
+
+LỖI CẦN SỬA: ảnh 2 đang giống tranh tả thực và tượng đá chạm. Ảnh 1 là tranh truyện, game 2D.
+
+CÁCH VẼ PHẢI THEO ẢNH 1:
+1. VIỀN: nét mực đen đậm nhạt rõ, viền ngoài dày, nét trong mảnh hơn, đầu nét nhọn, có lực tay.
+2. TÔ MẢNG: mỗi chất liệu chỉ 3 mức màu: sáng, vừa, tối. Ranh giới giữa các mảng SẮC và rõ. Không chuyển bóng mịn kiểu tranh sơn dầu hay hình 3D.
+3. BỎ vân sạn, vân đá, sợi vải, vết xước li ti phủ khắp người. Chỗ trống để trống.
+4. MẶT: vẽ kiểu truyện tranh cường điệu, không phải mặt người thật. Mảng má hóp, hốc mắt và gờ mày thành khối đen gọn, góc cạnh. Giữ đúng tuổi, thần thái và nét nhận ra của nhân vật, vẫn là xác khô.
+5. TÓC và VẢI: gom thành lọn to, nếp to, đầu nhọn. Không vẽ từng sợi.
+6. TÁCH CHẤT LIỆU: da, vải, kim loại, xương khác nhau rõ về độ sáng. Kim loại có vệt sáng gọn ở cạnh. Không để cả người chìm chung một màu như đúc từ một khối.
+7. Độ tối chung giữ như ảnh 2, vẫn u ám. Không thêm màu mới, không làm rực rỡ.
+
+Không anime dễ thương, không mắt to, không thêm máu, không thêm chi tiết. Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
+```
+
 ## Tin 4b: Tướng Thần (DÙNG BẢN NÀY, bỏ tin 4) · kèm DOANH_CAU_CHOT.png (ảnh 1) rồi TUONG_THAN_mau1.png (ảnh 2)
 ```
 VẼ MỚI nhân vật TƯỚNG THẦN, thủy tổ mạnh nhất và trùm CUỐI CÙNG trong bốn thủy tổ cương thi.
