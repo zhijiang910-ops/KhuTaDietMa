@@ -57,7 +57,7 @@ Trọn người, cách mép ít nhất 60 px. Một nhân vật, nền xám trơ
 ### Hậu Khanh mẫu 3 (`HAU_KHANH_mau3.png`): Claude CHỌN bản này thay mẫu 2
 Đo (mẫu 3 / mẫu 2): đầu 1/6,3 / 1/7; mặt 38 / 34 px ở người cao 240; thân đã xoay 3/4 / ngực còn quay thẳng; sáng thân 73 / 67; bề ngang 200 / 205 px. Mẫu 2 mặt khô và vai bè hơn. Giáp mẫu 3 vẫn chưa có sẹo: gửi tiếp tin 1c kèm mẫu 3.
 
-### Hậu Khanh CHỐT (`HAU_KHANH_CHOT.png`, mẫu 3 thêm sẹo): Claude chọn, chờ chủ game gật. KHÔNG vẽ lại nữa
+### Hậu Khanh ĐÃ CHỐT (`HAU_KHANH_CHOT.png`, mẫu 3 thêm sẹo), chủ game duyệt 02/01/2027. KHÔNG vẽ lại nữa
 Thân xoay 3/4 theo mặt, mắt nhìn xuống, đầu 1/6,3, mặt 38 px ở người cao 240, sáng thân 71 (Hung Thi 56), bề ngang 200 px, sẹo vừa mức. Mắt nhỏ: khi ráp cho phát sáng trắng lạnh bằng quầng mắt có sẵn. Bản ngực thẳng có sẹo giữ ở `HAU_KHANH_nguc_thang_seo.png`, không dùng. Tranh ngắm: `HAU_KHANH_mau1.png`.
 
 ### Tin 1c: Hậu Khanh thêm sẹo chiến trận (chủ game 02/01: cho thấy trải ngàn trận, nhưng quá mạnh nên giáp không nát) · kèm HAU_KHANH_mau3.png
