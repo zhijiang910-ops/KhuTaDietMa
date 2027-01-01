@@ -5682,30 +5682,30 @@ html body #lbm.fr3 .dtseals i.flash{animation:dtFlash2 .5s ease-out}
 #create .tnBg{filter:brightness(1.55) saturate(1.12)}
 #create .tnBg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,7,.72),rgba(4,5,7,.4) 18%,transparent 28%,transparent 61%,rgba(4,5,7,.7) 66%,rgba(4,5,7,.72)),linear-gradient(0deg,rgba(4,5,7,.9),rgba(4,5,7,.55) 14%,transparent 22%)}
 #create .tn{position:absolute;inset:0;padding:calc(var(--u)*4.2) max(calc(var(--u)*5),env(safe-area-inset-right)) max(calc(var(--u)*3.4),env(safe-area-inset-bottom)) max(calc(var(--u)*5),env(safe-area-inset-left));display:grid;grid-template:minmax(0,1fr) auto/minmax(0,25fr) minmax(0,39fr) minmax(0,36fr);gap:calc(var(--u)*3) calc(var(--u)*3)}
-#create h3{margin:0;font:800 max(13px,calc(var(--u)*4.7))/1.3 "Noto Serif",serif;color:#e6c88f;letter-spacing:.02em}
+#create h3{margin:0;padding-left:calc(var(--u)*2 + 3px);height:calc(max(22px,var(--u)*9.6)*1.2);display:flex;align-items:center;font:800 max(13px,calc(var(--u)*4.7))/1.3 "Noto Serif",serif;color:#e6c88f;letter-spacing:.02em}
 #create button{font-family:inherit;color:inherit;margin:0;cursor:pointer;touch-action:manipulation}
 #create button:focus-visible,#create input:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
-#create .tnL{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*2);min-width:0}
+#create .tnL{display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--u)*2);min-width:0}
 #create .tnSects{display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
 #create .tnSect{position:relative;display:flex;align-items:center;gap:calc(var(--u)*2.4);width:100%;height:clamp(34px,calc(var(--u)*14.6),96px);min-height:0;padding:0 calc(var(--u)*2);border:0;border-left:3px solid transparent;border-radius:0;background:none;box-shadow:none;text-align:left;opacity:.72;transition:opacity .15s}
 #create .tnSect img.cr{width:clamp(28px,calc(var(--u)*11),72px);height:auto;flex:none;image-rendering:auto}
-#create .tnSect b{font:700 max(12.5px,calc(var(--u)*4))/1.25 "Noto Serif",serif;white-space:nowrap}
+#create .tnSect[data-sect=maoson] img.cr{transform:scale(1.1)}#create .tnSect[data-sect=thiencuong] img.cr{transform:scale(.95)}
+#create .tnSect b{display:block;font:700 max(12.5px,calc(var(--u)*4))/1.25 "Noto Serif",serif;white-space:nowrap}
 #create .tnSect small{display:block;font:400 max(10px,calc(var(--u)*2.8))/1.35 "Be Vietnam Pro",sans-serif;color:#b6a587;white-space:nowrap}
 #create .tnSect.on{opacity:1;border-left-color:#d8452b;background:linear-gradient(90deg,rgba(128,30,18,.82),rgba(128,30,18,.28) 62%,transparent)}
 #create .tnSect.on b{color:#ffe3a6}
 #create .tnSect.lock img.cr{filter:grayscale(.85) brightness(.6)}
 #create .tnC{position:relative;min-width:0;min-height:0}
 #create #crPic{position:absolute;left:50%;bottom:var(--bar);height:calc(var(--u)*66);aspect-ratio:6/5;width:auto;transform:translateX(-50%)}
-#create .tnR{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*2);min-width:0;min-height:0}
-#create .tnName{display:flex;align-items:baseline;gap:calc(var(--u)*2.4);white-space:nowrap}
-#create .tnName b{font:900 max(22px,calc(var(--u)*9.6))/1.2 "Noto Serif Display","Noto Serif",serif;color:#ffe3a6;text-shadow:0 2px 0 #000,0 0 18px rgba(216,69,43,.5)}
-#create .tnName i{font:400 max(15px,calc(var(--u)*6))/1 "Ma Shan Zheng",serif;color:#d8452b}
+#create .tnR{display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--u)*2.4);min-width:0;min-height:0}
+#create .tnName{white-space:nowrap;line-height:1}
+#create .tnName b{display:block;font:900 max(22px,calc(var(--u)*9.6))/1.2 "Noto Serif Display","Noto Serif",serif;color:#ffe3a6;text-shadow:0 2px 0 #000,0 0 18px rgba(216,69,43,.5)}
 #create .tnRole{font-size:max(11.5px,calc(var(--u)*3.3));line-height:1.4;color:#d9c8a5}
-#create .tnSk{display:flex;gap:calc(var(--u)*2.2)}
-#create .tnSk button{position:relative;width:clamp(36px,calc(var(--u)*13.4),88px);aspect-ratio:1;min-height:0;padding:0;border:2px solid #6f4f2c;border-radius:50%;background:#0a0807;box-shadow:none;overflow:hidden;filter:brightness(.78)}
+#create .tnSk{display:flex;justify-content:space-between;width:100%;max-width:calc(var(--u)*76);flex:none}
+#create .tnSk button{position:relative;flex:none;width:clamp(36px,calc(var(--u)*14.6),96px);aspect-ratio:1;min-height:0;padding:0;border:2px solid #6f4f2c;border-radius:50%;background:#0a0807;box-shadow:none;overflow:hidden;filter:brightness(.78)}
 #create .tnSk button img,#create .tnSk button svg{width:100%;height:100%;max-width:none;display:block;object-fit:cover;transform:scale(1.12);border-radius:50%}
 #create .tnSk button.on{border-color:#ffd98a;box-shadow:0 0 0 1px #0b0908,0 0 calc(var(--u)*3) rgba(255,160,60,.55);filter:none}
-#create #crSkD{min-height:0;flex:0 1 auto;overflow-y:auto;scrollbar-width:none;border-left:2px solid var(--dong);padding:0 0 0 calc(var(--u)*2.6);background:none}
+#create #crSkD{min-height:0;flex:0 1 auto;overflow-y:auto;scrollbar-width:none;border:0;border-top:1px solid rgba(184,132,70,.55);padding:calc(var(--u)*2) 0 0;background:none}
 #create #crSkD::-webkit-scrollbar{display:none}
 #create #crSkD b{display:block;font:700 max(13px,calc(var(--u)*4.1))/1.35 "Noto Serif",serif;color:#ffe3a6}
 #create #crSkD small{display:block;font-size:max(10.5px,calc(var(--u)*2.9));line-height:1.5;color:#c9a466}
@@ -12781,7 +12781,7 @@ function crHero(t){const cn=$('#crPic');if(!cn)return;{const r=cn.getBoundingCli
  }}
 function renderCreate(){const SC=SECTS[cr.sect]||SECTS.maoson,open=sectOpen(cr.sect),W=open?WEAPONS[SECT_WEAPON[cr.sect]]:null;
  $('#crSect').innerHTML=SECT_KEYS.map(k=>{const S0=SECTS[k],on=cr.sect===k,ok=sectOpen(k);return `<button type="button" class="tnSect${on?' on':''}${ok?'':' lock'}" data-sect="${k}" aria-pressed="${on}"><img class="cr" src="assets/ui/phai/${SECT_CREST[k]||k}_c.png?v=3011phai7final" alt=""><span><b>${S0.n}</b><small>${ok?S0.weapon:'Chưa mở'}</small></span></button>`}).join('');
- $('#crInfo').innerHTML=`<div class="tnName"><b>${SC.n}</b><i lang="zh">${SC.zh}</i></div><div class="tnRole">${SC.weapon} · ${SC.role}</div>`;
+ $('#crInfo').innerHTML=`<div class="tnName"><b>${SC.n}</b></div><div class="tnRole">${SC.weapon} · ${SC.role}</div>`;
  $('#crGo').disabled=!open;if(window.crNa)window.crNa();
  if(!open){$('#crSk').innerHTML='';$('#crSkD').innerHTML='<p>Phái này chưa mở khóa.</p>';return}
  const kit=W.kit,act=kit.filter(x=>x.hotkey&&x.hotkey!=='V').sort((a,b)=>'QFCX'.indexOf(a.hotkey)-'QFCX'.indexOf(b.hotkey));
