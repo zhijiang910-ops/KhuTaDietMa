@@ -115,3 +115,7 @@ Gốc `goc/thanh_tien_do/mat_quy_6.png`, dựng `dong_goi_mat_quy.py`, dùng HÀ
 
 ## 01/01 · Khung máu + nội lực mới (đã ráp)
 Chủ game gửi 8 mẫu (`goc/mau_noi_luc/khung_1.png`, `khung_2.png`); chọn mẫu 2 của khung_2 (Thái Cực viền bát giác, ăn với ấn bát quái). Dựng `dong_goi_mau_noi_luc.py` → `combat_hud/mn_{khung,mau,noi}.webp`, CSS `hud_v2_hp.css` viết lại. Ruột lam nhuộm từ dải đỏ. Nẹp giữa nâng 12px cho ống nội lực đủ chỗ số. Dài tối thiểu 200px ở màn rất nhỏ. Đã xóa `hp_*`, `mp_*` cũ. Còn: khung ảnh đại diện + tiền tệ + Trấn Tà Lệnh chưa cùng tông đồng.
+
+## 01/01 · Lửa ChatGPT + ruột cắt khớp lòng ống
+- Lửa: `goc/thanh_tien_do/lua_3_dang.png` → `lam_dong_lua.py` (ba dáng trôi lên dọc chiều gió, lệch 1/3 vòng, gốc đứng yên, màu theo độ nóng) → `tb_lua.webp` 24 khung. Thay lửa mô phỏng `mo_phong_lua.py`. Ba ngọn nhỏ thử rồi bỏ.
+- Chủ game chê ruột cắt vuông cụt: `dong_goi_ruot.py` nay cắt theo đa giác lòng ống (đầu trái nhọn), có bóng mép; khung gốc `tb_khung_goc.png` được quét sạch lòng ống. Ảnh ruột 1494x64 đặt top:142. Thanh máu: ruột luồn dưới viền ngọc, bóng mép nằm trong `mn_khung.webp`. **Bài học: phóng to 4 lần chỗ nối giữa các lớp trước khi báo xong.**
