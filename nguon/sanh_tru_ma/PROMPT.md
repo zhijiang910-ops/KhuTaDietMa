@@ -230,3 +230,16 @@ Hình 1, lòng cổng:
 Ảnh đính kèm là cổng trong tranh sảnh game của tôi. Vẽ cảnh nhìn thấy BÊN TRONG cổng khi hai cánh cửa đã mở hết. Hình vuông 1024x1024, cảnh tràn kín khung, KHÔNG vẽ khung cửa, cánh cửa, cột, mái. Cùng nét vẽ, cùng độ sắc nét, cùng độ tối với ảnh đính kèm, nhìn chính diện, tầm mắt ngang giữa cổng. Nội dung: lối đá cổ dẫn sâu xuống lòng đất, bậc đá nứt ướt đi xuống xa dần, hai vách đá đen lởm chởm có xích sắt gỉ và vài lá bùa đen rách, đáy sâu có một quầng đỏ máu âm ỉ hắt ngược lên mép bậc và vách, sương đen đỏ bò sát bậc. Trong bóng tối phía xa thấp thoáng vài cặp mắt đỏ rất nhỏ. Bốn góc tối gần như đen. Màu: đen, xám đá, đỏ máu sẫm. Cấm: cam rực, lửa to, dung nham, người, quái rõ hình, chữ, logo, viền khung.
 Hình 2, mảnh bùa và dây đứt:
 Ảnh đính kèm là cổng trong tranh sảnh game của tôi. Vẽ bộ mảnh vỡ của hai lá bùa đen và dây đỏ trên cổng đó lúc bị xé. Khổ 1536x1024, nền một màu xanh lá thuần #00FF00, phẳng, không bóng đổ. Xếp lưới 4 cột x 3 hàng, mỗi ô một vật, cách nhau rộng, không vật nào chạm nhau hay chạm mép. Hàng 1 và 2: tám mảnh bùa giấy ĐEN khác nhau, mép xé xơ nham nhở, giấy nhăn cong, có mảnh gập, có mảnh nghiêng, còn sót vài nét chữ bùa đỏ chu sa bút lông như trong ảnh; bốn mảnh dài, bốn mảnh nhỏ. Hàng 3: bốn đoạn dây thừng đỏ bện như trong ảnh, hai đầu đứt tua sợi, mỗi đoạn uốn cong một kiểu như đang văng. Cùng nét vẽ sắc, cùng ánh sáng đêm lạnh với ảnh đính kèm. Cấm: màu xanh lá trên vật, phát sáng, chữ ngoài nét bùa, số, khung, kẻ ô.
+
+### Khung bảng chung (chủ game 01/01: "ko làm khung à"). Một khung co giãn 9 mảnh dùng cho MỌI bảng. Kèm `MAU_BANG_NHAN_VAT.png`
+Ảnh đính kèm là bảng Nhân Vật trong game của tôi, hiện khung chỉ là đường kẻ trơn. Vẽ MỘT khung viền trang trí để thay các đường kẻ đó.
+
+Hình vuông 1024x1024. Chỉ có một khung vuông nằm giữa, cách mép ảnh 40 px mỗi bên, nhìn thẳng chính diện, vuông góc tuyệt đối, không phối cảnh. Bên trong khung và bên ngoài khung đều là một màu xanh lá thuần #00FF00, phẳng, không bóng đổ.
+
+KHUNG MẢNH: thân khung chỉ dày khoảng 26 px, bằng đồng cổ đen sẫm, có một đường chỉ đồng sáng chạy dọc ở giữa, mép xước mòn. Bốn cạnh THẲNG và ĐỀU từ đầu tới cuối, hoa văn hồi văn khắc chìm rất nông, lặp đều, không có điểm nhấn nào ở giữa cạnh, vì bốn cạnh sẽ bị kéo dài ngắn theo màn hình.
+
+BỐN GÓC: mỗi góc một miếng ốp đồng cổ gọn trong ô vuông 150x150 px, hình mây cuộn ôm góc, gỉ xanh đen trong khe, một đinh tán đồng. Bốn góc là cùng một miếng xoay theo bốn hướng, giống hệt nhau. Chỉ góc trên bên phải quấn thêm hai vòng dây chu sa đỏ mảnh ôm sát miếng ốp, đầu dây ngắn rủ xuống dưới 40 px.
+
+Phong cách: đồ đồng cổ của đạo quán trừ tà, u tối, cùng ánh sáng đêm lạnh với ảnh đính kèm, nét vẽ sắc, chi tiết gọn để thu nhỏ trên điện thoại vẫn rõ.
+
+Cấm: chữ, mặt quỷ, rồng, đầu lâu, xích, ngọc phát sáng, vàng chói, viền trắng, nền bên trong khung, bóng đổ, thêm vật khác, màu xanh lá trên khung.
