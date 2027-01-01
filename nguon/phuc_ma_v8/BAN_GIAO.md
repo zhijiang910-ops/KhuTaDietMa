@@ -132,3 +132,4 @@ Cảnh thử: 46–51 quái ải 4, đứng yên xả V Q F X. (1) bỏ chữ "+
 
 ## 01/01 · Bố cục nút trên điện thoại (chủ game giao quyết: gọn, X nhìn là biết đại chiêu, Lướt dễ bấm nhất)
 Code: khối cuối `assets_v2/combat_hud/hud_v2_btn.css` (chỉ màn cảm ứng hoặc cao ≤520px; máy tính giữ cách xếp cũ). Lướt ở góc, 58px, vùng chạm `.cham` ăn ra tận mép màn; X ngay trên Lướt, to nhất 62px, rãnh vàng + quầng vàng thở chậm khi sẵn sàng, tắt khi hồi; bên trái 2x2: F C trên, V Q dưới, 44px. Thanh máu còn 80%; Thần Giáng + AUTO sang cạnh thanh máu (phái có 2 AUTO thì xếp chồng). Bỏ chữ phím và nhãn AUTO trên điện thoại. Cao 181 → ~140px. Chỉnh chỗ: biến `--c` cỡ, `--cx/--cy` tâm cách mép phải/dưới. Chưa thử iPhone thật.
+- 01/01 thêm bảng chữ "Lướt" và "Thần Giáng" ở mép dưới hai nút (cả máy tính); chữ trên nút luôn ngắn, trạng thái chi tiết chỉ còn trong `aria-label`.

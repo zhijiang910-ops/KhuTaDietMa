@@ -21,7 +21,7 @@ html[data-hud="v2"] #hud #dashBtn i{transform:scaleX(-1)}
    Thanh máu còn 80%; Thần Giáng + ô AUTO (không cần bấm gấp) sang cạnh thanh máu. Số: tâm nút cách mép phải/dưới --cx --cy, cỡ --c, nhân --k. ---------- */
 @media (pointer:coarse),(max-height:520px){
 html[data-hud="v2"] body #hud#hud{--vbw:max(196px,calc(min(360px,42vw,100vw - 400px - env(safe-area-inset-right,0px))*.75));
- --gw:calc(var(--vbw) + 84px*var(--k));/* thanh máu + Thần Giáng + AUTO */
+ --gw:calc(var(--vbw) + 93px*var(--k));/* thanh máu + Thần Giáng + AUTO */
  --gx:max(142px,calc((142px + 100vw - 182px*var(--k) - env(safe-area-inset-right,0px) - var(--gw))/2))}
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>*,html[data-hud="v2"] body #hud#hud #dashBtn{--d:calc(var(--c)*var(--k));--r:calc((var(--cx) - var(--c)/2)*var(--k));--b:calc((var(--cy) - var(--c)/2)*var(--k))}
 html[data-hud="v2"] body #hud#hud #dashBtn{--c:58;--cx:42;--cy:38}
@@ -31,10 +31,10 @@ html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(3){--c:44;
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(2){--c:44;--cx:150;--cy:82}/* F */
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(5){--c:44;--cx:150;--cy:32}/* V */
 html[data-hud="v2"] body #hud#hud #vbars{left:var(--gx)!important;right:auto!important;transform:none!important;width:var(--vbw)!important;bottom:calc(33px + env(safe-area-inset-bottom,0px) - var(--vbw)*.074)!important}
-html[data-hud="v2"] body #hud#hud #godBtn{--d:calc(44*var(--k));--b:calc(33 - 22*var(--k));right:auto!important;left:calc(var(--gx) + var(--vbw) + 7px*var(--k))!important}
-html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{--d:calc(25*var(--k))!important;--b:calc(33 - 12.5*var(--k))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 58px*var(--k))!important}
-html[data-hud="v2"] body #hud#hud #skills .skr.s2:has(.au2)>.sk.au.au1{--b:calc(33 - 27*var(--k))!important}
-html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au2{--b:calc(33 + 5*var(--k))!important}
+html[data-hud="v2"] body #hud#hud #godBtn{--d:calc(44*var(--k));--b:calc(33 - 22*var(--k));right:auto!important;left:calc(var(--gx) + var(--vbw) + 12px*var(--k))!important}
+html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{--d:calc(25*var(--k))!important;--b:calc(33 - 6*var(--k))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 67px*var(--k))!important}
+html[data-hud="v2"] body #hud#hud #skills .skr.s2:has(.au2)>.sk.au.au1{--b:calc(33 - 20*var(--k))!important}
+html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au2{--b:calc(33 + 10*var(--k))!important}
 /* điện thoại không có bàn phím: bỏ chữ phím; AUTO nhìn 3 chấm là hiểu */
 html[data-hud="v2"] body #hud#hud #skills .sk .sk-key.sk-key,html[data-hud="v2"] body #hud#hud #skills .sk .autag.autag{display:none!important}
 html[data-hud="v2"] body #hud#hud #skills .sk.ult5{margin:0!important}
@@ -47,3 +47,12 @@ html[data-hud="v2"] #hud #skills .sk.ult5{--rc:#ffdf7e}
 html[data-hud="v2"] #hud #skills .sk-slot:has(>.ult5:not(.off):not(.cooling))::before{content:"";position:absolute;inset:-26%;border-radius:50%;pointer-events:none;background:radial-gradient(circle closest-side,rgba(255,206,92,.85) 74%,rgba(255,140,34,.34) 86%,rgba(255,110,20,0) 100%);animation:xSan 1.7s ease-in-out infinite alternate}
 @keyframes xSan{from{opacity:.3}to{opacity:.95}}
 #hud.pz5 .sk-slot::before{animation-play-state:paused!important}
+/* 01/01 chú thích "Lướt" và "Thần Giáng": bảng chữ nhỏ cùng kiểu, nằm ở mép dưới nút, không che icon */
+html[data-hud="v2"] body #hud#hud #dashBtn#dashBtn>span,html[data-hud="v2"] body #hud#hud #godBtn #godTxt#godTxt{display:block!important;position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:-9px!important;transform:translateX(-50%)!important;z-index:9;pointer-events:none;white-space:nowrap;margin:0!important;padding:2px 7px 3px!important;font:700 11px/1.15 "Be Vietnam Pro",sans-serif!important;letter-spacing:0!important;color:#f7e7c0!important;background:rgba(18,13,9,.94)!important;border:1px solid #a9783f!important;border-radius:4px!important;text-shadow:none!important;opacity:1!important}
+@media (pointer:coarse),(max-height:520px){
+html[data-hud="v2"] body #hud#hud #dashBtn#dashBtn>span,html[data-hud="v2"] body #hud#hud #godBtn #godTxt#godTxt{font-size:9px!important;padding:1px 5px 2px!important;bottom:-8px!important}
+/* số % Nộ nhích lên nhường chỗ bảng chữ */
+html[data-hud="v2"] body #hud#hud #godBtn #godMeter{translate:0 -3px}
+}
+@media (max-height:300px){html[data-hud="v2"] body #hud#hud #dashBtn#dashBtn>span,html[data-hud="v2"] body #hud#hud #godBtn #godTxt#godTxt{font-size:8px!important;padding:1px 4px!important;bottom:-7px!important}}
+@media (max-height:300px){html[data-hud="v2"] body #hud#hud #godBtn{left:calc(var(--gx) + var(--vbw) + 14px)!important}html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{left:calc(var(--gx) + var(--vbw) + 54px)!important}html[data-hud="v2"] body #hud#hud #godBtn #godTxt#godTxt{padding:1px 3px!important}}

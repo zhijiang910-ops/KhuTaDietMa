@@ -20,8 +20,8 @@ if(matchMedia('(any-pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.te
 </script>
 
 
-<script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+(f.indexOf("_btn")>0||f==="art_v2.css"?"?v=0101r":"?v=0101d");document.head.appendChild(l)}
-if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0101r";s.async=false;document.head.appendChild(s)}
+<script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+(f.indexOf("_btn")>0||f==="art_v2.css"?"?v=0101u":"?v=0101d");document.head.appendChild(l)}
+if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0101u";s.async=false;document.head.appendChild(s)}
 if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)css("combat_hud/hud_v2_joy.css");if(off.indexOf("btn")<0)css("combat_hud/hud_v2_btn.css")}catch(e){}})();</script>
 <script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=0101kl";s.async=false;document.head.appendChild(s)})();</script>
 <link rel="preload" as="image" href="assets/ui/creation/nen-a.webp">
@@ -7304,7 +7304,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101r"></script><script src="view/hero_pm.js?v=0102w"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/combat_view.js?v=0102a"></script>
+<script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101u"></script><script src="view/hero_pm.js?v=0102w"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/combat_view.js?v=0102a"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -13883,8 +13883,8 @@ function hud(dt){if(P&&!Number.isFinite(P.hp)&&!window.__hpNaN){window.__hpNaN={
  if(last.godRing!==ring){last.godRing=ring;el.godBtn.style.setProperty('--p',ring)}
  const meter=god?Math.ceil(fraction*P.godDur)+'s':cooling?Math.ceil(P.godCd)+'s':st==='charging'?'':Math.floor(fraction*100)+'%';
  setT('godMeter',el.godMeter,meter);
- setT('gt',el.godTxt,god?'Thoát Thần Giáng':cooling?'Hồi Thần Giáng':ready?'Thần Giáng · Sẵn sàng':st==='charging'?'Đang Thần Giáng':'Thần Giáng');
- const godLabel=el.godTxt.textContent+(meter?' · '+(st===''?'Nộ ':'')+meter:'');
+ const godT=god?'Thoát Thần Giáng':cooling?'Hồi Thần Giáng':ready?'Thần Giáng · Sẵn sàng':st==='charging'?'Đang Thần Giáng':'Thần Giáng';setT('gt',el.godTxt,PARITY?godT:god?'Thoát':'Thần Giáng');/* bảng chữ trên nút luôn ngắn; trạng thái xem qua vành Nộ và số */
+ const godLabel=godT+(meter?' · '+(st===''?'Nộ ':'')+meter:'');
  if(last.godLabel!==godLabel){last.godLabel=godLabel;el.godBtn.setAttribute('aria-label',godLabel)}
  renderFx();
  if(!PARITY){const h=nmOn();if(el.dashBtn._ho!==h){el.dashBtn._ho=h;el.dashBtn.classList.toggle('hoV',h)}}el.dashBtn.firstChild.style.setProperty('--cd',Math.max(0,P.dashCd/(dashBase()*(1-S.dashCdr/100))));if(!PARITY){const q=Math.round(100*(1-clamp(P.dashCd/(dashBase()*(1-S.dashCdr/100)),0,1)));if(el.dashBtn._rg!==q){el.dashBtn._rg=q;el.dashBtn.style.setProperty('--ring-offset',q);el.dashBtn.classList.toggle('hoi',q<100)}}
