@@ -275,3 +275,26 @@ Trong mỗi hàng, ba ô là một hiệu ứng nối tiếp nhau và nằm cùn
 
 Ảnh 1536x1024, 3 cột 3 hàng đều nhau, nền đen tuyệt đối #000000 phẳng. Mỗi hiệu ứng nằm gọn trong ô, cách mép ô ít nhất 20 px, không lấn ô bên. Không quầng sáng phủ rộng.
 ```
+
+## Bước 8: gậy Như Ý phóng to bằng art hiệu ứng (chủ game gợi ý)
+Đính kèm `VFX_B.png`, `10_HINH_GAY.png`. Dùng cho chiêu R và X thay `gay.webp`; gậy cầm tay cỡ thường giữ nét nhân vật.
+```
+Ảnh 1 là bảng hiệu ứng của Tôn Ngộ Không, ĐÃ ĐẠT, dùng làm mẫu ART: ánh sáng vàng làm từ nhiều sợi mảnh nhọn hai đầu, lõi trắng kem, rìa đồng sẫm tan vào nền đen.
+Ảnh 2 là cây gậy Như Ý của nhân vật, chỉ dùng để biết HÌNH DÁNG: thân tròn thẳng màu đỏ son, hai đầu bịt vàng có hai đường gờ. KHÔNG lấy nét viền đen và cách tô hoạt hình của nó.
+
+Vẽ cây gậy Như Ý lúc phóng to khổng lồ bằng ART của ảnh 1: một cây gậy thần bằng ánh sáng, nhìn vào vẫn biết ngay là gậy đỏ bịt vàng.
+- Thân: đỏ son sâu, trong như ngọc được nung sáng từ bên trong; dọc thân có vài sợi sáng vàng chạy song song và một dải sáng trắng kem ở mép trên cho thấy thân tròn.
+- Hai đầu: vàng kim rực, giữ hai đường gờ tròn, chạm vân mây cuộn bằng nét sáng.
+- Mép ngoài: viền sáng vàng mảnh, sắc; vài sợi gió vàng ngắn bám sát hai bên.
+- KHÔNG viền đen, không viền nâu, không tô mảng hoạt hình, không lửa, không khói, không xanh ngọc.
+
+Ba hình xếp từ trên xuống, CÙNG một cây gậy, cùng vị trí ngang, cùng độ dài, đều nằm ngang tuyệt đối:
+Hình 1, VỪA HIỆN: gậy còn trong và mờ, chủ yếu thấy viền sáng và các sợi sáng dọc thân đang tụ vào.
+Hình 2, TRỌN VẸN: gậy rõ, đặc, sáng nhất, uy lực nhất.
+Hình 3, TAN: gậy rã thành các sợi sáng vàng dọc theo thân, hai đầu còn mờ, vài đốm vàng bay.
+
+HÌNH DÁNG PHẢI CHÍNH XÁC: gậy thẳng như kẻ bằng thước, không cong, không nghiêng, dày đều từ đầu này tới đầu kia, hai đầu giống hệt nhau và đối xứng. Nhìn ngang hoàn toàn, không phối cảnh, không đầu to đầu nhỏ. Mỗi cây dài khoảng 1380 px, dày khoảng 190 px, nằm giữa dải của nó. Đoạn thân giữa phải đồng đều từ trái sang phải, không có hoa văn hay chỗ nhấn riêng ở giữa, vì tôi sẽ kéo dài đoạn đó.
+
+Không người, không tay, không chữ, không khung.
+Ảnh 1536x1024, nền đen tuyệt đối #000000 phẳng, ba hình cách nhau rõ ràng, sợi sáng không chạm hình bên cạnh và không chạm mép ảnh. Không quầng sáng phủ rộng.
+```
