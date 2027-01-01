@@ -1,5 +1,5 @@
-/* 02/01/2027 LÒ LUYỆN ĐAN / LÒ RÈN: lửa trong chính hình lò cháy động (uốn từng dải ngang), tàn lửa bay lên; luyện xong thì lửa bùng cao.
- * Chỉ chạy khi canvas đang hiện trong bảng, 30 khung/giây; Giảm hiệu ứng: đứng yên. Hình tách: cong_cu/claude/lo_luyen_tach.py */
+/* 02/01/2027 LÒ LUYỆN ĐAN / LÒ RÈN: tranh lò liền cảnh (ChatGPT vẽ, nguon/lo_luyen) làm nền cả khung, than thở sáng, lửa liếm trên than, khói đan, tàn bay; luyện xong thì lửa bùng cao.
+ * Chỉ chạy khi canvas đang hiện trong bảng, 30 khung/giây; Giảm hiệu ứng: đứng yên. */
 (function () {
 'use strict';
 var D = 'assets/ui/hud/', IM = {}, SP = [], raf = 0, last = 0, bungT = -9, t0 = 0;
@@ -14,34 +14,42 @@ function lua(c, g, x, y, w, h, t, a, pha, lat, bien) {
   }
   c.restore();
 }
-var MAU = { dan: ['#7af5c8', '#a98bff'], ren: ['#6ef0e6', '#ff5f8a'] };
-function tan(c, k, s, ox, oy, dt, bung) {
-  var n = bung > 0 ? 26 : 7, p, i; while (SP.length < n && Math.random() < (bung > 0 ? 0.9 : 0.25)) SP.push({ x: 256 + (Math.random() - 0.5) * (k === 'dan' ? 150 : 110), y: k === 'dan' ? 175 : 40, vx: (Math.random() - 0.5) * 26, vy: -(50 + Math.random() * 70) * (1 + bung), t: 0, T: 0.7 + Math.random() * 0.9, m: MAU[k][Math.random() * 2 | 0], r: 0.7 + Math.random() * 1.1 });
+/* ngọn lửa nhuộm màu than (giữ hình, đổi bảng màu theo độ sáng); dựng một lần */
+var NH = {};
+function nhuom(ten, bang) {
+  if (NH[ten]) return NH[ten]; var g = im('lo_dan_lua.webp'); if (!g) return null; var o = document.createElement('canvas'); o.width = g.width; o.height = g.height; var c = o.getContext('2d'); c.drawImage(g, 0, 0);
+  try { var D0 = c.getImageData(0, 0, o.width, o.height), d = D0.data, i, k, u, a, b; for (i = 0; i < d.length; i += 4) { u = Math.max(d[i], d[i + 1], d[i + 2]) / 255 * (bang.length - 1); k = Math.min(bang.length - 2, u | 0); u -= k; a = bang[k]; b = bang[k + 1]; d[i] = a[0] + (b[0] - a[0]) * u; d[i + 1] = a[1] + (b[1] - a[1]) * u; d[i + 2] = a[2] + (b[2] - a[2]) * u; } c.putImageData(D0, 0, 0); } catch (e) {}
+  return NH[ten] = o;
+}
+var CAM = [[0, 0, 0], [120, 22, 4], [255, 92, 14], [255, 178, 70], [255, 240, 190]], KHOI = [[0, 0, 0], [22, 40, 42], [70, 110, 108], [150, 190, 180], [220, 240, 230]];
+/* tranh: cỡ gốc, phần tranh phải giữ khi khung cắt bớt (0..1), vùng than, vệt than hắt xuống nền. Đo trên nguon/lo_luyen/LO_*_CHOT.png */
+var TR = { dan: { f: 'lo_dan_canh.webp', w: 1044, h: 1507, gx: 0.5, gy: 0.62, than: [[405, 985, 222, 95], [290, 1195, 290, 90]], tan: [420, 615, 1040] },
+  ren: { f: 'lo_ren_canh.webp', w: 1711, h: 919, gx: 0, gy: 0.7, than: [[235, 470, 475, 70], [400, 795, 380, 90]], tan: [280, 670, 505] } };
+function tan(c, T, s, ox, oy, dt, bung) {
+  var n = bung > 0 ? 30 : 8, p, i; while (SP.length < n && Math.random() < (bung > 0 ? 0.9 : 0.22)) SP.push({ x: T.tan[0] + Math.random() * (T.tan[1] - T.tan[0]), y: T.tan[2], vx: (Math.random() - 0.5) * 50, vy: -(110 + Math.random() * 170) * (1 + bung), t: 0, T: 0.8 + Math.random() * 1, r: 1.6 + Math.random() * 2 });
   c.lineCap = 'round';
-  for (i = SP.length; i--;) { p = SP[i]; p.t += dt; if (p.t > p.T) { SP.splice(i, 1); continue; } p.vx += Math.sin(p.t * 9 + p.r * 20) * 90 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-    c.globalAlpha = Math.sin(Math.PI * p.t / p.T); c.strokeStyle = p.m; c.lineWidth = p.r * 1.5 * s; c.beginPath(); c.moveTo(ox + p.x * s, oy + p.y * s); c.lineTo(ox + (p.x - p.vx * 0.05) * s, oy + (p.y - p.vy * 0.05) * s); c.stroke(); }
+  for (i = SP.length; i--;) { p = SP[i]; p.t += dt; if (p.t > p.T) { SP.splice(i, 1); continue; } p.vx += Math.sin(p.t * 9 + p.r * 20) * 190 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+    c.globalAlpha = Math.sin(Math.PI * p.t / p.T); c.strokeStyle = p.t / p.T < 0.4 ? '#ffd58a' : '#ff7a2a'; c.lineWidth = Math.max(0.8, p.r * 1.5 * s); c.beginPath(); c.moveTo(ox + p.x * s, oy + p.y * s); c.lineTo(ox + (p.x - p.vx * 0.05) * s, oy + (p.y - p.vy * 0.05) * s); c.stroke(); }
 }
 function ve(cv, t, dt) {
-  var k = cv.dataset.lo, r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), W = Math.round(r.width * d), H = Math.round(r.height * d); if (W < 8 || H < 8) return;
-  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-  var c = cv.getContext('2d'), b = Math.max(0, 1 - (t - bungT) / 1.3), bung = b * b, dinh = k === 'dan' ? 10 : -95, day = 490, s = Math.min(H / (day - dinh), W / 420), ox = W / 2 - 256 * s, oy = H - day * s - Math.max(0, H - (day - dinh) * s) * 0.42, l = im('lo_dan_lua.webp'), than, m, nh = 0.5 + 0.5 * Math.sin(t * 3.1) * Math.sin(t * 7.3);
-  c.clearRect(0, 0, W, H); c.imageSmoothingQuality = 'high';
-  /* bóng lò dưới đất */
-  c.save(); c.translate(W / 2, oy + (k === 'dan' ? 470 : 462) * s); c.scale(1, 0.16); var gr = c.createRadialGradient(0, 0, 0, 0, 0, 190 * s); gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(-190 * s, -190 * s, 380 * s, 380 * s); c.restore();
-  if (k === 'dan') {
-    than = im('lo_dan_than.webp'); if (!than || !l) return;
-    c.globalAlpha = 1; c.drawImage(than, ox, oy, 512 * s, 512 * s);
-    var h = 170 * (1.02 + 0.08 * nh + 0.75 * bung), w = 220 * (1 + 0.12 * bung), y = 207 - h; c.globalCompositeOperation = 'lighter';
-    lua(c, l, ox + (260 - w / 2) * s, oy + (y + h * 0.14) * s, w * s, h * 0.86 * s, t * 0.8, 0.5, 2.4, 1, 0.09); lua(c, l, ox + (260 - w / 2) * s, oy + y * s, w * s, h * s, t, 0.95, 0, 0, 0.075);
-    c.globalCompositeOperation = 'source-over';
+  var k = cv.dataset.lo, T = TR[k], r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), W = Math.round(r.width * d), H = Math.round(r.height * d); if (W < 8 || H < 8) return;
+  var c = cv.getContext('2d'), b = Math.max(0, 1 - (t - bungT) / 1.3), bung = b * b, s = Math.max(W / T.w, H / T.h), ox = (W - T.w * s) * T.gx, oy = (H - T.h * s) * T.gy, nh = 0.5 + 0.5 * Math.sin(t * 3.1) * Math.sin(t * 7.3), g, q, i, w, h;
+  if (cv.width !== W || cv.height !== H || cv._k !== k) { cv.width = W; cv.height = H; cv._k = k; var st = cv.style, ps = cv.closest('section') || cv.parentNode;
+    st.background = 'url(' + D + T.f + '?v=0201) ' + (ox / d) + 'px ' + (oy / d) + 'px/' + (T.w * s / d) + 'px ' + (T.h * s / d) + 'px no-repeat';/* tranh là nền của canvas, mỗi khung chỉ vẽ phần động */
+    ps.style.setProperty('--lox', ((ox + 470 * s) / d).toFixed(1) + 'px'); ps.style.setProperty('--loy', ((oy + 318 * s) / d).toFixed(1) + 'px'); ps.style.setProperty('--los', (270 * s / d).toFixed(1) + 'px'); }
+  c.clearRect(0, 0, W, H); g = im(T.f); c.globalCompositeOperation = 'lighter';
+  if (g) for (i = 0; i < T.than.length; i++) { q = T.than[i]; c.globalAlpha = Math.min(1, (i ? 0.3 : 0.15) + (i ? 0.35 : 0.45) * nh + bung); c.drawImage(g, q[0], q[1], q[2], q[3], ox + q[0] * s, oy + q[1] * s, q[2] * s, q[3] * s); }/* than thở: chính mảng than trong tranh sáng lên */
+  q = nhuom('cam', CAM); if (!q) { c.globalCompositeOperation = 'source-over'; return; }
+  if (k === 'ren') {
+    var X0 = [345, 475, 602], W0 = [170, 215, 165], H0 = [120, 175, 130];
+    for (i = 0; i < 3; i++) { h = H0[i] * (0.92 + 0.16 * Math.sin(t * (2.3 + i * 0.7) + i * 2) + 1.1 * bung); w = W0[i] * (1 + 0.2 * bung); lua(c, q, ox + (X0[i] - w / 2) * s, oy + (522 - h) * s, w * s, h * s, t * (0.9 + i * 0.07), 0.72 + 0.28 * bung, i * 2.1, i & 1, 0.1); }
   } else {
-    than = im('ui_forge_furnace.webp'); m = im('lo_ren_lua.webp'); if (!than || !m || !l) return;
-    var h2 = 128 * (1.02 + 0.1 * nh + 0.8 * bung), w2 = 190 * (1 + 0.15 * bung); c.globalCompositeOperation = 'lighter';
-    lua(c, l, ox + (246 - w2 / 2) * s, oy + (44 - h2 * 0.8) * s, w2 * s, h2 * 0.8 * s, t * 0.8, 0.55, 2.4, 1, 0.1); lua(c, l, ox + (246 - w2 / 2) * s, oy + (44 - h2) * s, w2 * s, h2 * s, t, 0.95, 0, 0, 0.085);
-    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.drawImage(than, ox, oy, 512 * s, 512 * s);
-    c.globalCompositeOperation = 'lighter'; lua(c, m, ox + 224 * s, oy + (146 - 6 * nh) * s, 236 * s, (230 + 6 * nh) * s, t * 1.15, 0.38 + 0.3 * nh + 0.4 * bung, 1.1, 0, 0.035); c.globalCompositeOperation = 'source-over';
+    c.save(); c.beginPath();/* lửa chỉ cháy trong lòng cửa lò */ c.moveTo(ox + 412 * s, oy + 1068 * s); c.lineTo(ox + 412 * s, oy + 985 * s); c.bezierCurveTo(ox + 420 * s, oy + 878 * s, ox + 610 * s, oy + 878 * s, ox + 620 * s, oy + 985 * s); c.lineTo(ox + 620 * s, oy + 1068 * s); c.clip();
+    for (i = 0; i < 3; i++) { h = (i === 1 ? 128 : 92) * (0.94 + 0.14 * Math.sin(t * (2.6 + i) + i * 2) + 0.8 * bung); w = 120; lua(c, q, ox + (455 + i * 62 - w / 2) * s, oy + (1052 - h) * s, w * s, h * s, t * (0.95 + i * 0.06), 0.75 + 0.25 * bung, i * 1.9, i & 1, 0.08); }
+    c.restore();
+    var K2 = nhuom('khoi', KHOI); if (K2) for (i = 0; i < 2; i++) { h = (400 + 50 * Math.sin(t * 0.7 + i * 2)) * (1 + 0.35 * bung); w = 210; lua(c, K2, ox + (462 + i * 130 - w / 2) * s, oy + (545 - h) * s, w * s, h * s, t * 0.34 + i * 3, 0.22 + 0.06 * nh + 0.5 * bung, i * 2.3, i, 0.24); }/* khói đan từ lỗ nắp */
   }
-  c.globalCompositeOperation = 'lighter'; tan(c, k, s, ox, oy, dt, bung); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  tan(c, T, s, ox, oy, dt, bung); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
 }
 function tick(now) {
   raf = 0; var L = document.querySelectorAll('canvas.loHoa'); if (!L.length) { SP.length = 0; return; }

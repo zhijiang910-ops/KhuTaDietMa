@@ -15,6 +15,11 @@
     if (an === 'attack2') return [d < .1 ? 3 : 4, 0];
     return [d < .17 ? 1 : 2, 0];
   };
+  /* vừa chạy vừa đánh: hai chân phải rời đất hoặc đang bước, không được đứng tấn mà trượt. Bổ: bật nhảy vung gậy, đáp xuống đúng lúc trúng (0,2 s) rồi chạy tiếp; đâm: lao người tới (trúng 0,12 s). null = vẽ khung chạy */
+  N.donChay = function (an, d) {
+    if (an === 'attack2') return d < .05 || d > .24 ? null : [4, 9 * Math.sin(Math.PI * (d - .05) / .19)];
+    return d < .03 ? null : d < .2 ? [5, 20 * Math.sin(Math.PI * Math.min(1, (d - .03) / .19))] : d < .27 ? [6, 0] : null;
+  };
   /* Định Hải Trấn Thiên: hô -> nhảy -> gậy phóng to trên cao -> bổ xuống (cham) -> thu. Giây. xa: điểm nện cách người */
   var B = N.BO = { nhay: .26, dinh: .58, bo: .8, cham: .95, thu: 1.35, het: 1.6, cao: 58, xa: 190, ya: 42, dai: 330, to: 48 };
   function tron(k) { k = k < 0 ? 0 : k > 1 ? 1 : k; return k * k * (3 - 2 * k); }
@@ -42,6 +47,13 @@
     var ve = function (r, a) { if (a < .02) return; c.globalAlpha = al * a; r *= 108; c.drawImage(im, 176, r, 1040, 108, e - .4, -h / 2, L - 2 * e + .8, h); c.drawImage(im, 0, r, 176, 108, 0, -h / 2, e, h); c.drawImage(im, 1216, r, 176, 108, L - e, -h / 2, e, h); };
     ve(thu ? 2 : 0, a1); ve(1, a2); c.globalAlpha = al;
   };
+  /* Như Ý Xuyên Thiên: gậy nối tiếp đúng trục cây gậy trong tay ở khung đâm (4). Đo trên hình: đuôi (-21,-54), đầu (112,-60,5) so với chân. Từ nắm tay ra 90 px thì to dần, không thành bậc */
+  N.nghiengGay = -.049; N.trucGay = function (x) { return -54 + N.nghiengGay * (x + 21); };
+  N.gayDai = function (c, x, y, f, L, w, g, thu) {
+    var a = 84, n = 12, b = 90 / n, w0 = 8.4; c.save(); c.translate(x - f * 21, y - 54); c.scale(f, 1); c.rotate(N.nghiengGay);
+    for (var i = 0; i <= n; i++) { var k = i === n ? 1 : (w0 + (w - w0) * tron((i + .5) / n)) / w; c.save(); c.beginPath(); c.rect(a + i * b, -60, i === n ? 900 : b + .4, 120); c.clip(); c.scale(1, k); N.gaySang(c, L, w, thu ? g : Math.max(.7, g)/* đặc ngay từ đầu để không lộ đầu gậy cũ bên dưới */, thu); c.restore(); }
+    c.restore();
+  };
   N.gayTai = function () { if (!gi) { gi = new Image(); gi.src = 'assets_v2/ngo_khong/gay_sang.webp?v=1'; } return gi; };
   N.chon = function (G, P) {
     var t = G.t, d;
@@ -51,7 +63,7 @@
     if (P._gBlow != null && (d = t - P._gBlow) < .73) return [PHEP ? (d < .14 ? 13 : d < .32 ? 14 : d < .58 ? 15 : 16) : 11, 0];
     if (P._gDap && t < P._gDap) return [6, 0];
     if (P.hurt > .05) return [12, 0];
-    if (P._gAtk && (d = t - P._gAtk.t) < .42) return N.don(P._gAtk.an, d);
+    if (P._gAtk && (d = t - P._gAtk.t) < .42) { if (!P.moving || P._gAtk.an === 'slam' || t < (P._gRoot || 0)) return N.don(P._gAtk.an, d); var dc = N.donChay(P._gAtk.an, d); if (dc) return dc; }
     if (P.moving) return [7 + Math.floor((P.runPh || 0) / 30) % 4, 0];
     return [0, 0, Math.sin(t * 3.2) * .006];
   };

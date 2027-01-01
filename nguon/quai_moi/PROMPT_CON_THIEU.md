@@ -113,3 +113,24 @@ Hàng 2: (5) chạy: thân co tròn, bốn chân thu hết vào dưới bụng, 
 Hàng 3: (9) đáp xuống: hai chân trước khuỵu chịu lực, đầu cúi, (10) trúng đòn: đầu giật ngửa ra sau, nhắm mắt, một mảnh đá vỡ ra ở vai, (11) vỡ: thân nứt toác thành từng tảng đang rời nhau, vẫn còn ra hình con chó, (12) đống đá vụn thấp, cái đầu đá vỡ nằm nghiêng, dải vải đỏ và chuông vắt lên trên.
 Khung 3 và khung 5 phải khác nhau rõ: 3 duỗi dài hết cỡ, 5 co tròn hết cỡ. Đầu không to nhỏ khác nhau giữa các khung. Độ phân giải cao nhất.
 ```
+
+### 9c. Chó Đá (chủ game gọi Sư Tử Đá), 6 khung đánh gần · kèm CHO_DA_12_khung.png · 02/01/2027
+Trong lúc chờ: đòn gần đang mượn khung 6 (nhổm trước) và khung 9 (đáp) của tấm 12. Luật đòn: core/ai.js, e._gan.
+```
+Ảnh kèm là 12 khung của một con quái trong game tôi, ĐÃ CHỐT. Vẽ thêm 6 khung ĐÒN ĐÁNH mới của đúng con này. Giữ y nguyên thiết kế, nét vẽ, màu đá, tỉ lệ, cỡ đầu, góc nhìn nghiêng, quay mặt sang TRÁI.
+
+Chi tiết phải có ở mọi khung, đúng chỗ như ảnh kèm: bùa vàng rách trên trán, dải vải đỏ quàng cổ với hai đuôi bay ra sau, chuông đồng trước ngực, rêu trên lưng, vết nứt sáng xanh, đuôi cuộn, tai bị sứt. Đủ bốn chân, không thừa không thiếu.
+
+Hàng 1, đòn CÀO bằng một chân trước:
+(1) LẤY ĐÀ: ba chân trụ trên đất, trọng tâm ngả về sau, chân trước gần người xem nhấc cao ngang đầu, vuốt xòe, đầu hơi nghiêng, mắt sáng, miệng gầm gừ.
+(2) CHẠM: chân đó tát mạnh xuống phía trước bên trái, vươn dài hết cỡ, vuốt ở ngang tầm mõm, vai đổ theo, miệng há to.
+(3) THU: chân tát đã quét qua và đặt xuống đất trước ngực, đầu cúi thấp theo đà, thân còn đổ về trước.
+
+Hàng 2, đòn CHỒM NỆN bằng hai chân trước:
+(4) DỰNG NGƯỜI: đứng trên hai chân sau, thân dựng chéo khoảng 55 độ, hai chân trước giơ cao quá đầu, chuông và vải hất lên, miệng há gầm.
+(5) NỆN: hai chân trước giáng thẳng xuống đất phía trước bên trái, hai vai gồng, mông nhổng, đầu chúi, hai bàn chân trước chạm đất.
+(6) THU: bốn chân đã chạm đất, ngực hạ thấp gần đất, đầu ngẩng dần lên, sắp về dáng đứng.
+
+Lưới 3 cột x 2 hàng, sáu ô bằng nhau, mỗi con nằm giữa ô của nó, không chạm mép và không chạm ô bên. Chân chạm đất trong mỗi hàng nằm trên cùng một đường ngang. Cỡ đầu và cỡ thân bằng nhau ở cả sáu khung, riêng khung 4 cao hơn vì dựng người.
+Nền xám trơn #808080 phẳng. Không kẻ ô, không chữ, không số, không bóng, không bụi, không đá văng, không vệt cào, không hiệu ứng: game tự làm phần đó. Ảnh 1536x1024.
+```

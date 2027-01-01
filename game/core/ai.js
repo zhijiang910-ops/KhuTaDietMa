@@ -200,12 +200,11 @@ function updEnemy(e,dt){
     else if(e._cai&&!e._di){const m=caiRanged(e,dt,d,ux,uy,dx,dy);mx=m[0];my=m[1]}else{if(d>320){mx=ux;my=uy}else if(d<220){mx=-ux;my=-uy}else{mx=-uy*0.5*e.side;my=ux*0.5*e.side}if(d<430&&e.cd<=0){e.st='wind';e.stT=0.45}}break;
    case'charger':
     if((X.ET[e.type]||{}).vo){/* Chó Đá: chạy tới, ép đất lấy đà, vồ một phát theo hướng đã nhắm, rồi khựng lại cho người chơi phản đòn. Chỉ gây sát thương trong lúc vồ */const D=X.ET[e.type];
-     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='dash';e.stT=D.voT;e._trung=0}}
-     else if(e.st==='dash'){e.stT-=dt;const v=D.voL/D.voT*dt;e.x+=Math.cos(e.aAng)*v;e.y+=Math.sin(e.aAng)*v;if(!e._trung&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<e.r+X.P.r+14){e._trung=1;X.hurtPlayer(e.dmg,e)}if(e.stT<=0){e.st='thu';e.stT=0.75}}
-     else if(e.st==='thu'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',1.6,2.6)}}
-     else if(d<D.voL-20&&e.cd<=0){e.st='wind';e.stT=0.6;e.aAng=Math.atan2(dy,dx);e.f=dx<0?-1:1}
-     else if(e.cd>0&&d<170){/* chờ hồi: chạy vòng quanh, không đứng đè lên người */const q=d<120?-0.6:0;mx=-uy*0.55*e.side+ux*q;my=ux*0.55*e.side+uy*q}
-     else{mx=ux;my=uy}break}
+     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){if(e._gan){/* đòn gần: nhổm hai chân trước rồi chụp xuống ngay trước mặt */e.st='thu';e.stT=0.55;e.kx+=Math.cos(e.aAng)*170;e.ky+=Math.sin(e.aAng)*170;const r=Math.hypot(dx,dy),c=(dx*Math.cos(e.aAng)+dy*Math.sin(e.aAng))/(r||1);if(r<e.r+X.P.r+58&&c>0.35)X.hurtPlayer(e.dmg*0.8,e)}else{e.st='dash';e.stT=D.voT;e._trung=0}}}
+     else if(e.st==='dash'){e.stT-=dt;const v=D.voL/D.voT*dt*(0.5+Math.max(0,e.stT)/D.voT);/* bật mạnh rồi hãm dần, cùng quãng */e.x+=Math.cos(e.aAng)*v;e.y+=Math.sin(e.aAng)*v;if(!e._trung&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<e.r+X.P.r+14){e._trung=1;X.hurtPlayer(e.dmg,e)}if(e.stT<=0){e.st='thu';e.stT=0.75}}
+     else if(e.st==='thu'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=e._gan?rng.range('ai',1,1.6):rng.range('ai',1.6,2.6);e._vx=e._vy=0;e._pl=rng.ai()<0.45?1:0/* đòn kế: 1 áp sát cào, 0 vồ từ xa */}}
+     else if(e.cd<=0&&(d<84||d<D.voL-20&&!e._pl)){e._gan=d<84?1:0;e.st='wind';e.stT=e._gan?0.45:0.6;e.aAng=Math.atan2(dy,dx);e.f=dx<0?-1:1}
+     else{/* chờ hồi: rảo vòng quanh ở khoảng 150. Tốc độ và hướng đổi từ từ theo đà, không giật nhanh chậm ở mép khoảng cách (chủ game 02/01) */let q=1,g=0;if(e.cd>0){q=Math.max(-0.55,Math.min(1,(d-150)/90));g=0.5*(1-Math.min(1,Math.abs(q)))}const k=Math.min(1,dt*4.5);e._vx=(e._vx||0)+(ux*q-uy*g*e.side-(e._vx||0))*k;e._vy=(e._vy||0)+(uy*q+ux*g*e.side-(e._vy||0))*k;mx=e._vx;my=e._vy}break}
     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){e.st='dash';e.stT=0.55}}
     else if(e.st==='dash'){e.stT-=dt;e.x+=Math.cos(e.aAng)*560*dt;e.y+=Math.sin(e.aAng)*560*dt;if(e.stT<=0){e.st='move';e.cd=rng.range('ai',2.5,3.5)}}
     else if(d<280&&e.cd<=0){e.st='wind';e.stT=0.55;e.aAng=Math.atan2(dy,dx);X.G.haz.push({kind:'line',x:e.x,y:e.y,ang:e.aAng,len:320,w:30,T:0.55,t:0,dmg:0})}
@@ -221,7 +220,7 @@ function updEnemy(e,dt){
   const nk=(X.ET[e.type]||{}).nhip,nd=nk?KT.nhipDi(nk,X.G.t,e.ph):null,nv=nd?nd.v:1;
   if(nk==='luot'){const q=Math.min(1,dt*3.2);e._lx=(e._lx||0)+(mx-(e._lx||0))*q;e._ly=(e._ly||0)+(my-(e._ly||0))*q;mx=e._lx;my=e._ly}/* hồn ma đổi hướng từ từ, trượt theo đà */
   e.x+=mx*sp*nv*dt;e.y+=my*sp*nv*dt;if(e._cai&&!e._di&&e.st==='move'&&nv>0.3)caiStuck(e,mx,my,sp*nv,dt);
-  const DG=X.ET[e.type]||{};if(DG.nang&&d<420){if(Math.abs(dx)>4)e.f=dx<0?-1:1}else if(Math.abs(mx)>0.1&&!DG.giu)e.f=mx>0?1:-1;
+  const DG=X.ET[e.type]||{};if(DG.nang&&d<420){if(Math.abs(dx)>4)e.f=dx<0?-1:1}else if(DG.vo){if(d<260){if(Math.abs(dx)>10&&e.st==='move')e.f=dx<0?-1:1}else if(Math.abs(mx)>0.25)e.f=mx>0?1:-1}else if(Math.abs(mx)>0.1&&!DG.giu)e.f=mx>0?1:-1;
  }
  if(X.ET[e.type]&&X.ET[e.type].kc)giuKC(e,dt);
  e.x+=e.kx*dt;e.y+=e.ky*dt;const dk=Math.max(0,1-7*dt);e.kx*=dk;e.ky*=dk;

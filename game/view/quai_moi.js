@@ -40,8 +40,8 @@
     } };
   /* Chó Đá Giữ Làng: 2-5 phi, 6 ép sát đất, 7 vồ, 8 đáp. goc: từ đất tới bờm */
   D.choda = { src: 'cho_da', cao: 62, goc: 113, f: [[0,0,168,118,-82,-117],[170,0,166,119,-84,-117],[338,0,187,113,-95,-120],[527,0,168,126,-85,-125],[697,0,169,123,-85,-122],[0,128,166,120,-85,-119],[168,128,173,117,-77,-115],[343,128,178,117,-86,-125],[523,128,160,123,-81,-121],[685,128,171,135,-80,-135],[0,265,171,137,-83,-135],[173,265,175,79,-84,-79]],
-    dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 88,
-    khung: function (e) { return e.stun > 0 ? 9 : e.st === 'wind' ? 6 : e.st === 'dash' ? 7 : e.st === 'thu' ? 8 : null; } };
+    dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 88, buoc: 15,/* đổi khung theo quãng chạy thật: chậm thì bước chậm */
+    khung: function (e) { return e.stun > 0 ? 9 : e.st === 'wind' ? (e._gan ? 5 : 6) : e.st === 'dash' ? 7 : e.st === 'thu' ? 8 : null; } };
   S.co = function (t) { return !!D[t]; };
   S.load = function (types, pend) {
     if (S.on) types.forEach(function (t) { var d = D[t]; if (!d || d.img) return; var i = d.img = new Image(); if (pend) pend.add(i);
@@ -67,12 +67,12 @@
   S.draw = function (c, e, F, G) {
     var d = get(e.type); if (!d) return false;
     var k = d.cao / (d.goc || 108) * (e.trSc || 1), t = (G.t + (e.ph || 0)) * 1000, i, x = e._qx, y = e._qy, sx = 1, sy = 1;
-    if (e._qt !== G.t) { if (x != null && G.t - e._qt < 0.2) e._qv = Math.hypot(e.x - x, e.y - y) / Math.max(1e-3, G.t - e._qt); e._qx = e.x; e._qy = e.y; e._qt = G.t; }
+    if (e._qt !== G.t) { if (x != null && G.t - e._qt < 0.2) { var qd = Math.hypot(e.x - x, e.y - y); e._qv = qd / Math.max(1e-3, G.t - e._qt); e._qd = (e._qd || 0) + qd; } e._qx = e.x; e._qy = e.y; e._qt = G.t; }
     if ((e._qv || 0) > 12) e._qm = G.t;
     if (e._qs === 'wind' && e.st !== 'wind') e._qa = G.t; if (e.artImpact != null && e.artImpact !== e._qi) { e._qi = e.artImpact; e._qa = G.t; } e._qs = e.st; var sau = e._qa != null ? G.t - e._qa : 9;/* vừa ra đòn xong: giữ khung nện rồi thu */
     var kr = d.khung ? d.khung(e, G) : null;
     if (kr != null) { i = kr; }
-    else if (d.khung) { var di = (e._qv || 0) > 12 && G.t - e._qm < 0.3; i = di ? (d.nang && d.f.length > 16 ? [2, 19, 3, 19] : d.di)[Math.floor(t / d.nhip) % 4] : d.dung[Math.floor(t / 520) % 2]; if (d.nang && di && i !== e._qb && i > 1) { G.shake = Math.max(G.shake, 2.2); var gm = G._giot || (G._giot = []); gm.push([e.x + (Math.random() - 0.5) * 60, e.y + 4 + (Math.random() - 0.5) * 16, 24 + Math.random() * 22, G.t, Math.random() < 0.5 ? -1 : 1]); if (gm.length > 40) gm.shift(); } e._qb = i; }
+    else if (d.khung) { var di = (e._qv || 0) > 12 && G.t - e._qm < 0.3; i = di ? (d.nang && d.f.length > 16 ? [2, 19, 3, 19] : d.di)[Math.floor(d.buoc ? (e._qd || 0) / d.buoc : t / d.nhip) % 4] : d.dung[Math.floor(t / 520) % 2]; if (d.nang && di && i !== e._qb && i > 1) { G.shake = Math.max(G.shake, 2.2); var gm = G._giot || (G._giot = []); gm.push([e.x + (Math.random() - 0.5) * 60, e.y + 4 + (Math.random() - 0.5) * 16, 24 + Math.random() * 22, G.t, Math.random() < 0.5 ? -1 : 1]); if (gm.length > 40) gm.shift(); } e._qb = i; }
     else if (d.danh.length > 2 && sau >= 0 && sau < 0.42) i = d.danh[sau < 0.2 ? 1 : 2];
     else if (d.danh.length > 2 && (e.st === 'wind' || e.artStart != null)) i = d.danh[0];
     else if (e.demT != null) {/* đang đếm ngược: phồng, rung mạnh dần, sắp nổ thì há miệng */ var g = 1 - Math.max(0, e.demT) / 5; i = e.demT < 1.5 ? d.danh[Math.floor(G.t * 12) % 2] : d.di[Math.floor(t / d.nhip) % d.di.length]; sx = 1 + 0.12 * g + (0.02 + 0.06 * g) * Math.sin(G.t * (14 + 34 * g)); sy = 1 + 0.12 * g - (0.02 + 0.06 * g) * Math.sin(G.t * (14 + 34 * g)); }
