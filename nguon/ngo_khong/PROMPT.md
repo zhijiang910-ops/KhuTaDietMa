@@ -31,3 +31,30 @@ Vẽ lại ảnh 1, GIỮ Y NGUYÊN mọi thứ: mặt, lông, mào vàng, vòng
 Ảnh vuông, nền xanh thuần #00FF00 phẳng, thấy trọn lông trĩ, đuôi và hai đầu gậy. Không chữ, không khung, không bóng dưới chân, không lửa, không hào quang, không hiệu ứng.
 ```
 Sau đó: bảng dáng chạy, rồi ba đòn đánh thường (bổ, đâm, đập xuống), dáng thổi lông, dáng trúng đòn.
+
+## MASTER đã khóa: `MASTER_NGO_KHONG.png` (01/01/2027)
+Lông trĩ dày, vàng xỉn, bỏ da hổ. Mọi dáng sau lấy hình này làm gốc. Hai bản thử trước đã bỏ.
+
+## Bước 2: sáu dáng đánh thường
+Đính kèm theo thứ tự `MASTER_NGO_KHONG.png`, `03_SO_DO_DANH.png` (dựng bằng `so_do_danh.py`).
+
+```
+Ảnh 1 là nhân vật gốc đã khóa: Tôn Ngộ Không. Ảnh 2 là sơ đồ sáu dáng đánh: que xanh dương là tay và chân GẦN người xem, que cam là tay và chân XA, que đỏ là gậy, chấm tròn xanh và cam là hai bàn tay, vạch xám là mặt đất.
+
+Vẽ một bảng ngang 3 cột 2 hàng, sáu ô bằng nhau, mỗi ô là nhân vật ở ảnh 1 trong đúng dáng của ô tương ứng ở ảnh 2. Theo sơ đồ: góc gậy, chỗ hai bàn tay nắm, chỗ đặt chân, độ nghiêng của lưng. Không vẽ que, không vẽ chữ.
+
+Giữ y nguyên từ ảnh 1 ở cả sáu ô: mặt khỉ, mào vàng, vòng kim cô, đúng hai lông trĩ đỏ, khăn cổ đỏ, giáp, quần đỏ, ủng, đúng một cái đuôi, màu, độ dày viền. Cỡ đầu và cỡ người bằng nhau ở cả sáu ô, không ô nào to hơn. Mặt luôn quay sang phải.
+
+Gậy: một cây liền, thẳng tuyệt đối, dài bằng nhau ở cả sáu ô, hai đầu bịt vàng cũ bằng nhau. Chỗ bị tay hay thân che thì hai đoạn lộ ra phải nối thẳng hàng. Mỗi bàn tay nắm trọn quanh gậy. Luôn đủ hai tay, tay gần cầm phía sau, tay xa cầm phía trước.
+
+Ô 1 LẤY ĐÀ BỔ: hai tay giơ gậy trên đỉnh đầu, gậy ngả ra sau lưng, ngực ưỡn, mắt khóa phía trước.
+Ô 2 BỔ XUỐNG: gậy vừa giáng xuống trước mặt, đầu gậy gần chạm đất, lưng gập tới, miệng gầm lộ nanh.
+Ô 3 RÚT VỀ HÔNG: gậy nằm ngang sát hông, tay gần kéo ra sau, người hạ thấp nén lực.
+Ô 4 ĐÂM THẲNG: gậy đâm ngang ra trước hết cỡ, chân sau duỗi thẳng đạp đất, vai lao tới.
+Ô 5 NHẢY VUNG CAO: hai chân rời đất co gối, gậy vung trên đầu, khăn và lông trĩ hất ngược lên.
+Ô 6 ĐẬP XUỐNG ĐẤT: quỳ thấp, đầu gậy phía trước chạm đúng mặt đất, miệng gầm.
+
+Lông trĩ, khăn, đuôi bay ngược hướng chuyển động của người, không che mặt, không quấn vào gậy.
+
+Ảnh 1536x1024, nền xanh thuần #00FF00 phẳng liền một mảng, không kẻ ô. Mỗi nhân vật nằm gọn trong ô của mình, không lấn sang ô bên. Không dùng xanh lá trên người. Không vệt chém, không bụi, không nứt đất, không lửa, không hào quang, không bóng dưới chân, không chữ.
+```
