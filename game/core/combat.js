@@ -85,6 +85,7 @@ function hurtPlayer(d,src,origin){
  const d0=d;
  d*=15/(15+X.S.armor);d=Math.max(1,d);if(origin!=='trap')d*=X.ttHodao();/* P03 Hộ Đạo: chỉ sát thương từ quái, sau giáp */if(X.P.saDR>X.G.t)d*=0.8;/* 05/12 Cấp 5: −20% khi thi triển */if(X.psOn()&&X.psBanner())d*=0.7;if(X.bcOn()&&X.P.pf.bc_pas3&&X.P.hp<X.S.hp*0.4)d*=0.85;if(X.bcOn()&&X.P.bcV&&X.P.bcV.until>X.G.t)d*=0.8;
  if(src&&X.dhOn()&&src.x!=null&&Math.hypot(src.x-X.P.x,src.y-X.P.y)<(src.r||16)+70)X.tyWardShot(); if(src&&src.weakT>X.G.t)d*=0.8;if(src&&src.coT>X.G.t&&src.coN&&X.cuOn()&&X.P.pf.cu_pas1)d*=1-0.04*src.coN;
+ if(X.chauDo)d*=X.chauDo();
  if(X.P.kit&&X.P.kit.w==='quyen'){if(X.P.pf.tc_pas3_phamacuong&&X.P.ckT>X.G.t)d*=1-0.03*(X.P.ckN||0);if(X.P.tcDashT>X.G.t)d*=0.75;if(X.P.pf.tc_pas2_thattinh){X.P.tcHitN=(X.P.tcHitN||0)+1;if(X.P.tcHitN>=5){X.P.tcHitN=0;X.tcP2()}}X.tcCounter(src);X.tcP5Hit()}
  if(X.cuOn()&&X.P.cuV&&X.P.cuV.until>X.G.t)d*=0.85;
  if(X.P.ward){const w=X.P.ward;if(w.k==='bell'){d*=0.7;if(src&&!src.dead)rawDmg(src,d0*0.25,1)}const t=Math.min(d,w.hp);w.hp-=t;w.abs=(w.abs||0)+t;d-=t;if(w.hp<=0)X.wardEnd(true);if(d<=0){emit('block',{src});X.P.inv=0.3;return}}
