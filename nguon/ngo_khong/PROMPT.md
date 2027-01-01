@@ -94,3 +94,32 @@ Gậy: một cây liền, thẳng tuyệt đối, dài và dày bằng gậy ở
 
 Ảnh 1536x1024, 3 cột 2 hàng, nền xanh thuần #00FF00 phẳng, không kẻ ô. Mỗi nhân vật nằm gọn trong ô, không lấn sang ô bên. Không bụi, không vệt, không hào quang, không bóng dưới chân, không chữ.
 ```
+
+**Kết quả bước 3:** `CHAY_6.png` đạt (gậy thẳng, đo bằng `do_gay.py`; chân đổi bên đúng; trang phục khớp).
+
+## Bước 4: thổi lông bốn nhịp, cưỡi mây, chỉ trời
+Chủ game chê thổi lông một hình là ít. Đính kèm theo thứ tự `CHAY_6.png`, `06_SO_DO_PHEP.png` (`so_do_phep.py`).
+
+```
+Ảnh 1 là bảng dáng của Tôn Ngộ Không, ĐÃ ĐẠT. Ảnh 2 là sơ đồ sáu dáng mới, chỉ để biết đặt tay, chân và gậy.
+
+Vẽ bảng thứ ba của CHÍNH nhân vật trong ảnh 1, nhìn như cắt ra từ cùng một bảng: cùng gương mặt, cùng đầu to thân ngắn, cùng chiều cao, cùng góc nhìn nghiêng, cùng giáp, đĩa tròn vàng trơn trước ngực, hai vòng vàng ở cẳng tay, găng đen hở ngón, đai vàng, hai dải đỏ, ủng, đúng hai lông trĩ, đúng một cái đuôi, cùng màu, cùng viền đen dày. Dáng thổi lông ở ô 5 của ảnh 1 là chuẩn. KHÔNG theo tỉ lệ que của ảnh 2, không kéo dài người, không thu nhỏ đầu. Không thêm hoa văn hay phụ kiện nào ảnh 1 không có.
+
+Trong ảnh 2: que xanh dương là tay và chân GẦN người xem, que cam là tay và chân XA, que đỏ là gậy, vạch xám là mặt đất. Không vẽ que, chấm hay chữ.
+
+GẬY, hay bị sai nhất: cây gậy là một ống cứng thẳng tuyệt đối như kẻ bằng thước, không cong, không gãy khúc ở chỗ tay nắm, dày đều từ đầu tới cuối. Đoạn phía trên và phía dưới bàn tay phải nằm trên cùng một đường thẳng. Dài và dày bằng gậy ở ô 5 của ảnh 1, hai đầu bịt vàng như nhau.
+
+Ô 1, 2, 3, 4, 6: gậy dựng THẲNG ĐỨNG sau lưng, đầu dưới chạm đất, tay gần nắm giữa gậy; gậy, tay gần và hai chân đứng yên một chỗ giống hệt nhau ở cả năm ô, chỉ đầu, thân trên và tay xa cử động.
+
+Ô 1 đến ô 4 là MỘT động tác thổi lông liền nhau:
+Ô 1 NHỔ LÔNG: tay xa nắm một nhúm lông ở má dưới, đang giật ra; mắt liếc xuống tay, miệng mím.
+Ô 2 HÍT HƠI: tay xa cầm nhúm lông vàng đưa lên trước miệng, đầu ngả nhẹ ra sau, ngực căng, hai má phồng to, môi mím.
+Ô 3 THỔI MẠNH: đầu và ngực chồm tới trước, môi chu tròn thổi ra, mắt nheo; tay xa duỗi ra trước, lòng bàn tay ngửa mở, không còn nhúm lông trên tay.
+Ô 4 THU TAY: người đứng thẳng lại, tay xa hạ về trước ngực nắm hờ, nhếch mép cười đắc ý.
+Không vẽ lông bay, không vẽ luồng gió.
+
+Ô 5 CƯỠI MÂY: hai chân dang rộng khuỵu gối như đang lướt, người đổ tới trước; tay gần cầm gậy chéo sau lưng; tay xa duỗi thẳng chỉ tới trước; lông trĩ, khăn, đuôi bay thẳng ra sau. KHÔNG vẽ mây.
+Ô 6 CHỈ TRỜI: tay xa giơ cao, hai ngón trỏ và giữa chỉ thẳng lên trời, các ngón khác gập; miệng hô to; khăn và lông trĩ hất lên.
+
+Ảnh 1536x1024, 3 cột 2 hàng, nền xanh thuần #00FF00 phẳng, không kẻ ô. Mỗi nhân vật nằm gọn trong ô, không lấn sang ô bên. Không dùng xanh lá trên người. Không bụi, không vệt, không hào quang, không bóng dưới chân, không chữ.
+```
