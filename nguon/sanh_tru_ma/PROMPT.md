@@ -247,14 +247,14 @@ Cấm: chữ, mặt quỷ, rồng, đầu lâu, xích, ngọc phát sáng, vàng
 ## Khung bảng (01/01/2027, ĐÃ CHỌN KHUNG_3)
 Ba khung chủ game gửi: KHUNG_1..3. Dùng KHUNG_3 (mây cuốn, dây đỏ), dựng bằng `cong_cu/claude/khung_bang.py` ra `game/assets/ui/khung/bang_3.webp`, gắn bằng `border-image` cắt 119 ở `<style id="aoChung">` (bảng sảnh) và `<style id="aoTran">` (bảng trong trận).
 
-## Logo TRU MA (kèm SANH_CHOT.png, KHUNG_3.png)
-Vẽ logo cho game tên TRU MA. Ảnh 1 là cảnh sảnh để lấy không khí và màu, ảnh 2 là khung giao diện để lấy đúng chất kim loại. Không vẽ lại cảnh, không vẽ lại khung.
-Chữ: đúng hai từ "TRU MA", viết hoa, một hàng ngang, không dấu, không thêm chữ nào khác. Nét chữ như đục trên khối đồng cổ nặng: thân chữ dày, đầu nét vát nhọn như lưỡi đao, cạnh sứt mẻ, mặt chữ có vết chém và gỉ đen trong khe. Sáu chữ cái cao bằng nhau, đọc được ngay khi thu nhỏ còn 200 pixel bề ngang.
-Ý của logo: ma bị xích và bị trấn. Một sợi xích sắt quấn chéo qua chữ MA, kéo căng. Một lá bùa giấy đen chữ đỏ chu sa dán đè lên chữ A cuối, mép rách nhẹ, vẫn rõ là lá bùa. Chỉ hai vật này, không thêm gì.
-Màu: đồng cổ tối ngả nâu, khe chữ đen, cạnh trên bắt ánh trăng lạnh xanh xám mảnh, điểm đỏ chu sa chỉ ở lá bùa.
-Nét: tranh vẽ kỹ, sắc cạnh, cùng cách vẽ với ảnh 2. Không kiểu 3D bóng nhựa, không hào quang, không khói, không lửa.
-Nền xanh lá phẳng #00FF00, logo nằm giữa, chừa lề mỗi bên ít nhất 8%, không bóng đổ xuống nền. Ảnh ngang 1536x1024.
-Cấm: chữ Hán, chữ phụ, khẩu hiệu, khung viền bao quanh, đầu lâu, mặt quỷ, người, máu, vàng chói, xanh lá trong logo.
+## Logo Tru Ma bản 2 (kèm LOGO_MAU_NET_CO.png, SANH_CHOT.png)
+Bản 1 (LOGO_1_BO.png, chữ khối đồng) chủ game chê xấu hơn chữ cũ: ra kiểu game Tây, cứng, lỗi ở prompt đòi "đục trên khối đồng". Quay về nét cọ thư pháp như chữ cũ.
+Viết logo cho game tên "Tru Ma". Ảnh 1 là logo cũ của game: lấy đúng kiểu nét cọ này. Ảnh 2 là cảnh nền logo sẽ nằm lên, chỉ để hợp không khí, không vẽ lại.
+Chữ: đúng hai từ "Tru Ma", chữ T và M viết hoa, còn lại viết thường, một hàng ngang, không dấu. Viết tay một hơi bằng cọ lông lớn: nét vào đậm, nét ra xước khô thành sợi, nghiêng nhẹ về phải, chữ cao thấp tự nhiên như ảnh 1. Nét dày và dữ hơn ảnh 1 vì chỉ có hai từ.
+Ba nét nhấn: nét ngang chữ T kéo dài sang phải, phủ trên đầu chữ r và u như một nhát chém; chân cuối chữ M đâm thẳng xuống, dài và nhọn như mũi kiếm; đuôi chữ a cuối hất sang phải rồi xước tan. Các nét khác giữ gọn để vẫn đọc ngay ra "Tru Ma".
+Màu: ngà cũ như giấy bùa lâu năm, trong nét có vân xước tối. Một ấn son vuông nhỏ màu đỏ chu sa ở cuối, hoa văn ô vuông như ảnh 1.
+Nền xanh lá phẳng #00FF00, chữ nằm giữa, chừa lề mỗi bên ít nhất 8%. Ảnh ngang 1536x1024.
+Cấm: chữ khối, chữ in, kim loại, 3D, viền bao, quầng sáng, bóng đổ, xích, bùa, vết máu, khói, lửa, chữ Hán, chữ phụ, xanh lá trong logo.
 
 ## Ô đồ và nút (01/01/2027, ĐÃ CHỌN O_NUT_1)
 Hai bộ chủ game gửi: O_NUT_1 (đồng nâu, nền đen), O_NUT_2 (ngả xám, nút ám xanh lá, không dùng). Dựng bằng `cong_cu/claude/o_nut.py` ra `game/assets/ui/khung/{o,o_chon,nut,nut_son}.webp`, gắn ở `<style id="oNut">`. Màu phẩm = gạch sáng dưới món.
