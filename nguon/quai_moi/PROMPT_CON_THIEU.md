@@ -193,3 +193,21 @@ Vẽ TẤM 3: 6 khung. Ảnh 1 là mẫu gốc, ảnh 2 là tấm chạy đã đ
 
 Riêng khung 6 được miễn luật bốn chân. Chỉ khung 5 và 6 được có đá rời, không khung nào có bụi.
 ```
+
+## 10. Huyết Thi Vương ÁO MÃNG, tấm mẫu (chủ game hỏi 02/01/2027, tạo hình từ video Gemini; CHƯA chốt thay trùm)
+Kèm: HUYET_THI_VUONG_y_tuong_ao_mau.png (thiết kế), CUONG_THI_mau.png (nét vẽ). Lý do đề xuất: đọc ngay ra vua của Cương Thi; trùm cũ mũ cánh kiểu phương Tây, để dành cho raid.
+```
+Vẽ MỘT hình nhân vật trùm "Huyết Thi Vương", vua của loài cương thi, cho game hành động kinh dị dân gian phương Đông.
+Ảnh 1 là THIẾT KẾ cần giữ. Ảnh 2 là con cương thi lính trong game, lấy NÉT VẼ của nó: tranh vẽ mịn, viền đen dày ngoài, nét trong mảnh, tô bóng rõ khối. KHÔNG vẽ pixel, không ô vuông.
+Giữ từ ảnh 1: mũ quan vành tròn đính đầu lâu, chùm lông đỏ bay ra sau; lá bùa vàng chữ đỏ dài che kín mặt; áo mãng bào đỏ sẫm rách gấu, viền hoa văn trắng ngà, thân trước màu đen; hai bàn tay xương trắng vuốt dài; giày đen đế trắng.
+Sửa cho ra dáng trùm:
+1. To và nặng hơn: vai rộng gấp rưỡi, hơi gù về trước, tay áo xòe lớn như hai cánh. Đầu kể cả mũ khoảng 1/5 chiều cao.
+2. Bàn tay phía trước to gấp đôi bàn tay sau, vuốt dài, máu đặc nhỏ từ đầu vuốt. Đây là tay đánh chính.
+3. Hai đốm mắt đỏ cháy xuyên qua lá bùa.
+4. Gấu áo và hai ống tay thấm máu đen đỏ như vừa bước khỏi huyết trì.
+5. Đỏ trên áo sáng hơn ảnh 1 một bậc để không chìm trên nền đất tối.
+Nhìn nghiêng 3/4, quay mặt sang TRÁI như ảnh 2, đứng chắc hai chân, tay trước giơ ngang ngực, tay sau buông thấp. Thấy trọn người từ lông mũ tới giày, cách mép ảnh ít nhất 60 px. Một nhân vật, một dáng. Nền xám trơn #808080. Không chữ, không bóng đổ, không khói, không hiệu ứng, không vũ khí. Ảnh vuông 1536x1536.
+```
+
+## 11. Thủ Lĩnh Âm Binh cần thêm 6 khung (soi 02/01/2027, chờ làm)
+Ba đòn (đâm, lao, ba nhát) đang dùng chung đúng 3 khung 7-8-9, khung lấy đà mũi thương đã chìa sẵn ra trước nên gần giống khung đâm. Cần: lấy đà kéo thương hẳn ra sau; đâm chúc xuống; đâm hất lên; chúi người chạy lấy đà lao; lao vươn hết người; chống thương thở sau khi lao.
