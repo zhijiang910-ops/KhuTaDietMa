@@ -125,3 +125,36 @@ Không vẽ lông bay, không vẽ luồng gió.
 ```
 
 **Ráp vào trận (01/01/2027):** `cong_cu/claude/ngo_khong_dong_goi.py` gom MASTER, `DANH_6`, `CHAY_6` thành `game/assets_v2/ngo_khong/atlas.webp` (+ `gay.webp` cho X, R; `ui/ava_wukong.webp`), in số đo khung để dán vào `game/view/ngo_khong.js`. Khỉ con cũng dùng hình này thu nhỏ. Bảng phép về: lưu `PHEP_6.png` + `PHEP_6.neo.json` (6 cặp hông x, đất y), chạy lại, dán số; khung 13–18 tự bật. Tạm: bay mây dùng dáng nhảy, gọi gậy dùng dáng giơ gậy. Hào quang lửa pixel cũ đã bỏ. VFX `wk_*` còn kiểu pixel.
+
+**Kết quả bước 4:** `PHEP_6.png` đạt (gậy cong nhiều nhất 1,4 px), đã ráp: thổi lông 4 nhịp, cưỡi mây, chỉ trời.
+
+## Bước 5: hiệu ứng đòn đánh (nền đen)
+Đính kèm theo thứ tự `vfx_qfcv/ABC_LUA_gpt.png` (mẫu nét), `07_SO_DO_VFX.png` (`so_do_vfx.py`). Sau đó tới bảng mây + khói (nền xanh) và bốn icon chiêu.
+
+```
+Ảnh 1 là hiệu ứng đòn đánh của một nhân vật khác trong cùng game, ĐÃ ĐẠT. Chỉ lấy cách vẽ: nhiều sợi sáng mảnh nhọn hai đầu chồng lên nhau, lõi sáng, rìa tan vào nền đen. KHÔNG lấy màu, không lấy chất lửa.
+Ảnh 2 là sơ đồ chín hiệu ứng mới, chỉ để biết hình dạng, hướng, vị trí và độ to.
+
+Vẽ bảng hiệu ứng gậy Như Ý của Tôn Ngộ Không. Màu: lõi trắng kem, thân vàng kim óng, rìa vàng đồng sẫm, điểm rất ít sợi đỏ son ở đuôi. Chất là GIÓ GẬY bằng vàng: sắc, gọn, vút nhanh. Không phải lửa: không ngọn lửa, không cam rực, không khói. Không xanh ngọc.
+
+Chỉ vẽ hiệu ứng. Không vẽ người, tay, gậy, chữ, số, khung, đường kẻ ô.
+
+HÀNG 1, một cú bổ gậy từ trên đầu xuống trước mặt, đánh sang PHẢI:
+Ô 1: vệt vừa bắt đầu, từ phía trên bên trái cong lên đỉnh, mảnh.
+Ô 2: vệt cong trọn vẹn, từ trên trái qua đỉnh vòng xuống dưới phải; đuôi bên trái mảnh dần, dày và sáng nhất ở đầu dưới bên phải. Mép ngoài sắc và liền, mép trong tách thành nhiều sợi. Phần lòng cong để trống hoàn toàn.
+Ô 3: vệt tan, chỉ còn vài sợi mảnh đứt quãng ở cùng đường cong đó.
+
+HÀNG 2, gậy nện xuống đất, nhìn từ trên chếch xuống nên vòng trên đất là hình bầu dục dẹt:
+Ô 4: vừa chạm, một chớp nhỏ sát đất, vài tia ngắn bắn lên.
+Ô 5: bung hết cỡ, vòng bầu dục lan trên mặt đất, các tia vàng nhọn dài ngắn không đều bắn lên và ra hai bên, vài mảnh đá vụn nhỏ màu xám nâu văng theo.
+Ô 6: tan, vòng bầu dục đứt đoạn rất mảnh, vài đốm vàng rơi.
+
+HÀNG 3, gậy đâm thẳng sang PHẢI:
+Ô 7: một vệt thẳng nằm ngang, đuôi trái mảnh, đầu phải nhọn sáng.
+Ô 8: vệt thẳng dày hơn, đầu phải nổ thành chùm tia nhọn dài ngắn không đều tỏa quanh điểm trúng.
+Ô 9: tan, vài tia ngắn và đốm vàng văng ra quanh điểm trúng, vệt thẳng đã mất.
+
+Trong mỗi hàng, ba ô là một hiệu ứng nối tiếp nhau: đường cong, tâm bầu dục và điểm trúng nằm đúng cùng một chỗ trong ô như ảnh 2.
+
+Ảnh 1536x1024, 3 cột 3 hàng đều nhau, nền đen tuyệt đối #000000 phẳng, không kẻ ô. Mỗi hiệu ứng nằm gọn trong ô, cách mép ô ít nhất 20 px, không lấn ô bên. Không quầng sáng phủ rộng, không sương mờ nền.
+```
