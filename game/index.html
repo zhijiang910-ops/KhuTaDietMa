@@ -2032,25 +2032,34 @@ html body #skills .sk.sk.manual.ult b{font-size:27px!important}
 html body #lbm#lbm#lbm #lbmB .ldLo{display:flex!important;flex-direction:column;align-items:center;gap:calc(var(--u)*4)!important;overflow:hidden!important;margin-top:0!important}
 #lbmB .ldCanh{position:relative;flex:1 1 0;min-height:0;width:100%}#lbmB canvas.loHoa{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 #lbmB .ldTen{color:#ffe3a6;font:700 max(10px,calc(var(--u)*25))/1.15 "Noto Serif",serif}
-#lbmB .ldBao{color:#b8aa90;font:500 max(8px,calc(var(--u)*17))/1.25 "Noto Serif",serif}#lbmB .ldBao.co{color:#9ef0c0;font-weight:700}
-#lbmB .ldKho{display:flex;justify-content:center;gap:calc(var(--u)*34);width:100%;margin-top:calc(var(--u)*8);padding-top:calc(var(--u)*9);border-top:1px solid rgba(184,132,70,.35)}
-#lbmB :is(.ldKho,.ldCan) span{display:flex;align-items:center;gap:calc(var(--u)*7);color:#e8dabc;font:600 max(8.5px,calc(var(--u)*19))/1.1 "Noto Serif",serif;white-space:nowrap}
-#lbmB .ldKho i{width:max(20px,calc(var(--u)*42));height:max(20px,calc(var(--u)*42))}#lbmB .ldKho em{font:800 max(11px,calc(var(--u)*26))/1 "Noto Serif",serif;color:#ffd98a}#lbmB .ldKho em.khong{color:#8c7e6a}
+#lbmB .ldBao{text-align:center;color:#b8aa90;font:500 max(8px,calc(var(--u)*17))/1.25 "Noto Serif",serif}#lbmB .ldBao.co{color:#9ef0c0;font-weight:700}
+html body #lbm#lbm#lbm #lbmB .ldKho{display:grid!important;grid-template-rows:1fr 1fr;gap:0!important;margin-top:0!important}#lbmB .ldKho>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--u)*3);min-height:0}#lbmB .ldKho>div+div{border-top:1px solid rgba(184,132,70,.4)}
+#lbmB .ldKho i{width:max(34px,calc(var(--u)*96));height:max(34px,calc(var(--u)*96))}#lbmB .ldKho b{color:#ffe3a6;font:700 max(9.5px,calc(var(--u)*23))/1.15 "Noto Serif",serif}#lbmB .ldKho small{color:#a89a80;font:500 max(7.5px,calc(var(--u)*16))/1.25 "Noto Serif",serif}#lbmB .ldKho em{font:800 max(14px,calc(var(--u)*36))/1 "Noto Serif",serif;font-style:normal;color:#ffd98a}#lbmB .ldKho em.khong{color:#8c7e6a}
+#lbmB .ldCan span{display:flex;align-items:center;gap:calc(var(--u)*7);color:#e8dabc;font:600 max(8.5px,calc(var(--u)*19))/1.1 "Noto Serif",serif;white-space:nowrap}
 #lbmB :is(.ldKho,.ldCan) i,#lbmB .ldVien,#lbmB .ldRa{display:block;flex:none;font-style:normal;position:relative}
 #lbmB .ldRa{position:absolute!important;left:50%;top:18%;width:max(34px,calc(var(--u)*84));height:max(34px,calc(var(--u)*84));margin-left:calc(max(34px,var(--u)*84)/-2);animation:ldRa 1.6s cubic-bezier(.2,.8,.3,1) both}@keyframes ldRa{0%{transform:translateY(120%) scale(.3);opacity:0}35%{opacity:1}60%{transform:translateY(-8%) scale(1.15)}100%{transform:none}}
 html body #lbm#lbm#lbm #lbmB .ldHai{display:grid!important;grid-template-rows:1fr 1fr;gap:0!important;margin-top:0!important;margin-bottom:calc(var(--u)*6)!important}
-#lbmB .ldThe{display:grid;grid-template-columns:max(40px,calc(var(--u)*124)) 1fr max(78px,calc(var(--u)*196));grid-template-rows:auto auto;column-gap:calc(var(--u)*16);row-gap:calc(var(--u)*18);align-content:center;align-items:center;min-height:0}#lbmB .ldThe+.ldThe{border-top:1px solid rgba(184,132,70,.4)}
+#lbmB .ldThe{display:grid;grid-template-columns:max(36px,calc(var(--u)*92)) 1fr max(66px,calc(var(--u)*158));grid-template-rows:auto auto;column-gap:calc(var(--u)*16);row-gap:calc(var(--u)*18);align-content:center;align-items:center;min-height:0}#lbmB .ldThe+.ldThe{border-top:1px solid rgba(184,132,70,.4)}
 #lbmB .ldVien{width:100%;aspect-ratio:1;align-self:start}#lbmB .ldChu{grid-column:2/4;min-width:0}
-#lbmB .ldChu b{color:#ffd98a;font:700 max(11px,calc(var(--u)*34))/1.15 "Noto Serif",serif;margin-right:calc(var(--u)*12)}#lbmB .ldChu small{color:#9fd8c4;font:600 max(8px,calc(var(--u)*20))/1.2 "Noto Serif",serif;white-space:nowrap}
-#lbmB .ldChu p{margin:calc(var(--u)*5) 0 0;color:#d9ccb0;font:400 max(8.5px,calc(var(--u)*23))/1.38 "Noto Serif",serif}
-#lbmB .ldCan{grid-column:1/3;display:flex;flex-wrap:wrap;gap:calc(var(--u)*5) calc(var(--u)*20)}#lbmB .ldCan i{width:max(15px,calc(var(--u)*40));height:max(15px,calc(var(--u)*40))}#lbmB .ldCan span{font-size:max(8.5px,calc(var(--u)*22))!important}#lbmB .ldCan em{font-style:normal;font-weight:800;color:#9fe0ac}#lbmB .ldCan .thieu em{color:#ef8a70}
+#lbmB .ldChu small{display:block}#lbmB .ldChu b{color:#ffd98a;font:700 max(11px,calc(var(--u)*29))/1.15 "Noto Serif",serif;margin-right:calc(var(--u)*12)}#lbmB .ldChu small{color:#9fd8c4;font:600 max(8px,calc(var(--u)*20))/1.2 "Noto Serif",serif;white-space:nowrap}
+#lbmB .ldChu p{margin:calc(var(--u)*5) 0 0;color:#d9ccb0;font:400 max(8.5px,calc(var(--u)*20))/1.36 "Noto Serif",serif}
+#lbmB .ldCan{grid-column:1/3;display:flex;flex-direction:column;gap:calc(var(--u)*5)}#lbmB .ldCan i{width:max(15px,calc(var(--u)*40));height:max(15px,calc(var(--u)*40))}#lbmB .ldCan em{font-style:normal;font-weight:800;color:#9fe0ac}#lbmB .ldCan .thieu em{color:#ef8a70}
 html body #lbm#lbm#lbm #lbmB .ldThe .uxbtn{width:100%;padding:calc(var(--u)*11) 0!important;font-size:max(9.5px,calc(var(--u)*24))!important;white-space:nowrap;min-height:0!important}
-#lbmB .loTen{text-align:center;line-height:1.15}#lbmB .loTen b{font:700 max(10.5px,calc(var(--u)*24))/1.15 "Noto Serif",serif;margin-right:calc(var(--u)*8)}#lbmB .loTen small{color:#cbb898;font:500 max(8px,calc(var(--u)*17))/1.15 "Noto Serif",serif}
-html body #lbm#lbm#lbm #lbmB .lvkC .uxpad{margin-top:calc(var(--u)*2)!important;overflow:hidden!important;gap:calc(var(--u)*6)!important}html body #lbm#lbm#lbm #lbmB .lvkC .archStars{flex:none;margin-bottom:calc(var(--u)*14)}
-#lbmB .loCanh{position:relative;flex:1 1 0;min-height:0;width:100%}
+html body #lbm#lbm#lbm #lbmB .lvkC .uxpad{display:grid!important;grid-template-columns:46% 1fr;gap:0 calc(var(--u)*14)!important;margin-top:0!important;overflow:hidden!important;align-items:stretch}#lbmB .loTin{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*9);min-width:0}
+#lbmB .loTen{text-align:center;line-height:1.15}#lbmB .loTen b{font:700 max(11px,calc(var(--u)*27))/1.15 "Noto Serif",serif;margin-right:calc(var(--u)*8)}#lbmB .loTen small{color:#cbb898;font:500 max(8px,calc(var(--u)*17))/1.15 "Noto Serif",serif}
+html body #lbm#lbm#lbm #lbmB .lvkC .archStars{flex:none;margin-bottom:calc(var(--u)*14)}
+html body #lbm#lbm#lbm #lbmB .lvkL{display:flex!important;padding:0!important}#lbmB .loDai{flex:1;min-width:0;display:flex;align-items:center;gap:calc(var(--u)*16);margin:calc(var(--u)*16) calc(var(--u)*24)}
+html body #lbm#lbm#lbm #lbmB .loDai .lvkflt{display:grid!important;grid-template-columns:auto auto;flex:none;gap:calc(var(--u)*6) calc(var(--u)*16)!important;margin:0!important;padding:0!important;border:0!important;width:auto!important}html body #lbm#lbm#lbm #lbmB .loDai .lvkflt button{padding:calc(var(--u)*6) 0!important;min-height:0!important;font-size:max(8.5px,calc(var(--u)*18))!important;white-space:nowrap}
+#lbmB .loHang{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:calc(var(--u)*10);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:contain;border-left:1px solid rgba(184,132,70,.4);padding-left:calc(var(--u)*16)}#lbmB .loHang::-webkit-scrollbar{display:none}
+html body #lbm#lbm#lbm #lbmB .loHang .lvkcell{flex:none;width:max(54px,calc(var(--u)*118))!important;height:100%;justify-content:center;padding:calc(var(--u)*4)!important}html body #lbm#lbm#lbm #lbmB .loHang .lvkcell .item{width:max(30px,calc(var(--u)*72))!important;height:max(30px,calc(var(--u)*72))!important}html body #lbm#lbm#lbm #lbmB .loHang .lvknm{font-size:max(7px,calc(var(--u)*14.5))!important;white-space:normal!important;text-overflow:clip!important;line-height:1.12!important;text-align:center}
+#lbmB .loTrong{flex:none;width:max(30px,calc(var(--u)*72));height:max(30px,calc(var(--u)*72));margin:0 calc((max(54px,var(--u)*118) - max(30px,var(--u)*72))/2);border:1px solid #5b4630;border-image:var(--kO);background:linear-gradient(160deg,#17181b,#0c0d0f 70%);opacity:.6}
+#lbmB .loCanh{position:relative;min-height:0;min-width:0}
 html body #lbm#lbm#lbm #lbmB .loDo{position:absolute;left:50%;top:1%;height:30%;aspect-ratio:1;transform:translateX(-52%);animation:occultFloat 2.8s ease-in-out infinite;z-index:2}html body #lbm#lbm#lbm #lbmB .loDo .item{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important}
 html body #lbm#lbm#lbm #lbmB .loDo .item :is(b,em,small){display:none!important}html body #lbm#lbm#lbm #lbmB .loDo .item::before,html body #lbm#lbm#lbm #lbmB .loDo .item::after{display:none!important}html body #lbm#lbm#lbm #lbmB .loDo .item canvas{width:100%!important;height:100%!important;clip-path:inset(13%);transform:scale(1.3)}html body #lbm#lbm#lbm #lbmB .loDo .item{overflow:visible!important}#lbmB .loDo{filter:drop-shadow(0 0 4px rgba(110,240,230,.6))}
-#lbmB .loBac{position:absolute;left:2%;bottom:4%;color:#ffe3a6;font:800 max(13px,calc(var(--u)*32))/1 "Noto Serif",serif;text-shadow:0 1px 0 #1a0c04,0 0 5px #000;white-space:nowrap;z-index:3}
+#lbmB .loBac{text-align:center;color:#ffe3a6;font:800 max(15px,calc(var(--u)*40))/1 "Noto Serif",serif;text-shadow:0 1px 0 #1a0c04,0 0 5px #000;white-space:nowrap}
+html body #lbm#lbm#lbm #lbmB .loDo .item>:not(canvas):not(.sp3d){display:none!important}html body #lbm#lbm#lbm #lbmB .loDo{top:5%;height:27%}
+html body #lbm#lbm#lbm #lbmB .loHang .item .ilv{display:none!important}html body #lbm#lbm#lbm #lbmB .loHang .item .forge-tag{left:2px!important;top:2px!important;right:auto!important;transform:none!important;margin:0!important;padding:0 2px!important;border-radius:0!important;border-width:0!important;font-size:max(7.5px,calc(var(--u)*16))!important;line-height:1.25!important;min-width:0!important}html body #lbm#lbm#lbm #lbmB .loHang .lvkcell{justify-content:flex-start;padding-top:calc(var(--u)*9)!important}html body #lbm#lbm#lbm #lbmB .loHang .lvknm{overflow:visible!important}
+html body #lbm#lbm#lbm #lbmB .wardRow{border:1px solid rgba(184,132,70,.45)!important;border-radius:0!important;background:none!important}html body #lbm#lbm#lbm #lbmB .rfBtn{border:1px solid rgba(184,132,70,.55)!important;border-radius:0!important;background:none!important;color:#e8d3a4!important}html body #lbm#lbm#lbm #lbmB .rfBtn:disabled{color:#8c7e6a!important}
 </style>
 <style id="chauHudCss">#chauHud[hidden]{display:none!important}
 #chauHud{position:absolute;left:42%;bottom:calc(100% - 3px);display:flex;align-items:center;gap:2px;pointer-events:none;white-space:nowrap;z-index:5;font-family:"Noto Serif",serif;color:#f2e2bc;text-shadow:0 1px 0 #1a0c04,0 0 3px #000,0 2px 4px #000}
@@ -6263,7 +6272,7 @@ html.veo #lobby:not([hidden]){height:100%!important}
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/ngo_khong.js?v=0101i"></script><script src="view/lo_luyen.js?v=0201c"></script><script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0201b"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=0201b"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101b5"></script><script src="view/combat_view.js?v=0102b"></script>
+<script src="view/ngo_khong.js?v=0101i"></script><script src="view/lo_luyen.js?v=0201d"></script><script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0201b"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=0201b"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101b5"></script><script src="view/combat_view.js?v=0102b"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -11343,15 +11352,17 @@ const RECIPE=[{k:'cuong',n:'Cuồng Huyết Đan',g:'狂',c:'#ff8a3a',need:{duoc
 function canCraftAnyDan(){const m=mats();return RECIPE.some(r=>r.ok()&&Object.entries(r.need).every(([k,v])=>(m[k]||0)>=v))}
 function renderLD(msgTxt){$('#lbmT').textContent='Luyện Đan';const m=mats();
  $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Luyện Đan</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bkar"></i>Trở lại</span></button>
- <section class="fp fpaper nvp ldL" style="left:14.2%;top:23%;width:36.8%;height:66%"><div class="frib">Lò Đan</div>
+ <section class="fp fpaper nvp ldN" style="left:14.2%;top:23%;width:19%;height:66%"><div class="frib">Nguyên Liệu</div>
+  <div class="uxpad ldKho">${[['duoc','Tinh Anh Tuyết Sơn'],['hiem','Hàn Đàm Tuyết Sơn, Rương Trùm']].map(([k,o])=>`<div><i class="ic3d">${itemIco(k,'fill')}</i><b>${MATN[k]}</b><em class="${m[k]?'':'khong'}">${m[k]||0}</em><small>${o}</small></div>`).join('')}</div>
+ </section>
+ <section class="fp fpaper nvp ldL" style="left:34%;top:23%;width:27.6%;height:66%"><div class="frib">Lò Đan</div>
   <div class="uxpad ldLo">
    <div class="ldCanh"><canvas class="loHoa" data-lo="dan"></canvas>${/^Luyện thành công/.test(msgTxt||'')?`<i class="ldRa ic3d">${itemIco(ldVua||'cuong','fill')}</i>`:''}</div>
    <b class="ldTen">Tam Túc Trấn Hồn Đan Lô</b>
-   <small class="ldBao${msgTxt?' co':''}" id="ldMsg">${msgTxt||'Luyện âm dược hộ mệnh và trúc cơ vĩnh viễn'}</small>
-   <div class="ldKho">${['duoc','hiem'].map(k=>`<span><i class="ic3d">${itemIco(k,'fill')}</i>${MATN[k]}<em class="${m[k]?'':'khong'}">${m[k]||0}</em></span>`).join('')}</div>
+   <small class="ldBao${msgTxt?' co':''}" id="ldMsg">${msgTxt||'Luyện âm dược hộ mệnh'}</small>
   </div>
  </section>
- <section class="fp fpaper nvp ldR" style="left:52%;top:23%;width:44.6%;height:66%"><div class="frib">Đan Phương</div>
+ <section class="fp fpaper nvp ldR" style="left:62.4%;top:23%;width:34.2%;height:66%"><div class="frib">Đan Phương</div>
   <div class="uxpad ldHai">
    ${RECIPE.map(r=>{const has=Object.entries(r.need).every(([k,v])=>(m[k]||0)>=v),ok=r.ok();return `<div class="ldThe" style="--c:${r.c}">
     <i class="ldVien ic3d">${itemIco(r.k,'fill')}</i>
@@ -11603,23 +11614,13 @@ function renderLVK(msg){ensureLobbyStarterGear();$('#lbmT').textContent=lvkMode=
  const canDo=cost>0&&stones>=cost&&(save.ngoc||0)>=coinNeed&&(save.linhhon||0)>=soulNeed&&(!useW||(save.ngoctt||0)>=wardNeed);
 
  $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Luyện Khí</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bkar"></i>Trở lại</span></button>${topSub}
- <section class="fp fpaper nvp lvkL" style="left:14.2%;top:23%;width:24.8%;height:66%"><div class="frib">Kho Đồ (${cand.length})</div>
-  <div class="uxpad" style="gap:calc(var(--u)*5)">
-   <div class="lvkflt">
-    ${[['all','Tất cả'],['worn','Đồ mặc'],['vk','Vũ khí'],['giap','Giáp']].map(([k,n])=>`<button type="button" class="${lvkFlt===k?'on':''}" data-lvkf="${k}">${n}</button>`).join('')}
-   </div>
-   <div class="lvkgrid2">${(cand.length?cand:allCand).slice(0,24).map(it=>{const wn=wornIds.has(it.id);return `<button type="button" class="lvkcell${it.id===w.id?' on':''}" data-lvks="${it.id}">${wn?'<em class="lvkbdg">Đang mặc</em>':''}${itemEl(it,0)}<span class="lvknm tname t${it.tier}">${it.name}</span><span class="lvksub">${it.lv?'Cấp '+it.lv+' · ':''}${TIERS[it.tier].n}</span></button>`}).join('')}</div>
-  </div>
- </section>
-
- <section class="fp fpaper nvp lvkC" style="left:39.8%;top:23%;width:28.2%;height:66%"><div class="frib">Lò Rèn</div>
+ <section class="fp fpaper nvp lvkC" style="left:14.2%;top:23%;width:47.4%;height:47.5%"><div class="frib">Lò Rèn</div>
   <div class="uxpad" style="justify-content:space-between;gap:calc(var(--u)*5)">
+   <div class="loCanh"><canvas class="loHoa" data-lo="ren"></canvas><div class="loDo">${itemEl(w,0)}</div></div>
+   <div class="loTin">
    <div class="loTen"><b class="tname t${w.tier}">${w.name}</b><small>${w.lv?'Cấp '+w.lv+' · ':''}${T0.n}</small></div>
+   <span class="loBac">${w.damaged?'Nứt vỡ':atCap?`Viên mãn +${FORGE_OPEN}`:`+${lv} → +${lv+1}`}</span>
    <div class="archStars">${archHtml}</div>
-   <div class="loCanh"><canvas class="loHoa" data-lo="ren"></canvas>
-    <div class="loDo">${itemEl(w,0)}</div>
-    <span class="loBac">${w.damaged?'Nứt vỡ':atCap?`Viên mãn +${FORGE_OPEN}`:`+${lv} → +${lv+1}`}</span>
-   </div>
    ${!w.damaged&&!atCap?`<div style="display:flex;flex-direction:column;gap:calc(var(--u)*4)">
     <div class="oddsbar">${effOdds.map((v,i)=>v?`<s style="width:${v}%;background:${OC[i]}"></s>`:'').join('')}</div>
     <div class="oddslb">${effOdds.map((v,i)=>v?`<span style="color:${OC[i]}">● ${FORGE_RESULT[i]} ${v}%</span>`:'').join('')}</div>
@@ -11635,10 +11636,11 @@ function renderLVK(msg){ensureLobbyStarterGear();$('#lbmT').textContent=lvkMode=
     ${msg?`<div class="uxmsg" style="font-size:max(7.5px,calc(var(--u)*16.5))">${msg}</div>`:''}
     ${cost?`<button class="uxbtn" id="forgeDo" type="button" style="width:100%;padding:calc(var(--u)*9) 0" ${canDo?'':'disabled'}>${w.damaged?'Khâu Nối Pháp Khí (Về +0)':canDo?`KHAI LÔ ĐOẠN KHÍ +${lv+1}`:'Thiếu nguyên liệu / tiền tệ'}</button>`:`<button class="uxbtn sec" type="button" disabled style="width:100%">Đã đạt cực hạn +${FORGE_OPEN}</button>`}
    </div>
+   </div>
   </div>
  </section>
 
- <section class="fp fpaper nvp lvkD" style="left:68.8%;top:23%;width:27.8%;height:66%"><div class="frib">Kết Quả</div>
+ <section class="fp fpaper nvp lvkD" style="left:62.4%;top:23%;width:34.2%;height:47.5%"><div class="frib">Kết Quả</div>
   <div class="uxpad" style="justify-content:space-between;gap:calc(var(--u)*6)">
    <div class="inspCp">
     <small>Lực Chiến</small>
@@ -11661,8 +11663,12 @@ function renderLVK(msg){ensureLobbyStarterGear();$('#lbmT').textContent=lvkMode=
     <div class="msList">${msRows}</div>
    </div>
   </div>
+ </section>
+ <section class="fp fpaper nvp lvkL" style="left:14.2%;top:71.5%;width:82.4%;height:17.5%">
+  <div class="loDai"><div class="lvkflt">${[['all','Tất cả'],['worn','Đang mặc'],['vk','Vũ khí'],['giap','Giáp']].map(([k,n])=>`<button type="button" class="${lvkFlt===k?'on':''}" data-lvkf="${k}">${n}</button>`).join('')}</div>
+   <div class="loHang">${(cand.length?cand:allCand).slice(0,40).map(it=>{const wn=wornIds.has(it.id);return `<button type="button" class="lvkcell${it.id===w.id?' on':''}" data-lvks="${it.id}">${wn?'<em class="lvkbdg">Mặc</em>':''}${itemEl(it,0)}<span class="lvknm tname t${it.tier}">${it.name}</span></button>`}).join('')}${Array.from({length:Math.max(0,8-Math.min(40,(cand.length?cand:allCand).length))},()=>'<i class="loTrong"></i>').join('')}</div></div>
  </section>`;
- popNav('fNav','inv',false,'luyenvk');paintIcons($('#lbmB'));LOHOA.chay();
+ popNav('fNav','inv',false,'luyenvk');paintIcons($('#lbmB'));LOHOA.chay();{const q=$('#lbmB .loHang');if(q){q.scrollLeft=window.__loCuon||0;q.addEventListener('scroll',()=>{window.__loCuon=q.scrollLeft},{passive:true})}}
  $('#lbmB').querySelectorAll('[data-lvks]').forEach(bt=>bt.onclick=()=>{lvkSelId=bt.dataset.lvks;renderLVK('')});
  const wc=$('#lbmB #lvkWardChk');if(wc)wc.onchange=()=>{lvkWard=wc.checked;renderLVK('')};
  const rfB=$('#lbmB #lvkReforge');if(rfB)rfB.onclick=()=>{const m_=reforgeItem(w.id);renderLVK(m_||'')};

@@ -24,7 +24,7 @@ function tan(c, k, s, ox, oy, dt, bung) {
 function ve(cv, t, dt) {
   var k = cv.dataset.lo, r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), W = Math.round(r.width * d), H = Math.round(r.height * d); if (W < 8 || H < 8) return;
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-  var c = cv.getContext('2d'), b = Math.max(0, 1 - (t - bungT) / 1.3), bung = b * b, dinh = k === 'dan' ? 10 : -95, day = 490, s = Math.min(H / (day - dinh), W / 420), ox = W / 2 - 256 * s, oy = H - day * s, l = im('lo_dan_lua.webp'), than, m, nh = 0.5 + 0.5 * Math.sin(t * 3.1) * Math.sin(t * 7.3);
+  var c = cv.getContext('2d'), b = Math.max(0, 1 - (t - bungT) / 1.3), bung = b * b, dinh = k === 'dan' ? 10 : -95, day = 490, s = Math.min(H / (day - dinh), W / 420), ox = W / 2 - 256 * s, oy = H - day * s - Math.max(0, H - (day - dinh) * s) * 0.42, l = im('lo_dan_lua.webp'), than, m, nh = 0.5 + 0.5 * Math.sin(t * 3.1) * Math.sin(t * 7.3);
   c.clearRect(0, 0, W, H); c.imageSmoothingQuality = 'high';
   /* bóng lò dưới đất */
   c.save(); c.translate(W / 2, oy + (k === 'dan' ? 470 : 462) * s); c.scale(1, 0.16); var gr = c.createRadialGradient(0, 0, 0, 0, 0, 190 * s); gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(-190 * s, -190 * s, 380 * s, 380 * s); c.restore();
