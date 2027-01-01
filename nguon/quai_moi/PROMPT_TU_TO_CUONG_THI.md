@@ -57,6 +57,9 @@ Trọn người, cách mép ít nhất 60 px. Một nhân vật, nền xám trơ
 ### Hậu Khanh mẫu 3 (`HAU_KHANH_mau3.png`): Claude CHỌN bản này thay mẫu 2
 Đo (mẫu 3 / mẫu 2): đầu 1/6,3 / 1/7; mặt 38 / 34 px ở người cao 240; thân đã xoay 3/4 / ngực còn quay thẳng; sáng thân 73 / 67; bề ngang 200 / 205 px. Mẫu 2 mặt khô và vai bè hơn. Giáp mẫu 3 vẫn chưa có sẹo: gửi tiếp tin 1c kèm mẫu 3.
 
+### Hậu Khanh bản có sẹo (`HAU_KHANH_CHOT.png`): Claude đề nghị CHỐT, chờ chủ game gật
+Vẽ từ mẫu 2 nên ngực quay thẳng hơn mẫu 3, đầu 1/7, mặt 34 px, sáng thân 67, bề ngang 205 px; đổi lại mặt khô, vai bè, sẹo giáp vừa mức (vết chém vai, ngực rạn quanh mũi tên, váy giáp móp, mũi tên gãy ở hông, gấu áo bùn). Khi vẽ khung thì yêu cầu xoay thân theo hướng mặt như mẫu 3. Tin 1c coi như xong.
+
 ### Tin 1c: Hậu Khanh thêm sẹo chiến trận (chủ game 02/01: cho thấy trải ngàn trận, nhưng quá mạnh nên giáp không nát) · kèm HAU_KHANH_mau3.png
 ```
 Ảnh kèm là HẬU KHANH bạn vừa vẽ, tôi đã ưng. GIỮ NGUYÊN: gương mặt, tóc, dáng xoay 3/4, cỡ đầu, quạt cờ bảy lá, cây giáo, ba thẻ xương, độ tối, nét vẽ, khung hình. CHỈ THÊM dấu vết chiến trận lên giáp áo, đang lành lặn quá.
@@ -70,7 +73,7 @@ Y là đại tướng khỏe và được trọng nhất của Hoàng Đế, tr�
 Vừa đủ, không thêm nữa: KHÔNG vỡ nát, không lộ thân, không rách thêm áo. Vết to rõ để còn thấy khi người chỉ cao 240 px. Nhìn vào phải nghĩ "đánh bao nhiêu trận mà vẫn đứng đó", không phải "kẻ thua trận". Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
 ```
 
-## Tin 2: Doanh Câu · kèm Hậu Khanh bản có sẹo (chưa có thì HAU_KHANH_mau3.png)
+## Tin 2: Doanh Câu · kèm HAU_KHANH_CHOT.png
 ```
 Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Giáp áo còn gần như NGUYÊN và uy nghi, nhưng mang SẸO của ngàn trận: móp, chém, mẻ góc, xỉn cũ. Nhìn là hiểu đã đánh vô số trận mà không ai phá nổi nó. Không lành bóng như mới, cũng không rách nát tả tơi.
 NGƯỜI THỨ HAI: DOANH CÂU, danh hiệu MINH THI. Tướng của Hoàng Đế, cãi lệnh nên bại trận trước Xi Vưu, bị giáng xuống canh Hoàng Tuyền Minh Hải. Ôm bất mãn dưới đáy biển chết, y nhập hồn với tàn hồn thần thú Hống, thần lực hóa thành thi khí, thân thể cứng không gì phá nổi. Gân đồng xương sắt.
@@ -83,7 +86,7 @@ NGƯỜI THỨ HAI: DOANH CÂU, danh hiệu MINH THI. Tướng của Hoàng Đ�
 - Màu: đen sắt, nâu gỉ, vàng đục. Ánh sáng trong vết nứt: vàng đục. Không đỏ, không xanh đồng.
 ```
 
-## Tin 3: Hạn Bạt · kèm Hậu Khanh bản có sẹo (chưa có thì HAU_KHANH_mau3.png)
+## Tin 3: Hạn Bạt · kèm HAU_KHANH_CHOT.png
 ```
 Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Giáp áo còn gần như NGUYÊN và uy nghi, nhưng mang SẸO của ngàn trận: móp, chém, mẻ góc, xỉn cũ. Nhìn là hiểu đã đánh vô số trận mà không ai phá nổi nó. Không lành bóng như mới, cũng không rách nát tả tơi.
 NGƯỜI THỨ BA: HẠN BẠT, danh hiệu HỎA THI. Con gái Hoàng Đế, trong Sơn Hải Kinh là người MẶC ÁO XANH. Nàng xuống trần làm tạnh mưa bão của Xi Vưu, thắng trận rồi kiệt thần lực không về trời được, ở đâu thì nơi đó không mưa, nên bị chính cha mình xua đi. Nước trong người mất dần, thân thể KHÔ QUẮT, hơi nóng tỏa ra làm đất nứt ngàn dặm. Là nữ thần bị bỏ rơi, không phải nữ quỷ.
@@ -97,7 +100,7 @@ NGƯỜI THỨ BA: HẠN BẠT, danh hiệu HỎA THI. Con gái Hoàng Đế, tr
 - Màu: xanh lam cổ, tro xám, đen than. Ánh sáng trong vết nứt: cam than. Không lửa bốc thành ngọn.
 ```
 
-## Tin 4: Tướng Thần · kèm Hậu Khanh bản có sẹo (chưa có thì HAU_KHANH_mau3.png)
+## Tin 4: Tướng Thần · kèm HAU_KHANH_CHOT.png
 ```
 Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Giáp áo còn gần như NGUYÊN và uy nghi, nhưng mang SẸO của ngàn trận: móp, chém, mẻ góc, xỉn cũ. Nhìn là hiểu đã đánh vô số trận mà không ai phá nổi nó. Không lành bóng như mới, cũng không rách nát tả tơi.
 NGƯỜI THỨ TƯ: TƯỚNG THẦN, danh hiệu HUYẾT THI, trùm CUỐI CÙNG. Thần thú HỐNG, hung thú ăn được não rồng, bị phong ấn; ba phần hồn tách ra nhập vào ba người kia, còn lại THÂN XÁC không hồn không phách. Một NHÁNH THẦN THỤ cắm vào cái xác, ăn sâu vào trong, hòa làm một rồi chiếm lấy nó: thành Tướng Thần. Bất tử, hút máu để sống. To nhất và quyền uy nhất, ba người kia phải cúi đầu.
