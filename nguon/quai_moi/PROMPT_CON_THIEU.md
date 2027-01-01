@@ -248,3 +248,17 @@ Vẽ xong tự soi từng ô: cỡ đầu, đường chân, hai tay hai chân, l
 ```
 **Tấm 2, hai đòn** (thay đoạn SÁU KHUNG): (1) vồ, lấy đà: khuỵu sâu, hai tay rút về sát ngực, vuốt xòe, mặt ngẩng nhìn mục tiêu (2) vồ, đang bay: cả người ngả tới gần ngang, đế giày cách đất 60 px, hai tay phóng hết ra trước, vuốt mở (3) vồ, đáp: gối khuỵu, hai bộ vuốt cắm chém xuống sát đất phía trước (4) quét, lấy đà: vặn người, tay gần và ống tay áo kéo hẳn ra SAU lưng (5) quét: tay gần vung ngang hết tầm ra trước, ống tay áo xòe như cánh quạt ngang ngực (6) quét, thu: tay đã qua sang bên kia, ống tay áo quấn trễ trước thân.
 **Tấm 3, gọi lính và chết**: (1) gọi lính, lấy đà: cúi gập, hai tay chụm trước ngực (2) gọi lính: ngửa mặt gào, hai tay giơ thẳng lên trời, tay áo xòe (3) trúng đòn: giật ngửa ra sau, lá bùa tung lên lộ nốt con mắt kia, mũ bật (4) quỵ hai gối, tay chống đất (5) đổ sấp, mũ rơi trước đầu (6) chỉ còn đống áo đỏ xẹp với bộ xương, mũ quan và lá bùa nằm cạnh.
+
+### 10d. Thi Quan: MẪU 2 CHƯA ĐẠT (chủ game: đầu với thân lệch). Vai 23 %, chuẩn 32-40 %. Sửa xong mới dùng 10c (đổi lại số đầu 96 px theo mẫu mới)
+Kèm THI_QUAN_mau2.png (ảnh 1, chi tiết) và THI_QUAN_ti_le_B.png (ảnh 2, tỉ lệ nháp).
+```
+Ảnh 1 là nhân vật của tôi: GIỮ NGUYÊN mặt, mũ, bùa, áo, hoa văn, màu, nét. Lỗi: đầu to đặt trên thân quá gầy, nhìn như đầu của người khác ghép vào. Ảnh 2 là bản nháp kéo méo thô để chỉ TỈ LỆ ĐÚNG, chỉ lấy tỉ lệ và dáng, không chép chỗ méo.
+Vẽ lại cả người theo tỉ lệ ảnh 2:
+1. Cả người kể cả mũ cao 1100 px, tính từ đỉnh đầu lâu tới đế giày. Đầu kể cả mũ 27% chiều cao đó.
+2. Vai và cổ áo rộng 36% chiều cao, rộng hơn vành mũ một chút. Ngực và lưng dày, hơi gù, có khối. Hiện vai hẹp hơn cả vành mũ.
+3. Không thấy cổ: cằm thụt vào trong cổ áo, cổ áo đen che ngang hàm dưới, đầu chúi nhẹ về trước.
+4. Hai cánh tay và ống tay áo dày hơn. Bàn tay xương to gấp rưỡi, mỗi bàn dài gần bằng khuôn mặt.
+5. Tà áo xòe rộng, chân ngắn lại, giày to chắc.
+6. Mặt và áo vẽ cùng mức chi tiết: mặt bớt nếp nhăn li ti, áo thêm nếp gấp và bóng khối, để nhìn ra một người chứ không phải hai hình ghép.
+Quay mặt sang TRÁI, đứng thẳng cứng, hai chân sát nhau, hai tay duỗi ra trước như ảnh 1. Một nhân vật, nền xám trơn #808080, không bóng đổ, không hiệu ứng, cách mép ít nhất 50 px. Ảnh vuông 1536x1536.
+```
