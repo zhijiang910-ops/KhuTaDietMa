@@ -145,3 +145,5 @@ Thanh máu điện thoại dài thêm 12% (`--vbw` hệ số .84). Q Niệm Châ
 Lỗi do 9 khung thở bóp méo bằng code (khung 60–68): diện tích đầu tóc dao động 7.049→6.720, chạy 6 khung/giây. Nay `idle` chỉ còn khung 0, `tho()/nhipTho()` trong `hero_pm.js` dời nguyên khối đầu, tóc, vai, tay theo điểm ảnh nguyên, chỉ bụng tới vạt áo nén. Không dùng lại kiểu bóp méo khung để giả cử động. Khung 60–68 còn nằm trong atlas nhưng không dùng.
 
 **Link chơi thử GitHub (01/01/2027, chủ game duyệt):** https://zhijiang910-ops.github.io/KhuTaDietMa/v2/ ; `main` có `pages-2.yml` dựng từ remake-2.0, nhánh này có `goi-pages-2.yml` gọi nó sau mỗi lần đẩy game. Bản cũ vẫn ở gốc.
+
+**HUD mọi máy:** sửa HUD trong trận xong chạy `node cong_cu/claude/remake/hud_moi_may.js - 0/3` (1/3, 2/3): 23 cỡ máy có tai thỏ thật, báo đè, ra mép, lệch giữa.

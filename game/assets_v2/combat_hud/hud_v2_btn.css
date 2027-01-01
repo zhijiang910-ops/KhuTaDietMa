@@ -32,7 +32,7 @@ html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(3){--c:44;
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(2){--c:44;--cx:150;--cy:82}/* F */
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(5){--c:44;--cx:150;--cy:32}/* V */
 html[data-hud="v2"] body #hud#hud #vbars{left:var(--gx)!important;right:auto!important;transform:none!important;width:var(--vbw)!important;bottom:calc(33px + var(--sb) - var(--vbw)*.074)!important}
-html[data-hud="v2"] body #hud#hud #godBtn{--d:calc(44*var(--k));--b:calc(33 - 22*var(--k));bottom:calc(var(--b)*1px + var(--sb))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 12px*var(--k))!important}
+html[data-hud="v2"] body #hud#hud #godBtn{--d:calc(44*var(--k));--b:calc(33 - 22*var(--k));bottom:calc(var(--b)*1px + var(--sb))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 14px*var(--k))!important}
 html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{--d:calc(25*var(--k))!important;--b:calc(33 - 6*var(--k))!important;bottom:calc(var(--b)*1px + var(--sb))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 67px*var(--k))!important}
 html[data-hud="v2"] body #hud#hud #skills .skr.s2:has(.au2)>.sk.au.au1{--b:calc(33 - 20*var(--k))!important}
 html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au2{--b:calc(33 + 10*var(--k))!important}
@@ -60,8 +60,8 @@ html[data-hud="v2"] body #hud#hud #godBtn #godMeter{translate:0 -3px}
 
 /* màn hẹp: ô AUTO lên trên nút Thần Giáng để thanh máu đủ dài mà vẫn đúng giữa */
 @media (pointer:coarse) and (max-width:930px),(max-height:520px) and (max-width:930px){
-html[data-hud="v2"] body #hud#hud{--sau:62px}
-html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{left:calc(var(--gx) + var(--vbw) + 12px*var(--k) + 9.5px*var(--k))!important;--b:calc(33 + 27*var(--k))!important}
+html[data-hud="v2"] body #hud#hud{--sau:65px}
+html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{left:calc(var(--gx) + var(--vbw) + 14px*var(--k) + 9.5px*var(--k))!important;--b:calc(33 + 27*var(--k))!important}
 html[data-hud="v2"] body #hud#hud #skills .skr.s2:has(.au2)>.sk.au.au1{--b:calc(33 + 27*var(--k))!important}
 html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au2{--b:calc(33 + 56*var(--k))!important}
 }
@@ -72,3 +72,6 @@ html[data-hud="v2"] body #hud#hud #topRow #curRow#curRow{align-self:flex-start!i
 html[data-hud="v2"] body #hud#hud #killbox{margin-top:-16px!important}
 }
 @media (max-height:300px) and (max-width:930px){html[data-hud="v2"] body #hud#hud{--sau:78px}}
+@media (pointer:coarse) and (max-width:600px),(max-height:520px) and (max-width:600px){html[data-hud="v2"] body #hud#hud{--k:.76;--sau:78px}}
+@media (pointer:coarse) and (max-width:700px),(max-height:520px) and (max-width:700px){html[data-hud="v2"] body #hud#hud #vbars .vr.hp .vt>span.vt1,html[data-hud="v2"] body #hud#hud #vbars .vr.hp .vt>span{font-size:10px!important}html[data-hud="v2"] body #hud#hud #vbars .vr.mp .vt>span{font-size:8px!important}}
+@media (pointer:coarse) and (max-width:600px),(max-height:520px) and (max-width:600px){html[data-hud="v2"] body #hud#hud #godBtn #godTxt#godTxt{font-size:8px!important;padding:1px 3px!important}}
