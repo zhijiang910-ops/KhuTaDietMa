@@ -31,8 +31,8 @@
       }
     }
   };
-  var AV4 = (function () { var m = /[?&]av4=([1-6])/.exec(Q); if (m) return +m[1]; try { var o = JSON.parse(localStorage.getItem(window.__KT_SAVE_KEY || 'ktdm2') || localStorage.getItem('tdst') || 'null'), av = o && o.prof && +o.prof.avatar; if (av > 0) return ((av - 1) % 6) + 1; } catch (e) {} return 1; })();/* mặc định: theo avatar trong hồ sơ (1..6, avatar >6 quay vòng); ?av4=N chỉ để thử */
-  var AV4_FILES = ['av01_dao_si_tru_ta', 'av02_bach_phat_cam_dao', 'av03_vo_muc_kiem_khach', 'av04_huyen_thiet_vo_gia', 'av05_dao_y_duoc_su', 'av06_truc_lap_hiep_khach'];
+  var AV4 = (function () { var m = /[?&]av4=([1-4])/.exec(Q); if (m) return +m[1]; try { var o = JSON.parse(localStorage.getItem(window.__KT_SAVE_KEY || 'ktdm2') || localStorage.getItem('tdst') || 'null'), av = o && o.prof && +o.prof.avatar; if (av > 0) return ((av - 1) % 4) + 1; } catch (e) {} return 1; })();/* mặc định: theo avatar trong hồ sơ (1..4, avatar >4 quay vòng); ?av4=N chỉ để thử */
+  var AV4_FILES = ['pm_duoi_ngua','pm_dau_cao','pm_toc_bac','pm_che_mat'];
 
   /* ---------- tiện ích ---------- */
   var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
@@ -437,7 +437,7 @@
     S.av4k = (tr && tr.getBoundingClientRect().width > 0) ? av4Key() : '';
   }
   function av4Cur() { /* avatar đang chọn trong hồ sơ: đổi nhân vật là đổi ngay, không chờ tải lại trang */
-    if (/[?&]av4=[1-6]/.test(Q)) return AV4; try { var p = window.TDST && TDST.prof && TDST.prof(); if (p && +p.avatar > 0) return ((+p.avatar - 1) % 6) + 1; } catch (e) {} return AV4;
+    if (/[?&]av4=[1-4]/.test(Q)) return AV4; try { var p = window.TDST && TDST.prof && TDST.prof(); if (p && +p.avatar > 0) return ((+p.avatar - 1) % 4) + 1; } catch (e) {} return AV4;
   }
   function av4Apply() {
     if (!AV4) return; AV4 = av4Cur();
@@ -445,7 +445,7 @@
     a.classList.add('av4');
     var i = b.querySelector('.av4i');
     if (!i) { i = document.createElement('img'); i.className = 'av4i'; i.alt = ''; b.appendChild(i); }
-    var want = BASE + 'avatar_v4/' + AV4_FILES[AV4 - 1] + '.webp' + V;
+    var want = BASE + 'avatar_v4/' + AV4_FILES[AV4 - 1] + '.webp?v=0101pm';
     if (i.getAttribute('src') !== want) i.src = want;
     if (!b.querySelector('.av4v')) { var vg = document.createElement('i'); vg.className = 'av4v'; b.appendChild(vg); }
     var bd = b.querySelector('.av4bd'); if (bd) bd.remove(); /* ổ cấp đã in sẵn trong ảnh composite */

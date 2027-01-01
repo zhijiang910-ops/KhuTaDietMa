@@ -22,7 +22,7 @@ if(matchMedia('(any-pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.te
 <script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+(f.indexOf("_btn")>0||f==="art_v2.css"?"?v=0101v":"?v=0101d");document.head.appendChild(l)}
 if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0101u";s.async=false;document.head.appendChild(s)}
 if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)css("combat_hud/hud_v2_joy.css");if(off.indexOf("btn")<0)css("combat_hud/hud_v2_btn.css")}catch(e){}})();</script>
-<script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=0101tm";s.async=false;document.head.appendChild(s)})();</script>
+<script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=0101pm";s.async=false;document.head.appendChild(s)})();</script>
 <link rel="preload" as="image" href="assets/ui/creation/nen-dien.webp">
 <link rel="preload" as="image" href="assets/ui/lobby/sanh_nen.webp"><link rel="preload" as="image" href="assets_v2/phuc_ma/dung.webp"><link rel="preload" as="image" href="assets/ui/loading/logo.webp">
 <script>
@@ -11733,7 +11733,7 @@ const SECT_WEAPON={maoson:'kiem',phucma:'truong',thiencuong:'quyen',truyhon:'cun
 function profWeapon(){const P0=prof();return P0&&P0.sect&&SECT_WEAPON[P0.sect]||'kiem'}
 /* 25/11 (chủ game: lấy lại hình avatar cũ + giữ 6 chân dung hiện tại): avatar 1-8 = tấm ảnh nhỏ cũ (avatar-nam/nu.webp, 4x2 ô), 9-14 = chân dung 6 phái */
 /* 01/01 một bộ avatar duy nhất: 6 chân dung V4 (assets_v2/ttl/avatar_v4), dùng chung tạo nhân vật, sảnh, trận. Bộ 10 hình cũ đã xóa. */
-const AV4_LB=['av01_dao_si_tru_ta','av02_bach_phat_cam_dao','av03_vo_muc_kiem_khach','av04_huyen_thiet_vo_gia','av05_dao_y_duoc_su','av06_truc_lap_hiep_khach'],AV4_URL=n=>'assets_v2/ttl/avatar_v4/'+AV4_LB[((+n||1)-1)%6]+'.webp?v=1212av3',AV4_IM={};function av4Img(n){const k=((+n||1)-1)%6;if(!AV4_IM[k]){const im=AV4_IM[k]=new Image();im.onload=()=>{const q=prof();if(q&&!$('#lobby').hidden)paintLobbyAvatar(q);if(G)paintAva()};im.src=AV4_URL(k+1)}return AV4_IM[k]}
+/* 01/01/2027 ảnh đại diện theo phái: thêm phái = thêm tên vào AV4_LB (cuối mảng, cả trong ttl.js) và số thứ tự vào SECT_AV */const SECT_AV={thiencuong:[1,2,3,4]},avCua=k=>SECT_AV[k]||SECT_AV.thiencuong;const AV4_LB=['pm_duoi_ngua','pm_dau_cao','pm_toc_bac','pm_che_mat'],AV4_URL=n=>'assets_v2/ttl/avatar_v4/'+AV4_LB[((+n||1)-1)%4]+'.webp?v=0101pm',AV4_IM={};function av4Img(n){const k=((+n||1)-1)%4;if(!AV4_IM[k]){const im=AV4_IM[k]=new Image();im.onload=()=>{const q=prof();if(q&&!$('#lobby').hidden)paintLobbyAvatar(q);if(G)paintAva()};im.src=AV4_URL(k+1)}return AV4_IM[k]}
 const SECT_HIDDEN=[];/* 05/12 chủ game: ẨN hẳn Câu Hồn Điện và Bạch Cốt Uyên (không hiện ở màn tạo nhân vật, Luyện Công, Tàng Bảo Các). Mở lại: xóa khóa khỏi mảng này. Hồ sơ đã tạo bằng 2 phái này vẫn chơi được. */
 const SECT_KEYS=['maoson','thiencuong','phucma','truyhon'].filter(k=>!SECT_HIDDEN.includes(k));/* 29/11 thứ tự hiển thị theo chủ game; khóa giữ tên cũ (doanhon=Đoạn Hồn Cốc, phucma=Phá Sát Môn, huyenlinh=Cửu U Tông, truyhon=Truy Nguyệt Các) */
 /* 25/11 (chủ game): chỉ MỞ Kiếm (Mao Sơn) + Quyền (Thiên Cương) khi tạo nhân vật; 4 phái còn lại khóa, hiện hình ổ khóa (assets/ui/khoa.png). Bộ chiêu Đao/Trượng/Quạt/Cung vẫn nằm trong code; hồ sơ ĐÃ có phái bị khóa vẫn chơi được (sectOpen). Mở lại: thêm khóa phái vào SECT_OPEN. */
@@ -11742,7 +11742,7 @@ const LOCK_IMG='<img class="lkimg" src="assets/ui/khoa.png" alt="khóa" width="1
 const SECT_AVATAR_IMGS={nam:{},nu:{}};
 /* 25/11 (chủ game): bỏ ô avatar 9-14 (chân dung phái); không nạp ảnh phai-*.webp nữa */
 const sectOfAvatar=n=>null;/* 26/11: lưới avatar nam 13 ô (5 cột), nữ 8 ô (4 cột) */
-const AVG={nam:{c:2,r:3,n:6},nu:{c:2,r:3,n:6}};
+const AVG={nam:{c:2,r:3,n:4},nu:{c:2,r:3,n:4}};
 /* 24/11: bỏ 8 avatar cũ (chủ game). Hồ sơ cũ có avatar 1-8 tự chuyển sang avatar Mao Sơn Phái (9). */
 function avatarIndex(value){return Number.isInteger(value)&&value>=1&&value<=14?value:0}
 function drawPlayerAvatar(g,gender,value,size){
@@ -11760,7 +11760,7 @@ const cr={name:'',gender:'nam',weapon:'kiem',view:'kiem',hair:'duoi',hairI:0,hai
 function avatarPosition(index,g){const a=AVG[g||'nu'];return (index%a.c)*100/(a.c-1)+'% '+Math.floor(index/a.c)*100/(a.r-1)+'%'}
 /* 25/11: avatar TỰ CHỌN (6 chân dung, chỉ số 9–14), tách khỏi môn phái; môn phái chỉ quyết định vũ khí và bộ chiêu */
 function setCreateSect(k){if(!SECTS[k]||!sectOpen(k))k='thiencuong';cr.sect=k;loadSectAssets(k,'icons')}/* chọn phái → tải icon + VFX của phái đó (một lần) */
-function renderCreateAvatars(){const g=cr.gender,cur=cr.avatars[g]||1;const box=$('#crAvatars');if(!box)return;box.style.setProperty('grid-template-columns','repeat('+AVG[g].c+',minmax(0,1fr))','important');box.innerHTML=Array.from({length:AVG[g].n},(_,i)=>{const n=i+1;return `<button type="button" class="tnAv" data-av="${n}" aria-pressed="${((cur-1)%6)+1===n}" aria-label="Ảnh đại diện ${n}" style="background-image:url('${AV4_URL(n)}')"></button>`}).join('')}
+function renderCreateAvatars(){const g=cr.gender,cur=cr.avatars[g]||1;const box=$('#crAvatars');if(!box)return;const ds=avCua(cr.sect);if(!ds.includes(((cur-1)%4)+1))cr.avatars[g]=ds[0];box.innerHTML=ds.map(n=>{const cur=cr.avatars[g];return `<button type="button" class="tnAv" data-av="${n}" aria-pressed="${((cur-1)%4)+1===n}" aria-label="Ảnh đại diện ${n}" style="background-image:url('${AV4_URL(n)}')"></button>`}).join('')}
 function wIconHTML(k){const w=WICON[k]||{};if(w.src)return `<img src="${w.src}" alt="">`;const ci=w.g||0;return `<span class="gi" style="background-position:${-(ci%10)*100}% ${-((ci/10)|0)*100}%"></span>`}
 /* nền màn tạo nhân vật: người chơi chọn (lưu máy) */
 

@@ -18,7 +18,7 @@ const start=(pg,sw=1)=>pg.evaluate(sw=>{E('newRun(true)');E(`startWave(${sw})`);
   ok('Bấm Tạm dừng lúc đang chuyển cảnh: chuyển xong trận vẫn đứng yên sau menu',f.a.menu&&f.c.menu&&f.c.p&&f.d===0,f);
   const n=await pg.evaluate(()=>{const P=TDST.P,o={};document.querySelector('#pause').hidden=true;P.inv=0;P.hp=50;E('hurtPlayer(NaN,null)');o.hurt=P.hp;P.hp=50;P.hp=NaN;o.set=P.hp;P.hp=50;P.mp=20;P.mp-=undefined;o.mp=P.mp;const e=TDST.G.enemies.find(e=>!e.dead)||TDST.spawnEnemy('can',P.x+90,P.y);const h=e.hp;E('window.__e=G.enemies.find(e=>!e.dead);hit(__e,NaN,H({}),P.x,P.y)');o.ehp=e.hp===h;o.dmg=Number.isFinite(TDST.G.dmgDealt);return o});
   ok('NaN không lọt vào máu, nội lực, máu quái, tổng sát thương',n.hurt===50&&n.set===50&&n.mp===20&&n.ehp&&n.dmg,n);
-  const k=await pg.evaluate(()=>{dispatchEvent(new KeyboardEvent('keydown',{code:'KeyD'}));dispatchEvent(new Event('blur'));const paused=TDST.G.paused;E("if(G.paused)togglePause()");TDST.P.kx=0;stp(30);const x=TDST.P.x;stp(30);return{paused,di:Math.abs(TDST.P.x-x)}});
+  const k=await pg.evaluate(()=>{dispatchEvent(new KeyboardEvent('keydown',{code:'KeyD'}));dispatchEvent(new Event('blur'));const paused=TDST.G.paused;E("if(G.paused)togglePause()");TDST.P.kx=0;/* dọn quái: đòn đấm tự lao tới quái vài px, không phải kẹt phím */TDST.G.enemies.length=0;stp(30);TDST.G.enemies.length=0;const x=TDST.P.x;stp(30);return{paused,di:Math.abs(TDST.P.x-x)}});
   ok('Mất tiêu điểm: tự dừng và không kẹt phím chạy',k.paused&&k.di<1,k);
   ok('Không lỗi trang',errs.filter(e=>!/404|Failed to load|NaN/.test(e)).length===0,errs.filter(e=>!/404|Failed to load|NaN/.test(e)).slice(0,3));await b.close()})(),
  (async()=>{const {b,pg}=await open();await pg.evaluate(f=>E(f),FAST);await start(pg);

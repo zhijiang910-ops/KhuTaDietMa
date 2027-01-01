@@ -288,3 +288,8 @@ Mỗi ô là một nam thanh niên trấn tà, chụp từ ngực trở lên, m�
 Biểu cảm: lạnh, tập trung, mỗi người một vẻ, không cười.
 Nền mỗi ô: màu xanh đen rất tối, phẳng, không cảnh vật. Ánh sáng lạnh từ trên trái, một vệt viền ấm mảnh bên phải như nhân vật ảnh 1.
 Cấm: tả thực, tranh sơn dầu, khung viền, chữ, vũ khí, găng đồng, tay che mặt, máu, hào quang, khói, hai người giống mặt nhau.
+
+## Ảnh đại diện (đã chốt 01/01/2027)
+- Phục Ma Tự dùng `ANH_DAI_DIEN_PHUC_MA.png`: đuôi ngựa, đầu cạo, tóc bạc, che mặt. Cắt bằng `cong_cu/claude/anh_dai_dien.py`.
+- `ANH_DAI_DIEN_6.png` để dành: số 3 (bịt mắt bùa) và 6 (búi tóc) hợp Mao Sơn, chưa đưa vào game.
+- Mỗi phái mới làm một bảng bốn ảnh như Phục Ma: cùng áo của phái, khác đầu tóc.
