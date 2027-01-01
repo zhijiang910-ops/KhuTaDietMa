@@ -242,3 +242,5 @@ HÀNG 3:
 
 Ảnh 1536x1024, 3 cột 3 hàng đều nhau, nền xanh thuần #00FF00 phẳng, không kẻ ô. Mỗi hình nằm gọn trong ô, cách mép ô ít nhất 20 px. Mép hình sắc, đặc màu, không mờ trong suốt, không quầng sáng. Không dùng xanh lá trong hình. Không người, không gậy, không chữ.
 ```
+
+**Bước 6 đạt:** `KHI_CON_6.png`, đã ráp (`NK.khi`, `khi_con.webp`). Không cho cầm gậy.

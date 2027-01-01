@@ -45,4 +45,14 @@
     if (P.moving) return [7 + Math.floor((P.runPh || 0) / 30) % 4, 0];
     return [0, 0, Math.sin(t * 3.2) * .006];
   };
+  /* Khỉ con (chiêu thổi lông): 0 ngồi, 1 chạy duỗi, 2 chạy co, 3 nhảy vồ, 4 cào, 5 cắn */
+  var K = [[0,0,110,107,61.9,103.8],[112,0,149,98,83.3,94.5],[263,0,114,100,60.8,97.5],[379,0,133,112,65.5,121.9],[514,0,128,119,56.2,115.9],[644,0,127,118,61.4,114.5]], ki = null;
+  N.khiTai = function () { if (!ki) { ki = new Image(); ki.src = 'assets_v2/ngo_khong/khi_con.webp?v=1'; } return ki; };
+  N.khi = function (c, a, t, al) {
+    var im = N.khiTai(); if (!im.complete || !im.naturalWidth) return; var i = 0, up = 0, q;
+    if (a.atkT > 0) { q = 1 - a.atkT / .5; if (q < .22) i = 2; else if (q < .5) { i = 3; up = 12 * Math.sin(Math.PI * (q - .22) / .28); } else i = Math.floor((t + a.ph) * 1.7) & 1 ? 5 : 4; }
+    else if (a.mv) { q = (t + a.ph) * 5.5 % 1; i = q < .5 ? 1 : 2; up = 5 * Math.abs(Math.sin(Math.PI * 2 * q)); }
+    var k = K[i]; c.save(); c.globalAlpha *= al; c.fillStyle = 'rgba(0,0,0,.32)'; c.beginPath(); c.ellipse(a.x, a.y, 15 - up * .3, 4.6, 0, 0, 7); c.fill();
+    c.imageSmoothingEnabled = true; c.translate(a.x, a.y + 1 - up); c.scale((a.f < 0 ? -1 : 1) / S, 1 / S); c.drawImage(im, k[0], k[1], k[2], k[3], -k[4], -k[5], k[2], k[3]); c.restore();
+  };
 })();

@@ -26,3 +26,10 @@ im=Image.fromarray(tach(Image.open(N+'MASTER_NGO_KHONG.png')),'RGBA');b=(1108,43
 g=im.rotate(90-ang,Image.BICUBIC,center=b).crop((b[0]-36,b[1]-60,b[0]+36,b[1]+140));bb=g.getchannel('A').point(lambda v:255*(v>40)).getbbox();g=g.crop(bb);g.save(G+'/game/assets_v2/ngo_khong/gay.webp',quality=92,method=6);print('gay',g.size)
 # Chân dung nút Thần Giáng: cắt nửa trên MASTER, nền trong
 im=Image.fromarray(tach(Image.open(N+'MASTER_NGO_KHONG.png')),'RGBA').crop((300,130,920,750)).convert('RGBa').resize((320,320),Image.LANCZOS).convert('RGBA');im.save(G+'/game/assets/ui/ava_wukong.webp',quality=90,method=6)
+# Khỉ con: một hàng 6 khung, 2 px tấm = 1 px thế giới, đứng hai chân cao ~58
+ds,_=cac_dang(N+'KHI_CON_6.png',6);KN=[(255,430),(790,420),(1300,424),(250,950),(735,950),(1268,950)];k=.274;x=0;R=[];M=[]
+for (im,h),(ax,ay) in zip(ds,KN):
+    h=(h[0]-3,h[1]-3,h[2]+3,h[3]+3);c=im.crop(h).convert('RGBa');c=c.resize((round(c.width*k),round(c.height*k)),Image.LANCZOS).convert('RGBA');M.append([x,0,c.width,c.height,round((ax-h[0])*k,1),round((ay-h[1])*k,1)]);R.append((c,x));x+=c.width+2
+T=Image.new('RGBA',(x,max(c.height for c,_ in R)))
+for c,x in R:T.paste(c,(x,0))
+T.save(G+'/game/assets_v2/ngo_khong/khi_con.webp',quality=90,method=6);print('KHI',T.size,json.dumps(M,separators=(',',':')))
