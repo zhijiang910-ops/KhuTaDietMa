@@ -5800,6 +5800,7 @@ html body #lbm#lbm#lbm #lbmB .amPopHd{border-bottom:1px solid rgba(184,132,70,.5
 html body #lbm#lbm#lbm #lbmB :is(.amStagePlq em,.amPopPosterRib){border:0!important;border-radius:0!important;background:none!important;color:#d8a75c!important;box-shadow:none!important}html body #lbm#lbm#lbm #lbmB .amPopPosterRib{background:rgba(104,24,14,.9)!important;color:#ffe3a6!important}html body #lbm#lbm#lbm #lbmB .amPopTog{color:#d8a75c!important;text-decoration:underline;text-underline-offset:3px}
 html body #lbm#lbm#lbm #lbmB .amPopX{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#f0d9a8!important}
 @media (max-width:700px){html body #lbm#lbm#lbm #lbmB .lvkflt button{font-size:9px!important}}
+html body #lbm#lbm#lbm #lbmB .amRewIt i.icH{background:var(--ic-hon) center/88% no-repeat!important}html body #lbm#lbm#lbm #lbmB .amStagePlq b{white-space:normal!important;overflow:visible!important;font-size:max(10px,calc(var(--u)*23))!important}
 /* Hành Nang: chi tiết món, tổng cộng, ô tiền */
 html body #inv#inv#inv :is(.ipDetPanel,.gtip,.eqc,.pchip){border-color:transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important}
 html body #inv#inv#inv .ipDetPanel{border:1px solid rgba(184,132,70,.38)!important;background:rgba(9,10,13,.66)!important}
@@ -12076,8 +12077,8 @@ function renderAM(){$('#lbmT').textContent='Bí Cảnh';
   const list=isAll18?r.rows():r.mainRows();
   const stageRows=list.map(st=>{
    const done=r.open&&st.n<=best,isCur=r.open&&st.n===cp;
-   const badge=done?'Đã vượt':isCur?'Mốc hiện tại':r.id==='suda'?('Ải '+st.n+'/3'):(st.boss?'Trùm Chính':'Tầng '+st.n);
-   return `<div class="amStagePlq${isCur?' cur':''}${done?' done':''}"><i>${st.boss?'☠':st.n}</i><div><b>${st.title}</b><small>${st.sub}</small></div><em>${badge}</em></div>`;
+   const badge=done?'Đã vượt':isCur?'Mốc hiện tại':r.id==='suda'?('Ải '+st.n+'/3'):'';
+   return `<div class="amStagePlq${isCur?' cur':''}${done?' done':''}"><i>${st.boss?'☠':st.n}</i><div><b>${st.title}</b><small>${st.sub}</small></div>${badge?`<em>${badge}</em>`:''}</div>`;
   }).join('');
   const cpMapName=(MAPS[amFloor(cp).map]&&MAPS[amFloor(cp).map].name)||'U Minh';
   const subInfo=r.id==='dia'
