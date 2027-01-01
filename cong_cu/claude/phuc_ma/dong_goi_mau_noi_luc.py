@@ -16,7 +16,8 @@ al=np.array(Image.fromarray((fg*255).astype('uint8')).filter(ImageFilter.Gaussia
 Image.fromarray(np.dstack([a,al]).astype('uint8')).save(R+'mn_khung.webp',quality=92,method=6)
 d=255*(np.array(Image.open('nguon/phuc_ma_v8/goc/thanh_tien_do/bon_ruot.png').convert('RGB').crop((32,558,1504,708)))/255.)**.78
 lam=np.dstack([d[...,0]*.12+d[...,1]*.9,d[...,0]*.5+d[...,1]*.55,d[...,0]*1.02+12]).clip(0,255);W,OV=1158,80
-for ten,src,H in(('mau',d,s0-t),('noi',lam,b-s1)):
+v=(np.array(Image.open('nguon/phuc_ma_v8/goc/thanh_tien_do/bon_ruot.png').convert('RGB').crop((32,76,1504,227)).resize((1472,150)))/255.).max(-1)**.6;vang=np.dstack([v*255,v*216,v*128])
+for ten,src,H in(('khien',vang,s0-t),('mau',d,s0-t),('noi',lam,b-s1)):
     w=round(1472*H/150);q=np.array(Image.fromarray(src.astype('uint8')).resize((w,H),Image.LANCZOS)).astype(float);o=np.zeros((H,W+w,3));x=0
     while x<W:
         k=np.ones(w)

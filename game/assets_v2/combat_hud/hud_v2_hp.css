@@ -15,3 +15,5 @@ html[data-hud="v2"] #hud #vbars .vr.hp .vt>span{font-size:max(9px,88cqh)!importa
 html[data-hud="v2"] #hud #vbars .vr.mp .vt>span{font-size:max(7.5px,84cqh)!important;z-index:3}
 /* màn rất nhỏ: thanh không ngắn dưới 200px */
 html[data-hud="v2"] body #hud #vbars{width:max(200px,var(--vbw))!important}
+/* khiên: ruột vàng đặc */
+html[data-hud="v2"] body #hud #vbars .vr.hp .vt .tr i.shd.shd#hpshd{background:url(mn_khien.webp?v=1) 0 0/100cqw 100% no-repeat!important;opacity:.95!important}
