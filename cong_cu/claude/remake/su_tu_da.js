@@ -1,0 +1,11 @@
+// Sư Tử Đá trong trận: ghi khung nào hiện ở pha nào, chụp từng nhịp. node su_tu_da.js <thư mục ra>
+const L=require('../rec_lib'),fs=require('fs');(async()=>{const O=process.argv[2];fs.mkdirSync(O,{recursive:true});const {b,pg,errs}=await L.open(require('path').resolve(__dirname+'/../../../game'),{gender:'nam',w:852,h:393,dsf:2,compat:false});
+await pg.addInitScript(()=>{const o=JSON.parse(localStorage.getItem('tdst'));o.prof.sect='thiencuong';o.prof.weapon='quyen';localStorage.setItem('tdst',JSON.stringify(o))});
+await pg.goto('http://game.test/?hw=1');await pg.waitForTimeout(2500);await pg.evaluate(()=>TDST.EV("newRun(true);startWave(2)"));for(let i=0;i<60;i++){await pg.waitForTimeout(200);if(await pg.evaluate(()=>!window.__LOADING&&TDST.G&&TDST.G.state==='play'))break}
+await pg.evaluate(()=>{clearInterval(window.__auto);const G=TDST.G,P=TDST.P;G.ttlHold=0;G.enemies.length=0;window.X0=P.x;window.Y0=P.y;TDST.EV("spawnEnemy('choda',P.x+260,P.y+20)");window.C=G.enemies[0];C.hp=C.mhp=1e6;
+ window.buoc=n=>{for(let i=0;i<n;i++){G.evT=1e9;G.spawnQ=[];P.kit.basic.cd=1e9;P.hongCd=99;P.hp=TDST.S.hp;P.inv=9;P.hurt=0;for(const s of P.kit.act)s.cd=99;for(const e of G.enemies)if(e!==C)e.dead=true;P.x=X0;P.y=Y0;__step(1000/60)}};const d0=CanvasRenderingContext2D.prototype.drawImage;});
+await pg.waitForTimeout(600);let k=0;const dem={};
+for(let i=0;i<150;i++){await pg.evaluate(()=>buoc(3));const s=await pg.evaluate(()=>{const e=C,d=Math.round(Math.hypot(e.x-X0,e.y-Y0));return [e.st,e._gan?'gan':'xa',e._gk||0,d].join(' ')});const p=s.split(' ').slice(0,3).join('_');dem[p]=(dem[p]||0)+1;if(dem[p]<=(p.startsWith('move')?6:3)&&k<40){k++;await pg.screenshot({path:`${O}/${String(k).padStart(2,'0')}_${p}.png`,clip:{x:852/2-210,y:393/2-130,width:420,height:220}})}}
+console.log(JSON.stringify(dem));await pg.evaluate(()=>{C.stun=.5;buoc(3)});await pg.screenshot({path:O+'/90_trung.png',clip:{x:216,y:66,width:420,height:220}});
+await pg.evaluate(()=>{C.hp=1;window.Q=C;TDST.EV("hit(Q,999,H({}),P.x,P.y)");buoc(5)});await pg.screenshot({path:O+'/91_nut.png',clip:{x:216,y:66,width:420,height:220}});await pg.evaluate(()=>buoc(30));await pg.screenshot({path:O+'/92_vo.png',clip:{x:216,y:66,width:420,height:220}});
+console.log(errs.filter(e=>!/404|Failed/.test(e)));await b.close()})()

@@ -38,10 +38,12 @@
       if (s === 'thu') return n === 'dap' ? (u < 0.55 ? 5 : 14) : n === 'phun' ? (u < 0.8 ? 9 : 14) : E && u > 0.5 ? 18 : 7;
       return null;
     } };
-  /* Chó Đá Giữ Làng: 2-5 phi, 6 ép sát đất, 7 vồ, 8 đáp. goc: từ đất tới bờm */
-  D.choda = { src: 'cho_da', cao: 62, goc: 113, f: [[0,0,168,118,-82,-117],[170,0,166,119,-84,-117],[338,0,187,113,-95,-120],[527,0,168,126,-85,-125],[697,0,169,123,-85,-122],[0,128,166,120,-85,-119],[168,128,173,117,-77,-115],[343,128,178,117,-86,-125],[523,128,160,123,-81,-121],[685,128,171,135,-80,-135],[0,265,171,137,-83,-135],[173,265,175,79,-84,-79]],
-    dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 88, buoc: 15,/* đổi khung theo quãng chạy thật: chậm thì bước chậm */
-    khung: function (e) { return e.stun > 0 ? 9 : e.st === 'wind' ? (e._gan ? 5 : 6) : e.st === 'dash' ? 7 : e.st === 'thu' ? 8 : null; } };
+  /* Sư Tử Đá (Chó Đá Giữ Làng), bộ 19 khung, đóng gói bằng dong_goi_su_tu.py (script tự ghi khối này). goc: từ đất tới bờm */
+  D.choda = { src: 'su_tu_da', cao: 62, goc: 169, f: [[0,0,261,188,-128,-187],[263,0,236,183,-116,-194],[501,0,245,201,-116,-200],[748,0,268,203,-126,-202],[1018,0,275,167,-132,-196],[0,205,260,191,-131,-190],[262,205,245,195,-117,-194],[509,205,242,212,-118,-211],[753,205,270,199,-119,-198],[1025,205,269,199,-124,-198],[0,419,258,232,-116,-231],[260,419,272,201,-119,-199],[534,419,265,178,-126,-176],[801,419,259,172,-119,-171],[1062,419,285,189,-122,-219],[0,653,256,183,-111,-181],[258,653,264,211,-131,-209],[524,653,262,178,-117,-176],[788,653,262,116,-122,-114]],
+    dung: [0, 0], di: [1, 2, 3, 4, 5, 6], danh: [13, 14, 15], dau: 16, vo: [17, 18], nhip: 80, buoc: 15,/* đổi khung theo quãng chạy thật: chậm thì bước chậm; 6 khung = 90 px một vòng phi */
+    khung: function (e) { if (e._gst !== e.st) { if (e.st === 'wind' && e._gan) e._gk = (e._gk || 0) + 1; e._gst = e.st; } var g = e._gk % 2 ? 7 : 10, u;/* đòn gần: cào rồi nện, thay phiên */
+      if (e.stun > 0) return 16; if (e.st === 'wind') return e._gan ? g : 13; if (e.st === 'dash') return 14; if (e.st !== 'thu') return null;
+      if (e._gan) { u = 0.55 - e.stT; return u < 0.2 ? g + 1 : g + 2; } return e.stT > 0.3 ? 15 : 12; } };
   S.co = function (t) { return !!D[t]; };
   S.load = function (types, pend) {
     if (S.on) types.forEach(function (t) { var d = D[t]; if (!d || d.img) return; var i = d.img = new Image(); if (pend) pend.add(i);
@@ -74,7 +76,7 @@
     if (e._qs === 'wind' && e.st !== 'wind') e._qa = G.t; if (e.artImpact != null && e.artImpact !== e._qi) { e._qi = e.artImpact; e._qa = G.t; } e._qs = e.st; var sau = e._qa != null ? G.t - e._qa : 9;/* vừa ra đòn xong: giữ khung nện rồi thu */
     var kr = d.khung ? d.khung(e, G) : null;
     if (kr != null) { i = kr; }
-    else if (d.khung) { var di = (e._qv || 0) > 12 && G.t - e._qm < 0.3; i = di ? (d.nang && d.f.length > 16 ? [2, 19, 3, 19] : d.di)[Math.floor(d.buoc ? (e._qd || 0) / d.buoc : t / d.nhip) % 4] : d.dung[Math.floor(t / 520) % 2]; if (d.nang && di && i !== e._qb && i > 1) { G.shake = Math.max(G.shake, 2.2); var gm = G._giot || (G._giot = []); gm.push([e.x + (Math.random() - 0.5) * 60, e.y + 4 + (Math.random() - 0.5) * 16, 24 + Math.random() * 22, G.t, Math.random() < 0.5 ? -1 : 1]); if (gm.length > 40) gm.shift(); } e._qb = i; }
+    else if (d.khung) { var di = (e._qv || 0) > 12 && G.t - e._qm < 0.3; i = di ? (d.nang && d.f.length > 16 ? [2, 19, 3, 19] : d.di)[Math.floor(d.buoc ? (e._qd || 0) / d.buoc : t / d.nhip) % (d.nang ? 4 : d.di.length)] : d.dung[Math.floor(t / 520) % 2]; if (d.nang && di && i !== e._qb && i > 1) { G.shake = Math.max(G.shake, 2.2); var gm = G._giot || (G._giot = []); gm.push([e.x + (Math.random() - 0.5) * 60, e.y + 4 + (Math.random() - 0.5) * 16, 24 + Math.random() * 22, G.t, Math.random() < 0.5 ? -1 : 1]); if (gm.length > 40) gm.shift(); } e._qb = i; }
     else if (d.danh.length > 2 && sau >= 0 && sau < 0.42) i = d.danh[sau < 0.2 ? 1 : 2];
     else if (d.danh.length > 2 && (e.st === 'wind' || e.artStart != null)) i = d.danh[0];
     else if (e.demT != null) {/* đang đếm ngược: phồng, rung mạnh dần, sắp nổ thì há miệng */ var g = 1 - Math.max(0, e.demT) / 5; i = e.demT < 1.5 ? d.danh[Math.floor(G.t * 12) % 2] : d.di[Math.floor(t / d.nhip) % d.di.length]; sx = 1 + 0.12 * g + (0.02 + 0.06 * g) * Math.sin(G.t * (14 + 34 * g)); sy = 1 + 0.12 * g - (0.02 + 0.06 * g) * Math.sin(G.t * (14 + 34 * g)); }
