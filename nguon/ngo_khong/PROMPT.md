@@ -15,3 +15,18 @@ Chân: hai bàn chân chạm đất, gối hơi khuỵu, chân trước chân sa
 
 Ảnh vuông 1024x1024, nền xanh thuần #00FF00 phẳng, người quay sang phải, nằm giữa, thấy trọn lông trĩ, đuôi và hai đầu gậy, cách mép ít nhất 40 điểm ảnh. Không dùng màu xanh lá trên người. Không chữ, không khung, không bóng dưới chân, không lửa, không hào quang, không mây, không hiệu ứng, không pixel art.
 ```
+
+## Dáng gốc: chọn GOC_A (01/01/2027)
+Hai bản về: `GOC_A.png` (khăn đỏ, màu trầm), `GOC_B.png` (áo choàng, vàng chói). Thu về cỡ trận cạnh Phục Ma: A hợp tông hơn (độ rực 74, B 99, Phục Ma 51), nét mặt dữ hơn, không có áo choàng phải vẽ lại mỗi dáng. Điểm yếu của A: hai lông trĩ mảnh như sợi chỉ, thu nhỏ là mất. Sửa đúng chỗ đó rồi khóa làm master.
+
+```
+Ảnh 1 là Tôn Ngộ Không đã được chọn, dùng làm gốc. Ảnh 2 chỉ dùng để xem độ dày của lông trĩ trên đầu.
+
+Vẽ lại ảnh 1, GIỮ Y NGUYÊN mọi thứ: mặt, lông, mào vàng, vòng kim cô, khăn đỏ, giáp, tay, gậy, đuôi, chân, tư thế, cỡ người, vị trí trong khung, màu và viền. CHỈ sửa hai chỗ:
+
+1. Hai lông trĩ sau đầu: dày gấp khoảng bốn lần, rộng bằng chừng hai phần ba lông ở ảnh 2, có viền đen dày như phần còn lại, đỏ sẫm cùng màu khăn, gốc lông bọc vàng cũ cắm vào mào. Đúng HAI lông, cùng cong ra sau lưng rồi rủ xuống, đầu lông tù, không nhọn thành sợi. Dài ngang như ảnh 1 hoặc ngắn hơn chút, không chạm đuôi và khăn.
+2. Màu vàng toàn thân xỉn thêm một chút, như đồng cũ dùng lâu năm, không bóng loáng. Không tối đi phần mặt.
+
+Ảnh vuông, nền xanh thuần #00FF00 phẳng, thấy trọn lông trĩ, đuôi và hai đầu gậy. Không chữ, không khung, không bóng dưới chân, không lửa, không hào quang, không hiệu ứng.
+```
+Sau đó: bảng dáng chạy, rồi ba đòn đánh thường (bổ, đâm, đập xuống), dáng thổi lông, dáng trúng đòn.
