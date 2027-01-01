@@ -255,3 +255,6 @@ Màu: đồng cổ tối ngả nâu, khe chữ đen, cạnh trên bắt ánh tr�
 Nét: tranh vẽ kỹ, sắc cạnh, cùng cách vẽ với ảnh 2. Không kiểu 3D bóng nhựa, không hào quang, không khói, không lửa.
 Nền xanh lá phẳng #00FF00, logo nằm giữa, chừa lề mỗi bên ít nhất 8%, không bóng đổ xuống nền. Ảnh ngang 1536x1024.
 Cấm: chữ Hán, chữ phụ, khẩu hiệu, khung viền bao quanh, đầu lâu, mặt quỷ, người, máu, vàng chói, xanh lá trong logo.
+
+## Ô đồ và nút (01/01/2027, ĐÃ CHỌN O_NUT_1)
+Hai bộ chủ game gửi: O_NUT_1 (đồng nâu, nền đen), O_NUT_2 (ngả xám, nút ám xanh lá, không dùng). Dựng bằng `cong_cu/claude/o_nut.py` ra `game/assets/ui/khung/{o,o_chon,nut,nut_son}.webp`, gắn ở `<style id="oNut">`. Màu phẩm = gạch sáng dưới món.
