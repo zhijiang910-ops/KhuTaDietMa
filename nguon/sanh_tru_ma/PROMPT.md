@@ -291,5 +291,7 @@ Cấm: tả thực, tranh sơn dầu, khung viền, chữ, vũ khí, găng đồ
 
 ## Ảnh đại diện (đã chốt 01/01/2027)
 - Phục Ma Tự dùng `ANH_DAI_DIEN_PHUC_MA.png`: đuôi ngựa, đầu cạo, tóc bạc, che mặt. Cắt bằng `cong_cu/claude/anh_dai_dien.py`.
-- `ANH_DAI_DIEN_6.png` để dành: số 3 (bịt mắt bùa) và 6 (búi tóc) hợp Mao Sơn, chưa đưa vào game.
+- Mao Sơn dùng `ANH_DAI_DIEN_MAO_SON.png`: tóc bạc dài, bịt mắt bùa, nón lá khăn đỏ, búi tóc trâm. Chưa đưa vào game vì phái chưa mở; khi mở thì chạy `anh_dai_dien.py maoson`, thêm tên vào AV4_LB (index.html, ttl.js), `SECT_AV.maoson` và đổi số chia 4 thành 8.
+- Áo Mao Sơn lấy theo bảng này khi thiết kế nhân vật: đạo bào đen xanh, nẹp vàng nâu, quẻ Khôn vàng trên vai, cổ lót trắng ngà.
+- `ANH_DAI_DIEN_6.png`: bản thử trước, đã được hai bảng trên thay.
 - Mỗi phái mới làm một bảng bốn ảnh như Phục Ma: cùng áo của phái, khác đầu tóc.
