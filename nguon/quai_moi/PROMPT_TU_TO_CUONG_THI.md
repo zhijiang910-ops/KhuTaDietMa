@@ -19,9 +19,9 @@ LÀM RA CẢM GIÁC MẠNH HƠN bằng cách này:
 - Dáng chiếm chỗ: vai rộng, tà áo hoặc vật thần mở rộng, phần trên to hơn phần dưới.
 
 LUẬT CHUNG cho cả bốn:
-- NÉT như ảnh kèm: tranh vẽ mịn, viền đen dày ngoài, nét trong mảnh, tô bóng rõ khối, màu trầm. Không pixel, không hoạt hình dễ thương, không ảnh thật.
+- NÉT như ảnh kèm: tranh vẽ mịn, viền đen dày ngoài, nét trong mảnh, tô bóng rõ khối, màu trầm, TỐI NGANG ảnh kèm. Không pixel, không hoạt hình dễ thương, không ảnh thật.
 - Cổ đại Trung Hoa, thần thoại Sơn Hải Kinh. CẤM mọi thứ gợi ma cà rồng hay xác sống phương Tây: áo choàng cổ dựng, hở ngực khoe cơ bắp, mũ có cánh, da thối rữa.
-- Đầu chỉ khoảng 1/6 chiều cao. Có cổ, đầu nối với vai tự nhiên. Tô đen thành bóng vẫn phân biệt được bốn người.
+- Đầu ĐÚNG khoảng 1/6 chiều cao, không nhỏ hơn. Có cổ, đầu nối với vai tự nhiên. Tô đen thành bóng vẫn phân biệt được bốn người.
 - Hoa văn ít mà to, nhận ra được khi thu còn 240 px. Mặt phải rõ.
 - Nhìn nghiêng 3/4, quay mặt sang TRÁI, hai tay hai chân rõ ràng, không gì che mặt. Trọn người kể cả vật thần, cách mép ít nhất 60 px. Một nhân vật, nền xám trơn #808080, không bóng đổ, không khói, không tia sáng, không hiệu ứng rời. Ảnh vuông, độ phân giải cao nhất.
 
@@ -32,6 +32,21 @@ NGƯỜI THỨ NHẤT: HẬU KHANH, danh hiệu OÁN THI, quyền năng nguyền
 - Áo: giáp đồng cổ màu xanh rỉ ôm ngực và vai, ngoài khoác tang bào trắng ngà dài. Một mũi tên lớn còn cắm xuyên ngực, nó mặc kệ.
 - Tay phải cầm cây giáo lệnh dài bằng người. Tay trái giơ nhẹ ra trước, từ các ngón rủ xuống xâu thẻ xương khắc tên người sẽ chết.
 - Màu: trắng tang, đồng xanh rỉ, đen. Ánh sáng trong vết nứt: trắng lạnh. Không đỏ.
+```
+
+### Tin 1b: sửa Hậu Khanh mẫu 1 · kèm HAU_KHANH_mau1.png (ảnh 1) và HUYET_THI_VUONG_CHOT.png (ảnh 2)
+Đo mẫu 1: đầu 1/11 chiều cao (ở 240 px mặt còn 22 px), thân sáng 115 so với Hung Thi 56, bề ngang cả cánh khoảng 275 px. Dáng uy và ý vật thần đạt; cánh cong nhìn ra thiên thần.
+```
+Ảnh 1 là bản HẬU KHANH bạn vừa vẽ. Ảnh 2 là Hung Thi Tướng Quân, chuẩn nét vẽ, độ tối và cỡ đầu. Vẽ lại Hậu Khanh, GIỮ: dáng thẳng bình thản nhìn xuống, tóc trắng dài bay, dải tang trên trán, giáp đồng hoa văn Thương Chu, tang bào, mũi tên cắm ngực, cây giáo lệnh, xâu thẻ xương nguyền. SỬA sáu chỗ:
+
+1. ĐẦU QUÁ NHỎ. Đang khoảng 1/11 chiều cao, phải là 1/6: đầu to gần gấp đôi, thân và chân rút ngắn lại cho chắc. Vai rộng khoảng 2,5 lần bề ngang đầu, cổ ngắn và dày. Mặt phải đọc được khi cả người chỉ còn cao 240 px.
+2. ĐANG GIỐNG THIÊN THẦN PHƯƠNG TÂY. Bỏ hẳn hai khung cánh cong. Thay bằng CỜ LỆNH CẮM SAU LƯNG kiểu võ tướng tuồng cổ: bảy cây giáo gãy cắm chéo sau vai, xòe như nan quạt từ một điểm giữa lưng, mỗi cây một lá cờ tam giác rách viết chữ nguyền đen. Quạt cờ cao quá đầu, hai bên chỉ rộng hơn vai một chút. Không hình nào gợi cánh chim.
+3. MẶT CHƯA PHẢI CƯƠNG THI. Đang là một người đàn ông đẹp. Phải là XÁC KHÔ NGÀN NĂM: da xám chì bọc sát xương, má hóp, hốc mắt sâu đen, hai mắt trắng dã phát sáng, môi khô nứt khép chặt. Lạnh và oai, không đẹp trai. Bàn tay khô, móng đen dài.
+4. QUÁ SÁNG. Trắng ngà đang sáng gấp đôi cả bộ. Tang bào đổi sang xám tro sẫm ngả vàng cũ, gấu áo ám đen, giáp đồng tối hơn. Cả người tối ngang ảnh 2, chỗ sáng nhất chỉ là hai mắt và tóc.
+5. QUÁ NHIỀU NẾP VÀ HOA VĂN NHỎ. Hoa văn giáp còn một phần ba, vẽ to lên. Tà áo chỉ vài nếp lớn. Viền đen ngoài dày như ảnh 2.
+6. HƯỚNG NHÌN. Cả thân nghiêng 3/4 sang TRÁI cùng với mặt, không để ngực quay thẳng ra trước. Chân không để trần: quấn vải tang, mũi chân chúc xuống như đang lơ lửng. Cây giáo ngắn lại, không cao quá quạt cờ, không che tay áo và thân.
+
+Trọn người, cách mép ít nhất 60 px. Một nhân vật, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
 ```
 
 ## Tin 2: Doanh Câu
