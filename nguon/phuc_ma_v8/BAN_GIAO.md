@@ -156,3 +156,12 @@ Luyện Đan theo đúng sơ đồ chủ game gửi lại (`renderLD`, `<style i
 Nhịp đánh của quái (chủ game 02/01): bỏ mất máu do chạm người (`CAI_CFG.cham=PARITY`), mọi quái lấy đà có viền đỏ (`QM.bao`), ngả người rồi bổ tới, vệt đánh ở tay quái khi ra đòn kể cả hụt (`foe.strike`), lấy đà 0,55 đến 0,85 giây. Kiểm: `cong_cu/claude/remake/danh_quai.js <thư mục ảnh>`.
 
 02/01 (tiếp): bầy ép `CAI_CFG.ep`; Luyện Khí theo sơ đồ (kho trái 2 cột | lò | kết quả, thẻ Tẩy Luyện ra dòng mới rồi chọn Giữ cũ/Nhận mới, `save.rf`); Bí Cảnh trang tầng 3 cột (`window.__amPage`, `amTang`); Nhân Vật thêm thanh tu vi, giữ 16 chỉ số trên một trang thay 3 thẻ. CSS `<style id="lkSoDo">`. Còn xấu: hình trận Hợp Nhất.
+
+### PHIÊN MỚI ĐỌC ĐOẠN NÀY TRƯỚC (02/01/2027, hết hạn mức giữa chừng)
+Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2/ . Không làm trên main. Cấm PixelLab.
+1. **Đang chờ chủ game gửi hình Sư Tử Đá** (ChatGPT vẽ lại trọn 18 khung, 3 tấm). Prompt: `nguon/quai_moi/PROMPT_CON_THIEU.md` mục 9c; sơ đồ dáng `nguon/quai_moi/SU_TU_DA_so_do_*.png`. Nhận tấm nào thì kiểm theo thứ tự ưu tiên: đếm chân và bên gần/xa, chi tiết so `CHO_DA_mau.png`, đo cỡ đầu (115 px, lệch không quá 4) + đường chân (410) + mép (24), chạy thử chuyển động. Đạt mới cho vẽ tấm sau. Rớt thì chỉ rõ khung nào, không ráp tạm, không tự sửa hình.
+   Ráp: `view/quai_moi.js` `D.choda` (đứng = mẫu gốc; chạy 6 khung; `e._gan` đang mượn khung 5 và 8, thay bằng khung cào/nện; vồ 3; trúng đòn 1; vỡ 2), đóng gói `cong_cu/claude/phuc_ma/dong_goi_quai.py`, đổi `?v=`.
+2. Việc kế: làm lại thẻ Hợp Nhất (kho đồ trái, 5 ô phôi giữa, chi tiết phải; hình trận hiện trông như CSS). Hành Nang thiếu khóa đồ, phân giải nhiều món.
+3. Chờ chủ game gửi sơ đồ: Bí Cảnh trang chọn, Cài Đặt, Kỹ Năng, Ngoại Hình, Lịch Luyện, Sự Kiện, Thỉnh Thần.
+4. Xong hết giao diện mới thử 3D Mao Sơn (`nguon/thu_3d/PROMPT.md`).
+5. Chưa kiểm: iPhone thật, FPS máy thật sau khi tăng bầy quái (`CAI_CFG.ep`).
