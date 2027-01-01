@@ -129,6 +129,9 @@ Nền xám trơn #808080, trọn người kể cả bia, đỉnh bia cách mép 
 ### Hạn Bạt tế trời (`HAN_BAT_te_troi.png`): HƯỚNG ĐÚNG, gom lỗi chờ chủ game rồi mới viết MỘT bản sửa
 Hết giống Hậu Khanh, hết giống ma nữ, đúng bộ. Đầu 1/8,2 (nhỏ) · mặt 29 px · sáng thân 55 · 239x293 px. Lỗi gom: (1) đầu nhỏ, cần khoảng 1/6,5; (2) vẫn năm chim nhỏ, chưa phải một Tam Túc Ô khổng lồ; (3) cục đồng chảy ở vai trái người xem không dính vào miếng yếm nào. Mắt khép hờ đạt.
 
+### Hạn Bạt ĐÃ CHỐT (`HAN_BAT_CHOT.png`), chủ game khen "QUÁ ĐẸP" 02/01/2027. KHÔNG sửa nữa
+Cao 240 px. Chân giữa Tam Túc Ô khuất sau lưng, chỉ lộ khi quạ bay ra. Mẫu mắt thứ ba mở: `HAN_BAT_DE_NGHI_CHOT.png`. Khi đóng gói nâng sáng nhẹ (thân khoảng 57 lên 65). Mọi mục Hạn Bạt khác trong file là lịch sử.
+
 ### Hạn Bạt (`HAN_BAT_CHOT.png`, 02/01): còn hai chỗ nhỏ theo chủ game, xong là chốt
 Nhìn thẳng thì chân GIỮA của Tam Túc Ô khuất sau lưng nàng, chỉ thấy hai chân hai bên; chân thứ ba chỉ lộ ở góc khác hoặc khi quạ bay ra. Cổ rút ngắn chút ít.
 Chủ game: giữ mão phượng của bản trước, cả cụm ngọc bội nhỏ lại 15%. Kèm HAN_BAT_CHOT.png (ảnh 1) rồi HAN_BAT_truoc_sua_qua.png (ảnh 2).
