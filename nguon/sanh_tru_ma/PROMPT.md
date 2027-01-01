@@ -188,3 +188,9 @@ Chỉ sửa 4 chỗ trong bức tranh đính kèm. Mọi thứ khác giữ nguy�
 4. DÂY CHU SA TRÊN CỔNG: tất cả các sợi dây đỏ chạy qua cửa phải nằm BÊN DƯỚI hai lá bùa. Hai lá bùa là lớp trên cùng, dán đè lên dây, không sợi dây nào vắt ngang trên mặt bùa. Chỗ dây luồn bên dưới, mặt giấy hơi gồ lên theo sợi dây. Vị trí các sợi dây và các chỗ buộc ở cột giữ nguyên. Bùa giữ nguyên độ dài, góc chéo, chữ và vết rách.
 
 Cấm: thêm bất cứ thứ gì khác, chữ, logo, khung, người, ma trơi, đèn. Không làm tranh sáng lên.
+
+### Tranh v8: KHÔNG LẤY (nét bệt, xích nối tháp với tháp, không quấn người, trăng nhảy chỗ, bùa đứt khúc). Quay về v7a, sửa TỪNG VÙNG bằng cọ tô chọn, chat mới, mỗi lần một việc
+Lượt 1 (tô vùng trời: Ma Hoàng, trăng, bốn sợi xích; KHÔNG tô tháp, mái cổng, cành cây):
+Chỉ vẽ lại vùng đã tô, giữ đúng nét vẽ sắc và độ tối của phần còn lại. Ma Hoàng nhỏ lại còn khoảng 75% cỡ cũ, đứng xa hơn, vẫn thẳng trục với cổng, bụng trở xuống chìm trong sương. Trăng đỏ sẫm nhỏ lại, nằm ngay sau mũ miện, chỉ ló ra một vành. Bỏ hai vòng sắt ở ngực. Một sợi xích sắt lớn quấn ba vòng ngang quanh vai, ngực và bụng hắn, trói ép hai cánh tay vào thân, hằn vào áo choàng. Đúng bốn sợi xích căng thẳng: mỗi tháp một sợi, đầu kia móc vào vòng xích quấn ở hai bên mép thân. Không có xích nối tháp với tháp. Mỗi sợi có một lá bùa đen nhỏ xíu. Giữ mặt nạ trứng, vết nứt, chấm đỏ, khói đen.
+Lượt 2 (dùng hình lượt 1, tô vùng cửa giữa hai cột):
+Chỉ vẽ lại vùng đã tô, giữ đúng nét vẽ sắc và mọi vị trí cũ. Hai lá bùa nằm lớp trên cùng, dán đè lên các sợi dây đỏ; không sợi dây nào vắt qua mặt bùa. Hai lá bùa vẫn nguyên một mảnh dài, đúng chỗ, đúng góc, đúng chữ, mép rách nham nhở. Dây đỏ, đĩa bát quái, khe cửa sáng đỏ giữ nguyên.
