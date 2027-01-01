@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var Q = location.search;
-  var V = '?v=1212av3', BASE = 'assets_v2/ttl/';
+  var V = '?v=0101ke', BASE = 'assets_v2/ttl/';
   var CFG = {
     on: true,
     when: 'run',            /* 'run' = ải đầu mỗi lượt Lịch Luyện (DEV) */
@@ -84,16 +84,21 @@
       'html body #hud #ava.av4 .av4bd{display:none!important}',
       /* ảnh V4: giữ tóc/mũ/phụ kiện trên vai (vùng trên y<160/256) và huy hiệu in sẵn; phần thân dưới vai chỉ hiện trong vòng ngoài (tâm 128,141.4; r 93/256) */
       'html body #hud #ava.av4 #avaBtn{box-shadow:none!important;background:none!important}',
-      'html body #hud #ava.av4 .av4i{-webkit-mask:radial-gradient(ellipse 36.33% 36.33% at 50% 55.23%,#000 98.6%,transparent 100%) 0 0/100% 100% no-repeat,linear-gradient(#000 96%,transparent) 0 0/100% 62.5% no-repeat,linear-gradient(#000,#000) 50% 100%/21.9% 20% no-repeat;mask:radial-gradient(ellipse 36.33% 36.33% at 50% 55.23%,#000 98.6%,transparent 100%) 0 0/100% 100% no-repeat,linear-gradient(#000 96%,transparent) 0 0/100% 62.5% no-repeat,linear-gradient(#000,#000) 50% 100%/21.9% 20% no-repeat}',
+      /* 01/01 khung đồng mới: chân dung cắt tròn theo lòng vòng, vòng ka_vong nằm trên. Đơn vị --u = 1px của ảnh khung gốc */
+      'html body #hud #ava.av4 .av4i{-webkit-mask:radial-gradient(circle calc(var(--u)*152) at 50% 55.27%,#000 98%,transparent 100%);mask:radial-gradient(circle calc(var(--u)*152) at 50% 55.27%,#000 98%,transparent 100%)}',
+      'html body #hud #ava.av4{margin-left:calc(var(--u,0px)*34)!important}',
+      'html body #hud #ava.av4 .av4v{position:absolute;left:calc(50% - var(--u)*242);top:calc(50% + var(--u)*-222.5 + var(--vy,0px));width:calc(var(--u)*484);height:calc(var(--u)*436);z-index:6;pointer-events:none;background:url('+BASE+'khung/ka_vong.webp'+V+') 0 0/100% 100% no-repeat}',
       /* Khung bảng tên + EXP Huyền Thiết (gói avatar_hud, thay khung tên/EXP cũ): toạ độ theo % ảnh 520x162 */
-      'html body #hud #ava.av4 .avn{position:absolute!important;left:var(--plx,60px)!important;top:var(--ply,0px)!important;width:var(--plw,150px)!important;height:var(--plh,47px)!important;margin:0!important;padding:0!important;display:block!important;gap:0!important;z-index:4;pointer-events:none;background:-webkit-image-set(url('+BASE+'1x/ah_01.webp'+V+') 1x,url('+BASE+'2x/ah_01.webp'+V+') 2x) 0 0/100% 100% no-repeat}',
-      'html body #hud #ava.av4 .avn #avaName{position:absolute!important;left:var(--pnl,15%)!important;width:var(--pnw,65%)!important;top:17%!important;height:40%!important;display:block!important;margin:0!important;padding:0!important;font:700 var(--plf,12px)/calc(var(--plh,47px)*.4) "Noto Serif",serif!important;color:#f3e3bf!important;text-shadow:0 1px 2px #000!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      'html body #hud #ava.av4 .avn{position:absolute!important;left:var(--plx,60px)!important;top:var(--ply,0px)!important;width:var(--plw,150px)!important;height:var(--plh,48px)!important;margin:0!important;padding:0!important;display:block!important;gap:0!important;z-index:4;pointer-events:none;border:0!important;box-shadow:none!important;filter:none!important;background:url('+BASE+'khung/ka_dau.webp'+V+') 100% 0/var(--pdw,45px) var(--plh,48px) no-repeat,linear-gradient(#000,#000) 0 0/0 0 no-repeat!important}',
+      'html body #hud #ava.av4 .avn::before{content:""!important;display:block!important;position:absolute;left:0;top:0;height:100%;width:calc(100% - var(--pdw,45px) + .5px);background:url('+BASE+'khung/ka_giua.webp'+V+') 100% 0/calc(var(--pdw,45px)*2.1818) var(--plh,48px) repeat-x;z-index:0}',
+      'html body #hud #ava.av4 .avn #avaName{position:absolute!important;left:var(--pnl,15%)!important;width:var(--pnw,65%)!important;top:calc(var(--u)*41)!important;height:calc(var(--u)*102)!important;display:block!important;margin:0!important;padding:0!important;font:700 var(--plf,12px)/calc(var(--u)*100) "Noto Serif",serif!important;color:#f3e3bf!important;text-shadow:0 1px 2px #000!important;text-align:center!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}',
       'html body #hud #ava.av4 .avn .axp{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;display:block!important;margin:0!important;padding:0!important;gap:0!important}',
       'html body #hud #ava.av4 .avn #lvlv{display:none!important}',
-      'html body #hud #ava.av4 .avn .axp .axb{position:absolute!important;left:15.38%!important;top:69.75%!important;width:49.23%!important;height:8.64%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;overflow:hidden!important}',
-      'html body #hud #ava.av4 .avn .axp .axb #xpfill{left:0!important;top:0!important;bottom:0!important;height:100%!important;max-width:none!important;background:-webkit-image-set(url('+BASE+'1x/ah_03.webp'+V+') 1x,url('+BASE+'2x/ah_03.webp'+V+') 2x) 0 0/var(--axw,70px) 100% no-repeat!important}',
-      'html body #hud #ava.av4 .avn .axp #xptxt{position:absolute!important;left:66.5%!important;width:13%!important;top:62%!important;height:24%!important;margin:0!important;display:flex!important;align-items:center;justify-content:center;font:800 max(8px,calc(var(--plh,47px)*.19)) "Noto Serif",serif!important;color:#e8c983!important;white-space:nowrap}',
+      'html body #hud #ava.av4 .avn .axp .axb{position:absolute!important;left:var(--pxl,10%)!important;top:calc(var(--u)*156)!important;width:var(--axw,70px)!important;height:calc(var(--u)*42)!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;overflow:hidden!important;z-index:1}',
+      'html body #hud #ava.av4 .avn .axp .axb #xpfill{left:0!important;top:0!important;bottom:0!important;height:100%!important;max-width:none!important;background:linear-gradient(rgba(0,0,0,.45),transparent 22%,transparent 82%,rgba(0,0,0,.35)),url('+BASE+'khung/ka_exp.webp'+V+') 0 0/var(--axw,70px) 100% no-repeat!important}',
+      'html body #hud #ava.av4 .avn .axp #xptxt{position:absolute!important;left:var(--pnl,15%)!important;width:var(--pnw,65%)!important;top:calc(var(--u)*154)!important;height:calc(var(--u)*46)!important;margin:0!important;display:flex!important;align-items:center;justify-content:center;font:800 max(8px,calc(var(--u)*42))/1 "Noto Serif",serif!important;color:#f3e3bf!important;text-shadow:0 1px 1px #000,0 0 2px #000!important;white-space:nowrap;z-index:3}',
       /* ô buff vuông đồng cổ / debuff tròn chu sa */
+      'html body #hud.av4h #stBar .sti{width:var(--sts,22px)!important;height:var(--sts,22px)!important}html body #hud.av4h #stBar .sti b{font-size:calc(var(--sts,22px)*.58)!important}',
       'html body #hud.av4h #stBar .sti{border:0!important;border-radius:0!important;box-shadow:none!important;background:-webkit-image-set(url('+BASE+'1x/ah_05.webp'+V+') 1x,url('+BASE+'2x/ah_05.webp'+V+') 2x) center/100% 100% no-repeat!important}',
       'html body #hud.av4h #stBar .sti.db,html body #hud.av4h #stBar .sti.cc{border-radius:50%!important;background-image:-webkit-image-set(url('+BASE+'1x/ah_06.webp'+V+') 1x,url('+BASE+'2x/ah_06.webp'+V+') 2x)!important}'
     ].join('\n');
@@ -404,21 +409,22 @@
     var b = $('#avaBtn'), a = $('#ava'); if (!b || !a) return;
     var w = b.offsetWidth || 50, iw = 1.6 * w; a.style.setProperty('--av4s', w + 'px');
     /* huy hiệu lục giác (ah_04) đặt đè đúng huy hiệu in sẵn của ảnh V4 (tâm y≈229/256); ảnh dời lên 3,5% */
-    var by = (0.885 - 0.5 + 0.035) * iw - 0.035 * iw + 0 * iw; /* 88,5% ảnh: ảnh cao 1,6w, tâm dời -53,5% => tâm chữ = w/2 + (0,885-0,535)*iw */ by = (0.885 - 0.535) * iw;
+    var by = (0.885 - 0.5 + 0.035) * iw - 0.035 * iw + 0 * iw; /* 88,5% ảnh: ảnh cao 1,6w, tâm dời -53,5% => tâm chữ = w/2 + (0,885-0,535)*iw */ by = (0.885 - 0.535) * iw; by = (283 / 512 - 0.535) * iw + 162.5 * 0.5625 * w / 177;
     a.style.setProperty('--av4bb', by.toFixed(1) + 'px'); a.style.setProperty('--av4b', (by + 0.012 * iw).toFixed(1) + 'px');
-    /* bảng tên: trượt sau mép phải vòng avatar (tâm vòng y≈135/256, bán kính 90/256 ảnh), không vượt thanh tiến độ trên cùng */
-    var r = iw * 90 / 256, cx = b.offsetLeft + w / 2, cy = b.offsetTop + w / 2 - 0.035 * iw + (135 - 128) / 256 * iw;
-    var px = cx + 0.47 * r, pw = 5.1 * r, tr = $('#topRow'), ar = a.getBoundingClientRect();
-    if (tr) { var t = tr.getBoundingClientRect(); if (t.width > 0) pw = Math.min(pw, t.left - ar.left - 6 - px); }
-    pw = Math.max(120, Math.round(pw)); var ph = pw * 162 / 520;
-    var nl = Math.max(0.15 * pw, 0.53 * r + 3), nr = 0.81 * pw;
-    var st = a.style;
-    st.setProperty('--plx', px.toFixed(1) + 'px'); st.setProperty('--ply', (cy - ph * 0.55).toFixed(1) + 'px');
-    st.setProperty('--plw', pw + 'px'); st.setProperty('--plh', ph.toFixed(1) + 'px');
-    st.setProperty('--plf', Math.max(10, ph * 0.26).toFixed(1) + 'px');
-    st.setProperty('--pnl', nl.toFixed(1) + 'px'); st.setProperty('--pnw', (nr - nl).toFixed(1) + 'px');
-    st.setProperty('--axw', (pw * 0.4923).toFixed(1) + 'px');
-    S.av4k = (tr && tr.getBoundingClientRect().width > 0) ? innerWidth + 'x' + innerHeight : '';
+    /* 01/01 khung đồng: u = tỉ lệ ảnh khung (vòng ngoài 177 đơn vị = 0,5625 cỡ nút); tâm vòng = tâm vòng cũ trong ảnh chân dung (283/512) */
+    var u = 0.5625 * w / 177, vy = (283 / 512 - 0.535) * iw, tr = $('#topRow'), ar = a.getBoundingClientRect(), st = a.style, hz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz')) || 1;
+    var cx = b.offsetLeft + w / 2, cy = b.offsetTop + w / 2 + vy, px = cx + 150 * u, nm = $('#avaName'), nl0 = nm ? [...nm.textContent].length : 8, pf = Math.max(10, 66 * u), pw = Math.max(790 * u, 270 * u + nl0 * pf * 0.7 + 6);/* đủ chỗ cho tên, không cắt … */
+    var hb = $('#hb2') || tr;/* hình thanh thật, không phải ô chứa (ô chứa rộng hơn nhiều ở máy tính) */ if (hb) { var t = hb.getBoundingClientRect(); if (t.width > 0) pw = Math.min(pw, (t.left - ar.left) / hz - 4 - px); }
+    pw = Math.max(400 * u, pw);
+    st.setProperty('--u', u.toFixed(4) + 'px'); st.setProperty('--vy', vy.toFixed(2) + 'px');
+    /* cỡ và chỗ đặt là pixel nguyên: số lẻ làm nẹp đồng lệch nửa pixel ở chỗ nối */
+    var ph = Math.round(236 * u); pw = Math.round(pw);
+    st.setProperty('--plh', ph + 'px'); st.setProperty('--pdw', Math.round(220 * u) + 'px');
+    st.setProperty('--plx', Math.round(px) + 'px'); st.setProperty('--ply', Math.round(cy - 120.5 * u) + 'px'); st.setProperty('--plw', pw + 'px');
+    st.setProperty('--plf', Math.max(10, 66 * u).toFixed(1) + 'px');
+    var nl = 92 * u, nr = pw - 166 * u; st.setProperty('--pnl', nl.toFixed(1) + 'px'); st.setProperty('--pnw', (nr - nl).toFixed(1) + 'px');
+    st.setProperty('--pxl', (22 * u).toFixed(1) + 'px'); st.setProperty('--axw', (nr - 22 * u).toFixed(1) + 'px');
+    S.av4k = (tr && tr.getBoundingClientRect().width > 0) ? innerWidth + 'x' + innerHeight + (nm ? nm.textContent : '') + !!$('#hb2') : '';
   }
   function av4Apply() {
     if (!AV4) return;
@@ -428,6 +434,7 @@
     if (!i) { i = document.createElement('img'); i.className = 'av4i'; i.alt = ''; b.appendChild(i); }
     var want = BASE + 'avatar_v4/' + AV4_FILES[AV4 - 1] + '.webp' + V;
     if (i.getAttribute('src') !== want) i.src = want;
+    if (!b.querySelector('.av4v')) { var vg = document.createElement('i'); vg.className = 'av4v'; b.appendChild(vg); }
     var bd = b.querySelector('.av4bd'); if (bd) bd.remove(); /* ổ cấp đã in sẵn trong ảnh composite */
     var lv = b.querySelector('.av4lv'); if (!lv) { lv = document.createElement('span'); lv.className = 'av4lv'; lv.innerHTML = '<b></b>'; b.appendChild(lv); }
     var hud = $('#hud'); if (hud) hud.classList.add('av4h');
@@ -435,7 +442,7 @@
   }
   function av4Tick() { /* cấp lấy từ game, chỉ ghi khi đổi */
     if (!AV4) return; var g = G_(), lv = $('#avaBtn .av4lv'); if (!g || !lv) return;
-    var hud = $('#hud'); if (hud && !hud.hidden && S.av4k !== innerWidth + 'x' + innerHeight) av4Fit();
+    var hud = $('#hud'); if (hud && !hud.hidden && S.av4k !== innerWidth + 'x' + innerHeight + (($('#avaName') || {}).textContent || '') + !!$('#hb2')) av4Fit();
     var t = String(g.level || 1), n = lv.firstElementChild || lv; if (n.textContent !== t) { n.textContent = t; } lv.classList.toggle('d3', t.length > 2);
   }
 

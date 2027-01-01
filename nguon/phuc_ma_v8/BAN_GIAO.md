@@ -122,3 +122,6 @@ Chủ game gửi 8 mẫu (`goc/mau_noi_luc/khung_1.png`, `khung_2.png`); chọn 
 
 ## 01/01 · Siết bố cục thanh máu trên MÁY TÍNH (chủ game dặn: ruột từng lòi khỏi khung trên PC)
 Đụng thanh máu, thanh tiến độ, nút quanh đó thì BẮT BUỘC chạy `cong_cu/claude/remake/khung_thanh.js <dpr> - <0|1>` với dpr 1 và 1.5 (17 cỡ màn, đổi cỡ giữa trận, máu đầy/khiên vượt/Trùm): đo ruột nằm trong lòng ống, khung không méo, không đè nút. Đã sửa: nhãn Thần Giáng bị vành che, Liên kích chui dưới nút Tạm dừng, cửa sổ hẹp thì thanh máu tự thu (`hudFit`), kéo cửa sổ từ to xuống nhỏ nút Thần Giáng giữ chỗ cũ, cửa sổ dọc HUD phóng quá cỡ (`--hz` nay theo cả bề ngang).
+
+## 01/01 · Khung ảnh đại diện đồng (đã ráp, mẫu B: mây cuộn + nút dây đỏ)
+Gốc `goc/khung_avatar/khung.png`, dựng `dong_goi_khung_avatar.py` → `assets_v2/ttl/khung/ka_{vong,giua,dau,exp}.webp`, đặt chỗ ở `ttl.js` `av4Fit` (đơn vị `--u`; cỡ bảng tên phải là pixel nguyên kẻo nẹp lệch ở chỗ nối). Chân dung V4 cắt tròn r=152/512 để giấu vòng cũ in sẵn: tóc/nón KHÔNG còn nhô khỏi vòng vì nút dây đỏ nằm đúng chỗ đó. Bảng tên dài theo tên, không cắt "…". Hàng hiệu ứng (`#stBar`) nằm giữa đáy bảng tên và Trấn Tà Lệnh, cỡ tự co. Đã xóa `ah_01/03/04`. Còn lệch tông: ô tiền, nút Tạm dừng, vành Thần Giáng.
