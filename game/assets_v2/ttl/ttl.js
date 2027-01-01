@@ -436,8 +436,11 @@
     st.setProperty('--pxl', '0px'); st.setProperty('--axw', (nr + 2 * u).toFixed(1) + 'px');
     S.av4k = (tr && tr.getBoundingClientRect().width > 0) ? av4Key() : '';
   }
+  function av4Cur() { /* avatar đang chọn trong hồ sơ: đổi nhân vật là đổi ngay, không chờ tải lại trang */
+    if (/[?&]av4=[1-6]/.test(Q)) return AV4; try { var p = window.TDST && TDST.prof && TDST.prof(); if (p && +p.avatar > 0) return ((+p.avatar - 1) % 6) + 1; } catch (e) {} return AV4;
+  }
   function av4Apply() {
-    if (!AV4) return;
+    if (!AV4) return; AV4 = av4Cur();
     var a = $('#ava'), b = $('#avaBtn'); if (!a || !b) return; css();
     a.classList.add('av4');
     var i = b.querySelector('.av4i');
@@ -452,7 +455,7 @@
   }
   function av4Tick() { /* cấp lấy từ game, chỉ ghi khi đổi */
     if (!AV4) return; var g = G_(), lv = $('#avaBtn .av4lv'); if (!g || !lv) return;
-    var hud = $('#hud'); if (hud && !hud.hidden && S.av4k !== av4Key()) av4Fit();
+    if (av4Cur() !== AV4) av4Apply(); var hud = $('#hud'); if (hud && !hud.hidden && S.av4k !== av4Key()) av4Fit();
     var t = String(g.level || 1), n = lv.firstElementChild || lv; if (n.textContent !== t) { n.textContent = t; } lv.classList.toggle('d3', t.length > 2);
   }
 

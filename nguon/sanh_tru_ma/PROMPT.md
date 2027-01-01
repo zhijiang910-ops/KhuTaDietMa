@@ -22,3 +22,7 @@ Cầu gỗ vào rừng tre = Lịch Luyện, gian thờ = Thỉnh Thần, cổng
 
 ### Soi tranh sảnh cũ (phóng to từng góc) trước khi viết prompt
 Sai logic: khe cửa thật đen nhưng bóng phản chiếu lại sáng đỏ; dây đỏ giăng chắn lối lên cầu (lối Lịch Luyện); xóm nhà nổi trên nước nuốt mất tường bên phải; mái cổng lệch hai bên; đầu rồng/sư tử ở chân cột thành cục đá nhăn. Lệch kiểu: đèn dầu chụp thủy tinh (phương Tây), đèn đá kiểu Nhật, đầu trụ hình củ hành. Rối: 11 lá bùa, 2 tấm thái cực, 2 lư hương và đồ lặt vặt, lá phong cam, đá tường vân nứt như cánh hoa, rêu vàng viền khắp nơi, trụ và tảng đá tiền cảnh bị thanh dưới che. Giữ: cành cây cổ thụ, rừng tre và đường mòn, cầu gỗ, sân ướt, đĩa bát quái trên cửa.
+
+## Màn tạo nhân vật (01/01)
+Đã dọn: một bộ avatar duy nhất (6 chân dung V4, tròn, chọn sao thì sảnh và trận y vậy; trước HUD trận hiện người khác vì chỉ đọc hồ sơ lúc mở trang); bỏ tranh lầu, nút chọn nền, hàng nhuộm màu (không tác dụng với Phục Ma), khung gỗ xích; khung tạm là viền đồng CSS (`<style id="crTruMa">`). Đã xóa 7 file ảnh cũ.
+Chờ ChatGPT: nền vuông 1024 (cổng niêm phong nhìn từ dưới lên, Ma Hoàng sau cổng) thay `nen-a.webp`; một khung dọc đồng cổ 1024x1536 dùng cho cả hai bảng (cắt 9 mảnh: góc 18%, cạnh thẳng đều). Ảnh kèm: `SANH_gpt_v1.png`, `N_NEN_TAO_NHAN_VAT_CU.png`, `K1_KHUNG_MAU.png`, `K2_KHUNG_AVATAR.png`.
