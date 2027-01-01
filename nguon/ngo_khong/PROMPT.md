@@ -59,7 +59,31 @@ Lông trĩ, khăn, đuôi bay ngược hướng chuyển động của người,
 Ảnh 1536x1024, nền xanh thuần #00FF00 phẳng liền một mảng, không kẻ ô. Mỗi nhân vật nằm gọn trong ô của mình, không lấn sang ô bên. Không dùng xanh lá trên người. Không vệt chém, không bụi, không nứt đất, không lửa, không hào quang, không bóng dưới chân, không chữ.
 ```
 
-Kết quả: `DANH_6.png` (ChatGPT) đạt: đủ hai tay, đúng master, gậy dài 360–438px (lệch dưới 10%). Bản Gemini bỏ: sai master, dáng đâm thiếu tay, có dấu chìm. Tách bằng `tach.py`.
+Kết quả: `DANH_6.png` (ChatGPT): chỉ ô 4 và 6 dùng; ô 1, 2, 3, 5 chủ game bắt lỗi tay (tay gần mọc từ ngực chắn mặt, miếng vai rơi, bàn tay mất găng, ô 3 không co khuỷu), vẽ lại ở bước 2b. Còn lại: đủ hai tay, đúng master, gậy dài 360–438px (lệch dưới 10%). Bản Gemini bỏ: sai master, dáng đâm thiếu tay, có dấu chìm. Tách bằng `tach.py`.
+
+## Bước 2b: vẽ lại bốn dáng sai tay (làm TRƯỚC bước 3)
+Đính kèm theo thứ tự `MASTER_NGO_KHONG.png`, `05_SO_DO_TAY.png` (`so_do_tay.py`), `06_BAN_TAY_GOC.png`.
+
+```
+Ảnh 1 là nhân vật gốc đã khóa: Tôn Ngộ Không. Ảnh 2 là sơ đồ bốn dáng: que xanh dương là tay và chân GẦN người xem, que cam là tay và chân XA, que đỏ là gậy. Trên mỗi cánh tay: chấm đặc to sát thân là VAI, chấm trắng là KHUỶU, chấm đặc trên gậy là BÀN TAY. Ảnh 3 là cận cảnh hai bàn tay của nhân vật gốc.
+
+Vẽ một bảng vuông 2 cột 2 hàng, bốn ô bằng nhau, mỗi ô là nhân vật ở ảnh 1 trong đúng dáng của ô tương ứng ở ảnh 2. Không vẽ que, không vẽ chấm, không vẽ chữ.
+
+QUAN TRỌNG NHẤT LÀ CÁNH TAY, làm đúng từng điều:
+- Cánh tay nối từ VAI, không mọc ra từ ngực hay cổ. Miếng giáp vai luôn úp trên đầu vai của chính cánh tay đó, tay giơ lên thì miếng giáp nâng theo, không rơi ra sau lưng.
+- Mỗi tay có hai đoạn rõ ràng, gập ở khuỷu đúng chỗ chấm trắng. Đoạn trên là tay áo đỏ, đoạn dưới là bao tay đen có hai vòng vàng, hai đoạn dài gần bằng nhau.
+- Bàn tay vẽ như ảnh 3: găng đen hở ngón trùm hết mu bàn tay, chỉ hở bốn đốt ngón màu da quấn quanh gậy. Gậy chui qua lòng bàn tay, không phải bàn tay đặt đè lên gậy. Cổ tay thẳng hàng với cẳng tay.
+- Mặt, tai và tóc mai luôn thấy trọn, không cánh tay nào đi ngang qua mặt.
+
+Ô 1 LẤY ĐÀ BỔ: hai tay giơ gậy trên đỉnh đầu. Khuỷu tay gần chìa ra phía SAU gáy, khuỷu tay xa chìa ra phía TRƯỚC mặt, đầu nằm lọt giữa hai cánh tay. Gậy ngả ra sau, cách đỉnh đầu một khoảng. Ngực ưỡn, mắt khóa phía trước.
+Ô 2 BỔ XUỐNG: lưng gập tới, tay gần co khuỷu sát sườn, tay xa duỗi dài xuống dọc gậy, đầu gậy gần chạm đất. Miệng gầm lộ nanh.
+Ô 3 RÚT VỀ HÔNG: khuỷu tay gần gập nhọn, kéo hẳn ra SAU lưng, bàn tay gần nắm gậy ngay sau hông. Tay xa co trước bụng. Gậy nằm gần ngang. Người hạ thấp nén lực.
+Ô 4 NHẢY VUNG CAO: hai tay như ô 1, hai chân rời đất co gối, lông trĩ và khăn hất ngược lên.
+
+Giữ y nguyên từ ảnh 1 ở cả bốn ô: mặt khỉ, mào vàng, vòng kim cô, đúng hai lông trĩ đỏ, khăn cổ đỏ, giáp, quần đỏ, ủng, đúng một cái đuôi, màu, viền. Cỡ đầu và cỡ người bằng nhau. Mặt quay sang phải. Gậy một cây liền, thẳng tuyệt đối, dài bằng nhau ở bốn ô, hai đầu bịt vàng cũ.
+
+Ảnh vuông 1254x1254, nền xanh thuần #00FF00 phẳng liền một mảng, không kẻ ô. Mỗi nhân vật nằm gọn trong ô của mình. Không dùng xanh lá trên người. Không vệt chém, không bụi, không hào quang, không bóng dưới chân, không chữ.
+```
 
 ## Bước 3: chạy, thổi lông, trúng đòn
 Đính kèm theo thứ tự `MASTER_NGO_KHONG.png`, `04_SO_DO_CHAY.png` (dựng bằng `so_do_chay.py`), `DANH_6.png`.
