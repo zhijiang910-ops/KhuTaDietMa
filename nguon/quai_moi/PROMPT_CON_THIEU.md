@@ -283,3 +283,4 @@ CẤM: áo choàng, cổ áo dựng hoặc bè ra, hở ngực, vai cơ bắp, r
 Quay mặt sang TRÁI như ảnh kèm, đứng thẳng, hai chân sát nhau, giày vải đen đế trắng. Một nhân vật, trọn người, cách mép ít nhất 60 px. Nền xám trơn #808080, không bóng đổ, không hiệu ứng. Ảnh vuông 1536x1536.
 ```
 Khi đạt: 10c dùng lại phần LUẬT và dáng, đổi mô tả chi tiết theo mẫu mới.
+MẪU 4 (`THI_QUAN_mau4.png`, vẽ từ con Cương Thi): đúng họ, đúng nét. Đầu 43 % (xin 33 %), vai 26 %; lúc giơ tay vai bị tay che nên số vai chỉ để tham khảo. Claude đề nghị nhận nguyên bản; đang chờ chủ game chọn nguyên bản hay thu đầu còn 80 %.
