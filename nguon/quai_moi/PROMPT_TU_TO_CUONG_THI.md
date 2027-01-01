@@ -17,7 +17,7 @@ NGƯỜI THỨ HAI: HẬU KHANH, chiến tướng của Hoàng Đế, tử trậ
 - Dáng: cao gầy, đứng thẳng oai phong, mũi chân chúc xuống như đang lơ lửng. Sau lưng cắm hai chùm CỜ TRẬN và giáo gãy xòe sang hai bên như ĐÔI CÁNH rách, đây là điểm nhận dạng.
 - Mặt: xác khô, da xám chì, hai mắt TRẮNG DÃ phát sáng lạnh, miệng há rộng đang gầm. Tóc trắng dài xõa bay, dây buộc trán màu tang.
 - Áo: giáp đồng thượng cổ rỉ xanh, chỉ còn một vai và tấm che ngực thủng, mặc ngoài áo tang vải gai trắng ngà rách nát. Mũi tên gãy cắm ở ngực và đùi.
-- Tay phải cầm cây GIÁO GÃY cột lá cờ lệnh đen. Tay trái giơ ra trước, năm ngón dài móng đen.
+- Tay phải cầm cây GIÁO GÃY cột lá cờ lệnh đen. Tay trái giơ ra trước, năm ngón dài móng đen, quấn một xâu THẺ XƯƠNG khắc chữ nguyền. Mặt các lá cờ viết kín chữ nguyền màu đen.
 - Màu chủ đạo: trắng tang, đồng rỉ xanh, đen. Không đỏ.
 ```
 
@@ -48,3 +48,13 @@ NGƯỜI THỨ HAI: HẬU KHANH, chiến tướng của Hoàng Đế, tử trậ
 - **Hạn Bạt**: lửa, đất nứt, rút nội lực, phải tìm bóng râm. Giữ áo XANH (Sơn Hải Kinh ghi áo xanh, và tránh trùng màu đỏ của Doanh Câu).
 - **Tướng Thần**: cực nhanh, cắn thì hóa quái thường thành tay sai mạnh hơn; không hồn nên miễn khống chế. Tránh mọi nét giống ma cà rồng phương Tây.
 Nguồn mỗi nơi kể mỗi khác, chỉ Hạn Bạt có gốc cổ rõ trong Sơn Hải Kinh.
+
+## Danh hiệu + quyền năng (bảng chủ game gửi 02/01, dùng làm gốc; chiêu bên phải là đề xuất của Claude, chưa chốt)
+| Thi Tổ | Danh hiệu | Quyền năng | Chiêu đặc trưng đề xuất |
+|---|---|---|---|
+| Hậu Khanh | Oán Thi | Nguyền rủa, linh hồn | Dán lời nguyền đếm ngược lên người chơi, phải đánh vỡ cờ để giải; oan hồn bay theo; bay lên bổ xuống |
+| Doanh Câu | Minh Thi | Tử khí, sức mạnh thể chất | Da sắt phải đánh nứt; phun nước Hoàng Tuyền thành vũng độc |
+| Hạn Bạt | Hỏa Thi | Hạn hán, hỏa diễm | Đất nứt lửa, rút nội lực, phải tìm bóng râm |
+| Tướng Thần | Huyết Thi | Hút máu, tốc độ, bất tử | Rút máu thành sợi về người nó để hồi; hạ xong đứng dậy thêm một lần; cực nhanh |
+Chỉ Hạn Bạt có gốc cổ thư; ba tổ kia là truyền thuyết mạng/phim. Lấy tên gọi và truyền thuyết chung, KHÔNG chép thiết lập riêng của phim "Tôi Có Hẹn Với Cương Thi" (tộc Bàn Cổ...), không lấy tạo hình của phim.
+Danh hiệu "Huyết Thi" của Tướng Thần TRÙNG tên trùm Hoang Thôn "Huyết Thi Tướng Quân": đã đề nghị đổi trùm thành "Hung Thi Tướng Quân", chờ chủ game.
