@@ -59,19 +59,20 @@ Lông trĩ, khăn, đuôi bay ngược hướng chuyển động của người,
 Ảnh 1536x1024, nền xanh thuần #00FF00 phẳng liền một mảng, không kẻ ô. Mỗi nhân vật nằm gọn trong ô của mình, không lấn sang ô bên. Không dùng xanh lá trên người. Không vệt chém, không bụi, không nứt đất, không lửa, không hào quang, không bóng dưới chân, không chữ.
 ```
 
-Kết quả: `DANH_6.png` (ChatGPT): chỉ ô 4 và 6 dùng; ô 1, 2, 3, 5 chủ game bắt lỗi tay (tay gần mọc từ ngực chắn mặt, miếng vai rơi, bàn tay mất găng, ô 3 không co khuỷu), vẽ lại ở bước 2b. Còn lại: đủ hai tay, đúng master, gậy dài 360–438px (lệch dưới 10%). Bản Gemini bỏ: sai master, dáng đâm thiếu tay, có dấu chìm. Tách bằng `tach.py`.
+Kết quả: `DANH_6.png` (ChatGPT): chỉ ô 4 và 6 dùng; ô 1, 2, 3, 5 chủ game bắt lỗi tay (tay gần mọc từ ngực chắn mặt, miếng vai rơi, bàn tay mất găng, ô 3 không co khuỷu), vẽ lại ở bước 2b; ô 1 và 5 còn tự thêm huy hiệu vàng tròn ở khuỷu, cả sáu ô thiếu vòng vàng cổ tay. Còn lại: đủ hai tay, đúng master, gậy dài 360–438px (lệch dưới 10%). Bản Gemini bỏ: sai master, dáng đâm thiếu tay, có dấu chìm. Tách bằng `tach.py`.
 
 ## Bước 2b: vẽ lại bốn dáng sai tay (làm TRƯỚC bước 3)
 Đính kèm theo thứ tự `MASTER_NGO_KHONG.png`, `05_SO_DO_TAY.png` (`so_do_tay.py`), `06_BAN_TAY_GOC.png`.
 
 ```
-Ảnh 1 là nhân vật gốc đã khóa: Tôn Ngộ Không. Ảnh 2 là sơ đồ bốn dáng: que xanh dương là tay và chân GẦN người xem, que cam là tay và chân XA, que đỏ là gậy. Trên mỗi cánh tay: chấm đặc to sát thân là VAI, chấm trắng là KHUỶU, chấm đặc trên gậy là BÀN TAY. Ảnh 3 là cận cảnh hai bàn tay của nhân vật gốc.
+Ảnh 1 là nhân vật gốc đã khóa: Tôn Ngộ Không. Ảnh 2 là sơ đồ bốn dáng: que xanh dương là tay và chân GẦN người xem, que cam là tay và chân XA, que đỏ là gậy. Trên mỗi cánh tay: chấm đặc to sát thân là VAI, chấm trắng là KHUỶU, chấm đặc trên gậy là BÀN TAY. Ảnh 3 là cận cảnh hai cánh tay của nhân vật gốc.
 
 Vẽ một bảng vuông 2 cột 2 hàng, bốn ô bằng nhau, mỗi ô là nhân vật ở ảnh 1 trong đúng dáng của ô tương ứng ở ảnh 2. Không vẽ que, không vẽ chấm, không vẽ chữ.
 
 QUAN TRỌNG NHẤT LÀ CÁNH TAY, làm đúng từng điều:
+- Trang phục cánh tay chép đúng ảnh 3, giống nhau ở cả hai tay và cả bốn ô: tay áo đỏ trơn, rồi bao cẳng tay đen trơn kẹp giữa ĐÚNG HAI vòng vàng mảnh trơn, một vòng sát khuỷu, một vòng sát cổ tay, rồi găng đen hở ngón. TUYỆT ĐỐI KHÔNG có huy hiệu, miếng tròn, khiên khuỷu, phù hiệu, hoa văn hay đinh tán nào trên cánh tay.
 - Cánh tay nối từ VAI, không mọc ra từ ngực hay cổ. Miếng giáp vai luôn úp trên đầu vai của chính cánh tay đó, tay giơ lên thì miếng giáp nâng theo, không rơi ra sau lưng.
-- Mỗi tay có hai đoạn rõ ràng, gập ở khuỷu đúng chỗ chấm trắng. Đoạn trên là tay áo đỏ, đoạn dưới là bao tay đen có hai vòng vàng, hai đoạn dài gần bằng nhau.
+- Mỗi tay có hai đoạn rõ ràng, gập ở khuỷu đúng chỗ chấm trắng. Đoạn trên là tay áo đỏ, đoạn dưới là bao cẳng tay đen, hai đoạn dài gần bằng nhau.
 - Bàn tay vẽ như ảnh 3: găng đen hở ngón trùm hết mu bàn tay, chỉ hở bốn đốt ngón màu da quấn quanh gậy. Gậy chui qua lòng bàn tay, không phải bàn tay đặt đè lên gậy. Cổ tay thẳng hàng với cẳng tay.
 - Mặt, tai và tóc mai luôn thấy trọn, không cánh tay nào đi ngang qua mặt.
 
