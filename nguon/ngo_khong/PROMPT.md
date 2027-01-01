@@ -68,29 +68,29 @@ CHỈ sửa những chỗ sau:
 Ảnh 1536x1024, bố cục sáu ô như ảnh 1, nền xanh thuần #00FF00 phẳng. Không thêm hiệu ứng, bóng, chữ hay đường kẻ.
 ```
 
-## Bước 3: chạy, thổi lông, trúng đòn (CHỜ bảng đánh mới, nhớ thêm phần trang phục của bước 2 và ảnh 03_CHI_TIET trước khi gửi)
-Đính kèm theo thứ tự `MASTER_NGO_KHONG.png`, `05_SO_DO_CHAY.png` (dựng bằng `so_do_chay.py`), `DANH_6.png`.
+**ĐÃ KHÓA (01/01/2027):** `DANH_6.png` giờ là bản đã sửa tay và trang phục. Chủ game hỏi ngón tay rõ như Gemini: so ở cỡ trong trận thì ngón to viền dày của bảng này đọc rõ hơn ngón mảnh của Gemini, không sửa nữa.
+
+## Bước 3: chạy, thổi lông, trúng đòn
+Đính kèm theo thứ tự `DANH_6.png`, `05_SO_DO_CHAY.png` (dựng bằng `so_do_chay.py`). KHÔNG kèm master hay bảng chi tiết (kèm nhiều thì nó vẽ ra người khác).
 
 ```
-Ảnh 1 là nhân vật gốc đã khóa: Tôn Ngộ Không. Ảnh 2 là sơ đồ sáu dáng mới: que xanh dương là tay và chân GẦN người xem, que cam là tay và chân XA, que đỏ là gậy, chấm tròn xanh và cam là hai bàn tay, vạch xám là mặt đất. Ảnh 3 là bảng dáng đánh đã vẽ đạt, dùng để lấy đúng cỡ người, cỡ đầu, độ dày viền và cách xếp bảng.
+Ảnh 1 là bảng dáng đánh của Tôn Ngộ Không, ĐÃ ĐẠT. Ảnh 2 là sơ đồ sáu dáng mới, chỉ để biết đặt tay, chân và gậy.
 
-Vẽ một bảng ngang 3 cột 2 hàng, sáu ô bằng nhau, mỗi ô là nhân vật ở ảnh 1 trong đúng dáng của ô tương ứng ở ảnh 2. Theo sơ đồ: góc gậy, chỗ bàn tay, chỗ đặt chân, độ nghiêng của lưng. Không vẽ que, không vẽ chữ.
+Vẽ bảng thứ hai của CHÍNH nhân vật trong ảnh 1, nhìn như cùng một bảng cắt đôi: cùng gương mặt, cùng đầu to thân ngắn, cùng chiều cao, cùng góc nhìn nghiêng, cùng giáp, đĩa tròn vàng trước ngực, hai vòng vàng ở cẳng tay, găng đen hở ngón, hai dải đỏ, ủng, hai lông trĩ, một cái đuôi, cùng màu, cùng viền đen dày. Dáng đứng ở ô 3 của ảnh 1 là chuẩn tỉ lệ người. KHÔNG theo tỉ lệ que của ảnh 2, không kéo dài người, không thu nhỏ đầu, không làm mặt già đi.
 
-Giữ y nguyên ở cả sáu ô: mặt khỉ, mào vàng, vòng kim cô, đúng hai lông trĩ đỏ, khăn cổ đỏ, giáp, quần đỏ, ủng, đúng một cái đuôi, màu, viền. Cỡ đầu và cỡ người bằng ảnh 3, bằng nhau ở cả sáu ô. Mặt luôn quay sang phải.
+Trong ảnh 2: que xanh dương là tay và chân GẦN người xem, que cam là tay và chân XA, que đỏ là gậy, vạch xám là mặt đất. Không vẽ que, chấm hay chữ.
 
-Gậy: một cây liền, thẳng tuyệt đối, dài bằng gậy ở ảnh 3, hai đầu bịt vàng cũ.
-
-Ô 1 đến ô 4 là MỘT vòng chạy liền nhau, chạy sang phải, người đổ nhẹ tới trước. Ở cả bốn ô tay gần kẹp giữa cây gậy sát hông, góc gậy giống hệt nhau, chỉ có tay xa vung và hai chân đổi chỗ:
+Ô 1 đến ô 4 là MỘT vòng chạy liền nhau, chạy sang phải, người đổ nhẹ tới trước. Cả bốn ô tay gần nắm giữa cây gậy sát hông, góc gậy giống hệt nhau; chỉ tay xa vung và hai chân đổi chỗ:
 Ô 1: chân XA duỗi ra trước, gót chạm đất; chân gần đạp sau, bàn chân rời đất; tay xa vung ra sau, bị thân che gần hết.
-Ô 2: chân XA đứng thẳng chịu lực dưới thân; chân gần co gối kéo lên; tay xa đang vung tới trước ngực.
+Ô 2: chân XA đứng chịu lực dưới thân; chân gần co gối kéo lên; tay xa đang vung tới trước ngực.
 Ô 3: chân GẦN duỗi ra trước, gót chạm đất; chân xa đạp sau, bàn chân rời đất; tay xa vung ra trước.
-Ô 4: chân GẦN đứng thẳng chịu lực dưới thân; chân xa co gối kéo lên, bị chân gần che một phần; tay xa đang thu về trước ngực.
-Ô 1 và ô 3 phải nhìn ra ngay là hai chân khác nhau: chân gần luôn vẽ đè lên chân xa.
+Ô 4: chân GẦN đứng chịu lực dưới thân; chân xa co gối kéo lên, bị chân gần che một phần; tay xa đang thu về trước ngực.
+Chân gần luôn vẽ đè lên chân xa, nhìn ô 1 và ô 3 phải thấy ngay là hai chân khác nhau.
 
-Ô 5 THỔI LÔNG: đứng thẳng, tay gần chống gậy dựng đứng sau lưng, đầu gậy dưới chạm đất; tay xa đưa nhúm lông vàng lên trước miệng, má phồng, môi chu lại thổi ra phía trước. Chỉ có nhúm lông nhỏ trong tay, không vẽ lông bay.
-Ô 6 TRÚNG ĐÒN: người bị hất ngửa ra sau, mắt nhắm một bên, nghiến răng, hai tay vẫn giữ gậy chéo trước thân, chân trước chới với.
+Ô 5 THỔI LÔNG: đứng thẳng, tay gần chống gậy dựng đứng sau lưng, đầu gậy dưới chạm đất; tay xa đưa nhúm lông vàng nhỏ lên trước miệng, má phồng, môi chu lại thổi. Không vẽ lông bay.
+Ô 6 TRÚNG ĐÒN: người bị hất ngửa ra sau, nhắm một mắt, nghiến răng, hai tay vẫn giữ gậy chéo trước thân.
 
-Lông trĩ, khăn, đuôi bay ngược hướng chuyển động, không che mặt, không quấn vào gậy.
+Gậy: một cây liền, thẳng tuyệt đối, dài và dày bằng gậy ở ảnh 1, hai đầu bịt vàng. Bàn tay nắm gậy như ảnh 1. Ô 1 đến 4: lông trĩ, khăn, đuôi bay ra sau, mỗi ô phấp phới khác nhau một chút.
 
-Ảnh 1536x1024, nền xanh thuần #00FF00 phẳng liền một mảng, không kẻ ô. Mỗi nhân vật nằm gọn trong ô của mình, không lấn sang ô bên. Không dùng xanh lá trên người. Không bụi, không vệt, không lửa, không hào quang, không bóng dưới chân, không chữ.
+Ảnh 1536x1024, 3 cột 2 hàng, nền xanh thuần #00FF00 phẳng, không kẻ ô. Mỗi nhân vật nằm gọn trong ô, không lấn sang ô bên. Không bụi, không vệt, không hào quang, không bóng dưới chân, không chữ.
 ```
