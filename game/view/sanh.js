@@ -17,7 +17,7 @@ function q(c,x,y,rx,a,ry){if(a<=.004)return;g.globalAlpha=Math.min(1,a);ry=ry||r
 const n1=(t,s)=>.5+.5*Math.sin(t*2.3+s)*Math.sin(t*5.1+s*2.7)*.6+.2*Math.sin(t*11.7+s);
 /* ---------- bố cục ---------- */
 function boCuc(){const L=$q('#lobby');if(!L||L.hidden||!fx)return;const w=L.clientWidth,h=L.clientHeight;if(!w||!h)return;
- let k=w/AW_;if(h/k<690)k=h/690;if(h/k>AH_)k=h/AH_;const cao=h/k,cat=Math.max(0,Math.min(AH_-cao,815-cao));
+ let k=w/AW_;if(h/k<800)k=Math.min(h/640,Math.max(h/800,w/(AW_+300)));/* lùi camera cho thấy trọn sảnh; mỗi bên lộ thêm tối đa ~150px tranh */if(h/k>AH_)k=h/AH_;const cao=h/k,cat=Math.max(0,Math.min(AH_-cao,815-cao));
  S.k=k;S.ox=(w-AW_*k)/2;S.oy=-cat*k;const d=Math.min(2,window.devicePixelRatio||1);
  if(S.w!==w||S.h!==h||S.d!==d||!S.nen){S.w=w;S.h=h;S.d=d;for(const c of [bg,fx]){c.width=Math.round(w*d);c.height=Math.round(h*d)}veNen()}
  S.chan=Math.min(852,cat+cao-20);
@@ -27,7 +27,9 @@ function boCuc(){const L=$q('#lobby');if(!L||L.hidden||!fx)return;const w=L.clie
 S.nx=676;
 function veNen(){if(!ok(IM.nen)||!S.w)return;const c=bg.getContext('2d');c.setTransform(S.d,0,0,S.d,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.fillStyle='#04060a';c.fillRect(0,0,S.w,S.h);
  c.drawImage(IM.nen,S.ox,S.oy,AW_*S.k,AH_*S.k);if(ok(IM.sau))c.drawImage(IM.sau,X(118),Y(500),212*S.k,156*S.k);
- if(S.ox>1)for(const s of [0,1]){const a=s?S.w-S.ox:S.ox,b=s?a-120*S.k:a+120*S.k,r=c.createLinearGradient(a,0,b,0);r.addColorStop(0,'#04060a');r.addColorStop(1,'rgba(4,6,10,0)');c.fillStyle=r;c.fillRect(Math.min(a,b)-1,0,120*S.k+2,S.h)}
+ /* khung rộng hơn tranh: hai mép nối tiếp bằng chính rìa tranh soi gương (tre, tường), tối dần ra ngoài */
+ if(S.ox>1)for(const s of [0,1]){c.save();c.beginPath();c.rect(s?S.w-S.ox-1:0,0,S.ox+1,S.h);c.clip();c.translate(s?2*(S.w-S.ox)-1:2*S.ox+1,0);c.scale(-1,1);c.drawImage(IM.nen,S.ox,S.oy,AW_*S.k,AH_*S.k);c.restore();
+  const m=Math.min(S.ox,175*S.k),a=s?S.w-S.ox+m:S.ox-m,b=s?S.w-S.ox-60*S.k:S.ox+60*S.k,r=c.createLinearGradient(a,0,b,0);r.addColorStop(0,'#04060a');r.addColorStop(.45,'rgba(4,6,10,.62)');r.addColorStop(1,'rgba(4,6,10,0)');c.fillStyle=r;c.fillRect(s?b-1:0,0,S.ox+60*S.k+2,S.h)}
  S.nen=ok(IM.sau)}
 /* ---------- đường bao phần trời: mây, sương, chớp nằm SAU mái và tường ---------- */
 const TROI=[[300,0],[1536,0],[1536,540],[1180,540],[1172,498],[1142,458],[1055,446],[1046,414],[1030,414],[1012,436],[830,436],[806,412],[790,414],[790,446],[696,458],[664,500],[655,536],[612,542],[556,494],[400,474],[388,472],[352,520],[300,440]];
