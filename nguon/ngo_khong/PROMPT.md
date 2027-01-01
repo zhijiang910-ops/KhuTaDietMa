@@ -35,53 +35,40 @@ Sau đó: bảng dáng chạy, rồi ba đòn đánh thường (bổ, đâm, đ�
 ## MASTER đã khóa: `MASTER_NGO_KHONG.png` (01/01/2027)
 Lông trĩ dày, vàng xỉn, bỏ da hổ. Mọi dáng sau lấy hình này làm gốc. Hai bản thử trước đã bỏ.
 
-## Bước 2: sáu dáng đánh thường (bản gom lỗi, chủ game bảo sửa một lần)
-Bản đầu `DANH_6.png` chỉ để tham khảo nhịp. Lỗi so với master, lặp gần cả sáu ô: đĩa tròn ngực thành hoa văn mỗi ô một kiểu; giáp vai mất mũi cong và tầng vảy; váy giáp còn một tầng, mất hai dải đỏ; thiếu vòng vàng cổ tay; ô 1, 5 thêm huy hiệu khuỷu, tay mọc từ ngực che tai, giáp vai rơi; ô 2, 3 bàn tay mất găng; ô 3 không co khuỷu.
-Đính kèm theo thứ tự `MASTER_NGO_KHONG.png`, `02_SO_DO_DANH.png` (`so_do_danh.py`), `03_CHI_TIET.png`, `04_MAU_TAY.png` (cắt từ bản Gemini: chủ game thấy tư thế nắm của nó đúng hơn).
+## Bước 2: sáu dáng đánh thường
+Nền là `DANH_6.png` (chủ game chọn: đẹp, đúng nhân vật). Bảng vẽ mới từ đầu theo sơ đồ vai khuỷu + mẫu tay Gemini bị bỏ: đầu nhỏ, người dài, nhìn như nhân vật khác. BÀI HỌC: hình đã đẹp thì kêu SỬA trên chính hình đó, đừng bắt vẽ lại.
+Thứ tự tay ô 2 và 6 (tay xa ở trước) giữ theo DANH_6: lệch lúc vung qua đầu chỉ vài phần trăm giây, không đáng vẽ lại.
+Đính kèm theo thứ tự `DANH_6.png`, `03_CHI_TIET.png`.
 
 ```
-Ảnh 1 là nhân vật gốc đã khóa: Tôn Ngộ Không. Ảnh 2 là sơ đồ sáu dáng đánh. Ảnh 3 là các chi tiết của ảnh 1 phóng to để chép trang phục cho đúng. Ảnh 4 là mẫu TƯ THẾ TAY: chỉ lấy cách đặt vai, khuỷu, cổ tay và cách nắm gậy; KHÔNG lấy nét vẽ, mặt, giáp, lông trĩ hay da hổ của ảnh 4.
+Ảnh 1 là bảng sáu dáng của Tôn Ngộ Không, ĐÃ ĐẠT. Đây là việc SỬA ẢNH, không phải vẽ mới. Ảnh 2 là các chi tiết đúng của nhân vật để chép theo.
 
-Trong ảnh 2: que xanh dương là tay và chân GẦN người xem, que cam là tay và chân XA, que đỏ là gậy, vạch xám là mặt đất. Trên mỗi cánh tay: chấm đặc sát thân là VAI, chấm trắng là KHUỶU, chấm đặc trên gậy là BÀN TAY. Chấm vàng viền đỏ chỉ đánh dấu một đầu gậy để theo dõi, khi vẽ thì hai đầu gậy như nhau.
+Xuất lại ảnh 1 và GIỮ NGUYÊN: gương mặt, biểu cảm, cỡ đầu to thân ngắn, chiều cao từng nhân vật, tư thế, góc nghiêng người, vị trí từng nhân vật trong khung, vị trí và góc cây gậy, chân, lông trĩ, tóc, đuôi, khăn, màu sắc, độ dày viền. Không kéo dài người, không thu nhỏ đầu, không xoay thân, không đổi nét mặt. Đặt ảnh mới chồng lên ảnh 1 thì người phải trùng khít.
 
-Vẽ một bảng ngang 3 cột 2 hàng, sáu ô bằng nhau, mỗi ô là nhân vật ở ảnh 1 trong đúng dáng của ô tương ứng ở ảnh 2. Không vẽ que, chấm hay chữ.
+CHỈ sửa những chỗ sau:
 
-TRANG PHỤC: chép đúng ảnh 1 và ảnh 3, sáu ô giống hệt nhau, không thêm, không bớt, không đổi kiểu:
-- Ngực (B): một đĩa tròn vàng TRƠN ở giữa. Không khắc hoa văn, không đổi thành hình khác.
-- Vai (A): giáp vai hai tầng, tầng trên có mũi cong vểnh ra sau và một xoáy ốc, tầng dưới là vảy viền vàng chữ V. Giáp luôn úp trên đầu vai, tay giơ thì giáp nâng theo, không rơi ra sau lưng.
-- Cẳng tay (C, D): bao đen trơn kẹp giữa ĐÚNG HAI vòng vàng trơn, một sát khuỷu, một sát cổ tay. Cả hai tay như nhau. Không huy hiệu, không miếng tròn, không khiên khuỷu.
-- Bàn tay (C, D): găng đen trùm hết mu bàn tay, chỉ hở đốt ngón màu da quấn quanh gậy. Gậy chui qua lòng bàn tay, không phải tay đặt đè lên gậy.
-- Đai và váy (E): khóa đai hình mây; váy giáp HAI tầng mỗi bên và một tấm giữa; hai dải đỏ ngắn thò xuống hai bên tấm giữa.
-- Ủng (F): hai đai vàng và mũi mây vàng, cả hai chân.
-- Mặt khỉ, mào vàng, vòng kim cô, đúng HAI lông trĩ đỏ, khăn cổ đỏ, đúng MỘT cái đuôi: như ảnh 1.
+1. CẢ SÁU Ô, trang phục cho giống nhau:
+- Ngực: một đĩa tròn vàng trơn như B, thay cho các hoa văn đang có.
+- Cẳng tay: bao đen kẹp giữa hai vòng vàng trơn như C, một sát khuỷu, một sát cổ tay, cả hai tay.
+- Bàn tay: găng đen trùm mu bàn tay, chỉ hở các ngón như C.
+- Giáp vai: có mũi cong, một xoáy ốc và viền vàng chữ V như A.
+- Dưới đai: thêm hai dải đỏ ngắn hai bên tấm giữa như D.
 
-CÁNH TAY: nối từ vai, không mọc ra từ ngực hay cổ. Hai đoạn dài gần bằng nhau, gập ở khuỷu đúng chỗ chấm trắng. Thân trên xoay ba phần tư về phía người xem để lộ rõ cả hai vai. Không cánh tay nào đi ngang qua mặt, tai luôn thấy rõ.
+2. Ô 1 và ô 5 (hai ô giơ gậy trên đầu):
+- Bỏ hẳn huy hiệu vàng tròn ở khuỷu.
+- Cánh tay gần: vẽ lại cho mọc từ vai, khuỷu gập ra phía sau gáy, không chắn mặt, thấy được tai. Giáp vai úp trên đầu vai, không rơi ra sau lưng.
+- Hai bàn tay nắm gậy như E và F: cổ tay nằm dưới gậy, ngón vòng qua trên thân gậy. Chỉ lấy cách đặt tay của E và F, không lấy mặt hay dáng người.
 
-GẬY: một cây liền, thẳng tuyệt đối, dài bằng nhau ở cả sáu ô, hai đầu bịt vàng cũ bằng nhau. Chỗ bị che thì hai đoạn lộ ra nối thẳng hàng.
+3. Ô 2: bàn tay gần đang gãy cổ tay, vẽ lại cho cổ tay thẳng với cẳng tay, năm ngón ôm trọn gậy.
 
-THỨ TỰ HAI TAY TRÊN GẬY, không được lẫn:
-- Ô 1 và 5: tay GẦN nắm phía sau, tay XA nắm phía trước.
-- Ô 2 và 6: gậy đã vung qua đầu nên đổi chỗ: tay GẦN nắm phía TRƯỚC, gần đầu gậy chạm đất; tay XA nắm phía SAU, trước bụng, thấy rõ dưới cánh tay gần.
-- Ô 3 và 4: tay GẦN nắm phía sau, tay XA nắm phía trước.
+4. Ô 3: cánh tay gần đang buông thẳng, vẽ lại cho khuỷu gập kéo ra sau lưng, bàn tay vẫn nắm đúng chỗ cũ trên gậy và ôm trọn gậy.
 
-CÁCH NẮM KHI TAY GIƠ CAO (ô 1 và 5), theo G1, G2, G4, G5 ở ảnh 4: hai cánh tay làm thành khung quanh đầu, khuỷu bè ra hai bên; cổ tay nằm DƯỚI gậy và thẳng với cẳng tay, ngón tay vòng qua TRÊN thân gậy. Tay GẦN quay mu bàn tay (găng đen) về phía người xem như G4. Tay XA quay lòng bàn tay về phía người xem, thấy ngón cái và bốn đầu ngón ôm gậy như G5. Hai bàn tay cách nhau chừng một cái đầu, cùng nắm thật trên một đường thẳng của gậy, không bàn tay nào hụt ra ngoài hay lơ lửng. Ô 3 theo G3. Các ô còn lại bàn tay nắm như G6, ngón cái khép ôm thân gậy.
+Ô 4 và ô 6: tư thế tay đúng rồi, chỉ sửa trang phục ở mục 1.
 
-SÁU DÁNG:
-Ô 1 LẤY ĐÀ BỔ: hai tay giơ gậy trên đầu, khuỷu tay gần chìa ra SAU gáy, khuỷu tay xa chìa ra TRƯỚC mặt, đầu lọt giữa hai cánh tay. Gậy cách đỉnh đầu một khoảng. Ngực ưỡn, mím môi.
-Ô 2 BỔ XUỐNG: lưng gập tới, tay gần duỗi dài xuống trước dọc theo gậy, tay xa co lại trước bụng, đầu gậy phía trước gần chạm đất. Miệng gầm lộ nanh.
-Ô 3 RÚT VỀ HÔNG: khuỷu tay gần gập nhọn kéo hẳn ra SAU lưng, bàn tay gần nắm gậy ngay sau hông, tay xa co trước bụng, gậy gần ngang. Người hạ thấp nén lực, mím môi.
-Ô 4 ĐÂM THẲNG: gậy đâm ngang ra trước, tay xa duỗi gần thẳng, tay gần đẩy tới sát ngực, chân sau duỗi thẳng đạp đất. Miệng gầm.
-Ô 5 NHẢY VUNG CAO: hai tay như ô 1, hai chân rời đất co gối.
-Ô 6 ĐẬP XUỐNG ĐẤT: quỳ thấp, tay gần duỗi tới trước ấn gậy xuống, tay xa co trước bụng, đầu gậy phía trước chạm mặt đất. Miệng gầm.
-
-CHUYỂN ĐỘNG: lông trĩ, khăn, đuôi đổi dáng theo từng ô, không đứng yên một kiểu. Ô 1, 3: rủ xuống tự nhiên. Ô 2, 4, 6: bay thẳng ra sau. Ô 5: hất ngược lên trên. Không che mặt, không quấn vào gậy.
-
-Cỡ đầu và cỡ người bằng nhau ở cả sáu ô. Mặt quay sang phải. Nét viền đen dày, màu trầm như ảnh 1.
-
-Ảnh 1536x1024, nền xanh thuần #00FF00 phẳng liền một mảng, không kẻ ô. Mỗi nhân vật vẽ to hết mức nhưng nằm gọn trong ô, không lấn sang ô bên. Không dùng xanh lá trên người. Không vệt chém, không bụi, không nứt đất, không hào quang, không bóng dưới chân, không chữ.
+Ảnh 1536x1024, bố cục sáu ô như ảnh 1, nền xanh thuần #00FF00 phẳng. Không thêm hiệu ứng, bóng, chữ hay đường kẻ.
 ```
 
-## Bước 3: chạy, thổi lông, trúng đòn (CHỜ bảng đánh mới, nhớ thêm mục TRANG PHỤC của bước 2 và ảnh 03_CHI_TIET trước khi gửi)
+## Bước 3: chạy, thổi lông, trúng đòn (CHỜ bảng đánh mới, nhớ thêm phần trang phục của bước 2 và ảnh 03_CHI_TIET trước khi gửi)
 Đính kèm theo thứ tự `MASTER_NGO_KHONG.png`, `05_SO_DO_CHAY.png` (dựng bằng `so_do_chay.py`), `DANH_6.png`.
 
 ```
