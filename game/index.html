@@ -23,7 +23,7 @@ if(matchMedia('(any-pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.te
 <script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+(f.indexOf("_btn")>0||f==="art_v2.css"?"?v=0101q":"?v=0101d");document.head.appendChild(l)}
 if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0101q";s.async=false;document.head.appendChild(s)}
 if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)css("combat_hud/hud_v2_joy.css");if(off.indexOf("btn")<0)css("combat_hud/hud_v2_btn.css")}catch(e){}})();</script>
-<script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=0101kg";s.async=false;document.head.appendChild(s)})();</script>
+<script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=0101kl";s.async=false;document.head.appendChild(s)})();</script>
 <link rel="preload" as="image" href="assets/ui/creation/nen-a.webp">
 <link rel="preload" as="image" href="assets/ui/loading/cong.webp"><link rel="preload" as="image" href="assets/ui/loading/tieude.webp"><link rel="preload" as="image" href="assets/ui/loading/ranh_da.webp">
 <script>
@@ -7107,7 +7107,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
  <div class="cx">
   <div class="cxp cxL">
    <label for="crName" class="cxh cxh1">Tên nhân vật</label>
-   <div class="crnw"><input id="crName" autocomplete="off" spellcheck="false" placeholder="Nhập tên (4–8 ký tự)"><button type="button" id="crDice" class="crdice" aria-label="Đặt tên ngẫu nhiên" title="Đặt tên ngẫu nhiên"><img src="assets/ui/xucxac.webp" alt="" draggable="false"></button></div>
+   <div class="crnw"><input id="crName" autocomplete="off" spellcheck="false" placeholder="Nhập tên (4–12 ký tự)"><button type="button" id="crDice" class="crdice" aria-label="Đặt tên ngẫu nhiên" title="Đặt tên ngẫu nhiên"><img src="assets/ui/xucxac.webp" alt="" draggable="false"></button></div>
    <div class="cxavw top left"><h3 class="cxh">Ảnh đại diện</h3><div id="crAvatars" class="cxavatars" role="group" aria-label="Chọn ảnh đại diện"></div></div>
    <div class="cxdeco"><img id="crDeco" src="assets/ui/creation/deco-dao.webp" alt="" decoding="async"></div>
   </div>
@@ -13101,17 +13101,17 @@ $('#create').addEventListener('click',e=>{const b=e.target.closest('button');if(
 /* tên ngẫu nhiên kiểu tiên hiệp/âm giới, luôn 4–8 ký tự (28/11: HUD sảnh hiện đủ tên) */
 const NAME_HO=['Hàn','Mặc','Diệp','Lăng','Tiêu','Bạch','Hắc','Vân','Thanh','Huyền','Lãnh','Ôn','Sở','Mộ Dung','Liễu','Tạ','Phong','Kỳ','Cố','Âu'];
 const NAME_TEN=['Phong','Tà','Vô Ngân','Hàn Nguyệt','Ma Ảnh','Thiên Tuyệt','Dạ Vũ','Huyết Sát','Vô Cực','Quỷ Cốc','Linh Vân','Tử Dạ','Trấn Hồn','Minh Nguyệt','Phá Quân','Kiếm Tâm','Thanh Ảnh','Hồi Hồn','Vong Xuyên','U Minh','Thạch','Lôi','Tuyết','Ngọc Hư'];
-function randomName(){for(let i=0;i<60;i++){const n=NAME_HO[Math.random()*NAME_HO.length|0]+' '+NAME_TEN[Math.random()*NAME_TEN.length|0],l=[...n].length;if(l>=4&&l<=8)return n}return 'Hàn Phong'}
+function randomName(){for(let i=0;i<60;i++){const n=NAME_HO[Math.random()*NAME_HO.length|0]+' '+NAME_TEN[Math.random()*NAME_TEN.length|0],l=[...n].length;if(l>=4&&l<=12)return n}return 'Hàn Phong'}
 (function(){const b=document.getElementById('crDice'),i=document.getElementById('crName');if(!b||!i)return;b.addEventListener('click',()=>{i.value=randomName();document.getElementById('crErr').textContent='';if(window.crNa)window.crNa();b.classList.remove('roll');void b.offsetWidth;b.classList.add('roll')})})();
 $('#crName').addEventListener('input',()=>{$('#crErr').textContent=''});
 $('#crName').addEventListener('keydown',e=>{if(e.key==='Enter')$('#crGo').click()});
-window.crNa=()=>{const n=($('#crName').value||'').replace(/\s+/g,' ').trim(),L=[...n].length;$('#crGo').classList.toggle('na',L<4||L>8)};$('#crName').addEventListener('input',e=>{const i=e.target;let v=i.value.normalize('NFC');const a=[...v];if(a.length>8){v=a.slice(0,8).join('');const er=document.getElementById('crErr');if(er)er.textContent='Tên tối đa 8 ký tự'}if(v!==i.value)i.value=v;window.crNa()});
+window.crNa=()=>{const n=($('#crName').value||'').replace(/\s+/g,' ').trim(),L=[...n].length;$('#crGo').classList.toggle('na',L<4||L>12)};$('#crName').addEventListener('input',e=>{const i=e.target;let v=i.value.normalize('NFC');const a=[...v];if(a.length>12){v=a.slice(0,12).join('');const er=document.getElementById('crErr');if(er)er.textContent='Tên tối đa 12 ký tự'}if(v!==i.value)i.value=v;window.crNa()});
 /* 27/11: sau khi bấm Khởi hành thành công, chặn chạm 0,7 s để cú chạm thừa không rơi xuống sảnh (trước: bấm liên tiếp mở luôn Luyện Công) */
 function crShield(){window.__crBusy=1;$('#crGo').classList.add('busy');const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:transparent;touch-action:none';['pointerdown','pointerup','click','touchstart','touchend'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();e.stopPropagation()},{passive:false}));document.body.appendChild(d);setTimeout(()=>{d.remove();window.__crBusy=0;$('#crGo').classList.remove('busy')},700)}
 $('#crGo').addEventListener('click',()=>{if(window.__crBusy)return;/* 27/11: chạm liên tục chỉ tạo một lần */const n=($('#crName').value||'').replace(/\s+/g,' ').trim();
  if(!sectOpen(cr.sect)){$('#crErr').textContent='Phái này chưa mở khóa, chưa chơi được';return}
  if(!HAIR[cr.gender][cr.hairI].on){$('#crErr').textContent='Kiểu tóc này chưa mở';return}
- if([...n].length<4){$('#crErr').textContent='Tên cần ít nhất 4 ký tự';$('#crName').focus();return}if([...n].length>8){$('#crErr').textContent='Tên tối đa 8 ký tự';return}
+ if([...n].length<4){$('#crErr').textContent='Tên cần ít nhất 4 ký tự';$('#crName').focus();return}if([...n].length>12){$('#crErr').textContent='Tên tối đa 12 ký tự';return}
  if(save.prof){const P0=save.prof,oldW=P0.weapon||SECT_WEAPON[P0.sect]||'kiem',newW=SECT_WEAPON[cr.sect]||'kiem';P0.name=n;P0.gender=cr.gender;P0.avatar=cr.avatars[cr.gender];P0.sect=cr.sect;P0.weapon=newW;sel.weapon=P0.weapon;save.weapon=newW;P0.hair=cr.hair;P0.hairC=cr.hairC;P0.outC=cr.outC;sel.gender=cr.gender;save.gender=cr.gender;const resetCp=!!(save.cp&&!save.cp.chestDone&&(save.cp.weapon||oldW)!==newW);if(resetCp)save.cp=null;crShield();persist();clearInterval(window.__crh);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}showLobby();if(resetCp)lobbyToast('Đã đổi sang '+(SECTS[cr.sect]?.n||'phái mới')+' · đặt lại ải đang dở cũ');return}
  save.prof={name:n,gender:cr.gender,avatar:cr.avatars[cr.gender],sect:cr.sect,weapon:SECT_WEAPON[cr.sect]||'kiem',hair:cr.hair,hairC:cr.hairC,outC:cr.outC,lv:1,exp:0,created:Date.now()};
  sel.gender=cr.gender;sel.weapon=SECT_WEAPON[cr.sect]||'kiem';save.gender=sel.gender;save.weapon=sel.weapon;sta();crShield();persist();clearInterval(window.__crh);showLobby()});

@@ -6,7 +6,8 @@ const CO0=[[1280,720],[1366,768],[1093,614],[1000,640],[999,700],[1536,730],[192
 await pg.goto('http://game.test/?hw=1');await pg.waitForTimeout(1500);await pg.evaluate(()=>TDST.EV("newRun(true);startWave(2)"));
 for(let i=0;i<60;i++){await pg.waitForTimeout(200);if(await pg.evaluate(()=>!window.__LOADING&&TDST.G&&TDST.G.state==='play'))break}
 await pg.evaluate(()=>clearInterval(__auto));let hong=0,n=0;
-for(const [w,h] of CO){await pg.setViewportSize({width:w,height:h});
+const cdp=await pg.context().newCDPSession(pg);
+for(const [w,h] of CO){const tho=h<=450&&w>800?59:0;/* iPhone ngang có tai thỏ */await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{left:tho,right:tho,bottom:tho?21:0,top:0}});await pg.setViewportSize({width:w,height:h});
  for(const kich of ['day','khien','trum']){
   const r=await pg.evaluate(async kich=>{const P=TDST.P,S=TDST.S,G=TDST.G;G.ttlHold=0;
    if(kich==='trum'&&!G.boss){G.wave=10;G.boss=TDST.spawnEnemy('boss',P.x+260,P.y)}
@@ -20,7 +21,7 @@ for(const [w,h] of CO){await pg.setViewportSize({width:w,height:h});
     if(r.left<V.left+196*k-e||r.right>V.left+1372*k+e||r.top<V.top+y[0]*k-e||r.bottom>V.top+y[1]*k+e)loi.push(s+' lòi '+[r.left-V.left-196*k,r.right-V.left-1372*k,r.top-V.top-y[0]*k,r.bottom-V.top-y[1]*k].map(x=>x.toFixed(1)))}
    const H=R('#hb2 .kh'),F=R('#hb2 .fl');if(H&&F){const q=H.width/1494;if(Math.abs(H.width/H.height-1494/295)>.1)loi.push('khung trên méo');if(Math.abs(F.left-H.left)>1||Math.abs(F.width-H.width)>1||Math.abs(F.top-H.top-142*q)>1||Math.abs(F.height-64*q)>1)loi.push('ruột trên lệch '+[F.left-H.left,F.width-H.width,F.top-H.top-142*q,F.height-64*q].map(x=>x.toFixed(1)))}else loi.push('mất thanh trên');
    if(V.left<0||V.right>innerWidth||V.bottom>innerHeight)loi.push('khung máu ra ngoài màn');const de=(a,b)=>a&&b&&a.left<b.right-2&&a.right>b.left+2&&a.top<b.bottom-2&&a.bottom>b.top+2;
-   for(const s of['#godBtn','#godTxt','#dashBtn','#skills .sk'])if(de(V,R(s)))loi.push('khung máu đè '+s);{const A=R('#ava .avn'),B=R('#hb2');if(A&&B&&A.right>B.left-3)loi.push('bảng tên chạm thanh tiến độ '+(A.right-B.left).toFixed(0));const Vg=R('#avaBtn .av4v');if(Vg&&Vg.left<0)loi.push('vòng ảnh bị mép màn cắt')}if(de(R('#comboDigits'),R('#pauseBtn')))loi.push('Liên kích đè Tạm dừng');return loi},kich);
+   for(const s of['#godBtn','#godTxt','#dashBtn','#skills .sk'])if(de(V,R(s)))loi.push('khung máu đè '+s);{const A=R('#ava .avn'),B=R('#hb2');if(A&&B&&A.right>B.left-3)loi.push('bảng tên chạm thanh tiến độ '+(A.right-B.left).toFixed(0));const Q=R('#quests');if(A&&Q&&A.width>Q.width*.82)loi.push('bảng tên dài '+(A.width/Q.width*100).toFixed(0)+'% thẻ nhiệm vụ');const Vg=R('#avaBtn .av4v');if(Vg&&Vg.left<0)loi.push('vòng ảnh bị mép màn cắt')}if(de(R('#comboDigits'),R('#pauseBtn')))loi.push('Liên kích đè Tạm dừng');return loi},kich);
   n++;if(r.length){hong++;console.log('HỎNG',w+'x'+h,'dpr'+dpr,kich,r.join(' | '))}
   if(out&&out!=='-'&&kich==='khien')await pg.screenshot({path:`${out}/kt_${w}x${h}_${dpr}.png`})}}
 const e=errs.filter(x=>!/404/.test(x));console.log(hong||e.length?'HỎNG':'ĐẠT',(n-hong)+'/'+n,'dpr',dpr,e);await b.close();process.exit(hong||e.length?1:0)})()

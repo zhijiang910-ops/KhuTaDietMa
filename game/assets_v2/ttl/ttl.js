@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var Q = location.search;
-  var V = '?v=0101kg', BASE = 'assets_v2/ttl/';
+  var V = '?v=0101kl', BASE = 'assets_v2/ttl/';
   var CFG = {
     on: true,
     when: 'run',            /* 'run' = ải đầu mỗi lượt Lịch Luyện (DEV) */
@@ -86,7 +86,8 @@
       'html body #hud #ava.av4 #avaBtn{box-shadow:none!important;background:none!important}',
       /* 01/01 khung đồng mới: chân dung cắt tròn theo lòng vòng, vòng ka_vong nằm trên. Đơn vị --u = 1px của ảnh khung gốc */
       'html body #hud #ava.av4 .av4i{-webkit-mask:radial-gradient(circle calc(var(--u)*152) at 50% 55.27%,#000 98%,transparent 100%);mask:radial-gradient(circle calc(var(--u)*152) at 50% 55.27%,#000 98%,transparent 100%)}',
-      'html body #hud #ava.av4{margin-left:calc(var(--u,0px)*34)!important}',
+      'html body #hud #ava.av4{margin-left:calc(var(--u,0px)*34)!important;left:max(12px,calc(env(safe-area-inset-left,0px)*.45))!important}',
+      '@media (min-height:301px){html body #hud.av4h #quests{left:max(16px,calc(env(safe-area-inset-left,0px)*.45 + 4px))!important}}',
       'html body #hud #ava.av4 .av4v{position:absolute;left:calc(50% - var(--u)*242);top:calc(50% + var(--u)*-222.5 + var(--vy,0px));width:calc(var(--u)*484);height:calc(var(--u)*436);z-index:6;pointer-events:none;background:url('+BASE+'khung/ka_vong.webp'+V+') 0 0/100% 100% no-repeat}',
       /* Khung bảng tên + EXP Huyền Thiết (gói avatar_hud, thay khung tên/EXP cũ): toạ độ theo % ảnh 520x162 */
       'html body #hud #ava.av4 .avn{position:absolute!important;left:var(--plx,60px)!important;top:var(--ply,0px)!important;width:var(--plw,150px)!important;height:var(--plh,48px)!important;margin:0!important;padding:0!important;display:block!important;gap:0!important;z-index:4;pointer-events:none;border:0!important;box-shadow:none!important;filter:none!important;background:url('+BASE+'khung/ka_dau.webp'+V+') 100% 0/var(--pdw,45px) var(--plh,48px) no-repeat,linear-gradient(#000,#000) 0 0/0 0 no-repeat!important}',
@@ -405,6 +406,10 @@
   }
 
   /* ---------- Avatar HUD V4 (DEV): ?av4=1..6 — ảnh tham chiếu 256px trong gói (bản Master V4 khóa CHƯA có trong repo) ---------- */
+  function av4Key() { /* tính lại khi đổi cỡ màn, đổi tên, hoặc thanh tiến độ / thẻ nhiệm vụ đổi chỗ */
+    var n = $('#avaName'), h = $('#hb2'), q = $('#quests'), b = $('#avaBtn');
+    return [innerWidth, innerHeight, n ? n.textContent : '', h ? Math.round(h.getBoundingClientRect().left) : -1, q ? q.offsetWidth : 0, b ? b.offsetWidth : 0].join('|');
+  }
   function av4Fit() {
     var b = $('#avaBtn'), a = $('#ava'); if (!b || !a) return;
     var w = b.offsetWidth || 50, iw = 1.6 * w; a.style.setProperty('--av4s', w + 'px');
@@ -413,18 +418,23 @@
     a.style.setProperty('--av4bb', by.toFixed(1) + 'px'); a.style.setProperty('--av4b', (by + 0.012 * iw).toFixed(1) + 'px');
     /* 01/01 khung đồng: u = tỉ lệ ảnh khung (vòng ngoài 177 đơn vị = 0,5625 cỡ nút); tâm vòng = tâm vòng cũ trong ảnh chân dung (283/512) */
     var u = 0.5625 * w / 177, vy = (283 / 512 - 0.535) * iw, tr = $('#topRow'), ar = a.getBoundingClientRect(), st = a.style, hz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz')) || 1;
-    var cx = b.offsetLeft + w / 2, cy = b.offsetTop + w / 2 + vy, px = cx + 150 * u, nm = $('#avaName'), nl0 = nm ? [...nm.textContent].length : 8, pf = Math.max(10, 66 * u), pw = Math.max(520 * u, 246 * u + nl0 * pf * 0.66 + 4);/* gọn vừa tên, không cắt …, không vươn tới thanh tiến độ */
-    var hb = $('#hb2') || tr;/* hình thanh thật, không phải ô chứa (ô chứa rộng hơn nhiều ở máy tính) */ if (hb) { var t = hb.getBoundingClientRect(); if (t.width > 0) pw = Math.min(pw, (t.left - ar.left) / hz - 4 - px); }
+    var cx = b.offsetLeft + w / 2, cy = b.offsetTop + w / 2 + vy, px = cx + 150 * u, nm = $('#avaName'), pf = Math.max(10, 62 * u);
+    /* bảng tên CỐ ĐỊNH (chủ game 01/01): vừa tên dài nhất 12 ký tự, tên ngắn hay dài khung vẫn vậy */
+    var rong = function (s, f) { var c = S.cvT || (S.cvT = document.createElement('canvas').getContext('2d')); c.font = '700 ' + f + 'px "Noto Serif",serif'; return c.measureText(s).width; };
+    var pw = 236 * u + rong('Phong Nguyệt', pf) + 10 * u;
+    var hb = $('#hb2') || tr;/* hình thanh thật, không phải ô chứa (ô chứa rộng hơn nhiều ở máy tính) */ if (hb) { var t = hb.getBoundingClientRect(); if (t.width > 0) pw = Math.min(pw, (t.left - ar.left) / hz - 9 - px); }
+    { var qs = $('#quests'); if (qs && qs.offsetWidth) pw = Math.min(pw, .8 * qs.getBoundingClientRect().width / hz); }/* chủ game: dài tối đa 80% thẻ nhiệm vụ */
     pw = Math.max(400 * u, pw);
     st.setProperty('--u', u.toFixed(4) + 'px'); st.setProperty('--vy', vy.toFixed(2) + 'px');
     /* cỡ và chỗ đặt là pixel nguyên: số lẻ làm nẹp đồng lệch nửa pixel ở chỗ nối */
     var ph = Math.round(236 * u); pw = Math.round(pw);
     st.setProperty('--plh', ph + 'px'); st.setProperty('--pdw', Math.round(198 * u) + 'px');
     st.setProperty('--plx', Math.round(px) + 'px'); st.setProperty('--ply', Math.round(cy - 120.5 * u) + 'px'); st.setProperty('--plw', pw + 'px');
-    st.setProperty('--plf', Math.max(10, 66 * u).toFixed(1) + 'px');
+    
     var nl = 92 * u, nr = pw - 144 * u; st.setProperty('--pnl', nl.toFixed(1) + 'px'); st.setProperty('--pnw', (nr - nl).toFixed(1) + 'px');
+    var tw = nm ? rong(nm.textContent, pf) : 0; st.setProperty('--plf', (tw > nr - nl - 2 ? Math.max(7, pf * (nr - nl - 2) / tw) : pf).toFixed(1) + 'px');/* tên quá rộng: chữ nhỏ lại, khung không đổi */
     st.setProperty('--pxl', '0px'); st.setProperty('--axw', (nr + 2 * u).toFixed(1) + 'px');
-    S.av4k = (tr && tr.getBoundingClientRect().width > 0) ? innerWidth + 'x' + innerHeight + (nm ? nm.textContent : '') + !!$('#hb2') : '';
+    S.av4k = (tr && tr.getBoundingClientRect().width > 0) ? av4Key() : '';
   }
   function av4Apply() {
     if (!AV4) return;
@@ -442,7 +452,7 @@
   }
   function av4Tick() { /* cấp lấy từ game, chỉ ghi khi đổi */
     if (!AV4) return; var g = G_(), lv = $('#avaBtn .av4lv'); if (!g || !lv) return;
-    var hud = $('#hud'); if (hud && !hud.hidden && S.av4k !== innerWidth + 'x' + innerHeight + (($('#avaName') || {}).textContent || '') + !!$('#hb2')) av4Fit();
+    var hud = $('#hud'); if (hud && !hud.hidden && S.av4k !== av4Key()) av4Fit();
     var t = String(g.level || 1), n = lv.firstElementChild || lv; if (n.textContent !== t) { n.textContent = t; } lv.classList.toggle('d3', t.length > 2);
   }
 
