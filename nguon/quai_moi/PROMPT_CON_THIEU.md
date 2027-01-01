@@ -211,3 +211,14 @@ Chỉnh lại:
 5. Hai chân sát nhau, dáng của con cương thi chuẩn bị nhảy.
 Nhìn nghiêng 3/4, quay mặt sang TRÁI như ảnh 2, đứng thẳng, hai tay duỗi ra trước, tay trước cao ngang vai, tay sau thấp hơn một chút. Thấy trọn người từ lông mũ tới giày, cách mép ảnh ít nhất 60 px. Một nhân vật, một dáng. Nền xám trơn #808080. Không chữ ngoài lá bùa, không bóng đổ, không khói, không hiệu ứng, không vũ khí. Ảnh vuông 1536x1536.
 ```
+
+### 10b. Thi Quan, sửa tấm mẫu 1 (THI_QUAN_mau1.png CHƯA ĐẠT: đầu 16 %, cần 28 %; sau bùa là ống đen không có đầu)
+Kèm: THI_QUAN_mau1.png, CUONG_THI_mau.png
+```
+Ảnh 1 là hình bạn vừa vẽ. GIỮ NGUYÊN áo, hoa văn, tay xương, màu, nét, dáng đứng. Chỉ sửa phần đầu và độ cũ. Ảnh 2 để tham khảo khuôn đầu.
+1. ĐẦU QUÁ NHỎ. Từ đỉnh đầu lâu trên mũ tới cằm phải bằng 28% chiều cao cả người (hiện chỉ 16%). Phóng cả mũ lẫn đầu to lên khoảng 1,75 lần, thân giữ nguyên, kéo thấp xuống cho cằm nằm trong cổ áo, gần như không thấy cổ.
+2. PHẢI CÓ ĐẦU THẬT. Hiện sau lá bùa chỉ là ống đen trống. Vẽ đầu xác khô quay 3/4 sang trái: da xanh xám bọc xương, gò má hóp, hàm răng nhe lộ ra dưới mép bùa, tai khô, vài sợi tóc bạc rũ sau gáy. Một mắt đỏ rực lộ ra bên cạnh lá bùa.
+3. Lá bùa ngắn lại, từ vành mũ tới ngang mũi, rách mép, hơi cong theo mặt.
+4. Áo phải cũ: vết máu khô sẫm ở gấu và hai ống tay, vài lỗ thủng, viền trắng ngà ố bẩn, sứt chỉ. Hiện áo sạch như đồ mới may.
+Không đổi gì khác. Một nhân vật, nền xám trơn #808080, không bóng đổ, không hiệu ứng, cách mép ít nhất 60 px. Ảnh vuông 1536x1536.
+```
