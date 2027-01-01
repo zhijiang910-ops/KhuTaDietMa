@@ -9,7 +9,7 @@ html[data-art="v2"] #hb5{visibility:hidden!important;height:var(--h2,64px)!impor
 #hb2 .kh{left:0;top:0;width:1494px;height:295px;background-image:url(hud/tb_khung.webp?v=1)}
 #hb2 .fl,#hb2 .gh{left:0;top:145px;width:1494px;height:60px;background-image:url(hud/tb_ruot.webp?v=2);clip-path:inset(0 100% 0 0);z-index:1}
 #hb2 .gh{opacity:.35;display:none!important}
-#hb2[data-m="b"] .fl,#hb2[data-m="b"] .gh{background-image:url(hud/tb_ruot_do.webp?v=1)}#hb2[data-m="b"] .gh{display:block!important}
+#hb2[data-m="b"] .fl,#hb2[data-m="b"] .gh{background-image:url(hud/tb_ruot_do.webp?v=2)}#hb2[data-m="b"] .gh{display:block!important}
 #hb2 .fs{left:0;top:145px;width:1494px;height:60px;background-image:url(hud/tb_ruot.webp?v=2);z-index:1;opacity:0;filter:brightness(1.75) saturate(.75)}
 /* bóng tối mềm sau thanh cho nổi khỏi map */
 #hb2 .bs{left:-110px;top:-40px;width:1714px;height:400px;z-index:-1;background:radial-gradient(closest-side,rgba(6,4,3,.62) 0,rgba(6,4,3,.5) 45%,rgba(6,4,3,.18) 78%,rgba(6,4,3,0) 100%)}

@@ -37,7 +37,10 @@ else:
     src=A[y0:y1,232:700];l=src.mean(1,keepdims=True);src=l+(src-l)*.9;m=np.concatenate([src,src[:,::-1]],1);r=np.zeros_like(A);r[y0:y1,xl:xr]=np.tile(m,(1,2,1))[:,:xr-xl]
     if KR=='sang':r=np.dstack([r[...,0]*1.05,r[...,1]*1.22+8,r[...,2]*1.3+34])
     luu(r[Y0:Y0+H,X0:X0+W],mem(v)[Y0:Y0+H,X0:X0+W],'tb_ruot',(0,y0-Y0-2,W,y1-Y0+2))
-ruot('ruot_do_cu','tb_ruot_do')
+# ruột Trùm: chính ruột cam lửa nhuộm đỏ máu theo độ sáng, giữ nguyên vân (chủ game duyệt)
+src=A[y0:y1,232:700];l=src.mean(1,keepdims=True);src=l+(src-l)*.9;m=np.concatenate([src,src[:,::-1]],1);t=np.clip((m@np.array([.45,.5,.05]))/190,0,1);r=np.zeros_like(A)
+mau=np.dstack([np.interp(t,[0,.35,.7,1],M_) for M_ in([24,88,166,226],[4,7,20,78],[4,8,18,52])]);r[y0:y1,xl:xr]=np.tile(mau,(1,2,1))[:,:xr-xl]
+luu(r[Y0:Y0+H,X0:X0+W],mem(v)[Y0:Y0+H,X0:X0+W],'tb_ruot_do',(0,y0-Y0-2,W,y1-Y0+2))
 # xóa vệt cam còn sót ở mép ống nửa trái
 for a0,a1 in((246,254),(303,313)):
     n=B[a0:a1,760:1060].copy();n=np.concatenate([n,n[:,::-1]],1);B[a0:a1,232:728]=n[:,:496]
