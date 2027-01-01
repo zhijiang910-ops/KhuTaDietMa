@@ -84,6 +84,15 @@ Vẽ từ bản "VẼ MỚI, ảnh 1 là khuôn" (không phải bản liệt kê
 ### Hạn Bạt (`HAN_BAT_DE_NGHI_CHOT.png`): Claude đánh giá ĐẠT, chờ chủ game gật
 Đầu 1/7,3 (chưa kể mão) · mặt 33 px · sáng thân 63 · đậm màu 12 · 192x303 px. Mặt xác nữ, liếc xuống, mắt cam, vòng mặt trời mẻ viền, sẹo vai. Áo xanh hơi xám, khi đóng gói tăng nhẹ độ đậm phần xanh nếu chìm nền; cho mắt và vết nứt phát sáng.
 
+### Tin 3b: Hạn Bạt đổi sẹo vai · kèm HAN_BAT_DE_NGHI_CHOT.png
+Chủ game: con nào cũng có vết nứt ở vai. Chia kiểu sẹo: Hậu Khanh = vết chém, tên cắm (bị vây giết) · Doanh Câu = đao gãy trên người, giáp móp (da sắt) · Hạn Bạt = đồng chảy, cháy sém (nóng từ trong) · Tướng Thần = lỗ đinh và vết xích hằn (bị phong ấn).
+```
+Ảnh kèm là HẠN BẠT bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN mọi thứ: mặt, mão, tóc, dáng, tay, áo, đai ngọc, vòng mặt trời, độ tối, nét vẽ, khung hình. CHỈ SỬA MỘT CHỖ: miếng giáp vai bên trái người xem.
+- Bỏ hẳn vết chém chéo trên giáp vai đó.
+- Thay bằng dấu NÓNG CHẢY: mép dưới miếng giáp đồng bị sức nóng từ chính người nàng làm chảy mềm, rủ xuống hai ba giọt đồng đã nguội cứng, bề mặt quanh đó cháy đen, hoa văn nhòe một góc.
+Không thêm vết chém nào ở chỗ khác. Nền xám trơn #808080, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
+```
+
 ## Tin 3: vẽ mới Hạn Bạt · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi HAN_BAT_mau1.png (ảnh 2)
 ```
 VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
@@ -94,7 +103,7 @@ VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
 2. MẶT ra XÁC KHÔ của một nữ thần: da xám nứt như ruộng hạn, má hóp, hốc mắt sâu, khe nứt ánh than hồng; vẫn nhận ra nét thanh tú. Cằm hạ xuống, mắt rực cam NHÌN XUỐNG, buồn và khinh người.
 3. ÁO XANH xỉn vì tro, tối ngang Hậu Khanh, viền áo xám tro, gấu cháy đen.
 4. VÒNG MẶT TRỜI: năm con chim ba chân to, nổi rõ trên viền; lòng vòng trơn, có vết nứt than hồng to. Không cắt mép ảnh.
-5. SẸO vừa đủ như ảnh 1: vòng đồng mẻ một mảng nhỏ ở viền, giáp vai có một vết chém, một ống tay áo cháy sém. Kín đáo, không hở hang.
+5. SẸO vừa đủ như ảnh 1: vòng đồng mẻ một mảng nhỏ ở viền, mép giáp vai bị nóng chảy rủ vài giọt đồng nguội, không có vết chém nào, một ống tay áo cháy sém. Kín đáo, không hở hang.
 6. NẾP ÁO ít, to và rõ. Chân không để trần, quấn lụa cháy sém.
 Ảnh vuông, độ phân giải cao nhất, trọn người kể cả vật thần, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
@@ -107,7 +116,7 @@ VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
 Đặt hai người cạnh nhau phải thấy cùng một họa sĩ vẽ, cùng một bộ, cùng cỡ. Mang chung với ảnh 1: mặt xác khô má hóp liếc xuống, tóc dài bay ra sau sang phải, vải rách gấu, giáp đồng hoa văn to, đai vuông và vạt giữa nhọn, cặp sừng đứng đúng chỗ quạt cờ, làm nền cho đầu. Dáng lệch tự nhiên, không đối xứng, không thành khối hộp. Chi tiết của người này:
 1. ĐẦU to như Hậu Khanh, chưa kể sừng. MẶT NẠ ĐỒNG chỉ che nửa trên, nửa dưới lộ má hóp và môi mím của xác khô. Mắt vàng NHÌN XUỐNG, sáng rõ. Vai rộng hơn cả ba người kia.
 2. SỪNG THÚ THẬT mọc ra từ đầu, to và uốn cong như ảnh 2, khắc vân đồng, đầu sừng NHỌN, không phải đầu chim.
-3. SẸO NGÀN TRẬN: mặt nạ nứt một đường chéo, đầu một bên sừng mẻ nhẹ, một xương sườn ngoài bị chém hằn sâu, vương bào xé một đường lớn ở tà, vài vết chém cũ trên tay đã khép. Thân vẫn nguyên, không ai phá nổi.
+3. SẸO của kẻ từng BỊ PHONG ẤN, không có vết chém chéo nào như ba người kia: ba cây đinh đồng lớn từng đóng xuyên vai và ngực, một cây còn cắm, hai chỗ kia chỉ còn lỗ tròn đen; vết xích siết hằn sâu thành rãnh quanh cổ và bắp tay. Mặt nạ sứt một góc dưới, một đầu sừng mẻ nhẹ. Thân vẫn nguyên, không ai phá nổi.
 4. VĂN ĐỎ khắc trên da to, ít, sáng rõ, chảy dồn về giữa ngực.
 5. ÍT CHI TIẾT NHỎ: trên áo MỘT con rồng thêu thật to, viền áo thưa, ba cái chuông. Da khô hằn gân và xương.
 6. CHÂN: bàn chân thú to có vuốt đen, không mang giày, cổ chân đeo vòng đồng đứt xích.
