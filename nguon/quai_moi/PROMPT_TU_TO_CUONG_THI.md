@@ -1,3 +1,5 @@
+> **02/01: ba hình `_CHOT` (Hậu Khanh, Doanh Câu, Hạn Bạt) CHỐT THIẾT KẾ nhưng SAI NÉT (tả thực, lệch bộ art số 1). Chưa được ráp. Phải vẽ lại nét bằng Tin 5. Tướng Thần: tạm dừng tin 4b, vì nó lấy nét của Doanh Câu.**
+
 # Tứ Tổ Cương Thi, Bí Cảnh (chủ game 02/01/2027). Mới là tấm MẪU, chưa vẽ khung
 **02/01, chủ game:** con áo mãng đỏ (`HUYET_THI_VUONG_ao_mang.png`, `_mat_do.png`) KHÔNG làm Doanh Câu nữa, cất lại làm **Huyết Thi Vương**, chưa xếp vào map nào, chờ chủ game nghĩ. Đòn phun máu + vũng độc đã code cũng để dành cho nó. Doanh Câu vẽ mới (tin 2).
 Cả bốn vẽ trong CÙNG một cuộc trò chuyện, kèm HUYET_THI_VUONG_CHOT.png (Hung Thi) làm chuẩn nét và mốc sức mạnh. Cao dự kiến 220-240 px. Làm khung sau khi xong Hoang Thôn.
