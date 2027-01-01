@@ -14,7 +14,7 @@ Tôi làm game hành động kinh dị dân gian phương Đông. Bí Cảnh cu�
 LÀM RA CẢM GIÁC MẠNH HƠN bằng cách này:
 - Nó gù, gào thét, rách nát, bị xích. Bốn vị tổ thì NGƯỢC LẠI: đứng thẳng, bình thản, cằm hơi ngẩng, mắt nhìn XUỐNG kẻ trước mặt. Kẻ mạnh thật không cần gồng.
 - Mỗi người gắn với MỘT vật thần khổng lồ, to gần bằng thân người, nhìn là nhớ.
-- Đồ mặc cổ hơn và quý hơn: đồng, ngọc, xương thần thú, hoa văn thời Thương Chu. Cũ kỹ nhưng vẫn uy nghi, không tơi tả như ăn mày.
+- Đồ mặc cổ hơn và quý hơn: đồng, ngọc, xương thần thú, hoa văn thời Thương Chu. Giáp áo phải VỠ NÁT vài chỗ lớn vì trải ngàn trận chiến, không được chỉnh chu như mới mặc; nhưng người mặc vẫn uy nghi, coi vết thương như không.
 - Sức mạnh ép ra từ bên trong: vết nứt trên da hoặc giáp có ánh sáng rất mảnh, mỗi người một màu.
 - Dáng chiếm chỗ: vai rộng, tà áo hoặc vật thần mở rộng, phần trên to hơn phần dưới.
 
@@ -54,6 +54,18 @@ Trọn người, cách mép ít nhất 60 px. Một nhân vật, nền xám trơ
 ### Hậu Khanh mẫu 2 (`HAU_KHANH_mau2.png`): Claude đánh giá ĐẠT, chờ chủ game chốt
 Đo: đầu 1/7 chiều cao (mẫu 1 là 1/11), mặt 34 px khi người cao 240 px; sáng thân 67 (Hung Thi 56, mẫu 1 là 115); bề ngang 205 px ở cỡ trận; vai 2,9 lần đầu; có cổ. Màu hơi đơn sắc (đậm 15), khi ráp cho hai mắt phát sáng trắng lạnh bằng cơ chế quầng mắt có sẵn, không vẽ lại. Ba tổ sau kèm ảnh này làm chuẩn.
 
+### Tin 1c: Hậu Khanh vỡ giáp (chủ game 02/01: trải ngàn trận thì giáp áo phải vỡ nát vài chỗ) · kèm HAU_KHANH_mau2.png
+```
+Ảnh kèm là HẬU KHANH bạn vừa vẽ, tôi đã ưng. GIỮ NGUYÊN mọi thứ: mặt, tóc, dáng, cỡ đầu, quạt cờ bảy lá, cây giáo, xâu thẻ xương, độ tối, nét vẽ, khung hình. CHỈ SỬA giáp áo: đang quá lành và chỉnh chu. Đây là chiến tướng trải ngàn trận rồi chết ngoài chiến trường, giáp phải VỠ NÁT vài chỗ:
+- Giáp vai bên phải người xem vỡ mất một nửa, lộ tay áo rách và bả vai khô bên trong. Giáp vai bên kia còn nguyên nhưng có một vết chém sâu.
+- Tấm giáp ngực nứt toác từ chỗ mũi tên cắm vào, bong mất một mảng bằng bàn tay, lộ lồng ngực khô và xương sườn tối bên trong.
+- Váy giáp một bên thiếu hai tấm, dây buộc đứt lủng lẳng, bên kia còn đủ nên hai bên lệch nhau.
+- Thêm hai mũi tên gãy cắm ở hông và đùi, một vết chém dài xé tà áo.
+- Hai trong bảy lá cờ rách chỉ còn một nửa.
+- Mép vỡ sần sùi, gỉ xanh và máu khô đen.
+Vết vỡ ít mà TO, nhìn rõ khi người chỉ cao 240 px. Dáng vẫn đứng thẳng bình thản, coi vết thương như không. Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
+```
+
 ## Tin 2: Doanh Câu · kèm HAU_KHANH_mau2.png
 ```
 Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: lấy làm chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác, và khí thế bình thản nhìn xuống. Người này phải cùng bộ với nó nhưng tô đen thành bóng vẫn khác hẳn. Đầu bằng 1/6 chiều cao người, không nhỏ hơn. Là XÁC KHÔ ngàn năm: da bọc xương, má hóp, hốc mắt sâu, móng đen; oai nghiêm chứ không đẹp kiểu tiên hiệp. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt.
@@ -63,6 +75,7 @@ NGƯỜI THỨ HAI: DOANH CÂU, danh hiệu MINH THI, quyền năng tử khí v�
 - Mặt: xác khô, vuông, xương hàm to, gò má nhô, miệng ngậm chặt, trầm lặng. Hai mắt vàng đục như đèn dưới đáy nước. Râu và tóc đen bết nước. Mũ trụ tròn bằng sắt, không cánh, không sừng.
 - Da: đen xám như sắt đúc, bóng lạnh, có đường nứt dài, trong khe nứt ánh nước vàng của Hoàng Tuyền.
 - Áo: giáp sắt cổ dày, tấm to, ngực đúc hình mặt thú thao thiết, bám hà và gỉ nâu. Váy giáp nặng, vải vàng đất.
+- VẾT CHIẾN TRẬN: giáp vai một bên vỡ mất nửa, tấm ngực thủng một lỗ lớn lộ da sắt nứt bên trong, váy giáp thiếu mấy tấm, một cạnh bia đá mẻ sâu, hai lưỡi đao gãy còn cắm ở lưng và hông. Vết vỡ ít mà TO, nhìn thấy rõ khi thu nhỏ, mép vỡ sần sùi có gỉ. Không chỉnh chu đối xứng.
 - Hai tay không cầm vũ khí, nắm đấm to như búa tạ, một tay nắm hờ sợi xích buộc bia.
 - Màu: đen sắt, nâu gỉ, vàng đục. Ánh sáng trong vết nứt: vàng đục. Không đỏ, không xanh đồng.
 ```
@@ -76,6 +89,7 @@ NGƯỜI THỨ BA: HẠN BẠT, danh hiệu HỎA THI, quyền năng hạn hán 
 - Tóc rất dài và các dải lụa BỐC NGƯỢC LÊN như bị hơi nóng thổi, tạo thành hình ngọn lửa.
 - Mặt: XÁC KHÔ của một nữ thần, xương mặt thanh tú còn nhận ra, má hóp, hốc mắt sâu, lạnh và khinh người, không há miệng. Da khô nứt như ruộng hạn, trong khe nứt ánh than hồng. Hai mắt RỰC LỬA cam.
 - Áo: xiêm y lễ thần thượng cổ màu XANH THIÊN THANH (sách ghi nàng mặc áo xanh), đã xỉn tối vì tro, kín đáo, vài nếp lớn, tay áo dài rộng, gấu cháy sém thành than. Mão phượng đồng cao, đai ngọc lớn.
+- VẾT CHIẾN TRẬN: vòng mặt trời đồng gãy mất một mảng viền, mão phượng gãy một bên cánh, giáp ngọc hộ tâm vỡ làm đôi, một ống tay áo cháy mất tới khuỷu lộ cẳng tay than, vạt áo rách sâu. Kín đáo, không hở hang. Vết vỡ ít mà TO, nhìn thấy rõ khi thu nhỏ, mép vỡ sần sùi có gỉ. Không chỉnh chu đối xứng.
 - Hai tay: cẳng tay đen như củi cháy. Một tay buông, một tay ngửa ra trước ngang ngực, lòng bàn tay nứt lộ than đỏ.
 - Màu: xanh thiên thanh, đồng đen, tro xám. Ánh sáng trong vết nứt: cam than. Không hở hang, không lửa bốc thành ngọn.
 ```
@@ -89,6 +103,7 @@ NGƯỜI THỨ TƯ: TƯỚNG THẦN, danh hiệu HUYẾT THI, quyền năng hút
 - Mặt: đeo MẶT NẠ ĐỒNG thao thiết thời Thương, nứt một đường chéo. Qua khe nứt thấy MỘT con mắt vàng kim trống rỗng vì nó không có hồn. Mặt nạ che miệng, không thấy răng nanh.
 - Mình: da khô đen như đá, gân và xương hằn lên, khắc hoa văn giáp cốt to. Trong nét khắc có máu đỏ thẫm phát sáng rất mảnh đang chảy dồn về giữa ngực. Xương sườn mọc ra ngoài ôm ngực như áo giáp.
 - Áo: nửa vai khoác VƯƠNG BÀO đen thêu rồng cổ, dài chấm đất, đai đồng lớn hình mặt thú. Cổ tay và eo còn mấy đoạn xích đồng ĐÃ ĐỨT treo chuông cổ: từng bị cả trời đất phong ấn mà không giữ nổi.
+- VẾT CHIẾN TRẬN: một sừng mẻ cụt phần ngọn, mặt nạ sứt một góc, vài xương sườn ngoài gãy, vương bào rách toạc chỉ còn một bên vai, ngực còn cắm một cây đinh phong ấn bằng đồng to, cạnh đó là vết chém cũ đã khép. Vết vỡ ít mà TO, nhìn thấy rõ khi thu nhỏ, mép vỡ sần sùi có gỉ. Không chỉnh chu đối xứng.
 - Hai bàn tay to, vuốt đen dài, không cầm gì.
 - Màu: đen đá, đồng cổ, trắng xám, điểm vàng kim. Ánh sáng trong vết nứt: đỏ thẫm, chỉ trong nét khắc. Không mũ quan, không lá bùa giấy, không phải người sói, không phải quỷ sừng phương Tây, không ma cà rồng.
 ```
