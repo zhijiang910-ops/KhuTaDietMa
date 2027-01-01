@@ -39,10 +39,11 @@ html[data-art="v2"] #hb5{visibility:hidden!important;height:var(--h2,64px)!impor
 #hb2 .tl{left:265px;top:19px;width:1000px;height:86px;font-size:var(--fs,46px)}
 #hb2 .ct{left:265px;top:147px;width:1000px;height:56px;font-size:var(--fs,46px)}#hb2[data-m="b"] .ct{display:none}
 #hb2 .pc{display:none}#hb2[data-m="b"] .pc{display:flex;left:1000px;top:147px;width:222px;height:56px;justify-content:flex-end;font-size:var(--fs,46px)}
-/* mặt quỷ đầu thanh: đỏ = Trùm, tím = Thủ Lĩnh / Hung Linh */
-#hb2 .em{display:none}#hb2[data-m="b"] .em{display:block;left:8px;top:42px;width:220px;height:242px;background-image:url(hud/tb_mat_do.webp?v=1);z-index:8}
+/* mặt quỷ đầu thanh: đỏ = Trùm, tím = Thủ Lĩnh / Hung Linh, đen nứt vàng = Đại Hung */
+#hb2 .em{display:none}#hb2[data-m="b"] .em{display:block;left:-4px;top:28px;width:256px;height:270px;background-image:url(hud/tb_mat_do.webp?v=2);z-index:8}
 #hb2[data-m="b"] .kh{clip-path:inset(0 0 0 70px)}/* giấu mũi giáo sau mặt quỷ */
-#hb2[data-m="b"][data-rk="linh"] .em,#hb2[data-m="b"][data-rk="hung"] .em{background-image:url(hud/tb_mat_tim.webp?v=1)}
+#hb2[data-m="b"][data-rk="linh"] .em,#hb2[data-m="b"][data-rk="hung"] .em{background-image:url(hud/tb_mat_tim.webp?v=2)}
+#hb2[data-m="b"][data-rk="daihung"] .em{background-image:url(hud/tb_mat_dh.webp?v=1)}
 /* tạm dừng: lửa đứng yên */
 #hud.pz5 #hb2 .fm,#hud.pz5 #hb2 .sg{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#hb2 .fm,#hb2 .sg{animation:none!important}}

@@ -109,3 +109,6 @@ Chủ game chê huy hiệu quỷ + mũ trụ mới (vành tròn giống icon ch�
 
 ## 01/01 · Ruột 4 thanh do ChatGPT vẽ (đã ráp)
 Gốc `goc/thanh_tien_do/bon_ruot.png`, dựng `dong_goi_ruot.py` (chạy SAU `dong_goi_thanh.py`): giữ tỉ lệ nét vẽ, nối tiếp bằng hòa mép, nâng sáng nhẹ. Cam / tím / đỏ / đỏ đen nứt vàng. Còn chờ hình lửa.
+
+## 01/01 · Mặt quỷ 3 cấp do ChatGPT vẽ (đã ráp, thay mặt quỷ cũ)
+Gốc `goc/thanh_tien_do/mat_quy_6.png`, dựng `dong_goi_mat_quy.py`, dùng HÀNG TRÊN: tím đội mũ quan (Thủ Lĩnh, Hung Linh), đỏ hai sừng (Trùm), đen nứt vàng có vương miện (Đại Hung). Hàng dưới không dùng (nhiều nét vuông rối, cằm con cuối giống chữ G).
