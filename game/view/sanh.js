@@ -17,7 +17,7 @@ function q(c,x,y,rx,a,ry){if(a<=.004)return;g.globalAlpha=Math.min(1,a);ry=ry||r
 const n1=(t,s)=>.5+.5*Math.sin(t*2.3+s)*Math.sin(t*5.1+s*2.7)*.6+.2*Math.sin(t*11.7+s);
 /* ---------- bố cục ---------- */
 function boCuc(){const L=$q('#lobby');if(!L||L.hidden||!fx)return;const w=L.clientWidth,h=L.clientHeight;if(!w||!h)return;
- let k=w/AW_;if(h/k<640)k=h/640;if(h/k>AH_)k=h/AH_;const cao=h/k,cat=Math.max(0,Math.min(AH_-cao,815-cao));
+ let k=w/AW_;if(h/k<690)k=h/690;if(h/k>AH_)k=h/AH_;const cao=h/k,cat=Math.max(0,Math.min(AH_-cao,815-cao));
  S.k=k;S.ox=(w-AW_*k)/2;S.oy=-cat*k;const d=Math.min(2,window.devicePixelRatio||1);
  if(S.w!==w||S.h!==h||S.d!==d||!S.nen){S.w=w;S.h=h;S.d=d;for(const c of [bg,fx]){c.width=Math.round(w*d);c.height=Math.round(h*d)}veNen()}
  S.chan=Math.min(852,cat+cao-20);

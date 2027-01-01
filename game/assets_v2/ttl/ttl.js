@@ -103,7 +103,7 @@
       'html body #hud.av4h #stBar .sti{border:0!important;border-radius:0!important;box-shadow:none!important;background:-webkit-image-set(url('+BASE+'1x/ah_05.webp'+V+') 1x,url('+BASE+'2x/ah_05.webp'+V+') 2x) center/100% 100% no-repeat!important}',
       'html body #hud.av4h #stBar .sti.db,html body #hud.av4h #stBar .sti.cc{border-radius:50%!important;background-image:-webkit-image-set(url('+BASE+'1x/ah_06.webp'+V+') 1x,url('+BASE+'2x/ah_06.webp'+V+') 2x)!important}'
     ].join('\n');
-    document.head.appendChild(s);
+    document.body.appendChild(s);/* CSS chính nằm trong body, phải đứng sau nó */
   }
 
   /* ---------- trạng thái ---------- */

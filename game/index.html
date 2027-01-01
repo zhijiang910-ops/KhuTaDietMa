@@ -22,8 +22,7 @@ if(matchMedia('(any-pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.te
 <script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+(f.indexOf("_btn")>0||f==="art_v2.css"?"?v=0101v":"?v=0101d");document.head.appendChild(l)}
 if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0101u";s.async=false;document.head.appendChild(s)}
 if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)css("combat_hud/hud_v2_joy.css");if(off.indexOf("btn")<0)css("combat_hud/hud_v2_btn.css")}catch(e){}})();</script>
-<script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=0101pm";s.async=false;document.head.appendChild(s)})();</script>
-<link rel="preload" as="image" href="assets/ui/creation/nen-dien.webp">
+<script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=0101pn";s.async=false;document.head.appendChild(s)})();</script>
 <link rel="preload" as="image" href="assets/ui/lobby/sanh_nen.webp"><link rel="preload" as="image" href="assets_v2/phuc_ma/dung.webp"><link rel="preload" as="image" href="assets/ui/loading/logo.webp">
 <script>
 /* 25/11: lúc mở game chỉ tải ngay nhân vật + giao diện sảnh; mọi ảnh khác chờ ở hàng đợi tới khi nhân vật sẵn sàng (màn chờ gọi __bootRelease). Tránh 190+ yêu cầu tranh băng thông với nhân vật. */
@@ -40,7 +39,44 @@ if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)c
 </script>
 <title>Tru Ma</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,600;0,800&family=Noto+Serif+Display:wght@700;900&family=Ma+Shan+Zheng&family=Charmonman:wght@700&family=Lora:wght@700&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,600;0,800&family=Noto+Serif+Display:wght@700;900&family=Ma+Shan+Zheng&family=Charmonman:wght@700&family=Lora:wght@700&family=Silkscreen:wght@700&display=swap" media="print" onload="this.media='all'">
+<style id="manCho">/* 01/01/2027 MÀN CHỜ nằm ĐẦU file, trước mọi CSS khác, để hiện ngay khi trang vừa về vài chục KB. ĐỪNG đặt CSS hay script tải ngoài nào lên trước nó. Ảnh base64 là bản mờ 48px của tranh sảnh */
+*,*::before,*::after{box-sizing:border-box}html,body{margin:0;background:#05070a}:root{--kN:url(assets/ui/khung/nut.webp) 14 fill/clamp(4px,1vh,7px) stretch}
+#ldg{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:#0a070d;color:#e6dcc8;opacity:1;transition:opacity .35s;font-family:"Be Vietnam Pro",sans-serif}
+#ldg[hidden]{display:none}#ldg.out{opacity:0;pointer-events:none}
+#ldg{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) + 3vh))!important}
+#ldg .lt{position:absolute;top:max(6px,calc(env(safe-area-inset-top) + 2.5vh));left:50%;transform:translateX(-50%);height:clamp(46px,17vh,150px);width:auto;max-width:92vw;filter:drop-shadow(0 2px 6px #000);pointer-events:none}
+#ldg .ls{justify-self:center;font:500 clamp(13px,3.2vh,24px) "Noto Serif",Georgia,serif;color:#e4d9bf;letter-spacing:.03em;text-shadow:0 1px 6px #000;margin-bottom:clamp(0px,1.2vh,10px)}
+#ldg .lp{font:500 clamp(13px,3.2vh,24px) "Noto Serif",Georgia,serif;color:#e4d9bf;text-shadow:0 1px 6px #000;min-width:3.2em;text-align:left}
+/* thanh tải 3 ảnh (chủ game): rãnh đá cố định + vệt máu lộ dần bằng clip-path theo --progress + đầu vệt 2 giọt */
+@property --progress{syntax:'<percentage>';inherits:true;initial-value:0%}
+#ldg{--progress:0%}
+#ldg:has(#ldgB.ind){animation:ldgInd2 1.6s ease-in-out infinite alternate}@keyframes ldgInd2{from{--progress:6%}to{--progress:62%}}
+/* chỉ dẫn: nhẹ, theo mẫu — "—— CHỈ DẪN ——" + dòng chữ serif */
+#ldg .ltip{width:100%;border:0;background:none;padding:clamp(2px,2.2vh,22px) 4px 0;box-sizing:border-box;text-align:center;min-height:0}
+#ldg .ltip span{display:flex;align-items:center;gap:clamp(10px,2vw,22px);max-width:min(380px,70%);margin:0 auto clamp(2px,1.4vh,12px);font:500 clamp(11.5px,2.9vh,21px) "Noto Serif",Georgia,serif;letter-spacing:.2em;color:#cdbb92;text-transform:uppercase}
+#ldg .ltip span:before,#ldg .ltip span:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(205,187,146,.55))}
+#ldg .ltip span:after{background:linear-gradient(90deg,rgba(205,187,146,.55),transparent)}
+#ldg .ltip p{margin:0;font:400 clamp(12px,3vh,22px)/1.45 "Noto Serif",Georgia,serif;color:#e4d9bf;text-shadow:0 1px 6px #000;transition:opacity .25s}
+@media (max-height:340px){#ldg .ltip{padding-top:2px}#ldg .ltip span{display:none}#ldg .ls{margin-bottom:0}}
+/* 01/01/2027 màn chờ Tru Ma: cùng tranh sảnh, chữ ngay dưới Ma Hoàng */
+#ldg .lbg{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(5,6,8,.72) 62%,rgba(5,6,8,.95) 88%),url(assets/ui/lobby/sanh_nen.webp) 100% 15%/122% auto no-repeat,url(data:image/webp;base64,UklGRj4EAABXRUJQVlA4IDIEAAAwGgCdASp4AFAAPsFWpE4npCMiKnJ7QPAYCWc+zh/NEiMpRtm5v3FvtMrpBfkrzX4JOHEetoNlMuAkE48etzFr0EIacOgSJGDuOyG60V1xoefVPMEL2Tk9J87puAPrqMTeJOFVMFRjptw78LVWNUkoqMkIzOMOlPL4MWgG15E1l5dZeqWLWS6pt8x0eZBKf1tNUJqDE1IWqMERrnDCfz4JV0vAy44vDp54fxZcU+prV3JAYyn5N1lIlCcy77rtxVK9uY05FNbQHpaHZeoGGE9bLekRrkNjncY0AAD+7Zrll6Iwso4LE8llQIYEQgFVz87tJUsfD9cdWLApIsXZnVPvqJuUnGP31MdX0jRggL+HLo1dT+6pUb3F8je+c2YAB9Vd1BprwFWUoadX6soYJlpJMrXZVlp2K8nBpwVD8CmDv+LWd00wiMl0V6EjroYKPjlMwZZEd3c02Wv3t41c0gVbXegKlEobORtOkeCm1FfOBAwPQPqF5oSSxspGv/aulGPoq2GGMBHg+e3bjq14+d+q3g7C5j8wmZNXhCDzbQiLMq9UiAKIe8KmrRF+ixl9ez9RYkhmB9AS8Xug9PpzXhnHnVQFwI/d3wBKdyGvo28uUPf/A3uMadeZ1HGc/LA1QV7PTSD7Kvd3RPJnaFOTweQkUvMgrfuoAS5DAOfHx+2Yz1SQeUpD5X279xfnIyUpDbIIT88kFXYML/mbqXMkW1/ICfkAF5cc+uvf+W6wVHxOYq9TNpCtpbWIhKXGOtWiznBG9n7soRweVtSoR5xuZo8TT6cNcFbs5c9Zr1E+UI3zt7agJCGqaWLHurXbGNtbzM4FSoGyaP88dqx7sDEFCUtkIhIZq+CYc0nI7p63nma4pOAOURTqwsfNu6Ts2/ZgwPmTAGlGAeXJA2cdP+95fCTq01r4UZQRrsiR3fZqT4Uu8rsu5Jh0uC8vAJAl2Q3V1xzyQGeZfVIOzL231alL12Bt9UEqIiayJDms0Fjl/lpr6aLireUPbh9z13CQ5w7uq2WFp0lMvEgLDHhH5hVhvBlQipENq6lMTWW2ZXA5WyqcphsBaACiykzXTKq6gpFCr9GRFfb5Gvjh2suY3B8y009KZNu8+qy+oQ+kQsoHLvRqKNAatvAucS1ed0S0dT1C+++C9blELy/V2NepCinJYia3Ut7o0+BuBrAlz5cEa3WUBklCOUOKFu97lbQBcouErUGQgAN5h44JwKTP9dCWc/XPHhRaP7LKF6OeYzuw4EDXMdAY6tOOA66srndtJ0B/f6pnaa5aKC879peVM1Ab6zn0Z27WpalwZ31/P0RzGkuI/6h7+rkRQuwyfjzi5pGKWjD9k9dZvq3fE0DqUzZKPdqagzS/3mc7UloJi0L8iFlolCYbvM+BtSC5tuWxlw7AYz07ndLz4XZKzuhwOSPeYB1EAAA=) 100% 15%/122% auto no-repeat #05070a!important}
+@media (max-aspect-ratio:5/4){#ldg .lbg{background-size:auto,auto 110%,auto 110%!important;background-position:0 0,59% 15%,59% 15%!important}}
+#ldg .lbx{position:relative!important;z-index:2;width:min(760px,64vw);display:flex;flex-direction:column;align-items:center}
+#ldg .lbw{position:relative;width:100%}
+#ldg .lbar{height:clamp(16px,4.2vh,30px);box-sizing:border-box;border:1px solid #5b4630;border-image:var(--kN);position:relative}
+#ldg .lin{position:absolute;inset:clamp(4px,.95vh,7px) clamp(5px,1vh,8px);overflow:hidden}
+#ldg .lin .bl{position:absolute;inset:0;background:url(assets/ui/loading/vet_mau.webp) 0 50%/100% 100% no-repeat;clip-path:inset(0 calc(100% - var(--progress)) 0 0)}
+#ldg .lin .hd,#ldg #ldgB{display:none!important}
+#ldg .lp{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%)}
+#ldg .lt{top:39%!important;height:clamp(84px,31vh,330px)!important;transform:translateX(-47%)!important;filter:drop-shadow(0 2px 10px rgba(0,0,0,.85))!important}
+</style>
+</head>
+<body>
+<div id="ldg" role="status" aria-live="polite"><div class="lbg"></div><img class="lt" src="assets/ui/loading/logo.webp" alt="Tru Ma">
+ <div class="lbx"><div class="ls" id="ldgS">Đang vào Trấn Ma Điện…</div><div class="lbw"><div class="lbar"><div class="lin"><div class="bl"></div><i id="ldgB" class="ind"></i><div class="hd"></div></div></div><b class="lp" id="ldgP">0%</b></div>
+  <div class="ltip"><span>Chỉ dẫn</span><p id="ldgTip">Chạm giữ vòng điều khiển ở góc trái dưới để di chuyển; nhân vật tự đánh quái gần nhất.</p></div></div></div><script>(function(){var p=0,e=document.getElementById('ldg'),n=document.getElementById('ldgP'),b=document.getElementById('ldgB');b.classList.remove('ind');(function f(){if(window.LDG_ON)return;p+=(0.45-p)*0.03;window.__ldP=p;e.style.setProperty('--progress',(p*100).toFixed(1)+'%');n.textContent=Math.round(p*100)+'%';setTimeout(f,50)})()})()</script>
+
 <style>
 /* VOICE: thần thoại, nặng lửa, như một trò chơi đã phát hành
    IDEA: một cuộn võ học sơn mài đen viền vàng đặt trên chiến địa Hỏa Diệm Sơn
@@ -824,23 +860,7 @@ html body #vbars .vr.hp .vt .tr i.shd.shd:before,html body #vbars .vr.hp .vt .tr
 .tlbook span{font:700 13px "Be Vietnam Pro",sans-serif;color:#ffe9b0}
 .tlcoin{margin-top:6px;font:700 13px "Be Vietnam Pro",sans-serif;color:#f0c45a}
 /* ===== màn chờ + thanh tải (25/11) ===== */
-#ldg{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:#0a070d;color:#e6dcc8;opacity:1;transition:opacity .35s;font-family:"Be Vietnam Pro",sans-serif}
-#ldg[hidden]{display:none}#ldg.out{opacity:0;pointer-events:none}
-#ldg{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) + 3vh))!important}
-#ldg .lt{position:absolute;top:max(6px,calc(env(safe-area-inset-top) + 2.5vh));left:50%;transform:translateX(-50%);height:clamp(46px,17vh,150px);width:auto;max-width:92vw;filter:drop-shadow(0 2px 6px #000);pointer-events:none}
-#ldg .ls{justify-self:center;font:500 clamp(13px,3.2vh,24px) "Noto Serif",Georgia,serif;color:#e4d9bf;letter-spacing:.03em;text-shadow:0 1px 6px #000;margin-bottom:clamp(0px,1.2vh,10px)}
-#ldg .lp{font:500 clamp(13px,3.2vh,24px) "Noto Serif",Georgia,serif;color:#e4d9bf;text-shadow:0 1px 6px #000;min-width:3.2em;text-align:left}
-/* thanh tải 3 ảnh (chủ game): rãnh đá cố định + vệt máu lộ dần bằng clip-path theo --progress + đầu vệt 2 giọt */
-@property --progress{syntax:'<percentage>';inherits:true;initial-value:0%}
-#ldg{--progress:0%}
-#ldg:has(#ldgB.ind){animation:ldgInd2 1.6s ease-in-out infinite alternate}@keyframes ldgInd2{from{--progress:6%}to{--progress:62%}}
-/* chỉ dẫn: nhẹ, theo mẫu — "—— CHỈ DẪN ——" + dòng chữ serif */
-#ldg .ltip{width:100%;border:0;background:none;padding:clamp(2px,2.2vh,22px) 4px 0;box-sizing:border-box;text-align:center;min-height:0}
-#ldg .ltip span{display:flex;align-items:center;gap:clamp(10px,2vw,22px);max-width:min(380px,70%);margin:0 auto clamp(2px,1.4vh,12px);font:500 clamp(11.5px,2.9vh,21px) "Noto Serif",Georgia,serif;letter-spacing:.2em;color:#cdbb92;text-transform:uppercase}
-#ldg .ltip span:before,#ldg .ltip span:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(205,187,146,.55))}
-#ldg .ltip span:after{background:linear-gradient(90deg,rgba(205,187,146,.55),transparent)}
-#ldg .ltip p{margin:0;font:400 clamp(12px,3vh,22px)/1.45 "Noto Serif",Georgia,serif;color:#e4d9bf;text-shadow:0 1px 6px #000;transition:opacity .25s}
-@media (max-height:340px){#ldg .ltip{padding-top:2px}#ldg .ltip span{display:none}#ldg .ls{margin-bottom:0}}
+/* luật #ldg: xem <style id="manCho"> đầu file */
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60;transition:opacity .4s}
 #fade.on{opacity:1}
 @media (max-height:520px){.tnl{max-height:calc(44*var(--vh));gap:3px;margin-top:4px}.tnr{padding:3px 6px}.tng,.tnr .item{width:28px;height:28px;font-size:17px}.tni b{font-size:12px}.tni small{font-size:10px}.tnr .btn{min-height:28px;min-width:66px;font-size:12px}
@@ -5883,18 +5903,7 @@ html body #brk#brk#brk .tcard .talNm{width:100%;font-size:clamp(12px,calc(var(--
 html body #brk#brk#brk .tcard .talVal{width:100%;font-size:clamp(11px,calc(var(--w)*.058),17px)!important;line-height:1.3!important;text-align:center}html body #brk#brk#brk .tcard .talDesc{width:100%;flex:1 1 0!important;min-height:0!important;max-height:none!important;display:block!important;overflow-y:auto!important;scrollbar-width:none;margin:0!important;font-size:clamp(10px,calc(var(--w)*.048),14.5px)!important;line-height:1.35!important;text-align:center}
 html body #brk#brk#brk .tcard .talBtn{position:static!important;flex:none!important;width:72%!important;margin:0!important;padding:calc(var(--w)*.02) 0!important;font-size:clamp(10.5px,calc(var(--w)*.055),16px)!important;line-height:1.3!important;text-align:center}
 </style>
-<style id="manCho">/* 01/01/2027 màn chờ Tru Ma: cùng tranh sảnh, chữ ngay dưới Ma Hoàng */
-#ldg .lbg{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(5,6,8,.72) 62%,rgba(5,6,8,.95) 88%),url(assets/ui/lobby/sanh_nen.webp) 100% 15%/122% auto no-repeat #05070a!important}
-@media (max-aspect-ratio:5/4){#ldg .lbg{background-size:auto,auto 110%!important;background-position:0 0,59% 15%!important}}
-#ldg .lbx{position:relative!important;z-index:2;width:min(760px,64vw);display:flex;flex-direction:column;align-items:center}
-#ldg .lbw{position:relative;width:100%}
-#ldg .lbar{height:clamp(16px,4.2vh,30px);box-sizing:border-box;border:1px solid #5b4630;border-image:var(--kN);position:relative}
-#ldg .lin{position:absolute;inset:clamp(4px,.95vh,7px) clamp(5px,1vh,8px);overflow:hidden}
-#ldg .lin .bl{position:absolute;inset:0;background:url(assets/ui/loading/vet_mau.webp) 0 50%/100% 100% no-repeat;clip-path:inset(0 calc(100% - var(--progress)) 0 0)}
-#ldg .lin .hd,#ldg #ldgB{display:none!important}
-#ldg .lp{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%)}
-#ldg .lt{top:39%!important;height:clamp(84px,31vh,330px)!important;transform:translateX(-47%)!important;filter:drop-shadow(0 2px 10px rgba(0,0,0,.85))!important}
-</style>
+
 <style id="oNut">/* 01/01/2027 ô đồ và nút ChatGPT vẽ (nguon/sanh_tru_ma/O_NUT_1.png), cong_cu/claude/o_nut.py */
 :root{--kO:url(assets/ui/khung/o.webp) 30/clamp(7px,1.9vh,16px) stretch;--kOc:url(assets/ui/khung/o_chon.webp) 30/clamp(7px,1.9vh,16px) stretch;--kN:url(assets/ui/khung/nut.webp) 14 fill/clamp(4px,1vh,7px) stretch;--kNs:url(assets/ui/khung/nut_son.webp) 14 fill/clamp(4px,1vh,7px) stretch}
 html body #inv#inv#inv .ipf.v3 .gs3 .gc,html body #inv#inv#inv .gb3,html body #lbm#lbm#lbm #lbmB .lvkcell .item,html body #brk#brk#brk :is(.gslot,.gpick) .item{border:1px solid #5b4630!important;border-radius:0!important;border-image:var(--kO)!important;box-shadow:none!important;background:linear-gradient(160deg,#17181b,#0c0d0f 70%)!important}
@@ -5979,8 +5988,8 @@ html body #hud#hud #diBar#diBar{border-radius:0!important;border:1px solid #5b46
 #lobby #lbRes i{flex:none;width:clamp(17px,calc(var(--u)*5),33px);aspect-ratio:1;background:center/contain no-repeat}
 #lobby #lbRes [data-c=dong] i{background-image:var(--ic-dong)}#lobby #lbRes [data-c=hon] i{background-image:var(--ic-hon)}#lobby #lbRes [data-c=nap] i{background-image:url(assets/ui/lobby/tt_ngoctt2.webp)}
 #lobby #lbRes b{font:700 max(12px,calc(var(--u)*3.3))/1 "Noto Serif",serif;color:#f6e7c4;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000}
-#lobby .snDay{position:absolute;z-index:4;right:var(--r);bottom:var(--b);display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.4) calc(var(--u)*1.2)}
-#lobby .snO{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;width:clamp(58px,calc(var(--u)*17.4),122px);padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#lobby .snDay{position:absolute;z-index:4;right:var(--r);bottom:var(--b);display:grid;grid-template-columns:repeat(3,auto);gap:calc(var(--u)*1.4) max(9px,calc(var(--u)*2))}
+#lobby .snO{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;min-width:clamp(50px,calc(var(--u)*15.6),110px);width:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 #lobby .snO img{width:clamp(28px,calc(var(--u)*10.4),74px);aspect-ratio:1;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px #000);transition:transform .12s}
 #lobby .snO:active img{transform:scale(.92)}
 #lobby .snO b{font:600 max(9px,calc(var(--u)*2.45))/1.5 "Be Vietnam Pro",sans-serif;white-space:nowrap;color:#eddcb8;text-shadow:0 1px 2px #000,0 0 4px #000}
@@ -5992,12 +6001,8 @@ html body #hud#hud #diBar#diBar{border-radius:0!important;border:1px solid #5b46
 #lobby #lbGo{display:none}
 @media (max-width:600px){#lobby .snO{width:52px}#lobby .snO b{font-size:8px}#lobby .snTen{font-size:11.5px}}
 </style>
-</head>
-<body>
 <canvas id="cv"></canvas>
-<div id="ldg" role="status" aria-live="polite"><div class="lbg"></div><img class="lt" src="assets/ui/loading/logo.webp" alt="Tru Ma">
- <div class="lbx"><div class="ls" id="ldgS">Đang vào Trấn Ma Điện…</div><div class="lbw"><div class="lbar"><div class="lin"><div class="bl"></div><i id="ldgB" class="ind"></i><div class="hd"></div></div></div><b class="lp" id="ldgP">0%</b></div>
-  <div class="ltip"><span>Chỉ dẫn</span><p id="ldgTip">Chạm giữ vòng điều khiển ở góc trái dưới để di chuyển; nhân vật tự đánh quái gần nhất.</p></div></div></div><script>(function(){var p=0,e=document.getElementById('ldg'),n=document.getElementById('ldgP'),b=document.getElementById('ldgB');b.classList.remove('ind');(function f(){if(window.LDG_ON)return;p+=(0.45-p)*0.03;window.__ldP=p;e.style.setProperty('--progress',(p*100).toFixed(1)+'%');n.textContent=Math.round(p*100)+'%';setTimeout(f,50)})()})()</script>
+
 
 <div id="hud" hidden>
  <div id="lowVig" aria-hidden="true"></div>
@@ -6219,7 +6224,7 @@ html body #hud#hud #diBar#diBar{border-radius:0!important;border:1px solid #5b46
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101s5"></script><script src="view/combat_view.js?v=0102a"></script>
+<script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101b2"></script><script src="view/combat_view.js?v=0102a"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
