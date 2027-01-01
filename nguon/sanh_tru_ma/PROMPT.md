@@ -175,3 +175,16 @@ Chỉ sửa 7 chỗ trong bức tranh đính kèm. Mọi thứ khác giữ nguy�
 Cấm: thêm bất cứ thứ gì khác, chữ, logo, khung, người, ma trơi, đèn. Không làm tranh sáng lên.
 
 ### Tranh sảnh v7: hai bản a/b. Đề xuất chốt v7a (v7b dư một sợi xích nối hai tháp trái với nhau). CHỜ chủ game gật.
+
+### Prompt sảnh v8 (kèm `SANH_gpt_v7a.png`; chủ game: Ma Hoàng xa hơn, trăng nhỏ lại, dây nằm dưới bùa, xích quấn quanh người rồi mới móc)
+Chỉ sửa 4 chỗ trong bức tranh đính kèm. Mọi thứ khác giữ nguyên từng chi tiết: góc nhìn, màu, độ tối, rừng tre, cành cây, cầu, dây và ba quả chuông, đèn lồng, đàn thờ, cổng, mái cổng, khe cửa sáng đỏ, tường, hai bệ đá, sân, hoa, vị trí và cỡ của bốn tháp. Khổ 1536x1024.
+
+1. MA HOÀNG RA XA HƠN: thu nhỏ còn khoảng 70% cỡ hiện tại, vẫn đứng thẳng trục với cổng, đỉnh mũ miện ở khoảng 20% chiều cao tranh. Mờ và ngả xanh hơn một chút vì ở xa, sương phủ từ bụng trở xuống, có phế tích chìm trong sương nằm trước mặt hắn. Vẫn nhìn rõ hình người khoác áo choàng, mặt nạ trứng, vết nứt, chấm sáng đỏ. Vẫn to hơn hẳn mọi tòa tháp.
+
+2. TRĂNG ĐỎ: nhỏ lại, đường kính khoảng 10% bề ngang tranh, nằm ngay sau đầu, chỉ ló ra quanh mũ miện như vầng hào quang.
+
+3. XÍCH TRÓI MA HOÀNG: bỏ hai vòng sắt đang gắn vào ngực vì trông như đâm vào người. Thay bằng một sợi xích sắt lớn QUẤN 3 VÒNG quanh người hắn: một vòng ngang vai, hai vòng ngang ngực và bụng, trói luôn hai cánh tay ép sát vào thân. Vòng xích siết chặt, hằn lún vào áo choàng, vòng trước thấy rõ, vòng sau khuất sau lưng. Bốn sợi xích từ bốn tháp MÓC VÀO các vòng xích quấn này, không cắm vào người: hai sợi từ tháp sau móc vào vòng ở vai trái và vai phải, hai sợi từ tháp trước móc vào vòng ngực ở mép thân trái và mép thân phải. Bốn sợi vẫn căng thẳng, mỗi tháp một sợi, không cắt nhau, gần to xa nhỏ. Không có xích nào nối tháp với tháp. Giữ bùa nhỏ trên xích.
+
+4. DÂY CHU SA TRÊN CỔNG: tất cả các sợi dây đỏ chạy qua cửa phải nằm BÊN DƯỚI hai lá bùa. Hai lá bùa là lớp trên cùng, dán đè lên dây, không sợi dây nào vắt ngang trên mặt bùa. Chỗ dây luồn bên dưới, mặt giấy hơi gồ lên theo sợi dây. Vị trí các sợi dây và các chỗ buộc ở cột giữ nguyên. Bùa giữ nguyên độ dài, góc chéo, chữ và vết rách.
+
+Cấm: thêm bất cứ thứ gì khác, chữ, logo, khung, người, ma trơi, đèn. Không làm tranh sáng lên.
