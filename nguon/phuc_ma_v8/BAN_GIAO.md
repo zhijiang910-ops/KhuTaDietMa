@@ -129,3 +129,6 @@ Gốc `goc/khung_avatar/khung.png`, dựng `dong_goi_khung_avatar.py` → `asset
 
 ## 01/01 · Bớt rối lúc đông quái (chủ game duyệt cả 6)
 Cảnh thử: 46–51 quái ải 4, đứng yên xả V Q F X. (1) bỏ chữ "+N Đồng Tệ", Linh Thạch +1 thu nhỏ; (2) đạn địch `danDich`: đốm lửa ma viền đỏ, **đỏ = nguy hiểm** dùng chung với vùng đòn; (3) số mất máu và "NÉ!" dời ra sau lưng ngang đầu; (4) "Nộ đầy" chỉ nhắc lần đầu (`save.nhacNo`); (5) Người Giấy hạ sáng 26% (`toi` trong quai_moi.js); (6) số không chui sau thanh tiến độ (`soTran`, `KT.soDam.tran`). Không đụng sát thương.
+
+## 01/01 · Bố cục nút trên điện thoại (chủ game giao quyết: gọn, X nhìn là biết đại chiêu, Lướt dễ bấm nhất)
+Code: khối cuối `assets_v2/combat_hud/hud_v2_btn.css` (chỉ màn cảm ứng hoặc cao ≤520px; máy tính giữ cách xếp cũ). Lướt ở góc, 58px, vùng chạm `.cham` ăn ra tận mép màn; X ngay trên Lướt, to nhất 62px, rãnh vàng + quầng vàng thở chậm khi sẵn sàng, tắt khi hồi; bên trái 2x2: F C trên, V Q dưới, 44px. Thanh máu còn 80%; Thần Giáng + AUTO sang cạnh thanh máu (phái có 2 AUTO thì xếp chồng). Bỏ chữ phím và nhãn AUTO trên điện thoại. Cao 181 → ~140px. Chỉnh chỗ: biến `--c` cỡ, `--cx/--cy` tâm cách mép phải/dưới. Chưa thử iPhone thật.
