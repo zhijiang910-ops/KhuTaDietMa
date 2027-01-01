@@ -150,3 +150,6 @@ d) Trên xích có ít bùa: mỗi sợi chỉ 1 lá bùa giấy đen nhỏ, cũ
 Cấm: góc xéo, thêm người hay ma, ma trơi, thêm đèn, thêm bùa ngoài những lá đã nói, đầu lâu, máu, chữ khác, logo, khung. Không làm tranh sáng lên.
 
 Chủ game thêm (01/01): dây chu sa không được đối xứng, học cách giăng ở sảnh cũ (`D_MAU_DAY_CHU_SA.png`, cắt từ tranh sảnh cũ). Prompt v6 nay gửi kèm 2 ảnh.
+
+## Vỏ chung mọi bảng (01/01/2027, chủ game: làm xong sảnh và giao diện rồi mới thử 3D)
+`<style id="voMoi">` cuối `<head>`: bỏ tranh khung gỗ đầu lâu (có in logo tên cũ), 13 bảng dùng một vỏ: nền Trấn Ma Điện tối, tiêu đề trái trên, menu trái như màn tạo nhân vật, khung nội dung viền mảnh, nở hết màn. Khung ảo cao 117,5% màn nên toạ độ % cũ giữ nguyên. Đã xóa 11 ảnh khung cũ trong `ui/popup`. Còn lại: nội dung trong từng bảng chưa dựng lại, cửa sổ Ngoại Hình còn y phục của phái đã bỏ.
