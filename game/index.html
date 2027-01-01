@@ -5917,6 +5917,36 @@ html body :is(#lbm#lbm#lbm #lbmB .uxbtn:not(.sec),#lbm#lbm#lbm #lbmB .ttNut,#inv
 html body :is(#lbm#lbm#lbm #lbmB .uxbtn:disabled,#lbm#lbm#lbm #lbmB .ttNut:disabled,#inv#inv#inv .ipAct button:disabled),html body :is(#pause#pause#pause,#kyngo#kyngo#kyngo,#tnshop#tnshop#tnshop,#brk#brk#brk,#chest#chest#chest,#tacloot#tacloot#tacloot,#market#market#market,#end#end#end) .btn:disabled{border-image:var(--kN)!important;background:none!important;color:#8d7d62!important}
 html body #brk#brk#brk .talBtn{border:1px solid #5b4630!important;background:none!important;border-image:var(--kNs)!important}
 </style>
+<style id="hudTM">/* 01/01/2027 TRU MA trong trận: thẻ Trấn Tà Lệnh, hộp hướng dẫn, ô tiền, nút dừng, vành Thần Giáng theo bộ đồng cổ chung (khung bang_3, nút nut, vành nút combat_hud) */
+html body #hud#hud #quests#quests#quests,html body #hud#hud #quests#quests{border-image:none!important;background:none!important}
+html body #hud#hud #quests#quests::before{content:""!important;display:block!important;position:absolute!important;inset:-32px -19px -18px!important;width:auto!important;height:auto!important;transform:none!important;border-radius:0!important;box-shadow:none!important;filter:none!important;margin:0!important;box-sizing:border-box!important;background:linear-gradient(rgba(9,10,13,.78),rgba(9,10,13,.62))!important;border:1px solid rgba(184,132,70,.38)!important;border-image:url(assets/ui/khung/bang_3.webp) 119/22px/3px round!important;pointer-events:none;z-index:-1!important}
+html body #hud#hud #quests#quests::before{left:-19px!important;right:-19px!important;top:-32px!important;bottom:-18px!important}html body #hud#hud #quests#quests #qHead b{left:28px!important}html body #hud#hud #quests#quests:not(.min) #qHead i{left:216px!important}
+html body #hud#hud #quests#quests.min::before{left:-43px!important;right:-42px!important;top:0!important;bottom:0!important}
+html body #hud#hud #quests#quests:not(.min) #qHead{background:linear-gradient(90deg,transparent,rgba(184,132,70,.5) 18%,rgba(184,132,70,.5) 82%,transparent) 50% 30px/220px 1px no-repeat!important}
+html body #hud#hud #quests#quests #qList .qi.qi{border-image:none!important;background:none!important}
+html body #hud#hud #quests#quests #qList .qi.qi .q-top{margin-left:-9px!important}
+html body #hud#hud #quests#quests #qList .qi.done.done .qi-txt{color:#ffd98a!important}html body #hud#hud #quests#quests #qList .qi.done.done .qi-fill{background-image:url(assets/ui/hud_v2/qfill_vang_2x.webp?v=0712hud2)!important}
+html body #hud#hud #quests#quests #qList .qi.qi b.qi-rew{background:none!important;border:0!important;padding:0!important;color:#ffcf7a!important}
+html body #hud#hud #quests#quests #qDoneToast{border-width:0 12px!important;border-image:var(--kNs)!important;padding:0 6px!important;display:flex;align-items:center;justify-content:center}html body #hud#hud #quests#quests #qDoneToast[hidden]{display:none!important}
+html body #hud#hud #quests#quests #qList .qi .qi-fill .qi-tip{filter:sepia(1) saturate(4)!important}
+/* ô tiền: bỏ khung, chỉ biểu tượng và số như ở sảnh; nền tối mờ cho dễ đọc */
+html body #hud#hud #topRow #curRow :is(#coins,#souls){background:linear-gradient(90deg,transparent 4%,rgba(7,8,11,.66) 30%,rgba(7,8,11,.66) 70%,transparent)!important}
+html body #hud#hud #pauseBtn#pauseBtn{background:none!important;border:1px solid #5b4630!important;border-image:var(--kN)!important;box-sizing:border-box!important}
+/* Thần Giáng: cùng vành đồng với nút chiêu, rãnh đầy dần theo Nộ */
+html body #hud#hud #godBtn .g5.g5.g5{left:-5.5%;top:-5.5%;width:111%;height:111%}
+html body #hud#hud #godBtn .g5.tk,html body #hud#hud #godBtn .g5.fu{display:none!important}
+html body #hud#hud #godBtn .g5.fr{background-image:url(assets_v2/combat_hud/vanh_thuong.webp?v=0101)!important;z-index:5!important}
+html body #hud#hud #godBtn .g5.rg{z-index:6!important;background:conic-gradient(#ffc659 calc(var(--p,0)*360deg),transparent 0)!important;-webkit-mask:url(assets_v2/combat_hud/vanh_thuong_ranh.webp?v=0101) center/100% 100% no-repeat!important;mask:url(assets_v2/combat_hud/vanh_thuong_ranh.webp?v=0101) center/100% 100% no-repeat!important}
+html body #hud#hud #godBtn .g5.gl{left:-16%;top:-16%;width:132%;height:132%}
+html body #hud#hud #godBtn .god-ring.god-ring{inset:8%!important}html body #hud#hud #godBtn#godBtn:after{inset:8%!important}
+/* hộp hướng dẫn */
+html body #tut#tut#tut{background:rgba(9,10,13,.9)!important;border:1px solid rgba(184,132,70,.38)!important;border-image:url(assets/ui/khung/bang_3.webp) 119/26px/4px round!important;box-shadow:none!important;outline:0!important;border-radius:0!important;padding:10px 24px 12px!important}
+html body #tut#tut#tut::before,html body #tut#tut#tut::after{display:none!important}
+html body #tut#tut#tut .btn{border:1px solid #5b4630!important;background:none!important;border-image:var(--kN)!important;box-shadow:none!important;outline:0!important;color:#e8d3a4!important;text-shadow:none!important;padding:3px 12px 4px!important;margin-top:4px}html body #tut#tut#tut .btn.gold{border-image:var(--kNs)!important;color:#ffe3a6!important}html body #tut#tut#tut .btn::before,html body #tut#tut#tut .btn::after{display:none!important}
+html body #tut#tut#tut i{background:#c8823c}
+/* dải Dị Sự */
+html body #hud#hud #diBar#diBar{border-radius:0!important;border:1px solid #5b4630!important;border-image:var(--kN)!important;background:none!important;box-shadow:none!important}
+</style>
 <style id="sanhMoi">/* 01/01/2027 sảnh Tru Ma: tranh + hiệu ứng ở view/sanh.js, đây chỉ là lớp chữ và nút. --u do SANH.boCuc đặt */
 #lobby:not([hidden]){position:fixed;inset:0 0 auto 0;height:100vh;height:100dvh;margin:0;padding:0;overflow:hidden;display:block;background:#04060a;color:#f3e3bd;font-family:"Be Vietnam Pro",sans-serif;--l:max(calc(var(--u)*3.4),env(safe-area-inset-left));--r:max(calc(var(--u)*3.4),env(safe-area-inset-right));--t:max(calc(var(--u)*2.8),env(safe-area-inset-top));--b:max(calc(var(--u)*2.4),calc(env(safe-area-inset-bottom)*.6))}
 #lobby>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -11966,7 +11996,7 @@ function renderShop(){const e=G.ev;if(!e||!e.goods)return;$('#tnCoin').textConte
  const gearIdx=e.goods.findIndex(x=>x.k==='gear');if(gearIdx>=0){const d=$('#tnList').querySelector('.item');if(d)drawItemIcon(d.querySelector('canvas'),e.goods[gearIdx].it)}}
 function buyShop(i){const e=G.ev,g=e&&e.goods&&e.goods[i];if(!g||g.sold||G.coins<g.p)return;G.coins-=g.p;g.sold=true;sfx('sword_wave',0.35,0);
  if(g.k==='pot'){const p=pots();p[g.it]++;persist();updPots(true)}else if(g.k==='dan')useDan(g.it,false);else if(g.k==='book'){const r=gainBook(g.it,true);notice('Mua Phôi Bí Tịch',r.n)}else{addItems([g.it]);persist()}renderShop()}
-function closeShop(){const e=G.ev;$('#tnshop').hidden=true;G.paused=false;if(e){for(let i=0;i<18;i++)part(e.x+rnd(-20,20),e.y-rnd(10,90),rnd(-40,40),rnd(-80,-20),rnd(.5,.9),rnd(3,6),'#b88aff',1,-30);notice(EV_NPC.thuong.n,e.goods&&e.goods.some(g=>g.sold)?'Đa tạ. Hữu duyên gặp lại...':'Không mua thì thôi. Hừ.')}G.ev=null;renderQuests()}
+function closeShop(){const e=G.ev;$('#tnshop').hidden=true;G.paused=false;if(e){for(let i=0;i<18;i++)part(e.x+rnd(-20,20),e.y-rnd(10,90),rnd(-40,40),rnd(-80,-20),rnd(.5,.9),rnd(3,6),'#ffb45a',1,-30);notice(EV_NPC.thuong.n,e.goods&&e.goods.some(g=>g.sold)?'Đa tạ. Hữu duyên gặp lại...':'Không mua thì thôi. Hừ.')}G.ev=null;renderQuests()}
 
 /* ================= KẺ CƯỚP CHẶN ĐƯỜNG: RANDOM 3 TRƯỜNG HỢP ================= */
 function robCost(){const pct=Math.round(rnd(10,20)),c=Math.max(2,Math.round((G.coins||0)*pct/100));return{pct,c,t:'Mất '+pct+'% tiền đồng đang mang ('+c+' xu)'}}
@@ -13080,7 +13110,7 @@ const iok=i=>i&&i.complete&&i.naturalWidth>0;
 const DISU_CFG={enabled:true,first:40,gap:[70,110],roll:{shop:0.20,rob:0.18},minT:15,dueMax:75,quietR:280,afkT:5,robMinWave:2,perWave:1,perRun:1,runP:0.24,span:5,
  loot:{big:{x:0.45,t:2,thiet:[2,3],hiem:0.5,book:0.35},mid:{x:0.2,t:1,thiet:[1,2],hiem:0.15,book:0.15},small:{x:0,thiet:[1,1],hiem:0,book:0.05}},omenLife:40,col:'#c2384a'};
 try{const q=new URLSearchParams(location.search).get('disu');if(q)window.__diForce=q}catch(_){}
-const EV_NPC={thuong:{n:'Thương Nhân Thần Bí',bg:'#3a1a50'},sontac:{n:'Quỷ Sai Gác Đường',bg:'#4a1410'},langnhan:{n:'Ma Khuyển Sứ',bg:'#4a1410'}};
+const EV_NPC={thuong:{n:'Thương Nhân Thần Bí',bg:'#3a2410'},sontac:{n:'Quỷ Sai Gác Đường',bg:'#4a1410'},langnhan:{n:'Ma Khuyển Sứ',bg:'#4a1410'}};
 const DISU_DEFS={
  quytannuong:{name:'Quỷ Tân Nương',han:'鬼新娘',mech:'escort',impl:1,prop:'Dp_ht_xe',omen:'Tiếng kèn hỉ vọng ra từ màn sương (theo mũi tên đỏ)',say:'Kiệu hoa đỏ lơ lửng, cô dâu không mặt thì thầm: "Đưa ta về nhà chồng..."',w:10,maps:['amdia','mieu'],sw:[2,4],lv:5,max:1,why:'Lặng sóng: 4 giây không còn quái nào trong 280 px',trig:T=>T.q>=4},
  huyetquan:{name:'Huyết Quan',han:'血棺',mech:'gamble',impl:1,w:8,sw:[2,5],lv:8,max:2,why:'Máu đổ đủ nhiều: đã hạ 20 quái trong ải',trig:T=>T.k>=20},
@@ -13346,7 +13376,7 @@ function diStart(dk){const d=DISU_DEFS[dk];if(!d||!G||G.ev)return null;const p=e
  if(!d.test)s.seen[dk]=(s.seen[dk]|0)+1;s.cur=inst;diLog('seen',dk);persist();/* lưu ngay khi xuất hiện */
  G.ev={id:'disu',kind:'disu',dk,x:p.x,y:p.y,life:DISU_CFG.omenLife,inst};notice('Dị Sự · '+d.name,d.omen||'Có điều quái dị gần đây (theo mũi tên đỏ)');evBar();return G.ev}
 const EV_DEFS={
- shop:{arrow:'#c9a0ff',ring:'#c9a0ff',mk:['#2a0e3a','#c9a0ff','#3a1050','?','#e6ccff'],glow:1,
+ shop:{arrow:'#e0a850',ring:'#c8823c',mk:['#1c1209','#c8823c','#3a2410','?','#ffdf9a'],glow:1,
   spawn(){const p=evSpot(rnd(300,420));notice('Thương nhân thần bí','Có kẻ bày hàng lạ gần đây');return{kind:'shop',npc:'thuong',x:p.x,y:p.y,life:35}},
   open(e){openShop()}},
  rob:{arrow:'#ff6a5a',ring:'#e0483a',mk:['#2a0604','#e0483a','#fff0e0','!','#ff9a8a'],
@@ -13428,7 +13458,7 @@ function evBar(){const B=document.getElementById('diBar');if(!B)return;const e=G
  set('.xdn',evName(e));set('.xdg',e.fail?'Thất bại':e.won?'Thành công':e.goal||'');set('.xdp',e.prog||'');set('.xdt',e.T&&!e.done?Math.ceil(e.t)+'s':'');set('.xdc',e.done?'':e.cond||'');
  const f=e.pf!=null?e.pf:e.T?e.t/e.T:0;B.querySelector('.xdfi').style.width=Math.round(clamp(f,0,1)*100)+'%'}
 function drawNpc(){const e=G.ev;if(!e)return;if(e.on){const M=e.id==='disu'&&DISU_MECH[DISU_DEFS[e.dk].mech];if(M&&M.draw)M.draw(e,X);return}const c=X,bob=Math.sin(G.t*3)*2,D=EV_DEFS[e.id];
- c.fillStyle='rgba(0,0,0,.35)';ell(e.x,e.y,20,6);if(D.glow){c.save();c.globalCompositeOperation='lighter';const gr=c.createRadialGradient(e.x,e.y-50,6,e.x,e.y-50,80);gr.addColorStop(0,'rgba(170,90,255,.35)');gr.addColorStop(1,'rgba(120,40,200,0)');c.fillStyle=gr;c.fillRect(e.x-80,e.y-130,160,160);c.restore()}
+ c.fillStyle='rgba(0,0,0,.35)';ell(e.x,e.y,20,6);if(D.glow){c.save();c.globalCompositeOperation='lighter';const gr=c.createRadialGradient(e.x,e.y-50,6,e.x,e.y-50,80);gr.addColorStop(0,'rgba(255,160,70,.3)');gr.addColorStop(1,'rgba(200,90,30,0)');c.fillStyle=gr;c.fillRect(e.x-80,e.y-130,160,160);c.restore()}
  if(e.id==='disu'&&!LOWFX&&Math.random()<0.12)part(e.x+rnd(-34,34),e.y-rnd(0,30),rnd(-8,8),rnd(-30,-12),rnd(.6,1.1),rnd(4,8),'#3a1018',0,-6);
  c.save();c.globalAlpha=0.5+0.3*Math.sin(G.t*4);c.strokeStyle=D.ring;c.lineWidth=2;c.beginPath();c.ellipse(e.x,e.y,30,11,0,0,TAU);c.stroke();c.restore();
  const DD=e.id==='disu'&&DISU_DEFS[e.dk],pm=DD&&DD.prop&&MM[DD.prop],pi=pm&&MIMG[DD.prop];let H=90;
