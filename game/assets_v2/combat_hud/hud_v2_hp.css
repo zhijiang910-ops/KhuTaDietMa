@@ -19,3 +19,6 @@ html[data-hud="v2"] body #hud #vbars{width:max(200px,var(--vbw))!important}
 html[data-hud="v2"] body #hud #vbars .vr.hp .vt .tr i.shd.shd#hpshd{background:url(mn_khien.webp?v=2) 0 0/100cqw 100% no-repeat!important;opacity:.95!important}
 /* chữ căn giữa phần ống nhìn thấy */
 html[data-hud="v2"] #hud #vbars .vr .vt>span{left:2.7%!important}
+/* máy tính: nhãn Thần Giáng nằm trên vành nút; Liên kích xuống dưới nút Tạm dừng */
+html[data-hud="v2"] body #hud #godBtn #godTxt{z-index:9}
+@media (min-height:521px) and (hover:hover) and (pointer:fine){html[data-hud="v2"] body #hud #killbox{top:92px!important}}

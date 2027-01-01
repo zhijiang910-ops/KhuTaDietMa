@@ -119,3 +119,6 @@ Chủ game gửi 8 mẫu (`goc/mau_noi_luc/khung_1.png`, `khung_2.png`); chọn 
 ## 01/01 · Lửa ChatGPT + ruột cắt khớp lòng ống
 - Lửa: `goc/thanh_tien_do/lua_3_dang.png` → `lam_dong_lua.py` (ba dáng trôi lên dọc chiều gió, lệch 1/3 vòng, gốc đứng yên, màu theo độ nóng) → `tb_lua.webp` 24 khung. Thay lửa mô phỏng `mo_phong_lua.py`. Ba ngọn nhỏ thử rồi bỏ.
 - Chủ game chê ruột cắt vuông cụt: `dong_goi_ruot.py` nay cắt theo đa giác lòng ống (đầu trái nhọn), có bóng mép; khung gốc `tb_khung_goc.png` được quét sạch lòng ống. Ảnh ruột 1494x64 đặt top:142. Thanh máu: ruột luồn dưới viền ngọc, bóng mép nằm trong `mn_khung.webp`. **Bài học: phóng to 4 lần chỗ nối giữa các lớp trước khi báo xong.**
+
+## 01/01 · Siết bố cục thanh máu trên MÁY TÍNH (chủ game dặn: ruột từng lòi khỏi khung trên PC)
+Đụng thanh máu, thanh tiến độ, nút quanh đó thì BẮT BUỘC chạy `cong_cu/claude/remake/khung_thanh.js <dpr> - <0|1>` với dpr 1 và 1.5 (17 cỡ màn, đổi cỡ giữa trận, máu đầy/khiên vượt/Trùm): đo ruột nằm trong lòng ống, khung không méo, không đè nút. Đã sửa: nhãn Thần Giáng bị vành che, Liên kích chui dưới nút Tạm dừng, cửa sổ hẹp thì thanh máu tự thu (`hudFit`), kéo cửa sổ từ to xuống nhỏ nút Thần Giáng giữ chỗ cũ, cửa sổ dọc HUD phóng quá cỡ (`--hz` nay theo cả bề ngang).
