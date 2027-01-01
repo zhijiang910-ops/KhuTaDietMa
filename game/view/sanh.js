@@ -17,19 +17,19 @@ function q(c,x,y,rx,a,ry){if(a<=.004)return;g.globalAlpha=Math.min(1,a);ry=ry||r
 const n1=(t,s)=>.5+.5*Math.sin(t*2.3+s)*Math.sin(t*5.1+s*2.7)*.6+.2*Math.sin(t*11.7+s);
 /* ---------- bố cục ---------- */
 function boCuc(){const L=$q('#lobby');if(!L||L.hidden||!fx)return;const w=L.clientWidth,h=L.clientHeight;if(!w||!h)return;
- let k=w/AW_;if(h/k<800)k=Math.min(h/640,Math.max(h/800,w/(AW_+300)));/* lùi camera cho thấy trọn sảnh; mỗi bên lộ thêm tối đa ~150px tranh */if(h/k>AH_)k=h/AH_;const cao=h/k,cat=Math.max(0,Math.min(AH_-cao,815-cao));
+ let k=w/AW_;if(h/k<866)k=Math.min(h/640,Math.max(h/866,w/(AW_+460)));/* lùi camera cho thấy từ đỉnh Ma Hoàng xuống hết sân đá */if(h/k>AH_)k=h/AH_;const cao=h/k,san=cao>787,cat=Math.max(0,Math.min(AH_-cao,san?148:815-cao));/* san: thấy sân trước */
  S.k=k;S.ox=(w-AW_*k)/2;S.oy=-cat*k;const d=Math.min(2,window.devicePixelRatio||1);
  if(S.w!==w||S.h!==h||S.d!==d||!S.nen){S.w=w;S.h=h;S.d=d;for(const c of [bg,fx]){c.width=Math.round(w*d);c.height=Math.round(h*d)}veNen()}
- S.chan=Math.min(822,cat+cao-20);
+ if(san){S.nx=330;S.cao=160;S.chan=Math.min(998,cat+cao-12)}else{S.nx=677;S.cao=142;S.chan=Math.min(822,cat+cao-20)}
  const st=L.style;st.setProperty('--u',Math.max(2.6,Math.min(7.2,h/100,w/200))+'px');
  for(const [id,x,y] of [['lbBridge',236,774],['lbAltar',484,774],['lbDoor',922,774]]){const b=$q('#'+id+' .snTen');if(b){b.style.left=X(x)+'px';b.style.top=Y(y)+'px'}}
  for(const [id,x0,y0,x1,y1] of [['lbBridge',14,450,350,800],['lbAltar',356,470,604,800],['lbDoor',748,412,1092,800],['snNV',S.nx-62,S.chan-S.cao-12,S.nx+62,S.chan+8]]){const e=id==='snNV'?$q('#snNV'):$q('#'+id+' .snVung');if(e)Object.assign(e.style,{left:X(x0)+'px',top:Y(y0)+'px',width:(x1-x0)*k+'px',height:(y1-y0)*k+'px'})}}
-S.nx=677;S.cao=142;/* người cao 142 trong tranh: chưa tới nửa cái cổng (390), đứng lọt khoảng tường giữa bàn thờ và cổng */
+S.nx=330;S.cao=172;/* chủ game chỉ chỗ: đứng ngoài sân đá, góc trái phía trước; màn quá thấp không thấy sân thì đứng cạnh cổng */
 function veNen(){if(!ok(IM.nen)||!S.w)return;const c=bg.getContext('2d');c.setTransform(S.d,0,0,S.d,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.fillStyle='#04060a';c.fillRect(0,0,S.w,S.h);
  c.drawImage(IM.nen,S.ox,S.oy,AW_*S.k,AH_*S.k);if(ok(IM.sau))c.drawImage(IM.sau,X(118),Y(500),212*S.k,156*S.k);
  /* khung rộng hơn tranh: hai mép nối tiếp bằng chính rìa tranh soi gương (tre, tường), tối dần ra ngoài */
  if(S.ox>1)for(const s of [0,1]){c.save();c.beginPath();c.rect(s?S.w-S.ox-1:0,0,S.ox+1,S.h);c.clip();c.translate(s?2*(S.w-S.ox)-1:2*S.ox+1,0);c.scale(-1,1);c.drawImage(IM.nen,S.ox,S.oy,AW_*S.k,AH_*S.k);c.restore();
-  const m=Math.min(S.ox,175*S.k),a=s?S.w-S.ox+m:S.ox-m,b=s?S.w-S.ox-60*S.k:S.ox+60*S.k,r=c.createLinearGradient(a,0,b,0);r.addColorStop(0,'#04060a');r.addColorStop(.45,'rgba(4,6,10,.62)');r.addColorStop(1,'rgba(4,6,10,0)');c.fillStyle=r;c.fillRect(s?b-1:0,0,S.ox+60*S.k+2,S.h)}
+  const m=Math.min(S.ox,232*S.k),a=s?S.w-S.ox+m:S.ox-m,b=s?S.w-S.ox-60*S.k:S.ox+60*S.k,r=c.createLinearGradient(a,0,b,0);r.addColorStop(0,'#04060a');r.addColorStop(.36,'rgba(4,6,10,.97)');r.addColorStop(.5,'rgba(4,6,10,.6)');r.addColorStop(1,'rgba(4,6,10,0)');c.fillStyle=r;c.fillRect(s?b-1:0,0,S.ox+60*S.k+2,S.h)}
  S.nen=ok(IM.sau)}
 /* ---------- đường bao phần trời: mây, sương, chớp nằm SAU mái và tường ---------- */
 const TROI=[[300,0],[1536,0],[1536,540],[1180,540],[1172,498],[1142,458],[1055,446],[1046,414],[1030,414],[1012,436],[830,436],[806,412],[790,414],[790,446],[696,458],[664,500],[655,536],[612,542],[556,494],[400,474],[388,472],[352,520],[300,440]];
