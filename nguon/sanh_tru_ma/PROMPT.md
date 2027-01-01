@@ -34,20 +34,33 @@ Bỏ hai hộp hai bên: tranh tràn màn, trái danh sách phái, giữa nhân 
 Chủ game: lá bùa đơn trên cửa "như trẻ con", muốn 2 lá kiểu phong ấn hoặc đổi cảnh khác Ma Hoàng; sảnh cần thêm không khí ma mị.
 Soi sảnh v2: bùa là tấm vải vẽ một nét ngoằn ngoèo, lặp y hệt 3 chỗ; mảng phản chiếu trắng giữa sân không có nguồn sáng; 5 chiếc lá nổi như dán; tường đá trống; cảnh sạch và tĩnh. Bố cục (rừng tre, đàn, cổng, 4 tháp xích, 2 bệ) đạt, giữ.
 
+Chủ game thêm (01/01): miếu quá sạch, lành lặn là sai logic; muốn hơi hoang tàn, một tòa thành đổ nát dưới chân Ma Hoàng. Truyện nền: Ma Hoàng phá thành, bị xích ngay trên phế tích, cổng thành bị niêm phong (tường nứt nhưng không thủng, đàn thờ nát mà còn người thắp hương).
+
 ### Prompt A: sảnh v3 (kèm SANH_gpt_v2.png)
-Sửa tiếp đúng bức tranh đính kèm. GIỮ NGUYÊN bố cục, góc nhìn, vị trí và kích thước của: rừng tre, trụ đèn gỗ, cầu gỗ, đàn thờ, cổng lớn, Ma Hoàng sau cổng, trăng đỏ, 4 tháp đá kéo xích, hai bệ đá trống bên phải. Giữ nét vẽ và tông xanh thép lạnh. Khổ ngang 1536x1024.
+Sửa tiếp bức tranh đính kèm. GIỮ NGUYÊN góc nhìn, vị trí và kích thước của: rừng tre, trụ đèn gỗ, cầu gỗ, đàn thờ, cổng lớn, Ma Hoàng sau cổng, trăng đỏ, 4 tháp đá kéo xích, hai bệ đá bên phải. Giữ nét vẽ và tông xanh thép lạnh. Khổ ngang 1536x1024.
 
-1. Bùa trên cổng: bỏ lá bùa đơn ở giữa và hai lá nhỏ trên cột. Thay bằng HAI lá bùa giấy đen dài, hẹp, dán chéo nhau thành hình chữ X đè ngay khe giữa hai cánh cửa, mỗi lá dài gần bằng nửa chiều cao cửa, mép giấy hơi cháy sém. Chữ trên bùa là phù chú Đạo giáo thật viết bằng chu sa đỏ: đầu lá có hai chữ "敕令", bên dưới là một cột nét triện dày, nối liền nhau, kín gần hết bề ngang lá, cuối lá là một ấn vuông đỏ. KHÔNG vẽ một nét ngoằn ngoèo đơn lẻ. Chỗ hai lá giao nhau có ánh đỏ âm ỉ rỉ ra từ khe cửa.
+Câu chuyện của cảnh, mọi chi tiết phải theo đúng: nhiều trăm năm trước Ma Hoàng tàn phá một tòa thành. Người xưa xích hắn lại ngay trên đống đổ nát rồi niêm phong cổng thành. Từ đó thành bỏ hoang. Nơi này phải CŨ, VỠ và từng có trận chiến lớn, không được lành lặn hay sạch sẽ.
 
-2. Không khí ma mị, chỉ thêm đúng 4 thứ, đều mờ và kín đáo:
-- Ma Hoàng: từ vết nứt trên mặt nạ rỉ ra khói đen mảnh bay ngược lên trời; sâu trong vết nứt có một chấm sáng đỏ như con mắt đang hé nhìn xuống. Vạt áo tan dần thành khói.
-- Rừng tre: giữa các thân tre có ba bóng người áo trắng đứng im, rất mờ, không rõ mặt, nhìn kỹ mới thấy.
-- Mặt sân ướt: dưới chân cổng, bóng phản chiếu hiện hình Ma Hoàng rõ hơn bên trên một chút, như đang ở dưới mặt nước nhìn lên.
-- Sương thấp màu xám xanh bò sát đất, tràn ra từ khe cửa và chân tường, vài cụm hoa bỉ ngạn đỏ sẫm mọc ở chân tường.
+1. Tòa thành chết dưới chân Ma Hoàng: bỏ các mái nhà lành lặn và thác nước trên núi. Thay bằng phế tích một tòa thành lớn trải rộng sau bức tường, nằm dưới thân Ma Hoàng: lầu gác gãy nửa, mái sập trơ xà, tháp nghiêng, tường cháy đen, chìm dần trong sương. Một rãnh đổ nát rộng chạy từ chỗ Ma Hoàng về phía cổng, như hắn từng lao tới đây rồi bị chặn lại. Nhà cửa phải rất nhỏ so với Ma Hoàng để thấy hắn khổng lồ.
 
-3. Sửa lỗi: bỏ mảng phản chiếu trắng sáng ở giữa sân vì không có nguồn sáng nào; bỏ những chiếc lá to nằm trên sân. Khoảng sân giữa tranh phải trống để đặt nhân vật.
+2. Cổng và tường thành: vẫn đứng vững vì là nơi niêm phong, nhưng đầy thương tích. Mái cổng mất nhiều mảng ngói, một góc mái gãy trơ gỗ, cột đá nứt và sứt cạnh, cửa gỗ có vết cào khổng lồ và vài tấm ván phồng ra ngoài như bị húc từ bên trong. Tường nứt dài, mất ngói trên đỉnh, chỗ sụt thấp chỗ còn cao, rễ cây khô bám. QUAN TRỌNG: tường KHÔNG thủng lỗ nào đi qua được, cửa vẫn đóng kín.
 
-Cấm: thêm người, thêm đèn, thêm bùa chỗ khác, máu me, đầu lâu, chữ, logo, khung, nút bấm. Không làm cảnh sáng lên.
+3. Bùa trên cổng: bỏ lá bùa đơn ở giữa và hai lá nhỏ trên cột. Thay bằng HAI lá bùa giấy đen dài, hẹp, dán chéo nhau thành hình chữ X đè ngay khe giữa hai cánh cửa, mỗi lá dài gần bằng nửa chiều cao cửa, mép giấy cháy sém. Chữ là phù chú Đạo giáo thật viết bằng chu sa đỏ: đầu lá có hai chữ "敕令", bên dưới là một cột nét triện dày, nối liền nhau, kín gần hết bề ngang lá, cuối lá là một ấn vuông đỏ. KHÔNG vẽ một nét ngoằn ngoèo đơn lẻ. Ánh đỏ âm ỉ rỉ ra từ khe cửa. Hai lá bùa là thứ nguyên vẹn nhất trong cảnh.
+
+4. Đàn thờ: cũ nát nhưng vẫn có người lui tới thắp hương. Mái võng xuống, rụng ngói, một cột được nẹp bằng gỗ tạp và dây thừng, tấm vải thái cực rách tả tơi, bệ đá sứt góc, lư hương đồng móp và xỉn, tàn nhang đầy. Vẫn còn hai ngọn nến và làn khói hương.
+
+5. Tháp và xích: tháp đá sứt mẻ, một tháp đã nghiêng, xích gỉ sét, một sợi xích có mắt xích sắp đứt. Cả 4 sợi vẫn còn nối vào Ma Hoàng.
+
+6. Sân và hai bệ đá: gạch lát vỡ, lún, cỏ khô mọc ở kẽ, nước mưa đọng chỗ lún. Vài khối đá và ngói vỡ nằm sát chân tường, không nằm giữa sân. Hai bệ đá nứt, mặt trên vẫn TRỐNG. Lan can cầu gỗ gãy một thanh, mặt cầu vẫn đi được.
+
+7. Ma mị, mờ và kín đáo:
+- Từ vết nứt trên mặt nạ Ma Hoàng rỉ ra khói đen mảnh; sâu trong vết nứt có một chấm sáng đỏ như con mắt hé nhìn xuống.
+- Giữa các thân tre có ba bóng người áo trắng đứng im, rất mờ, không rõ mặt, nhìn kỹ mới thấy.
+- Sương thấp xám xanh bò ra từ khe cửa và chân tường, vài cụm hoa bỉ ngạn đỏ sẫm mọc giữa gạch vỡ.
+
+8. Sửa lỗi: bỏ mảng phản chiếu trắng sáng ở giữa sân vì không có nguồn sáng nào; bỏ những chiếc lá to nằm trên sân. Khoảng sân giữa tranh phải trống để đặt nhân vật.
+
+Cấm: thêm đèn, thêm bùa chỗ khác, lửa đang cháy, xác người, đầu lâu, máu, chữ, logo, khung, nút bấm. Không làm cảnh sáng lên.
 
 ### Prompt B: nền màn tạo nhân vật (kèm SANH_gpt_v2.png làm mẫu nét vẽ)
 Vẽ một tranh nền MỚI cho màn tạo nhân vật của game Tru Ma, khổ ngang 1536x1024. Ảnh đính kèm CHỈ để lấy nét vẽ, tông màu xanh thép lạnh và chất liệu; không vẽ lại cảnh đó, không vẽ Ma Hoàng, không vẽ cổng.
