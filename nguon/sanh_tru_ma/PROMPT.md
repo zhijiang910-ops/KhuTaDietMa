@@ -219,3 +219,5 @@ Phía xa sau tường, thẳng trục với cổng: Ma Hoàng khoác áo choàng
 HAI LÁ BÙA TRÊN CỔNG (theo ảnh 3, không theo ảnh 1): giấy ĐEN cũ, dài, bắt chéo chữ X, khoảng 85% mặt giấy còn nguyên. Mỗi lá một hàng chữ bùa đỏ chu sa dọc cả lá, nét bút lông to, đậm, rõ từng chữ, hơi phai. Mép sờn mẻ, vài vết rách ngắn, một hai lỗ mục nhỏ ở chỗ không có chữ, đuôi rách xơ. Lá nằm dưới đứt một chỗ gần đuôi phải, khe đứt hẹp, mảnh đứt vẫn dính trên cửa. Bùa đè lên trên các sợi dây đỏ.
 
 Cấm: thêm người, chữ ngoài chữ trên bùa, logo, khung, ma trơi, đèn. Không làm tranh sáng lên.
+
+### Tranh v10 (vẽ mới): đề xuất CHỐT. Bùa đạt, hết chấm trắng; độ nét 0,78 (bằng v7a, chưa bằng v5 1,06). Trăng chưa bị che nửa, áo choàng xòe rộng: xử bằng mây trôi + sương động trong code. CHỜ chủ game gật
