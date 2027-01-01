@@ -26,3 +26,40 @@ Sai logic: khe cửa thật đen nhưng bóng phản chiếu lại sáng đỏ; 
 ## Màn tạo nhân vật (01/01)
 Đã dọn: một bộ avatar duy nhất (6 chân dung V4, tròn, chọn sao thì sảnh và trận y vậy; trước HUD trận hiện người khác vì chỉ đọc hồ sơ lúc mở trang); bỏ tranh lầu, nút chọn nền, hàng nhuộm màu (không tác dụng với Phục Ma), khung gỗ xích; khung tạm là viền đồng CSS (`<style id="crTruMa">`). Đã xóa 7 file ảnh cũ.
 Chờ ChatGPT: nền vuông 1024 (cổng niêm phong nhìn từ dưới lên, Ma Hoàng sau cổng) thay `nen-a.webp`; một khung dọc đồng cổ 1024x1536 dùng cho cả hai bảng (cắt 9 mảnh: góc 18%, cạnh thẳng đều). Ảnh kèm: `SANH_gpt_v1.png`, `N_NEN_TAO_NHAN_VAT_CU.png`, `K1_KHUNG_MAU.png`, `K2_KHUNG_AVATAR.png`.
+
+### Dựng lại hẳn (01/01, chủ game: "làm lại sảnh tạo nhân vật mới luôn cho đẹp")
+Bỏ hai hộp hai bên: tranh tràn màn, trái danh sách phái, giữa nhân vật to, phải tên phái + 4 chiêu + mô tả, đáy avatar + tên + Khởi hành (`<style id="taoNv">`, lớp `tn*`). Không cần khung nữa: BỎ prompt khung dọc và prompt nền vuông ở trên. Nền cần khổ NGANG 1536x1024; màn điện thoại chỉ thấy dải giữa (khoảng 20% tới 90% chiều cao), chân nhân vật ở khoảng 72% chiều cao.
+
+## Góp ý hai tranh ChatGPT 01/01 (`NEN_TAO_NV_gpt_v1.png`, `SANH_gpt_v2.png`)
+Chủ game: lá bùa đơn trên cửa "như trẻ con", muốn 2 lá kiểu phong ấn hoặc đổi cảnh khác Ma Hoàng; sảnh cần thêm không khí ma mị.
+Soi sảnh v2: bùa là tấm vải vẽ một nét ngoằn ngoèo, lặp y hệt 3 chỗ; mảng phản chiếu trắng giữa sân không có nguồn sáng; 5 chiếc lá nổi như dán; tường đá trống; cảnh sạch và tĩnh. Bố cục (rừng tre, đàn, cổng, 4 tháp xích, 2 bệ) đạt, giữ.
+
+### Prompt A: sảnh v3 (kèm SANH_gpt_v2.png)
+Sửa tiếp đúng bức tranh đính kèm. GIỮ NGUYÊN bố cục, góc nhìn, vị trí và kích thước của: rừng tre, trụ đèn gỗ, cầu gỗ, đàn thờ, cổng lớn, Ma Hoàng sau cổng, trăng đỏ, 4 tháp đá kéo xích, hai bệ đá trống bên phải. Giữ nét vẽ và tông xanh thép lạnh. Khổ ngang 1536x1024.
+
+1. Bùa trên cổng: bỏ lá bùa đơn ở giữa và hai lá nhỏ trên cột. Thay bằng HAI lá bùa giấy đen dài, hẹp, dán chéo nhau thành hình chữ X đè ngay khe giữa hai cánh cửa, mỗi lá dài gần bằng nửa chiều cao cửa, mép giấy hơi cháy sém. Chữ trên bùa là phù chú Đạo giáo thật viết bằng chu sa đỏ: đầu lá có hai chữ "敕令", bên dưới là một cột nét triện dày, nối liền nhau, kín gần hết bề ngang lá, cuối lá là một ấn vuông đỏ. KHÔNG vẽ một nét ngoằn ngoèo đơn lẻ. Chỗ hai lá giao nhau có ánh đỏ âm ỉ rỉ ra từ khe cửa.
+
+2. Không khí ma mị, chỉ thêm đúng 4 thứ, đều mờ và kín đáo:
+- Ma Hoàng: từ vết nứt trên mặt nạ rỉ ra khói đen mảnh bay ngược lên trời; sâu trong vết nứt có một chấm sáng đỏ như con mắt đang hé nhìn xuống. Vạt áo tan dần thành khói.
+- Rừng tre: giữa các thân tre có ba bóng người áo trắng đứng im, rất mờ, không rõ mặt, nhìn kỹ mới thấy.
+- Mặt sân ướt: dưới chân cổng, bóng phản chiếu hiện hình Ma Hoàng rõ hơn bên trên một chút, như đang ở dưới mặt nước nhìn lên.
+- Sương thấp màu xám xanh bò sát đất, tràn ra từ khe cửa và chân tường, vài cụm hoa bỉ ngạn đỏ sẫm mọc ở chân tường.
+
+3. Sửa lỗi: bỏ mảng phản chiếu trắng sáng ở giữa sân vì không có nguồn sáng nào; bỏ những chiếc lá to nằm trên sân. Khoảng sân giữa tranh phải trống để đặt nhân vật.
+
+Cấm: thêm người, thêm đèn, thêm bùa chỗ khác, máu me, đầu lâu, chữ, logo, khung, nút bấm. Không làm cảnh sáng lên.
+
+### Prompt B: nền màn tạo nhân vật (kèm SANH_gpt_v2.png làm mẫu nét vẽ)
+Vẽ một tranh nền MỚI cho màn tạo nhân vật của game Tru Ma, khổ ngang 1536x1024. Ảnh đính kèm CHỈ để lấy nét vẽ, tông màu xanh thép lạnh và chất liệu; không vẽ lại cảnh đó, không vẽ Ma Hoàng, không vẽ cổng.
+
+Cảnh: bên trong Trấn Ma Điện, ngôi điện cổ bỏ hoang nơi đệ tử nhận ấn trước khi lên đường. Nhìn thẳng, cân đối, ngang tầm mắt người đứng.
+
+- Chính giữa dưới: một đài đá tròn thấp một bậc, mặt khắc vòng bát quái, khe khắc ánh đỏ âm ỉ rất nhẹ. Đây là chỗ nhân vật sẽ đứng. Tâm đài ở giữa bề ngang, khoảng 72% chiều cao tranh, rộng khoảng 30% bề ngang. Trên đài để TRỐNG.
+- Hai bên đài, ở khoảng 32% và 68% bề ngang: HAI lá bùa đen khổng lồ treo từ xà nhà buông thẳng xuống gần chạm đất, như hai bức trướng, giấy cũ, mép cháy sém, hơi lay động. Trên mỗi lá là phù chú Đạo giáo thật viết bằng chu sa đỏ: trên cùng hai chữ "敕令", bên dưới một cột nét triện dày nối liền nhau kín gần hết bề ngang, cuối lá một ấn vuông đỏ. Không vẽ một nét ngoằn ngoèo đơn lẻ.
+- Phía sau đài: cửa điện mở ra đêm tối, chỉ thấy sương và một vầng trăng đỏ sẫm lớn nằm thấp, đúng giữa, làm nền sau lưng nhân vật.
+- Cột gỗ to hai bên chìm trong bóng tối, xích sắt từ cột chùng xuống nối vào mép đài. Mái dột, vài sợi mưa và một vệt sáng lạnh rọi xuống đài.
+- Ma mị kín đáo: sương thấp bò quanh chân đài; trong bóng tối sau hai hàng cột có vài tượng hộ pháp đá đứng im, một tượng có đôi mắt ánh đỏ rất nhỏ.
+
+Bắt buộc: phần ba bên trái và phần ba bên phải phải tối và ít chi tiết vì chữ của game đè lên. Dải trên cùng 18% và dưới cùng 10% có thể bị cắt, không để thứ quan trọng ở đó. Nền đá sau chân nhân vật không quá sáng.
+
+Cấm: người, quái, Ma Hoàng, chữ ngoài hai lá bùa, logo, khung, nút bấm, đèn lồng, đầu lâu, máu, màu vàng cam rực.
