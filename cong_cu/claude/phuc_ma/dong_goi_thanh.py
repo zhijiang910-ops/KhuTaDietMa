@@ -45,6 +45,7 @@ luu(r[Y0:Y0+H,X0:X0+W],mem(v)[Y0:Y0+H,X0:X0+W],'tb_ruot_do',(0,y0-Y0-2,W,y1-Y0+2
 for a0,a1 in((246,254),(303,313)):
     n=B[a0:a1,760:1060].copy();n=np.concatenate([n,n[:,::-1]],1);B[a0:a1,232:728]=n[:,:496]
 toi=A[y0:y1,760:1060];B[y0:y1][v[y0:y1]]=np.tile(np.concatenate([toi,toi[:,::-1]],1),(1,3,1))[:,:1536][v[y0:y1]]
+cx_,cy_=1260+124.5,145+127.5;yy,xx=np.mgrid[:460,:1536];F[(np.maximum(np.maximum(abs(xx-cx_),abs(yy-cy_)),(abs(xx-cx_)+abs(yy-cy_))*.7071)>112)&(xx>1310)]=0   # bỏ ấn cũ lòi ra ngoài ấn mới
 luu(B[Y0:Y0+H,X0:X0+W],mem(F)[Y0:Y0+H,X0:X0+W],'tb_khung')
 # biển: trái (mây+mũi) | giữa kéo được | phải
 pm=np.zeros(A.shape[:2],bool);p=Image.new('L',(1536,1024),0);ImageDraw.Draw(p).polygon([(573,169),(618,111),(954,111),(998,169),(954,223),(618,223)],fill=255);pm=np.array(p)>0
@@ -58,32 +59,25 @@ for ten,pts,c in(('tb_nem_t',[(473,215),(518,215),(495,253)],(470,212,521,255)),
     q=Image.new('L',(1536,1024),0);ImageDraw.Draw(q).polygon(pts,fill=255);luu(A,mem(np.array(q)>0),ten,c)
 q=Image.new('L',(1536,1024),0);ImageDraw.Draw(q).polygon([(1338,150),(1428,150),(1501,223),(1501,327),(1432,396),(1338,396),(1267,327),(1267,221)],fill=255)
 luu(A,mem((np.array(q)>0)&full_),'tb_an',(1260,145,1510,401))
+import os;LUA=os.environ.get('LUA','ruot')
 # lửa 6 khung: nền đen -> trong suốt, gốc lửa khóa (210,415) trong khung 320x450, thu .6
 L=Image.open('nguon/phuc_ma_v8/goc/thanh_tien_do/lua_6_khung.png').convert('RGB');o=Image.new('RGBA',(192*6,270))
 for n in range(6):
     x,y=512*(n%3)+130,512*(n//3)+10;c=np.array(L.crop((x,y,x+320,y+450))).astype(float);al=np.clip((c.max(-1)-8)/70,0,1);rgb=np.clip(c/np.maximum(al,.05)[...,None],0,255)
+    if LUA=='ruot':   # kéo về bảng màu ruột: than nâu -> cam cháy -> hổ phách -> vàng kem; mép mềm, gốc tan vào ống
+        sg=(rgb@np.array([.3,.6,.1]))/255;rgb=np.dstack([np.interp(sg,[0,.18,.42,.7,1],M_) for M_ in([40,150,226,255,255],[14,58,128,190,226],[6,10,20,70,140])])
+        al=np.array(Image.fromarray((al*255).astype('uint8')).filter(ImageFilter.GaussianBlur(5))).astype(float)/255*np.interp(sg,[0,.12,.35],[.35,.75,1]);al*=np.interp(np.arange(450),[0,350,430],[.9,1,.25])[:,None]
     pm_=np.dstack([rgb*al[...,None],al*255]);q=np.dstack([np.array(Image.fromarray(pm_[...,k].astype('float32')).resize((192,270),Image.LANCZOS)) for k in range(4)]);aa=np.clip(q[...,3:],0,255);q=np.dstack([np.where(aa>1,q[...,:3]*255/np.maximum(aa,1),0),aa])
     o.paste(Image.fromarray(np.clip(q,0,255).astype('uint8')),(192*n,0))
 o.save(R+'tb_lua.webp',quality=92,method=6)
-# ấn: viền đồng mới + tám quẻ + chữ 敕 vàng thu nhỏ ở giữa. tb_an = quẻ tắt, tb_que = tám quẻ vàng (game mở từng quẻ bằng mặt nạ quạt 45 độ)
-N=np.array(Image.open(R+'tb_an.webp').convert('RGBA')).astype(float);C=(123.5,128.5);yy,xx=np.mgrid[:256,:250];dx,dy=xx-C[0],yy-C[1]
-tam=lambda r:(np.maximum(np.maximum(abs(dx),abs(dy)),(abs(dx)+abs(dy))*.7071)<r)     # bát giác nội tiếp bán kính r
-long_=mem(tam(90)).astype(float)/255
-# tám quẻ Hậu thiên, Ly ở trên, theo chiều kim đồng hồ; mỗi quẻ 3 vạch tính từ trong ra (1 liền, 0 đứt)
-Z=4;m_=Image.new('L',(250*Z,256*Z),0);dr=ImageDraw.Draw(m_)
-for n,qu in enumerate(('101','000','110','111','010','001','100','011')):
-    th=np.radians(45*n)
-    for k,l in enumerate(qu):
-        rr,hl=50+k*13,17+k*4.6
-        for u0,u1 in(((-hl,hl),) if l=='1' else ((-hl,-4.5),(4.5,hl))):
-            dr.polygon([((C[0]+np.cos(th)*u+np.sin(th)*v_)*Z,(C[1]+np.sin(th)*u-np.cos(th)*v_)*Z) for u,v_ in((u0,rr-4.2),(u1,rr-4.2),(u1,rr+4.2),(u0,rr+4.2))],fill=255)
-que=np.array(m_.resize((250,256),Image.LANCZOS))/255;ban=np.hypot(dx,dy)
-chu=np.array(Image.open('nguon/phuc_ma_v8/goc/thanh_tien_do/mau_A_B_lan2.png').convert('RGB').crop((1260,145,1510,401))).astype(float)
-cm=np.clip((chu[...,1]-62)/35,0,1)*tam(86);z=.5;cw,ch=int(250*z),int(256*z)
-pc=np.dstack([np.array(Image.fromarray((chu[...,k]*cm).astype('float32')).resize((cw,ch),Image.LANCZOS)) for k in range(3)]);pa=np.array(Image.fromarray(cm.astype('float32')).resize((cw,ch),Image.LANCZOS)).clip(0,1)
-nen_=np.dstack([np.interp(ban,[0,95],[96,46]),np.interp(ban,[0,95],[20,10]),np.interp(ban,[0,95],[17,10])])*(1-.35*tam(90)*(~tam(85)))[...,None]
-g=nen_*(1-que[...,None])+np.array([142,58,44])*que[...,None]
-x0,y0=round(C[0]-cw/2),round(C[1]-ch/2);s=g[y0:y0+ch,x0:x0+cw];g[y0:y0+ch,x0:x0+cw]=s*(1-pa[...,None])+pc*1.12
-out=N[...,:3]*(1-long_[...,None])+g*long_[...,None];luu(out,N[...,3],'tb_an')
-vang=np.dstack([np.full_like(que,255),np.interp(dy,[-90,90],[214,170]),np.interp(dy,[-90,90],[120,60])]);mo=np.array(Image.fromarray((que*255).astype('uint8')).filter(ImageFilter.GaussianBlur(4)))*.55
-luu(vang,np.maximum(que*255,mo),'tb_que')
+# ấn bát quái ChatGPT: quẻ xanh -> rãnh tối (tb_an) + lớp quẻ vàng (tb_que), game mở từng quẻ bằng mặt nạ quạt 45 độ. Tâm ấn (124,128) trong khung 250x256
+I=np.array(Image.open('nguon/phuc_ma_v8/goc/thanh_tien_do/an_bat_quai.png').convert('RGB')).astype(float)
+xanh=np.clip((I[...,1]-np.maximum(I[...,0],I[...,2])-20)/120,0,1);rong=np.array(Image.fromarray((xanh*255).astype('uint8')).filter(ImageFilter.MaxFilter(5))).astype(float)/255
+yy,xx=np.mgrid[:1254,:1254];dx,dy=abs(xx-626.5),abs(yy-626);oct_=(np.maximum(np.maximum(dx,dy),(dx+dy)*.7071)<553).astype(float)
+nenq=np.array([104,46,32])*(1-.25*np.clip((626-yy)/500,-1,1))[...,None];P_=I*(1-rong[...,None])+nenq*rong[...,None]
+def thu(rgb,al,ten):
+    t=245;f=lambda a:np.array(Image.fromarray(a.astype('float32')).crop((72,72,1182,1182)).resize((t,t),Image.LANCZOS))
+    aa=f(al).clip(0,1);q=np.dstack([f(rgb[...,k]*al) for k in range(3)])/np.maximum(aa,.004)[...,None];o=np.zeros((256,250,4));o[5:5+t,2:2+t]=np.dstack([q,aa*255]);luu(o[...,:3],o[...,3].clip(0,255),ten)
+thu(P_,oct_,'tb_an')
+v_=np.clip((yy-180)/900,0,1);vang=np.dstack([255-v_*8,214-v_*40,128-v_*62]);soi=np.ones_like(xx,float);quang=np.array(Image.fromarray((xanh*255).astype('uint8')).filter(ImageFilter.GaussianBlur(16))).astype(float)/255*.55
+thu(vang*soi[...,None],np.maximum(xanh,quang)*oct_,'tb_que')

@@ -98,3 +98,5 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 - Ruột tiến độ: chủ game chọn lại ruột MỚI cam lửa (`dong_goi_thanh.py moi`; còn `sang`, `cu`), ruột Trùm vẫn đỏ thanh cũ.
 - Chuyển động thanh (chủ game duyệt cả bốn, `art_v2.js` tick, chạy theo `G.t` nên Pause là đứng): ruột trườn tới ~0,3 giây + đoạn mới sáng rồi dịu (`.fs`), quẻ vừa đủ lóe 0,5 giây (`.qf`), bóng tối mềm sau thanh (`.bs`, gradient), Trùm vào: cam rút cạn 0,2 giây → biển mở rộng, máu đỏ dâng tới 0,65 giây. Chờ hình ấn bát quái: `goi_gpt/PROMPT_AN_BAT_QUAI.md`.
 - Ruột Trùm: nhuộm đỏ máu từ chính ruột cam lửa (chủ game duyệt), bỏ ruột đỏ thanh cũ.
+- Ấn bát quái ChatGPT ĐÃ RÁP (`goc/thanh_tien_do/an_bat_quai.png`). Lửa 6 khung bị chê khác art: đang nhuộm tạm về màu ruột (`LUA=ruot`), chờ bản vẽ lại `PROMPT_LINH_HOA_2.md`.
+- Màu ruột theo repo (08/12, `hv5Rank`/`MON_RANK`): tiến độ hổ phách; Âm Giới ngọc; Thủ Lĩnh lam, Hung Linh tím, Quỷ Vương vàng, Đại Hung đỏ. Thanh mới hiện chỉ có cam và đỏ; đã hỏi chủ game.
