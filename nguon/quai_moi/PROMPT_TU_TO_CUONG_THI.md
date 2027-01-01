@@ -123,6 +123,9 @@ Nền xám trơn #808080, trọn người kể cả bia, cách mép ít nhất 4
 ### Hạn Bạt tế trời (`HAN_BAT_te_troi.png`): HƯỚNG ĐÚNG, gom lỗi chờ chủ game rồi mới viết MỘT bản sửa
 Hết giống Hậu Khanh, hết giống ma nữ, đúng bộ. Đầu 1/8,2 (nhỏ) · mặt 29 px · sáng thân 55 · 239x293 px. Lỗi gom: (1) đầu nhỏ, cần khoảng 1/6,5; (2) vẫn năm chim nhỏ, chưa phải một Tam Túc Ô khổng lồ; (3) cục đồng chảy ở vai trái người xem không dính vào miếng yếm nào. Mắt khép hờ đạt.
 
+### Hạn Bạt ĐỀ NGHỊ CHỐT (`HAN_BAT_CHOT.png`), chờ chủ game gật. Tin 3e đã xong, không vẽ thêm
+Đầu 1/6,7 · mặt 36 px · sáng thân 57 · 231x282 px. Một Tam Túc Ô đủ ba chân trong đĩa, mắt trán khép hờ, đồng chảy ở gương. Mẫu mắt mở: `HAN_BAT_DE_NGHI_CHOT.png`. Khi đóng gói nâng sáng nhẹ lên khoảng 65.
+
 ## Tin 3e: Hạn Bạt, bản sửa GOM MỘT LẦN (DÙNG BẢN NÀY, bỏ 3d, 3c, 3) · kèm HAN_BAT_te_troi_2.png
 Bản 2 gần như bản 1, mắt khép kín hơn và cục đồng chảy nhỏ hơn nên lấy làm gốc.
 ```
