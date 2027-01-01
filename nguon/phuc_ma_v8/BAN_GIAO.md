@@ -106,3 +106,6 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 
 ## 01/01 · Icon Trùm / Thủ Lĩnh: dùng lại mặt quỷ cũ
 Chủ game chê huy hiệu quỷ + mũ trụ mới (vành tròn giống icon chọn phái, mũ trụ kiểu phương Tây) và hỏi sao không dùng icon cũ. Lấy lại `boss_emblem` từ git (gốc `goc/thanh_tien_do/mat_quy_cu.webp`), phóng 2 lần + làm nét → `tb_mat_do.webp` (Trùm, Đại Hung), `tb_mat_tim.webp` (Thủ Lĩnh, Hung Linh). Thay icon chủng tộc pixel; giáng xuống đầu thanh lúc 0,2–0,42 giây rồi lóe. Mũi giáo ẩn ở chế độ Trùm. Không cần vẽ icon này nữa.
+
+## 01/01 · Ruột 4 thanh do ChatGPT vẽ (đã ráp)
+Gốc `goc/thanh_tien_do/bon_ruot.png`, dựng `dong_goi_ruot.py` (chạy SAU `dong_goi_thanh.py`): giữ tỉ lệ nét vẽ, nối tiếp bằng hòa mép, nâng sáng nhẹ. Cam / tím / đỏ / đỏ đen nứt vàng. Còn chờ hình lửa.
