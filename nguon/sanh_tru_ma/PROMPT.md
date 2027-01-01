@@ -18,3 +18,4 @@ Tính năng là VẬT THẬT trong cảnh, game chỉ treo bảng tên: 4 đàn 
 
 ## Sảnh bản 5: CHỦ GAME CHỐT Ý (01/01): giữ cảnh sảnh cũ, xa xa bóng Ma Hoàng bị phong ấn
 Cầu gỗ vào rừng tre = Lịch Luyện, gian thờ = Thỉnh Thần, cổng niêm phong = Bí Cảnh, Ma Hoàng ló sau cổng; hai bệ thạch sư trống bên phải cho tính năng sau. Chủ game dặn: để ChatGPT vẽ, Claude KHÔNG tự ghép sửa tranh; prompt gửi kèm 2 tranh gốc (`B_MAU_NET_VE.png`, `SANH_gpt_v1.png`). Bỏ ý tường phong ấn khổng lồ (bản 3, 4). Bùa: đen chữ đỏ.
+- Chủ game thêm (01/01): bớt bùa (cả tranh 3 lá, nét đơn giản), đài Thỉnh Thần nâng cấp nhẹ (bệ đá 3 bậc, mái hai tầng, lư đồng ba chân), màu u tối lạnh lẽo hơn (xanh thép, xám tro; màu ấm chỉ vài đốm nhỏ).
