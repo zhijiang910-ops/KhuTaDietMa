@@ -11,8 +11,8 @@ html[data-hud="v2"] #hud #vbars .vr .vt .tr #hpfill,html[data-hud="v2"] #hud #vb
 html[data-hud="v2"] #hud #vbars .vr .vt .tr #mpfill,html[data-hud="v2"] #hud #vbars .vr.mp .vt .tr .gh{background:url(mn_noi.webp?v=2) 0 0/100cqw 100% no-repeat!important}
 html[data-hud="v2"] #hud #vbars .vr .vt .tr .gh{opacity:.38!important}
 html[data-hud="v2"] #hud #vbars .vr.mp .vt .tr .gh{opacity:.28!important}
-html[data-hud="v2"] #hud #vbars .vr.hp .vt>span{font-size:max(9px,82cqh)!important;z-index:3}
-html[data-hud="v2"] #hud #vbars .vr.mp .vt>span{font-size:max(7.5px,76cqh)!important;z-index:3}
+html[data-hud="v2"] #hud #vbars .vr.hp .vt>span{font-size:max(10px,92cqh)!important;z-index:3}
+html[data-hud="v2"] #hud #vbars .vr.mp .vt>span{font-size:max(9px,94cqh)!important;z-index:3}
 /* màn rất nhỏ: thanh không ngắn dưới 200px */
 html[data-hud="v2"] body #hud #vbars{width:max(200px,var(--vbw))!important}
 /* khiên: ruột vàng đặc */

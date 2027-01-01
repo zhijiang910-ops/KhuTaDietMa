@@ -1,6 +1,6 @@
 /* ART V2 · Combat HUD thanh tiến độ + Boss. Dữ liệu từ hv5Tick (o) và G có sẵn; KHÔNG thêm cơ chế. Chữ/số do code hiển thị. */
 (function(){
- var T=null,C={},XL=166,XW=1076;/* ống: từ x=166, dài 1076 trong sân khấu */
+ var T=null,C={},XL=166,XW=1076,EX=0;/* ống: từ x=166, dài 1076 trong sân khấu */
  function mk(cls,tag,txt){var e=document.createElement(tag||'i');e.className=cls;if(txt)e.textContent=txt;return e}
  function build(){var top=document.getElementById('top'),h5=document.getElementById('hb5');if(!top||!h5)return null;
   var r=document.createElement('div');r.id='hb2';r.setAttribute('aria-hidden','true');r.dataset.m='p';
@@ -16,8 +16,8 @@
  function layout(){var h5=document.getElementById('hb5');if(!h5)return;var W=h5.parentNode.clientWidth||h5.offsetWidth||400;
   var hz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz'))||1,vh=innerHeight/hz,Hmax=Math.max(vh<=520?40:44,Math.min(112,vh*(vh<=520?.133:.145))),k=Math.max(.1,Math.min(W/1494,Hmax/295));
   var key=W+'|'+Hmax;if(C.lay===key)return;C.lay=key;
-  T.r.style.setProperty('--k',k.toFixed(4));document.documentElement.style.setProperty('--seal',(180*k).toFixed(1)+'px');var hh=Math.round(295*k);T.r.style.setProperty('--h2',hh+'px');h5.style.setProperty('--h2',hh+'px');
-  T.r.style.width=Math.round(1494*k)+'px';T.r.style.left=Math.round((W-1494*k)/2)+'px';
+  /* điện thoại: thanh dài thêm tối đa 15% (chủ game), chỉ kéo khúc giữa, còn chỗ tới đâu dài tới đó */EX=vh<=520?Math.max(0,Math.min(224,Math.floor(W/k-1494))):0;XW=1076+EX;C.mk=C.fl=null;T.r.style.setProperty('--ex',EX+'px');T.r.style.setProperty('--k',k.toFixed(4));document.documentElement.style.setProperty('--seal',(180*k).toFixed(1)+'px');var hh=Math.round(295*k);T.r.style.setProperty('--h2',hh+'px');h5.style.setProperty('--h2',hh+'px');
+  T.r.style.width=Math.round((1494+EX)*k)+'px';T.r.style.left=Math.round((W-(1494+EX)*k)/2)+'px';
   /* chữ: cỡ hiệu dụng ≥10px ở mọi màn */
   T.r.style.setProperty('--fs',Math.max(44,Math.round((k<.18?9.8:11.4)/k))+'px')}
  /* tấm biển dài theo chữ; quá dài mới thu cỡ chữ */
@@ -54,9 +54,9 @@
   else if(boss){if(te<.65)C.d=p*(1-Math.pow(1-(te-.2)/.45,3));else C.d=p}
   else if(p>C.d){if(C.fs==null||C.fa<=0)C.fs=C.d;C.fa=1;C.d+=(p-C.d)*(1-Math.exp(-dt/.09));if(p-C.d<.0005)C.d=p}
   p=C.d;if(C.fa>0&&thuc-p<.002)C.fa=Math.max(0,C.fa-dt/.4);if(boss||AN)C.fa=0;
-  var cat=function(v){return 'inset(0 '+(1494-XL-XW*v).toFixed(1)+'px 0 0)'},cl=cat(!boss&&!AN&&!o.isClear?Math.max(0,p-13/XW):p);/* góc vuông đầu ruột giấu trong lửa */if(C.fl!==cl){C.fl=cl;q.fl.style.clipPath=cl}
+  var cat=function(v){return 'inset(0 '+(1494+EX-XL-XW*v).toFixed(1)+'px 0 0)'},cl=cat(!boss&&!AN&&!o.isClear?Math.max(0,p-13/XW):p);/* góc vuông đầu ruột giấu trong lửa */if(C.fl!==cl){C.fl=cl;q.fl.style.clipPath=cl}
   var fk0=(C.fa>0?C.fa:0).toFixed(2);if(C.fk0!==fk0){C.fk0=fk0;q.fs.style.opacity=(fk0*.75).toFixed(2)}
-  if(C.fa>0){var cf='inset(0 '+(1494-XL-XW*p).toFixed(1)+'px 0 '+(XL+XW*C.fs).toFixed(1)+'px)';if(C.cf!==cf){C.cf=cf;q.fs.style.clipPath=cf}}
+  if(C.fa>0){var cf='inset(0 '+(1494+EX-XL-XW*p).toFixed(1)+'px 0 '+(XL+XW*C.fs).toFixed(1)+'px)';if(C.cf!==cf){C.cf=cf;q.fs.style.clipPath=cf}}
   if(boss){var cg=cat(typeof HV5!=='undefined'&&HV5.g&&te>.65?Math.max(p,HV5.g.v):p);if(C.gh!==cg){C.gh=cg;q.gh.style.clipPath=cg}
    /* mặt quỷ giáng xuống đầu thanh lúc 0,2–0,42, lóe rồi đứng yên */
    var ez=Math.min(1,Math.max(0,(te-.2)/.22)),es=(1+.9*(1-ez)*(1-ez)).toFixed(3),el_=te<.42?ez.toFixed(2):Math.max(0,1-(te-.42)/.35).toFixed(2);if(C.es!==es+el_){C.es=es+el_;q.em.style.transform='scale('+es+')';q.em.style.opacity=te<.42?ez.toFixed(2):'1';q.em.style.filter=te>=.42&&el_>0?'brightness('+(1+.8*el_).toFixed(2)+')':''}

@@ -2,43 +2,43 @@
    #hb5 giữ chỗ trong bố cục nhưng ẩn; #hb2 vẽ đè đúng chỗ. Sân khấu 1494x295 phóng --k (art_v2.js). Chữ do game viết. */
 html[data-art="v2"] #hb5{visibility:hidden!important;height:var(--h2,64px)!important}
 #hb2{position:absolute;left:0;top:0;width:100%;height:var(--h2,64px);pointer-events:none;z-index:6;contain:layout style}
-#hb2 .st{position:absolute;left:0;top:0;width:1494px;height:295px;transform-origin:0 0;transform:scale(var(--k,.23));isolation:isolate}
+#hb2 .st{position:absolute;left:0;top:0;width:calc(1494px + var(--ex,0px));height:295px;transform-origin:0 0;transform:scale(var(--k,.23));isolation:isolate}
 #hb2 .st>*{position:absolute;display:block;margin:0;padding:0;box-sizing:border-box}
 #hb2 .im{background:0 0/100% 100% no-repeat}
 #hb2 .tx{display:flex;align-items:center;justify-content:center;font-family:"Noto Serif","Be Vietnam Pro",serif;font-weight:800;color:#F2E2BC;white-space:nowrap;line-height:1;text-shadow:0 0 5px #000,0 3px 3px #000,0 0 12px rgba(0,0,0,.8);z-index:8}
-#hb2 .kh{left:0;top:0;width:1494px;height:295px;background-image:url(hud/tb_khung.webp?v=3)}
-#hb2 .fl,#hb2 .gh{left:0;top:142px;width:1494px;height:64px;background-image:url(hud/tb_ruot.webp?v=6);clip-path:inset(0 100% 0 0);z-index:1}
+#hb2 .kh{left:0;top:0;width:calc(1494px + var(--ex,0px));height:295px;background-image:none;border-image:url(hud/tb_khung.webp?v=3) 0 300 0 260 fill/0 300px 0 260px/0 stretch}
+#hb2 .fl,#hb2 .gh{left:0;top:142px;width:calc(1494px + var(--ex,0px));height:64px;background-image:none;border-image:url(hud/tb_ruot.webp?v=6) 0 300 0 260 fill/0 300px 0 260px/0 stretch;clip-path:inset(0 100% 0 0);z-index:1}
 #hb2 .gh{opacity:.35;display:none!important}
-#hb2[data-m="b"] .fl,#hb2[data-m="b"] .gh{background-image:url(hud/tb_ruot_do.webp?v=6)}#hb2[data-m="b"] .gh{display:block!important}
+#hb2[data-m="b"] .fl,#hb2[data-m="b"] .gh{background-image:none;border-image:url(hud/tb_ruot_do.webp?v=6) 0 300 0 260 fill/0 300px 0 260px/0 stretch}#hb2[data-m="b"] .gh{display:block!important}
 /* Thủ Lĩnh, Hung Linh: tím; Đại Hung: đỏ đen nứt vàng (hv5Rank) */
-#hb2[data-m="b"][data-rk="linh"] .fl,#hb2[data-m="b"][data-rk="linh"] .gh,#hb2[data-m="b"][data-rk="hung"] .fl,#hb2[data-m="b"][data-rk="hung"] .gh{background-image:url(hud/tb_ruot_tim.webp?v=6)}
-#hb2[data-m="b"][data-rk="daihung"] .fl,#hb2[data-m="b"][data-rk="daihung"] .gh{background-image:url(hud/tb_ruot_dh.webp?v=6)}
-#hb2 .fs{left:0;top:142px;width:1494px;height:64px;background-image:url(hud/tb_ruot.webp?v=6);z-index:1;opacity:0;filter:brightness(1.75) saturate(.75)}
+#hb2[data-m="b"][data-rk="linh"] .fl,#hb2[data-m="b"][data-rk="linh"] .gh,#hb2[data-m="b"][data-rk="hung"] .fl,#hb2[data-m="b"][data-rk="hung"] .gh{background-image:none;border-image:url(hud/tb_ruot_tim.webp?v=6) 0 300 0 260 fill/0 300px 0 260px/0 stretch}
+#hb2[data-m="b"][data-rk="daihung"] .fl,#hb2[data-m="b"][data-rk="daihung"] .gh{background-image:none;border-image:url(hud/tb_ruot_dh.webp?v=6) 0 300 0 260 fill/0 300px 0 260px/0 stretch}
+#hb2 .fs{left:0;top:142px;width:calc(1494px + var(--ex,0px));height:64px;background-image:none;border-image:url(hud/tb_ruot.webp?v=6) 0 300 0 260 fill/0 300px 0 260px/0 stretch;z-index:1;opacity:0;filter:brightness(1.75) saturate(.75)}
 /* bóng tối mềm sau thanh cho nổi khỏi map */
-#hb2 .bs{left:-110px;top:-40px;width:1714px;height:400px;z-index:-1;background:radial-gradient(closest-side,rgba(6,4,3,.62) 0,rgba(6,4,3,.5) 45%,rgba(6,4,3,.18) 78%,rgba(6,4,3,0) 100%)}
+#hb2 .bs{left:-110px;top:-40px;width:calc(1714px + var(--ex,0px));height:400px;z-index:-1;background:radial-gradient(closest-side,rgba(6,4,3,.62) 0,rgba(6,4,3,.5) 45%,rgba(6,4,3,.18) 78%,rgba(6,4,3,0) 100%)}
 #hb2 .mk{width:51px;height:43px;margin-left:-25.5px;top:107px;background-image:url(hud/tb_nem_t.webp?v=1);z-index:2;filter:brightness(.62) saturate(.7)}
 #hb2 .mk.dn{top:201px;height:42px;background-image:url(hud/tb_nem_d.webp?v=1)}
 #hb2 .mk.on{filter:brightness(1.55) saturate(1.2)}
-#hb2 .an{left:1240px;top:40px;width:250px;height:256px;background-image:url(hud/tb_an.webp?v=4);z-index:3;transform:scale(var(--an,1));filter:brightness(.86)}
+#hb2 .an{left:calc(1240px + var(--ex,0px));top:40px;width:250px;height:256px;background-image:url(hud/tb_an.webp?v=4);z-index:3;transform:scale(var(--an,1));filter:brightness(.86)}
 #hb2.lit .an{filter:brightness(1.3) saturate(1.15)}
 /* tám quẻ: mỗi 1/8 tiến độ (hoặc 1/8 máu Trùm đã mất) sáng một quẻ, từ quẻ trên cùng theo chiều kim đồng hồ */
-#hb2 .qe{left:1240px;top:40px;width:250px;height:256px;background-image:url(hud/tb_que.webp?v=3);z-index:3;transform:scale(var(--an,1));--qm:conic-gradient(from -22.5deg at 49.4% 50.2%,#000 calc(var(--q,0)*45deg),transparent 0);-webkit-mask:var(--qm);mask:var(--qm)}
-#hb2 .qf{left:1240px;top:40px;width:250px;height:256px;background-image:url(hud/tb_que.webp?v=3);z-index:3;opacity:0;transform-origin:49.4% 50.2%;filter:brightness(1.5);--qm:conic-gradient(from var(--ql,-22.5deg) at 49.4% 50.2%,#000 45deg,transparent 0);-webkit-mask:var(--qm);mask:var(--qm)}
+#hb2 .qe{left:calc(1240px + var(--ex,0px));top:40px;width:250px;height:256px;background-image:url(hud/tb_que.webp?v=3);z-index:3;transform:scale(var(--an,1));--qm:conic-gradient(from -22.5deg at 49.4% 50.2%,#000 calc(var(--q,0)*45deg),transparent 0);-webkit-mask:var(--qm);mask:var(--qm)}
+#hb2 .qf{left:calc(1240px + var(--ex,0px));top:40px;width:250px;height:256px;background-image:url(hud/tb_que.webp?v=3);z-index:3;opacity:0;transform-origin:49.4% 50.2%;filter:brightness(1.5);--qm:conic-gradient(from var(--ql,-22.5deg) at 49.4% 50.2%,#000 45deg,transparent 0);-webkit-mask:var(--qm);mask:var(--qm)}
 #hb2 .fm{left:0;top:0;width:320px;height:200px;margin:-160px 0 0 -256px;transform-origin:256px 160px;background:url(hud/tb_lua.webp?v=6) 0 0/1920px 800px no-repeat;z-index:4;animation:tbLx .3s steps(6) infinite,tbLy 1.2s steps(4) infinite}/* 24 khung, 20 khung/giây, 6x4 */
 /* ánh lửa hắt lên khung đồng quanh đầu ruột, chập chờn nhẹ; tâm --fx do art_v2.js đặt */
-#hb2 .sg{left:0;top:0;width:1494px;height:295px;background-image:url(hud/tb_khung.webp?v=3);z-index:0;filter:sepia(.55) saturate(2.4) brightness(2.1);-webkit-mask:radial-gradient(190px 130px at var(--fx,200px) 165px,#000 0,rgba(0,0,0,.55) 40%,transparent 100%);mask:radial-gradient(190px 130px at var(--fx,200px) 165px,#000 0,rgba(0,0,0,.55) 40%,transparent 100%);animation:tbSg 1.2s steps(12) infinite}
+#hb2 .sg{left:0;top:0;width:calc(1494px + var(--ex,0px));height:295px;background-image:none;border-image:url(hud/tb_khung.webp?v=3) 0 300 0 260 fill/0 300px 0 260px/0 stretch;z-index:0;filter:sepia(.55) saturate(2.4) brightness(2.1);-webkit-mask:radial-gradient(190px 130px at var(--fx,200px) 165px,#000 0,rgba(0,0,0,.55) 40%,transparent 100%);mask:radial-gradient(190px 130px at var(--fx,200px) 165px,#000 0,rgba(0,0,0,.55) 40%,transparent 100%);animation:tbSg 1.2s steps(12) infinite}
 #hb2[data-m="b"] .sg,#hb2.lit .sg{display:none!important}
 @keyframes tbSg{0%,100%{opacity:.62}18%{opacity:.8}33%{opacity:.58}52%{opacity:.86}70%{opacity:.66}85%{opacity:.78}}
 #hb2[data-m="b"] .fm{display:none!important}
 @keyframes tbLx{to{background-position-x:-1920px}}@keyframes tbLy{to{background-position-y:-800px}}
 /* tấm biển 3 khúc: hai đầu giữ nguyên, khúc giữa dài theo chữ (--bg) */
 #hb2 .bt,#hb2 .bg,#hb2 .bp{top:5px;height:116px;z-index:5}
-#hb2 .bt{width:190px;left:calc(765px - var(--bg,280px)/2 - 189px);background-image:url(hud/tb_bien_t.webp?v=1)}
-#hb2 .bg{width:calc(var(--bg,280px) + 1px);left:calc(765px - var(--bg,280px)/2);background-image:url(hud/tb_bien_g.webp?v=1)}
-#hb2 .bp{width:190px;left:calc(765px + var(--bg,280px)/2 - 1px);background-image:url(hud/tb_bien_p.webp?v=1)}
-#hb2 .tl{left:265px;top:19px;width:1000px;height:86px;font-size:var(--fs,46px)}
-#hb2 .ct{left:265px;top:147px;width:1000px;height:56px;font-size:var(--fs,46px)}#hb2[data-m="b"] .ct{display:none}
-#hb2 .pc{display:none}#hb2[data-m="b"] .pc{display:flex;left:1000px;top:147px;width:222px;height:56px;justify-content:flex-end;font-size:var(--fs,46px)}
+#hb2 .bt{width:190px;left:calc(765px + var(--ex,0px)/2 - var(--bg,280px)/2 - 189px);background-image:url(hud/tb_bien_t.webp?v=1)}
+#hb2 .bg{width:calc(var(--bg,280px) + 1px);left:calc(765px + var(--ex,0px)/2 - var(--bg,280px)/2);background-image:url(hud/tb_bien_g.webp?v=1)}
+#hb2 .bp{width:190px;left:calc(765px + var(--ex,0px)/2 + var(--bg,280px)/2 - 1px);background-image:url(hud/tb_bien_p.webp?v=1)}
+#hb2 .tl{left:265px;top:19px;width:calc(1000px + var(--ex,0px));height:86px;font-size:var(--fs,46px)}
+#hb2 .ct{left:265px;top:147px;width:calc(1000px + var(--ex,0px));height:56px;font-size:var(--fs,46px)}#hb2[data-m="b"] .ct{display:none}
+#hb2 .pc{display:none}#hb2[data-m="b"] .pc{display:flex;left:calc(1000px + var(--ex,0px));top:147px;width:222px;height:56px;justify-content:flex-end;font-size:var(--fs,46px)}
 /* mặt quỷ đầu thanh: đỏ = Trùm, tím = Thủ Lĩnh / Hung Linh, đen nứt vàng = Đại Hung */
 #hb2 .em{display:none}#hb2[data-m="b"] .em{display:block;left:-4px;top:28px;width:256px;height:270px;background-image:url(hud/tb_mat_do.webp?v=2);z-index:8}
 #hb2[data-m="b"] .kh{clip-path:inset(0 0 0 70px)}/* giấu mũi giáo sau mặt quỷ */
