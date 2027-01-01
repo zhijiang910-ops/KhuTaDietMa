@@ -8,3 +8,6 @@ Chủ game XÁC NHẬN đúng 3 kiểu này (01/01):
 2. **Nhân vật, quái, VFX chiêu**: chibi viền đậm. Mẫu: Phục Ma.
 3. **Giao diện**: đồng cổ + nền đen + đỏ chu sa; logo thuộc nhóm này. Mẫu: thanh tiến độ, thanh máu, khung ảnh đại diện.
 Hình mới phải xếp được vào một trong ba và đặt cạnh mẫu mà so. Đang lạc nhóm 3, phải thay: thẻ Trấn Tà Lệnh (ngọc xanh), ô tiền, nút Tạm dừng, vành Thần Giáng (xám), khung gỗ xích ở sảnh và tạo nhân vật, khung các bảng. Lạc nhóm 2: Tôn Ngộ Không, quái và map cũ ngoài Hoang Thôn, icon 3 phái chưa remake.
+
+## Sảnh: bố cục bản 2 (chủ game nhắc phải có chỗ gắn Lịch Luyện, Bí Cảnh, Thỉnh Thần)
+Tính năng là VẬT THẬT trong cảnh, game chỉ treo bảng tên: 4 đàn thờ = Thỉnh Thần, 5 cửa hang = Bí Cảnh, 6 cổng + bậc đá xuống núi = Lịch Luyện (to, sáng nhất), 7 chỗ nhân vật, 8 hai bệ trống cho tính năng sau này. Ô trắng = giao diện (hồ sơ, tiền, thanh dưới). Logo không nằm ở sảnh vì che mặt Ma Hoàng; logo ở màn chờ.
