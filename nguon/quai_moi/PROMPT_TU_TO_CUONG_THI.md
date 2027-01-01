@@ -60,6 +60,8 @@ Trọn người, cách mép ít nhất 60 px. Một nhân vật, nền xám trơ
 ### Hậu Khanh ĐÃ CHỐT (`HAU_KHANH_CHOT.png`, mẫu 3 thêm sẹo), chủ game duyệt 02/01/2027. KHÔNG vẽ lại nữa
 Thân xoay 3/4 theo mặt, mắt nhìn xuống, đầu 1/6,3, mặt 38 px ở người cao 240, sáng thân 71 (Hung Thi 56), bề ngang 200 px, sẹo vừa mức. Mắt nhỏ: khi ráp cho phát sáng trắng lạnh bằng quầng mắt có sẵn. Bản ngực thẳng có sẹo giữ ở `HAU_KHANH_nguc_thang_seo.png`, không dùng. Tranh ngắm: `HAU_KHANH_mau1.png`.
 
+**Chủ game 02/01: Hậu Khanh GIỮ NGUYÊN như cũ, cả chân, vì Hạn Bạt đã đổi sang váy dài nên không còn trùng. Bỏ tin 1d.**
+
 ### Tin 1d: Hậu Khanh đổi chân · kèm HAU_KHANH_CHOT.png
 Chủ game 02/01: chân Hậu Khanh và Hạn Bạt y một khuôn (quấn vải, chụm, chúc mũi). Chia: Hậu Khanh ủng chiến + một chân co · Doanh Câu ủng bọc sắt trụ đất · Hạn Bạt giữ lụa cháy quấn chân · Tướng Thần chân thú có vuốt.
 ```
@@ -224,6 +226,29 @@ NGƯỜI NÀY: HẠN BẠT, vẽ đúng theo cổ thư. Sơn Hải Kinh: "có ng
 - HAI TAY: một tay buông, một tay ngửa ra trước ngang ngực, lòng bàn tay nứt lộ than đỏ.
 - MÀU: xanh lam trầm, tro xám, đen than; ánh sáng cam than chỉ trong mắt và vết nứt. Không vòng tròn sau lưng, không chim, không lửa bốc thành ngọn, không hở hang.
 Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng rời.
+```
+
+## Tin 4b: Tướng Thần (DÙNG BẢN NÀY, bỏ tin 4) · kèm DOANH_CAU_CHOT.png (ảnh 1) rồi TUONG_THAN_mau1.png (ảnh 2)
+```
+VẼ MỚI nhân vật TƯỚNG THẦN, thủy tổ mạnh nhất và trùm CUỐI CÙNG trong bốn thủy tổ cương thi.
+- ẢNH 1 là DOANH CÂU, một trong bốn tổ, đã chốt. CHỈ lấy: nét vẽ, viền đen dày, độ tối, hoa văn to, tỉ lệ đầu bằng 1/6 chiều cao người. KHÔNG lấy thân, giáp, dáng đứng.
+- ẢNH 2 là bản nháp Tướng Thần. Lấy ý: bờm trắng dài, mặt nạ đồng, xương sườn mọc ngoài ngực, da đen khắc văn đỏ, vương bào đen khoác một bên vai, đai mặt thú, xích đứt treo chuông. KHÔNG lấy tỉ lệ người, vì đầu ở đó quá nhỏ.
+
+LAI LỊCH: thần thú HỐNG bị phong ấn, hồn vỡ ra nhập vào ba tổ kia, còn lại cái XÁC không hồn. Một NHÁNH THẦN THỤ cắm vào xác, mọc rễ bên trong rồi chiếm lấy nó, thành Tướng Thần. Bất tử, hút máu để sống. Ba người kia phải cúi đầu trước nó.
+
+1. DÁNG: thân người thú khổng lồ, đứng hai chân thẳng lưng như một vị VUA, vai rất rộng, eo thon, hai tay dài quá gối buông thong thả, chân dài chắc. Nghiêng 3/4 sang TRÁI, cúi nhìn xuống. Bình thản, không gồng, không gào.
+2. GẠC: thay cặp sừng của ảnh 2 bằng hai NHÁNH THẦN THỤ khô đen mọc ra từ hai bên đầu, cong ra ngoài rồi vươn lên thành bộ gạc như vương miện. Mỗi bên ba bốn nhánh to, rõ hình, đầu nhọn, không lá. Bề ngang cả bộ gạc không rộng hơn hai vai.
+3. MẶT: đeo mặt nạ đồng mặt thú che từ trán tới mũi, hai lỗ mắt RỖNG ĐEN, không có mắt, vì nó không có hồn. Dưới mặt nạ lộ má hóp, da khô đen và miệng khép chặt. Không răng nanh.
+4. BỜM trắng xám dày, từ sau gạc đổ xuống vai và lưng, bay nhẹ sang phải.
+5. RỄ CÂY từ gốc gạc bò xuống cổ, qua vai, đan vào xương sườn ngoài ngực rồi chui vào giữa ngực. Trong rễ có mạch máu đỏ thẫm phát sáng rất mảnh, sáng nhất ở giữa ngực như một trái tim. Văn khắc trên hai cánh tay cũng ánh đỏ thẫm, ít và to.
+6. ÁO: vương bào đen đã cũ khoác MỘT bên vai, bên phải người xem, thêu MỘT con rồng cổ lớn màu đồng xỉn, tà dài chạm đất, mép áo sờn. Bên kia để trần vai và tay. Đai đồng mặt thú, vạt giữa và khố vải đen xám.
+7. DẤU PHONG ẤN: hai cổ tay và cổ chân còn vòng đồng với vài mắt xích đã đứt, một bên đai treo hai cái chuông đồng cổ. Một cây đinh đồng lớn còn cắm ở vai trần, rễ cây đã mọc trùm lên. Không có vết chém chéo nào.
+8. BÀN TAY to, năm ngón, vuốt đen dài. BÀN CHÂN thú to có vuốt đen, đứng chắc trên đất, không giày.
+9. MÀU: đen đá, đồng cổ, trắng xám của bờm; điểm sáng duy nhất là đỏ thẫm trong rễ và văn khắc.
+
+KIỂM LẠI TRƯỚC KHI VẼ: vật ở phía sau phải bị vật phía trước che (bờm nằm sau vai, rễ nằm trên ngực, vương bào đè lên rễ ở vai phải). Mọi vòng, xích, chuông phải dính vào người, không lơ lửng. Tay chân đủ ngón, hai tay dài bằng nhau, cổ không dài.
+
+Không người cây xanh lá, không người sói, không quỷ sừng phương Tây, không ma cà rồng. Nếp áo ít và to. Ảnh vuông, độ phân giải cao nhất, trọn người kể cả gạc và tà áo, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
 ## Tin 4: Tướng Thần theo truyền thuyết · chỉ kèm HAU_KHANH_CHOT.png
