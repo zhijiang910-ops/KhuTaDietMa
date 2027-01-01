@@ -80,3 +80,6 @@ Cấm: người, quái, Ma Hoàng, chữ ngoài hai lá bùa, logo, khung, nút 
 **Kết quả prompt B (01/01): đạt**, `NEN_TAO_NV_gpt_v2.png` đã vào game (`ui/creation/nen-dien.webp`), tâm bệ (50%; 76,7%) neo theo chân nhân vật, sáng thêm bằng CSS filter.
 
 Tên phái chốt (chủ game 01/01): **Phục Ma Tự** (nhân vật là đệ tử tục gia, còn để tóc).
+
+### Tranh sảnh v3 (`SANH_gpt_v3.png`, 01/01): CHƯA CHỐT, chủ game mới gửi để tham khảo
+Còn phải sửa: bùa cứng như ván, thành phía sau mái còn lành, cửa thiếu vết cào/ván phồng, tường phải trống. Ý tương tác đã đề xuất (chưa duyệt): cổng rách bùa rồi mở; đàn nến xanh, khói xoáy, thái cực sáng; cầu đèn lồng đung đưa, đốm sáng vào rừng, bóng trắng biến mất.
