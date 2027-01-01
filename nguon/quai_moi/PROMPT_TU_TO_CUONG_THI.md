@@ -104,8 +104,8 @@ VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
 VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
 ẢNH 1 là HẬU KHANH, khuôn chuẩn. Người mới phải CÙNG TỈ LỆ CƠ THỂ với ảnh 1: cỡ đầu bằng đúng cỡ đầu Hậu Khanh khi đặt hai người cạnh nhau, đầu khoảng 1/6 chiều cao người, cùng chiều cao người trong khung hình, cùng góc nghiêng 3/4 sang TRÁI, cùng cách nhìn xuống. Cùng nét vẽ, độ dày viền, độ tối, độ khô của mặt xác chết, cỡ hoa văn, mức sẹo trên giáp.
 ẢNH 2 là TƯỚNG THẦN, CHỈ lấy ý tạo hình: bờm trắng dài, cặp sừng đồ sộ, mặt nạ đồng, xương sườn ngoài ngực, da đen khắc văn đỏ, vương bào đen thêu rồng vàng khoác một vai, đai mặt thú, xích đứt treo chuông. KHÔNG lấy tỉ lệ người, cỡ đầu, mặt và mức chi tiết của ảnh 2, vì đầu ở đó quá nhỏ.
-Đặt hai người cạnh nhau phải thấy cùng một họa sĩ vẽ, cùng một bộ, cùng cỡ. Mang chung với ảnh 1: mặt xác khô má hóp liếc xuống, tóc dài bay ra sau sang phải, vải rách gấu, giáp đồng hoa văn to, đai vuông và vạt giữa nhọn, vật thần sau lưng làm nền cho đầu. Dáng lệch tự nhiên, không đối xứng, không thành khối hộp. Chi tiết của người này:
-1. ĐẦU to như Hậu Khanh, chưa kể sừng. Mắt vàng NHÌN XUỐNG, sáng rõ. Vai rộng hơn cả ba người kia.
+Đặt hai người cạnh nhau phải thấy cùng một họa sĩ vẽ, cùng một bộ, cùng cỡ. Mang chung với ảnh 1: mặt xác khô má hóp liếc xuống, tóc dài bay ra sau sang phải, vải rách gấu, giáp đồng hoa văn to, đai vuông và vạt giữa nhọn, cặp sừng đứng đúng chỗ quạt cờ, làm nền cho đầu. Dáng lệch tự nhiên, không đối xứng, không thành khối hộp. Chi tiết của người này:
+1. ĐẦU to như Hậu Khanh, chưa kể sừng. MẶT NẠ ĐỒNG chỉ che nửa trên, nửa dưới lộ má hóp và môi mím của xác khô. Mắt vàng NHÌN XUỐNG, sáng rõ. Vai rộng hơn cả ba người kia.
 2. SỪNG THÚ THẬT mọc ra từ đầu, to và uốn cong như ảnh 2, khắc vân đồng, đầu sừng NHỌN, không phải đầu chim.
 3. SẸO NGÀN TRẬN: mặt nạ nứt một đường chéo, đầu một bên sừng mẻ nhẹ, một xương sườn ngoài bị chém hằn sâu, vương bào xé một đường lớn ở tà, vài vết chém cũ trên tay đã khép. Thân vẫn nguyên, không ai phá nổi.
 4. VĂN ĐỎ khắc trên da to, ít, sáng rõ, chảy dồn về giữa ngực.
