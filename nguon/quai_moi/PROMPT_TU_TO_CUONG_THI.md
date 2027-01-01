@@ -81,6 +81,22 @@ Vừa đủ, không thêm nữa: KHÔNG vỡ nát, không lộ thân, không rá
 ### Doanh Câu (`DOANH_CAU_DE_NGHI_CHOT.png`): Claude đánh giá ĐẠT, chờ chủ game gật
 Vẽ từ bản "VẼ MỚI, ảnh 1 là khuôn" (không phải bản liệt kê nét tang bào). Đầu 1/6,0 · mặt 40 px · sáng thân 66 · 200x294 px ở cỡ trận (Hậu Khanh 1/6,3 · 38 · 71 · 200x308). Thân nghiêng, liếc xuống, mặt xác, sẹo vừa. Còn: vải vàng hơi đậm màu (26 so với 20), khi đóng gói hạ độ đậm nhẹ nếu cần; đỉnh bia cách mép ảnh 7 px, không bị cắt.
 
+Soi lại theo nguồn (chủ game nhắc 02/01): Hậu Khanh không cần sửa (dải tang, tang bào: tự để tang cho mình vì chết không ai chôn). Doanh Câu có lỗi vẽ thật: cùm thừa lơ lửng dưới cổ tay trái người xem; vết chém ngực và lỗ thủng trái với "da sắt"; thiếu cương xoa đầu quỷ (một bản ghi); bia đá là chế, giữ làm dấu bị đày giữ Minh Hải.
+
+## Tin 2b: sửa Doanh Câu · kèm DOANH_CAU_DE_NGHI_CHOT.png
+```
+Ảnh kèm là DOANH CÂU bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN: thân bè, dáng đứng, cỡ đầu, mũ trụ, râu tóc, bia đá và xích buộc bia, đai, vạt giữa, đao gãy trên vai, hà biển, màu sắc, nét vẽ, khung hình. CHỈ SỬA sáu chỗ:
+
+1. TAY BÊN TRÁI người xem: thôi nắm xích, nắm cây CƯƠNG XOA ĐẦU QUỶ, binh khí của y trong truyền thuyết: đinh ba bằng sắt đen cao hơn đầu một chút, cổ xoa đúc hình mặt quỷ há miệng, ba mũi nhọn chĩa lên, chống thẳng xuống đất ngay bên cạnh người. Cán vừa tay, không to quá, không che thân.
+2. VÒNG CÙM THỪA: bên dưới cổ tay trái người xem đang có một cái cùm lơ lửng không dính vào đâu. Bỏ nó đi. Mỗi cổ tay chỉ một vòng cùm với hai ba mắt xích đứt.
+3. NGỰC: bỏ vết chém chéo. Thay bằng vết MÓP tròn lớn như bị chùy nện mà không thủng, vì thân y cứng như sắt, không gì chém vào được.
+4. VÁY GIÁP: bỏ mấy lỗ thủng, thay bằng vết móp nông.
+5. MẶT ra XÁC CHẾT hơn: má hóp sâu, gò má nhô, hốc mắt tối, da xám đen khô bọc xương, hai mắt vàng đục phát sáng. Vẫn mím môi căm uất, liếc xuống.
+6. DA mặt, tay ánh lạnh như SẮT ĐÚC, gân nổi như dây đồng, trong khe nứt ánh nước vàng đục rõ hơn một chút.
+
+Nền xám trơn #808080, trọn người kể cả bia và cương xoa, cách mép ít nhất 40 px, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
+```
+
 **02/01, chủ game:** hình mẫu chỉ để hình dung, PHẢI theo đúng miêu tả gốc. Hạn Bạt bản vòng mặt trời (`HAN_BAT_vong_mat_troi.png`, số đo đạt: đầu 1/7,3, mặt 33 px, sáng 63) không dùng vì vòng mặt trời, mão phượng là chế, thiếu mắt thứ ba. Mỗi tổ một kiểu sẹo: Hậu Khanh vết chém, tên cắm · Doanh Câu đao gãy, giáp móp · Hạn Bạt đồng chảy, cháy sém · Tướng Thần vết xích, đinh phong ấn.
 
 ## Tin 3: Hạn Bạt theo cổ thư · chỉ kèm HAU_KHANH_CHOT.png
