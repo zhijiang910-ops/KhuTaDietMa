@@ -13,10 +13,16 @@
     attack2: { an: 'punch_right', D: 180, m: [[0, 0], [1, 55], [0, 245], [-1, 320]] },
     attack3: { an: 'kick', D: 340, m: [[0, 0], [1, 125], [2, 335], [-1, 430]] }
   };
+  /* hình đứng nhẹ (một khung) cho sảnh và màn tạo nhân vật, không phải đợi cả tấm */
+  S.dung = function (cb) { var i = S.dimg = new Image(), tr = 0; i.onload = function () { S.dok = true; cb && cb(); cb = null; }; i.onerror = function () { tr++; setTimeout(function () { i.src = 'assets_v2/phuc_ma/dung.webp?r=' + tr; }, Math.min(5000, 500 * tr)); }; i.src = 'assets_v2/phuc_ma/dung.webp'; };
   S.load = function (pend) {
     if (S.img || !S.on) return; var i = S.img = new Image(), end = function () { if (pend) pend.delete(i); };
-    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { if (tr++ < 3) setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101e&r=' + tr; }, 500 * tr); else { S.fail = true; end(); } };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
+    if (pend) pend.add(i); i.onload = function () { S.ok = true; end(); }; var tr = 0; i.onerror = function () { tr++; setTimeout(function () { i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101e&r=' + tr; }, Math.min(5000, 500 * tr)); };/* mạng chập chờn: thử lại 3 lần rồi mới dùng hình cũ */ S.t0 = Date.now();
     i.src = 'assets_v2/phuc_ma/atlas.webp?v=0101e';
+  };
+  /* 01/01/2027 hiệu ứng đòn tách riêng: tải ngầm ở sảnh, hoặc ngay khi vào trận */
+  S.loadVfx = function (pend) {
+    if (S.vimg || !S.on) return;
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_trung.webp?v=3112za';
     var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3112pm1';
@@ -49,7 +55,7 @@
     var key = n + '|' + s.toFixed(3) + (kind || ''), b = bk[key]; if (b) return b;
     var r = D.f[n], w = Math.max(2, Math.round(r[2] * s)), h = Math.max(2, Math.round(r[3] * s)), a = document.createElement('canvas'), g;
     a.width = w + 4; a.height = h + 4; g = a.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-    g.drawImage(S.img, r[0], r[1], r[2], r[3], 2, 2, w, h);
+    if (S.ok) g.drawImage(S.img, r[0], r[1], r[2], r[3], 2, 2, w, h); else g.drawImage(S.dimg, 2, 2, w, h);
     if (kind === 'w') { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, a.width, a.height); }
     else {
       var e = document.createElement('canvas'), q; e.width = a.width; e.height = a.height; q = e.getContext('2d');
@@ -477,10 +483,10 @@
   S.reach = function (HERO, P) { return S.ok && (!!st.atk || P.dashT > 0 && !!P._bo && !!P._bo.ho) && !P.deadAt && S.active(HERO, P) ? 22 : 0; };
   /* nắm tay của khung đang vẽ, tính theo px thế giới từ chân (cho ánh sáng, hiệu ứng) */
   S.fist = function () { var r = D && D.f[S.cur]; return r && r.length > 6 ? [r[6] * RS, r[7] * RS] : null; };
-  S.active = function (HERO, P) { return S.on && !S.fail && !!HERO && HERO.id === 'hero_nam_qy' && !(P && P.form === 'god'); };
+  S.active = function (HERO, P) { return S.on && !!HERO && /^hero_/.test(HERO.id || '') && !(P && P.form === 'god'); };
   /* main: vẽ nhân vật trong trận; ngoài ra là sảnh, ảnh đại diện, tàn ảnh. Trả false để game dùng cách vẽ cũ. */
   S.draw = function (c, main, an, fi, x, y, f, sc, alpha, hurt, HERO, P, G) {
-    if (!S.active(HERO, main ? P : null)) return false; if (!S.ok) { S.load(); return Date.now() - S.t0 < 2500; }/* quá 2,5 giây chưa có ảnh thì tạm vẽ hình cũ, không để nhân vật tàng hình */
+    if (!S.active(HERO, main ? P : null)) return false; if (!S.ok) { S.load(); if (!S.dok || (main && P && G)) return true; }/* chưa tải xong thì chưa vẽ; không bao giờ vẽ tạm nhân vật khác */
     var n = main && P && G ? (S.cur = pick(an, P, G, fi)) : an === 'idle' || !G ? D.an.idle.f[byMs('idle', performance.now(), true)] : S.cur;
     if (main && P && G) { f = faceOf(an, P, f); if (P.deadAt) { alpha = 1; hurt = false; } }/* gục: thời gian trận đứng lại nên chớp bất tử bị kẹt, vẽ đặc */
     var r = D.f[n], m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, rs = RS * sc / (HERO.SC || 1), s = rs * dev, ga = c.globalAlpha, b;
