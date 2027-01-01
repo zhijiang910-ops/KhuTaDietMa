@@ -123,8 +123,19 @@ Nền xám trơn #808080, trọn người kể cả bia, cách mép ít nhất 4
 ### Hạn Bạt tế trời (`HAN_BAT_te_troi.png`): HƯỚNG ĐÚNG, gom lỗi chờ chủ game rồi mới viết MỘT bản sửa
 Hết giống Hậu Khanh, hết giống ma nữ, đúng bộ. Đầu 1/8,2 (nhỏ) · mặt 29 px · sáng thân 55 · 239x293 px. Lỗi gom: (1) đầu nhỏ, cần khoảng 1/6,5; (2) vẫn năm chim nhỏ, chưa phải một Tam Túc Ô khổng lồ; (3) cục đồng chảy ở vai trái người xem không dính vào miếng yếm nào. Mắt khép hờ đạt.
 
-### Hạn Bạt ĐỀ NGHỊ CHỐT (`HAN_BAT_CHOT.png`), chờ chủ game gật. Tin 3e đã xong, không vẽ thêm
+### Hạn Bạt gần chốt (`HAN_BAT_CHOT.png`), chủ game soi: cổ to, chim giống hạc và chân mọc từ cánh → tin 3f
 Đầu 1/6,7 · mặt 36 px · sáng thân 57 · 231x282 px. Một Tam Túc Ô đủ ba chân trong đĩa, mắt trán khép hờ, đồng chảy ở gương. Mẫu mắt mở: `HAN_BAT_DE_NGHI_CHOT.png`. Khi đóng gói nâng sáng nhẹ lên khoảng 65.
+
+## Tin 3f: Hạn Bạt sửa cổ và con quạ (DÙNG BẢN NÀY) · kèm HAN_BAT_CHOT.png
+```
+Ảnh kèm là HẠN BẠT bạn vừa vẽ, tôi đã ưng. GIỮ NGUYÊN: gương mặt, cỡ đầu, mắt thứ ba khép hờ, tóc, lễ phục, vòng cổ, gương đồng, đai và ngọc bội, hai tay, đuôi váy, đĩa mặt trời, vết nứt than, chỗ mẻ viền, màu, độ tối, nét vẽ, khung hình. CHỈ SỬA đúng ba chỗ:
+
+1. CỔ NÀNG quá to và vạm vỡ như cổ đàn ông. Thu hẹp bề ngang cổ khoảng một phần ba, cổ thon và khô, thấy hai sợi gân mảnh và hõm cổ, nối mềm vào vai. Đầu không đổi cỡ, không đổi vị trí.
+2. CON CHIM trong đĩa đang giống con HẠC: cổ dài uốn cong, mỏ dài, có mào. Nó phải là QUẠ: cổ NGẮN và dày, đầu to tròn không mào, mỏ to khỏe hơi khoằm, ngực nở. Nhìn là biết ngay con quạ.
+3. DÁNG CON QUẠ cho hợp lý: nó đậu thẳng đứng ngay sau lưng nàng. Thân quạ ở chính giữa đĩa, ngực và đầu nhô lên phía trên đầu nàng, hai cánh mọc ra từ hai bên vai quạ rồi dang cong theo vành đĩa. BA CHÂN đều mọc từ bụng dưới của quạ, sát nhau, có đùi phủ lông: hai chân thò ra bên trái cổ nàng, một chân thò ra bên phải, vuốt bấu vào mép đĩa phía sau vai nàng. Không để chân mọc ra từ cánh. Mão của nàng bỏ hình chim, chỉ còn vòng đồng cổ có miếng ngọc nhỏ, để không lẫn với con quạ.
+
+Cánh và chân nằm gọn trong đĩa. Mắt quạ vẫn là một đốm than. Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
+```
 
 ## Tin 3e: Hạn Bạt, bản sửa GOM MỘT LẦN (DÙNG BẢN NÀY, bỏ 3d, 3c, 3) · kèm HAN_BAT_te_troi_2.png
 Bản 2 gần như bản 1, mắt khép kín hơn và cục đồng chảy nhỏ hơn nên lấy làm gốc.
