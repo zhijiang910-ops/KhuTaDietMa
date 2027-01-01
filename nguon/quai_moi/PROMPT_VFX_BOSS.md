@@ -62,3 +62,20 @@ Nhân vật trong ảnh đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ, g�
 - **Tấm G, đập:** (1) Bắt đầu nhấc: tay khổng lồ co lên ngang vai, gối khuỵu, thân vặn về sau. (2) Giơ cao nhất: tay khổng lồ duỗi thẳng quá đầu, năm móng xòe, người ngửa ra sau. (3) Đang giáng: tay chéo về trước ngang tầm mặt, lòng bàn tay úp, thân đổ tới, áo choàng hất ngược lên. (4) Chạm đất: cả cẳng tay nện xuống đất phía trước bên TRÁI, người gập sâu, đầu cúi.
 - **Tấm H, cào và phun:** (1) Kéo tay khổng lồ ngang qua bụng về bên PHẢI, vai xoay, mắt nhìn sang trái. (2) Đang vung: tay quét ngang trước ngực, khuỷu còn gập, móng mở. (3) Duỗi hết: tay khổng lồ thẳng hết cỡ sang TRÁI, năm móng xòe, chân trước bước dài. (4) Phun: đầu và cổ chúc mạnh tới trước sang trái, miệng há hết cỡ, hai tay hất ra sau, tim sáng rực.
 - **Tấm I, hít hơi và chết:** (1) Hít hơi: đầu ngực ngửa ra sau, ngực phồng căng, miệng mím, hai tay co lại hai bên. (2) Hai chân đi ngang qua nhau, sát nhau dưới thân, người nhô cao, tay khổng lồ buông thõng. (3) Quỵ: hai gối chạm đất, tay khổng lồ chống xuống, đầu gục, tim mờ, ánh đỏ trong vảy tắt dần. (4) Chết: đổ sập nằm nghiêng dài trên đất, đầu bên TRÁI, mão rơi bên cạnh, tay khổng lồ vẫn to y như cũ duỗi thẳng về bên trái, tim tắt đen.
+
+## Cú húc của Huyết Thi Tướng Quân, sheet 4x4 riêng (02/01/2027, chủ game chê bản dùng lại hình phun máu)
+Kèm `VFX_MAIN_net_mau.png` (ảnh 1), `HUYET_THI_VUONG_CHOT.png` (ảnh 2). Lắp vào: hàng 1 thay `bhuc`, hàng 2 thay hạt bụi, hàng 3 thay `bdap` theo bước, hàng 4 thay `bdam` và lúc đâm vật cản.
+```
+Có 2 ảnh kèm. Ảnh 1 là hiệu ứng chiêu của nhân vật chính, lấy làm CHUẨN NÉT VẼ. Ảnh 2 là con boss, chỉ để biết khí chất, KHÔNG vẽ con boss.
+Vẽ sheet hiệu ứng cho đòn HÚC của nó: một tướng quân xác sống nặng cả tấn, che cánh tay khổng lồ trước ngực rồi chạy thẳng về bên TRÁI. Cảm giác phải là SỨC NẶNG, GIÓ ÉP VÀ ĐẤT ĐÁ, không phải máu bắn.
+
+Ảnh vuông, lưới 4 cột x 4 hàng, 16 ô bằng nhau. Mỗi hàng là một hiệu ứng, 4 khung liên tiếp từ trái sang phải, cùng tâm, cùng cỡ. Hình cách mép ô ít nhất 24 px, không lấn ô bên.
+
+Hàng 1, MŨI GIÓ ÉP trước cánh tay, 4 khung lặp vòng: một vòm khí cong như mũi tàu rẽ nước, mũi nhọn hướng sang TRÁI, hai cánh gió ép sát và vuốt dài về bên PHẢI ở trên và dưới. Ở GIỮA để TRỐNG vì người con boss nằm ở đó. Lõi trắng xám, rìa đỏ sẫm mảnh. Bốn khung cùng dáng, chỉ các sợi gió đổi chỗ.
+Hàng 2, BỤI SAU GÓT: đám bụi đất cuộn thấp sát mặt đất, tung về bên PHẢI, có vài cục đất văng. (1) mới bốc (2) cuộn to nhất (3) loãng dần (4) gần tan.
+Hàng 3, DẤU CHÂN GIẪM, nhìn chếch từ trên, hình bầu dục dẹt, ngang gấp đôi cao: (1) đất lún xuống bật vòng bụi mỏng (2) nứt toác, đá vụn nảy lên (3) còn vết nứt, bụi lắng (4) vết nứt mờ. Vết nứt màu đất sáng, KHÔNG phát sáng đỏ.
+Hàng 4, VA CHẠM: (1) chớp trắng hình sao dẹt ở tâm (2) vòng lực bung ra, đá vụn và bụi bắn tứ phía, rõ nhất (3) đá văng xa, bụi nở to (4) bụi tàn.
+
+Màu: bụi và đá xám nâu SÁNG, gió trắng xám, chỉ điểm đỏ sẫm ở rìa hàng 1 và hàng 4. KHÔNG giọt máu, KHÔNG lửa, KHÔNG vàng cam.
+Hình gọn, mảng to, đọc được khi thu còn 150 px, không vụn rối. Nền ĐEN TUYỀN #000000, không kẻ ô, không chữ, không số, không nhân vật. Độ phân giải cao nhất.
+```
