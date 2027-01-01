@@ -16,7 +16,7 @@
     return [d < .17 ? 1 : 2, 0];
   };
   /* Định Hải Trấn Thiên: hô -> nhảy -> gậy phóng to trên cao -> bổ xuống (cham) -> thu. Giây. xa: điểm nện cách người */
-  var B = N.BO = { nhay: .26, dinh: .58, bo: .8, cham: .95, thu: 1.35, het: 1.6, cao: 58, xa: 190, ya: 42, dai: 330, to: 2.7 };
+  var B = N.BO = { nhay: .26, dinh: .58, bo: .8, cham: .95, thu: 1.35, het: 1.6, cao: 58, xa: 190, ya: 42, dai: 330, to: 48 };
   function tron(k) { k = k < 0 ? 0 : k > 1 ? 1 : k; return k * k * (3 - 2 * k); }
   N.bo = function (d) {
     if (d < B.nhay) return [PHEP ? 18 : 1, 0];
@@ -24,15 +24,25 @@
     return [6, 0];
   };
   /* gậy to: vẽ sau lưng người, xoay quanh chỗ hai tay nắm */
-  N.gayTo = function (c, d, x, y, f, ve) {
+  N.gayTo = function (c, d, x, y, f) {
     if (d < .42 || d > B.het) return;
-    var g = tron((d - .42) / .3) * (1 - tron((d - B.thu) / (B.het - B.thu))), q = (d - B.bo) / (B.cham - B.bo), duoi = d >= B.cham - .04;
+    var thu = d > B.thu, g = tron((d - .42) / .3) * (1 - tron((d - B.thu) / (B.het - B.thu))), q = (d - B.bo) / (B.cham - B.bo), duoi = d >= B.cham - .04;
     var goc = function (q) { q = Math.min(1, q); return q <= 0 ? 158.5 : 158.5 + 221.5 * q * q * (2 - q); };
-    var L = 120 + (B.dai - 120) * g, w = .42 + (B.to - .42) * g, hx = duoi ? 30 : -6, hy = duoi ? -30 : -133;
-    c.save(); c.translate(x + f * hx, y + hy); c.scale(f, 1); var al = c.globalAlpha;
-    for (var i = q > 0 && q < 1.5 ? 3 : 0; i >= 0; i--) { c.save(); c.globalAlpha = al * (i ? .3 - i * .07 : 1); c.rotate((goc(q - i * .16) - 90) * Math.PI / 180); c.translate(0, -34 * w * .5); c.scale(w, w); ve(c, L / w, 'wk_staff'); c.restore(); }
+    var L = 120 + (B.dai - 120) * g, w = 8.4 + (B.to - 8.4) * g;
+    c.save(); c.translate(x + f * (duoi ? 30 : -6), y + (duoi ? -30 : -133)); c.scale(f, 1); var al = c.globalAlpha;
+    for (var i = q > 0 && q < 1.5 ? 3 : 0; i >= 0; i--) { c.save(); c.globalAlpha = al * (i ? .34 - i * .08 : 1); c.rotate(goc(q - i * .16) * Math.PI / 180); c.translate(-w * .85, 0); N.gaySang(c, L, w, g, thu); c.restore(); }
     c.restore();
   };
+  /* gậy ánh sáng nằm dọc trục x từ 0 tới L, dày w (px thế giới); g 0..1 độ hiện, thu = đang tan. Tấm 1392 x 108 x 3 dải; đầu bịt 176 px, thân kéo dài */
+  var gi = null;
+  N.gaySang = function (c, L, w, g, thu) {
+    var im = N.gayTai(); if (!im.complete || !im.naturalWidth) return;
+    var s = w / 91, h = 108 * s, e = 176 * s, a2 = tron((g - .3) / .4), a1 = Math.min(1, g * 4) * (1 - a2 * .999), al = c.globalAlpha; c.imageSmoothingEnabled = true;
+    if (2 * e > L * .9) e = L * .45;
+    var ve = function (r, a) { if (a < .02) return; c.globalAlpha = al * a; r *= 108; c.drawImage(im, 176, r, 1040, 108, e - .4, -h / 2, L - 2 * e + .8, h); c.drawImage(im, 0, r, 176, 108, 0, -h / 2, e, h); c.drawImage(im, 1216, r, 176, 108, L - e, -h / 2, e, h); };
+    ve(thu ? 2 : 0, a1); ve(1, a2); c.globalAlpha = al;
+  };
+  N.gayTai = function () { if (!gi) { gi = new Image(); gi.src = 'assets_v2/ngo_khong/gay_sang.webp?v=1'; } return gi; };
   N.chon = function (G, P) {
     var t = G.t, d;
     if (P._gBo) return N.bo(t - P._gBo.t0);
@@ -55,17 +65,17 @@
     var k = K[i]; c.save(); c.globalAlpha *= al; c.fillStyle = 'rgba(0,0,0,.32)'; c.beginPath(); c.ellipse(a.x, a.y, 13 - up * .3, 4, 0, 0, 7); c.fill();
     c.imageSmoothingEnabled = true; c.translate(a.x, a.y + 1 - up); c.scale((a.f < 0 ? -.8 : .8) / S, .8 / S); c.drawImage(im, k[0], k[1], k[2], k[3], -k[4], -k[5], k[2], k[3]); c.restore();
   };
-  /* Hiệu ứng vàng (nguon/ngo_khong/VFX_A, VFX_B; đóng gói cong_cu/claude/ngo_khong_vfx.py). Mỗi loại 3 nhịp: ra, mạnh nhất, tan. Neo: tâm vung, tâm nện, điểm trúng, tâm vòng. */
-  var VF = [[457,924,260,85,133,134],[452,310,341,271,145,152],[1048,310,182,230,17,132],[851,776,156,106,76,83],[0,310,450,272,227,221],[0,776,421,146,209,96],[719,924,308,30,283,15],[0,584,443,190,330,99],[840,584,171,176,94,94],[681,776,168,115,83,96],[365,0,486,294,239,252],[0,924,455,97,229,59],[1013,584,387,158,178,76],[853,0,433,291,242,145],[445,584,393,190,205,92],[423,776,256,129,128,95],[0,0,363,308,186,274],[795,310,251,235,125,207]], vi = null;
-  var LOAI = { bo: [0, 1, 2, .2, .66], nen: [3, 4, 5, .16, .58], dam: [6, 7, 8, .2, .6], no: [9, 10, 11, .12, .55], to: [12, 13, 14, .25, .65], hoa: [15, 16, 17, .24, .7], trung: [7, 7, 8, .1, .5] };
-  N.tai = function () { N.khiTai(); if (!vi) { vi = new Image(); vi.src = 'assets_v2/ngo_khong/vfx_vang.webp?v=1'; } return vi; };
+  /* Hiệu ứng vàng (nguon/ngo_khong/VFX_A, B, C; đóng gói cong_cu/claude/ngo_khong_vfx.py). Mỗi loại 3 nhịp: ra, mạnh nhất, tan. Neo: tâm vung, tâm nện, điểm trúng, tâm vòng. */
+  var VF = [[419,1324,260,85,133,134],[887,310,341,271,145,152],[615,603,182,230,17,132],[507,1194,156,106,76,83],[435,310,450,272,227,221],[0,1046,421,146,209,96],[1065,1324,308,30,283,15],[0,854,443,190,330,99],[840,854,171,176,94,94],[337,1194,168,115,83,96],[810,0,486,294,239,252],[778,1194,455,97,229,59],[1013,854,387,158,178,76],[0,310,433,291,242,145],[445,854,393,190,205,92],[926,1046,256,129,128,95],[0,0,363,308,186,274],[362,603,251,235,125,207],[681,1324,172,78,102,21],[423,1046,501,144,268,63],[0,1324,417,87,206,33],[665,1194,111,105,61,55],[365,0,443,303,233,154],[0,603,360,249,182,128],[855,1324,208,66,6,37],[799,603,489,228,6,127],[0,1194,335,128,-109,69]], vi = null;
+  var LOAI = { bo: [0, 1, 2, .2, .66], nen: [3, 4, 5, .16, .58], dam: [6, 7, 8, .2, .6], no: [9, 10, 11, .12, .55], to: [12, 13, 14, .25, .65], hoa: [15, 16, 17, .24, .7], trung: [7, 7, 8, .1, .5], may: [18, 19, 20, .14, .72], bien: [21, 22, 23, .2, .6], thoi: [24, 25, 26, .2, .62] };
+  N.tai = function () { N.khiTai(); N.gayTai(); if (!vi) { vi = new Image(); vi.src = 'assets_v2/ngo_khong/vfx_vang.webp?v=2'; } return vi; };
   /* f: {g loại, x, y, fx hướng, sc cỡ thế giới trên 1 px tấm, rot góc, al, theo: 1 = bám người (dx, dy)} ; k 0..1 */
   N.hieu = function (c, f, k, P) {
     var im = N.tai(), L = LOAI[f.g]; if (!L || !im.complete || !im.naturalWidth) return;
     var n = k < L[3] ? 0 : k < L[4] ? 1 : 2, u = n === 0 ? k / L[3] : n === 1 ? (k - L[3]) / (L[4] - L[3]) : (k - L[4]) / (1 - L[4]), e = 1 - (1 - u) * (1 - u);
     var d = f.fx < 0 ? -1 : 1, x = f.x, y = f.y; if (f.theo && P) { x = P.x + (f.dx || 0); y = P.y + (f.dy || 0); }
     var s = f.sc || 1, r = f.rot || 0, al = (f.al || 1) * (n === 0 ? .4 + .6 * e : n === 1 ? 1 : 1 - u * u);
-    if (f.g === 'bo') r += n === 0 ? -.25 * (1 - e) : n === 1 ? -.22 * (1 - e) : .1 * u; else if (f.g === 'hoa') s *= 1; else s *= n === 0 ? .8 + .2 * e : n === 1 ? .8 + .2 * e : 1 + .08 * e;
+    if (f.g === 'bo') r += n === 0 ? -.25 * (1 - e) : n === 1 ? -.22 * (1 - e) : .1 * u; else if (f.g === 'bien') { r += (n === 0 ? -.5 + .3 * e : n === 1 ? -.2 + .3 * e : .1 + .25 * u); s *= n === 1 ? .7 + .3 * e : n === 2 ? 1 + .12 * e : 1; } else if (f.g === 'hoa' || f.g === 'may' || f.g === 'thoi') s *= 1; else s *= n === 0 ? .8 + .2 * e : n === 1 ? .8 + .2 * e : 1 + .08 * e;
     var q = VF[L[n]]; c.save(); c.globalCompositeOperation = 'source-over'; c.imageSmoothingEnabled = true; c.translate(x, y); c.scale(d * s, s); c.rotate(r);
     var ve = function (q, a) { var b = f.g === 'trung' ? Math.max(0, q[4] - 105) : 0; c.globalAlpha = a; c.drawImage(im, q[0] + b, q[1], q[2] - b, q[3], b - q[4], -q[5], q[2] - b, q[3]); };/* trúng đòn: chỉ lấy chùm tia, bỏ đuôi dài */
     ve(q, al); if (n === 2 && u < .45) ve(VF[L[1]], (f.al || 1) * (1 - u / .45) * .7); /* nhịp mạnh tan chồng lên nhịp tan cho liền */

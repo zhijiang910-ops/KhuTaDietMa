@@ -6224,7 +6224,7 @@ html body #hud#hud #diBar#diBar{border-radius:0!important;border:1px solid #5b46
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/ngo_khong.js?v=0101g"></script><script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101b5"></script><script src="view/combat_view.js?v=0102b"></script>
+<script src="view/ngo_khong.js?v=0101i"></script><script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101b5"></script><script src="view/combat_view.js?v=0102b"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -6504,19 +6504,13 @@ var pmT=0;
 const VFX={};['arc_sheet','wanjian_sword','petal','rulai_crater','taiji','ink_slash','ink_impact','bagua_vang','bua_vang'].forEach(n=>{const i=new Image();i.src='assets/vfx/'+n+'.png';preDecode(i);VFX[n]=i});
 /* 05/12 VFX Studio (Dev Mode): cửa cho dev/vfx_studio.js, chỉ dùng khi bật ?dev=1 */window.__vrcApi={get ctx(){return ctx},VFX};
 // VFX Tôn Ngộ Không (PixelLab pro): lưới đều, khung theo hàng; px,py = tâm (người/điểm nện/điểm trúng)
-const SPX={wk_puff2:{w:35,h:24,c:3,n:7,px:20,py:17},
- wk_cloud:{w:140,h:104,c:4,n:10,px:70,py:52},wk_puff:{w:97,h:92,c:3,n:9,px:52,py:44},
+const SPX={
+ 
  wanjian_sword:{w:96,h:96,c:1,n:1,px:48,py:48},set_bolt_vang:{w:80,h:240,c:4,n:12,px:40,py:228},set_no_vang:{w:240,h:140,c:4,n:12,px:120,py:100},hp_guard:{w:128,h:128,c:1,n:1,px:64,py:64},wx_slash:{w:96,h:96,c:4,n:8,px:48,py:48},wx_slash_vang:{w:96,h:96,c:4,n:8,px:48,py:48},vk_no:{w:240,h:160,c:4,n:8,px:74,py:117},swqi_vang:{w:64,h:48,c:3,n:6,px:36,py:24},slash_el:{w:48,h:80,c:3,n:8,px:24,py:40},swqi:{w:64,h:48,c:3,n:6,px:36,py:24},
  };  // combo kiếm: cA/cB/cC theo ảnh chủ game, lớp behind (sau người) + front (trước người), mốc = chân
 const isWk=()=>P.god&&P.god.def.look==='wukong';
 // Gậy Như Ý do PixelLab vẽ riêng ở độ phân giải gốc (không phóng to): đầu bịt trên + 1 hàng thân + đầu bịt dưới. Kéo dài chỉ lặp hàng thân. Vẽ dọc từ y=0 xuống y=len.
-/* 01/01/2027 gậy cắt từ hình Ngộ Không mới (assets_v2/ngo_khong/gay.webp): đầu bịt 117 hàng, thân là một đoạn kéo dài, đầu dưới lật gương. Ngang 20 đơn vị. */
-function staffGlow(c,len,k,alpha){c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=alpha*0.6;drawWkStaff(c,len,k);c.restore()}
-function drawWkStaff(c,len,k){const I=VFX[k],m=STF[k];if(!imgOk(I))return;const W=I.naturalWidth,s=m.w/W,t=m.cap*s,x=-m.w/2,sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=true;
- c.drawImage(I,0,m.cap+14,W,40,x,t-0.5,m.w,Math.max(0,len-2*t+1));c.drawImage(I,0,0,W,m.cap,x,0,m.w,t);c.save();c.translate(0,len);c.scale(1,-1);c.drawImage(I,0,0,W,m.cap,x,0,m.w,t);c.restore();c.imageSmoothingEnabled=sm}
 {const i=new Image();i.src='assets_v2/phuc_ma/vfx_c_dat.webp?v=2';preDecode(i);VFX.nut_dat=i}/* vết nứt đất vẽ tay, dùng chung với Phi Cước của Phục Ma (01/01/2027 thay vết pixel) */
-const STF={wk_staff:{w:20,cap:117}};
-for(const n of Object.keys(STF)){const i=new Image();i.src='assets_v2/ngo_khong/gay.webp?v=1';preDecode(i);VFX[n]=i}
 for(const n in SPX){const i=new Image();if(LAZY_VFX_RE.test(n))lazyImg(VFX,n,i,'assets/vfx/'+n+'.png',preDecode);else{i.src='assets/vfx/'+n+'.png';preDecode(i);VFX[n]=i}}
 /* 28/11 gói Quyền Cước (nguon/master_amgioi/quyen_cuoc/, dựng bằng cong_cu/claude/quyen_cuoc_build.py): tải lười cùng gói Quyền */
 /* ảnh VFX của Thiên Cương/Mao Sơn/dùng chung: danh sách và số ?v nằm ở SECT_ASSETS/SHARED_ASSETS (đổi số ?v khi thay ảnh cùng tên, để máy người chơi không dùng ảnh cũ trong bộ nhớ đệm) */
@@ -7838,12 +7832,11 @@ const GODS={
    else{/* Đâm: gậy nằm ngang theo hướng mặt, tia vàng phóng ra từ đầu gậy, trúng theo đường thẳng hẹp và xa hơn */later(0.12,()=>{if(P.form!=='god')return;const aa=fc>0?ta:Math.PI-ta,sp=1;arc(P.x,P.y-8,aa,175,1.1,15*gp(),GOD({kb:150,nofx:sp}),'#ffd36a',1);nkfx('dam',P.x,P.y,{theo:1,dx:fc*118,dy:-57,sc:0.5,fx:fc,T:0.26});},'g')}}},
   skills:[
    {name:'Bạt Mao Triệu Hầu',g:'猴',hotkey:'Q',cd:9,range:420,desc:'Nhổ một nhúm lông thổi ra 5 khỉ con. Mỗi con tự tìm quái, lao tới cào cắn trong 8 giây.',cast(){P._gBlow=G.t;P._gRoot=G.t+0.55;blowMonkeys(5)}},
-   {name:'Cân Đẩu Trấn Địa',g:'雲',hotkey:'F',cd:5,range:460,desc:'Cưỡi mây lao tới đám quái đông nhất, nện xuống diện rộng.',cast(tg){const t=densest(P.x,P.y,460)||tg;const x0=P.x,y0=P.y,x1=clamp(t.x,30,AW-30),y1=clamp(t.y+10,30,AH-30),D=0.55,cs=vok('wk_cloud');
+   {name:'Cân Đẩu Trấn Địa',g:'雲',hotkey:'F',cd:5,range:460,desc:'Cưỡi mây lao tới đám quái đông nhất, nện xuống diện rộng.',cast(tg){const t=densest(P.x,P.y,460)||tg;const x0=P.x,y0=P.y,x1=clamp(t.x,30,AW-30),y1=clamp(t.y+10,30,AH-30),D=0.55;
    /* Cưỡi mây bay thật (24/11): nhân vật lướt theo đường mây 0,55 s rồi mới đáp xuống nện đất */
    P._gFly={x0,y0,x1,y1,t0:G.t,d:D};P._gRoot=Math.max(P._gRoot||0,G.t+D);P.inv=Math.max(P.inv,D+0.15);if(Math.abs(x1-x0)>6)P.facing=x1>x0?1:-1;
-   if(cs)fx({k:'sp',s:'wk_cloud',x:x0,y:y0,dy:14,sc:1.5,f0:3,f1:6,fade:0.3,al:0.95,T:D+0.2,follow:1,gr:1});
-   for(let i=1;i<=6;i++){const pr=i/7,ts=D*pr;later(ts,()=>{if(!P._gFly)return;const k=pr,q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,fx0=x0+(x1-x0)*q,fy0=y0+(y1-y0)*q;if(cs)fx({k:'sp',s:'wk_cloud',x:fx0,y:fy0-6,sc:0.8,f0:3,f1:6,fade:0.9,al:0.8,T:0.4});else fx({k:'cloud',x:fx0,y:fy0,T:0.5});if(vok('wk_puff'))fx({k:'sp',s:'wk_puff',x:fx0,y:fy0-18,sc:0.55,f0:5,f1:8,al:0.4,fade:0.6,T:0.5})},'g')}
-   later(D,()=>{P._gFly=null;P._gDap=G.t+0.3;P.x=x1;P.y=y1;P.inv=Math.max(P.inv,0.2);circ(P.x,P.y,150,22*gp(),GOD({kb:150}),cs?null:'#ffe9a0');if(cs){fx({k:'sp',s:'wk_cloud',x:P.x,y:P.y,dy:14,sc:1.5,f0:3,f1:6,fade:0.5,al:0.95,T:0.9,follow:1,gr:1});fx({k:'scorch',x:P.x,y:P.y,r:95,T:1.0,gr:1});nkfx('no',P.x,P.y+4,{sc:0.72,T:0.5,gr:1});cracks(P.x,P.y,110)}G.shake=Math.max(G.shake||0,8)},'g')}},
+   nkfx('may',P.x,P.y,{theo:1,dy:-3,sc:0.52,fx:x1<x0?-1:1,T:D+0.45,gr:1});
+   later(D,()=>{P._gFly=null;P._gDap=G.t+0.3;P.x=x1;P.y=y1;P.inv=Math.max(P.inv,0.2);circ(P.x,P.y,150,22*gp(),GOD({kb:150}),null);fx({k:'scorch',x:P.x,y:P.y,r:95,T:1.0,gr:1});nkfx('no',P.x,P.y+4,{sc:0.72,T:0.5,gr:1});cracks(P.x,P.y,110);G.shake=Math.max(G.shake||0,8)},'g')}},
    {name:'Như Ý Xuyên Thiên',g:'金',hotkey:'X',cd:6,range:360,desc:'Giữ thế đâm, gậy trên tay dài ra 340 và to lên, xuyên cả hàng quái rồi thu về. Sát thương xuyên 35% giáp.',cast(tg){const a=angTo(tg),fc=Math.cos(a)<0?-1:1,ta=0;/* nằm ngang trùng gậy trong tay ở tư thế đâm */P.facing=fc;P._gHold={an:'attack2',f:fc,until:G.t+0.75};P.god.basic.cd=Math.max(P.god.basic.cd,0.75);addZone({kind:'staffx',T:0.75,len:340,fc,ta,dmg:30*gp(),o:GOD({kb:160,pierceArmor:0.35}),hs:new Set(),src:'g'});nkfx('to',P.x+fc*235,P.y-62,{sc:0.95,fx:fc,T:0.6})}},
   ],
   ult:{name:'Định Hải Trấn Thiên',g:'天',hotkey:'R',cd:11,range:420,desc:'Hô lớn rồi nhảy vọt lên, Như Ý Bổng trong tay phóng to khổng lồ, bổ thẳng xuống trước mặt. Choáng diện rộng 1,8 giây (tinh anh nửa thời gian, trùm miễn choáng).',cast(tg){/* 01/01/2027 chủ game: tự bay lên bổ xuống bằng gậy phóng to, thay cây gậy rơi từ trời. Mốc chạm 0,95 giây và sát thương giữ như cũ. */
@@ -8861,15 +8854,14 @@ function qcDash(){if(!PARITY){pmBo();return}P.tcDashT=G.t+0.5;/* 30/11 Cương B
  Cảnh báo vẽ ở drawHaz bằng cùng thông số; sát thương tại t>=T trong updHaz gọi hazInside với cùng h => hình hiện = hình trúng. */
 function hazPush(o){const h=Object.assign({t:0,T:1,dmg:0},o);G.haz.push(h);return h}
 /* ===== Khỉ con (Thổi Lông Hóa Khỉ) ===== */
-function blowMonkeys(n){const f=P.facing||1,mx=P.x+f*16,my=P.y-58;
- if(vok('wk_puff2'))fx({k:'sp',s:'wk_puff2',x:mx+f*22,y:my,sc:1.8,fx:f,T:0.55,al:0.95});else if(vok('wk_puff'))fx({k:'sp',s:'wk_puff',x:mx+f*14,y:my,sc:0.7,T:0.4});
- for(let i=0;i<n;i++){const ang=(f>0?0:Math.PI)+(i-(n-1)/2)*0.55,r=RNG.range('combat',70,100),x=clamp(P.x+Math.cos(ang)*r,30,AW-30),y=clamp(P.y+Math.sin(ang)*r*0.8,30,AH-30);
-  // lông vàng bay từ miệng ra chỗ khỉ hiện
-  for(let k=0;k<3;k++)part(mx,my,(x-mx)*rnd(2.2,2.8),(y-40-my)*rnd(2.2,2.8),0.4,2,'#ffd36a',1,0);
-  later(0.18+i*0.05,()=>{if(vok('wk_puff'))fx({k:'sp',s:'wk_puff',x,y:y-36,sc:0.9,T:0.5});G.allies.push({k:'khi',x,y,t:0,T:8,cd:RNG.range('combat',0.1,0.4),atkT:0,f,tg:null,re:0,ph:Math.random()*9})},'g')}}
+function blowMonkeys(n){/* nhổ, hít, thổi (0,32 giây) rồi khỉ mới hiện theo luồng gió */const f=P.facing||1;
+ later(0.3,()=>{if(P.form==='god')nkfx('thoi',P.x+f*40,P.y-70,{fx:f,sc:0.36,T:0.5})},'g');
+ for(let i=0;i<n;i++){const ang=(f>0?0:Math.PI)+(i-(n-1)/2)*0.55,r=RNG.range('combat',80,125),x=clamp(P.x+Math.cos(ang)*r,30,AW-30),y=clamp(P.y+Math.sin(ang)*r*0.8,30,AH-30);
+  later(0.38+i*0.05,()=>{nkfx('bien',x,y-22,{sc:0.26,fx:i%2?-1:1,T:0.42})},'g');
+  later(0.46+i*0.05,()=>{G.allies.push({k:'khi',x,y,t:0,T:8,cd:RNG.range('combat',0.1,0.4),atkT:0,f,tg:null,re:0,ph:Math.random()*9})},'g')}}
 function updMonkey(a,dt){
  a.t+=dt;a.cd-=dt;a.re-=dt;
- if(a.t>=a.T){if(!a.gone){a.gone=1;if(vok('wk_puff'))fx({k:'sp',s:'wk_puff',x:a.x,y:a.y-36,sc:0.8,T:0.45})}return}
+ if(a.t>=a.T){if(!a.gone){a.gone=1;nkfx('bien',a.x,a.y-22,{sc:0.22,T:0.4})}return}
  if(!a.tg||a.tg.dead||a.re<=0){ // chọn quái ít khỉ đang đánh nhất, gần nhất quanh Ngộ Không
   let best=null,bs=1e9;for(const e of G.enemies){if(e.dead)continue;const dp=Math.hypot(e.x-P.x,e.y-P.y);if(dp>520)continue;const cnt=G.allies.filter(o=>o!==a&&o.k==='khi'&&o.tg===e).length;const sc=Math.hypot(e.x-a.x,e.y-a.y)+cnt*140;if(sc<bs){bs=sc;best=e}}
   a.tg=best;a.re=1}
@@ -9548,8 +9540,7 @@ function drawZone(z){
    if(vok('qy_rock')){const p=Math.min(1,q/0.55),ep=1-(1-p)*(1-p),al=1-Math.max(0,Math.min(1,(q-0.18)/0.55));if(al>0.01)for(let i=0;i<28;i++){const an=TAU*i/28,d=(110+(i%5)*25)*ep,sc=0.55+(i%4)*0.12;c.save();c.globalAlpha=al;c.translate(cx+Math.cos(an)*d,cy-35+13+Math.sin(an)*d*0.6);c.rotate(an+3*p);c.scale(sc,sc);imgOk(VFX.qy_rock)&&c.drawImage(VFX.qy_rock,-24,-24);c.restore()}}
    if(vok('qy_dust')){const p=Math.min(1,q/0.75),ep=1-(1-p)*(1-p),al=0.8*(1-Math.max(0,Math.min(1,(q-0.15)/0.75)));if(al>0.01)for(let i=0;i<20;i++){const an=TAU*i/20,d=25+(80+(i%4)*32)*ep,sc=(0.75+(i%3)*0.2)+((1.6+(i%3)*0.3)-(0.75+(i%3)*0.2))*p;c.save();c.globalAlpha=al;c.translate(cx+Math.cos(an)*d,cy-30+Math.sin(an)*d*0.6);c.scale(sc,sc);imgOk(VFX.qy_dust)&&c.drawImage(VFX.qy_dust,-32,-32);c.restore()}}
    c.restore()}}
- else if(z.kind==='staffx'&&vok('wk_staff')){/* gậy trong tay (khung 4: đầu gậy ở +112, cao 57) dài ra và to lên */const q=z.e||0,L=40+z.len*q,w=0.44+0.5*q;c.save();c.translate(P.x+z.fc*(-22),P.y-55);c.scale(z.fc,1);c.beginPath();c.rect(86,-90,900,180);c.clip();c.rotate(z.ta-Math.PI/2-0.035);c.scale(w,w);const Lw=Math.max(134,L+27)/w;drawWkStaff(c,Lw,'wk_staff');const gk=(z.t/z.T-0.28)/0.44;if(gk>0&&gk<1)staffGlow(c,Lw,'wk_staff',Math.sin(gk*Math.PI)*0.7);c.restore()}
- else if(z.kind==='staff'&&vok('wk_staff')){/* gậy dài ra: cầm ở tay, đầu gậy quét theo z.cur */const a2=z.cur||z.a0;c.save();c.imageSmoothingEnabled=false;c.translate(Math.round(z.x),Math.round(z.y-30));c.rotate(a2-Math.PI/2);c.translate(0,-30);drawWkStaff(c,z.len+30,'wk_staff');c.restore()}
+ else if(z.kind==='staffx'){/* gậy trong tay (khung 4: đầu gậy ở +112, cao 57) hóa gậy ánh sáng, dài ra và to lên */const q=z.e||0,L=40+z.len*q;c.save();c.translate(P.x+z.fc*(-22),P.y-55);c.scale(z.fc,1);c.beginPath();c.rect(86,-90,900,180);c.clip();c.rotate(z.ta-0.035);NK.gaySang(c,Math.max(134,L+27),8.8+10*q,q,z.t/z.T>0.7);c.restore()}
  else if(z.kind==='staff'){const a2=z.cur||z.a0;c.globalCompositeOperation='lighter';c.strokeStyle='rgba(255,200,80,.3)';c.lineWidth=40;c.beginPath();c.arc(z.x,z.y-10,z.len*0.7,a2-0.5*z.dir,a2,z.dir<0);c.stroke();c.save();c.translate(z.x,z.y-10);c.rotate(a2);c.globalCompositeOperation='source-over';c.fillStyle='#b5281a';c.fillRect(0,-5,z.len,10);c.fillStyle='#f0c040';c.fillRect(z.len-24,-7,24,14);c.fillRect(0,-7,14,14);c.restore()}
  else if(z.kind==='array'||z.kind==='seal'){if(vok('taiji')&&!LOWFX){c.save();c.globalAlpha=a*0.32;c.translate(z.x,z.y);c.scale(1,0.8);c.rotate(G.t*(z.kind==='seal'?2.5:0.6));c.drawImage(VFX.taiji,-z.r*0.8,-z.r*0.8,z.r*1.6,z.r*1.6);c.restore()}c.globalCompositeOperation='lighter';const col=z.c||'#ffe28a';c.strokeStyle=col;c.globalAlpha=a*0.7;c.lineWidth=3;c.beginPath();c.ellipse(z.x,z.y,z.r,z.r*0.8,0,0,TAU);c.stroke();c.lineWidth=1.5;c.beginPath();c.ellipse(z.x,z.y,z.r*0.78,z.r*0.62,0,0,TAU);c.stroke();c.save();c.translate(z.x,z.y);c.scale(1,0.8);c.rotate(G.t*(z.kind==='seal'?3:0.8));c.beginPath();for(let i=0;i<8;i++){const an=i*TAU/8;c.moveTo(Math.cos(an)*z.r*0.78,Math.sin(an)*z.r*0.78);c.lineTo(Math.cos(an+TAU*3/8)*z.r*0.78,Math.sin(an+TAU*3/8)*z.r*0.78)}c.stroke();c.restore();c.globalAlpha=a*0.12;c.fillStyle=col;ell(z.x,z.y,z.r,z.r*0.8)}
  else if(z.kind==='fire'){c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,100,20,.35)';ell(z.x,z.y,z.r,z.r*0.5);c.fillStyle='rgba(255,200,80,.5)';const fl=Math.sin(G.t*20+z.x)*3;c.beginPath();c.moveTo(z.x-8,z.y);c.quadraticCurveTo(z.x,z.y-26-fl,z.x+8,z.y);c.fill()}
@@ -9960,7 +9951,7 @@ function drawGodSprite(){
  if(P.atkT>(P._gLast||0)+0.01){P._gAtk={t:G.t,an:P._gSl?'slam':P._gB?'attack2':'attack'};P._gSl=false}P._gLast=P.atkT;
  if(P._gBo&&G.t-P._gBo.t0>NK.BO.het)P._gBo=null;
  const q=NK.chon(G,P),up=q[1]||0,fc=P._gBo?P._gBo.f:P._gHold&&G.t<P._gHold.until&&P._gHold.f||(P.facing<0?-1:1);/* đang ra chiêu thì không quay mặt theo đòn thường, kẻo gậy rời tay */
- X.fillStyle='rgba(0,0,0,.4)';ell(P.x,P.y,Math.max(13,24-up*0.4),Math.max(4,7.5-up*0.12));if(P._gBo)NK.gayTo(X,G.t-P._gBo.t0,P.x,P.y+3-up,fc,drawWkStaff);
+ X.fillStyle='rgba(0,0,0,.4)';ell(P.x,P.y,Math.max(13,24-up*0.4),Math.max(4,7.5-up*0.12));if(P._gBo)NK.gayTo(X,G.t-P._gBo.t0,P.x,P.y+3-up,fc);
  X.save();if(P.inv>0&&P.hurt>0&&Math.floor(G.t*30)%2)X.globalAlpha=0.55;NK.ve(X,h.img,q[0],P.x,P.y+3-up,fc,1,q[2]);
  if(P.hurt>0.12){X.globalAlpha*=0.28;NK.ve(X,h.flash,q[0],P.x,P.y+3-up,fc,1,q[2])}X.restore();
 }

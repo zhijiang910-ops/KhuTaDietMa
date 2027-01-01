@@ -298,3 +298,26 @@ HÌNH DÁNG PHẢI CHÍNH XÁC: gậy thẳng như kẻ bằng thước, không 
 Không người, không tay, không chữ, không khung.
 Ảnh 1536x1024, nền đen tuyệt đối #000000 phẳng, ba hình cách nhau rõ ràng, sợi sáng không chạm hình bên cạnh và không chạm mép ảnh. Không quầng sáng phủ rộng.
 ```
+
+**Bước 8 đạt:** `VFX_GAY.png` (`ngo_khong_gay.py`, `NK.gaySang`); bảng C lần 2 đạt: `VFX_C.png`. Không còn `wk_*` pixel nào.
+
+## Bước 9: sáu icon chiêu Ngộ Không
+Đính kèm `phuc_ma_v8/vfx_qfcv/ICON_9_gpt_v4.png`, `VFX_B.png`, `VFX_GAY.png`.
+```
+Ảnh 1 là bộ icon chiêu của một nhân vật khác trong cùng game, ĐÃ ĐẠT. Lấy đúng kiểu: mỗi icon là một hình tròn đầy kín, chủ thể lớn, tả khối chân thực, phát sáng trên nền đen, không có vành khung. KHÔNG lấy lửa và màu cam đỏ rực của nó.
+Ảnh 2 là hiệu ứng của Tôn Ngộ Không: chất ánh sáng VÀNG KIM dạng sợi mảnh, dùng chất này cho cả sáu icon.
+Ảnh 3 là cây gậy Như Ý: thân đỏ son phát sáng, hai đầu bịt vàng chạm vân mây.
+
+Vẽ sáu icon chiêu của Tôn Ngộ Không. Màu chung: vàng kim, đỏ son, nền trong vòng tròn nâu đen rất tối. Không lửa, không xanh ngọc.
+
+Ô 1, ĐÁNH THƯỜNG: cây gậy Như Ý đặt chéo từ dưới trái lên trên phải, một vệt cong vàng kim quét theo.
+Ô 2, LƯỚT: hai lông trĩ đỏ dài bay ngang cùng các sợi gió vàng, cảm giác vút nhanh sang phải.
+Ô 3, THỔI LÔNG GỌI KHỈ: gương mặt một chú khỉ con lông vàng nhe răng tinh nghịch, mắt sáng, quanh mặt là những sợi lông vàng xoáy tròn. Khỉ con KHÔNG đội vòng, KHÔNG giáp.
+Ô 4, CÂN ĐẨU VÂN: một đám mây cuộn nhiều xoáy bằng ánh sáng vàng, bay sang phải, chiếm gần hết vòng tròn.
+Ô 5, GẬY DÀI RA: cây gậy Như Ý phóng thẳng về phía người xem theo phối cảnh, đầu gậy bịt vàng thật to ở gần, thân gậy nhỏ dần về xa, các tia vàng tỏa ra từ tâm.
+Ô 6, GẬY PHÓNG TO: cây gậy Như Ý khổng lồ dựng đứng cắm xuống đất, mặt đất nứt vỡ, đá văng, chùm tia vàng bắn lên từ chỗ chạm. Chiêu mạnh nhất nên sáng và dữ nhất.
+
+Mỗi icon phải đọc được ngay khi thu nhỏ còn 40 px: một chủ thể duy nhất, to, tương phản mạnh, ít chi tiết vụn. Sáu icon cùng độ sáng, cùng cỡ vòng tròn.
+
+Ảnh 1536x1024, 3 cột 2 hàng, nền đen tuyệt đối #000000. Mỗi vòng tròn đường kính khoảng 460 px, nằm đúng giữa ô của nó, không chạm nhau. Không chữ, không số, không khung, không viền kim loại quanh vòng tròn.
+```

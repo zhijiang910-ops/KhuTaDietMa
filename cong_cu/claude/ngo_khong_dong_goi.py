@@ -20,10 +20,7 @@ T=Image.new('RGBA',(W,y+r));M=[0]*len(O)
 for i,x,y in P:c,a,b=O[i];T.paste(c,(x,y));M[i]=[x,y,c.width,c.height,a,b]
 T=T.crop(T.getbbox());T.save(G+'/game/assets_v2/ngo_khong/atlas.webp',quality=90,method=6)
 print(T.size,os.path.getsize(G+'/game/assets_v2/ngo_khong/atlas.webp'));print(json.dumps(M,separators=(',',':')))
-# Gậy Như Ý dài ra (X, R): cắt đầu gậy + một đoạn thân từ MASTER, xoay dựng đứng. Đầu bịt 0..CAP, thân CAP.. hết (kéo dài khi vẽ)
-import math;from tach import tach
-im=Image.fromarray(tach(Image.open(N+'MASTER_NGO_KHONG.png')),'RGBA');b=(1108,431);ang=math.degrees(math.atan2(988-431,1108-207))+2.4
-g=im.rotate(90-ang,Image.BICUBIC,center=b).crop((b[0]-36,b[1]-60,b[0]+36,b[1]+140));bb=g.getchannel('A').point(lambda v:255*(v>40)).getbbox();g=g.crop(bb);g.save(G+'/game/assets_v2/ngo_khong/gay.webp',quality=92,method=6);print('gay',g.size)
+from tach import tach
 # Chân dung nút Thần Giáng: cắt nửa trên MASTER, nền trong
 im=Image.fromarray(tach(Image.open(N+'MASTER_NGO_KHONG.png')),'RGBA').crop((300,130,920,750)).convert('RGBa').resize((320,320),Image.LANCZOS).convert('RGBA');im.save(G+'/game/assets/ui/ava_wukong.webp',quality=90,method=6)
 # Khỉ con: một hàng 6 khung, 2 px tấm = 1 px thế giới, đứng hai chân cao ~58
