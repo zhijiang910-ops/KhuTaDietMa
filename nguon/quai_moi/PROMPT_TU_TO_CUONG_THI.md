@@ -89,7 +89,7 @@ Vừa đủ, không thêm nữa: KHÔNG vỡ nát, không lộ thân, không rá
 
 **02/01:** bản cầm cương xoa (`DOANH_CAU_mau2_khong_dung.png`) số đo đạt (đầu 1/6,4, mặt 37 px, sáng 58) nhưng chủ game chê không giống Hậu Khanh: khối hộp, đối xứng, toàn giáp, không vải, không tóc bay. Bài học: số đạt chưa đủ, phải cùng NÉT NHẬN DẠNG (mặt khô, dải tang, tóc bay, tang bào, giáp cùng kiểu, vật thần sau lưng, dáng lệch, cùng bảng màu).
 
-### Doanh Câu (`DOANH_CAU_DE_NGHI_CHOT.png`): Claude đánh giá ĐẠT, chờ chủ game gật
+### Doanh Câu (`DOANH_CAU_CHOT.png`): Claude đánh giá ĐẠT, chờ chủ game gật
 Vẽ từ bản "VẼ MỚI, ảnh 1 là khuôn" (không phải bản liệt kê nét tang bào). Đầu 1/6,0 · mặt 40 px · sáng thân 66 · 200x294 px ở cỡ trận (Hậu Khanh 1/6,3 · 38 · 71 · 200x308). Thân nghiêng, liếc xuống, mặt xác, sẹo vừa. Còn: vải vàng hơi đậm màu (26 so với 20), khi đóng gói hạ độ đậm nhẹ nếu cần; đỉnh bia cách mép ảnh 7 px, không bị cắt.
 
 Soi lại theo nguồn (chủ game nhắc 02/01): Hậu Khanh không cần sửa (dải tang, tang bào: tự để tang cho mình vì chết không ai chôn). Doanh Câu có lỗi vẽ thật: cùm thừa lơ lửng dưới cổ tay trái người xem; vết chém ngực và lỗ thủng trái với "da sắt"; thiếu cương xoa đầu quỷ (một bản ghi); bia đá là chế, giữ làm dấu bị đày giữ Minh Hải.
@@ -98,7 +98,10 @@ Soi lại theo nguồn (chủ game nhắc 02/01): Hậu Khanh không cần sửa
 
 **Cỡ người CHỦ GAME CHỐT 02/01:** Hậu Khanh 240 px, Hạn Bạt 240, **Doanh Câu 260**, **Tướng Thần 285** (đo từ đỉnh đầu tới chân, chưa kể bia, cờ, đĩa, sừng). Chỉ là tỉ lệ phóng khi ráp, KHÔNG cần vẽ lại. Cả vật thần cao khoảng 280-320 px, 42-47 % chiều cao màn 956x440 (zoom 0,647). Lưu ý: các ảnh ghép thử trước đây phóng to hơn trong trận khoảng 1,5 lần; so tương quan giữa các con vẫn đúng.
 
-## Tin 2b: sửa Doanh Câu · kèm DOANH_CAU_DE_NGHI_CHOT.png
+### Doanh Câu ĐÃ CHỐT (`DOANH_CAU_CHOT.png`), chủ game duyệt 02/01/2027. KHÔNG sửa nữa, bỏ tin 2b
+Cao 260 px. Cùm và xích đứt ở tay: y GIẬT ĐỨT GÔNG CÙM (ý chủ game). Bia đá là binh khí. Khi đóng gói hạ nhẹ độ đậm vải vàng.
+
+## Tin 2b: sửa Doanh Câu · kèm DOANH_CAU_CHOT.png
 ```
 Ảnh kèm là DOANH CÂU bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN: thân bè, dáng đứng, cỡ đầu, mũ trụ, râu tóc, TẤM BIA ĐÁ sau lưng và xích buộc bia, tay trái người xem nắm xích, đai, vạt giữa, đao gãy trên vai, hà biển, nét vẽ, khung hình. CHỈ SỬA sáu chỗ:
 
