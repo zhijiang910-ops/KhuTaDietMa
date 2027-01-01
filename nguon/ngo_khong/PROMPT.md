@@ -42,7 +42,7 @@ Bản đầu `DANH_6.png` chỉ để tham khảo nhịp. Lỗi so với master,
 ```
 Ảnh 1 là nhân vật gốc đã khóa: Tôn Ngộ Không. Ảnh 2 là sơ đồ sáu dáng đánh. Ảnh 3 là các chi tiết của ảnh 1 phóng to để chép cho đúng.
 
-Trong ảnh 2: que xanh dương là tay và chân GẦN người xem, que cam là tay và chân XA, que đỏ là gậy, vạch xám là mặt đất. Trên mỗi cánh tay: chấm đặc sát thân là VAI, chấm trắng là KHUỶU, chấm đặc trên gậy là BÀN TAY.
+Trong ảnh 2: que xanh dương là tay và chân GẦN người xem, que cam là tay và chân XA, que đỏ là gậy, vạch xám là mặt đất. Trên mỗi cánh tay: chấm đặc sát thân là VAI, chấm trắng là KHUỶU, chấm đặc trên gậy là BÀN TAY. Chấm vàng viền đỏ chỉ đánh dấu một đầu gậy để theo dõi, khi vẽ thì hai đầu gậy như nhau.
 
 Vẽ một bảng ngang 3 cột 2 hàng, sáu ô bằng nhau, mỗi ô là nhân vật ở ảnh 1 trong đúng dáng của ô tương ứng ở ảnh 2. Không vẽ que, chấm hay chữ.
 
@@ -57,15 +57,22 @@ TRANG PHỤC: chép đúng ảnh 1 và ảnh 3, sáu ô giống hệt nhau, khô
 
 CÁNH TAY: nối từ vai, không mọc ra từ ngực hay cổ. Hai đoạn dài gần bằng nhau, gập ở khuỷu đúng chỗ chấm trắng. Không cánh tay nào đi ngang qua mặt, tai luôn thấy rõ.
 
-GẬY: một cây liền, thẳng tuyệt đối, dài bằng nhau ở cả sáu ô, hai đầu bịt vàng cũ bằng nhau. Chỗ bị che thì hai đoạn lộ ra nối thẳng hàng. Tay gần luôn cầm phía sau, tay xa luôn cầm phía trước.
+GẬY: một cây liền, thẳng tuyệt đối, dài bằng nhau ở cả sáu ô, hai đầu bịt vàng cũ bằng nhau. Chỗ bị che thì hai đoạn lộ ra nối thẳng hàng.
+
+THỨ TỰ HAI TAY TRÊN GẬY, không được lẫn:
+- Ô 1 và 5: tay GẦN nắm phía sau, tay XA nắm phía trước.
+- Ô 2 và 6: gậy đã vung qua đầu nên đổi chỗ: tay GẦN nắm phía TRƯỚC, gần đầu gậy chạm đất; tay XA nắm phía SAU, trước bụng, thấy rõ dưới cánh tay gần.
+- Ô 3 và 4: tay GẦN nắm phía sau, tay XA nắm phía trước.
+
+CÁCH NẮM KHI TAY GIƠ CAO (ô 1 và 5): cổ tay nằm DƯỚI gậy và thẳng với cẳng tay, mu găng đen ở phía dưới, bốn ngón vòng qua TRÊN thân gậy. Hai bàn tay cách nhau chừng một cái đầu, cùng nắm thật trên một đường thẳng của gậy, không bàn tay nào hụt ra ngoài hay lơ lửng.
 
 SÁU DÁNG:
 Ô 1 LẤY ĐÀ BỔ: hai tay giơ gậy trên đầu, khuỷu tay gần chìa ra SAU gáy, khuỷu tay xa chìa ra TRƯỚC mặt, đầu lọt giữa hai cánh tay. Gậy cách đỉnh đầu một khoảng. Ngực ưỡn, mím môi.
-Ô 2 BỔ XUỐNG: lưng gập tới, tay gần co khuỷu sát sườn, tay xa duỗi dài xuống dọc gậy, đầu gậy gần chạm đất. Miệng gầm lộ nanh.
+Ô 2 BỔ XUỐNG: lưng gập tới, tay gần duỗi dài xuống trước dọc theo gậy, tay xa co lại trước bụng, đầu gậy phía trước gần chạm đất. Miệng gầm lộ nanh.
 Ô 3 RÚT VỀ HÔNG: khuỷu tay gần gập nhọn kéo hẳn ra SAU lưng, bàn tay gần nắm gậy ngay sau hông, tay xa co trước bụng, gậy gần ngang. Người hạ thấp nén lực, mím môi.
 Ô 4 ĐÂM THẲNG: gậy đâm ngang ra trước, tay xa duỗi gần thẳng, tay gần đẩy tới sát ngực, chân sau duỗi thẳng đạp đất. Miệng gầm.
 Ô 5 NHẢY VUNG CAO: hai tay như ô 1, hai chân rời đất co gối.
-Ô 6 ĐẬP XUỐNG ĐẤT: quỳ thấp, hai tay ấn gậy xuống, đầu gậy phía trước chạm mặt đất. Miệng gầm.
+Ô 6 ĐẬP XUỐNG ĐẤT: quỳ thấp, tay gần duỗi tới trước ấn gậy xuống, tay xa co trước bụng, đầu gậy phía trước chạm mặt đất. Miệng gầm.
 
 CHUYỂN ĐỘNG: lông trĩ, khăn, đuôi đổi dáng theo từng ô, không đứng yên một kiểu. Ô 1, 3: rủ xuống tự nhiên. Ô 2, 4, 6: bay thẳng ra sau. Ô 5: hất ngược lên trên. Không che mặt, không quấn vào gậy.
 
