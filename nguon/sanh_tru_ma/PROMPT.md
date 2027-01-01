@@ -14,3 +14,4 @@ Tính năng là VẬT THẬT trong cảnh, game chỉ treo bảng tên: 4 đàn 
 
 ## Sảnh bản 3: một nơi có lý (chủ game chê bản 1 không hợp logic, nhất là Bí Cảnh)
 `SANH_gpt_v1.png`: giữ Ma Hoàng, trăng, xích, cách vẽ; bỏ phần công trình (ụ đất giữa sân, đàn thờ như sạp, bệ trơ trọi, cổ tay thành thùng gỗ). Ý mới: **Trấn Ma Quan**, bức tường phong ấn nhốt Ma Hoàng. Trụ xích đứng trên tường; cửa đồng khổng lồ giữa tường = Bí Cảnh (đi vào bên trong phong ấn); miếu thờ xây liền tường = Thỉnh Thần; cổng bậc đá nơi tường kết thúc = Lịch Luyện; hai bệ hai bên cửa là bệ thạch sư đã mất tượng = chỗ tính năng sau.
+- Bùa (chủ game đề nghị 01/01): bùa phong ấn ở sảnh = **bùa đen chữ đỏ rực**, viền xám tro cháy sém để không chìm vào nền đêm. Bùa vàng chỉ còn là bùa thường (trán cương thi). Đen đỏ = cấm phù trấn Ma Hoàng.
