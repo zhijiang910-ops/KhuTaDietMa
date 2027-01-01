@@ -11,3 +11,6 @@ Hình mới phải xếp được vào một trong ba và đặt cạnh mẫu m�
 
 ## Sảnh: bố cục bản 2 (chủ game nhắc phải có chỗ gắn Lịch Luyện, Bí Cảnh, Thỉnh Thần)
 Tính năng là VẬT THẬT trong cảnh, game chỉ treo bảng tên: 4 đàn thờ = Thỉnh Thần, 5 cửa hang = Bí Cảnh, 6 cổng + bậc đá xuống núi = Lịch Luyện (to, sáng nhất), 7 chỗ nhân vật, 8 hai bệ trống cho tính năng sau này. Ô trắng = giao diện (hồ sơ, tiền, thanh dưới). Logo không nằm ở sảnh vì che mặt Ma Hoàng; logo ở màn chờ.
+
+## Sảnh bản 3: một nơi có lý (chủ game chê bản 1 không hợp logic, nhất là Bí Cảnh)
+`SANH_gpt_v1.png`: giữ Ma Hoàng, trăng, xích, cách vẽ; bỏ phần công trình (ụ đất giữa sân, đàn thờ như sạp, bệ trơ trọi, cổ tay thành thùng gỗ). Ý mới: **Trấn Ma Quan**, bức tường phong ấn nhốt Ma Hoàng. Trụ xích đứng trên tường; cửa đồng khổng lồ giữa tường = Bí Cảnh (đi vào bên trong phong ấn); miếu thờ xây liền tường = Thỉnh Thần; cổng bậc đá nơi tường kết thúc = Lịch Luyện; hai bệ hai bên cửa là bệ thạch sư đã mất tượng = chỗ tính năng sau.
