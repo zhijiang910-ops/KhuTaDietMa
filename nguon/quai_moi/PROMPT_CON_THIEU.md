@@ -114,23 +114,82 @@ Hàng 3: (9) đáp xuống: hai chân trước khuỵu chịu lực, đầu cúi
 Khung 3 và khung 5 phải khác nhau rõ: 3 duỗi dài hết cỡ, 5 co tròn hết cỡ. Đầu không to nhỏ khác nhau giữa các khung. Độ phân giải cao nhất.
 ```
 
-### 9c. Chó Đá (chủ game gọi Sư Tử Đá), 6 khung đánh gần · kèm CHO_DA_12_khung.png · 02/01/2027
-Trong lúc chờ: đòn gần đang mượn khung 6 (nhổm trước) và khung 9 (đáp) của tấm 12. Luật đòn: core/ai.js, e._gan.
+### 9c. Sư Tử Đá (Chó Đá), VẼ LẠI TRỌN BỘ 18 khung · 02/01/2027, chủ game bảo bỏ kiểu thêm khung nửa vời
+Khung đứng yên = chính CHO_DA_mau.png. Ba tấm, mỗi tấm 6 khung; tấm trước đạt Claude đo mới vẽ tấm sau. Sơ đồ: cong_cu/claude/phuc_ma/so_do_su_tu.py.
+
+**Tin 1, khoá luật** · kèm CHO_DA_mau.png
 ```
-Ảnh kèm là 12 khung của một con quái trong game tôi, ĐÃ CHỐT. Vẽ thêm 6 khung ĐÒN ĐÁNH mới của đúng con này. Giữ y nguyên thiết kế, nét vẽ, màu đá, tỉ lệ, cỡ đầu, góc nhìn nghiêng, quay mặt sang TRÁI.
+Ảnh kèm là MẪU GỐC ĐÃ CHỐT của con Sư Tử Đá trong game tôi (bỏ qua ngôi sao nhỏ góc dưới phải, đó là dấu của công cụ cũ). Tôi sẽ nhờ bạn vẽ lại toàn bộ khung chuyển động, chia 3 tấm, mỗi tấm 6 khung, mỗi lần một tấm. CHƯA VẼ ở tin này.
 
-Chi tiết phải có ở mọi khung, đúng chỗ như ảnh kèm: bùa vàng rách trên trán, dải vải đỏ quàng cổ với hai đuôi bay ra sau, chuông đồng trước ngực, rêu trên lưng, vết nứt sáng xanh, đuôi cuộn, tai bị sứt. Đủ bốn chân, không thừa không thiếu.
+LUẬT, xếp theo thứ tự ưu tiên. Khi hai luật đụng nhau thì luật số nhỏ thắng. Sai luật 1 hoặc 2 là hỏng cả tấm.
 
-Hàng 1, đòn CÀO bằng một chân trước:
-(1) LẤY ĐÀ: ba chân trụ trên đất, trọng tâm ngả về sau, chân trước gần người xem nhấc cao ngang đầu, vuốt xòe, đầu hơi nghiêng, mắt sáng, miệng gầm gừ.
-(2) CHẠM: chân đó tát mạnh xuống phía trước bên trái, vươn dài hết cỡ, vuốt ở ngang tầm mõm, vai đổ theo, miệng há to.
-(3) THU: chân tát đã quét qua và đặt xuống đất trước ngực, đầu cúi thấp theo đà, thân còn đổ về trước.
+1. GIẢI PHẪU. Đúng bốn chân: hai trước, hai sau. Khung nào cũng đếm đủ bốn, chân bị che thì vẫn phải thấy bàn chân ló ra. Mỗi bàn chân bốn vuốt. Con thú quay mặt sang TRÁI. Chân GẦN người xem màu đá sáng, che lên bụng. Chân XA tối hơn, ngả xanh xám, nằm khuất sau thân. Không đổi vai hai bên giữa các khung.
 
-Hàng 2, đòn CHỒM NỆN bằng hai chân trước:
-(4) DỰNG NGƯỜI: đứng trên hai chân sau, thân dựng chéo khoảng 55 độ, hai chân trước giơ cao quá đầu, chuông và vải hất lên, miệng há gầm.
-(5) NỆN: hai chân trước giáng thẳng xuống đất phía trước bên trái, hai vai gồng, mông nhổng, đầu chúi, hai bàn chân trước chạm đất.
-(6) THU: bốn chân đã chạm đất, ngực hạ thấp gần đất, đầu ngẩng dần lên, sắp về dáng đứng.
+2. ĐÚNG MỘT CON. Chép từ mẫu, không thiết kế lại:
+- đầu to, mõm vuông, răng nanh, bờm xoáy ốc ôm hai má và sau đầu
+- bùa vàng rách chữ đỏ dán trên trán, nghiêng đúng chiều trong mẫu, chỉ một lá
+- hai tai nhọn, tai bên trái hình sứt nhiều hơn
+- dải vải đỏ quàng cổ, nút buộc sau gáy với ĐÚNG hai đuôi vải bay về bên phải, nơ trước ngực treo ĐÚNG một chuông đồng
+- rêu xanh trên gáy và lưng, khe nứt ánh xanh lam ở vai, sườn, mông
+- đuôi đá cuộn tròn dựng trên mông
+- mắt trắng xanh không con ngươi
 
-Lưới 3 cột x 2 hàng, sáu ô bằng nhau, mỗi con nằm giữa ô của nó, không chạm mép và không chạm ô bên. Chân chạm đất trong mỗi hàng nằm trên cùng một đường ngang. Cỡ đầu và cỡ thân bằng nhau ở cả sáu khung, riêng khung 4 cao hơn vì dựng người.
-Nền xám trơn #808080 phẳng. Không kẻ ô, không chữ, không số, không bóng, không bụi, không đá văng, không vệt cào, không hiệu ứng: game tự làm phần đó. Ảnh 1536x1024.
+3. CỠ KHÔNG ĐỔI. Cả 18 khung cùng một con, cùng một khoảng cách nhìn. Chiều cao đầu từ cằm tới đỉnh bờm khoảng 115 px trong ô 512 px, sai lệch không quá 4 px giữa các khung. Con thú là ĐÁ: thân không dài ra, không lùn đi, không phồng, chỉ gập ở khớp.
+
+4. ĐÚNG DÁNG. Mỗi tấm có sơ đồ que. Đỏ là chân gần, xanh là chân xa, vạch ngang là mặt đất. Bám đúng vị trí bốn bàn chân, độ nghiêng thân và chỗ đặt đầu. Sơ đồ chỉ để lấy dáng, không chép màu, nét hay độ gầy của nó. Chi tiết mềm đi theo chuyển động: chuông và vải lắc trễ hơn thân.
+
+5. NÉT. Viền đen dày ngoài, nét trong mảnh, tô bóng đá, cùng bảng màu với mẫu.
+
+6. TẤM ẢNH. 1536x1024, lưới 3 cột x 2 hàng, ô 512x512, thứ tự trái sang phải rồi trên xuống dưới. Mỗi con nằm trọn trong ô, cách mép ô ít nhất 24 px kể cả vải, đuôi, vuốt. Mặt đất cách đỉnh ô 410 px ở mọi ô. Nền #808080 phẳng. Không kẻ ô, không chữ, không số, không bóng đổ, không bụi, không vệt cào, không hiệu ứng.
+
+QUY TRÌNH BẮT BUỘC CHO MỖI TẤM:
+A. Vẽ xong, mở lại ảnh, phóng to từng ô và soi theo đúng thứ tự luật 1 đến 6. Nhìn vào ảnh thật mà đếm, không dựa vào lời yêu cầu.
+B. Ghi bảng 6 dòng, mỗi khung một dòng: số chân đếm được | bàn chân nào đang chạm đất | chân gần và chân xa có đúng bên | bùa, chuông, hai đuôi vải, đuôi cuộn đủ không | cao đầu bao nhiêu px | lỗi nhìn thấy.
+C. Có lỗi luật 1 đến 4 ở bất kỳ ô nào thì vẽ lại, rồi soi lại từ bước A. Tối đa 3 lần.
+D. Chỉ bàn giao tấm đạt, kèm bảng. Sau 3 lần vẫn lỗi thì gửi tấm tốt nhất và ghi rõ dòng đầu "CHƯA ĐẠT", khung nào, lỗi gì. Cấm ghi đạt khi chưa đếm. Cấm đổi luật để cho qua.
+
+Bây giờ chỉ trả lời hai việc: (1) kể lại từ mẫu: chân nào gần, chân nào xa, lá bùa nghiêng chiều nào, nút vải và chuông nằm đâu; (2) chỗ nào trong luật bạn thấy khó hoặc chưa rõ. Chưa vẽ.
+```
+
+**Tin 2, tấm CHẠY** · kèm CHO_DA_mau.png + SU_TU_DA_so_do_1_CHAY.png
+```
+Vẽ TẤM 1: vòng CHẠY phi nước đại, 6 khung, lặp vòng (khung 6 nối liền về khung 1). Ảnh 1 là mẫu gốc, ảnh 2 là sơ đồ dáng. Theo đủ luật 1 đến 6 và quy trình A đến D đã khoá.
+
+(1) CO NGƯỜI: bốn chân gom dưới bụng, lưng cong, cả bốn bàn chân HỔNG khỏi đất.
+(2) CHÂN SAU CHẠM: hai chân sau đặt xuống đất dưới bụng, hai chân trước co, vươn ra trước, chưa chạm.
+(3) CHÂN SAU ĐẠP: hai chân sau duỗi ra phía sau, mũi bàn chân còn trên đất, ngực nâng lên, hai chân trước vươn tới.
+(4) DUỖI DÀI: bốn chân duỗi hết cỡ trước và sau, cả bốn bàn chân HỔNG khỏi đất.
+(5) CHÂN TRƯỚC CHẠM: hai chân trước chống xuống đất phía trước ngực, ngực hạ, hai chân sau còn bay phía sau.
+(6) CHÂN TRƯỚC ĐẨY: hai chân trước đã lùi xuống dưới bụng và còn trên đất, hai chân sau co lại, đang kéo về trước.
+
+Miệng hé gầm, đầu nhìn thẳng tới trước, nhấp nhô ít. Tên khung chạm đất: 2, 3 chỉ chân sau; 5, 6 chỉ chân trước; 1, 4 không chân nào. Dùng đúng dòng này để tự kiểm cột "chạm đất".
+```
+
+**Tin 3, tấm ĐÒN ĐÁNH** · kèm CHO_DA_mau.png + tấm 1 đã đạt + SU_TU_DA_so_do_2_DON_DANH.png
+```
+Vẽ TẤM 2: hai đòn đánh gần, 6 khung. Ảnh 1 là mẫu gốc, ảnh 2 là tấm chạy đã đạt (lấy đúng cỡ đầu và nét), ảnh 3 là sơ đồ dáng. Theo đủ luật 1 đến 6 và quy trình A đến D đã khoá.
+
+Hàng trên, CÀO bằng chân trước GẦN:
+(1) LẤY ĐÀ: chân trước gần giơ cao hơn đỉnh đầu, ngay sau tai, vuốt xoè; không che mặt. Ba chân kia trụ trên đất, người ngả về sau.
+(2) TÁT TRÚNG: chính chân đó vươn thẳng ra trước, ngang dưới cằm, vuốt xa hơn mõm; không che mặt. Ba chân kia trên đất, vai đổ theo, miệng há to.
+(3) THEO ĐÀ: chân đó đã đặt xuống đất trước ngực, đầu cúi, người còn đổ về trước. Bốn chân trên đất.
+
+Hàng dưới, CHỒM NỆN bằng hai chân trước:
+(4) DỰNG NGƯỜI: đứng bằng hai chân sau, thân chéo khoảng 55 độ, hai chân trước giơ ra trước ngang cằm, vuốt xoè, miệng gầm, chuông và vải hất lên. Cả con vẫn cách mép trên ô ít nhất 24 px, không được thu nhỏ con thú để vừa ô.
+(5) GIÁNG XUỐNG: hai bàn chân trước đập đất phía trước, vai gồng thấp, mông cao hơn vai, đầu chúi.
+(6) NGẨNG DẬY: bốn chân trên đất, ngực còn thấp, đầu đang ngẩng lên, miệng khép bớt.
+```
+
+**Tin 4, tấm VỒ, TRÚNG ĐÒN, VỠ** · kèm CHO_DA_mau.png + tấm 1 đã đạt + SU_TU_DA_so_do_3_VO_VA_CHET.png
+```
+Vẽ TẤM 3: 6 khung. Ảnh 1 là mẫu gốc, ảnh 2 là tấm chạy đã đạt (lấy đúng cỡ đầu và nét), ảnh 3 là sơ đồ dáng. Theo đủ luật 1 đến 6 và quy trình A đến D đã khoá.
+
+(1) VỒ, ÉP ĐẤT: ngực sát đất, hai chân trước duỗi bám đất, mông cao, hai chân sau gập như lò xo, mắt sáng xanh nhìn thẳng mồi.
+(2) VỒ, BAY: cả bốn bàn chân rời đất, thân chếch lên, hai chân trước vươn tới, vuốt chìa, miệng há hết cỡ.
+(3) VỒ, ĐÁP: hai chân trước chịu lực trên đất, ngực chúi, mông cao, chân sau gần đã chạm, chân sau xa còn hổng.
+(4) TRÚNG ĐÒN: đầu hất ngược lên và ra sau, người giật lùi, chân trước xa bật khỏi đất, ba chân kia còn trụ. Khe nứt ở vai rộng hơn một chút. Chưa rơi mảnh nào.
+(5) NỨT VỠ: khuỵu hai chân trước, khe nứt toác rộng khắp thân, ánh xanh rọi ra, vài mảnh đá nhỏ vừa tách, còn nằm sát chỗ vừa tách. Vẫn đủ bốn chân.
+(6) ĐỐNG ĐÁ: thân và bốn chân đã thành đống đá vỡ, đầu còn nguyên nằm nghiêng phía trái đống đá, mắt TẮT tối, lá bùa còn trên trán, vải đỏ và chuông rơi cạnh đầu. Cằm đặt trên mặt đất. Cỡ đầu bằng các khung khác. Không còn khung chân nào.
+
+Riêng khung 6 được miễn luật bốn chân. Chỉ khung 5 và 6 được có đá rời, không khung nào có bụi.
 ```
