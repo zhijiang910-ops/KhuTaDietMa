@@ -128,9 +128,6 @@ KT.createCombatView = function (V, bus) {
     V.fireBurst(e.x, e.y, 70); V.fx({ k: 'ring', x: e.x, y: e.y, r0: 10, r1: 80, c: '#ff7a2a', T: 0.3 }); });
   on('foe.land', ({ e }) => { V.G.shake = Math.max(V.G.shake, 8); V.burst(e.x, e.y, '#8a7358', 16); });
   on('foe.bell', ({ e }) => { V.sfx('sword_hit', 0.4, 0.1); V.fx({ k: 'ring', x: e.x, y: e.y - 40, r0: 10, r1: 90, c: '#d8a860', T: 0.45, sy: 0.6, lw: 5 }); });
-  on('foe.thrust', ({ e, ang, len, big }) => {/* Thủ Lĩnh Âm Binh đâm thương */
-    if (window.QM) QM.dam(e, ang, len, big, V.G.t); V.sfx('sword_wave', big ? 0.5 : 0.35, 0.12); V.G.shake = Math.max(V.G.shake, big ? 6 : 3);
-    const n = V.LOWFX ? 4 : big ? 14 : 8; for (let i = 0; i < n; i++) { const k = 0.3 + 0.7 * Math.random(); V.part(e.x + Math.cos(ang) * len * k * (big ? 1 : 0.9), e.y + Math.sin(ang) * len * k - 4, Math.cos(ang) * 60 + rnd(-26, 26), Math.sin(ang) * 40 - rnd(10, 46), 0.5, 3.4, '#6b5a4c', 0); } });
   on('foe.shoot', ({ e }) => { if (e.type === 'xa') V.sfx('zanghua_scatter', 0.18, 0.3); });
   on('boss.enter', ({ e }) => { V.bossBar(e.type); V.G.shake = 16; V.burst(e.x, e.y, '#ff6a2a', 40); });
   on('boss.enrage', p => { V.notice(p.name + ' cuồng nộ!', 'Tốc độ và nhịp tấn công tăng'); V.G.shake = 14; });

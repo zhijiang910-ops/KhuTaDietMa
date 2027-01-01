@@ -1,4 +1,4 @@
-> **02/01: Hậu Khanh ĐÃ ĐỔI NÉT XONG, đạt (`HAU_KHANH_CHOT.png`; bản cũ `HAU_KHANH_net_cu_ta_thuc.png`). Doanh Câu, Hạn Bạt chốt thiết kế nhưng còn SAI NÉT, chờ Tin 5, chưa được ráp. Tướng Thần dừng tin 4b vì nó lấy nét của Doanh Câu.**
+> **02/01: Hậu Khanh, Doanh Câu, Hạn Bạt ĐÃ ĐỔI NÉT XONG, cùng bộ với main (`*_CHOT.png`; bản cũ `*_net_cu_ta_thuc.png`). Còn Tướng Thần: tin 4b, ảnh 1 nay là HUNG THI (chuẩn nét), không dùng ảnh tổ nào làm chuẩn.**
 
 # Tứ Tổ Cương Thi, Bí Cảnh (chủ game 02/01/2027). Mới là tấm MẪU, chưa vẽ khung
 **02/01, chủ game:** con áo mãng đỏ (`HUYET_THI_VUONG_ao_mang.png`, `_mat_do.png`) KHÔNG làm Doanh Câu nữa, cất lại làm **Huyết Thi Vương**, chưa xếp vào map nào, chờ chủ game nghĩ. Đòn phun máu + vũng độc đã code cũng để dành cho nó. Doanh Câu vẽ mới (tin 2).
@@ -255,10 +255,10 @@ CÁCH VẼ PHẢI THEO ẢNH 1:
 Không anime dễ thương, không mắt to, không thêm máu, không thêm chi tiết. Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
-## Tin 4b: Tướng Thần (DÙNG BẢN NÀY, bỏ tin 4) · kèm DOANH_CAU_CHOT.png (ảnh 1) rồi TUONG_THAN_mau1.png (ảnh 2)
+## Tin 4b: Tướng Thần (DÙNG BẢN NÀY, bỏ tin 4) · kèm HUYET_THI_VUONG_CHOT.png (ảnh 1, Hung Thi) rồi TUONG_THAN_mau1.png (ảnh 2)
 ```
 VẼ MỚI nhân vật TƯỚNG THẦN, thủy tổ mạnh nhất và trùm CUỐI CÙNG trong bốn thủy tổ cương thi.
-- ẢNH 1 là DOANH CÂU, một trong bốn tổ, đã chốt. CHỈ lấy: nét vẽ, viền đen dày, độ tối, hoa văn to, tỉ lệ đầu bằng 1/6 chiều cao người. KHÔNG lấy thân, giáp, dáng đứng.
+- ẢNH 1 là HUNG THI TƯỚNG QUÂN, chỉ để lấy NÉT VẼ và cách tô. KHÔNG lấy nhân vật, tim, máu, áo choàng, lá bùa, xích quấn người, ngôi sao ở góc.
 - ẢNH 2 là bản nháp Tướng Thần. Lấy ý: bờm trắng dài, mặt nạ đồng, xương sườn mọc ngoài ngực, da đen khắc văn đỏ, vương bào đen khoác một bên vai, đai mặt thú, xích đứt treo chuông. KHÔNG lấy tỉ lệ người, vì đầu ở đó quá nhỏ.
 
 LAI LỊCH: thần thú HỐNG bị phong ấn, hồn vỡ ra nhập vào ba tổ kia, còn lại cái XÁC không hồn. Một NHÁNH THẦN THỤ cắm vào xác, mọc rễ bên trong rồi chiếm lấy nó, thành Tướng Thần. Bất tử, hút máu để sống. Ba người kia phải cúi đầu trước nó.
@@ -272,6 +272,15 @@ LAI LỊCH: thần thú HỐNG bị phong ấn, hồn vỡ ra nhập vào ba t�
 7. DẤU PHONG ẤN: hai cổ tay và cổ chân còn vòng đồng với vài mắt xích đã đứt, một bên đai treo hai cái chuông đồng cổ. Một cây đinh đồng lớn còn cắm ở vai trần, rễ cây đã mọc trùm lên. Không có vết chém chéo nào.
 8. BÀN TAY to, năm ngón, vuốt đen dài. BÀN CHÂN thú to có vuốt đen, đứng chắc trên đất, không giày.
 9. MÀU: đen đá, đồng cổ, trắng xám của bờm; điểm sáng duy nhất là đỏ thẫm trong rễ và văn khắc.
+
+TỈ LỆ: đầu kể cả mặt nạ, không tính gạc, bằng khoảng 1/6 chiều cao người.
+
+CÁCH VẼ theo ảnh 1, giống tranh truyện và game 2D, KHÔNG giống tranh tả thực hay tượng đá chạm:
+- Viền mực đen đậm nhạt rõ, viền ngoài dày, nét trong mảnh hơn, đầu nét nhọn.
+- Mỗi chất liệu chỉ 3 mức màu sáng, vừa, tối, ranh giới SẮC. Không chuyển bóng mịn.
+- Không phủ vân sạn, vân da, thớ gỗ li ti. Mỗi mảng lớn chỉ vài vệt cọ và vết sờn to.
+- Mặt cường điệu góc cạnh. Tóc và vải gom lọn to, đầu nhọn.
+- Da, gỗ, vải, đồng khác nhau rõ về độ sáng, không chìm chung một màu.
 
 KIỂM LẠI TRƯỚC KHI VẼ: vật ở phía sau phải bị vật phía trước che (bờm nằm sau vai, rễ nằm trên ngực, vương bào đè lên rễ ở vai phải). Mọi vòng, xích, chuông phải dính vào người, không lơ lửng. Tay chân đủ ngón, hai tay dài bằng nhau, cổ không dài.
 

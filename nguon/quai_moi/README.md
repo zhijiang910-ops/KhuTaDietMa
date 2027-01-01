@@ -4,8 +4,6 @@
 - Dấu sao Gemini đè lên hình: gỡ bằng `cong_cu/claude/phuc_ma/go_sao.py` trước khi đóng gói (`Z=3`).
 - `VAI_MA_mau.png`: ảnh mẫu gửi ChatGPT vẽ khung.
 - `VAI_MA_12_khung.png` (30/12): 12 khung, đã vào game thay HÌNH của Ma Trơi (`hoa`) bằng `game/view/quai_moi.js`; hình cũ đã gỡ 31/12.
-- `Y_TUONG_3_hac_giap_gemini.png` (31/12): 4 ý tưởng Thủ Lĩnh Hắc Giáp Cương Thi. Chủ game: quá ngầu cho Thủ Lĩnh, sẽ lấn trùm. KHÔNG dùng; Thủ Lĩnh chỉ nhỉnh hơn quái thường một chút (cương thi thường mặc thêm giáp).
-- `AM_BINH_THUONG_mau.png` (31/12): mẫu Thủ Lĩnh Âm Binh phóng từ hình pixel cũ, gửi Gemini vẽ lại nét mới (đứng + đâm thương).
 - `THU_LINH_AM_BINH_mau.png` (31/12): mẫu mới: đầu 42,8 % đạt, nhưng vai 45 %, eo 28 % KHÔNG ĐẠT, chờ bản thon hơn. Bộ 12 khung cũ (đầu 32,8 %) bỏ khi có bộ mới.
 - `THU_LINH_AM_BINH_mau2.png` (31/12): bản cao gầy. Vai 35,7 %, eo 21,1 % đạt; đầu 36 px trong game (main 41,6) đạt luật đầu mới. Chủ game duyệt mắt 31/12, giữ chân xương. Dùng làm ảnh kèm vẽ 12 khung.
 - 4 khung đi Kẻ Dắt Xác vẽ lần 1 (31/12): KHÔNG ĐẠT. Khung 1 và 3 giống nhau 88 %, không đổi chân; mọc thêm thẻ gỗ ở ngực và xích thừa sau lưng không có ở các khung khác.

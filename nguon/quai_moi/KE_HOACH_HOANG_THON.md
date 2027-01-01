@@ -13,7 +13,7 @@ Vẽ khung bằng Gemini, đóng gói `cong_cu/claude/phuc_ma/dong_goi_quai.py`,
 | Bắn xa 2, chùm 3 | Đèn Lồng Ma | `denma` | lướt | để dành map 2 |
 | Trâu, nện chuông trước mặt | Kẻ Dắt Xác | `datxac` | lê bước | đã vào game, thêm 4 khung đi (31/12) |
 | Tinh Anh | một con trong bầy hóa mạnh | `elite` → `taPool` | theo con gốc | đã vào game |
-| Thủ Lĩnh | Thủ Lĩnh Âm Binh (nón lá, cầm thương, cờ đỏ; chủ game chốt 31/12, lấy từ quái cũ) | `tacvuong` | đi bộ | đã vào game, 12 khung mới (khăn quàng rách, nón lá, thương), mắt đỏ, 3 đòn thương |
+| Thủ Lĩnh | **Thi Quan** (02/01, thay Thủ Lĩnh Âm Binh) | `tacvuong` | nhảy | hình TẠM là Cương Thi cỡ lớn 132 px, cào + nhảy đè; chờ 3 tấm khung Thi Quan (10f, 10c) |
 | Trùm ải 5 | Huyết Thi Vương (chủ game chốt) | `boss` | | tên đã đổi, hình còn là Ngưu Ma Vương cũ, chờ hình mới |
 
 Dáng đi: khai báo `ET[loại].nhip`, công thức một chỗ ở `KT.nhipDi` (`game/core/ai.js`), dùng chung cho tốc độ và hình (`dangDi` trong `index.html`). Quái mới PHẢI chọn dáng đi; linh hồn thì `luot`.
@@ -31,9 +31,10 @@ Quái đã có hình mới thì hình cũ gỡ hẳn khỏi game (đã gỡ Ma T
 Quái thường < Tinh Anh < Thủ Lĩnh (chỉ nhỉnh hơn quái thường một chút, vẫn cùng dáng) << Trùm. Chi tiết hoành tráng nhất, cỡ lớn nhất, màu riêng để dành cho Huyết Thi Vương.
 Chiều cao từng con: `cong_cu/claude/phuc_ma/bang_cao.json` (mỗi con một chiều cao riêng).
 
-## Đòn của Thủ Lĩnh Âm Binh (số TẠM, `thuLinhDanh` trong `core/ai.js`)
-- Đâm thẳng: báo 0,75 giây. Lao thương: người chơi ở xa 195–340 px, báo 0,85 giây rồi lao tới. Ba nhát xòe: khi dưới nửa máu, ba vệt lần lượt 0,70 / 0,95 / 1,20 giây.
-- Vệt đâm: hàng 4 của `vfx_quai.webp`, vẽ ở `QM.veVfx`. Choáng thì ngắt được cú lao.
+## 02/01: đã xóa quái (chủ game)
+- **Lính thương pixel cũ** (`can`, `tacdao`): sai art. Map chưa làm lại còn ghi hai khóa này thì sinh Cương Thi thay, luật ở `QUAI_THAY` (`index.html`).
+- **Thủ Lĩnh Âm Binh nón lá**: đầu nhỏ sai cỡ. Xóa hình và đòn thương (`thuLinhDanh`).
+- 21 ảnh `*_am.png` đời 24/11 không còn chỗ gọi. Dị Sự Âm Binh Mượn Đường: Kẻ Dắt Xác dẫn đoàn Cương Thi.
 
 ## Tầm đánh từng quái (chủ game 31/12: không áp sát gây rối mắt; ra khỏi tầm thì dí theo)
 Khai báo `ET[loại].tam` (khoảng cách ra đòn) và `ET[loại].kc` (khoảng cách gần nhất được đứng), px, số TẠM. Tinh Anh x1,2. Quái mới BẮT BUỘC có `kc`.
