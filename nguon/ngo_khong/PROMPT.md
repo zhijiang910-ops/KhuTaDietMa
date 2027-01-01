@@ -22,10 +22,11 @@ Hai bản về: `GOC_A.png` (khăn đỏ, màu trầm), `GOC_B.png` (áo choàng
 ```
 Ảnh 1 là Tôn Ngộ Không đã được chọn, dùng làm gốc. Ảnh 2 chỉ dùng để xem độ dày của lông trĩ trên đầu.
 
-Vẽ lại ảnh 1, GIỮ Y NGUYÊN mọi thứ: mặt, lông, mào vàng, vòng kim cô, khăn đỏ, giáp, tay, gậy, đuôi, chân, tư thế, cỡ người, vị trí trong khung, màu và viền. CHỈ sửa hai chỗ:
+Vẽ lại ảnh 1, GIỮ Y NGUYÊN mọi thứ: mặt, lông, mào vàng, vòng kim cô, khăn đỏ, giáp, tay, gậy, đuôi, chân, tư thế, cỡ người, vị trí trong khung, màu và viền. CHỈ sửa ba chỗ:
 
 1. Hai lông trĩ sau đầu: dày gấp khoảng bốn lần, rộng bằng chừng hai phần ba lông ở ảnh 2, có viền đen dày như phần còn lại, đỏ sẫm cùng màu khăn, gốc lông bọc vàng cũ cắm vào mào. Đúng HAI lông, cùng cong ra sau lưng rồi rủ xuống, đầu lông tù, không nhọn thành sợi. Dài ngang như ảnh 1 hoặc ngắn hơn chút, không chạm đuôi và khăn.
 2. Màu vàng toàn thân xỉn thêm một chút, như đồng cũ dùng lâu năm, không bóng loáng. Không tối đi phần mặt.
+3. Bỏ hẳn mảng da hổ lởm chởm lộ ra dưới giáp, giữa hai đùi. Chỗ đó chỉ còn quần đỏ sẫm liền mạch hai ống và hai dải đỏ ngắn hai bên như cũ. Các tấm giáp váy phía trên giữ nguyên. Không thay bằng lông, vải rách, khố hay họa tiết nào khác, không còn vằn hổ ở bất kỳ đâu trên người.
 
 Ảnh vuông, nền xanh thuần #00FF00 phẳng, thấy trọn lông trĩ, đuôi và hai đầu gậy. Không chữ, không khung, không bóng dưới chân, không lửa, không hào quang, không hiệu ứng.
 ```
