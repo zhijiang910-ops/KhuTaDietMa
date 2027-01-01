@@ -111,8 +111,24 @@ Nền xám trơn #808080, trọn người kể cả bia, cách mép ít nhất 4
 
 **02/01, chủ game:** hình mẫu chỉ để hình dung, PHẢI theo đúng miêu tả gốc. Hạn Bạt bản vòng mặt trời (`HAN_BAT_vong_mat_troi.png`, số đo đạt: đầu 1/7,3, mặt 33 px, sáng 63) không dùng vì vòng mặt trời, mão phượng là chế, thiếu mắt thứ ba. Mỗi tổ một kiểu sẹo: Hậu Khanh vết chém, tên cắm · Doanh Câu đao gãy, giáp móp · Hạn Bạt đồng chảy, cháy sém · Tướng Thần vết xích, đinh phong ấn.
 
-### Hạn Bạt bản có mắt thứ ba (`HAN_BAT_DE_NGHI_CHOT.png`): Claude đề nghị CHỐT, chờ chủ game gật. Bỏ qua tin 3
+### Hạn Bạt bản có mắt thứ ba (`HAN_BAT_DE_NGHI_CHOT.png`): KHÔNG chốt: chủ game thấy y chang Hậu Khanh chuyển giới
 Đầu 1/6,9 · mặt 35 px · sáng thân 49 (tối hơn Hung Thi 56, hai anh em 66-71) · 191x301 px. Mắt trán, da nứt, áo xanh, đồng chảy ở vai, đai ngọc rạn, năm chim đủ ba chân: đạt. Khi đóng gói nâng sáng nhẹ (gamma khoảng 0,8, nhắm 60-65). Vòng mặt trời giữ: quạ ba chân là chim mặt trời trong thần thoại, hợp nghĩa hạn hán; cùng vai trò vật thần sau lưng như cờ và bia. Ý chiêu: vòng bay khỏi lưng lên trời thành mặt trời đen thiêu sân, mắt trán mở thì nứt đất.
+
+## Tin 3c: Hạn Bạt khác dáng Hậu Khanh (DÙNG BẢN NÀY, bỏ tin 3) · chỉ kèm HAN_BAT_DE_NGHI_CHOT.png, KHÔNG kèm Hậu Khanh
+Bài học: cùng bộ chỉ cần chung nét vẽ, cỡ đầu, độ tối, chất xác khô. Dáng, đồ mặc, tóc, chỗ đặt vật thần phải khác. Đừng kèm ảnh con cũ làm khuôn thân nữa.
+```
+ẢNH KÈM là HẠN BẠT bạn vừa vẽ. Gương mặt, con mắt thứ ba, da nứt ánh than, màu xanh lam trầm và nét vẽ tôi rất ưng, GIỮ NGUYÊN mấy thứ đó, cùng cỡ đầu, cùng độ tối. Nhưng thân hình đang giống hệt một nhân vật NAM khác trong game (võ tướng mặc giáp, tay rộng, vật tròn xòe sau đầu). VẼ LẠI TỪ CỔ TRỞ XUỐNG VÀ TOÀN BỘ DÁNG để tô đen thành bóng thì không ai nhầm được:
+
+1. KHÔNG MẶC GIÁP: bỏ giáp vai, giáp ngực, váy giáp xếp lớp, vạt giáp nhọn. Nàng là nữ thần, không phải võ tướng. Chỉ mặc xiêm y thượng cổ bằng LỤA XANH LAM, cổ áo chéo, đai lụa bản to thắt eo cao, một miếng ngọc nhỏ rạn.
+2. VÓC NỮ: vai hẹp, cổ dài, eo thon, người mảnh và khô như cành củi, kín đáo.
+3. VÁY RẤT DÀI, trùm kín chân, không thấy bàn chân: đuôi váy kéo dài và lượn cong sang bên phải như một vệt gió, càng xuống càng cháy thành than rồi tan ra từng dải rách. Nàng lơ lửng, đi nhanh như gió.
+4. VÒNG MẶT TRỜI rời khỏi sau đầu: thu nhỏ bằng khoảng một phần ba, LƠ LỬNG trên lòng bàn tay trái người xem đang giơ cao ngang mặt. Vòng đồng đen, viền có ba con quạ ba chân to, lòng vòng nứt than hồng. Đây là binh khí của nàng.
+5. SAU ĐẦU để trống, chỉ có TÓC dài khô cháy BỐC NGƯỢC LÊN TRỜI vì hơi nóng, cao hơn đầu, hơi ngả phải, như ngọn lửa đen. Không mão, chỉ một vòng đồng mảnh.
+6. TAY bên phải người xem hạ thấp ra sau, ống tay áo và dải lụa dài bay xuôi theo đuôi váy.
+7. DÁNG cả người thành một đường cong chữ S mềm, hơi ngả ra sau, đầu cúi liếc xuống sang trái. Không đứng thẳng.
+
+Nếp áo ít và to, viền đen ngoài dày. Không lửa bốc thành ngọn, không hở hang. Nền xám trơn #808080, trọn người kể cả đuôi váy và vòng, cách mép ít nhất 50 px, không hiệu ứng rời. Ảnh vuông, độ phân giải cao nhất.
+```
 
 ## Tin 3: Hạn Bạt theo cổ thư · chỉ kèm HAU_KHANH_CHOT.png
 ```
