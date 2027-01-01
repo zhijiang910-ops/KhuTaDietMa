@@ -127,6 +127,14 @@ ART DIRECTION LOCK (08/12, chủ game duyệt): bắt buộc phân loại theo s
 ## Đo trước khi đưa art vào game (chủ game 31/12)
 Nhận ảnh mới là đo ngay bằng `cong_cu/claude/phuc_ma/do_quai.py`, đạt mới đóng gói. Không đạt thì báo số và đưa prompt sửa, KHÔNG đưa vào game. Cấm nói "ổn" khi chưa có số. Chi tiết: `DECISIONS.md` mục 31/12.
 
+### ĐO HẾT RỒI MỚI RÁP (chủ game nhắc lại nhiều lần, 02/01/2027, BẮT BUỘC)
+Mỗi khi chủ game gửi hình mới, KHÔNG chạm vào `game/` trước khi đủ bảng số này. Đo một phần rồi ráp là phạm luật.
+1. Cỡ đầu so khung đứng, lệch ≤3 %; các khung trong cùng tấm lệch nhau ≤3 %; cả so với khung đứng TRƯỚC và SAU nó trong chuỗi động tác.
+2. Vai, cổ, thân. 3. Tay: dài, số ngón, vũ khí. 4. Chân: đùi, cẳng, hông tới gót so khung đi, lệch ≤10 % (quá thì nói rõ số).
+5. Giày, quần, giáp, phụ kiện đúng mẫu đã chốt. 6. Độ sáng, đậm màu, độ nét so khung đứng.
+7. Chân chạm đất cùng một đường. 8. Mép bị cắt, mảnh rời, dấu sao Gemini, viền nền sót. 9. Cỡ trong trận so main và quái khác.
+Công cụ: đóng gói THỬ ra thư mục tạm, chạy `cong_cu/claude/phuc_ma/do_hinh_moi.py` (mục 1, 6, 7, 8), các mục còn lại đo trên lưới phóng to rồi ghi số. Báo bảng kết quả cho chủ game trong cùng tin nhắn.
+
 ## Đồng phát triển (chủ game 31/12)
 Ý chủ game đưa ra là đề xuất. Claude phải xét: hay thì duyệt, không hợp thì loại hoặc sửa, và nói rõ lý do ngắn gọn cho chủ game hiểu. Không gật theo mọi ý.
 

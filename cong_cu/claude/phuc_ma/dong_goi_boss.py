@@ -23,8 +23,8 @@ import os
 DE=[]
 for t in 'DE':  # khung chuyển tiếp 12-15, 16-19 (bản *_sach đã gỡ sao); tỉ lệ so tấm A theo khoảng cách hai giày
     if os.path.exists(P+t+'_sach.png'):DE+=[(u,za/.925) for u in o4(t+'_sach',None)]
-HUC=[(u,za/.925/1.40) for u in o4('F',None)]  # 20-23 chạy húc; cỡ đầu đo SIFT so tấm E = 1,40
-F=[(u,za) for u in A]+[(u,zb) for u in B]+[(u,zb) for u in C[:3]]+[(X,zc)]+DE+HUC+[(o4('G_sach',None)[0],za/.925/0.986)]  # 24 co tay gai lấy đà húc (tấm G, chỉ dùng khung 1)
+HUC=[(u,za/.925/1.37/.7954) for u in o4('F',(1032,744,34))]  # 20-23 chạy húc (tấm sửa chân 02/01); cỡ đầu đo SIFT: 1,37 cho đầu bằng khung đứng, x 0,7954 vì ảnh nhỏ hơn bản cũ
+F=[(u,za) for u in A]+[(u,zb) for u in B]+[(u,zb) for u in C[:3]]+[(X,zc)]+DE+HUC+[(o4('G_sach',None)[0],za/.925/1.025)]  # 24 co tay gai lấy đà húc (tấm G, chỉ dùng khung 1)
 rec=[];x=y=h=0;T=Image.new('RGBA',(2048,2400))
 for i,(u,z) in enumerate(F):
     u=u[:,::-1];b=bb(u);c=u[b[1]:b[3],b[0]:b[2]];w,hh=round(c.shape[1]*z),round(c.shape[0]*z);s=thu(c,w,hh)
