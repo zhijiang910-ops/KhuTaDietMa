@@ -96,19 +96,20 @@ Soi lại theo nguồn (chủ game nhắc 02/01): Hậu Khanh không cần sửa
 
 **Chủ game chốt: GIỮ bia đá, và dùng bia làm BINH KHÍ** (tháo xuống cầm đập). Bỏ ý cương xoa. Chiêu đề xuất, chưa chốt: (1) Trấn Hải: tháo bia khỏi lưng giơ cao rồi nện thẳng xuống, vòng chấn lan ra, nước Hoàng Tuyền phun theo vết nứt; (2) quật xích: nắm xích quăng bia một vòng quanh người; (3) dựng bia trước mặt làm khiên, chặn đòn phía trước, phải vòng ra sau; (4) cuồng nộ: bia nứt, ba chữ cổ sáng vàng. Khi vẽ khung cần hai kiểu: bia trên lưng và bia trong tay.
 
-**Cỡ người (chủ game hỏi 02/01):** không nguồn nào ghi Doanh Câu cao lớn hơn ba tổ kia; chỉ ghi thân cứng, khó hủy, có bài còn tả gầy như thịt khô. Đề xuất, chờ chủ game: Doanh Câu BÈ và nặng nhất nhưng cao ngang Hậu Khanh, Hạn Bạt (khoảng 240 px); Tướng Thần cao nhất (khoảng 270 px) vì là thân xác Hống, trùm cuối.
+**Cỡ người CHỦ GAME CHỐT 02/01:** Hậu Khanh 240 px, Hạn Bạt 240, **Doanh Câu 260**, **Tướng Thần 285** (đo từ đỉnh đầu tới chân, chưa kể bia, cờ, đĩa, sừng). Chỉ là tỉ lệ phóng khi ráp, KHÔNG cần vẽ lại. Cả vật thần cao khoảng 280-320 px, 42-47 % chiều cao màn 956x440 (zoom 0,647). Lưu ý: các ảnh ghép thử trước đây phóng to hơn trong trận khoảng 1,5 lần; so tương quan giữa các con vẫn đúng.
 
 ## Tin 2b: sửa Doanh Câu · kèm DOANH_CAU_DE_NGHI_CHOT.png
 ```
-Ảnh kèm là DOANH CÂU bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN: thân bè, dáng đứng, cỡ đầu, mũ trụ, râu tóc, TẤM BIA ĐÁ sau lưng và xích buộc bia, tay trái người xem nắm xích, đai, vạt giữa, đao gãy trên vai, hà biển, màu sắc, nét vẽ, khung hình. CHỈ SỬA năm chỗ:
+Ảnh kèm là DOANH CÂU bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN: thân bè, dáng đứng, cỡ đầu, mũ trụ, râu tóc, TẤM BIA ĐÁ sau lưng và xích buộc bia, tay trái người xem nắm xích, đai, vạt giữa, đao gãy trên vai, hà biển, nét vẽ, khung hình. CHỈ SỬA sáu chỗ:
 
-1. VÒNG CÙM THỪA: bên dưới cổ tay trái người xem đang có một cái cùm lơ lửng không dính vào đâu. Bỏ nó đi. Mỗi cổ tay chỉ một vòng cùm với hai ba mắt xích đứt.
-2. NGỰC: bỏ vết chém chéo. Thay bằng vết MÓP tròn lớn như bị chùy nện mà không thủng, vì thân y cứng như sắt, không gì chém vào được.
+1. VÒNG CÙM THỪA: bên dưới cổ tay trái người xem có một cái cùm lơ lửng không dính vào đâu, bỏ nó đi. Mỗi cổ tay chỉ một vòng cùm với hai ba mắt xích đứt.
+2. NGỰC: bỏ vết chém chéo, thay bằng vết MÓP tròn lớn như bị chùy nện mà không thủng, vì thân y cứng như sắt.
 3. VÁY GIÁP: bỏ mấy lỗ thủng, thay bằng vết móp nông.
-4. MẶT ra XÁC CHẾT hơn: má hóp sâu, gò má nhô, hốc mắt tối, da xám đen khô bọc xương, hai mắt vàng đục phát sáng. Vẫn mím môi căm uất, liếc xuống.
-5. DA mặt, tay ánh lạnh như SẮT ĐÚC, gân nổi như dây đồng, trong khe nứt ánh nước vàng đục rõ hơn một chút.
+4. MẶT ra XÁC CHẾT hơn: má hóp sâu, gò má nhô, hốc mắt tối, da xám đen khô bọc xương, hai mắt vàng đục phát sáng. Vẫn mím môi căm uất, liếc xuống. Da mặt và tay ánh lạnh như sắt đúc, khe nứt ánh nước vàng đục rõ hơn.
+5. ỦNG: đế mỏng, bỏ gót và viền đế dày kiểu giày hiện đại. Mũi cong giữ nguyên.
+6. VẢI VÀNG xỉn và tối hơn một chút, ngả nâu đất.
 
-Nền xám trơn #808080, trọn người kể cả bia, cách mép ít nhất 40 px, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
+Nền xám trơn #808080, trọn người kể cả bia, đỉnh bia cách mép trên ít nhất 40 px, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
 ```
 
 **02/01, chủ game:** hình mẫu chỉ để hình dung, PHẢI theo đúng miêu tả gốc. Hạn Bạt bản vòng mặt trời (`HAN_BAT_vong_mat_troi.png`, số đo đạt: đầu 1/7,3, mặt 33 px, sáng 63) không dùng vì vòng mặt trời, mão phượng là chế, thiếu mắt thứ ba. Mỗi tổ một kiểu sẹo: Hậu Khanh vết chém, tên cắm · Doanh Câu đao gãy, giáp móp · Hạn Bạt đồng chảy, cháy sém · Tướng Thần vết xích, đinh phong ấn.
