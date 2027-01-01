@@ -83,18 +83,19 @@ Vẽ từ bản "VẼ MỚI, ảnh 1 là khuôn" (không phải bản liệt kê
 
 Soi lại theo nguồn (chủ game nhắc 02/01): Hậu Khanh không cần sửa (dải tang, tang bào: tự để tang cho mình vì chết không ai chôn). Doanh Câu có lỗi vẽ thật: cùm thừa lơ lửng dưới cổ tay trái người xem; vết chém ngực và lỗ thủng trái với "da sắt"; thiếu cương xoa đầu quỷ (một bản ghi); bia đá là chế, giữ làm dấu bị đày giữ Minh Hải.
 
+**Chủ game chốt: GIỮ bia đá, và dùng bia làm BINH KHÍ** (tháo xuống cầm đập). Bỏ ý cương xoa. Chiêu đề xuất, chưa chốt: (1) Trấn Hải: tháo bia khỏi lưng giơ cao rồi nện thẳng xuống, vòng chấn lan ra, nước Hoàng Tuyền phun theo vết nứt; (2) quật xích: nắm xích quăng bia một vòng quanh người; (3) dựng bia trước mặt làm khiên, chặn đòn phía trước, phải vòng ra sau; (4) cuồng nộ: bia nứt, ba chữ cổ sáng vàng. Khi vẽ khung cần hai kiểu: bia trên lưng và bia trong tay.
+
 ## Tin 2b: sửa Doanh Câu · kèm DOANH_CAU_DE_NGHI_CHOT.png
 ```
-Ảnh kèm là DOANH CÂU bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN: thân bè, dáng đứng, cỡ đầu, mũ trụ, râu tóc, bia đá và xích buộc bia, đai, vạt giữa, đao gãy trên vai, hà biển, màu sắc, nét vẽ, khung hình. CHỈ SỬA sáu chỗ:
+Ảnh kèm là DOANH CÂU bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN: thân bè, dáng đứng, cỡ đầu, mũ trụ, râu tóc, TẤM BIA ĐÁ sau lưng và xích buộc bia, tay trái người xem nắm xích, đai, vạt giữa, đao gãy trên vai, hà biển, màu sắc, nét vẽ, khung hình. CHỈ SỬA năm chỗ:
 
-1. TAY BÊN TRÁI người xem: thôi nắm xích, nắm cây CƯƠNG XOA ĐẦU QUỶ, binh khí của y trong truyền thuyết: đinh ba bằng sắt đen cao hơn đầu một chút, cổ xoa đúc hình mặt quỷ há miệng, ba mũi nhọn chĩa lên, chống thẳng xuống đất ngay bên cạnh người. Cán vừa tay, không to quá, không che thân.
-2. VÒNG CÙM THỪA: bên dưới cổ tay trái người xem đang có một cái cùm lơ lửng không dính vào đâu. Bỏ nó đi. Mỗi cổ tay chỉ một vòng cùm với hai ba mắt xích đứt.
-3. NGỰC: bỏ vết chém chéo. Thay bằng vết MÓP tròn lớn như bị chùy nện mà không thủng, vì thân y cứng như sắt, không gì chém vào được.
-4. VÁY GIÁP: bỏ mấy lỗ thủng, thay bằng vết móp nông.
-5. MẶT ra XÁC CHẾT hơn: má hóp sâu, gò má nhô, hốc mắt tối, da xám đen khô bọc xương, hai mắt vàng đục phát sáng. Vẫn mím môi căm uất, liếc xuống.
-6. DA mặt, tay ánh lạnh như SẮT ĐÚC, gân nổi như dây đồng, trong khe nứt ánh nước vàng đục rõ hơn một chút.
+1. VÒNG CÙM THỪA: bên dưới cổ tay trái người xem đang có một cái cùm lơ lửng không dính vào đâu. Bỏ nó đi. Mỗi cổ tay chỉ một vòng cùm với hai ba mắt xích đứt.
+2. NGỰC: bỏ vết chém chéo. Thay bằng vết MÓP tròn lớn như bị chùy nện mà không thủng, vì thân y cứng như sắt, không gì chém vào được.
+3. VÁY GIÁP: bỏ mấy lỗ thủng, thay bằng vết móp nông.
+4. MẶT ra XÁC CHẾT hơn: má hóp sâu, gò má nhô, hốc mắt tối, da xám đen khô bọc xương, hai mắt vàng đục phát sáng. Vẫn mím môi căm uất, liếc xuống.
+5. DA mặt, tay ánh lạnh như SẮT ĐÚC, gân nổi như dây đồng, trong khe nứt ánh nước vàng đục rõ hơn một chút.
 
-Nền xám trơn #808080, trọn người kể cả bia và cương xoa, cách mép ít nhất 40 px, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
+Nền xám trơn #808080, trọn người kể cả bia, cách mép ít nhất 40 px, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
 ```
 
 **02/01, chủ game:** hình mẫu chỉ để hình dung, PHẢI theo đúng miêu tả gốc. Hạn Bạt bản vòng mặt trời (`HAN_BAT_vong_mat_troi.png`, số đo đạt: đầu 1/7,3, mặt 33 px, sáng 63) không dùng vì vòng mặt trời, mão phượng là chế, thiếu mắt thứ ba. Mỗi tổ một kiểu sẹo: Hậu Khanh vết chém, tên cắm · Doanh Câu đao gãy, giáp móp · Hạn Bạt đồng chảy, cháy sém · Tướng Thần vết xích, đinh phong ấn.
