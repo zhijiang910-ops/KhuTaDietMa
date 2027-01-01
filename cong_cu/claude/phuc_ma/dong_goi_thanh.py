@@ -41,6 +41,14 @@ else:
 src=A[y0:y1,232:700];l=src.mean(1,keepdims=True);src=l+(src-l)*.9;m=np.concatenate([src,src[:,::-1]],1);t=np.clip((m@np.array([.45,.5,.05]))/190,0,1);r=np.zeros_like(A)
 mau=np.dstack([np.interp(t,[0,.35,.7,1],M_) for M_ in([24,88,166,226],[4,7,20,78],[4,8,18,52])]);r[y0:y1,xl:xr]=np.tile(mau,(1,2,1))[:,:xr-xl]
 luu(r[Y0:Y0+H,X0:X0+W],mem(v)[Y0:Y0+H,X0:X0+W],'tb_ruot_do',(0,y0-Y0-2,W,y1-Y0+2))
+# 4 màu (chủ game duyệt): cam dọn quái | tím Thủ Lĩnh, Hung Linh | đỏ máu Trùm | đỏ đen nứt vàng Đại Hung
+mau=np.dstack([np.interp(t,[0,.35,.7,1],M_) for M_ in([16,48,92,160],[5,15,36,98],[28,76,138,204])]);r=np.zeros_like(A);r[y0:y1,xl:xr]=np.tile(mau,(1,2,1))[:,:xr-xl];luu(r[Y0:Y0+H,X0:X0+W],mem(v)[Y0:Y0+H,X0:X0+W],'tb_ruot_tim',(0,y0-Y0-2,W,y1-Y0+2))
+rg=np.random.default_rng(5);hh,ww=y1-y0,xr-xl
+def nh_(sx,sy):return np.array(Image.fromarray(rg.random((max(3,hh//sy+2),ww//sx+2)).astype('float32')).resize((ww,hh),Image.BICUBIC))
+n1=nh_(46,18)*.7+nh_(17,9)*.3;nut=np.clip(1-abs(n1-.5)/.028,0,1)**1.3;n2=nh_(23,11);nut=np.maximum(nut,np.clip(1-abs(n2-.5)/.03,0,1)*.45);toa=np.array(Image.fromarray((nut*255).astype('uint8')).filter(ImageFilter.GaussianBlur(3.5))).astype(float)/255
+tt=np.tile(t,(1,2))[:,:ww];khoi_=np.linspace(1.15,.55,hh)[:,None]
+mau=np.dstack([(22+62*tt)*khoi_+toa*170+nut*120,(3+7*tt)*khoi_+toa*44+nut*150,(3+6*tt)*khoi_+toa*8+nut*46]);mau[1:4]+=np.array([46,16,10])
+r=np.zeros_like(A);r[y0:y1,xl:xr]=mau;luu(r[Y0:Y0+H,X0:X0+W],mem(v)[Y0:Y0+H,X0:X0+W],'tb_ruot_dh',(0,y0-Y0-2,W,y1-Y0+2))
 # xóa vệt cam còn sót ở mép ống nửa trái
 for a0,a1 in((246,254),(303,313)):
     n=B[a0:a1,760:1060].copy();n=np.concatenate([n,n[:,::-1]],1);B[a0:a1,232:728]=n[:,:496]
