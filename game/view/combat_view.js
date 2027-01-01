@@ -35,7 +35,7 @@ KT.createCombatView = function (V, bus) {
 
   on('hit.impact', ({ e, o, sx, sy }) => {
     const P = V.P, G = V.G;
-    if (o.src === 'g' && P.form === 'god' && P.god.def.look === 'wukong' && !V.LOWFX && G.t - (e._wkh || 0) > 0.18 && room(capS()) && V.vok('wk_hit')) { e._wkh = G.t; V.fx({ k: 'sp', s: 'wk_hit', x: e.x + rnd(-5, 5), y: e.y - e.r * 1.3, sc: e.boss ? 1 : 0.6, T: 0.45 }); }
+    if (o.src === 'g' && P.form === 'god' && P.god.def.look === 'wukong' && !V.LOWFX && G.t - (e._wkh || 0) > 0.18 && room(capS())) { e._wkh = G.t; V.fx({ k: 'nk', g: 'trung', x: e.x, y: e.y - e.r * 1.2, fx: e.x < sx ? -1 : 1, sc: e.boss ? 0.5 : 0.3, T: 0.22 }); }
     if (o.src !== 'h') return;
     V.sfx('sword_hit', 0.2, 0.07);
     /* chớp trăng vàng chung: không dùng cho Trảm Yêu, Quyền, Mao Sơn */

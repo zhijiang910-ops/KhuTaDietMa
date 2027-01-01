@@ -244,3 +244,5 @@ HÀNG 3:
 ```
 
 **Bước 6 đạt:** `KHI_CON_6.png`, đã ráp (`NK.khi`, `khi_con.webp`). Không cho cầm gậy.
+
+**Bảng A, B đạt (`VFX_A.png`, `VFX_B.png`)**, đã ráp (`cong_cu/claude/ngo_khong_vfx.py`, `NK.hieu`, `nkfx`). Đã xóa `wk_arc/hit/slash/thrust/roar/stomp/whirl/aura_fire`. Còn chờ bảng C để bỏ `wk_cloud/puff/puff2/crack`. Khỉ con: 3 con (trước 5), nhỏ 16%, tổng sát thương giữ.
