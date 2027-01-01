@@ -133,6 +133,7 @@ Mỗi khi chủ game gửi hình mới, KHÔNG chạm vào `game/` trước khi 
 2. Vai, cổ, thân. 3. Tay: dài, số ngón, vũ khí. 4. Chân: đùi, cẳng, hông tới gót so khung đi, lệch ≤10 % (quá thì nói rõ số).
 5. Giày, quần, giáp, phụ kiện đúng mẫu đã chốt. 6. Độ sáng, đậm màu, độ nét so khung đứng.
 7. Chân chạm đất cùng một đường. 8. Mép bị cắt, mảnh rời, dấu sao Gemini, viền nền sót. 9. Cỡ trong trận so main và quái khác.
+**Mỗi khung mỗi tư thế, phải NỘI SUY, không so bề cao hay khung bao thô:** lấy cỡ đầu làm thước; đo từng đoạn xương theo khớp (vai-khuỷu-cổ tay, hông-gối-gót) chứ không đo thẳng từ đầu tới chân; khớp bị áo che thì suy ra từ đai lưng và chiều đùi, ghi rõ là ước; chi chĩa về phía người xem thì hình NGẮN lại là đúng, nhưng DÀI hơn khung chuẩn thì chắc chắn sai. Đầu ngửa hoặc cúi thì so bề ngang mặt, mũ, không tin số khớp tự động khi dưới khoảng 20 điểm.
 Công cụ: đóng gói THỬ ra thư mục tạm, chạy `cong_cu/claude/phuc_ma/do_hinh_moi.py` (mục 1, 6, 7, 8), các mục còn lại đo trên lưới phóng to rồi ghi số. Báo bảng kết quả cho chủ game trong cùng tin nhắn.
 
 ## Đồng phát triển (chủ game 31/12)
