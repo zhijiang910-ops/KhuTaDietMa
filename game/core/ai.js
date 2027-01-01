@@ -67,11 +67,13 @@ function caiSteer(e,mx,my){/* né vật cản: thử xoay ±45°/±90° khi phí
  e._av=-s;return[-my*s,mx*s]}
 function caiTick(dt){/* mỗi khung, trước vòng updEnemy: cấp Melee/Ranged Attack Token */
  const C=caiS();if(!C||!caiOn())return;const mi=caiMiX(C);
- const tm=X.CAI_CFG.meleeTok[mi],rf=X.CAI_CFG.rangedFire[mi];let hm=0,hr=0,amc=0;const cand=[];
+ let tm=X.CAI_CFG.meleeTok[mi],gq=0;const ep=X.CAI_CFG.ep,rf=X.CAI_CFG.rangedFire[mi];let hm=0,hr=0,amc=0;const cand=[];
  for(const e of X.G.enemies){if(!e.dead&&!e._di&&!e.amG&&!e.boss)amc+=caiCost(e.type);if(e.dead||!e._cai)continue;
+  if(ep&&e._caiM&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<ep.R)gq++;
   if(e._tk){if(e.st==='wind'||e._tkT>0){hm++;if(e.st!=='wind'){e._tkT-=dt;if(e._tkT<=0)e._tk=false}}else e._tk=false}
   if(e._tr){if(e.st==='wind')hr++;else e._tr=false}
   if(e._caiM&&!e._tk&&e.st==='move'&&e.stun<=0&&!(e.rec>0)&&e.cd<=0){const d=Math.hypot(X.P.x-e.x,X.P.y-e.y);if(d<(X.ET[e.type].tam?tamDanh(e)+130:e.r+X.P.r+100))cand.push([d,e])}}
+ if(ep)tm=Math.max(tm,Math.min(ep.max[mi],Math.ceil(gq*ep.ti)));/* bầy càng đông càng nhiều con lao vào cùng lúc, không đứng chờ lượt (chủ game 02/01) */
  if(hm<tm&&cand.length){cand.sort((a,b)=>a[0]-b[0]);for(let i=0;i<cand.length&&hm<tm;i++){cand[i][1]._tk=true;cand[i][1]._tkT=2.2;hm++}}
  if((X.MAPS[X.G.cfg.map]||{}).lon)for(const e of X.G.enemies){/* map lớn: chạy bỏ xa thì quái hiện lại ngoài mép màn hình, không mất mạng nào */if(e.dead||e.dummy||e._di||e._bay||e._lao||Math.hypot(e.x-X.P.x,e.y-X.P.y)<(e.boss?1700:1250))continue;const q=edgePos();e.x=q.x;e.y=q.y;e.kx=e.ky=0;e._px=null;e._qx=null}
  X.G._amC=amc;C.tm=hm;C.rf=hr;C.maxTm=Math.max(C.maxTm,hm);C.maxRf=Math.max(C.maxRf,hr);C.rfMax=rf;C.tmMax=tm}
@@ -86,13 +88,13 @@ function caiMelee(e,dt,d,ux,uy,dx,dy,art){/* trả [mx,my]; Aggro ≠ Attack Ran
  const C=caiS(),T=X.ET[e.type].tam?tamDanh(e):0,atkR=T?T:e.r+X.P.r+18;let mx=0,my=0;
  if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){/* đòn có thể HỤT nếu người chơi đã rời vùng/hướng trúng */
    const reach=T?T+24:e.r+X.P.r+26,a=Math.atan2(X.P.y-e.y,X.P.x-e.x),ok=Math.hypot(X.P.x-e.x,X.P.y-e.y)<=reach&&Math.abs(X.angDiff(a,e.aAng))<1.15;
-   e.st='move';e.rec=rng.range('ai',X.CAI_CFG.rec[0],X.CAI_CFG.rec[1]);e.cd=rng.range('ai',0.9,1.6);e._tk=true;e._tkT=e.rec;/* giữ token hết hồi chiêu để tránh đòn nối đòn */
-   emit('foe.strike',{e,hit:ok});if(ok){X.hurtPlayer(e.dmg,e);C.hit++;e.contact=0.6}else{C.whiff++;emit('foe.whiff',{e})}}
+   e.st='move';e.rec=rng.range('ai',X.CAI_CFG.rec[0],X.CAI_CFG.rec[1]);{const q=X.CAI_CFG.ep;e.cd=q?rng.range('ai',q.cd[0],q.cd[1]):rng.range('ai',0.9,1.6)}e._tk=true;e._tkT=e.rec;/* giữ token hết hồi chiêu để tránh đòn nối đòn */
+   emit('foe.strike',{e,hit:ok});if(ok){X.hurtPlayer(e.dmg*(X.CAI_CFG.ep&&!e.ta?X.CAI_CFG.ep.st:1),e);C.hit++;e.contact=0.6}else{C.whiff++;emit('foe.whiff',{e})}}
   return[0,0]}
  if(e.rec>0){e.rec-=dt;return T?(d>T+40?[ux,uy]:[0,0]):[-ux*0.25,-uy*0.25]}
  if(e._tk&&d<=atkR+8&&e.cd<=0){e.st='wind';e.stT=art?Math.max(X.CAI_CFG.wind[0],art.anims.attack.impact/1000):rng.range('ai',X.CAI_CFG.wind[0],X.CAI_CFG.wind[1]);e.aAng=Math.atan2(dy,dx);return[0,0]}
  if(e._tk&&T&&d<T+90){const h=theoHong(e,T-6);mx=h[0];my=h[1]}else if(e._tk){mx=ux;my=uy}else{/* chờ lượt: Surround — giữ vòng quanh người chơi theo slot riêng, không chồng lên nhau */
-  const ring=T?T+44+(e._sl%3)*24:e.r+X.P.r+54+(e._sl%3)*24;e._sa+=e.side*dt*0.22;
+  const ep=X.CAI_CFG.ep,ring=(T||e.r+X.P.r+10)+(ep?ep.vong+(e._sl%3)*ep.nac:44+(e._sl%3)*24);e._sa+=e.side*dt*0.22;
   if(d>ring+40){const tx=X.P.x+Math.cos(e._sa)*ring-e.x,ty=X.P.y+Math.sin(e._sa)*ring-e.y,td=Math.hypot(tx,ty)||1;mx=tx/td;my=ty/td;if(d>ring*3){mx=ux;my=uy}}
   else if(d<ring-18){mx=-ux*0.5;my=-uy*0.5}else{mx=-uy*0.3*e.side;my=ux*0.3*e.side}}
  /* Separation mềm: đẩy ra khỏi quái lân cận (tái dùng lưới enemiesIn) */
