@@ -83,3 +83,13 @@ Tên phái chốt (chủ game 01/01): **Phục Ma Tự** (nhân vật là đệ 
 
 ### Tranh sảnh v3 (`SANH_gpt_v3.png`, 01/01): CHƯA CHỐT, chủ game mới gửi để tham khảo
 Còn phải sửa: bùa cứng như ván, thành phía sau mái còn lành, cửa thiếu vết cào/ván phồng, tường phải trống. Ý tương tác đã đề xuất (chưa duyệt): cổng rách bùa rồi mở; đàn nến xanh, khói xoáy, thái cực sáng; cầu đèn lồng đung đưa, đốm sáng vào rừng, bóng trắng biến mất.
+Chủ game (01/01): bỏ ba bóng trắng, thay bằng đốm ma trơi. Ma trơi làm ĐỘNG bằng code, tranh để trống rừng tre (vẽ sẵn thì đứng im và trùng với đốm động). Bấm Lịch Luyện: ma trơi dẫn đường qua cầu vào rừng.
+
+### Prompt sảnh v4 (kèm SANH_gpt_v3.png)
+Sửa tiếp đúng bức tranh đính kèm. GIỮ NGUYÊN bố cục, góc nhìn, ánh sáng, nét vẽ, tông xanh thép lạnh và vị trí mọi thứ. Khổ ngang 1536x1024. CHỈ sửa 5 chỗ sau:
+1. Rừng tre: xóa ba bóng người áo trắng. Lối mòn trong rừng để trống, tối và sâu hun hút, sương mỏng.
+2. Hai lá bùa trên cổng: đang cứng như hai tấm ván. Vẽ lại thành GIẤY đen cũ, mỏng, dán chéo chữ X: mặt giấy nhăn và phồng nhẹ theo thớ cửa, mép rách và cháy sém không đều, một góc bong khỏi cửa và cong lên. Hai lá không giống hệt nhau. Giữ chữ "敕令", cột phù chú và ấn đỏ, nét như cọ viết tay, chỗ đậm chỗ khô mực.
+3. Cánh cửa: thêm ba vết cào dài, sâu, chéo qua mặt gỗ và vài tấm ván phồng, nứt ra ngoài như bị húc từ bên trong. Cửa vẫn đóng kín.
+4. Tòa thành phía sau: các mái nhà đang còn lành. Đổi thành phế tích: mái sập trơ xà gỗ, lầu gãy nửa, tháp nghiêng, tường cháy đen, vẫn chìm trong sương và nhỏ so với Ma Hoàng.
+5. Tường bên phải sau hai bệ đá: bớt phẳng. Một đoạn đỉnh tường sụt thấp, vết nứt lớn, rễ cây khô bám, ít gạch vỡ dưới chân. Tường không thủng. Hai bệ đá giữ nguyên, mặt trên trống.
+Cấm: thêm người, ma, đốm lửa, đèn, bùa mới, đầu lâu, máu, chữ khác, logo, khung. Không làm tranh sáng lên.
