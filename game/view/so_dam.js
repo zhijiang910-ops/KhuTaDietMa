@@ -31,6 +31,7 @@ const S = KT.soDam = {
     }
     return ra.reverse();/* số quan trọng vẽ sau cùng, nằm trên */
   },
-  y: (n, zs) => n.y - Math.max(0, n.t - n.w) * 34 * zs/* còn gộp thì đứng yên, hết mới trôi lên */
+  tran: null,/* {x0,x1,y} mép dưới thanh tiến độ: số không chui ra sau thanh */
+  y(n, zs) { const y = n.y - Math.max(0, n.t - n.w) * 34 * zs, q = S.tran; return q && n.x > q.x0 && n.x < q.x1 ? Math.max(y, q.y + S.co(n) * zs * 0.85) : y; }/* còn gộp thì đứng yên, hết mới trôi lên */
 };
 })(typeof window !== 'undefined' ? window : globalThis);
