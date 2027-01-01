@@ -33,9 +33,10 @@
       if (e._ks !== s + n) { e._ks = s + n; e._k0 = e.stT; } u = e._k0 > 0 ? 1 - e.stT / e._k0 : 1;
       if (s === 'gam') return u < 0.16 ? 15 : 8;
       if (s === 'quy') return 10;
-      if (s === 'wind') return n === 'dap' ? (u < 0.28 ? 12 : u < 0.86 ? 4 : 13) : n === 'phun' ? (u < 0.12 ? 0 : 15) : E && u < 0.3 ? 16 : E && u > 0.86 && n === 'cao' ? 17 : 6;
+      if (s === 'huc') return [2, 19, 3, 19][Math.floor(G.t / 0.095) % 4];/* tạm dùng khung bước, chờ 4 khung chạy húc */
+      if (s === 'wind') return n === 'dap' ? (u < 0.28 ? 12 : u < 0.86 ? 4 : 13) : E && u < 0.3 ? 16 : E && u > 0.86 && n === 'cao' ? 17 : 6;
       if (s === 'lao') return E && e._laoB && e._laoB.t < 0.1 ? 17 : 7;
-      if (s === 'thu') return n === 'dap' ? (u < 0.55 ? 5 : 14) : n === 'phun' ? (u < 0.8 ? 9 : 14) : E && u > 0.5 ? 18 : 7;
+      if (s === 'thu') return n === 'dap' ? (u < 0.55 ? 5 : 14) : n === 'huc' ? 14 : E && u > 0.5 ? 18 : 7;
       return null;
     } };
   /* Sư Tử Đá (Chó Đá Giữ Làng), bộ 19 khung, đóng gói bằng dong_goi_su_tu.py (script tự ghi khối này). goc: từ đất tới bờm */

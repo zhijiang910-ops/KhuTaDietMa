@@ -311,3 +311,20 @@ Tấm 2, 3: dùng lại LUẬT trên, sáu dáng lấy ở 10c (ống tay áo qu
 
 ### 10g. Huyết Thi Vương ÁO MÃNG bản trùm (02/01, `HUYET_THI_VUONG_ao_mang.png`, `_mat_do.png`), vẽ từ prompt 10 đầu tiên
 Ghép trong trận cao 200 px: Claude đánh giá đẹp và rõ hình hơn trùm đang dùng, đề nghị ĐỔI; chờ chủ game quyết. Sáng 57 (bằng trùm cũ). Ý dùng cả hai ảnh: bình thường không mắt, còn 40 % máu cuồng nộ thì mắt đỏ bật lên. Đổi thì cần khoảng 20 khung (4 đòn giữ nguyên: đập, cào, lao, phun máu), trùm cũ để dành Bí Cảnh.
+
+### 11b. Huyết Thi Tướng Quân (tên mới của trùm Hoang Thôn), TẤM F: 4 khung chạy húc · kèm HUYET_THI_VUONG_CHOT.png (ảnh 1) và HUYET_THI_VUONG_E_sach.png (ảnh 2)
+Trong game cú húc đang mượn khung đi bộ 2/19/3/19. Mảng `huc` ở `quai_moi.js`.
+```
+Ảnh 1 là nhân vật đã chốt. Ảnh 2 là một tấm khung cũ của nó, lấy làm chuẩn cỡ người, nét vẽ và cách xếp lưới. Giữ Y NGUYÊN thiết kế, gương mặt, mão có cánh, tỉ lệ, màu. Vẽ 4 khung nó CHẠY HÚC về bên TRÁI, lưới 2 cột x 2 hàng, 4 ô bằng nhau.
+
+Ở CẢ BỐN khung, phần thân trên gần như giữ nguyên một thế: người đổ gập về trước, đầu cúi thấp, CÁNH TAY KHỔNG LỒ gập khuỷu che ngang trước mặt và ngực như tấm khiên, khuỷu và cẳng tay có gai xương chĩa thẳng sang trái để húc. Mắt đỏ nhìn qua phía trên cẳng tay. Tay nhỏ vung ra sau. Áo choàng và dây xích bay thẳng ra sau về bên phải.
+
+Chỉ hai chân và độ nhấp nhô của thân thay đổi:
+(1) chân GẦN người xem đạp mạnh ra trước, chạm đất, chân XA duỗi thẳng phía sau.
+(2) chân GẦN chống thẳng dưới thân, chân XA co gối đưa lên, thân ở chỗ thấp nhất.
+(3) chân XA đạp mạnh ra trước, chạm đất, chân GẦN duỗi thẳng phía sau.
+(4) chân XA chống thẳng dưới thân, chân GẦN co gối đưa lên, thân ở chỗ thấp nhất.
+Khung 1 và 3 phải thấy rõ hai chân đổi chỗ. Bước chạy dài và nặng, không phải đi bộ.
+
+Bốn hình cùng cỡ đầu và cỡ thân, bàn chân chống đất nằm trên cùng một đường ngang trong mỗi hàng. Trọn người, tay và áo choàng trong ô, cách mép ô ít nhất 30 px, không đụng hình bên cạnh. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng, không bụi, không vệt chuyển động, không hiệu ứng. Độ phân giải cao nhất.
+```

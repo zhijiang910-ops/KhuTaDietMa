@@ -6390,7 +6390,7 @@ html body #inv .ipf.v3 .ipDetPanel #ipAct#ipAct .cbtns .btn.khoaB.on{color:#ffc9
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/ngo_khong.js?v=0201b"></script><script src="view/lo_luyen.js?v=0201k"></script><script src="view/quai_moi.js?v=0201d"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0201c"></script><script src="core/ai.js?v=0201t"></script><script src="core/player.js?v=0201b"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101b5"></script><script src="view/combat_view.js?v=0201d"></script>
+<script src="view/ngo_khong.js?v=0201b"></script><script src="view/lo_luyen.js?v=0201k"></script><script src="view/quai_moi.js?v=0201h"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0201c"></script><script src="core/ai.js?v=0201h"></script><script src="core/player.js?v=0201b"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101b5"></script><script src="view/combat_view.js?v=0201h"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -6517,8 +6517,8 @@ for(const[nm,fill,op]of[['flash','#fff','source-in'],['dark','rgba(14,20,30,.85)
 function chEnsure(h){if(!h||h._ld||!h.lazy)return;h._ld=1;if(h.id.startsWith('hero_')){/* 01/01/2027 nhân vật duy nhất là Phục Ma (view/hero_pm.js); hình cũ đã xóa, chỉ giữ số đo khung */h.ok=true;h.hand=null;return}const w=i=>{PENDING.add(i);const dn=()=>PENDING.delete(i);i.addEventListener('load',dn);i.addEventListener('error',dn)};w(h.img);h.img.src=h._src;setTimeout(()=>preDecode(h.img),0);if(h.hand&&h._hsrc){w(h.hand);h.hand.src=h._hsrc}}
 /* 25/11: quái tải theo map/tầng (chủ game "làm quái tải theo map trước"): mỗi sheet quái tốn bộ nhớ gấp 4 nên chỉ tải loại sẽ xuất hiện */
 function needMons(types){if(window.QM){QM.load(types,PENDING)}for(const t of types){const m=ESPR[t];if(m)chEnsure(CH[m[0]])}}
-/* tên trùm theo map (chủ game 31/12: trùm Hoang Thôn là Huyết Thi Vương) */
-function bossTen(){let m='';try{m=G&&G.route?(G.rmap||curMap()):''}catch(e){}return /^(amdia|ht_)/.test(m)?'Huyết Thi Vương':'Ngưu Ma Vương'}
+/* tên trùm theo map (chủ game 31/12: trùm Hoang Thôn là Huyết Thi Tướng Quân) */
+function bossTen(){let m='';try{m=G&&G.route?(G.rmap||curMap()):''}catch(e){}return /^(amdia|ht_)/.test(m)?'Huyết Thi Tướng Quân':'Ngưu Ma Vương'}
 function coHinh(t){return !!(ESPR[t]||window.QM&&QM.co(t))}
 function monPending(t){if(window.QM&&QM.co(t))return true;const m=ESPR[t];if(!m)return false;const h=CH[m[0]];if(!h||h.failed)return false;if(!h.ok){chEnsure(h);return true}return false}
 function monsForFloor(f){const F=amFloor(f);return F?[...new Set([...F.pool,'elite',...F.eliteT,...F.guards])]:[]}
@@ -8318,7 +8318,7 @@ const ROUTE_MOBS={
   ['dieuyeu','daxoa','daxoa','cottinh','trinhsat','cotduc']
  ]
 };
-if(!PARITY){ROUTE_MOBS.amdia=MAP1_REMAKE;ET.choda={name:'Chó Đá Giữ Làng',hp:58,spd:165,dmg:13,r:17,xp:3,armor:8,ai:'charger',vo:1,voL:215,voT:0.34};ET.htv=Object.assign({},ET.boss,{name:'Huyết Thi Vương',spd:78,r:50,kc:118,htv:1})}
+if(!PARITY){ROUTE_MOBS.amdia=MAP1_REMAKE;ET.choda={name:'Chó Đá Giữ Làng',hp:58,spd:165,dmg:13,r:17,xp:3,armor:8,ai:'charger',vo:1,voL:215,voT:0.34};ET.htv=Object.assign({},ET.boss,{name:'Huyết Thi Tướng Quân',spd:78,r:50,kc:118,htv:1})}
 const ELITES=[0,0,0,0,1,1,2,2,3,0];
 /* 07/12 S2: khóa cũ -> khóa chuẩn (dữ liệu lưu cũ: cp.mods, bí tịch...). dmgW,dmgM -> atk; wDmg -> atkPct */
 const AKEY={dmgW:'atk',dmgM:'atk',wDmg:'atkPct'};const AK=k=>AKEY[k]||k;
@@ -14685,7 +14685,7 @@ const EXPEDITION_META={
  amdia:{
   chap:'Chương I',lv:'Cấp 1–10',weather:'Đêm Mưa Âm Khí',climateTag:'🌧 Mưa Lạnh Nghĩa Trang',
   recCp:[0,850,1350,2100,3100,4400],
-  eliteName:'Một con trong bầy hóa Tinh Anh',bossName:'Huyết Thi Vương',
+  eliteName:'Một con trong bầy hóa Tinh Anh',bossName:'Huyết Thi Tướng Quân',
   forkA:'Suối Ấm Ven Núi (Hồi huyết, quái giảm 28%)',
   forkB:'Quỷ Môn Trại (+2 Tinh Anh, rơi thêm Tuyết Sâm)',
   mobs:['Người Giấy','Cương Thi','Vại Ma','Kẻ Dắt Xác','Ma Nữ Áo Trắng','Đèn Lồng Ma'],
@@ -14810,7 +14810,7 @@ const LL_HOI=[
  {n:'Hồi IV',t:'Thiên Địa Đại Kiếp',maps:['thiencung','huyethai','maouyen'],lockAlpha:1}
 ];
 const LL_MAP={
- amdia:{n:'Hoang Thôn Nghĩa Địa',lv:'Lv 1–15',boss:'Huyết Thi Vương',d:'Thi biến nơi nghĩa địa, dấu vết ai đó vận chuyển xác.',race:[['linh',50],['thi',35],['ta',15]],drop:['g0','soul'],pal:['#0d141d','#19283a','#2b435e','#7ad4ff']},
+ amdia:{n:'Hoang Thôn Nghĩa Địa',lv:'Lv 1–15',boss:'Huyết Thi Tướng Quân',d:'Thi biến nơi nghĩa địa, dấu vết ai đó vận chuyển xác.',race:[['linh',50],['thi',35],['ta',15]],drop:['g0','soul'],pal:['#0d141d','#19283a','#2b435e','#7ad4ff']},
  mieu:{n:'Cổ Miếu Hoang',lv:'Lv 15–30',boss:'Huyết Nhục La Hán',d:'Tà giáo làm ổ trong cổ miếu bỏ hoang.',race:[['ta',40],['linh',30],['thi',20],['yeu',10]],drop:['g0','g1','tome'],pal:['#140d18','#24162c','#3c2648','#d48aff']},
  tuyetson:{n:'Tuyết Sơn Cổ Đạo',lv:'Lv 30–45',boss:'Tuyết Nữ Huyết Lệ',d:'Đèo tuyết giữ manh mối đầu tiên về Trấn Sinh.',race:[['yeu',45],['thi',35],['linh',20]],drop:['g1','sam','lien'],pal:['#0b1522','#182b40','#2d4a66','#bfe6ff']},
  vancomieu:{n:'Vạn Cổ Miêu Cương',lv:'Lv 45–60',boss:'Vạn Độc Cổ Mẫu',d:'Đất trùng cổ, nơi Cổ Đường nuôi độc.',race:[['yeu',65],['thi',20],['quy',15]],drop:['g1','g2','duoc'],pal:['#0e1a10','#1d3220','#35502e','#9cff7a']},

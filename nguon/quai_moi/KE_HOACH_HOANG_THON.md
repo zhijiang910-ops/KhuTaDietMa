@@ -71,3 +71,7 @@ Map 1 chốt 5 quái thường + Thủ Lĩnh + trùm. Đèn Lồng Ma và Ván Q
 - Quái mỗi ải: 1 Người Giấy, Cương Thi, Chó Đá · 2 Cương Thi, Chó Đá, Vại Ma · 3 Người Giấy, Cương Thi, Ma Nữ · 4 Người Giấy, Kẻ Dắt Xác, Vại Ma, Ma Nữ, Thủ Lĩnh · 5 boss, Người Giấy, Cương Thi, Chó Đá.
 - Boss đủ 20 khung, tấm D (12-15) và E (16-19) đã ráp. Chân mọi khung được khóa một chỗ. **Luật chủ game: chuyển động bằng khung vẽ, không bóp, nghiêng, dịch hình bằng code.**
 - Bóng tiếp đất nướng sẵn trong ảnh đồ vật (`dong_goi_vat.py` hàm `bong`). Nền đất mới `V2_dat` (`nen_dat.py`) đã vào map; quanh sào huyệt boss có máu khô thấm đất. Mảng rải nền 12 món đã vào (`dong_goi_mang.py`). HÌNH MAP 1 ĐÃ ĐỦ. Việc kế: chiêu Q F C V của Phục Ma.
+
+## 02/01/2027 · Đổi vai trùm (chủ game chốt)
+- Trùm Hoang Thôn đổi tên **Huyết Thi Tướng Quân** (Claude đặt, chủ game cho chọn tên "... Tướng Quân"). Bỏ phun máu, thêm **húc** (`huc` trong `huyetThi`): báo 1,05 giây, chạy tới 820 px, 125% công, hất văng ~137 px; đâm nhà/cây/mép map thì choáng 1,7 giây. Kiểm `remake/boss_huc.js`. Đòn còn: đập, cào, lao, húc. Số TẠM.
+- Con áo mãng đỏ (`HUYET_THI_VUONG_ao_mang*.png`) = **Doanh Câu**, một trong Tứ Tổ Cương Thi (Doanh Câu, Hậu Khanh, Hạn Bạt, Tướng Thần), Bí Cảnh mới, làm SAU Hoang Thôn. Mang theo đòn phun máu + vũng huyết độc (`G.vung`, `bphun`, `remake/vung_doc.js`); mắt đỏ bật khi cuồng nộ.

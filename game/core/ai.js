@@ -247,7 +247,7 @@ function updEnemy(e,dt){
   X.hurtPlayer(e.dmg*(big?1.5:1),e);e.contact=0.9;if(big&&!(X.P.ward&&X.P.ward.kbi)&&!(X.psOn()&&X.psBanner())&&!(X.dhOn()&&X.P.pf.ty_pas4&&X.tyVOn())&&!X.tcFort()){X.P.kx+=ux*-400;X.P.ky+=uy*-400}
  }
 }
-/* Huyết Thi Vương, boss Hoang Thôn (số TẠM). dap đập đất · cao cào quét · lao lao tới cào · phun phun máu để lại vũng làm chậm.
+/* Huyết Thi Tướng Quân (tên cũ Huyết Thi Vương), boss Hoang Thôn (số TẠM). Đòn phun máu + vũng độc để dành cho Doanh Câu (Bí Cảnh): cơ chế G.vung còn trong combat.js, VFX bphun còn trong quai_moi.js. dap đập đất · cao cào quét · lao lao tới cào · huc chạy thẳng tới húc.
    Còn 70% máu: gầm gọi hai quan tài hồi máu (hồi tối đa 15%, 16 giây); phá đủ hai cái thì boss quỵ, đó là lúc dồn sát thương. Còn 40%: cuồng nộ, ra đòn dồn hơn, gọi thêm quân.
    Mọi sát thương đi qua G.haz nên vùng đỏ báo trước luôn đúng vùng trúng; chạm người không mất máu. */
 function huyetThi(e,dt,d,ux,uy,dx,dy){
@@ -257,11 +257,18 @@ function huyetThi(e,dt,d,ux,uy,dx,dy){
   else if(e._quanT<=0){for(const b of s){b.dead=true;b.bt=0}e._quan=null}
   else{const h=Math.min(e.mhp*0.008*s.length*dt,e.mhp*0.15-e._hoi,e.mhp-e.hp);if(h>0){e.hp+=h;e._hoi+=h;e._hoiT-=dt;if(e._hoiT<=0){e._hoiT=0.55;emit('htv.hoi',{e,quan:s})}}}}
  if(e.st==='lao'){const L=e._laoB;L.t+=dt;const u=Math.min(1,L.t/L.T),q=1-(1-u)*(1-u);e.x=L.x0+(L.x1-L.x0)*q;e.y=L.y0+(L.y1-L.y0)*q;if(u>=1){e.st='thu';e.stT=0.5;emit('htv.lao',{e})}return[0,0]}
+ if(e.st==='huc'){/* chủ game 02/01: cánh tay to che trước ngực, chạy thẳng tới húc. Húc trúng thì hất văng; đâm vào nhà, cây, đá thì choáng */
+  const H=e._huc;H.t+=dt;const v=680*Math.min(1,0.35+H.t*2.6)*dt,nx=e.x+C(e.aAng)*v,ny=e.y+N(e.aAng)*v;
+  if(H.di>90&&caiSolid(nx+C(e.aAng)*58,ny+N(e.aAng)*34,20)||nx<70||nx>X.AW-70||ny<110||ny>X.AH-50){e._huc=null;e.st='quy';e.stT=1.7;emit('htv.dam',{e});return[0,0]}
+  e.x=nx;e.y=ny;H.di+=v;emit('htv.huc',{e,dt});
+  if(!H.trung&&Math.hypot(X.P.x-e.x-C(e.aAng)*34,(X.P.y-e.y-N(e.aAng)*34)*1.15)<72+X.P.r){H.trung=1;if(!(X.P.inv>0||X.P.hidden>0)){X.P.kx+=C(e.aAng)*1100;X.P.ky+=N(e.aAng)*900;emit('htv.hucTrung',{e})}X.hurtPlayer(e.dmg*1.25,e)}
+  if(H.di>=H.len){e._huc=null;e.st='thu';e.stT=0.6}
+  return[0,0]}
  if(e.st==='wind'){e.stT-=dt;if(e.stT>0)return[0,0];
   if(e._don==='lao'){const g=Math.max(30,e._len-120);e._laoB={x0:e.x,y0:e.y,x1:X.clamp(e.x+C(e.aAng)*g,80,X.AW-80),y1:X.clamp(e.y+N(e.aAng)*g,120,X.AH-60),t:0,T:0.3};e.st='lao';return[0,0]}
   if(e._don==='cao'){e.kx+=C(e.aAng)*260;e.ky+=N(e.aAng)*260}
-  if(e._don==='phun'){G.vung=G.vung||[];for(let i=0;i<3;i++)G.vung.push({x:e.x+C(e.aAng)*(150+i*120),y:e.y+N(e.aAng)*(150+i*120),r:66+i*10,t:-0.12*i,T:7})}
-  e.st='thu';e.stT=e._don==='phun'?0.65:0.55;return[0,0]}
+  if(e._don==='huc'){e._huc={t:0,di:0,len:e._len,trung:0};e.st='huc';emit('htv.huc',{e,bat:1});return[0,0]}
+  e.st='thu';e.stT=0.55;return[0,0]}
  if(e.st==='gam'||e.st==='quy'||e.st==='thu'){e.stT-=dt;if(e.stT<=0){const g=e.st;e.st='move';e.cd=g==='thu'?rng.range('ai',0.9,1.5)*k:0.6}return[0,0]}
  if(!e._gam&&e.hp<e.mhp*0.7){e._gam=1;e.st='gam';e.stT=1.6;e._quan=[];e._quanT=16;e._hoi=0;e._hoiT=1;
   for(const s of[-1,1]){let x=e.x,y=e.y;for(const r of[270,230,330,190,390]){x=X.clamp(e.x+s*r,120,X.AW-120);y=X.clamp(e.y+30*s,160,X.AH-100);if(X.validPos(x,y,40))break}
@@ -269,13 +276,13 @@ function huyetThi(e,dt,d,ux,uy,dx,dy){
   emit('htv.gam',{e});return[0,0]}
  if(!e.enr&&e.hp<e.mhp*0.4){e.enr=true;e.st='gam';e.stT=1.1;emit('boss.enrage',{e,name:D.name});for(let i=0;i<6;i++){const a=i*X.TAU/6+0.4;G.spawnQ.push({x:X.clamp(e.x+C(a)*300,40,X.AW-40),y:X.clamp(e.y+N(a)*230,60,X.AH-40),type:i%3?'cuongthi':'giaynhan',t:0.8+i*0.12,phu:1})}return[0,0]}
  if(Math.abs(dx)>6)e.f=dx<0?-1:1;
- if(e.cd<=0&&d<560){const r=rng.ai();let mv=d<200?(r<0.45?'dap':r<0.88?'cao':'phun'):d<330?(r<0.4?'phun':r<0.8?'lao':'dap'):r<0.6?'lao':d<460?'phun':'lao';
-  if(mv===e._don&&rng.ai()<0.6)mv={dap:'cao',cao:'dap',phun:'lao',lao:'phun'}[mv];
+ if(e.cd<=0&&d<640){const r=rng.ai();let mv=d<200?(r<0.48?'dap':r<0.92?'cao':'huc'):d<330?(r<0.45?'lao':r<0.8?'huc':'dap'):r<0.7?'huc':'lao';
+  if(mv===e._don&&rng.ai()<0.6)mv={dap:'cao',cao:'dap',huc:'lao',lao:'huc'}[mv];
   const a=e.aAng=Math.atan2(dy,dx);e._don=mv;e.st='wind';
   if(mv==='dap'){const q=X.clamp(d,90,150);e.stT=0.95*k;hz({kind:'circle',x:e.x+ux*q,y:e.y+uy*q,r:150,T:e.stT,dmg:e.dmg*1.1,don:'dap'});if(e.enr)hz({kind:'circle',x:e.x+ux*q,y:e.y+uy*q,r:270,ring:160,T:e.stT+0.55,dmg:e.dmg*0.75,don:'vong'})}
   else if(mv==='cao'){e.stT=0.75*k;hz({kind:'cone',r:235,ang:a,sp:2,T:e.stT,dmg:e.dmg,don:'cao'})}
   else if(mv==='lao'){e._len=Math.min(540,d+100);e.stT=0.85*k;hz({kind:'line',ang:a,len:e._len,w:120,T:e.stT,dmg:e.dmg*1.05,don:'lao'})}
-  else{e.stT=0.85*k;hz({kind:'line',ang:a,len:440,w:116,T:e.stT,dmg:e.dmg*0.75,don:'phun'})}
+  else{/* húc: lấy đà lâu, chạy xa; vùng đỏ chỉ báo đường, sát thương tính lúc thân nó chạm người */e._len=Math.min(820,d+280);e.stT=Math.max(0.85,1.05*k);hz({kind:'line',ang:a,len:e._len+40,w:128,T:e.stT,dmg:0,don:'huc'})}
   return[0,0]}
  return d>D.kc+16?[ux,uy]:[0,0];
 }
