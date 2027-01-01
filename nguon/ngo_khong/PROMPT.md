@@ -124,7 +124,7 @@ Không vẽ lông bay, không vẽ luồng gió.
 Ảnh 1536x1024, 3 cột 2 hàng, nền xanh thuần #00FF00 phẳng, không kẻ ô. Mỗi nhân vật nằm gọn trong ô, không lấn sang ô bên. Không dùng xanh lá trên người. Không bụi, không vệt, không hào quang, không bóng dưới chân, không chữ.
 ```
 
-**Ráp vào trận (01/01/2027):** `cong_cu/claude/ngo_khong_dong_goi.py` gom MASTER, `DANH_6`, `CHAY_6` thành `game/assets_v2/ngo_khong/atlas.webp` (+ `gay.webp` cho X, R; `ui/ava_wukong.webp`), in số đo khung để dán vào `game/view/ngo_khong.js`. Khỉ con cũng dùng hình này thu nhỏ. Bảng phép về: lưu `PHEP_6.png` + `PHEP_6.neo.json` (6 cặp hông x, đất y), chạy lại, dán số; khung 13–18 tự bật. Tạm: bay mây dùng dáng nhảy, gọi gậy dùng dáng giơ gậy. Hào quang lửa pixel cũ đã bỏ. VFX `wk_*` còn kiểu pixel.
+**Ráp vào trận (01/01/2027):** `cong_cu/claude/ngo_khong_dong_goi.py` gom MASTER, `DANH_6`, `CHAY_6` thành `game/assets_v2/ngo_khong/atlas.webp` (+ `gay.webp` cho X, R; `ui/ava_wukong.webp`), in số đo khung để dán vào `game/view/ngo_khong.js`. Khỉ con KHÔNG dùng hình này (chủ game: phải là khỉ con thật, không phải phân thân). Bảng phép về: lưu `PHEP_6.png` + `PHEP_6.neo.json` (6 cặp hông x, đất y), chạy lại, dán số; khung 13–18 tự bật. Tạm: bay mây dùng dáng nhảy, gọi gậy dùng dáng giơ gậy. Hào quang lửa pixel cũ đã bỏ. VFX `wk_*` còn kiểu pixel.
 
 **Kết quả bước 4:** `PHEP_6.png` đạt, bản vẽ lại lần 2 (gậy dựng thẳng, ô cưỡi mây lệch ~3 px), đã ráp: thổi lông 4 nhịp, cưỡi mây, chỉ trời.
 
@@ -157,4 +157,29 @@ HÀNG 3, gậy đâm thẳng sang PHẢI:
 Trong mỗi hàng, ba ô là một hiệu ứng nối tiếp nhau: đường cong, tâm bầu dục và điểm trúng nằm đúng cùng một chỗ trong ô như ảnh 2.
 
 Ảnh 1536x1024, 3 cột 3 hàng đều nhau, nền đen tuyệt đối #000000 phẳng, không kẻ ô. Mỗi hiệu ứng nằm gọn trong ô, cách mép ô ít nhất 20 px, không lấn ô bên. Không quầng sáng phủ rộng, không sương mờ nền.
+```
+
+## Bước 6: khỉ con (chiêu thổi lông)
+Khỉ con thật, không phải Ngộ Không thu nhỏ: không giáp, không vòng kim cô, không lông trĩ, không gậy. Cao trong trận ~55 px (Ngộ Không ~118). Đính kèm `PHEP_6.png` (mẫu nét, màu lông).
+
+```
+Ảnh đính kèm là Tôn Ngộ Không trong game của tôi, chỉ dùng làm mẫu NÉT VẼ: viền đen dày, tô mảng bóng rõ, màu lông nâu vàng, góc nhìn nghiêng. KHÔNG vẽ lại nhân vật này.
+
+Vẽ bảng dáng của một chú KHỈ CON, loại khỉ nhỏ tinh nghịch sinh ra từ nhúm lông Ngộ Không thổi ra. Nó là con khỉ thật, còn nhỏ, KHÔNG phải Ngộ Không thu nhỏ.
+
+Khỉ con: đầu to tròn bằng gần nửa chiều cao, mặt hồng đào hình trái tim, mắt to đen láy, hai tai tròn vểnh, chỏm lông dựng trên đầu, thân nhỏ gọn phủ lông nâu vàng cùng màu lông Ngộ Không, bụng lông nhạt hơn, tay chân ngắn, bàn tay bàn chân trần màu hồng đào, đúng một cái đuôi dài cong. Chỉ đeo một khăn đỏ nhỏ buộc quanh cổ, đuôi khăn ngắn phía sau.
+KHÔNG giáp, KHÔNG vòng vàng trên đầu, KHÔNG lông trĩ, KHÔNG áo quần, KHÔNG giày, KHÔNG găng, KHÔNG gậy hay vũ khí nào.
+
+Sáu dáng, cùng một con khỉ, cùng cỡ đầu, cùng khăn, đều nhìn nghiêng quay mặt sang PHẢI:
+Ô 1 ĐỨNG: ngồi chồm hổm trên hai chân sau, hai tay chống nhẹ trước mặt, mắt láo liên, miệng cười hở răng nanh nhỏ.
+Ô 2 CHẠY DUỖI: chạy bằng bốn chân, hai tay vươn tới trước, hai chân sau đạp ra sau, thân duỗi dài, đuôi kéo dài phía sau.
+Ô 3 CHẠY CO: chạy bằng bốn chân, hai chân sau thu lên sát hai tay, lưng cong lên, đuôi cong cao.
+Ô 4 NHẢY VỒ: cả người rời khỏi mặt đất lao sang phải, hai tay giơ cao trước mặt xòe móng, miệng há to hét.
+Ô 5 CÀO: đứng trên hai chân, người chồm tới, tay GẦN người xem vung cào từ trên xuống trước mặt, tay xa co sau, nhe răng.
+Ô 6 CẮN: đứng trên hai chân, cổ rướn tới trước ngoạm, răng nghiến, hai tay nắm chặt phía trước như đang bám lấy địch.
+
+Mỗi dáng đúng hai tay, hai chân, mỗi bàn tay năm ngón rõ ràng. Ô 2, 3, 5, 6 bàn chân chạm cùng một đường đất; không vẽ đường đất.
+Khỉ nhỏ nên nét phải đơn giản, mảng màu lớn, không vẽ từng sợi lông li ti, để thu nhỏ vẫn đọc được mặt và tay.
+
+Ảnh 1536x1024, 3 cột 2 hàng, nền xanh thuần #00FF00 phẳng, không kẻ ô. Mỗi con nằm gọn trong ô, không lấn ô bên. Không dùng xanh lá trên người. Không bụi, không vệt, không bóng, không chữ.
 ```
