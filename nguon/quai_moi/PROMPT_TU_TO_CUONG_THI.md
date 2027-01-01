@@ -73,53 +73,50 @@ Y là đại tướng khỏe và được trọng nhất của Hoàng Đế, tr�
 Vừa đủ, không thêm nữa: KHÔNG vỡ nát, không lộ thân, không rách thêm áo. Vết to rõ để còn thấy khi người chỉ cao 240 px. Nhìn vào phải nghĩ "đánh bao nhiêu trận mà vẫn đứng đó", không phải "kẻ thua trận". Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
 ```
 
-## Tin 2: Doanh Câu · kèm HAU_KHANH_CHOT.png
+**02/01, chủ game CHỌN tạo hình của bản đầu** (bia đá, vòng mặt trời, mặt nạ sừng + vương bào), bỏ hướng cương xoa / mắt thứ ba / gạc thần thụ. Các chi tiết đó mình chế, không có trong nguồn, nhưng thành bộ rất hợp Hậu Khanh.
+Đo mẫu 1 (đầu/cao · mặt px ở cỡ trận · sáng thân · rộng x cao px): Hậu Khanh chốt 1/6,3 · 38 · 71 · 200x308 | Doanh Câu 1/8,2 · 29 · 76 · 197x285 | Hạn Bạt 1/11,9 · 20 · 95 · 184x290 | Tướng Thần (cao 270) 1/7,7 · 35 · 72 · 234x291. Hung Thi sáng 56.
+
+## Tin 2: sửa Doanh Câu · kèm DOANH_CAU_mau1.png (ảnh 1) và HAU_KHANH_CHOT.png (ảnh 2)
 ```
-Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Giáp áo còn gần như NGUYÊN và uy nghi, nhưng mang SẸO của ngàn trận: móp, chém, mẻ góc, xỉn cũ. Nhìn là hiểu đã đánh vô số trận mà không ai phá nổi nó. Không lành bóng như mới, cũng không rách nát tả tơi.
-NGƯỜI THỨ HAI: DOANH CÂU, danh hiệu MINH THI. Tướng của Hoàng Đế, cãi lệnh nên bại trận trước Xi Vưu, bị giáng xuống canh Hoàng Tuyền Minh Hải. Ôm bất mãn dưới đáy biển chết, y nhập hồn với tàn hồn thần thú Hống, thần lực hóa thành thi khí, thân thể cứng không gì phá nổi. Gân đồng xương sắt.
-- Dáng: khối BÈ NGANG đồ sộ như cổng thành, vai cực rộng, ngực dày, hai tay to BẰNG NHAU, hai chân trụ ngắn và vững. Đứng yên, nặng ngàn cân.
-- VẬT THẦN: cây CƯƠNG XOA ĐẦU QUỶ khổng lồ, đinh ba bằng thép đen cao hơn người, cổ xoa đúc hình đầu quỷ há miệng ngậm ba mũi nhọn, một mũi mẻ nhẹ. Chống thẳng xuống đất bằng một tay, mũi chĩa lên trời, ở xa người, không che thân.
-- Mặt: xác khô vuông, xương hàm to, gò má nhô, miệng mím chặt đầy căm uất, không gào. Hai mắt vàng đục như đèn dưới đáy nước. Râu tóc đen bết nước. Mũ đồng cổ kiểu nhà Thương, trước trán đúc mặt thú, không cánh, không sừng.
-- Da: xám đen như sắt đúc, bóng lạnh, gân nổi như dây đồng. Có vết nứt dài, trong khe ánh nước vàng của Hoàng Tuyền.
-- Áo: giáp da thú dày sơn đen khâu tấm sắt to, ngâm nước ngàn năm nên gỉ nâu, hà biển và rong khô bám dày. Khố và vạt vải vàng đất.
-- VẾT CHIẾN TRẬN: giáp còn nguyên khối, chỉ móp và hằn vài vết chém dài; một góc giáp vai bị mẻ. Một lưỡi đao gãy quằn còn mắc ở vai, vì chém vào người y thì ĐAO gãy chứ người không sao. Cổ tay còn vòng cùm của kẻ bị đày.
-- Màu: đen sắt, nâu gỉ, vàng đục. Ánh sáng trong vết nứt: vàng đục. Không đỏ, không xanh đồng.
+Ảnh 1 là DOANH CÂU bạn đã vẽ, tôi chọn tạo hình này. Ảnh 2 là HẬU KHANH đã chốt: chuẩn cỡ đầu, độ tối, độ khô của mặt, mức sẹo trên giáp. Vẽ lại ảnh 1 thành bản dùng trong trận, chỉ cao 240 px. GIỮ NGUYÊN tạo hình: thân bè như cổng thành, tấm bia đá đầu rồng cõng trên lưng, xích sắt, giáp mặt thú, vải vàng đất, mũ trụ tròn, râu tóc đen, tay nắm xích, màu sắc. Chỉ sửa:
+1. ĐẦU TO THÊM khoảng một phần ba, bằng 1/6 chiều cao người (đang 1/8). Râu và mũ to theo.
+2. MẶT ra XÁC CHẾT: da sắt khô bọc xương, má hóp, hốc mắt sâu. Cằm hạ xuống, mắt NHÌN XUỐNG kẻ trước mặt, hai mắt vàng đục sáng rõ. Miệng mím, căm uất.
+3. SẸO NGÀN TRẬN, vừa đủ như ảnh 2: một vết chém dài chéo giáp ngực, một góc giáp vai mẻ, vài tấm váy giáp móp, một lưỡi đao gãy quằn còn mắc ở vai, cổ tay có vòng cùm. Giáp vẫn nguyên khối, không vỡ nát.
+4. BỚT CHI TIẾT NHỎ: hoa văn nhỏ trên tay giáp và váy giáp bỏ gần hết, giữ mặt thú ở ngực và hoa văn vai thật to. Hà biển gom thành ba cụm lớn. Vải vàng xỉn tối hơn.
+5. GIÀY đang có đế dày như giày hiện đại: đổi thành ủng da cổ đế mỏng, mũi hơi cong, bọc tấm sắt.
+Ảnh vuông, độ phân giải cao nhất, trọn người kể cả vật thần, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
-## Tin 3: Hạn Bạt · kèm HAU_KHANH_CHOT.png
+## Tin 3: sửa Hạn Bạt · kèm HAN_BAT_mau1.png (ảnh 1) và HAU_KHANH_CHOT.png (ảnh 2)
 ```
-Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Giáp áo còn gần như NGUYÊN và uy nghi, nhưng mang SẸO của ngàn trận: móp, chém, mẻ góc, xỉn cũ. Nhìn là hiểu đã đánh vô số trận mà không ai phá nổi nó. Không lành bóng như mới, cũng không rách nát tả tơi.
-NGƯỜI THỨ BA: HẠN BẠT, danh hiệu HỎA THI. Con gái Hoàng Đế, trong Sơn Hải Kinh là người MẶC ÁO XANH. Nàng xuống trần làm tạnh mưa bão của Xi Vưu, thắng trận rồi kiệt thần lực không về trời được, ở đâu thì nơi đó không mưa, nên bị chính cha mình xua đi. Nước trong người mất dần, thân thể KHÔ QUẮT, hơi nóng tỏa ra làm đất nứt ngàn dặm. Là nữ thần bị bỏ rơi, không phải nữ quỷ.
-- Dáng: NỮ, cao, gầy khô, thẳng, oai nghiêm như tượng thờ, chân gần như không chạm đất. Mạnh bằng uy chứ không bằng cơ bắp.
-- VẬT THẦN: chính bộ ÁO XANH của thần: hai tay áo rộng khổng lồ và các dải lụa bị hơi nóng thổi BỐC NGƯỢC LÊN cao quá đầu, xòe hai bên như ngọn lửa xanh sẫm. Đây là điểm nhận dạng, vẽ bằng vải chứ không phải lửa.
-- Đầu: theo cổ thư, đỉnh đầu có MỘT CON MẮT. Vẽ một mắt dọc mở lớn ngay trên trán sát đỉnh đầu, rực cam. Tóc dài khô cháy, rụng thưa lộ da đầu, bốc ngược lên theo hơi nóng. Mão phượng đồng nhỏ xỉn đen.
-- Mặt: xác khô của một nữ thần, xương mặt thanh tú còn nhận ra, má hóp, hốc mắt sâu, buồn và khinh người, không há miệng. Da khô nứt từng mảng như ruộng hạn, trong khe nứt ánh than hồng. Hai mắt rực cam.
-- Áo: xiêm y màu XANH LAM CỔ đã xỉn vì tro, kín đáo, vài nếp lớn, gấu cháy thành than. Đai ngọc cổ.
-- VẾT CHIẾN TRẬN: giáp đồng nhỏ che ngực còn nguyên, có một vết chém sâu và vài chỗ cháy xém; đai ngọc rạn; gấu một ống tay áo cháy sém. Kín đáo, không hở hang.
-- Hai tay: một tay buông, một tay ngửa ra trước ngang ngực, lòng bàn tay nứt lộ than đỏ.
-- Màu: xanh lam cổ, tro xám, đen than. Ánh sáng trong vết nứt: cam than. Không lửa bốc thành ngọn.
+Ảnh 1 là HẠN BẠT bạn đã vẽ, tôi chọn tạo hình này. Ảnh 2 là HẬU KHANH đã chốt: chuẩn cỡ đầu, độ tối, độ khô của mặt, mức sẹo trên giáp. Vẽ lại ảnh 1 thành bản dùng trong trận, chỉ cao 240 px. GIỮ NGUYÊN tạo hình: vòng mặt trời đồng đen có chim ba chân sau lưng, mão phượng, áo xanh nhiều lớp, đai mặt ngọc, dải lụa bay, dáng lơ lửng, tay ngửa nứt than. Chỉ sửa:
+1. ĐẦU TO GẦN GẤP ĐÔI, bằng 1/6 chiều cao người (đang 1/12), mão to theo. Thân và váy rút ngắn lại cho cân. Khi cao 240 px phải thấy rõ mặt.
+2. MẶT ra XÁC KHÔ của một nữ thần: da xám nứt như ruộng hạn, má hóp, hốc mắt sâu, khe nứt ánh than hồng; vẫn nhận ra nét thanh tú. Cằm hạ xuống, mắt rực cam NHÌN XUỐNG, buồn và khinh người.
+3. TỐI LẠI: đang sáng nhất bộ. Áo xanh xỉn đi vì tro, phần viền trắng ngà thành xám tro, gấu cháy đen nhiều hơn.
+4. VÒNG MẶT TRỜI: chỉ còn năm con chim ba chân, to hơn, nổi rõ; bỏ hoa văn chìm ở lòng vòng, thay bằng vết nứt than hồng to và rõ. Vòng không cắt mép ảnh.
+5. SẸO vừa đủ như ảnh 2: vòng đồng mẻ một mảng nhỏ ở viền, giáp vai có một vết chém, một ống tay áo cháy sém. Kín đáo, không hở hang.
+6. BỚT NẾP ÁO: còn khoảng một nửa, nếp to và rõ. Chân không để trần, quấn lụa cháy sém.
+Ảnh vuông, độ phân giải cao nhất, trọn người kể cả vật thần, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
-## Tin 4: Tướng Thần · kèm HAU_KHANH_CHOT.png
+## Tin 4: sửa Tướng Thần · kèm TUONG_THAN_mau1.png (ảnh 1) và HAU_KHANH_CHOT.png (ảnh 2)
 ```
-Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Giáp áo còn gần như NGUYÊN và uy nghi, nhưng mang SẸO của ngàn trận: móp, chém, mẻ góc, xỉn cũ. Nhìn là hiểu đã đánh vô số trận mà không ai phá nổi nó. Không lành bóng như mới, cũng không rách nát tả tơi.
-NGƯỜI THỨ TƯ: TƯỚNG THẦN, danh hiệu HUYẾT THI, trùm CUỐI CÙNG. Thần thú HỐNG, hung thú ăn được não rồng, bị phong ấn; ba phần hồn tách ra nhập vào ba người kia, còn lại THÂN XÁC không hồn không phách. Một NHÁNH THẦN THỤ cắm vào cái xác, ăn sâu vào trong, hòa làm một rồi chiếm lấy nó: thành Tướng Thần. Bất tử, hút máu để sống. To nhất và quyền uy nhất, ba người kia phải cúi đầu.
-- Dáng: khổng lồ, thân thú đứng hai chân thẳng lưng như một vị VUA, vai rộng nhất bộ, hai tay dài quá gối buông thong thả, eo thon, chân dài chắc, nhìn ra được là rất nhanh.
-- VẬT THẦN: NHÁNH THẦN THỤ khô đen mọc xuyên từ trong lưng và vai ra, vươn cao quá đầu xòe thành một bộ GẠC khổng lồ như vương miện. Rễ cây quấn quanh ngực, cánh tay và ăn vào dưới da. Trong thớ gỗ có mạch máu đỏ thẫm phát sáng rất mảnh chảy dồn về giữa ngực.
-- Mặt: nửa người nửa thú, khô và phẳng lặng như tượng, không giận không vui. Hai hốc mắt RỖNG ĐEN, không có mắt, vì nó không có hồn. Miệng khép. Tai dài nhọn. Bờm trắng xám dày từ đầu phủ xuống lưng.
-- Mình: da khô đen như đá, vài mảng vảy thú, xương và gân hằn lên. Xương sườn lộ, rễ cây đan qua như áo giáp.
-- Áo: quanh eo đai đồng lớn hình mặt thú và vạt vải đen mục. Cổ tay, cổ và eo còn mấy đoạn xích đồng phong ấn ĐÃ ĐỨT.
-- VẾT CHIẾN TRẬN: vài vết chém cũ trên ngực và tay đã được gỗ thần vá liền thành sẹo nổi, đầu một nhánh gạc nhỏ bị mẻ. Thân vẫn nguyên vẹn, nhìn là hiểu đánh mấy nó cũng lành.
-- Hai bàn tay to, vuốt đen dài, không cầm gì.
-- Màu: đen đá, nâu gỗ cháy, trắng xám, đồng cổ. Ánh sáng: đỏ thẫm, chỉ trong thớ gỗ và rễ. Không phải người cây xanh lá, không người sói, không quỷ sừng phương Tây, không răng nanh ma cà rồng.
+Ảnh 1 là TƯỚNG THẦN bạn đã vẽ, tôi chọn tạo hình này. Ảnh 2 là HẬU KHANH đã chốt: chuẩn cỡ đầu, độ tối, độ khô của mặt, mức sẹo trên giáp. Vẽ lại ảnh 1 thành bản dùng trong trận, chỉ cao 240 px. GIỮ NGUYÊN tạo hình: bờm trắng dài, cặp sừng đồ sộ, mặt nạ đồng, xương sườn ngoài ngực, da đen khắc văn đỏ, vương bào đen thêu rồng vàng khoác một vai, đai mặt thú, xích đứt treo chuông. Chỉ sửa:
+1. ĐẦU TO THÊM khoảng một phần tư, bằng 1/6 chiều cao người (đang gần 1/8). Cằm hạ xuống, mắt vàng NHÌN XUỐNG, sáng rõ.
+2. SỪNG đang kết thúc bằng đầu chim nên giống cái mũ. Đổi thành SỪNG THÚ THẬT mọc ra từ đầu, xương cổ khắc vân đồng, uốn cong y như vậy nhưng đầu sừng nhọn.
+3. SẸO NGÀN TRẬN: mặt nạ nứt một đường chéo, đầu một bên sừng mẻ nhẹ, một xương sườn ngoài bị chém hằn sâu, vương bào xé một đường lớn ở tà, vài vết chém cũ trên tay đã khép. Thân vẫn nguyên, không ai phá nổi.
+4. VĂN ĐỎ khắc trên da to hơn, ít hơn, sáng rõ, chảy dồn về giữa ngực.
+5. BỚT CHI TIẾT NHỎ: rồng thêu trên áo còn MỘT con thật to, viền hoa văn áo thưa lại, chuông còn ba cái. Da khô hằn gân và xương.
+6. GIÀY đang có đế dày như giày hiện đại: bỏ giày, thay bằng bàn chân thú to có vuốt đen, cổ chân đeo vòng đồng đứt xích.
+Ảnh vuông, độ phân giải cao nhất, trọn người kể cả vật thần, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
 ## Tra nguồn (Claude tự tìm 02/01/2027, chỉ đọc được đoạn trích vì mạng chặn trang gốc Trung Quốc)
 Chỉ Hạn Bạt có cổ thư; ba tổ kia là chuyện mạng/dã sử hiện đại, không nguồn nào tả mặt mũi. "Có" = nguồn ghi; "Chế" = mình nghĩ ra.
 - **Hậu Khanh.** Có: đại tướng khỏe, được trọng; 81 anh em Xi Vưu giết; phơi xác; dâng ba hồn bảy phách; sống lại trong xác tàn phá; biết bay; nguyền kẻ chết oan thành cương thi; không hút máu; bị Nữ Oa trừ. Chế: bảy lá cờ (ứng bảy phách), ba thẻ xương (ứng ba hồn), tóc trắng.
-- **Doanh Câu.** Có: cãi lệnh bại trận, bị giáng canh Hoàng Tuyền Minh Hải, bất mãn, nhập hồn Hống, thần lực thành thi khí, thân cứng vô cùng; một bản ghi "gân đồng xương sắt, cầm quỷ đầu cương xoa"; Hoàng Đế dùng kiếm Hiên Viên phá thân, đánh 49 ngày. Bản khác: thần biển bị máu Nữ Bạt nhiễm. Bỏ: bia đá cõng lưng (Claude chế).
-- **Hạn Bạt.** Có: Sơn Hải Kinh, Đại Hoang Bắc Kinh: mặc áo xanh, làm tạnh mưa, không về trời được, ở đâu không mưa, bị dời đi; Thần Dị Kinh: mắt trên đỉnh đầu, đi nhanh như gió, đất đỏ ngàn dặm; Ngọc Thiên dẫn sách khác: hói; tranh mộ Hán: tóc dài; dân gian: người khô quắt tỏa nhiệt; Tục Tử Bất Ngữ: xác hóa hạn bạt rồi hóa hống. Bỏ: vòng mặt trời đen (Claude chế).
-- **Tướng Thần.** Có: thân xác Hống, không hồn phách, nhánh thần thụ nhập vào chiếm thân, bất tử, hút máu, con cháu cũng không hồn. Hống: ăn não rồng, phun lửa. Bỏ: mặt nạ đồng, sừng, vương bào (Claude chế).
+- **Doanh Câu.** Có: cãi lệnh bại trận, bị giáng canh Hoàng Tuyền Minh Hải, bất mãn, nhập hồn Hống, thần lực thành thi khí, thân cứng vô cùng; một bản ghi "gân đồng xương sắt, cầm quỷ đầu cương xoa"; Hoàng Đế dùng kiếm Hiên Viên phá thân, đánh 49 ngày. Bản khác: thần biển bị máu Nữ Bạt nhiễm. Chế: bia đá cõng lưng (giữ, chủ game chọn).
+- **Hạn Bạt.** Có: Sơn Hải Kinh, Đại Hoang Bắc Kinh: mặc áo xanh, làm tạnh mưa, không về trời được, ở đâu không mưa, bị dời đi; Thần Dị Kinh: mắt trên đỉnh đầu, đi nhanh như gió, đất đỏ ngàn dặm; Ngọc Thiên dẫn sách khác: hói; tranh mộ Hán: tóc dài; dân gian: người khô quắt tỏa nhiệt; Tục Tử Bất Ngữ: xác hóa hạn bạt rồi hóa hống. Chế: vòng mặt trời đen (giữ, chủ game chọn).
+- **Tướng Thần.** Có: thân xác Hống, không hồn phách, nhánh thần thụ nhập vào chiếm thân, bất tử, hút máu, con cháu cũng không hồn. Hống: ăn não rồng, phun lửa. Chế: mặt nạ đồng, sừng, vương bào (giữ, chủ game chọn).
 - Giáp thời Thương: mũ đồng mặt thú, giáp thân bằng da.
 - Ý chiêu thêm: Hạn Bạt chạy nhanh như gió; Hậu Khanh làm quái chết đứng dậy; Tướng Thần cắm rễ hút máu, gỗ tự vá.
 
