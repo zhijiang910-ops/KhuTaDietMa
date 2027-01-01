@@ -93,3 +93,27 @@ Sửa tiếp đúng bức tranh đính kèm. GIỮ NGUYÊN bố cục, góc nhì
 4. Tòa thành phía sau: các mái nhà đang còn lành. Đổi thành phế tích: mái sập trơ xà gỗ, lầu gãy nửa, tháp nghiêng, tường cháy đen, vẫn chìm trong sương và nhỏ so với Ma Hoàng.
 5. Tường bên phải sau hai bệ đá: bớt phẳng. Một đoạn đỉnh tường sụt thấp, vết nứt lớn, rễ cây khô bám, ít gạch vỡ dưới chân. Tường không thủng. Hai bệ đá giữ nguyên, mặt trên trống.
 Cấm: thêm người, ma, đốm lửa, đèn, bùa mới, đầu lâu, máu, chữ khác, logo, khung. Không làm tranh sáng lên.
+
+### Prompt sảnh v5: góc nhìn `SANH_gpt_v3.png` (ảnh 1) + chi tiết `SANH_gpt_v4_goc_xeo.png` (ảnh 2)
+Chủ game thích ý bốn trấn ma điện xích Ma Hoàng ở tranh xéo, nhưng muốn góc nhìn chính diện của v3.
+Tao gửi 2 ảnh. ẢNH 1 là BỐ CỤC chuẩn. ẢNH 2 là CHI TIẾT và câu chuyện. Vẽ lại một tranh mới: đúng góc nhìn và vị trí của ảnh 1, với nội dung của ảnh 2. Khổ ngang 1536x1024.
+
+GÓC NHÌN (theo ảnh 1, bắt buộc): nhìn thẳng chính diện, tường và cổng nằm ngang song song với mép tranh, không xéo. Giữ đúng vị trí và cỡ của ảnh 1: rừng tre và cầu gỗ bên trái, đàn thờ ở khoảng 30% bề ngang, cổng lớn ở khoảng 60%, hai bệ đá ở khoảng 79% và 92%, chân tường và mép sân ở khoảng 72% chiều cao. Khoảng tường giữa đàn thờ và cổng để thoáng. Sân phía trước trống.
+
+MA HOÀNG (theo ảnh 1): giữ cỡ lớn, vị trí giữa trăng đỏ ngay trên cổng, mũ miện gãy, mặt nạ trứng không mắt mũi, vết nứt có một chấm sáng đỏ như con mắt hé nhìn, khói đen mảnh bốc ngược lên.
+
+BỐN TRẤN MA ĐIỆN (ý từ ảnh 2, làm rõ hơn): bốn tòa tháp điện cổ nhiều tầng mái đứng trên bốn đỉnh núi sau tường, hai bên trái và hai bên phải Ma Hoàng, hai tòa xa nhỏ hơn và hai tòa gần lớn hơn. Từ mỗi tòa có một sợi xích sắt khổng lồ kéo căng vào người Ma Hoàng: hai sợi khóa vai, hai sợi khóa ngực. Xích phải nối thật ở cả hai đầu: một đầu quấn quanh thân tháp, một đầu siết vào Ma Hoàng. Tháp cũ nát, sứt mái; tòa gần bên phải nghiêng hẳn vì bị kéo, xích của nó có mắt xích sắp đứt. Trong mỗi tháp có một đốm sáng rất nhỏ, mờ, màu xanh lạnh như ấn trấn còn hoạt động.
+
+THÀNH ĐỔ NÁT (theo ảnh 2): dưới chân Ma Hoàng và giữa bốn tháp là phế tích: nhà sập trơ xà, tường gãy, chìm trong sương. Không có mái nhà nào còn lành.
+
+CỔNG (dáng và vị trí ảnh 1, hư hại theo ảnh 2): mái sập từng mảng lộ xà gỗ, cột đá rêu. Dây thừng đỏ niêm phong quấn hai cột và giăng ngang cửa, tối đa 4 sợi. Cửa gỗ ván dọc có đĩa bát quái tròn, ba vết cào sâu. Hai lá bùa GIẤY đen dán chéo chữ X ở giữa, mép rách tả tơi, hơi nhăn và cong, viết phù chú chu sa đỏ có chữ "敕令"; không được giống tấm ván gỗ. Khe cửa rỉ ánh đỏ. Hai lồng đèn đỏ tối hai bên.
+
+ĐÀN THỜ (vị trí ảnh 1, chi tiết ảnh 2): mái sụp lộ xà, cột nẹp gỗ, vải thái cực rách, bàn thờ phủ khăn cũ, lư đồng cắm nhang có khói, hai ngọn nến.
+
+CẦU VÀ RỪNG: cầu gỗ theo ảnh 1, thêm hai quả chuông đồng nhỏ treo ở lan can như ảnh 2, trụ đèn lồng giữ nguyên. Rừng tre tối, lối mòn sâu hun hút và TRỐNG: xóa ba bóng người áo trắng.
+
+TƯỜNG PHẢI, BỆ VÀ SÂN: tường nứt, đỉnh sụt, rễ cây bám, không thủng lỗ. Hai bệ đá chạm hoa văn cũ như ảnh 2, mặt trên trống. Sân đá ướt nứt như ảnh 2, phản chiếu nhẹ ánh đèn và ánh đỏ của khe cửa; không có mảng sáng trắng vô cớ. Vài khóm bỉ ngạn ở chân tường.
+
+MÀU: u tối, xanh thép và xám tro như ảnh 1, chỉ vài đốm ấm nhỏ. Nét vẽ giữ như hai ảnh.
+
+CẤM: góc xéo, thêm người hay ma, đốm lửa ma trơi (game tự làm động), thêm đèn, thêm bùa chỗ khác, đầu lâu, máu, chữ khác, logo, khung, nút bấm.
