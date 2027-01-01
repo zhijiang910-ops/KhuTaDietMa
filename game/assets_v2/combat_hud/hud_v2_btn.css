@@ -18,9 +18,9 @@ html[data-hud="v2"] #hud #skills .sk .autag,html[data-hud="v2"] #hud #skills .sk
 html[data-hud="v2"] #hud #dashBtn i{transform:scaleX(-1)}
 /* ---------- 01/01 Bố cục nút trên điện thoại (chủ game giao quyết): cụm góc phải 6 nút.
    Cột ngoài cùng = Lướt (góc, to, ngón cái nằm sẵn) + X ở trên (to nhất, đại chiêu). Bên trái 2x2: F C / V Q, chiêu hay bấm sát ngón cái.
-   Thanh máu còn 80%; Thần Giáng + ô AUTO (không cần bấm gấp) sang cạnh thanh máu. Số: tâm nút cách mép phải/dưới --cx --cy, cỡ --c, nhân --k. ---------- */
+   Thanh máu còn 90% (01/01 chủ game chơi thử xin dài thêm 12%); Thần Giáng + ô AUTO (không cần bấm gấp) sang cạnh thanh máu. Số: tâm nút cách mép phải/dưới --cx --cy, cỡ --c, nhân --k. ---------- */
 @media (pointer:coarse),(max-height:520px){
-html[data-hud="v2"] body #hud#hud{--vbw:max(196px,calc(min(360px,42vw,100vw - 400px - env(safe-area-inset-right,0px))*.75));
+html[data-hud="v2"] body #hud#hud{--vbw:max(196px,calc(min(360px,42vw,100vw - 400px - env(safe-area-inset-right,0px))*.84));
  --gw:calc(var(--vbw) + 93px*var(--k));/* thanh máu + Thần Giáng + AUTO */
  --gx:max(142px,calc((142px + 100vw - 182px*var(--k) - env(safe-area-inset-right,0px) - var(--gw))/2))}
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>*,html[data-hud="v2"] body #hud#hud #dashBtn{--d:calc(var(--c)*var(--k));--r:calc((var(--cx) - var(--c)/2)*var(--k));--b:calc((var(--cy) - var(--c)/2)*var(--k))}

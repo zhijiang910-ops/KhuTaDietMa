@@ -137,3 +137,6 @@ Code: khối cuối `assets_v2/combat_hud/hud_v2_btn.css` (chỉ màn cảm ứn
 ## 01/01 · Link chơi thử bản remake (riêng chủ game)
 https://claude.ai/artifact/9h2uYsyz8qyAXf8hfRprZE (slug 466008e2-db1c-4fec-846e-0335a351a149). Gói gọn ~410 file: chỉ Phục Ma (ẩn 3 phái kia bằng `SECT_HIDDEN` trong bản sao `index.html`) và Hoang Thôn; Bí Cảnh, map 2, 3 thiếu hình. Cập nhật: `publish_files` chỉ các file vừa đổi; `index.html` phải dùng bản sao có ẩn phái và thay `__BUILD__`.
 GitHub Pages chỉ đăng `main`; thêm workflow đăng remake vào `/remake/` đã bị hệ thống quyền chặn, chưa làm.
+
+## 01/01 · Chủ game chơi thử iPhone lần 1
+Thanh máu điện thoại dài thêm 12% (`--vbw` hệ số .84). Q Niệm Châu: hồi 5 → 8 giây, mỗi con chết bớt 1 → 0,5 giây, tối đa 3 → 1,5 (trước thực tế còn 2 giây giữa bầy; nay đo 6,5).
