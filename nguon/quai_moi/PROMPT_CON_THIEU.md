@@ -252,11 +252,11 @@ Vẽ xong tự soi từng ô: cỡ đầu, đường chân, hai tay hai chân, l
 ### 10d. Thi Quan: MẪU 2 CHƯA ĐẠT (chủ game: đầu với thân lệch). Vai 23 %, chuẩn 32-40 %. Sửa xong mới dùng 10c (đổi lại số đầu 96 px theo mẫu mới)
 Kèm THI_QUAN_mau2.png (ảnh 1, chi tiết) và THI_QUAN_ti_le_B.png (ảnh 2, tỉ lệ nháp).
 ```
-Ảnh 1 là nhân vật của tôi: GIỮ NGUYÊN mặt, mũ, bùa, áo, hoa văn, màu, nét. Lỗi: đầu to đặt trên thân quá gầy, nhìn như đầu của người khác ghép vào. Ảnh 2 là bản nháp kéo méo thô để chỉ TỈ LỆ ĐÚNG, chỉ lấy tỉ lệ và dáng, không chép chỗ méo.
+Ảnh 1 là nhân vật của tôi: GIỮ NGUYÊN mặt, mũ, bùa, áo, hoa văn, màu, nét. Lỗi: đầu to đặt trên thân quá gầy, nhìn như đầu của người khác ghép vào. Ảnh 2 là bản nháp kéo méo thô, chỉ để lấy BỀ RỘNG THÂN, VAI và TÀ ÁO, không chép chỗ méo.
 Vẽ lại cả người theo tỉ lệ ảnh 2:
 1. Cả người kể cả mũ cao 1100 px, tính từ đỉnh đầu lâu tới đế giày. Đầu kể cả mũ 27% chiều cao đó.
 2. Vai và cổ áo rộng 36% chiều cao, rộng hơn vành mũ một chút. Ngực và lưng dày, hơi gù, có khối. Hiện vai hẹp hơn cả vành mũ.
-3. Không thấy cổ: cằm thụt vào trong cổ áo, cổ áo đen che ngang hàm dưới, đầu chúi nhẹ về trước.
+3. PHẢI THẤY CỔ. Ảnh 1 và ảnh 2 đều thiếu cổ, đầu như đặt lên cổ áo, đừng chép chỗ đó. Vẽ cổ xác khô ngắn và to: da xanh xám cùng màu mặt, gân nổi, nối từ dưới hàm và sau tai xuống vai. Cổ áo đen mở rộng phía trước và hai bên, ôm phía sau gáy, để lộ đoạn cổ cao khoảng 5% chiều cao người, có bóng tối dưới cằm. Đầu chúi nhẹ về trước theo hướng cổ.
 4. Hai cánh tay và ống tay áo dày hơn. Bàn tay xương to gấp rưỡi, mỗi bàn dài gần bằng khuôn mặt.
 5. Tà áo xòe rộng, chân ngắn lại, giày to chắc.
 6. Mặt và áo vẽ cùng mức chi tiết: mặt bớt nếp nhăn li ti, áo thêm nếp gấp và bóng khối, để nhìn ra một người chứ không phải hai hình ghép.
