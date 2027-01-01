@@ -5680,9 +5680,9 @@ html body #lbm.fr3 .dtseals i.flash{animation:dtFlash2 .5s ease-out}
 /* tranh 1536x1024: tâm bệ đá ở (50%;76,7%) luôn nằm đúng dưới chân nhân vật */
 #create .tnBg{position:absolute;inset:0;background:url(assets/ui/creation/nen-dien.webp) 50% min(0px,max(calc(var(--h) - var(--bh)),calc(var(--h) - var(--bar) - var(--u)*3.3 - var(--bh)*.767)))/var(--bw) var(--bh) no-repeat}
 #create .tnBg{filter:brightness(1.55) saturate(1.12)}
-#create .tnBg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,7,.72),rgba(4,5,7,.4) 18%,transparent 28%,transparent 61%,rgba(4,5,7,.7) 66%,rgba(4,5,7,.72)),linear-gradient(0deg,rgba(4,5,7,.9),rgba(4,5,7,.55) 14%,transparent 22%)}
-#create .tn{position:absolute;inset:0;padding:calc(var(--u)*4.2) max(calc(var(--u)*5),env(safe-area-inset-right)) max(calc(var(--u)*3.4),env(safe-area-inset-bottom)) max(calc(var(--u)*5),env(safe-area-inset-left));display:grid;grid-template:minmax(0,1fr) auto/minmax(0,25fr) minmax(0,39fr) minmax(0,36fr);gap:calc(var(--u)*3) calc(var(--u)*3)}
-#create h3{margin:0;padding-left:calc(var(--u)*2 + 3px);height:calc(max(22px,var(--u)*9.6)*1.2);display:flex;align-items:center;font:800 max(13px,calc(var(--u)*4.7))/1.3 "Noto Serif",serif;color:#e6c88f;letter-spacing:.02em}
+#create .tnBg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,7,.72),rgba(4,5,7,.4) 18%,transparent 28%,transparent 62%,rgba(4,5,7,.68) 69%,rgba(4,5,7,.72)),linear-gradient(0deg,rgba(4,5,7,.9),rgba(4,5,7,.55) 14%,transparent 22%)}
+#create .tn{position:absolute;inset:0;padding:calc(var(--u)*4.2) max(calc(var(--u)*5),env(safe-area-inset-right)) max(calc(var(--u)*3.4),env(safe-area-inset-bottom)) max(calc(var(--u)*5),env(safe-area-inset-left));display:grid;grid-template:minmax(0,1fr) auto/minmax(0,25fr) minmax(0,45fr) minmax(0,30fr);gap:calc(var(--u)*3) calc(var(--u)*3)}
+#create h3{margin:0;padding-left:calc(var(--u)*2 + 3px);height:calc(max(18px,var(--u)*7)*1.2);display:flex;align-items:center;font:800 max(13px,calc(var(--u)*4.7))/1.3 "Noto Serif",serif;color:#e6c88f;letter-spacing:.02em}
 #create button{font-family:inherit;color:inherit;margin:0;cursor:pointer;touch-action:manipulation}
 #create button:focus-visible,#create input:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
 #create .tnL{display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--u)*2);min-width:0}
@@ -5699,10 +5699,10 @@ html body #lbm.fr3 .dtseals i.flash{animation:dtFlash2 .5s ease-out}
 #create #crPic{position:absolute;left:50%;bottom:var(--bar);height:calc(var(--u)*66);aspect-ratio:6/5;width:auto;transform:translateX(-50%)}
 #create .tnR{display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--u)*2.4);min-width:0;min-height:0}
 #create .tnName{white-space:nowrap;line-height:1}
-#create .tnName b{display:block;font:900 max(22px,calc(var(--u)*9.6))/1.2 "Noto Serif Display","Noto Serif",serif;color:#ffe3a6;text-shadow:0 2px 0 #000,0 0 18px rgba(216,69,43,.5)}
-#create .tnRole{font-size:max(11.5px,calc(var(--u)*3.3));line-height:1.4;color:#d9c8a5}
-#create .tnSk{display:flex;justify-content:space-between;width:100%;max-width:calc(var(--u)*76);flex:none}
-#create .tnSk button{position:relative;flex:none;width:clamp(36px,calc(var(--u)*14.6),96px);aspect-ratio:1;min-height:0;padding:0;border:2px solid #6f4f2c;border-radius:50%;background:#0a0807;box-shadow:none;overflow:hidden;filter:brightness(.78)}
+#create .tnName b{display:block;font:900 max(18px,calc(var(--u)*7))/1.2 "Noto Serif Display","Noto Serif",serif;color:#ffe3a6;text-shadow:0 2px 0 #000,0 0 18px rgba(216,69,43,.5)}
+#create .tnRole{white-space:nowrap;font-size:max(9.8px,calc(var(--u)*2.95));line-height:1.4;color:#d9c8a5}
+#create .tnSk{display:flex;justify-content:space-between;width:100%;max-width:calc(var(--u)*68);flex:none}
+#create .tnSk button{position:relative;flex:none;width:clamp(34px,calc(var(--u)*12.6),84px);aspect-ratio:1;min-height:0;padding:0;border:2px solid #6f4f2c;border-radius:50%;background:#0a0807;box-shadow:none;overflow:hidden;filter:brightness(.78)}
 #create .tnSk button img,#create .tnSk button svg{width:100%;height:100%;max-width:none;display:block;object-fit:cover;transform:scale(1.12);border-radius:50%}
 #create .tnSk button.on{border-color:#ffd98a;box-shadow:0 0 0 1px #0b0908,0 0 calc(var(--u)*3) rgba(255,160,60,.55);filter:none}
 #create #crSkD{min-height:0;flex:0 1 auto;overflow-y:auto;scrollbar-width:none;border:0;border-top:1px solid rgba(184,132,70,.55);padding:calc(var(--u)*2) 0 0;background:none}
@@ -5725,7 +5725,7 @@ html body #lbm.fr3 .dtseals i.flash{animation:dtFlash2 .5s ease-out}
 #create #crGo:active{transform:translateY(1px);filter:brightness(.85)}#create #crGo.na,#create #crGo:disabled{filter:brightness(.6) saturate(.8);opacity:1}
 #create #crBack{position:absolute;z-index:3;right:max(calc(var(--u)*5),env(safe-area-inset-right));top:calc(var(--u)*3);min-height:36px;padding:0 12px;border:1px solid #6f4f2c;border-radius:0;background:rgba(10,8,7,.7);font-size:13px}#create #crBack[hidden]{display:none}
 html body #create #crName{font-size:max(16px,calc(var(--u)*3.5))!important}
-@media (max-width:700px){#create .tnSect small{display:none}#create .tnB{gap:8px}#create #crAvatars{gap:4px}#create #crName{padding:0 34px 0 4px;text-align:left}#create .tnAv{width:max(34px,calc(var(--u)*10.6))}#create #crGo{height:max(38px,calc(var(--u)*12))}#create #crDice{width:34px;aspect-ratio:auto;padding:0 4px}#create .tn{grid-template-columns:minmax(0,27fr) minmax(0,33fr) minmax(0,40fr)}}
+@media (max-width:700px){#create .tnSect small{display:none}#create .tnB{gap:8px}#create #crAvatars{gap:4px}#create #crName{padding:0 34px 0 4px;text-align:left}#create .tnAv{width:max(34px,calc(var(--u)*10.6))}#create #crGo{height:max(38px,calc(var(--u)*12))}#create #crDice{width:34px;aspect-ratio:auto;padding:0 4px}#create .tn{grid-template-columns:minmax(0,27fr) minmax(0,38fr) minmax(0,35fr)}}
 @media (max-width:600px){html body #create #crName{font-size:12.5px!important}}
 </style>
 <style id="viLabel">
