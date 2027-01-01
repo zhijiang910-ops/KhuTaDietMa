@@ -114,10 +114,12 @@ Nền xám trơn #808080, trọn người kể cả bia, cách mép ít nhất 4
 ### Hạn Bạt bản có mắt thứ ba (`HAN_BAT_DE_NGHI_CHOT.png`): KHÔNG chốt: chủ game thấy y chang Hậu Khanh chuyển giới
 Đầu 1/6,9 · mặt 35 px · sáng thân 49 (tối hơn Hung Thi 56, hai anh em 66-71) · 191x301 px. Mắt trán, da nứt, áo xanh, đồng chảy ở vai, đai ngọc rạn, năm chim đủ ba chân: đạt. Khi đóng gói nâng sáng nhẹ (gamma khoảng 0,8, nhắm 60-65). Vòng mặt trời giữ: quạ ba chân là chim mặt trời trong thần thoại, hợp nghĩa hạn hán; cùng vai trò vật thần sau lưng như cờ và bia. Ý chiêu: vòng bay khỏi lưng lên trời thành mặt trời đen thiêu sân, mắt trán mở thì nứt đất.
 
+**Chủ game chốt ý (02/01): mắt thứ ba bình thường KHÉP HỜ, tung chiêu thì MỞ BỪNG và bắn chiêu ra.** Dùng làm dấu báo đòn: khe sáng dần, mí mở, khựng một nhịp rồi mới ra chiêu, xong khép lại. Lúc vẽ khung cần: khép hờ (đứng, lướt, đánh thường) · hé nửa · mở to (mẫu mắt mở: `HAN_BAT_DE_NGHI_CHOT.png`). Cuồng nộ: mắt không khép lại nữa.
+
 ## Tin 3c: Hạn Bạt khác dáng Hậu Khanh (DÙNG BẢN NÀY, bỏ tin 3) · chỉ kèm HAN_BAT_DE_NGHI_CHOT.png, KHÔNG kèm Hậu Khanh
 Bài học: cùng bộ chỉ cần chung nét vẽ, cỡ đầu, độ tối, chất xác khô. Dáng, đồ mặc, tóc, chỗ đặt vật thần phải khác. Đừng kèm ảnh con cũ làm khuôn thân nữa.
 ```
-ẢNH KÈM là HẠN BẠT bạn vừa vẽ. Gương mặt, con mắt thứ ba, da nứt ánh than, màu xanh lam trầm và nét vẽ tôi rất ưng, GIỮ NGUYÊN mấy thứ đó, cùng cỡ đầu, cùng độ tối. Nhưng thân hình đang giống hệt một nhân vật NAM khác trong game (võ tướng mặc giáp, tay rộng, vật tròn xòe sau đầu). VẼ LẠI TỪ CỔ TRỞ XUỐNG VÀ TOÀN BỘ DÁNG để tô đen thành bóng thì không ai nhầm được:
+ẢNH KÈM là HẠN BẠT bạn vừa vẽ. Gương mặt, da nứt ánh than, màu xanh lam trầm và nét vẽ tôi rất ưng, GIỮ NGUYÊN mấy thứ đó, cùng cỡ đầu, cùng độ tối. Nhưng thân hình đang giống hệt một nhân vật NAM khác trong game (võ tướng mặc giáp, tay rộng, vật tròn xòe sau đầu). VẼ LẠI TỪ CỔ TRỞ XUỐNG VÀ TOÀN BỘ DÁNG để tô đen thành bóng thì không ai nhầm được:
 
 1. KHÔNG MẶC GIÁP: bỏ giáp vai, giáp ngực, váy giáp xếp lớp, vạt giáp nhọn. Nàng là nữ thần, không phải võ tướng. Chỉ mặc xiêm y thượng cổ bằng LỤA XANH LAM, cổ áo chéo, đai lụa bản to thắt eo cao, một miếng ngọc nhỏ rạn.
 2. VÓC NỮ: vai hẹp, cổ dài, eo thon, người mảnh và khô như cành củi, kín đáo.
@@ -126,6 +128,7 @@ Bài học: cùng bộ chỉ cần chung nét vẽ, cỡ đầu, độ tối, ch
 5. SAU ĐẦU để trống, chỉ có TÓC dài khô cháy BỐC NGƯỢC LÊN TRỜI vì hơi nóng, cao hơn đầu, hơi ngả phải, như ngọn lửa đen. Không mão, chỉ một vòng đồng mảnh.
 6. TAY bên phải người xem hạ thấp ra sau, ống tay áo và dải lụa dài bay xuôi theo đuôi váy.
 7. DÁNG cả người thành một đường cong chữ S mềm, hơi ngả ra sau, đầu cúi liếc xuống sang trái. Không đứng thẳng.
+8. CON MẮT THỨ BA trên trán đang KHÉP HỜ: đúng chỗ cũ, cùng cỡ, mí mắt khô nứt gần khép kín, chỉ hở một khe dọc mảnh rỉ ánh cam, da quanh mí rạn vài tia. Nhìn là biết có thứ gì đang ngủ trong đó. Không mở, không thấy con ngươi.
 
 Nếp áo ít và to, viền đen ngoài dày. Không lửa bốc thành ngọn, không hở hang. Nền xám trơn #808080, trọn người kể cả đuôi váy và vòng, cách mép ít nhất 50 px, không hiệu ứng rời. Ảnh vuông, độ phân giải cao nhất.
 ```
