@@ -308,3 +308,6 @@ SÁU KHUNG, thân và tay đổi rõ theo từng khung, không chỉ đổi châ
 Vẽ xong tự soi từng ô: cỡ đầu, đường chân, hai tay hai chân, lá bùa đúng bên. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.
 ```
 Tấm 2, 3: dùng lại LUẬT trên, sáu dáng lấy ở 10c (ống tay áo quét đổi thành hai bàn tay cào ngang; chết: mũ quan, bùa, chuỗi hạt rơi cạnh áo).
+
+### 10g. Huyết Thi Vương ÁO MÃNG bản trùm (02/01, `HUYET_THI_VUONG_ao_mang.png`, `_mat_do.png`), vẽ từ prompt 10 đầu tiên
+Ghép trong trận cao 200 px: Claude đánh giá đẹp và rõ hình hơn trùm đang dùng, đề nghị ĐỔI; chờ chủ game quyết. Sáng 57 (bằng trùm cũ). Ý dùng cả hai ảnh: bình thường không mắt, còn 40 % máu cuồng nộ thì mắt đỏ bật lên. Đổi thì cần khoảng 20 khung (4 đòn giữ nguyên: đập, cào, lao, phun máu), trùm cũ để dành Bí Cảnh.
