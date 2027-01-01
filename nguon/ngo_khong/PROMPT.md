@@ -185,3 +185,60 @@ Khỉ nhỏ nên nét phải đơn giản, mảng màu lớn, không vẽ từng
 ```
 
 **Chiêu R làm lại (01/01/2027, chủ game gợi ý):** hô → nhảy vọt → gậy trong tay phóng to → bổ xuống trước mặt (`NK.BO`, `NK.gayTo`), không cần hình mới. Chủ game cho phép sáng tạo bộ chiêu Ngộ Không, không cần giống bản cũ.
+
+## Bước 7: vẽ lại HẾT hiệu ứng Ngộ Không (chủ game: không tạm bợ)
+Bảng A = bước 5. Mọi `wk_*` pixel phải bỏ hết khi đủ ba bảng.
+
+### Bảng B (nền đen): `ABC_LUA_gpt.png`, `08_SO_DO_VFX_B.png`
+```
+Ảnh 1 là hiệu ứng đòn đánh của một nhân vật khác trong cùng game, ĐÃ ĐẠT. Chỉ lấy cách vẽ: nhiều sợi sáng mảnh nhọn hai đầu chồng lên nhau, lõi sáng, rìa tan vào nền đen. KHÔNG lấy màu, không lấy chất lửa.
+Ảnh 2 là sơ đồ chín hiệu ứng mới, chỉ để biết hình dạng, vị trí và độ to. Không vẽ chữ, không vẽ viền đỏ trong sơ đồ.
+
+Vẽ bảng hiệu ứng tuyệt chiêu của Tôn Ngộ Không. Màu: lõi trắng kem, thân vàng kim óng, rìa vàng đồng sẫm, rất ít sợi đỏ son. Chất là ÁNH VÀNG và GIÓ: sắc, gọn, uy lực. Không phải lửa: không ngọn lửa, không cam rực, không khói. Không xanh ngọc.
+
+Chỉ vẽ hiệu ứng. Không vẽ người, tay, gậy, chữ, số, khung, đường kẻ ô.
+
+HÀNG 1, cây gậy khổng lồ nện xuống đất, nhìn từ trên chếch xuống nên vòng trên đất là hình bầu dục dẹt:
+Ô 1: vừa chạm, chớp trắng nhỏ sát đất, vài tia ngắn bắn lên.
+Ô 2: bung hết cỡ, hai vòng bầu dục đồng tâm lan trên mặt đất, chùm tia vàng nhọn lớn dài ngắn không đều bắn lên và ra hai bên, tảng đá vụn nâu xám được viền sáng vàng văng theo. Đây là ô mạnh nhất bảng.
+Ô 3: tan, vòng bầu dục rộng nhất, mảnh, đứt đoạn, vài tia tàn và đốm vàng rơi.
+
+HÀNG 2, cây gậy nằm ngang đang phóng to; gậy KHÔNG vẽ, chừa trống dải ngang ở giữa ô đúng như sơ đồ:
+Ô 4: các sợi sáng ngắn từ trên và dưới chụm vào thân gậy, sáng dần.
+Ô 5: ánh vàng bùng ra dọc hai bên thân gậy, các tia nhọn nghiêng đều về bên trái, dài ngắn xen kẽ.
+Ô 6: tan, vài tia ngắn và đốm vàng rời xa thân gậy.
+
+HÀNG 3, lúc hóa thân thành Ngộ Không; người đứng giữa vòng nhưng KHÔNG vẽ người:
+Ô 7: vòng sáng bầu dục trên đất, vài tia ngắn mọc lên từ mép vòng.
+Ô 8: các dải sáng vàng dựng đứng mọc lên từ mép vòng, cao ở hai bên, thấp ở giữa để không che người; hai dải mảnh xoắn quanh như mây cuộn.
+Ô 9: tan, các dải chỉ còn sợi mảnh đứt quãng bay lên, vòng dưới đất mờ.
+
+Trong mỗi hàng, ba ô là một hiệu ứng nối tiếp nhau: tâm vòng và đường trục gậy nằm đúng cùng một chỗ trong ô như ảnh 2.
+
+Ảnh 1536x1024, 3 cột 3 hàng đều nhau, nền đen tuyệt đối #000000 phẳng, không kẻ ô. Mỗi hiệu ứng nằm gọn trong ô, cách mép ô ít nhất 20 px, không lấn ô bên. Không quầng sáng phủ rộng, không sương mờ nền.
+```
+
+### Bảng C (nền xanh): `PHEP_6.png`, `09_SO_DO_VFX_C.png`
+```
+Ảnh 1 là Tôn Ngộ Không trong game của tôi, chỉ dùng làm mẫu NÉT VẼ: viền đen dày đều, tô mảng bóng rõ hai ba tông. KHÔNG vẽ lại nhân vật.
+Ảnh 2 là sơ đồ chín hình mới, chỉ để biết hình dạng, vị trí và độ to. Không vẽ chữ, không vẽ vạch đỏ.
+
+Vẽ bảng mây, khói, lông và đất nứt cho nhân vật này, nhìn như cùng một họa sĩ vẽ.
+
+HÀNG 1, CÂN ĐẨU VÂN, đám mây Ngộ Không đứng lên bay sang PHẢI. Mây thần thoại Trung Hoa: cụm tròn cuộn xoáy, mỗi cụm có đường xoắn ốc, màu trắng kem, bóng vàng nhạt ở đáy, viền đồng nâu sẫm.
+Ô 1: mây vừa tụ, ba cụm nhỏ xoáy vào nhau.
+Ô 2: mây đầy đặn nằm ngang, mặt trên tương đối phẳng ở giữa để đặt chân, mép phải tròn dày, đuôi bên trái kéo dài thành một ngọn cuộn nhọn.
+Ô 3: mây tan, chỉ còn năm cụm nhỏ rời nhau cùng hàng đó.
+
+HÀNG 2, KHÓI BIẾN HÌNH, nhúm lông hóa thành khỉ con. Khói trắng kem ngả vàng nhạt, cục tròn gọn, cùng viền đồng nâu sẫm:
+Ô 4: một cục khói nhỏ vừa bụp ra.
+Ô 5: khói nở hết thành vòng các cục tròn, giữa rỗng nhìn xuyên qua nền.
+Ô 6: khói tan, bảy cục nhỏ rời nhau bay ra xung quanh, to nhỏ khác nhau.
+
+HÀNG 3:
+Ô 7: bảy sợi lông khỉ màu nâu vàng, cong nhẹ, rời nhau, bay sang phải.
+Ô 8: đất nứt lớn, nhìn từ trên chếch xuống nên dẹt theo chiều ngang: hố lõm nhỏ ở giữa, khoảng chín vết nứt gãy khúc tỏa ra, to ở gốc nhọn ở ngọn, mép nứt có vài mảnh đá vụn. Màu đen nâu và xám nâu, không phát sáng, không lửa.
+Ô 9: cùng kiểu đất nứt đó nhưng nhỏ hơn, khoảng sáu vết nứt.
+
+Ảnh 1536x1024, 3 cột 3 hàng đều nhau, nền xanh thuần #00FF00 phẳng, không kẻ ô. Mỗi hình nằm gọn trong ô, cách mép ô ít nhất 20 px. Mép hình sắc, đặc màu, không mờ trong suốt, không quầng sáng. Không dùng xanh lá trong hình. Không người, không gậy, không chữ.
+```
