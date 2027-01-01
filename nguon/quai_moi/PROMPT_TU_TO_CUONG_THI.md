@@ -1,4 +1,4 @@
-> **02/01: ba hình `_CHOT` (Hậu Khanh, Doanh Câu, Hạn Bạt) CHỐT THIẾT KẾ nhưng SAI NÉT (tả thực, lệch bộ art số 1). Chưa được ráp. Phải vẽ lại nét bằng Tin 5. Tướng Thần: tạm dừng tin 4b, vì nó lấy nét của Doanh Câu.**
+> **02/01: Hậu Khanh ĐÃ ĐỔI NÉT XONG, đạt (`HAU_KHANH_CHOT.png`; bản cũ `HAU_KHANH_net_cu_ta_thuc.png`). Doanh Câu, Hạn Bạt chốt thiết kế nhưng còn SAI NÉT, chờ Tin 5, chưa được ráp. Tướng Thần dừng tin 4b vì nó lấy nét của Doanh Câu.**
 
 # Tứ Tổ Cương Thi, Bí Cảnh (chủ game 02/01/2027). Mới là tấm MẪU, chưa vẽ khung
 **02/01, chủ game:** con áo mãng đỏ (`HUYET_THI_VUONG_ao_mang.png`, `_mat_do.png`) KHÔNG làm Doanh Câu nữa, cất lại làm **Huyết Thi Vương**, chưa xếp vào map nào, chờ chủ game nghĩ. Đòn phun máu + vũng độc đã code cũng để dành cho nó. Doanh Câu vẽ mới (tin 2).
@@ -246,7 +246,7 @@ LỖI CẦN SỬA: ảnh 2 đang giống tranh tả thực và tượng đá ch�
 CÁCH VẼ PHẢI THEO ẢNH 1:
 1. VIỀN: nét mực đen đậm nhạt rõ, viền ngoài dày, nét trong mảnh hơn, đầu nét nhọn, có lực tay.
 2. TÔ MẢNG: mỗi chất liệu chỉ 3 mức màu: sáng, vừa, tối. Ranh giới giữa các mảng SẮC và rõ. Không chuyển bóng mịn kiểu tranh sơn dầu hay hình 3D.
-3. BỎ vân sạn, vân đá, sợi vải, vết xước li ti phủ khắp người. Chỗ trống để trống.
+3. BỎ vân sạn, vân đá, sợi vải, vết xước li ti phủ khắp người. Mỗi mảng lớn chỉ giữ vài vệt cọ và vết sờn to như ảnh 1, đừng phẳng lì như hình cắt giấy.
 4. MẶT: vẽ kiểu truyện tranh cường điệu, không phải mặt người thật. Mảng má hóp, hốc mắt và gờ mày thành khối đen gọn, góc cạnh. Giữ đúng tuổi, thần thái và nét nhận ra của nhân vật, vẫn là xác khô.
 5. TÓC và VẢI: gom thành lọn to, nếp to, đầu nhọn. Không vẽ từng sợi.
 6. TÁCH CHẤT LIỆU: da, vải, kim loại, xương khác nhau rõ về độ sáng. Kim loại có vệt sáng gọn ở cạnh. Không để cả người chìm chung một màu như đúc từ một khối.
