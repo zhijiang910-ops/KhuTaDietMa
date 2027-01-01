@@ -127,10 +127,11 @@ Hết giống Hậu Khanh, hết giống ma nữ, đúng bộ. Đầu 1/8,2 (nh�
 ### Hạn Bạt (`HAN_BAT_CHOT.png`, 02/01): còn hai chỗ nhỏ theo chủ game, xong là chốt
 Nhìn thẳng thì chân GIỮA của Tam Túc Ô khuất sau lưng nàng, chỉ thấy hai chân hai bên; chân thứ ba chỉ lộ ở góc khác hoặc khi quạ bay ra. Cổ rút ngắn chút ít.
 ```
-Ảnh kèm là HẠN BẠT bạn vừa vẽ, tôi đã ưng. GIỮ NGUYÊN tất cả, CHỈ SỬA hai chỗ nhỏ:
+Ảnh kèm là HẠN BẠT bạn vừa vẽ, tôi đã ưng. GIỮ NGUYÊN tất cả, CHỈ SỬA ba chỗ nhỏ:
 
-1. CỔ nàng hơi dài: rút NGẮN lại một chút, khoảng một phần năm, bằng cách hạ cả đầu, tóc và vòng đồng trên trán xuống gần vai hơn. Bề ngang cổ giữ như hiện tại, không làm to ra. Cỡ đầu, gương mặt, mắt thứ ba không đổi.
-2. CHÂN QUẠ: con quạ đậu ngay sau lưng nàng, nhìn từ phía trước thì chân giữa bị người nàng CHE KHUẤT. Vậy chỉ thấy HAI chân: một chân bên trái, một chân bên phải, cân nhau hai bên vai nàng, vuốt bấu mép đĩa. Bên trái người xem đang có hai chân, bỏ một chân, lấp lại bằng nền đĩa đen và lông cánh.
+1. CỔ NÀNG HƠI DÀI: hạ nguyên cái đầu, tóc và vòng trán xuống gần vai thêm một chút, khoảng một phần năm chiều dài cổ. Bề ngang cổ giữ như hiện tại. Cỡ đầu và gương mặt không đổi.
+2. BỎ MỘT CHÂN QUẠ: bên trái người xem đang có hai chân. Xóa cái chân ở PHÍA TRONG, sát mặt và vai nàng, vì đó là chân giữa, phải khuất sau lưng nàng. Giữ cái chân PHÍA NGOÀI đang bấu vào viền đĩa. Chỗ trống lấp bằng nền đĩa đen và ít lông quạ. Kết quả chỉ còn hai chân, mỗi bên một, đối xứng nhau.
+3. CHÂN QUẠ BÊN PHẢI người xem đang đè lên trên lọn tóc nàng. Con quạ ở phía SAU nàng, nên lọn tóc phải nằm TRƯỚC, che một phần vuốt.
 
 Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
 ```
