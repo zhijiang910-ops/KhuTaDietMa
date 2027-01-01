@@ -224,3 +224,9 @@ Cấm: thêm người, chữ ngoài chữ trên bùa, logo, khung, ma trơi, đ�
 
 ### CHỐT 01/01/2027: `SANH_CHOT.png` (v10). Đã ráp vào game
 `game/view/sanh.js` (tranh + một canvas hiệu ứng, tọa độ theo pixel tranh 1536x1024), lớp chữ/nút ở `<style id="sanhMoi">`. Chuông tách bằng `cong_cu/claude/sanh_chuong.py`. Tranh gốc không sửa.
+
+### Hiệu ứng cổng Bí Cảnh (chủ game chê hiệu ứng vẽ bằng code "xấu, như css"). Code chỉ làm chuyển động, HÌNH phải do ChatGPT vẽ. Kèm `MAU_CONG.png`
+Hình 1, lòng cổng:
+Ảnh đính kèm là cổng trong tranh sảnh game của tôi. Vẽ cảnh nhìn thấy BÊN TRONG cổng khi hai cánh cửa đã mở hết. Hình vuông 1024x1024, cảnh tràn kín khung, KHÔNG vẽ khung cửa, cánh cửa, cột, mái. Cùng nét vẽ, cùng độ sắc nét, cùng độ tối với ảnh đính kèm, nhìn chính diện, tầm mắt ngang giữa cổng. Nội dung: lối đá cổ dẫn sâu xuống lòng đất, bậc đá nứt ướt đi xuống xa dần, hai vách đá đen lởm chởm có xích sắt gỉ và vài lá bùa đen rách, đáy sâu có một quầng đỏ máu âm ỉ hắt ngược lên mép bậc và vách, sương đen đỏ bò sát bậc. Trong bóng tối phía xa thấp thoáng vài cặp mắt đỏ rất nhỏ. Bốn góc tối gần như đen. Màu: đen, xám đá, đỏ máu sẫm. Cấm: cam rực, lửa to, dung nham, người, quái rõ hình, chữ, logo, viền khung.
+Hình 2, mảnh bùa và dây đứt:
+Ảnh đính kèm là cổng trong tranh sảnh game của tôi. Vẽ bộ mảnh vỡ của hai lá bùa đen và dây đỏ trên cổng đó lúc bị xé. Khổ 1536x1024, nền một màu xanh lá thuần #00FF00, phẳng, không bóng đổ. Xếp lưới 4 cột x 3 hàng, mỗi ô một vật, cách nhau rộng, không vật nào chạm nhau hay chạm mép. Hàng 1 và 2: tám mảnh bùa giấy ĐEN khác nhau, mép xé xơ nham nhở, giấy nhăn cong, có mảnh gập, có mảnh nghiêng, còn sót vài nét chữ bùa đỏ chu sa bút lông như trong ảnh; bốn mảnh dài, bốn mảnh nhỏ. Hàng 3: bốn đoạn dây thừng đỏ bện như trong ảnh, hai đầu đứt tua sợi, mỗi đoạn uốn cong một kiểu như đang văng. Cùng nét vẽ sắc, cùng ánh sáng đêm lạnh với ảnh đính kèm. Cấm: màu xanh lá trên vật, phát sáng, chữ ngoài nét bùa, số, khung, kẻ ô.
