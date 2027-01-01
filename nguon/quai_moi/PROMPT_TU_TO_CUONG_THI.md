@@ -73,41 +73,50 @@ Y là đại tướng khỏe và được trọng nhất của Hoàng Đế, tr�
 Vừa đủ, không thêm nữa: KHÔNG vỡ nát, không lộ thân, không rách thêm áo. Vết to rõ để còn thấy khi người chỉ cao 240 px. Nhìn vào phải nghĩ "đánh bao nhiêu trận mà vẫn đứng đó", không phải "kẻ thua trận". Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
 ```
 
-**02/01, chủ game CHỌN tạo hình của bản đầu** (bia đá, vòng mặt trời, mặt nạ sừng + vương bào), bỏ hướng cương xoa / mắt thứ ba / gạc thần thụ. Các chi tiết đó mình chế, không có trong nguồn, nhưng thành bộ rất hợp Hậu Khanh.
+**02/01, chủ game: dùng ba hình bản đầu LÀM MẪU để VẼ MỚI người cùng tỉ lệ, cùng cỡ đầu với Hậu Khanh, không sửa đè. Lấy tạo hình** (bia đá, vòng mặt trời, mặt nạ sừng + vương bào), bỏ hướng cương xoa / mắt thứ ba / gạc thần thụ. Các chi tiết đó mình chế, không có trong nguồn, nhưng thành bộ rất hợp Hậu Khanh.
 Đo mẫu 1 (đầu/cao · mặt px ở cỡ trận · sáng thân · rộng x cao px): Hậu Khanh chốt 1/6,3 · 38 · 71 · 200x308 | Doanh Câu 1/8,2 · 29 · 76 · 197x285 | Hạn Bạt 1/11,9 · 20 · 95 · 184x290 | Tướng Thần (cao 270) 1/7,7 · 35 · 72 · 234x291. Hung Thi sáng 56.
 
-## Tin 2: sửa Doanh Câu · kèm DOANH_CAU_mau1.png (ảnh 1) và HAU_KHANH_CHOT.png (ảnh 2)
+## Tin 2: vẽ mới Doanh Câu · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi DOANH_CAU_mau1.png (ảnh 2)
 ```
-Ảnh 1 là DOANH CÂU bạn đã vẽ, tôi chọn tạo hình này. Ảnh 2 là HẬU KHANH đã chốt: chuẩn cỡ đầu, độ tối, độ khô của mặt, mức sẹo trên giáp. Vẽ lại ảnh 1 thành bản dùng trong trận, chỉ cao 240 px. GIỮ NGUYÊN tạo hình: thân bè như cổng thành, tấm bia đá đầu rồng cõng trên lưng, xích sắt, giáp mặt thú, vải vàng đất, mũ trụ tròn, râu tóc đen, tay nắm xích, màu sắc. Chỉ sửa:
-1. ĐẦU TO THÊM khoảng một phần ba, bằng 1/6 chiều cao người (đang 1/8). Râu và mũ to theo.
+VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
+ẢNH 1 là HẬU KHANH, khuôn chuẩn. Người mới phải CÙNG TỈ LỆ CƠ THỂ với ảnh 1: cỡ đầu bằng đúng cỡ đầu Hậu Khanh khi đặt hai người cạnh nhau, đầu khoảng 1/6 chiều cao người, cùng chiều cao người trong khung hình, cùng góc nghiêng 3/4 sang TRÁI, cùng cách nhìn xuống. Cùng nét vẽ, độ dày viền, độ tối, độ khô của mặt xác chết, cỡ hoa văn, mức sẹo trên giáp.
+ẢNH 2 là DOANH CÂU, CHỈ lấy ý tạo hình: thân bè như cổng thành, tấm bia đá đầu rồng cõng trên lưng, xích sắt, giáp mặt thú, vải vàng đất, mũ trụ tròn, râu tóc đen, tay nắm xích, màu sắc. KHÔNG lấy tỉ lệ người, cỡ đầu, mặt và mức chi tiết của ảnh 2, vì đầu ở đó quá nhỏ.
+Đặt hai người cạnh nhau phải thấy cùng một họa sĩ vẽ, cùng một bộ, cùng cỡ. Chi tiết của người này:
+1. ĐẦU to như Hậu Khanh, râu và mũ trụ to theo. Thân bè ngang hơn Hậu Khanh nhiều, chân ngắn.
 2. MẶT ra XÁC CHẾT: da sắt khô bọc xương, má hóp, hốc mắt sâu. Cằm hạ xuống, mắt NHÌN XUỐNG kẻ trước mặt, hai mắt vàng đục sáng rõ. Miệng mím, căm uất.
-3. SẸO NGÀN TRẬN, vừa đủ như ảnh 2: một vết chém dài chéo giáp ngực, một góc giáp vai mẻ, vài tấm váy giáp móp, một lưỡi đao gãy quằn còn mắc ở vai, cổ tay có vòng cùm. Giáp vẫn nguyên khối, không vỡ nát.
-4. BỚT CHI TIẾT NHỎ: hoa văn nhỏ trên tay giáp và váy giáp bỏ gần hết, giữ mặt thú ở ngực và hoa văn vai thật to. Hà biển gom thành ba cụm lớn. Vải vàng xỉn tối hơn.
-5. GIÀY đang có đế dày như giày hiện đại: đổi thành ủng da cổ đế mỏng, mũi hơi cong, bọc tấm sắt.
+3. SẸO NGÀN TRẬN, vừa đủ như ảnh 1: một vết chém dài chéo giáp ngực, một góc giáp vai mẻ, vài tấm váy giáp móp, một lưỡi đao gãy quằn còn mắc ở vai, cổ tay có vòng cùm. Giáp vẫn nguyên khối, không vỡ nát.
+4. HOA VĂN ít mà to: mặt thú ở ngực và hoa văn vai, tay giáp và váy giáp để trơn. Hà biển chỉ ba cụm lớn. Vải vàng đất xỉn tối.
+5. GIÀY: ủng da cổ đế mỏng, mũi hơi cong, bọc tấm sắt. Không đế dày kiểu giày hiện đại.
 Ảnh vuông, độ phân giải cao nhất, trọn người kể cả vật thần, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
-## Tin 3: sửa Hạn Bạt · kèm HAN_BAT_mau1.png (ảnh 1) và HAU_KHANH_CHOT.png (ảnh 2)
+## Tin 3: vẽ mới Hạn Bạt · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi HAN_BAT_mau1.png (ảnh 2)
 ```
-Ảnh 1 là HẠN BẠT bạn đã vẽ, tôi chọn tạo hình này. Ảnh 2 là HẬU KHANH đã chốt: chuẩn cỡ đầu, độ tối, độ khô của mặt, mức sẹo trên giáp. Vẽ lại ảnh 1 thành bản dùng trong trận, chỉ cao 240 px. GIỮ NGUYÊN tạo hình: vòng mặt trời đồng đen có chim ba chân sau lưng, mão phượng, áo xanh nhiều lớp, đai mặt ngọc, dải lụa bay, dáng lơ lửng, tay ngửa nứt than. Chỉ sửa:
-1. ĐẦU TO GẦN GẤP ĐÔI, bằng 1/6 chiều cao người (đang 1/12), mão to theo. Thân và váy rút ngắn lại cho cân. Khi cao 240 px phải thấy rõ mặt.
+VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
+ẢNH 1 là HẬU KHANH, khuôn chuẩn. Người mới phải CÙNG TỈ LỆ CƠ THỂ với ảnh 1: cỡ đầu bằng đúng cỡ đầu Hậu Khanh khi đặt hai người cạnh nhau, đầu khoảng 1/6 chiều cao người, cùng chiều cao người trong khung hình, cùng góc nghiêng 3/4 sang TRÁI, cùng cách nhìn xuống. Cùng nét vẽ, độ dày viền, độ tối, độ khô của mặt xác chết, cỡ hoa văn, mức sẹo trên giáp.
+ẢNH 2 là HẠN BẠT, CHỈ lấy ý tạo hình: vòng mặt trời đồng đen có chim ba chân sau lưng, mão phượng, áo xanh nhiều lớp, đai mặt ngọc, dải lụa bay, dáng lơ lửng, tay ngửa nứt than. KHÔNG lấy tỉ lệ người, cỡ đầu, mặt và mức chi tiết của ảnh 2, vì đầu ở đó quá nhỏ.
+Đặt hai người cạnh nhau phải thấy cùng một họa sĩ vẽ, cùng một bộ, cùng cỡ. Chi tiết của người này:
+1. ĐẦU to như Hậu Khanh, mão phượng to theo. Thân và váy NGẮN hơn ảnh 2 nhiều cho cân với đầu.
 2. MẶT ra XÁC KHÔ của một nữ thần: da xám nứt như ruộng hạn, má hóp, hốc mắt sâu, khe nứt ánh than hồng; vẫn nhận ra nét thanh tú. Cằm hạ xuống, mắt rực cam NHÌN XUỐNG, buồn và khinh người.
-3. TỐI LẠI: đang sáng nhất bộ. Áo xanh xỉn đi vì tro, phần viền trắng ngà thành xám tro, gấu cháy đen nhiều hơn.
-4. VÒNG MẶT TRỜI: chỉ còn năm con chim ba chân, to hơn, nổi rõ; bỏ hoa văn chìm ở lòng vòng, thay bằng vết nứt than hồng to và rõ. Vòng không cắt mép ảnh.
-5. SẸO vừa đủ như ảnh 2: vòng đồng mẻ một mảng nhỏ ở viền, giáp vai có một vết chém, một ống tay áo cháy sém. Kín đáo, không hở hang.
-6. BỚT NẾP ÁO: còn khoảng một nửa, nếp to và rõ. Chân không để trần, quấn lụa cháy sém.
+3. ÁO XANH xỉn vì tro, tối ngang Hậu Khanh, viền áo xám tro, gấu cháy đen.
+4. VÒNG MẶT TRỜI: năm con chim ba chân to, nổi rõ trên viền; lòng vòng trơn, có vết nứt than hồng to. Không cắt mép ảnh.
+5. SẸO vừa đủ như ảnh 1: vòng đồng mẻ một mảng nhỏ ở viền, giáp vai có một vết chém, một ống tay áo cháy sém. Kín đáo, không hở hang.
+6. NẾP ÁO ít, to và rõ. Chân không để trần, quấn lụa cháy sém.
 Ảnh vuông, độ phân giải cao nhất, trọn người kể cả vật thần, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
-## Tin 4: sửa Tướng Thần · kèm TUONG_THAN_mau1.png (ảnh 1) và HAU_KHANH_CHOT.png (ảnh 2)
+## Tin 4: vẽ mới Tướng Thần · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi TUONG_THAN_mau1.png (ảnh 2)
 ```
-Ảnh 1 là TƯỚNG THẦN bạn đã vẽ, tôi chọn tạo hình này. Ảnh 2 là HẬU KHANH đã chốt: chuẩn cỡ đầu, độ tối, độ khô của mặt, mức sẹo trên giáp. Vẽ lại ảnh 1 thành bản dùng trong trận, chỉ cao 240 px. GIỮ NGUYÊN tạo hình: bờm trắng dài, cặp sừng đồ sộ, mặt nạ đồng, xương sườn ngoài ngực, da đen khắc văn đỏ, vương bào đen thêu rồng vàng khoác một vai, đai mặt thú, xích đứt treo chuông. Chỉ sửa:
-1. ĐẦU TO THÊM khoảng một phần tư, bằng 1/6 chiều cao người (đang gần 1/8). Cằm hạ xuống, mắt vàng NHÌN XUỐNG, sáng rõ.
-2. SỪNG đang kết thúc bằng đầu chim nên giống cái mũ. Đổi thành SỪNG THÚ THẬT mọc ra từ đầu, xương cổ khắc vân đồng, uốn cong y như vậy nhưng đầu sừng nhọn.
+VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
+ẢNH 1 là HẬU KHANH, khuôn chuẩn. Người mới phải CÙNG TỈ LỆ CƠ THỂ với ảnh 1: cỡ đầu bằng đúng cỡ đầu Hậu Khanh khi đặt hai người cạnh nhau, đầu khoảng 1/6 chiều cao người, cùng chiều cao người trong khung hình, cùng góc nghiêng 3/4 sang TRÁI, cùng cách nhìn xuống. Cùng nét vẽ, độ dày viền, độ tối, độ khô của mặt xác chết, cỡ hoa văn, mức sẹo trên giáp.
+ẢNH 2 là TƯỚNG THẦN, CHỈ lấy ý tạo hình: bờm trắng dài, cặp sừng đồ sộ, mặt nạ đồng, xương sườn ngoài ngực, da đen khắc văn đỏ, vương bào đen thêu rồng vàng khoác một vai, đai mặt thú, xích đứt treo chuông. KHÔNG lấy tỉ lệ người, cỡ đầu, mặt và mức chi tiết của ảnh 2, vì đầu ở đó quá nhỏ.
+Đặt hai người cạnh nhau phải thấy cùng một họa sĩ vẽ, cùng một bộ, cùng cỡ. Chi tiết của người này:
+1. ĐẦU to như Hậu Khanh, chưa kể sừng. Mắt vàng NHÌN XUỐNG, sáng rõ. Vai rộng hơn cả ba người kia.
+2. SỪNG THÚ THẬT mọc ra từ đầu, to và uốn cong như ảnh 2, khắc vân đồng, đầu sừng NHỌN, không phải đầu chim.
 3. SẸO NGÀN TRẬN: mặt nạ nứt một đường chéo, đầu một bên sừng mẻ nhẹ, một xương sườn ngoài bị chém hằn sâu, vương bào xé một đường lớn ở tà, vài vết chém cũ trên tay đã khép. Thân vẫn nguyên, không ai phá nổi.
-4. VĂN ĐỎ khắc trên da to hơn, ít hơn, sáng rõ, chảy dồn về giữa ngực.
-5. BỚT CHI TIẾT NHỎ: rồng thêu trên áo còn MỘT con thật to, viền hoa văn áo thưa lại, chuông còn ba cái. Da khô hằn gân và xương.
-6. GIÀY đang có đế dày như giày hiện đại: bỏ giày, thay bằng bàn chân thú to có vuốt đen, cổ chân đeo vòng đồng đứt xích.
+4. VĂN ĐỎ khắc trên da to, ít, sáng rõ, chảy dồn về giữa ngực.
+5. ÍT CHI TIẾT NHỎ: trên áo MỘT con rồng thêu thật to, viền áo thưa, ba cái chuông. Da khô hằn gân và xương.
+6. CHÂN: bàn chân thú to có vuốt đen, không mang giày, cổ chân đeo vòng đồng đứt xích.
 Ảnh vuông, độ phân giải cao nhất, trọn người kể cả vật thần, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
