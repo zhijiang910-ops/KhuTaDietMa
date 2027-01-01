@@ -258,3 +258,17 @@ Cấm: chữ khối, chữ in, kim loại, 3D, viền bao, quầng sáng, bóng 
 
 ## Ô đồ và nút (01/01/2027, ĐÃ CHỌN O_NUT_1)
 Hai bộ chủ game gửi: O_NUT_1 (đồng nâu, nền đen), O_NUT_2 (ngả xám, nút ám xanh lá, không dùng). Dựng bằng `cong_cu/claude/o_nut.py` ra `game/assets/ui/khung/{o,o_chon,nut,nut_son}.webp`, gắn ở `<style id="oNut">`. Màu phẩm = gạch sáng dưới món.
+
+## Logo ĐÃ CHỐT: LOGO_CHOT.png
+Dựng `cong_cu/claude/logo_tru_ma.py` ra `ui/loading/logo.webp` và biểu tượng ứng dụng `ui/icon_{180,512}.png`. Màn chờ = tranh sảnh + logo dưới Ma Hoàng (`<style id="manCho">`). Tên game đã đổi thành Tru Ma.
+
+## Bốn khung thẻ tu luyện (kèm KHUNG_3.png, LOGO_CHOT.png)
+Vẽ bốn khung thẻ dọc cho một game, xếp một hàng ngang trong một ảnh, cách đều nhau. Ảnh 1 là khung bảng của game: lấy đúng chất đồng cổ, mây cuốn ở góc và độ dày viền. Ảnh 2 chỉ để lấy màu ngà và đỏ chu sa, không chép chữ.
+Cả bốn thẻ cùng một khuôn: cùng kích thước, cùng dáng, tỉ lệ rộng 3 cao 4, viền mảnh đều bốn cạnh, góc mây cuốn. Lòng thẻ là một tấm gỗ đen phẳng, gần như trơn, không hoa văn, để game đặt icon và chữ lên. Ở giữa cạnh trên có một lá bùa giấy nhỏ dán đè lên viền, rủ xuống lòng thẻ không quá một phần tám chiều cao, trên bùa chỉ có vài nét mực trừu tượng, không phải chữ đọc được.
+Bốn thẻ chỉ khác nhau ở màu lá bùa và mức cầu kỳ tăng dần:
+Thẻ 1: bùa giấy ngà, viền đồng xỉn.
+Thẻ 2: bùa xanh lam sẫm, viền đồng sáng hơn, thêm đinh đồng ở bốn góc.
+Thẻ 3: bùa tím sẫm, thêm một vòng dây đỏ buộc ở góc trên phải.
+Thẻ 4: bùa đen chữ đỏ chu sa, viền đồng sáng nhất, dây đỏ buộc ở hai góc trên, mây cuốn lớn hơn một chút.
+Nhìn thẳng, không nghiêng. Nền xanh lá phẳng #00FF00. Ảnh ngang 1536x1024.
+Cấm: lửa, khói, hào quang, xương, đầu lâu, băng, đá quý phát sáng, chữ, số, nút bấm, icon, xanh lá trong khung, bóng đổ xuống nền.

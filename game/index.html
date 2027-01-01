@@ -11,7 +11,7 @@ var u=new URL(location.href);u.searchParams.set('b',j.v);location.replace(u.toSt
 <script>/* ?thu=phucma: hồ sơ thử riêng (khóa ktdm2_thu), Phục Ma nam, vũ khí +6 để có đủ đòn A, B, C. Không đụng hồ sơ thật. */
 if(/[?&]thu=phucma(&|$)/.test(location.search)&&!window.__KT_SAVE_KEY){window.__KT_SAVE_KEY='ktdm2_thu';try{if(!localStorage.getItem('ktdm2_thu'))localStorage.setItem('ktdm2_thu',JSON.stringify({prof:{name:'Phục Ma',gender:'nam',sect:'thiencuong',weapon:'quyen',hair:0,hairC:0,lv:30,exp:0,created:1},inv:[{id:'sw6',slot:'vk',tier:1,st:1,name:'Quyền Sáo',base:{dmgW:5},aff:[],forge:6}],eq:{vk:'sw6'},forgeSeen:{6:1,9:1},tut:1}))}catch(e){}}
 </script>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Khử Tà Diệt Ma"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/ui/icon_180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tru Ma"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/ui/icon_180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>
 if(matchMedia('(any-pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
@@ -24,7 +24,7 @@ if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script"
 if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)css("combat_hud/hud_v2_joy.css");if(off.indexOf("btn")<0)css("combat_hud/hud_v2_btn.css")}catch(e){}})();</script>
 <script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=0101tm";s.async=false;document.head.appendChild(s)})();</script>
 <link rel="preload" as="image" href="assets/ui/creation/nen-dien.webp">
-<link rel="preload" as="image" href="assets/ui/loading/cong.webp"><link rel="preload" as="image" href="assets/ui/loading/tieude.webp"><link rel="preload" as="image" href="assets/ui/loading/ranh_da.webp">
+<link rel="preload" as="image" href="assets/ui/lobby/sanh_nen.webp"><link rel="preload" as="image" href="assets/ui/loading/logo.webp">
 <script>
 /* 25/11: lúc mở game chỉ tải ngay nhân vật + giao diện sảnh; mọi ảnh khác chờ ở hàng đợi tới khi nhân vật sẵn sàng (màn chờ gọi __bootRelease). Tránh 190+ yêu cầu tranh băng thông với nhân vật. */
 (function(){var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(!d||!d.set)return;
@@ -36,7 +36,7 @@ if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)c
  setTimeout(function(){if(window.__bootQ.hold)window.__bootRelease()},20000);/* chốt an toàn */
 })();
 </script>
-<title>Khử Tà Diệt Ma</title>
+<title>Tru Ma</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,600;0,800&family=Noto+Serif+Display:wght@700;900&family=Ma+Shan+Zheng&family=Charmonman:wght@700&family=Lora:wght@700&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -825,7 +825,6 @@ html body #vbars .vr.hp .vt .tr i.shd.shd:before,html body #vbars .vr.hp .vt .tr
 #ldg{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:#0a070d;color:#e6dcc8;opacity:1;transition:opacity .35s;font-family:"Be Vietnam Pro",sans-serif}
 #ldg[hidden]{display:none}#ldg.out{opacity:0;pointer-events:none}
 #ldg{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) + 3vh))!important}
-#ldg .lv{position:absolute;top:max(6px,calc(env(safe-area-inset-top) + 2.5vh));left:50%;transform:translate(-50%,-12%);height:clamp(80px,32vh,260px);width:min(100vw,calc(clamp(80px,32vh,260px)*4.3));background:url(assets/ui/loading/vet_den.webp) center/100% 100% no-repeat;opacity:.62;pointer-events:none}
 #ldg .lt{position:absolute;top:max(6px,calc(env(safe-area-inset-top) + 2.5vh));left:50%;transform:translateX(-50%);height:clamp(46px,17vh,150px);width:auto;max-width:92vw;filter:drop-shadow(0 2px 6px #000);pointer-events:none}
 #ldg .ls{justify-self:center;font:500 clamp(13px,3.2vh,24px) "Noto Serif",Georgia,serif;color:#e4d9bf;letter-spacing:.03em;text-shadow:0 1px 6px #000;margin-bottom:clamp(0px,1.2vh,10px)}
 #ldg .lp{font:500 clamp(13px,3.2vh,24px) "Noto Serif",Georgia,serif;color:#e4d9bf;text-shadow:0 1px 6px #000;min-width:3.2em;text-align:left}
@@ -5874,6 +5873,18 @@ html body #kyngo#kyngo#kyngo .dio{border-radius:0!important;box-shadow:none!impo
 /* Kết thúc */
 html body #end#end#end .endHintBar{background:none!important;border:0!important;box-shadow:none!important;color:#cdbb94!important;text-shadow:none!important}html body #end#end#end .endTally{padding:clamp(10px,2.6vh,20px) 14px!important}html body #end#end#end .endCell{border-color:rgba(184,132,70,.3)!important}html body #end#end#end .endCell b{font:800 clamp(14px,4vh,22px)/1.3 "Noto Serif",serif!important;color:#ffe9bd!important}html body #end#end#end .endSubTxt{color:#d9c9a7!important}
 </style>
+<style id="manCho">/* 01/01/2027 màn chờ Tru Ma: cùng tranh sảnh, chữ ngay dưới Ma Hoàng */
+#ldg .lbg{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(5,6,8,.72) 62%,rgba(5,6,8,.95) 88%),url(assets/ui/lobby/sanh_nen.webp) 100% 15%/122% auto no-repeat #05070a!important}
+@media (max-aspect-ratio:5/4){#ldg .lbg{background-size:auto,auto 110%!important;background-position:0 0,59% 15%!important}}
+#ldg .lbx{position:relative!important;z-index:2;width:min(760px,64vw);display:flex;flex-direction:column;align-items:center}
+#ldg .lbw{position:relative;width:100%}
+#ldg .lbar{height:clamp(16px,4.2vh,30px);box-sizing:border-box;border:1px solid #5b4630;border-image:var(--kN);position:relative}
+#ldg .lin{position:absolute;inset:clamp(4px,.95vh,7px) clamp(5px,1vh,8px);overflow:hidden}
+#ldg .lin .bl{position:absolute;inset:0;background:url(assets/ui/loading/vet_mau.webp) 0 50%/100% 100% no-repeat;clip-path:inset(0 calc(100% - var(--progress)) 0 0)}
+#ldg .lin .hd,#ldg #ldgB{display:none!important}
+#ldg .lp{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%)}
+#ldg .lt{top:39%!important;height:clamp(84px,31vh,330px)!important;transform:translateX(-47%)!important;filter:drop-shadow(0 2px 10px rgba(0,0,0,.85))!important}
+</style>
 <style id="oNut">/* 01/01/2027 ô đồ và nút ChatGPT vẽ (nguon/sanh_tru_ma/O_NUT_1.png), cong_cu/claude/o_nut.py */
 :root{--kO:url(assets/ui/khung/o.webp) 30/clamp(7px,1.9vh,16px) stretch;--kOc:url(assets/ui/khung/o_chon.webp) 30/clamp(7px,1.9vh,16px) stretch;--kN:url(assets/ui/khung/nut.webp) 14 fill/clamp(4px,1vh,7px) stretch;--kNs:url(assets/ui/khung/nut_son.webp) 14 fill/clamp(4px,1vh,7px) stretch}
 html body #inv#inv#inv .ipf.v3 .gs3 .gc,html body #inv#inv#inv .gb3,html body #lbm#lbm#lbm #lbmB .lvkcell .item,html body #brk#brk#brk :is(.gslot,.gpick) .item{border:1px solid #5b4630!important;border-radius:0!important;border-image:var(--kO)!important;box-shadow:none!important;background:linear-gradient(160deg,#17181b,#0c0d0f 70%)!important}
@@ -5944,8 +5955,8 @@ html body #brk#brk#brk .talBtn{border:1px solid #5b4630!important;background:non
 </head>
 <body>
 <canvas id="cv"></canvas>
-<div id="ldg" role="status" aria-live="polite"><div class="lbg"></div><div class="lv"></div><img class="lt" src="assets/ui/loading/tieude.webp" alt="Khử Tà Diệt Ma">
- <div class="lbx"><div class="ls" id="ldgS">Đang mở Quỷ Môn…</div><div class="lbw"><div class="lbar"><div class="lin"><div class="bl"></div><i id="ldgB" class="ind"></i><div class="hd"></div></div></div><b class="lp" id="ldgP">0%</b></div>
+<div id="ldg" role="status" aria-live="polite"><div class="lbg"></div><img class="lt" src="assets/ui/loading/logo.webp" alt="Tru Ma">
+ <div class="lbx"><div class="ls" id="ldgS">Đang vào Trấn Ma Điện…</div><div class="lbw"><div class="lbar"><div class="lin"><div class="bl"></div><i id="ldgB" class="ind"></i><div class="hd"></div></div></div><b class="lp" id="ldgP">0%</b></div>
   <div class="ltip"><span>Chỉ dẫn</span><p id="ldgTip">Chạm giữ vòng điều khiển ở góc trái dưới để di chuyển; nhân vật tự đánh quái gần nhất.</p></div></div></div>
 
 <div id="hud" hidden>
@@ -15203,21 +15214,20 @@ let __cov=null;function coverOn(){__cov=__cov||['lobby','create','inv'].map(k=>d
 /* ===== MÀN CHỜ + THANH TẢI (25/11, chủ game: nên có màn chờ kèm tranh minh họa và chỉ dẫn) =====
    - Lúc mở game: màn chờ đến khi nhân vật sẵn sàng (tối thiểu 0,7 s), rồi thả hàng đợi tải nền (xem script đầu head).
    - Mỗi lần vào trận/xuống tầng: sau khi dựng map, nếu còn ảnh đang tải (nền map, vật, hiệu ứng phái) thì đóng băng game và hiện thanh tải thật (đếm số ảnh); xong mới chơi tiếp. */
-const LDG_TIPS=['Ấn bát quái trên thanh tiến độ có tám quẻ. Mỗi quẻ sáng là xong một phần tám; sáng đủ tám quẻ thì phong ấn hoàn thành.',
-'Chạm giữ vòng điều khiển ở góc trái dưới để di chuyển; nhân vật tự đánh quái gần nhất.',
- 'Bấm các ô kỹ năng (Q, F, X, C) để thi triển chiêu; chiêu có hồi chiêu và tốn nội lực.',
- 'Nút Lướt giúp thoát khỏi vòng vây của âm binh.',
- 'Bí Cảnh: quét sạch yêu ma, hạ trùm trấn ải, mở rương rồi bước qua cổng dịch chuyển sang tầng kế.',
- 'Gục ngã trong Bí Cảnh là mất lượt, nhưng mốc các trùm đã hạ vẫn được giữ nguyên.',
- 'Rương trùm luôn có trang bị; có thể rơi Bát Quái Bào hoặc Huyền Giáp.',
- 'Mặc trang bị phải đủ cấp của phẩm; xem "Yêu cầu Cấp" trong chi tiết món đồ.',
- 'Kiếm cường hóa +6 sẽ mở đòn C Phá Thế Trảm.',
- 'Tám môn phái với binh khí và bộ chiêu thức riêng biệt; có thể thử toàn bộ tại Luyện Công.',
- 'Thần Giáng: bấm ô thần tướng để hóa thân, mỗi thần tướng có kỹ năng riêng.'];
+const LDG_TIPS=['Giữ vòng tròn góc trái dưới để đi. Nhân vật tự đánh quái gần nhất.',
+ 'Chiêu có hồi chiêu và tốn nội lực. Giữ nút rồi kéo để ngắm, thả ra để đánh.',
+ 'Nút Lướt giúp thoát khỏi vòng vây.',
+ 'Ấn bát quái trên thanh tiến độ sáng đủ tám quẻ là xong ải.',
+ 'Gạch sáng dưới món đồ là màu phẩm: lục, lam, tím, cam.',
+ 'Mặc trang bị phải đủ cấp. Chạm món đồ để xem cấp cần có.',
+ 'Bí Cảnh: dọn sạch quái, hạ kẻ canh tầng, mở rương rồi bước qua cổng.',
+ 'Gục ngã trong Bí Cảnh vẫn giữ mốc của trùm đã hạ.',
+ 'Cường hóa vũ khí tới +6 mở đòn thứ ba của đánh thường.',
+ 'Đầy thanh Nộ thì bấm Thần Giáng để hóa thân thần tướng.'];
 const LDG={slow:0,el:$('#ldg'),bar:$('#ldgB'),pct:$('#ldgP'),sub:$('#ldgS'),tip:$('#ldgTip'),shown:false,p:0,tgt:0,tipI:Math.floor(Math.random()*LDG_TIPS.length),tipT:0,anim:0,hideT:0};
 function ldgTipNext(){const t=LDG.tip;t.style.opacity=0;setTimeout(()=>{t.textContent=LDG_TIPS[LDG.tipI++%LDG_TIPS.length];t.style.opacity=1},220)}
 function ldgDraw(){LDG.bar.classList.remove('ind');LDG.p+=(LDG.tgt-LDG.p)*0.22;if(Math.abs(LDG.tgt-LDG.p)<0.002)LDG.p=LDG.tgt;const v=Math.round(LDG.p*100);LDG.bar.style.width=v+'%';LDG.el.style.setProperty('--progress',v+'%');LDG.pct.textContent=v+'%';LDG.el.classList.toggle('z0',v<1)}
-function ldgOpen(label){LDG.slow=0;clearTimeout(LDG.hideT);LDG.el.hidden=false;LDG.el.classList.remove('out');LDG.shown=true;LDG.p=0;LDG.tgt=0;LDG.sub.textContent=label||'Đang mở Quỷ Môn…';LDG.tip.textContent=LDG_TIPS[LDG.tipI++%LDG_TIPS.length];LDG.tip.style.opacity=1;ldgDraw();clearInterval(LDG.anim);LDG.anim=setInterval(ldgDraw,60);clearInterval(LDG.tipT);LDG.tipT=setInterval(ldgTipNext,4200)}
+function ldgOpen(label){LDG.slow=0;clearTimeout(LDG.hideT);LDG.el.hidden=false;LDG.el.classList.remove('out');LDG.shown=true;LDG.p=0;LDG.tgt=0;LDG.sub.textContent=label||'Đang vào Trấn Ma Điện…';LDG.tip.textContent=LDG_TIPS[LDG.tipI++%LDG_TIPS.length];LDG.tip.style.opacity=1;ldgDraw();clearInterval(LDG.anim);LDG.anim=setInterval(ldgDraw,60);clearInterval(LDG.tipT);LDG.tipT=setInterval(ldgTipNext,4200)}
 function ldgClose(){window.__ldgOut=Math.round(performance.now());LDG.tgt=1;ldgDraw();clearInterval(LDG.anim);clearInterval(LDG.tipT);LDG.bar.style.width='100%';LDG.el.style.setProperty('--progress','100%');LDG.el.classList.remove('z0');LDG.pct.textContent='100%';LDG.el.classList.add('out');LDG.shown=false;LDG.hideT=setTimeout(()=>{if(!LDG.shown)LDG.el.hidden=true},380)}
 const assetsBusy=()=>PENDING.size>0||!!(HERO&&!HERO.ok);
 function packMapNames(id){const out=new Set();try{const M=MAPS[id];if(!M)return[];const t=n=>{if(n&&MM[n])out.add(n)};
