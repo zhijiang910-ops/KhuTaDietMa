@@ -140,3 +140,6 @@ GitHub Pages chỉ đăng `main`; thêm workflow đăng remake vào `/remake/` �
 
 ## 01/01 · Chủ game chơi thử iPhone lần 1
 Thanh máu điện thoại dài thêm 12% (`--vbw` hệ số .84). Q Niệm Châu: hồi 5 → 8 giây, mỗi con chết bớt 1 → 0,5 giây, tối đa 3 → 1,5 (trước thực tế còn 2 giây giữa bầy; nay đo 6,5).
+
+## Dáng đứng: thở không co giãn đầu tóc (01/01/2027, chủ game quay video báo tóc rung to nhỏ)
+Lỗi do 9 khung thở bóp méo bằng code (khung 60–68): diện tích đầu tóc dao động 7.049→6.720, chạy 6 khung/giây. Nay `idle` chỉ còn khung 0, `tho()/nhipTho()` trong `hero_pm.js` dời nguyên khối đầu, tóc, vai, tay theo điểm ảnh nguyên, chỉ bụng tới vạt áo nén. Không dùng lại kiểu bóp méo khung để giả cử động. Khung 60–68 còn nằm trong atlas nhưng không dùng.

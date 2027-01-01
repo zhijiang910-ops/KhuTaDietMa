@@ -6253,7 +6253,7 @@ html body #lbm.fr3.fr3.fr3 .amPopRight>*{flex:none}html body #lbm.fr3.fr3.fr3 .a
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101u"></script><script src="view/hero_pm.js?v=0102w"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101s4"></script><script src="view/combat_view.js?v=0102a"></script>
+<script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101v"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101s5"></script><script src="view/combat_view.js?v=0102a"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -11146,7 +11146,7 @@ function renderNV(){nvInfo=null;$('#lbmT').textContent='Nhân Vật';const P0=pr
  $('#lbmB').innerHTML=`<nav class="pnav" id="fNav"></nav><div class="fT">Nhân Vật</div><button class="fX" id="fX" type="button" aria-label="Trở lại" style="left:90.19%;top:9.03%;width:7.89%;height:5.63%"><span class="bkw"><i class="bkar"></i>Trở lại</span></button>
  <section class="fp nvl" style="left:14.2%;top:23%;width:40.5%;height:66%"><div class="fyard"><canvas id="nvHero" class="fhero" width="320" height="300" aria-label="Nhân vật đang dùng"></canvas></div><div class="fid"><b class="fnm">${P0.name||''}</b><span>Cấp ${P0.lv||1}${S0.n?' · '+S0.n:''}</span><span>Lực chiến <b id="nvCp">${lobbyPower().toLocaleString('vi-VN')}</b></span></div><div class="nvacts"><button class="fbt" data-nv="kynang" type="button"><i style="background-image:url(assets/ui/lobby/nv_kynang.webp)"></i><b>Kỹ Năng</b></button><button class="fbt alt" data-nv="ngoaihinh" type="button"><i class="mir"></i><b>Ngoại Hình</b></button></div></section>
  <section class="fp fpaper nvp nvp16" style="left:56.4%;top:23%;width:40.2%;height:66%"><div class="frib">Thuộc tính</div>${nvTabsHTML()}<div class="fbody nvb16" id="nvBody">${nvStatsHTML()}</div></section>`;
- popNav('fNav','inv',false,'nhanvat');nvHeroDraw();window.__nvT=setInterval(()=>{if($('#lbm').hidden||lbmK!=='nhanvat'){clearInterval(window.__nvT);return}nvHeroDraw()},125)}
+ popNav('fNav','inv',false,'nhanvat');nvHeroDraw();window.__nvT=setInterval(()=>{if($('#lbm').hidden||lbmK!=='nhanvat'){clearInterval(window.__nvT);return}nvHeroDraw()},50)}
 function renderSK(){renderDT()}
 /* 05/12 TỊCH QUYỂN CHIÊU THỨC: dữ liệu đọc từ code (hệ số % Công, % Máu tối đa, vùng px, số mục tiêu, hiệu ứng).
    d: [nhãn, %Công, số lần, %Máu tối đa, 1 = tăng theo cấp chiêu (lv(l)=1+0,25×(cấp−1))]; sh: khiên/hồi [nhãn,%Máu tối đa]; g: 2 dòng khi không gây sát thương. 100% Công = QC_ATK(20) × (Công Kích/100 + Uy lực Bí Tịch). */
@@ -11986,7 +11986,7 @@ function openCreate(){const P0=prof();if(P0){$('#crName').value=P0.name}cr.gende
  renderCreateAvatars();
  $('#crGo').textContent=P0?'Lưu thay đổi':'Khởi hành';{const cb=$('#crBack');if(cb){cb.hidden=!P0;cb.onclick=()=>{clearInterval(window.__crh);showLobby()}}}
 cr.view='kiem';cr.sk=1;showOnly('create');renderCreate();
-  clearInterval(window.__crh);let t=0;window.__crh=setInterval(()=>{if($('#create').hidden){clearInterval(window.__crh);return}crHero(t);t+=0.125},125)}
+  clearInterval(window.__crh);let t=0;window.__crh=setInterval(()=>{if($('#create').hidden){clearInterval(window.__crh);return}crHero(t);t+=0.04},40)}
 function crHero(t){const cn=$('#crPic');if(!cn)return;{const r=cn.getBoundingClientRect(),d=Math.min(3,window.devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(w>40&&(cn.width!==w||cn.height!==h)){cn.width=w;cn.height=h}}const g=cn.getContext('2d');g.clearRect(0,0,cn.width,cn.height);g.imageSmoothingEnabled=false;
  const prev=HERO;
  const crW=SECT_WEAPON[cr.sect]||'kiem';if(useHero(cr.gender,crW)||useHero(cr.gender,'kiem')){
