@@ -255,6 +255,9 @@ CÁCH VẼ PHẢI THEO ẢNH 1:
 Không anime dễ thương, không mắt to, không thêm máu, không thêm chi tiết. Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
+### Tướng Thần mẫu 2 (`TUONG_THAN_mau2.png`, 02/01): nét đạt, Claude đề nghị chốt, CHỜ chủ game gật
+Đầu 1/5,1 chiều cao người. Ở 285 px cả gạc cao 298, thấp hơn Doanh Câu kể bia (320), nhìn chưa ra trùm cuối: đề nghị người 310 px. Khi đóng gói nâng sáng nhẹ gạc và chân, tim và văn đỏ cho phát sáng.
+
 ## Tin 4b: Tướng Thần (DÙNG BẢN NÀY, bỏ tin 4) · kèm HUYET_THI_VUONG_CHOT.png (ảnh 1, Hung Thi) rồi TUONG_THAN_mau1.png (ảnh 2)
 ```
 VẼ MỚI nhân vật TƯỚNG THẦN, thủy tổ mạnh nhất và trùm CUỐI CÙNG trong bốn thủy tổ cương thi.
