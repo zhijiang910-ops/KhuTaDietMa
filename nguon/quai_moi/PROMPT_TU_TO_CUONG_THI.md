@@ -126,7 +126,7 @@ Hết giống Hậu Khanh, hết giống ma nữ, đúng bộ. Đầu 1/8,2 (nh�
 
 ### Hạn Bạt (`HAN_BAT_CHOT.png`, 02/01): còn hai chỗ nhỏ theo chủ game, xong là chốt
 Nhìn thẳng thì chân GIỮA của Tam Túc Ô khuất sau lưng nàng, chỉ thấy hai chân hai bên; chân thứ ba chỉ lộ ở góc khác hoặc khi quạ bay ra. Cổ rút ngắn chút ít.
-Chủ game: giữ mão phượng của bản trước, ngọc ở eo nhỏ lại 20%. Kèm HAN_BAT_CHOT.png (ảnh 1) rồi HAN_BAT_truoc_sua_qua.png (ảnh 2).
+Chủ game: giữ mão phượng của bản trước, cả cụm ngọc bội nhỏ lại 15%. Kèm HAN_BAT_CHOT.png (ảnh 1) rồi HAN_BAT_truoc_sua_qua.png (ảnh 2).
 ```
 ẢNH 1 là HẠN BẠT bản mới nhất, dùng làm gốc. ẢNH 2 là bản trước, CHỈ dùng để lấy cái MÃO. GIỮ NGUYÊN ảnh 1, CHỈ SỬA năm chỗ:
 
@@ -134,7 +134,7 @@ Chủ game: giữ mão phượng của bản trước, ngọc ở eo nhỏ lại
 2. CỔ NÀNG HƠI DÀI: hạ nguyên cái đầu, tóc và mão xuống gần vai thêm một chút, khoảng một phần năm chiều dài cổ. Bề ngang cổ giữ như ảnh 1. Cỡ đầu và gương mặt không đổi.
 3. BỎ MỘT CHÂN QUẠ: bên trái người xem đang có hai chân. Xóa cái chân ở PHÍA TRONG, sát mặt và vai nàng, vì đó là chân giữa, phải khuất sau lưng nàng. Giữ cái chân PHÍA NGOÀI đang bấu viền đĩa. Chỗ trống lấp bằng nền đĩa đen và ít lông quạ. Chỉ còn hai chân, mỗi bên một, đối xứng.
 4. CHÂN QUẠ BÊN PHẢI người xem đang đè lên lọn tóc nàng. Con quạ ở phía SAU nàng, nên lọn tóc phải nằm TRƯỚC, che một phần vuốt.
-5. NGỌC Ở EO: miếng ngọc mặt thú trên đai và hai dây ngọc bội rủ xuống đều THU NHỎ khoảng 20%, giữ nguyên kiểu và vị trí. Chỗ trống là vải áo.
+5. CỤM NGỌC BỘI ở eo: thu nhỏ CẢ CỤM cùng lúc, đều nhau, còn 85% cỡ hiện tại (nhỏ đi 15%): miếng ngọc mặt thú trên đai, vòng móc và hai dây ngọc rủ xuống. Giữ nguyên kiểu, vẫn treo từ giữa đai. Chỗ trống là vải áo.
 
 Con quạ giữ y như ảnh 1, không lấy con chim cổ dài của ảnh 2. Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
 ```
