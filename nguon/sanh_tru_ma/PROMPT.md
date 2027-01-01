@@ -3,7 +3,7 @@ Tên game mới chủ game chốt: **TRU MA** (trước: Khử Tà Diệt Ma). �
 Prompt đầy đủ gửi chủ game trong chat ngày 01/01.
 
 ## LUẬT 3 ART (chủ game 01/01: "game chỉ cho 3 art thôi, không muốn đống tạp nham bản cũ")
-Cách hiểu do Claude đề xuất, CHỜ CHỦ GAME XÁC NHẬN:
+Chủ game XÁC NHẬN đúng 3 kiểu này (01/01):
 1. **Tranh cảnh**: sảnh, màn chờ, nền map. Mẫu: tranh sảnh Tru Ma (chờ hình).
 2. **Nhân vật, quái, VFX chiêu**: chibi viền đậm. Mẫu: Phục Ma.
 3. **Giao diện**: đồng cổ + nền đen + đỏ chu sa; logo thuộc nhóm này. Mẫu: thanh tiến độ, thanh máu, khung ảnh đại diện.
