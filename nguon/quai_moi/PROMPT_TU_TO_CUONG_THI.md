@@ -14,7 +14,7 @@ Tôi làm game hành động kinh dị dân gian phương Đông. Bí Cảnh cu�
 LÀM RA CẢM GIÁC MẠNH HƠN bằng cách này:
 - Nó gù, gào thét, rách nát, bị xích. Bốn vị tổ thì NGƯỢC LẠI: đứng thẳng, bình thản, cằm hơi ngẩng, mắt nhìn XUỐNG kẻ trước mặt. Kẻ mạnh thật không cần gồng.
 - Mỗi người gắn với MỘT vật thần khổng lồ, to gần bằng thân người, nhìn là nhớ.
-- Đồ mặc cổ hơn và quý hơn: đồng, ngọc, xương thần thú, hoa văn thời Thương Chu. Giáp áo phải VỠ NÁT vài chỗ lớn vì trải ngàn trận chiến, không được chỉnh chu như mới mặc; nhưng người mặc vẫn uy nghi, coi vết thương như không.
+- Đồ mặc cổ hơn và quý hơn: đồng, ngọc, xương thần thú, hoa văn thời Thương Chu. Giáp áo còn gần như nguyên nhưng đầy sẹo của ngàn trận (móp, vết chém, mẻ góc), không lành như mới mà cũng không nát bươm: mạnh tới mức không ai phá nổi.
 - Sức mạnh ép ra từ bên trong: vết nứt trên da hoặc giáp có ánh sáng rất mảnh, mỗi người một màu.
 - Dáng chiếm chỗ: vai rộng, tà áo hoặc vật thần mở rộng, phần trên to hơn phần dưới.
 
@@ -54,55 +54,55 @@ Trọn người, cách mép ít nhất 60 px. Một nhân vật, nền xám trơ
 ### Hậu Khanh mẫu 2 (`HAU_KHANH_mau2.png`): Claude đánh giá ĐẠT, chờ chủ game chốt
 Đo: đầu 1/7 chiều cao (mẫu 1 là 1/11), mặt 34 px khi người cao 240 px; sáng thân 67 (Hung Thi 56, mẫu 1 là 115); bề ngang 205 px ở cỡ trận; vai 2,9 lần đầu; có cổ. Màu hơi đơn sắc (đậm 15), khi ráp cho hai mắt phát sáng trắng lạnh bằng cơ chế quầng mắt có sẵn, không vẽ lại. Ba tổ sau kèm ảnh này làm chuẩn.
 
-### Tin 1c: Hậu Khanh vỡ giáp (chủ game 02/01: trải ngàn trận thì giáp áo phải vỡ nát vài chỗ) · kèm HAU_KHANH_mau2.png
+### Tin 1c: Hậu Khanh thêm sẹo chiến trận (chủ game 02/01: cho thấy trải ngàn trận, nhưng quá mạnh nên giáp không nát) · kèm HAU_KHANH_mau2.png
 ```
-Ảnh kèm là HẬU KHANH bạn vừa vẽ, tôi đã ưng. GIỮ NGUYÊN: mặt, tóc, dáng, cỡ đầu, quạt cờ bảy lá, cây giáo, ba thẻ xương, độ tối, nét vẽ, khung hình. CHỈ SỬA giáp áo, đang quá lành.
-Chuyện của người này: đại tướng khỏe và được Hoàng Đế trọng nhất, bị tám mươi mốt anh em Xi Vưu vây giết, xác phơi ngoài đồng hoang không ai chôn. Oán Hoàng Đế, y dâng cả ba hồn bảy phách để sống lại trong chính cái xác TÀN PHÁ đó.
-- Người đầy vết của nhiều loại vũ khí: giáp vai bên phải người xem bị chém bay mất một nửa, lộ bả vai khô; vai bên kia có vết rìu bổ sâu; thêm hai mũi tên gãy ở hông và đùi.
-- Tấm giáp ngực nứt toác quanh mũi tên, bong một mảng lớn, bên trong lồng ngực khô RỖNG và tối đen, vì hồn phách đã dâng đi hết.
-- Váy giáp một bên thiếu hai tấm, dây da đứt lủng lẳng, bên kia còn đủ.
-- Dấu phơi xác ngoài đồng: gấu áo mục, bùn đất khô bám từ hông xuống, vài chỗ da bị quạ mổ.
-- Hai trong bảy lá cờ rách chỉ còn một nửa.
-Vết vỡ ít mà TO, nhìn rõ khi người chỉ cao 240 px. Dáng vẫn đứng thẳng bình thản, coi vết thương như không. Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
+Ảnh kèm là HẬU KHANH bạn vừa vẽ, tôi đã ưng. GIỮ NGUYÊN: mặt, tóc, dáng, cỡ đầu, quạt cờ bảy lá, cây giáo, ba thẻ xương, độ tối, nét vẽ, khung hình. CHỈ THÊM dấu vết chiến trận lên giáp áo, đang lành lặn quá.
+Y là đại tướng khỏe và được trọng nhất của Hoàng Đế, trải ngàn trận, phải cả tám mươi mốt anh em Xi Vưu cùng vây mới giết được. Giáp vẫn còn gần như NGUYÊN và uy nghi, nhưng kể được y đã đánh bao nhiêu trận:
+- Giáp vai bên trái người xem có một vết chém sâu chạy chéo. Giáp vai bên kia mẻ mất MỘT góc nhỏ.
+- Tấm giáp ngực rạn vài đường quanh chỗ mũi tên cắm, không thủng, không bong mảng.
+- Váy giáp vài tấm bị móp, một tấm lệch khỏi hàng vì đứt dây buộc.
+- Một đầu mũi tên gãy còn ghim ở giáp hông, y không buồn rút.
+- Cạnh giáp mòn, xước, máu khô đen đọng trong kẽ hoa văn. Gấu áo dính bùn đất cũ.
+Vừa đủ, không thêm nữa: KHÔNG vỡ nát, không lộ thân, không rách thêm áo. Vết to rõ để còn thấy khi người chỉ cao 240 px. Nhìn vào phải nghĩ "đánh bao nhiêu trận mà vẫn đứng đó", không phải "kẻ thua trận". Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
 ```
 
 ## Tin 2: Doanh Câu · kèm HAU_KHANH_mau2.png
 ```
-Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Vết vỡ ít mà TO, hai bên lệch nhau, không chỉnh chu đối xứng.
+Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Giáp áo còn gần như NGUYÊN và uy nghi, nhưng mang SẸO của ngàn trận: móp, chém, mẻ góc, xỉn cũ. Nhìn là hiểu đã đánh vô số trận mà không ai phá nổi nó. Không lành bóng như mới, cũng không rách nát tả tơi.
 NGƯỜI THỨ HAI: DOANH CÂU, danh hiệu MINH THI. Tướng của Hoàng Đế, cãi lệnh nên bại trận trước Xi Vưu, bị giáng xuống canh Hoàng Tuyền Minh Hải. Ôm bất mãn dưới đáy biển chết, y nhập hồn với tàn hồn thần thú Hống, thần lực hóa thành thi khí, thân thể cứng không gì phá nổi. Gân đồng xương sắt.
 - Dáng: khối BÈ NGANG đồ sộ như cổng thành, vai cực rộng, ngực dày, hai tay to BẰNG NHAU, hai chân trụ ngắn và vững. Đứng yên, nặng ngàn cân.
-- VẬT THẦN: cây CƯƠNG XOA ĐẦU QUỶ khổng lồ, đinh ba bằng thép đen cao hơn người, cổ xoa đúc hình đầu quỷ há miệng ngậm ba mũi nhọn, một mũi gãy cụt. Chống thẳng xuống đất bằng một tay, mũi chĩa lên trời, ở xa người, không che thân.
+- VẬT THẦN: cây CƯƠNG XOA ĐẦU QUỶ khổng lồ, đinh ba bằng thép đen cao hơn người, cổ xoa đúc hình đầu quỷ há miệng ngậm ba mũi nhọn, một mũi mẻ nhẹ. Chống thẳng xuống đất bằng một tay, mũi chĩa lên trời, ở xa người, không che thân.
 - Mặt: xác khô vuông, xương hàm to, gò má nhô, miệng mím chặt đầy căm uất, không gào. Hai mắt vàng đục như đèn dưới đáy nước. Râu tóc đen bết nước. Mũ đồng cổ kiểu nhà Thương, trước trán đúc mặt thú, không cánh, không sừng.
 - Da: xám đen như sắt đúc, bóng lạnh, gân nổi như dây đồng. Có vết nứt dài, trong khe ánh nước vàng của Hoàng Tuyền.
 - Áo: giáp da thú dày sơn đen khâu tấm sắt to, ngâm nước ngàn năm nên gỉ nâu, hà biển và rong khô bám dày. Khố và vạt vải vàng đất.
-- VẾT CHIẾN TRẬN: một bên giáp vai vỡ mất nửa, tấm ngực thủng một lỗ lớn mà da sắt bên trong chỉ nứt chứ không thủng, hai lưỡi đao gãy quằn khi chém vào người còn mắc ở vai và hông, cổ tay còn vòng cùm của kẻ bị đày.
+- VẾT CHIẾN TRẬN: giáp còn nguyên khối, chỉ móp và hằn vài vết chém dài; một góc giáp vai bị mẻ. Một lưỡi đao gãy quằn còn mắc ở vai, vì chém vào người y thì ĐAO gãy chứ người không sao. Cổ tay còn vòng cùm của kẻ bị đày.
 - Màu: đen sắt, nâu gỉ, vàng đục. Ánh sáng trong vết nứt: vàng đục. Không đỏ, không xanh đồng.
 ```
 
 ## Tin 3: Hạn Bạt · kèm HAU_KHANH_mau2.png
 ```
-Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Vết vỡ ít mà TO, hai bên lệch nhau, không chỉnh chu đối xứng.
+Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Giáp áo còn gần như NGUYÊN và uy nghi, nhưng mang SẸO của ngàn trận: móp, chém, mẻ góc, xỉn cũ. Nhìn là hiểu đã đánh vô số trận mà không ai phá nổi nó. Không lành bóng như mới, cũng không rách nát tả tơi.
 NGƯỜI THỨ BA: HẠN BẠT, danh hiệu HỎA THI. Con gái Hoàng Đế, trong Sơn Hải Kinh là người MẶC ÁO XANH. Nàng xuống trần làm tạnh mưa bão của Xi Vưu, thắng trận rồi kiệt thần lực không về trời được, ở đâu thì nơi đó không mưa, nên bị chính cha mình xua đi. Nước trong người mất dần, thân thể KHÔ QUẮT, hơi nóng tỏa ra làm đất nứt ngàn dặm. Là nữ thần bị bỏ rơi, không phải nữ quỷ.
 - Dáng: NỮ, cao, gầy khô, thẳng, oai nghiêm như tượng thờ, chân gần như không chạm đất. Mạnh bằng uy chứ không bằng cơ bắp.
 - VẬT THẦN: chính bộ ÁO XANH của thần: hai tay áo rộng khổng lồ và các dải lụa bị hơi nóng thổi BỐC NGƯỢC LÊN cao quá đầu, xòe hai bên như ngọn lửa xanh sẫm. Đây là điểm nhận dạng, vẽ bằng vải chứ không phải lửa.
-- Đầu: theo cổ thư, đỉnh đầu có MỘT CON MẮT. Vẽ một mắt dọc mở lớn ngay trên trán sát đỉnh đầu, rực cam. Tóc dài khô cháy, rụng thưa lộ da đầu, bốc ngược lên theo hơi nóng. Mão phượng đồng nhỏ gãy một bên.
+- Đầu: theo cổ thư, đỉnh đầu có MỘT CON MẮT. Vẽ một mắt dọc mở lớn ngay trên trán sát đỉnh đầu, rực cam. Tóc dài khô cháy, rụng thưa lộ da đầu, bốc ngược lên theo hơi nóng. Mão phượng đồng nhỏ xỉn đen.
 - Mặt: xác khô của một nữ thần, xương mặt thanh tú còn nhận ra, má hóp, hốc mắt sâu, buồn và khinh người, không há miệng. Da khô nứt từng mảng như ruộng hạn, trong khe nứt ánh than hồng. Hai mắt rực cam.
-- Áo: xiêm y màu XANH LAM CỔ đã xỉn vì tro, kín đáo, vài nếp lớn, gấu cháy thành than. Đai ngọc nứt vỡ.
-- VẾT CHIẾN TRẬN: giáp đồng nhỏ che ngực vỡ làm đôi, một ống tay áo cháy mất tới khuỷu lộ cẳng tay khô đen như củi, vạt áo bị gió bão xé một đường lớn. Kín đáo, không hở hang.
+- Áo: xiêm y màu XANH LAM CỔ đã xỉn vì tro, kín đáo, vài nếp lớn, gấu cháy thành than. Đai ngọc cổ.
+- VẾT CHIẾN TRẬN: giáp đồng nhỏ che ngực còn nguyên, có một vết chém sâu và vài chỗ cháy xém; đai ngọc rạn; gấu một ống tay áo cháy sém. Kín đáo, không hở hang.
 - Hai tay: một tay buông, một tay ngửa ra trước ngang ngực, lòng bàn tay nứt lộ than đỏ.
 - Màu: xanh lam cổ, tro xám, đen than. Ánh sáng trong vết nứt: cam than. Không lửa bốc thành ngọn.
 ```
 
 ## Tin 4: Tướng Thần · kèm HAU_KHANH_mau2.png
 ```
-Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Vết vỡ ít mà TO, hai bên lệch nhau, không chỉnh chu đối xứng.
+Đúng luật chung ở tin đầu. Ảnh kèm là HẬU KHANH đã chốt: chuẩn nét vẽ, độ tối, cỡ hoa văn, độ khô của da xác và khí thế nhìn xuống. Cùng bộ với nó nhưng tô đen thành bóng phải khác hẳn. Đầu bằng 1/6 chiều cao người. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt. Giáp áo còn gần như NGUYÊN và uy nghi, nhưng mang SẸO của ngàn trận: móp, chém, mẻ góc, xỉn cũ. Nhìn là hiểu đã đánh vô số trận mà không ai phá nổi nó. Không lành bóng như mới, cũng không rách nát tả tơi.
 NGƯỜI THỨ TƯ: TƯỚNG THẦN, danh hiệu HUYẾT THI, trùm CUỐI CÙNG. Thần thú HỐNG, hung thú ăn được não rồng, bị phong ấn; ba phần hồn tách ra nhập vào ba người kia, còn lại THÂN XÁC không hồn không phách. Một NHÁNH THẦN THỤ cắm vào cái xác, ăn sâu vào trong, hòa làm một rồi chiếm lấy nó: thành Tướng Thần. Bất tử, hút máu để sống. To nhất và quyền uy nhất, ba người kia phải cúi đầu.
 - Dáng: khổng lồ, thân thú đứng hai chân thẳng lưng như một vị VUA, vai rộng nhất bộ, hai tay dài quá gối buông thong thả, eo thon, chân dài chắc, nhìn ra được là rất nhanh.
 - VẬT THẦN: NHÁNH THẦN THỤ khô đen mọc xuyên từ trong lưng và vai ra, vươn cao quá đầu xòe thành một bộ GẠC khổng lồ như vương miện. Rễ cây quấn quanh ngực, cánh tay và ăn vào dưới da. Trong thớ gỗ có mạch máu đỏ thẫm phát sáng rất mảnh chảy dồn về giữa ngực.
 - Mặt: nửa người nửa thú, khô và phẳng lặng như tượng, không giận không vui. Hai hốc mắt RỖNG ĐEN, không có mắt, vì nó không có hồn. Miệng khép. Tai dài nhọn. Bờm trắng xám dày từ đầu phủ xuống lưng.
 - Mình: da khô đen như đá, vài mảng vảy thú, xương và gân hằn lên. Xương sườn lộ, rễ cây đan qua như áo giáp.
 - Áo: quanh eo đai đồng lớn hình mặt thú và vạt vải đen mục. Cổ tay, cổ và eo còn mấy đoạn xích đồng phong ấn ĐÃ ĐỨT.
-- VẾT CHIẾN TRẬN: một nhánh gạc lớn gãy cụt, một mảng ngực vỡ toác mà rễ cây đã mọc kín lại, vết chém cũ khắp người đều được gỗ vá liền. Nhìn là hiểu đánh mấy nó cũng lành.
+- VẾT CHIẾN TRẬN: vài vết chém cũ trên ngực và tay đã được gỗ thần vá liền thành sẹo nổi, đầu một nhánh gạc nhỏ bị mẻ. Thân vẫn nguyên vẹn, nhìn là hiểu đánh mấy nó cũng lành.
 - Hai bàn tay to, vuốt đen dài, không cầm gì.
 - Màu: đen đá, nâu gỗ cháy, trắng xám, đồng cổ. Ánh sáng: đỏ thẫm, chỉ trong thớ gỗ và rễ. Không phải người cây xanh lá, không người sói, không quỷ sừng phương Tây, không răng nanh ma cà rồng.
 ```
