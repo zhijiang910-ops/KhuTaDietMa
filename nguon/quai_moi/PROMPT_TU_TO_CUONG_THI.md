@@ -60,6 +60,17 @@ Trọn người, cách mép ít nhất 60 px. Một nhân vật, nền xám trơ
 ### Hậu Khanh ĐÃ CHỐT (`HAU_KHANH_CHOT.png`, mẫu 3 thêm sẹo), chủ game duyệt 02/01/2027. KHÔNG vẽ lại nữa
 Thân xoay 3/4 theo mặt, mắt nhìn xuống, đầu 1/6,3, mặt 38 px ở người cao 240, sáng thân 71 (Hung Thi 56), bề ngang 200 px, sẹo vừa mức. Mắt nhỏ: khi ráp cho phát sáng trắng lạnh bằng quầng mắt có sẵn. Bản ngực thẳng có sẹo giữ ở `HAU_KHANH_nguc_thang_seo.png`, không dùng. Tranh ngắm: `HAU_KHANH_mau1.png`.
 
+### Tin 1d: Hậu Khanh đổi chân · kèm HAU_KHANH_CHOT.png
+Chủ game 02/01: chân Hậu Khanh và Hạn Bạt y một khuôn (quấn vải, chụm, chúc mũi). Chia: Hậu Khanh ủng chiến + một chân co · Doanh Câu ủng bọc sắt trụ đất · Hạn Bạt giữ lụa cháy quấn chân · Tướng Thần chân thú có vuốt.
+```
+Ảnh kèm là HẬU KHANH đã chốt. GIỮ NGUYÊN mọi thứ từ gấu áo trở lên: mặt, tóc, giáp, áo, quạt cờ, cây giáo, thẻ xương, sẹo, độ tối, nét vẽ, khung hình, cỡ người. CHỈ SỬA HAI CHÂN dưới gấu áo:
+
+1. Bỏ vải quấn kiểu xác ướp. Y là đại tướng chết giữa trận, còn nguyên đồ trận: quần vải nâu sẫm túm gối, nẹp ống chân bằng đồng cũ có một hoa văn to, ỦNG DA CHIẾN đế mỏng, mũi hơi cong lên, buộc dây da, da nứt khô, bám bùn đất chiến trường. Một bên nẹp ống chân bị móp.
+2. Hai chân KHÔNG chụm thẳng vào nhau nữa. Dáng đang bay: chân bên trái người xem duỗi xuống, mũi ủng chúc nhẹ; chân bên phải người xem co gối, cẳng chân đưa ra phía sau, cao hơn chân kia một đoạn. Thấy rõ hai chân tách nhau.
+
+Đùi, gối, ống chân dài ngắn đúng tỉ lệ người cũ, không kéo dài. Tổng chiều cao người giữ như ảnh kèm. Nền xám trơn #808080, trọn người, cách mép ít nhất 40 px, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
+```
+
 ### Tin 1c: Hậu Khanh thêm sẹo chiến trận (chủ game 02/01: cho thấy trải ngàn trận, nhưng quá mạnh nên giáp không nát) · kèm HAU_KHANH_mau3.png
 ```
 Ảnh kèm là HẬU KHANH bạn vừa vẽ, tôi đã ưng. GIỮ NGUYÊN: gương mặt, tóc, dáng xoay 3/4, cỡ đầu, quạt cờ bảy lá, cây giáo, ba thẻ xương, độ tối, nét vẽ, khung hình. CHỈ THÊM dấu vết chiến trận lên giáp áo, đang lành lặn quá.
