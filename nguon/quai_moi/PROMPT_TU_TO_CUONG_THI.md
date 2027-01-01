@@ -81,6 +81,9 @@ Vừa đủ, không thêm nữa: KHÔNG vỡ nát, không lộ thân, không rá
 ### Doanh Câu (`DOANH_CAU_DE_NGHI_CHOT.png`): Claude đánh giá ĐẠT, chờ chủ game gật
 Vẽ từ bản "VẼ MỚI, ảnh 1 là khuôn" (không phải bản liệt kê nét tang bào). Đầu 1/6,0 · mặt 40 px · sáng thân 66 · 200x294 px ở cỡ trận (Hậu Khanh 1/6,3 · 38 · 71 · 200x308). Thân nghiêng, liếc xuống, mặt xác, sẹo vừa. Còn: vải vàng hơi đậm màu (26 so với 20), khi đóng gói hạ độ đậm nhẹ nếu cần; đỉnh bia cách mép ảnh 7 px, không bị cắt.
 
+### Hạn Bạt (`HAN_BAT_DE_NGHI_CHOT.png`): Claude đánh giá ĐẠT, chờ chủ game gật
+Đầu 1/7,3 (chưa kể mão) · mặt 33 px · sáng thân 63 · đậm màu 12 · 192x303 px. Mặt xác nữ, liếc xuống, mắt cam, vòng mặt trời mẻ viền, sẹo vai. Áo xanh hơi xám, khi đóng gói tăng nhẹ độ đậm phần xanh nếu chìm nền; cho mắt và vết nứt phát sáng.
+
 ## Tin 3: vẽ mới Hạn Bạt · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi HAN_BAT_mau1.png (ảnh 2)
 ```
 VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
