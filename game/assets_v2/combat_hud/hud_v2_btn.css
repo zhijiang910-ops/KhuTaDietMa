@@ -20,19 +20,20 @@ html[data-hud="v2"] #hud #dashBtn i{transform:scaleX(-1)}
    Cột ngoài cùng = Lướt (góc, to, ngón cái nằm sẵn) + X ở trên (to nhất, đại chiêu). Bên trái 2x2: F C / V Q, chiêu hay bấm sát ngón cái.
    Thanh máu còn 90% (01/01 chủ game chơi thử xin dài thêm 12%); Thần Giáng + ô AUTO (không cần bấm gấp) sang cạnh thanh máu. Số: tâm nút cách mép phải/dưới --cx --cy, cỡ --c, nhân --k. ---------- */
 @media (pointer:coarse),(max-height:520px){
-html[data-hud="v2"] body #hud#hud{--vbw:max(196px,calc(min(360px,42vw,100vw - 400px - env(safe-area-inset-right,0px))*.84));
- --gw:calc(var(--vbw) + 93px*var(--k));/* thanh máu + Thần Giáng + AUTO */
- --gx:max(142px,calc((142px + 100vw - 182px*var(--k) - env(safe-area-inset-right,0px) - var(--gw))/2))}
-html[data-hud="v2"] body #hud#hud #skills .skr:first-child>*,html[data-hud="v2"] body #hud#hud #dashBtn{--d:calc(var(--c)*var(--k));--r:calc((var(--cx) - var(--c)/2)*var(--k));--b:calc((var(--cy) - var(--c)/2)*var(--k))}
+/* 01/01 chủ game (iPhone 17 Pro Max): thanh máu nằm ĐÚNG GIỮA màn; Thần Giáng + AUTO ở khoảng giữa thanh máu và cụm nút (--sau). Mép dưới chỉ chừa 45% vùng thanh Home cho cụm nút và thanh máu thấp xuống. */
+html[data-hud="v2"] body #hud#hud{--sr:env(safe-area-inset-right,0px);--sb:calc(env(safe-area-inset-bottom,0px)*.45);--sau:96px;
+ --vbw:max(188px,min(calc(100vw - 2*((172px + var(--sau))*var(--k) + var(--sr) + 4px)),calc(min(360px,42vw,100vw - 400px - var(--sr))*.9)));
+ --gx:calc(50vw - var(--vbw)/2)}
+html[data-hud="v2"] body #hud#hud #skills .skr:first-child>*,html[data-hud="v2"] body #hud#hud #dashBtn{--d:calc(var(--c)*var(--k));--r:calc((var(--cx) - var(--c)/2)*var(--k));--b:calc((var(--cy) - var(--c)/2)*var(--k));bottom:calc(var(--b)*1px + var(--sb))!important}
 html[data-hud="v2"] body #hud#hud #dashBtn{--c:58;--cx:42;--cy:38}
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(4){--c:62;--cx:42;--cy:109}/* X */
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(1){--c:44;--cx:101;--cy:32}/* Q */
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(3){--c:44;--cx:101;--cy:82}/* C */
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(2){--c:44;--cx:150;--cy:82}/* F */
 html[data-hud="v2"] body #hud#hud #skills .skr:first-child>:nth-child(5){--c:44;--cx:150;--cy:32}/* V */
-html[data-hud="v2"] body #hud#hud #vbars{left:var(--gx)!important;right:auto!important;transform:none!important;width:var(--vbw)!important;bottom:calc(33px + env(safe-area-inset-bottom,0px) - var(--vbw)*.074)!important}
-html[data-hud="v2"] body #hud#hud #godBtn{--d:calc(44*var(--k));--b:calc(33 - 22*var(--k));right:auto!important;left:calc(var(--gx) + var(--vbw) + 12px*var(--k))!important}
-html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{--d:calc(25*var(--k))!important;--b:calc(33 - 6*var(--k))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 67px*var(--k))!important}
+html[data-hud="v2"] body #hud#hud #vbars{left:var(--gx)!important;right:auto!important;transform:none!important;width:var(--vbw)!important;bottom:calc(33px + var(--sb) - var(--vbw)*.074)!important}
+html[data-hud="v2"] body #hud#hud #godBtn{--d:calc(44*var(--k));--b:calc(33 - 22*var(--k));bottom:calc(var(--b)*1px + var(--sb))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 12px*var(--k))!important}
+html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{--d:calc(25*var(--k))!important;--b:calc(33 - 6*var(--k))!important;bottom:calc(var(--b)*1px + var(--sb))!important;right:auto!important;left:calc(var(--gx) + var(--vbw) + 67px*var(--k))!important}
 html[data-hud="v2"] body #hud#hud #skills .skr.s2:has(.au2)>.sk.au.au1{--b:calc(33 - 20*var(--k))!important}
 html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au2{--b:calc(33 + 10*var(--k))!important}
 /* điện thoại không có bàn phím: bỏ chữ phím; AUTO nhìn 3 chấm là hiểu */
@@ -56,3 +57,18 @@ html[data-hud="v2"] body #hud#hud #godBtn #godMeter{translate:0 -3px}
 }
 @media (max-height:300px){html[data-hud="v2"] body #hud#hud #dashBtn#dashBtn>span,html[data-hud="v2"] body #hud#hud #godBtn #godTxt#godTxt{font-size:8px!important;padding:1px 4px!important;bottom:-7px!important}}
 @media (max-height:300px){html[data-hud="v2"] body #hud#hud #godBtn{left:calc(var(--gx) + var(--vbw) + 14px)!important}html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{left:calc(var(--gx) + var(--vbw) + 54px)!important}html[data-hud="v2"] body #hud#hud #godBtn #godTxt#godTxt{padding:1px 3px!important}}
+
+/* màn hẹp: ô AUTO lên trên nút Thần Giáng để thanh máu đủ dài mà vẫn đúng giữa */
+@media (pointer:coarse) and (max-width:930px),(max-height:520px) and (max-width:930px){
+html[data-hud="v2"] body #hud#hud{--sau:62px}
+html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au{left:calc(var(--gx) + var(--vbw) + 12px*var(--k) + 9.5px*var(--k))!important;--b:calc(33 + 27*var(--k))!important}
+html[data-hud="v2"] body #hud#hud #skills .skr.s2:has(.au2)>.sk.au.au1{--b:calc(33 + 27*var(--k))!important}
+html[data-hud="v2"] body #hud#hud #skills .skr.s2>.sk.au.au2{--b:calc(33 + 56*var(--k))!important}
+}
+/* tiền tệ + nút dừng ngang hàng bảng "Ải" của thanh tiến độ */
+@media (pointer:coarse),(max-height:520px){
+html[data-hud="v2"] body #hud#hud #topRow #pauseBtn#pauseBtn{align-self:flex-start!important}
+html[data-hud="v2"] body #hud#hud #topRow #curRow#curRow{align-self:flex-start!important;margin-top:2px!important}
+html[data-hud="v2"] body #hud#hud #killbox{margin-top:-16px!important}
+}
+@media (max-height:300px) and (max-width:930px){html[data-hud="v2"] body #hud#hud{--sau:78px}}
