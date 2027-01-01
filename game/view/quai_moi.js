@@ -51,17 +51,19 @@
   /* bản đúng cỡ màn hình, nướng sẵn để nét và nhẹ */
   var bk = {}, nb = 0;
   function nuong(d, i, s, w, ta) {
-    var k = d.src + i + '|' + s.toFixed(3) + (w ? 'w' : ta ? 't' : ''), b = bk[k]; if (b) return b;
+    var k = d.src + i + '|' + s.toFixed(3) + (w ? 'w' : ta === 2 ? 'b' : ta ? 't' : ''), b = bk[k]; if (b) return b;
     var r = d.f[i], g; b = document.createElement('canvas'); b.width = Math.max(1, Math.round(r[2] * s)) + 4; b.height = Math.max(1, Math.round(r[3] * s)) + 4; g = b.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.drawImage(d.img, r[0], r[1], r[2], r[3], 2, 2, b.width - 4, b.height - 4);
     if (d.toi && !w) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(28,26,34,' + d.toi + ')'; g.fillRect(0, 0, b.width, b.height); g.globalCompositeOperation = 'source-over'; }/* hạ sáng con trắng quá, cả bầy không hút mắt hơn nhân vật */
-    if (!w) {/* viền sáng lạnh mảnh để không chìm vào nền đất tối */ var e = document.createElement('canvas'), q, o = s > 1 ? 2 : 1; e.width = b.width; e.height = b.height; q = e.getContext('2d'); q.drawImage(b, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = ta ? '#ff4a2c' : '#a9c6bd'; q.fillRect(0, 0, e.width, e.height);
-      g.globalCompositeOperation = 'destination-over'; g.globalAlpha = ta ? 0.5 : 0.2; g.drawImage(e, o, 0); g.drawImage(e, -o, 0); g.drawImage(e, 0, -o); g.drawImage(e, 0, o); }
+    if (!w) {/* viền sáng lạnh mảnh để không chìm vào nền đất tối */ var e = document.createElement('canvas'), q, o = s > 1 ? 2 : 1; e.width = b.width; e.height = b.height; q = e.getContext('2d'); q.drawImage(b, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = ta === 2 ? '#ff3312' : ta ? '#ff4a2c' : '#a9c6bd'; q.fillRect(0, 0, e.width, e.height);
+      g.globalCompositeOperation = 'destination-over'; g.globalAlpha = ta === 2 ? 0.95 : ta ? 0.5 : 0.2; g.drawImage(e, o, 0); g.drawImage(e, -o, 0); g.drawImage(e, 0, -o); g.drawImage(e, 0, o); }
     if (d.hon) {/* oan hồn: hơi trong suốt, đầu rõ, chân tan dần (chủ game 31/12) */ var h = g.createLinearGradient(0, 0, 0, b.height); h.addColorStop(0, 'rgba(0,0,0,' + d.hon[0] + ')'); h.addColorStop(0.5, 'rgba(0,0,0,' + d.hon[0] + ')'); h.addColorStop(1, 'rgba(0,0,0,' + d.hon[1] + ')'); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.fillStyle = h; g.fillRect(0, 0, b.width, b.height); }
     if (w) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, b.width, b.height); }
     if (++nb > 90) { bk = {}; nb = 1; } return bk[k] = b;
   }
   function ve(c, d, i, k, w, ta) { var m = c.getTransform(), dev = Math.hypot(m.a, m.b) || 1, r = d.f[i], b = nuong(d, i, k * dev, w, ta); c.drawImage(b, r[4] * k - 2 / dev, r[5] * k - 2 / dev, b.width / dev, b.height / dev); }
+  /* viền đỏ = đang lấy đà, sắp đánh. Mọi quái một luật, trừ con đã có vùng đỏ dưới đất thì vẫn thêm viền cho chắc */
+  S.bao = function (e) { return !e.boss && (e.st === 'wind' || e.st === 'dash') && !(e.stun > 0); };
   S.top = function (e) { var d = get(e.type); return d ? e.y - d.cao * (e.trSc || 1) : null; };
   /* gọi khi khung vẽ đã dời về chân quái và đã lật theo hướng */
   S.draw = function (c, e, F, G) {
@@ -84,7 +86,9 @@
       i = kn === 'nhay' ? d.di[n.u < 0.1 ? 1 : n.u < 0.5 ? 2 : n.u < 0.76 ? 3 : 0] : kn === 'giat' ? d.di[Math.floor(G.t / 0.38 + (e.ph || 0)) % 2 * 2 + (n.u < 0.55 ? 0 : 1)] : d.di[Math.floor(t / d.nhip) % d.di.length]; }
     else i = d.dung[Math.floor(t / 300) % 2];
     if (d.mat) { var mm = d.mat[i], lx = d.lao ? (i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0) : 0; e._mt = mm ? [e.x + (e.f < 0 ? -1 : 1) * (mm[0] * k + lx), e.y + mm[1] * k] : null; }
-    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (d.lao) c.translate(i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0, 0); c.scale(sx, sy); ve(c, d, i, k, 0, e.ta); if (F && d.nang) {/* thân tối: cộng sáng chính hình nó, không phủ trắng */ c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.45; ve(c, d, i, k, 0); } else if (F) { c.globalAlpha *= 0.4; ve(c, d, i, k, 1); } c.restore(); return true;
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (d.lao) c.translate(i === d.danh[1] ? d.lao : i === d.danh[0] ? d.thu || 0 : 0, 0); else if (!d.khung && e.st === 'wind' || d.danh.length > 2 && !d.khung && sau >= 0 && sau < 0.24) {/* nhịp đánh đọc được: ngả người lấy đà rồi bổ tới trước (chủ game 02/01) */ if (e._qk !== e.st && e.st === 'wind') e._q0 = Math.max(0.01, e.stT); e._qk = e.st;
+      var of = e.st === 'wind' ? -8 * Math.sin(Math.PI / 2 * Math.min(1, (1 - e.stT / (e._q0 || 0.6)) * 1.5)) : 20 * Math.sin(Math.PI * Math.min(1, 0.3 + 0.7 * sau / 0.24)), ag = e.aAng || 0; c.translate(of * Math.max(0.4, Math.abs(Math.cos(ag))), of * 0.6 * Math.sin(ag)); } else e._qk = e.st;
+    c.scale(sx, sy); ve(c, d, i, k, 0, S.bao(e) ? 2 : e.ta); if (F && d.nang) {/* thân tối: cộng sáng chính hình nó, không phủ trắng */ c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.45; ve(c, d, i, k, 0); } else if (F) { c.globalAlpha *= 0.4; ve(c, d, i, k, 1); } c.restore(); return true;
   };
   /* Mắt đỏ Thủ Lĩnh (chủ game 31/12): sáng thường trực, di chuyển kéo vệt đỏ, sắp ra đòn thì lóe. Vẽ sau cả đám quái để không bị che. mat: vị trí mắt từng khung, tìm bằng tim_mat.py */
   function quang(c, x, y, r, a) { c.globalAlpha = a; c.drawImage(S.qd || (S.qd = (function () { var k = document.createElement('canvas'), g, q; k.width = k.height = 64; g = k.getContext('2d'); q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,225,200,1)'); q.addColorStop(0.14, 'rgba(255,70,40,1)'); q.addColorStop(0.42, 'rgba(255,20,12,.42)'); q.addColorStop(1, 'rgba(255,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); return k; })()), x - r, y - r, r * 2, r * 2); }

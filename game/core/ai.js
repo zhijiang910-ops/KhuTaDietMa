@@ -87,7 +87,7 @@ function caiMelee(e,dt,d,ux,uy,dx,dy,art){/* trả [mx,my]; Aggro ≠ Attack Ran
  if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){/* đòn có thể HỤT nếu người chơi đã rời vùng/hướng trúng */
    const reach=T?T+24:e.r+X.P.r+26,a=Math.atan2(X.P.y-e.y,X.P.x-e.x),ok=Math.hypot(X.P.x-e.x,X.P.y-e.y)<=reach&&Math.abs(X.angDiff(a,e.aAng))<1.15;
    e.st='move';e.rec=rng.range('ai',X.CAI_CFG.rec[0],X.CAI_CFG.rec[1]);e.cd=rng.range('ai',0.9,1.6);e._tk=true;e._tkT=e.rec;/* giữ token hết hồi chiêu để tránh đòn nối đòn */
-   if(ok){X.hurtPlayer(e.dmg,e);C.hit++;e.contact=0.6}else{C.whiff++;emit('foe.whiff',{e})}}
+   emit('foe.strike',{e,hit:ok});if(ok){X.hurtPlayer(e.dmg,e);C.hit++;e.contact=0.6}else{C.whiff++;emit('foe.whiff',{e})}}
   return[0,0]}
  if(e.rec>0){e.rec-=dt;return T?(d>T+40?[ux,uy]:[0,0]):[-ux*0.25,-uy*0.25]}
  if(e._tk&&d<=atkR+8&&e.cd<=0){e.st='wind';e.stT=art?Math.max(X.CAI_CFG.wind[0],art.anims.attack.impact/1000):rng.range('ai',X.CAI_CFG.wind[0],X.CAI_CFG.wind[1]);e.aAng=Math.atan2(dy,dx);return[0,0]}
@@ -200,8 +200,8 @@ function updEnemy(e,dt){
     else if(e._cai&&!e._di){const m=caiRanged(e,dt,d,ux,uy,dx,dy);mx=m[0];my=m[1]}else{if(d>320){mx=ux;my=uy}else if(d<220){mx=-ux;my=-uy}else{mx=-uy*0.5*e.side;my=ux*0.5*e.side}if(d<430&&e.cd<=0){e.st='wind';e.stT=0.45}}break;
    case'charger':
     if((X.ET[e.type]||{}).vo){/* Chó Đá: chạy tới, ép đất lấy đà, vồ một phát theo hướng đã nhắm, rồi khựng lại cho người chơi phản đòn. Chỉ gây sát thương trong lúc vồ */const D=X.ET[e.type];
-     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){if(e._gan){/* đòn gần: nhổm hai chân trước rồi chụp xuống ngay trước mặt */e.st='thu';e.stT=0.55;e.kx+=Math.cos(e.aAng)*170;e.ky+=Math.sin(e.aAng)*170;const r=Math.hypot(dx,dy),c=(dx*Math.cos(e.aAng)+dy*Math.sin(e.aAng))/(r||1);if(r<e.r+X.P.r+58&&c>0.35)X.hurtPlayer(e.dmg*0.8,e)}else{e.st='dash';e.stT=D.voT;e._trung=0}}}
-     else if(e.st==='dash'){e.stT-=dt;const v=D.voL/D.voT*dt*(0.5+Math.max(0,e.stT)/D.voT);/* bật mạnh rồi hãm dần, cùng quãng */e.x+=Math.cos(e.aAng)*v;e.y+=Math.sin(e.aAng)*v;if(!e._trung&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<e.r+X.P.r+14){e._trung=1;X.hurtPlayer(e.dmg,e)}if(e.stT<=0){e.st='thu';e.stT=0.75}}
+     if(e.st==='wind'){e.stT-=dt;if(e.stT<=0){if(e._gan){/* đòn gần: nhổm hai chân trước rồi chụp xuống ngay trước mặt */e.st='thu';e.stT=0.55;e.kx+=Math.cos(e.aAng)*170;e.ky+=Math.sin(e.aAng)*170;const r=Math.hypot(dx,dy),c=(dx*Math.cos(e.aAng)+dy*Math.sin(e.aAng))/(r||1);const tr=r<e.r+X.P.r+58&&c>0.35;emit('foe.strike',{e,hit:tr,to:1});if(tr)X.hurtPlayer(e.dmg*0.8,e)}else{e.st='dash';e.stT=D.voT;e._trung=0}}}
+     else if(e.st==='dash'){e.stT-=dt;const v=D.voL/D.voT*dt*(0.5+Math.max(0,e.stT)/D.voT);/* bật mạnh rồi hãm dần, cùng quãng */e.x+=Math.cos(e.aAng)*v;e.y+=Math.sin(e.aAng)*v;if(!e._trung&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<e.r+X.P.r+14){e._trung=1;emit('foe.strike',{e,hit:true,to:1});X.hurtPlayer(e.dmg,e)}if(e.stT<=0){e.st='thu';e.stT=0.75}}
      else if(e.st==='thu'){e.stT-=dt;if(e.stT<=0){e.st='move';e.cd=e._gan?rng.range('ai',1,1.6):rng.range('ai',1.6,2.6);e._vx=e._vy=0;e._pl=rng.ai()<0.45?1:0/* đòn kế: 1 áp sát cào, 0 vồ từ xa */}}
      else if(e.cd<=0&&(d<84||d<D.voL-20&&!e._pl)){e._gan=d<84?1:0;e.st='wind';e.stT=e._gan?0.45:0.6;e.aAng=Math.atan2(dy,dx);e.f=dx<0?-1:1}
      else{/* chờ hồi: rảo vòng quanh ở khoảng 150. Tốc độ và hướng đổi từ từ theo đà, không giật nhanh chậm ở mép khoảng cách (chủ game 02/01) */let q=1,g=0;if(e.cd>0){q=Math.max(-0.55,Math.min(1,(d-150)/90));g=0.5*(1-Math.min(1,Math.abs(q)))}const k=Math.min(1,dt*4.5);e._vx=(e._vx||0)+(ux*q-uy*g*e.side-(e._vx||0))*k;e._vy=(e._vy||0)+(uy*q+ux*g*e.side-(e._vy||0))*k;mx=e._vx;my=e._vy}break}
@@ -239,7 +239,7 @@ function updEnemy(e,dt){
    if(e.artStart!=null&&(d>e.r+X.P.r+55||X.G.t-e.artStart>0.7))e.artStart=null;
   }
  }
- if(!e.dead&&e.ai!=='bomber'&&!(X.ET[e.type]||{}).htv&&!(X.ET[e.type]||{}).vo&&!(e._cai&&!e._di&&e.ai==='chase')&&e.contact<=0&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<e.r+X.P.r){
+ if((X.CAI_CFG.cham||e._di)&&!e.dead&&e.ai!=='bomber'&&!(X.ET[e.type]||{}).htv&&!(X.ET[e.type]||{}).vo&&!(e._cai&&!e._di&&e.ai==='chase')&&e.contact<=0&&Math.hypot(X.P.x-e.x,X.P.y-e.y)<e.r+X.P.r){
   const big=(e.ai==='charger'&&e.st==='dash')||(e.boss&&e.st==='charge');
   if(art&&(e.ai==='chase'||(e.st==='dash'||e.st==='charge')&&e.artStart!=null))X.mobImpact(e);
   X.hurtPlayer(e.dmg*(big?1.5:1),e);e.contact=0.9;if(big&&!(X.P.ward&&X.P.ward.kbi)&&!(X.psOn()&&X.psBanner())&&!(X.dhOn()&&X.P.pf.ty_pas4&&X.tyVOn())&&!X.tcFort()){X.P.kx+=ux*-400;X.P.ky+=uy*-400}

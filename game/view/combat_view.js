@@ -23,7 +23,7 @@ KT.createCombatView = function (V, bus) {
   };
   on('dot', p => { if (!V.PARITY) { if (V.numOn) KT.soDam.them(V.G, p.e, p.amount, { dot: 1, x: p.e.x - side(p.e) * 0.7, y: Math.max(V.eTopY(p.e) + 12, p.e.y - 150) }); return; } V.num(p.e.x, top(p.e, 10), Math.round(p.amount), 'b'); });
   on('player.hurt', p => {/* Cương Thi cào: vệt nhỏ mờ, chỉ khi cào TRÚNG, cả bầy tối đa một vệt mỗi 0,7 giây (chủ game: bầy đông nhìn rối mắt) */
-    if (window.QM && p.src && p.src.type === 'cuongthi' && !(V.G.t - V.G._caoT < 0.7)) V.G._caoT = V.G.t, QM.vfx('cao', V.P.x, V.P.y - 40, 40, V.G.t, { al: 0.6, f: p.src.x < V.P.x ? -1 : 1 }); shake(5); V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'); });
+    shake(5); V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'); });
   on('player.dot', p => V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'));
   on('shield.hit', p => V.num(p.e.x, top(p.e, 14), Math.round(p.amount), 'b'));
   on('shield.break', ({ e }) => { shake(6); V.burst(e.x, e.y - e.r, '#9fe8ff', 18); V.notice('Phá Cương Khí', 'Tinh anh choáng 1,6 giây'); });
@@ -112,6 +112,10 @@ KT.createCombatView = function (V, bus) {
 
   /* ---------- quái ---------- */
   on('foe.need', p => V.needSprite(p.type));
+  /* quái vung đòn (trúng hay hụt đều thấy): vệt nằm trước tay quái, hướng về người chơi. Người Giấy đâm, còn lại cào */
+  on('foe.strike', ({ e, hit, to }) => { if (!window.QM) return; const a = e.aAng || 0, r = e.r + (to ? 30 : 24), x = e.x + Math.cos(a) * r, y = e.y - (to ? 26 : 38) + Math.sin(a) * r * .8;
+    if (e.type === 'giaynhan') QM.vfx('dam', x + Math.cos(a) * 16, y + Math.sin(a) * 16, 62, V.G.t, { a: a + Math.PI, al: hit ? 1 : .6 }); else QM.vfx('cao', x, y, (to ? 84 : 66) * (e.ta ? 1.25 : 1), V.G.t, { al: hit ? 1 : .6, f: Math.cos(a) < 0 ? 1 : -1, T: .28 });
+    V.sfx(hit ? 'sword_hit' : 'sword_wave', hit ? .3 : .16, .15); });
   on('foe.whiff', ({ e }) => { if (!V.LOWFX) V.burst(e.x + Math.cos(e.aAng) * e.r, e.y - 6, '#8a8a8a', 3); });
   on('foe.soulless', ({ e, dt }) => { if (!V.LOWFX && Math.random() < dt * 7) V.part(e.x + rnd(-e.r, e.r), e.y - 2, rnd(-8, 8), rnd(-34, -14), rnd(0.5, 0.85), rnd(4, 7), 'rgba(176,190,204,.42)', 0); });
   on('foe.poison', ({ e }) => { if (!V.LOWFX && Math.random() < .5) V.part(e.x + rnd(-8, 8), e.y - e.r * 1.2, 0, -40, 0.5, 4, '#7dff6a', 1); });
