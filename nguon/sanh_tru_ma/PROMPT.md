@@ -155,8 +155,21 @@ Chủ game thêm (01/01): dây chu sa không được đối xứng, học cách
 `<style id="voMoi">` cuối `<head>`: bỏ tranh khung gỗ đầu lâu (có in logo tên cũ), 13 bảng dùng một vỏ: nền Trấn Ma Điện tối, tiêu đề trái trên, menu trái như màn tạo nhân vật, khung nội dung viền mảnh, nở hết màn. Khung ảo cao 117,5% màn nên toạ độ % cũ giữ nguyên. Đã xóa 11 ảnh khung cũ trong `ui/popup`. Còn lại: nội dung trong từng bảng chưa dựng lại, cửa sổ Ngoại Hình còn y phục của phái đã bỏ.
 
 ### Tranh sảnh v6 (`SANH_gpt_v6.png`): gần đạt, CHƯA CHỐT. Prompt v7 (kèm đúng ảnh này)
-Chỉ sửa 3 chỗ trong bức tranh đính kèm, mọi thứ khác giữ nguyên từng chi tiết: góc nhìn, màu, ánh sáng, rừng tre, cành cây, cầu, dây và ba quả chuông, đèn lồng, đàn thờ, cổng, mái, tường, hai lá bùa, hai bệ đá, sân, hoa, bốn tháp và vị trí của chúng. Khổ 1536x1024.
-1. MA HOÀNG: phóng to khoảng 1,6 lần so với hiện tại, giữ nguyên chỗ đứng, thẳng trục với cổng, đỉnh mũ miện ở khoảng 15% chiều cao tranh. Vai và thân nhìn ra hình người khoác áo choàng, không lẫn thành quả núi. Mặt nạ trứng nhợt nhạt nhìn rõ, vết nứt và chấm sáng đỏ nhìn rõ. Trăng đỏ to theo, nằm sau đầu. Thân dưới vẫn chìm trong sương và phế tích, vẫn ở xa sau tường. Bốn sợi xích nối lại cho khớp vai và ngực mới, vẫn căng, không cắt nhau.
-2. KHE CỬA: có một vệt sáng đỏ mảnh, âm ỉ, chạy dọc khe giữa hai cánh cửa từ trên xuống dưới, chỗ bị bùa che thì khuất, khớp với vệt phản chiếu đỏ đã có trên bậc thềm và sân.
-3. DÂY CHU SA: sợi thứ hai từ trên xuống đang đứt ngang ở mép đĩa bát quái bên trái và bên phải. Nối nó thành một sợi liền, luồn sau hai lá bùa.
-Cấm: thêm bất cứ thứ gì khác, chữ, logo, khung, người, ma trơi, đèn.
+(Chủ game: soi kỹ logic, sửa một lần, bùa dài thêm.)
+Chỉ sửa 7 chỗ trong bức tranh đính kèm. Mọi thứ khác giữ nguyên từng chi tiết: góc nhìn chính diện, màu, độ tối, rừng tre, cành cây, cầu, hai trụ gỗ, đèn lồng, quả chuông lớn và quả chuông sứt, cổng, mái cổng, tường, hai bệ đá, hoa, vị trí bốn tháp. Khổ 1536x1024.
+
+1. HAI LÁ BÙA TRÊN CỔNG: kéo DÀI thêm khoảng 30%, bề ngang giữ nguyên, vẫn bắt chéo chữ X ở tâm đĩa bát quái. Hai đầu mỗi lá vượt ra khỏi vành đĩa, dán lên gỗ cửa. Vẫn là giấy cũ mỏng, rách mép, chữ chu sa phai. Lỗ thủng là vết rách nham nhở, không phải ô vuông cắt thẳng. Phần đuôi rách rủ xuống giữ lại.
+
+2. KHE CỬA: một vệt sáng đỏ mảnh, âm ỉ, chạy dọc khe giữa hai cánh cửa từ trên xuống dưới, chỗ bị bùa và dây che thì khuất, khớp với vệt phản chiếu đỏ đã có trên bậc thềm và sân.
+
+3. DÂY CHU SA TRÊN CỔNG: sợi thứ hai từ trên xuống đang cụt ở hai bên mép đĩa bát quái. Nối thành một sợi liền, luồn phía sau hai lá bùa. Các sợi khác giữ nguyên.
+
+4. MA HOÀNG: phóng to khoảng 1,6 lần, giữ nguyên chỗ đứng, thẳng trục với cổng, đỉnh mũ miện ở khoảng 15% chiều cao tranh. Vai và thân nhìn ra hình người khoác áo choàng, không lẫn thành quả núi. Mặt nạ trứng nhợt nhạt, vết nứt và chấm sáng đỏ nhìn rõ. Trăng đỏ to theo, nằm sau đầu. Thân dưới vẫn chìm trong sương và phế tích, vẫn ở xa sau tường.
+
+5. BỐN SỢI XÍCH: nối lại khớp vai và ngực mới, mỗi tháp một sợi, kéo căng gần như đường thẳng, không cắt nhau. Sợi của tháp nghiêng bên phải đang gãy khúc rồi leo ngược lên thân tháp: sửa cho đi thẳng một mạch vào thân tháp rồi quấn quanh tháp. Giữ bùa nhỏ trên xích.
+
+6. ĐÀN THỜ: lỗ thủng trên mái đang nằm ngay trên nến và nhang. Che lỗ đó bằng một tấm chiếu rơm cũ buộc dây, mái vẫn cũ nát, để mưa không rơi vào lửa.
+
+7. SÂN VÀ CHUÔNG: bỏ các vệt sáng trắng dựng đứng trên sân vì không có nguồn sáng, chỉ giữ phản chiếu vàng của đèn lồng và hai ngọn nến, phản chiếu đỏ của khe cửa. Sân vẫn ướt và tối. Quả chuông nhỏ nhất thêm một đường nứt dài từ miệng lên thân, nhìn rõ.
+
+Cấm: thêm bất cứ thứ gì khác, chữ, logo, khung, người, ma trơi, đèn. Không làm tranh sáng lên.
