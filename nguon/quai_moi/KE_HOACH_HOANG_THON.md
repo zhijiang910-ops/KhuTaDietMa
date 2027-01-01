@@ -62,7 +62,7 @@ Map 1 chốt 5 quái thường + Thủ Lĩnh + trùm. Đèn Lồng Ma và Ván Q
 
 
 ## 31/12: ráp boss và đồ vật map 1 (số TẠM, chưa cân bằng)
-- **Huyết Thi Vương** (`ET.htv`, chỉ map lớn Hoang Thôn): `core/ai.js` `huyetThi`, hình `quai_moi.js` `D.htv`, đóng gói `dong_goi_boss.py`, VFX `vfx_boss.webp` (`dong_goi_vfx_boss.py`). Chiêu: đập đất (tròn 150), cào quét (quạt 235), lao tới cào, phun máu để vũng làm chậm 35% trong 7 giây.
+- **Huyết Thi Vương** (`ET.htv`, chỉ map lớn Hoang Thôn): `core/ai.js` `huyetThi`, hình `quai_moi.js` `D.htv`, đóng gói `dong_goi_boss.py`, VFX `vfx_boss.webp` (`dong_goi_vfx_boss.py`). Chiêu: đập đất (tròn 150), cào quét (quạt 235), lao tới cào, phun máu để vũng 7 giây: chậm 35% + huyết độc 2% máu tối đa mỗi giây, ra khỏi vũng còn ngấm 2 giây, đang Lướt thì không dính (chủ game 02/01, số TẠM; kiểm `remake/vung_doc.js`). Vệt cào phóng tới mép vùng trúng 235 px. Còn thiếu: 2 khung chạy chúi cho đòn lao (đang trượt bằng một dáng).
 - Còn 70% máu: gầm gọi hai quan tài, mỗi cái hồi 0,8% máu/giây, tổng tối đa 15%, tự mất sau 16 giây. Phá đủ hai cái: boss quỵ 2,2 giây. Còn 40%: cuồng nộ, ra đòn nhanh hơn, đập có thêm vòng ngoài, gọi 6 Cương Thi/Người Giấy.
 - Boss không gây sát thương khi chạm người; mọi đòn đều có vùng đỏ báo trước.
 - **Đồ đập được** dùng ảnh nguyên/vỡ mới, bỏ vệt sáng, lại gần thì rung. Quan tài đen `quanden` 1-2 cái mỗi ải: 44% trang bị cao hơn một phẩm, 28% gọi Tinh Anh.

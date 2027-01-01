@@ -24,7 +24,9 @@ KT.createCombatView = function (V, bus) {
   on('dot', p => { if (!V.PARITY) { if (V.numOn) KT.soDam.them(V.G, p.e, p.amount, { dot: 1, x: p.e.x - side(p.e) * 0.7, y: Math.max(V.eTopY(p.e) + 12, p.e.y - 150) }); return; } V.num(p.e.x, top(p.e, 10), Math.round(p.amount), 'b'); });
   on('player.hurt', p => {/* Cương Thi cào: vệt nhỏ mờ, chỉ khi cào TRÚNG, cả bầy tối đa một vệt mỗi 0,7 giây (chủ game: bầy đông nhìn rối mắt) */
     shake(5); V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'); });
-  on('player.dot', p => V.num(V.P.x, V.P.y - 60, Math.round(p.amount), 'p'));
+  /* trúng độc: số lục, vài giọt độc rỉ quanh chân; không phủ màu lên người */
+  on('player.poisoned', () => { V.num(V.P.x, V.P.y - 118, 'Trúng độc', 'doc'); V.sfx('zanghua_scatter', 0.3, 0.1); });
+  on('player.dot', p => { V.num(V.P.x, V.P.y - 60, Math.max(1, Math.round(p.amount)), V.PARITY ? 'p' : 'doc'); if (!V.PARITY && !V.LOWFX) for (let i = 0; i < 4; i++) V.part(V.P.x + rnd(-20, 20), V.P.y - rnd(4, 34), rnd(-10, 10), rnd(-46, -18), rnd(.45, .8), rnd(2.5, 4.5), 'rgba(150,214,84,.8)', 0); });
   on('shield.hit', p => V.num(p.e.x, top(p.e, 14), Math.round(p.amount), 'b'));
   on('shield.break', ({ e }) => { shake(6); V.burst(e.x, e.y - e.r, '#9fe8ff', 18); V.notice('Phá Cương Khí', 'Tinh anh choáng 1,6 giây'); });
   on('mark.pop', ({ e }) => {

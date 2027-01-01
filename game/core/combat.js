@@ -106,7 +106,7 @@ function hazInside(h,px,py,pr){
  return al>-pr&&al<h.len+pr&&Math.abs(pp)<h.w/2+pr;
 }
 function updHaz(dt){
- if(X.G.vung){/* vũng máu của Huyết Thi Vương: đứng trong thì chậm */for(const v of X.G.vung){v.t+=dt;if(v.t>0.25&&v.t<v.T-0.8&&Math.hypot(X.P.x-v.x,(X.P.y-v.y)/0.6)<v.r)addStatus('cham',0.3,0.35)}X.G.vung=X.G.vung.filter(v=>v.t<v.T)}
+ if(X.G.vung){/* vũng máu của Huyết Thi Vương: đứng trong thì chậm */for(const v of X.G.vung){v.t+=dt;if(v.t>0.25&&v.t<v.T-0.8&&Math.hypot(X.P.x-v.x,(X.P.y-v.y)/0.6)<v.r){addStatus('cham',0.3,0.35);if(!(X.P.dash>0)){if(!stOn('doc'))emit('player.poisoned',{});addStatus('doc',2,X.S.hp*0.02)}/* huyết độc (TẠM): 2% máu tối đa mỗi giây, ra khỏi vũng còn ngấm 2 giây; đang Lướt thì không dính */}}X.G.vung=X.G.vung.filter(v=>v.t<v.T)}
  for(const h of X.G.haz){h.t+=dt;if(h.t<h.T)continue;h.done=1;if(h.mine||!h.dmg){continue}
   const inside=hazInside(h,X.P.x,X.P.y,X.P.r);
   if(inside)hurtPlayer(h.dmg,h.src&&!h.src.dead?h.src:null);

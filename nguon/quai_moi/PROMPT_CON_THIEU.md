@@ -262,3 +262,24 @@ Vẽ lại cả người theo tỉ lệ ảnh 2:
 6. Mặt và áo vẽ cùng mức chi tiết: mặt bớt nếp nhăn li ti, áo thêm nếp gấp và bóng khối, để nhìn ra một người chứ không phải hai hình ghép.
 Quay mặt sang TRÁI, đứng thẳng cứng, hai chân sát nhau, hai tay duỗi ra trước như ảnh 1. Một nhân vật, nền xám trơn #808080, không bóng đổ, không hiệu ứng, cách mép ít nhất 50 px. Ảnh vuông 1536x1536.
 ```
+
+### 10e. THI QUAN LÀM LẠI TỪ ĐẦU (chủ game: mẫu 3 "càng sửa càng giống ma cà rồng"). BỎ mẫu 1-3, bỏ 10-10d
+Sai ở: cổ áo đen bè rộng + hở ngực + áo choàng đỏ = Dracula; mặt xác sống kiểu phương Tây, vai cơ bắp. Hướng mới: lấy CUONG_THI_mau.png (đã ưng) làm GỐC, thăng chức cho nó: quan phục nhà Thanh, cổ tròn cài kín, bổ tử vuông, chuỗi hạt.
+Mở cuộc trò chuyện MỚI, chỉ kèm CUONG_THI_mau.png.
+```
+Ảnh kèm là con Cương Thi lính trong game tôi, đã chốt. Vẽ CẤP TRÊN của nó: "Thi Quan", một viên quan chết thành cương thi. Nhìn hai con cạnh nhau phải thấy cùng một họ, cùng một họa sĩ vẽ.
+
+CHÉP TỪ ẢNH KÈM: kiểu mặt, kiểu mắt, nét viền đen, cách tô bóng, mức chi tiết, lá bùa dán từ vành mũ xuống che nửa mặt, hai tay giơ ra trước, tay và cổ tay da xanh xám. Đầu tròn to kiểu hoạt hình của nó, KHÔNG vẽ mặt người thật.
+
+KHÁC ẢNH KÈM:
+1. Cao hơn: đầu kể cả mũ bằng 1/3 chiều cao cả người (con lính là khoảng 2/5). Người gầy, thẳng đơ.
+2. Mặc QUAN PHỤC NHÀ THANH của người chết: áo dài thẳng màu đỏ sẫm, CỔ TRÒN ÔM SÁT CỔ, cài kín hàng khuy bên phải, vai xuôi. Giữa ngực có miếng thêu VUÔNG hình con hạc viền vàng cũ. Đeo một chuỗi hạt tràng dài tới bụng. Tay áo dài, cổ tay hình móng ngựa màu đen. Gấu áo thẳng, thêu sóng nước, rách và ố bẩn.
+3. Mũ quan giống mũ con lính nhưng lớn hơn, chóp gắn viên ngọc đỏ, phía sau cắm một chiếc lông công dài rũ xuống lưng.
+4. Mắt đỏ thay vì mắt xanh. Bím tóc dài sau lưng.
+5. Móng tay đen dài gấp đôi con lính.
+
+CẤM: áo choàng, cổ áo dựng hoặc bè ra, hở ngực, vai cơ bắp, răng nanh dài, đầu lâu trang trí, tà áo xòe như váy. Không được giống ma cà rồng phương Tây.
+
+Quay mặt sang TRÁI như ảnh kèm, đứng thẳng, hai chân sát nhau, giày vải đen đế trắng. Một nhân vật, trọn người, cách mép ít nhất 60 px. Nền xám trơn #808080, không bóng đổ, không hiệu ứng. Ảnh vuông 1536x1536.
+```
+Khi đạt: 10c dùng lại phần LUẬT và dáng, đổi mô tả chi tiết theo mẫu mới.

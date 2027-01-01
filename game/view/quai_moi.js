@@ -135,7 +135,10 @@
     c.restore();
   }
   /* vũng máu trên đất: hiện, lặp hai khung sôi, khô dần */
-  function veVung(c, G) { var q = G.vung; if (!q || !q.length || !anhBoss().naturalWidth) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; for (var i = 0; i < q.length; i++) { var v = q[i]; if (v.t < 0) continue; var n = v.t < 0.3 ? 0 : v.t > v.T - 0.8 ? 3 : 1 + Math.floor(v.t / 0.45) % 2, k = v.r * 2.2 / 268; c.globalAlpha = 0.9 * Math.min(1, v.t / 0.15, (v.T - v.t) / 0.4); c.drawImage(S.vb, n * 312, 936, 312, 312, v.x - 152 * k, v.y - 158 * k, 312 * k, 312 * k); } c.restore(); }
+  function veVung(c, G) { var q = G.vung; if (!q || !q.length || !anhBoss().naturalWidth) return; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; for (var i = 0; i < q.length; i++) { var v = q[i]; if (v.t < 0) continue; var n = v.t < 0.3 ? 0 : v.t > v.T - 0.8 ? 3 : 1 + Math.floor(v.t / 0.45) % 2, k = v.r * 2.2 / 268; c.globalAlpha = 0.9 * Math.min(1, v.t / 0.15, (v.T - v.t) / 0.4); c.drawImage(S.vb, n * 312, 936, 312, 312, v.x - 152 * k, v.y - 158 * k, 312 * k, 312 * k);
+      /* bọt độc: vài bọt lục nhỏ nổi lên rồi vỡ, báo vũng này rút máu */
+      if (v.t > 0.35 && v.t < v.T - 0.8) for (var j = 0; j < (G.enemies && G.enemies.length > 40 ? 4 : 7); j++) { var ch = 0.9 + (j * 37 % 10) / 14, u = ((v.t + j * 0.61) / ch) % 1, so = Math.floor((v.t + j * 0.61) / ch) * 7 + j * 13, bx = v.x + Math.cos(so * 2.4) * v.r * (0.25 + so % 5 * 0.14), by = v.y + Math.sin(so * 2.4) * v.r * 0.5 * (0.25 + so % 5 * 0.14), r = 1.6 + 3.2 * u;
+        c.globalAlpha = 0.85 * Math.min(1, u * 5, (1 - u) * 6); c.fillStyle = '#5f8f2e'; c.beginPath(); c.arc(bx, by - u * 11, r, 0, 7); c.fill(); c.fillStyle = '#d3f59a'; c.beginPath(); c.arc(bx - r * 0.3, by - u * 11 - r * 0.35, r * 0.34, 0, 7); c.fill(); } } c.restore(); }
   S.vfx = function (loai, x, y, w, t, o) { if (VL[loai].b) anhBoss(); if (!S.vq) { S.vq = new Image(); S.vq.src = 'assets_v2/quai/vfx_quai.webp?v=3112u'; } o = o || {}; if (VD.length > 23) VD.shift(); VD.push({ l: VL[loai], x: x, y: y, w: w, t: t, a: o.a || 0, f: o.f || 1, h: o.h || 1, al: o.al || 1, T: o.T || VL[loai].T, e: o.e }); };
   S.veVfx = function (c, G, nen) {
     if (nen) { veMauTham(c, G); veVung(c, G); }
@@ -145,8 +148,8 @@
       c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(l.b ? S.vb : S.vq, n * O, l.r * O, O, O, -l.ax, -l.ay, O, O); c.restore();
     }
   };
-  /* vết cào boss: neo đúng đầu móng của khung cào, dài vừa bàn tay, bám theo người khi nó còn trượt tới */
-  S.vuot = function (e, t) { var f = e.f < 0 ? -1 : 1; S.vfx('bcao', f * 159, -140, 112, t, { f: -f, e: e }); };
+  /* vết cào boss: phủ tới mép vùng trúng (quạt 235 px), ngang thân người chơi, lệch lên xuống theo hướng cào; bám theo người khi nó còn trượt tới */
+  S.vuot = function (e, t) { var f = e.f < 0 ? -1 : 1; S.vfx('bcao', f * 232, -78 + Math.sin(e.aAng || 0) * 80, 205, t, { f: -f, e: e, T: 0.3 }); };
   S.dam = function (e, a, len, big, t) { e._qa = t; var L = len - 20; S.vfx('dam', e.x + Math.cos(a) * len, e.y - 62 + Math.sin(a) * len, L, t, { a: a + Math.PI, h: Math.min(1, 200 / L), T: big ? 0.4 : 0.3 }); };
   S.corpse = function (c, q) {
     var d = get(q.type); if (!d) return false; var u = q.t, i = u < (d.xac || (d.bung ? 0.2 : 0.26)) ? d.vo[0] : d.vo[1], k = d.cao / (d.goc || 108) * (q.sc || 1);
