@@ -84,13 +84,19 @@ Vẽ từ bản "VẼ MỚI, ảnh 1 là khuôn" (không phải bản liệt kê
 ### Hạn Bạt (`HAN_BAT_DE_NGHI_CHOT.png`): Claude đánh giá ĐẠT, chờ chủ game gật
 Đầu 1/7,3 (chưa kể mão) · mặt 33 px · sáng thân 63 · đậm màu 12 · 192x303 px. Mặt xác nữ, liếc xuống, mắt cam, vòng mặt trời mẻ viền, sẹo vai. Áo xanh hơi xám, khi đóng gói tăng nhẹ độ đậm phần xanh nếu chìm nền; cho mắt và vết nứt phát sáng.
 
-### Tin 3b: Hạn Bạt đổi sẹo vai · kèm HAN_BAT_DE_NGHI_CHOT.png
+### Tin 3b: Hạn Bạt đổi sẹo vai + mắt thứ ba, da nứt, áo xanh rõ hơn (theo miêu tả cổ thư chủ game dán lại) · kèm HAN_BAT_DE_NGHI_CHOT.png
 Chủ game: con nào cũng có vết nứt ở vai. Chia kiểu sẹo: Hậu Khanh = vết chém, tên cắm (bị vây giết) · Doanh Câu = đao gãy trên người, giáp móp (da sắt) · Hạn Bạt = đồng chảy, cháy sém (nóng từ trong) · Tướng Thần = lỗ đinh và vết xích hằn (bị phong ấn).
 ```
-Ảnh kèm là HẠN BẠT bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN mọi thứ: mặt, mão, tóc, dáng, tay, áo, đai ngọc, vòng mặt trời, độ tối, nét vẽ, khung hình. CHỈ SỬA MỘT CHỖ: miếng giáp vai bên trái người xem.
-- Bỏ hẳn vết chém chéo trên giáp vai đó.
-- Thay bằng dấu NÓNG CHẢY: mép dưới miếng giáp đồng bị sức nóng từ chính người nàng làm chảy mềm, rủ xuống hai ba giọt đồng đã nguội cứng, bề mặt quanh đó cháy đen, hoa văn nhòe một góc.
-Không thêm vết chém nào ở chỗ khác. Nền xám trơn #808080, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
+Ảnh kèm là HẠN BẠT bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN: dáng, cỡ đầu, hướng nhìn xuống sang trái, kiểu áo, đai ngọc, hai tay, vòng mặt trời, nét vẽ, khung hình. CHỈ SỬA sáu chỗ:
+
+1. CON MẮT THỨ BA: cổ thư ghi Hạn Bạt có mắt ở đỉnh đầu. Vẽ MỘT mắt dọc mở to ngay giữa trán, sát dưới mão, rực cam, sáng hơn hai mắt thường. Phải nhìn rõ khi người chỉ cao 240 px. Mão phượng nhích lên và nhỏ lại một chút, xỉn đen, để lộ trọn con mắt và vầng trán.
+2. DA NỨT NHƯ RUỘNG HẠN: mặt, cổ và hai bàn tay nứt thành từng mảng to, trong khe ánh than hồng. Nứt ít mà rõ, không rối mặt.
+3. TÓC khô cháy, xơ, ngọn cháy sém, thưa ở chân tóc lộ chút da đầu. Vẫn bay về bên phải như cũ.
+4. ÁO XANH LAM CỔ rõ màu hơn: đang ngả xám, kéo về xanh lam trầm của vải cổ xỉn tro. Gấu áo cháy đen thành than nhiều hơn, nhưng không sáng hơn hiện tại.
+5. GIÁP VAI bên trái người xem: BỎ vết chém chéo. Thay bằng dấu NÓNG CHẢY: mép dưới miếng đồng chảy mềm, rủ hai ba giọt đồng đã nguội cứng, quanh đó cháy đen. Không có vết chém nào trên người.
+6. ĐAI NGỌC rạn một đường mảnh.
+
+Kín đáo, không hở hang, không lửa bốc thành ngọn. Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
 ```
 
 ## Tin 3: vẽ mới Hạn Bạt · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi HAN_BAT_mau1.png (ảnh 2)
