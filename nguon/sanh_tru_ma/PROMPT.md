@@ -173,3 +173,5 @@ Chỉ sửa 7 chỗ trong bức tranh đính kèm. Mọi thứ khác giữ nguy�
 7. SÂN VÀ CHUÔNG: bỏ các vệt sáng trắng dựng đứng trên sân vì không có nguồn sáng, chỉ giữ phản chiếu vàng của đèn lồng và hai ngọn nến, phản chiếu đỏ của khe cửa. Sân vẫn ướt và tối. Quả chuông nhỏ nhất thêm một đường nứt dài từ miệng lên thân, nhìn rõ.
 
 Cấm: thêm bất cứ thứ gì khác, chữ, logo, khung, người, ma trơi, đèn. Không làm tranh sáng lên.
+
+### Tranh sảnh v7: hai bản a/b. Đề xuất chốt v7a (v7b dư một sợi xích nối hai tháp trái với nhau). CHỜ chủ game gật.
