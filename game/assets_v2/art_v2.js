@@ -19,10 +19,14 @@
  function layout(){var h5=document.getElementById('hb5');if(!h5)return;var W=h5.parentNode.clientWidth||h5.offsetWidth||400;
   var hz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz'))||1,vh=innerHeight/hz,Hmax=Math.max(34,Math.min(70,vh*(vh<=520?.108:.124))),k=Math.min(W/1197,Hmax/150);k=Math.max(.12,k);
   var key=W+'|'+Hmax;if(C.lay===key)return;C.lay=key;
-  T.r.style.setProperty('--k',k.toFixed(4));document.documentElement.style.setProperty('--seal',(140*k).toFixed(1)+'px');var hh=Math.round(150*k);T.r.style.setProperty('--h2',hh+'px');h5.style.setProperty('--h2',hh+'px');
+  T.r.style.setProperty('--k',k.toFixed(4));document.documentElement.style.setProperty('--seal',(140*k).toFixed(1)+'px');var hh=Math.round(182*k);T.r.style.setProperty('--h2',hh+'px');h5.style.setProperty('--h2',hh+'px');
   T.r.style.width=Math.round(1197*k)+'px';T.r.style.left=Math.round((W-1197*k)/2)+'px';
   /* chữ: cỡ hiệu dụng ≥10px ở mọi màn */
-  var fs=Math.max(34,Math.round(MIN_FS*1.3/k)),fs2=Math.max(30,Math.round(MIN_FS*1.15/k));T.r.style.setProperty('--fs',fs+'px');T.r.style.setProperty('--fs2',fs2+'px')}
+  var fs=Math.max(34,Math.round(MIN_FS*1.12/k)),fs2=Math.max(30,Math.round(MIN_FS*1.15/k));T.r.style.setProperty('--fs',fs+'px');T.r.style.setProperty('--fs2',fs2+'px')}
+ /* chữ trên tấm biển không được tràn: thu cỡ vừa khung; bảng tên Trùm rộng theo tên */
+ function vua(){var b=C.m==='b',el=sk(b?'b tx nm':'p tx tl'),key=C.m+'|'+el.textContent+'|'+C.lay;if(C.vua===key)return;C.vua=key;el.style.fontSize='';var R=document.createRange();R.selectNodeContents(el);
+  var k=parseFloat(T.r.style.getPropertyValue('--k'))||1,hz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz'))||1,w=R.getBoundingClientRect().width/k/hz,fs=parseFloat(getComputedStyle(el).fontSize),max=b?760:198;
+  if(w>max){el.style.fontSize=(fs*max/w).toFixed(1)+'px';w=max}if(b)T.r.style.setProperty('--bw',Math.round(w+170)+'px')}
  function marks(o,G,p){/* mốc thật: tinh anh theo G.eliteMarks + phục kích 55% — đúng dữ liệu V1 (#wmarks) */
   var list=[];if(!o.isBoss&&!o.isClear&&!(G.am||G.arena)&&G.wave<10&&G.wTarget>0){var tg=Math.max(1,G.wTarget);for(var i=0;i<(G.eliteMarks||[]).length;i++){var ek=G.eliteMarks[i];list.push({p:Math.min(.95,Math.max(.05,ek/tg)),d:G.wK>=ek})}list.push({p:.55,d:!!G.ambush})}
   var key=list.map(function(m){return m.p.toFixed(3)+(m.d?1:0)}).join(',');if(C.mk===key)return;C.mk=key;
@@ -47,12 +51,12 @@
    var fk=show?X.toFixed(1)+'|'+Y.toFixed(1):'-';if(C.fm!==fk){C.fm=fk;fm.style.display=show?'':'none';fm.style.transform='translate('+X.toFixed(1)+'px,'+Y.toFixed(1)+'px) scale('+sc.toFixed(2)+')'}
    setTxt('tl',sk('p tx tl'),o.label||'');setTxt('pc',sk('p tx pc'),o.pct||'');setTxt('ct',sk('p tx ct'),(o.center||'').replace(/^Đã diệt đủ /,''));
    var bm=(!o.boss&&/xuất hiện|giáng lâm/.test(o.center||''))?'1':'0';if(C.bm!==bm){C.bm=bm;r.dataset.bm=bm}
-   marks(o,G,p)
+   vua();marks(o,G,p)
   }else{
    var f=sk('b im fl'),g=sk('b im gh');var cl='inset(0 '+(100-pw)+'% 0 0)';if(C.bf!==cl){C.bf=cl;f.style.clipPath=cl}
    var gv=(typeof HV5!=='undefined'&&HV5.g)?Math.round(Math.max(p,HV5.g.v)*1000)/10:pw,cg='inset(0 '+(100-gv)+'% 0 0)';if(C.bg!==cg){C.bg=cg;g.style.clipPath=cg}
    setTxt('nm',sk('b tx nm'),o.label||'');setTxt('bpc',sk('b tx pc'),o.pct||'');setTxt('bct',sk('b tx ct'),o.center||'');
-   var rc=T.q.rc,src=(typeof HV5!=='undefined'&&HV5.E&&HV5.E.c.rc)||'';if(C.rc!==src){C.rc=src;r.classList.toggle('coic',!!src);if(src)rc.src=src;else rc.removeAttribute('src')}
+   vua();var rc=T.q.rc,src=(typeof HV5!=='undefined'&&HV5.E&&HV5.E.c.rc)||'';if(C.rc!==src){C.rc=src;if(src)rc.src=src;else rc.removeAttribute('src')}
   }
  }
 })();

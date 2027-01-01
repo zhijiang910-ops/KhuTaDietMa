@@ -65,16 +65,19 @@ html body #hud #topRow #curRow #coins#coins::before,html body #hud #topRow #curR
 html body #hud{inset:auto!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:calc(100vw/var(--hz,1))!important;height:calc(100vh/var(--hz,1))!important;transform:scale(var(--hz,1));transform-origin:0 0;--vw:calc(1vw/var(--hz,1));--vh:calc(1vh/var(--hz,1))}
 }
 
-/* 01/01 THANH GỌN (chủ game: bỏ tầng bảng phía trên): chỉ còn ống + ấn. Tên ải / tên Trùm nằm đầu ống, x/y giữa ống; % chỉ hiện với Trùm. Cả khung kéo lên 58px (ảnh gốc), cao 150 thay 208. */
-#hb2 .st{transform:scale(var(--k,.4)) translateY(-58px)}
-#hb2 .p.if,#hb2 .p.tf,#hb2 .b.if,#hb2[data-m="p"] .p.pc{display:none!important}
-#hb2[data-m="p"] .p.tl{left:78px;top:96px;width:330px;height:56px;justify-content:flex-start;z-index:5}
-#hb2[data-m="b"] .b.nm{left:150px;top:99px;width:760px;height:58px;justify-content:flex-start;z-index:5;overflow:visible;font-size:var(--fs)}
+/* 01/01 THANH GỌN + TẤM BIỂN GIỮA (chủ game): bỏ bảng ngang hai cánh, chỉ giữ tấm biển giữa nhô lên trên ống; gặp Trùm thì là bảng tên ngắn góc mây, rộng theo tên. % chỉ hiện với Trùm. Khung ảnh gốc kéo lên 26px, cao 182 thay 208. */
+#hb2 .st{transform:scale(var(--k,.4)) translateY(-26px)}
+#hb2 .p.if,#hb2[data-m="p"] .p.pc,#hb2[data-m="b"] .b.ct,#hb2[data-m="b"] .b.fm,#hb2 .b.sL,#hb2 .b.ru{display:none!important}
+#hb2 .p.tf{left:452px;top:22px;width:294px;height:84px;z-index:5}
+#hb2[data-m="p"] .p.tl{left:500px;top:22px;width:198px;height:80px;z-index:7}
+#hb2[data-m="p"] .p.ct{z-index:7}
+#hb2 .p.sl{z-index:3}#hb2 .p.fm{z-index:4;margin-top:-96px}/* lửa đi sau tấm biển, trước ấn */
+#hb2 .b.if{left:598px;top:24px;width:var(--bw,470px);margin-left:calc(var(--bw,470px)/-2);height:81px;background:none;z-index:4}
+#hb2 .b.if::before,#hb2 .b.if::after{content:"";position:absolute;top:0;bottom:0;width:50.2%;background:url(hud/boss_info_frame.webp) 0 0/1098px 81px no-repeat}
+#hb2 .b.if::before{left:0}#hb2 .b.if::after{right:0;background-position:100% 0}
+#hb2[data-m="b"] .b.nm{left:148px;top:26px;width:900px;height:78px;z-index:7;overflow:visible}
 #hb2[data-m="b"] .b.pc{left:890px;top:99px;width:155px;height:58px;justify-content:flex-end;z-index:5}
-#hb2[data-m="b"] .b.ct,#hb2[data-m="b"] .b.fm,#hb2 .b.sL,#hb2 .b.ru{display:none!important}
 #hb2 .b.em{left:-4px;top:56px;width:146px;height:161px}
-#hb2[data-m="b"] .b.rc[src]{left:150px;top:102px;width:52px;height:52px}#hb2.coic[data-m="b"] .b.nm{left:212px}
-#hb2 .p.fm{margin-top:-96px}
+#hb2[data-m="b"] .b.rc[src]{left:150px;top:102px;width:52px;height:52px}
 /* xong ải: lửa chạy hết ống rồi nhập ấn, ấn nhói và sáng */
 #hb2 .p.sl{transform:scale(var(--an,1));filter:brightness(.85)}#hb2.lit .p.sl{filter:brightness(1.35) saturate(1.15)}
-#hb2[data-m="p"] .p.ct,#hb2[data-m="p"] .p.tl{z-index:7}
