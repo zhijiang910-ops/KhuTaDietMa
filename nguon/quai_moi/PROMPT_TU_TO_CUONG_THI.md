@@ -124,6 +124,18 @@ Nền xám trơn #808080, trọn người kể cả bia, đỉnh bia cách mép 
 ### Hạn Bạt tế trời (`HAN_BAT_te_troi.png`): HƯỚNG ĐÚNG, gom lỗi chờ chủ game rồi mới viết MỘT bản sửa
 Hết giống Hậu Khanh, hết giống ma nữ, đúng bộ. Đầu 1/8,2 (nhỏ) · mặt 29 px · sáng thân 55 · 239x293 px. Lỗi gom: (1) đầu nhỏ, cần khoảng 1/6,5; (2) vẫn năm chim nhỏ, chưa phải một Tam Túc Ô khổng lồ; (3) cục đồng chảy ở vai trái người xem không dính vào miếng yếm nào. Mắt khép hờ đạt.
 
+### Hạn Bạt (`HAN_BAT_CHOT.png`, 02/01): còn hai chỗ nhỏ theo chủ game, xong là chốt
+Nhìn thẳng thì chân GIỮA của Tam Túc Ô khuất sau lưng nàng, chỉ thấy hai chân hai bên; chân thứ ba chỉ lộ ở góc khác hoặc khi quạ bay ra. Cổ rút ngắn chút ít.
+```
+Ảnh kèm là HẠN BẠT bạn vừa vẽ, tôi đã ưng. GIỮ NGUYÊN tất cả, CHỈ SỬA hai chỗ nhỏ:
+
+1. CỔ nàng hơi dài: rút NGẮN lại một chút, khoảng một phần năm, bằng cách hạ cả đầu, tóc và vòng đồng trên trán xuống gần vai hơn. Bề ngang cổ giữ như hiện tại, không làm to ra. Cỡ đầu, gương mặt, mắt thứ ba không đổi.
+2. CHÂN QUẠ: con quạ đậu ngay sau lưng nàng, nhìn từ phía trước thì chân giữa bị người nàng CHE KHUẤT. Vậy chỉ thấy HAI chân: một chân bên trái, một chân bên phải, cân nhau hai bên vai nàng, vuốt bấu mép đĩa. Bên trái người xem đang có hai chân, bỏ một chân, lấp lại bằng nền đĩa đen và lông cánh.
+
+Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
+```
+Mẫu mắt mở: `HAN_BAT_DE_NGHI_CHOT.png`. Khi đóng gói nâng sáng nhẹ lên khoảng 65.
+
 ### Hạn Bạt gần chốt (`HAN_BAT_CHOT.png`), chủ game soi: cổ to, chim giống hạc và chân mọc từ cánh → tin 3f
 Đầu 1/6,7 · mặt 36 px · sáng thân 57 · 231x282 px. Một Tam Túc Ô đủ ba chân trong đĩa, mắt trán khép hờ, đồng chảy ở gương. Mẫu mắt mở: `HAN_BAT_DE_NGHI_CHOT.png`. Khi đóng gói nâng sáng nhẹ lên khoảng 65.
 
