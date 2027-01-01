@@ -100,6 +100,9 @@ Nền xám trơn #808080, trọn người kể cả bia, cách mép ít nhất 4
 
 **02/01, chủ game:** hình mẫu chỉ để hình dung, PHẢI theo đúng miêu tả gốc. Hạn Bạt bản vòng mặt trời (`HAN_BAT_vong_mat_troi.png`, số đo đạt: đầu 1/7,3, mặt 33 px, sáng 63) không dùng vì vòng mặt trời, mão phượng là chế, thiếu mắt thứ ba. Mỗi tổ một kiểu sẹo: Hậu Khanh vết chém, tên cắm · Doanh Câu đao gãy, giáp móp · Hạn Bạt đồng chảy, cháy sém · Tướng Thần vết xích, đinh phong ấn.
 
+### Hạn Bạt bản có mắt thứ ba (`HAN_BAT_DE_NGHI_CHOT.png`): Claude đề nghị CHỐT, chờ chủ game gật. Bỏ qua tin 3
+Đầu 1/6,9 · mặt 35 px · sáng thân 49 (tối hơn Hung Thi 56, hai anh em 66-71) · 191x301 px. Mắt trán, da nứt, áo xanh, đồng chảy ở vai, đai ngọc rạn, năm chim đủ ba chân: đạt. Khi đóng gói nâng sáng nhẹ (gamma khoảng 0,8, nhắm 60-65). Vòng mặt trời giữ: quạ ba chân là chim mặt trời trong thần thoại, hợp nghĩa hạn hán; cùng vai trò vật thần sau lưng như cờ và bia. Ý chiêu: vòng bay khỏi lưng lên trời thành mặt trời đen thiêu sân, mắt trán mở thì nứt đất.
+
 ## Tin 3: Hạn Bạt theo cổ thư · chỉ kèm HAU_KHANH_CHOT.png
 ```
 VẼ MỚI một nhân vật. ẢNH KÈM là HẬU KHANH, chỉ dùng làm khuôn TỈ LỆ và NÉT VẼ: cỡ đầu bằng đúng đầu Hậu Khanh, đầu khoảng 1/6 chiều cao người, cùng chiều cao người trong khung, thân nghiêng 3/4 sang TRÁI, mặt hơi cúi liếc XUỐNG, cùng độ dày viền, độ tối, hoa văn to, mặt XÁC KHÔ má hóp. Đặt cạnh nhau phải thấy cùng một bộ, nhưng tô đen thành bóng thì khác hẳn. Dáng lệch tự nhiên, không đối xứng, không khối hộp. KHÔNG có vết chém chéo trên vai, trên giáp như Hậu Khanh.
