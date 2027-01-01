@@ -123,3 +123,5 @@ Không vẽ lông bay, không vẽ luồng gió.
 
 Ảnh 1536x1024, 3 cột 2 hàng, nền xanh thuần #00FF00 phẳng, không kẻ ô. Mỗi nhân vật nằm gọn trong ô, không lấn sang ô bên. Không dùng xanh lá trên người. Không bụi, không vệt, không hào quang, không bóng dưới chân, không chữ.
 ```
+
+**Ráp vào trận (01/01/2027):** `cong_cu/claude/ngo_khong_dong_goi.py` gom MASTER, `DANH_6`, `CHAY_6` thành `game/assets_v2/ngo_khong/atlas.webp` (+ `gay.webp` cho X, R; `ui/ava_wukong.webp`), in số đo khung để dán vào `game/view/ngo_khong.js`. Khỉ con cũng dùng hình này thu nhỏ. Bảng phép về: lưu `PHEP_6.png` + `PHEP_6.neo.json` (6 cặp hông x, đất y), chạy lại, dán số; khung 13–18 tự bật. Tạm: bay mây dùng dáng nhảy, gọi gậy dùng dáng giơ gậy. Hào quang lửa pixel cũ đã bỏ. VFX `wk_*` còn kiểu pixel.
