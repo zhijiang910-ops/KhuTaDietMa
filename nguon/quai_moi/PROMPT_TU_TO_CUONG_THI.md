@@ -76,47 +76,82 @@ Vừa đủ, không thêm nữa: KHÔNG vỡ nát, không lộ thân, không rá
 **02/01, chủ game: dùng ba hình bản đầu LÀM MẪU để VẼ MỚI người cùng tỉ lệ, cùng cỡ đầu với Hậu Khanh, không sửa đè. Lấy tạo hình** (bia đá, vòng mặt trời, mặt nạ sừng + vương bào), bỏ hướng cương xoa / mắt thứ ba / gạc thần thụ. Các chi tiết đó mình chế, không có trong nguồn, nhưng thành bộ rất hợp Hậu Khanh.
 Đo mẫu 1 (đầu/cao · mặt px ở cỡ trận · sáng thân · rộng x cao px): Hậu Khanh chốt 1/6,3 · 38 · 71 · 200x308 | Doanh Câu 1/8,2 · 29 · 76 · 197x285 | Hạn Bạt 1/11,9 · 20 · 95 · 184x290 | Tướng Thần (cao 270) 1/7,7 · 35 · 72 · 234x291. Hung Thi sáng 56.
 
-## Tin 2: vẽ mới Doanh Câu · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi DOANH_CAU_mau1.png (ảnh 2)
+**02/01:** bản cầm cương xoa (`DOANH_CAU_mau2_khong_dung.png`) số đo đạt (đầu 1/6,4, mặt 37 px, sáng 58) nhưng chủ game chê không giống Hậu Khanh: khối hộp, đối xứng, toàn giáp, không vải, không tóc bay. Bài học: số đạt chưa đủ, phải cùng NÉT NHẬN DẠNG (mặt khô, dải tang, tóc bay, tang bào, giáp cùng kiểu, vật thần sau lưng, dáng lệch, cùng bảng màu).
+
+## Tin 2: Doanh Câu · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi DOANH_CAU_mau1.png (ảnh 2)
 ```
-VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
-ẢNH 1 là HẬU KHANH, khuôn chuẩn. Người mới phải CÙNG TỈ LỆ CƠ THỂ với ảnh 1: cỡ đầu bằng đúng cỡ đầu Hậu Khanh khi đặt hai người cạnh nhau, đầu khoảng 1/6 chiều cao người, cùng chiều cao người trong khung hình, cùng góc nghiêng 3/4 sang TRÁI, cùng cách nhìn xuống. Cùng nét vẽ, độ dày viền, độ tối, độ khô của mặt xác chết, cỡ hoa văn, mức sẹo trên giáp.
-ẢNH 2 là DOANH CÂU, CHỈ lấy ý tạo hình: thân bè như cổng thành, tấm bia đá đầu rồng cõng trên lưng, xích sắt, giáp mặt thú, vải vàng đất, mũ trụ tròn, râu tóc đen, tay nắm xích, màu sắc. KHÔNG lấy tỉ lệ người, cỡ đầu, mặt và mức chi tiết của ảnh 2, vì đầu ở đó quá nhỏ.
-Đặt hai người cạnh nhau phải thấy cùng một họa sĩ vẽ, cùng một bộ, cùng cỡ. Chi tiết của người này:
-1. ĐẦU to như Hậu Khanh, râu và mũ trụ to theo. Thân bè ngang hơn Hậu Khanh nhiều, chân ngắn.
-2. MẶT ra XÁC CHẾT: da sắt khô bọc xương, má hóp, hốc mắt sâu. Cằm hạ xuống, mắt NHÌN XUỐNG kẻ trước mặt, hai mắt vàng đục sáng rõ. Miệng mím, căm uất.
-3. SẸO NGÀN TRẬN, vừa đủ như ảnh 1: một vết chém dài chéo giáp ngực, một góc giáp vai mẻ, vài tấm váy giáp móp, một lưỡi đao gãy quằn còn mắc ở vai, cổ tay có vòng cùm. Giáp vẫn nguyên khối, không vỡ nát.
-4. HOA VĂN ít mà to: mặt thú ở ngực và hoa văn vai, tay giáp và váy giáp để trơn. Hà biển chỉ ba cụm lớn. Vải vàng đất xỉn tối.
-5. GIÀY: ủng da cổ đế mỏng, mũi hơi cong, bọc tấm sắt. Không đế dày kiểu giày hiện đại.
+VẼ MỚI một nhân vật. ẢNH 1 là HẬU KHANH, ẢNH 2 chỉ để lấy ý. Hai người là ANH EM cùng một đám tang, cùng chết một trận, cùng một họa sĩ vẽ. Hãy lấy chính Hậu Khanh ở ảnh 1 làm gốc rồi biến thành DOANH CÂU. Nhìn thoáng qua phải nhận ra ngay "đây là người cùng bộ với Hậu Khanh".
+
+BẮT BUỘC mang đủ các nét chung này của Hậu Khanh:
+- MẶT XÁC KHÔ cùng kiểu: da xám bọc xương, má hóp sâu, gò má và quai hàm sắc, hốc mắt tối, mắt phát sáng, môi mím, đầu hơi cúi, liếc XUỐNG sang trái. Cỡ đầu bằng đầu Hậu Khanh.
+- DẢI TANG vải trắng xỉn buộc quanh đầu, đuôi dải bay ra sau sang phải. TÓC DÀI xõa bay cùng hướng.
+- TANG BÀO vải xám tro ngả nâu mặc dưới giáp: tay áo RỘNG rủ dài, gấu rách tua, có dải hoa văn hồi văn mờ màu nâu chạy dọc tay áo và ở vạt trước. Vải chiếm gần nửa diện tích người.
+- GIÁP ĐỒNG cũ ôm sát người, cùng kiểu vai, ngực, đai vuông, vạt giữa nhọn và các tấm váy giáp xếp lớp, nâu đồng xỉn, sẹo vừa phải.
+- CHÂN quấn vải sẫm, không mang giày giáp.
+- VẬT THẦN dựng SAU LƯNG cao quá đầu, làm nền cho cái đầu.
+- DÁNG mềm, lệch, có gió thổi: thân xoay 3/4 sang TRÁI, một tay nắm vật, tay kia đưa ra. KHÔNG đứng thẳng đối xứng, KHÔNG thành khối hộp như người máy hay tượng đá.
+- MÀU: bốn phần năm người dùng đúng bảng màu xám tro, nâu đồng của ảnh 1. Chỉ một phần năm là màu riêng: vàng đục Hoàng Tuyền.
+
+Từ ảnh 2 CHỈ lấy: tấm bia đá đầu rồng cõng sau lưng và sợi xích sắt buộc bia. Không lấy tỉ lệ, mặt, giáp, giày, màu tổng thể của ảnh 2.
+
+Nét RIÊNG của DOANH CÂU:
+- To bè hơn Hậu Khanh khoảng một phần ba: vai rộng, lưng dày, bắp tay to, nhưng vẫn là THÂN NGƯỜI CHẾT KHÔ có gân có xương, mặc tang bào.
+- Lưng cõng TẤM BIA ĐÁ TRẤN HẢI, đỉnh chạm đầu rồng, khắc ba chữ cổ to, nứt một đường. Bia đứng đúng chỗ quạt cờ của Hậu Khanh, chỉ rộng hơn vai một chút. Xích sắt vắt chéo qua ngực, một tay nắm xích ngang hông, tay kia buông nắm đấm.
+- Tóc và râu ĐEN dài bết nước, bay nặng hơn tóc Hậu Khanh. Mắt vàng đục.
+- Vai bên trái người xem ghim một lưỡi đao gãy, đúng kiểu mũi tên ở ngực Hậu Khanh. Cổ tay đeo vòng cùm.
+- Da có vài vết nứt ánh vàng đục. Gấu tang bào ướt sũng, ngả vàng đất, bám một hai cụm hà biển.
 Ảnh vuông, độ phân giải cao nhất, trọn người kể cả vật thần, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
-## Tin 3: vẽ mới Hạn Bạt · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi HAN_BAT_mau1.png (ảnh 2)
+## Tin 3: Hạn Bạt · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi HAN_BAT_mau1.png (ảnh 2)
 ```
-VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
-ẢNH 1 là HẬU KHANH, khuôn chuẩn. Người mới phải CÙNG TỈ LỆ CƠ THỂ với ảnh 1: cỡ đầu bằng đúng cỡ đầu Hậu Khanh khi đặt hai người cạnh nhau, đầu khoảng 1/6 chiều cao người, cùng chiều cao người trong khung hình, cùng góc nghiêng 3/4 sang TRÁI, cùng cách nhìn xuống. Cùng nét vẽ, độ dày viền, độ tối, độ khô của mặt xác chết, cỡ hoa văn, mức sẹo trên giáp.
-ẢNH 2 là HẠN BẠT, CHỈ lấy ý tạo hình: vòng mặt trời đồng đen có chim ba chân sau lưng, mão phượng, áo xanh nhiều lớp, đai mặt ngọc, dải lụa bay, dáng lơ lửng, tay ngửa nứt than. KHÔNG lấy tỉ lệ người, cỡ đầu, mặt và mức chi tiết của ảnh 2, vì đầu ở đó quá nhỏ.
-Đặt hai người cạnh nhau phải thấy cùng một họa sĩ vẽ, cùng một bộ, cùng cỡ. Chi tiết của người này:
-1. ĐẦU to như Hậu Khanh, mão phượng to theo. Thân và váy NGẮN hơn ảnh 2 nhiều cho cân với đầu.
-2. MẶT ra XÁC KHÔ của một nữ thần: da xám nứt như ruộng hạn, má hóp, hốc mắt sâu, khe nứt ánh than hồng; vẫn nhận ra nét thanh tú. Cằm hạ xuống, mắt rực cam NHÌN XUỐNG, buồn và khinh người.
-3. ÁO XANH xỉn vì tro, tối ngang Hậu Khanh, viền áo xám tro, gấu cháy đen.
-4. VÒNG MẶT TRỜI: năm con chim ba chân to, nổi rõ trên viền; lòng vòng trơn, có vết nứt than hồng to. Không cắt mép ảnh.
-5. SẸO vừa đủ như ảnh 1: vòng đồng mẻ một mảng nhỏ ở viền, giáp vai có một vết chém, một ống tay áo cháy sém. Kín đáo, không hở hang.
-6. NẾP ÁO ít, to và rõ. Chân không để trần, quấn lụa cháy sém.
+VẼ MỚI một nhân vật. ẢNH 1 là HẬU KHANH, ẢNH 2 chỉ để lấy ý. Hai người là ANH EM cùng một đám tang, cùng chết một trận, cùng một họa sĩ vẽ. Hãy lấy chính Hậu Khanh ở ảnh 1 làm gốc rồi biến thành HẠN BẠT, là NỮ. Nhìn thoáng qua phải nhận ra ngay "đây là người cùng bộ với Hậu Khanh".
+
+BẮT BUỘC mang đủ các nét chung này của Hậu Khanh:
+- MẶT XÁC KHÔ cùng kiểu: da xám bọc xương, má hóp sâu, gò má và quai hàm sắc, hốc mắt tối, mắt phát sáng, môi mím, đầu hơi cúi, liếc XUỐNG sang trái. Cỡ đầu bằng đầu Hậu Khanh.
+- DẢI TANG vải trắng xỉn buộc quanh đầu, đuôi dải bay ra sau sang phải. TÓC DÀI xõa bay cùng hướng.
+- TANG BÀO vải xám tro ngả nâu mặc dưới giáp: tay áo RỘNG rủ dài, gấu rách tua, có dải hoa văn hồi văn mờ màu nâu chạy dọc tay áo và ở vạt trước. Vải chiếm gần nửa diện tích người.
+- GIÁP ĐỒNG cũ ôm sát người, cùng kiểu vai, ngực, đai vuông, vạt giữa nhọn và các tấm váy giáp xếp lớp, nâu đồng xỉn, sẹo vừa phải.
+- CHÂN quấn vải sẫm, không mang giày giáp.
+- VẬT THẦN dựng SAU LƯNG cao quá đầu, làm nền cho cái đầu.
+- DÁNG mềm, lệch, có gió thổi: thân xoay 3/4 sang TRÁI, một tay nắm vật, tay kia đưa ra. KHÔNG đứng thẳng đối xứng, KHÔNG thành khối hộp như người máy hay tượng đá.
+- MÀU: bốn phần năm người dùng đúng bảng màu xám tro, nâu đồng của ảnh 1. Chỉ một phần năm là màu riêng: xanh lam xỉn của áo và cam than hồng trong vết nứt.
+
+Từ ảnh 2 CHỈ lấy: vòng mặt trời đồng đen có chim ba chân, mão phượng, dải lụa bay. Không lấy tỉ lệ, mặt, giáp, giày, màu tổng thể của ảnh 2.
+
+Nét RIÊNG của HẠN BẠT, là NỮ:
+- NỮ, gầy khô, cao ngang Hậu Khanh, lơ lửng như Hậu Khanh. Mặt xác khô nhưng xương mặt thanh tú, buồn và khinh người.
+- Sau lưng là VÒNG MẶT TRỜI bằng đồng đen, đứng đúng chỗ quạt cờ, năm con chim ba chân to trên viền, lòng vòng trơn nứt ánh than, viền mẻ một mảng nhỏ.
+- Mão phượng đồng nhỏ cài trên dải tang. Tóc nâu đen khô cháy bay cùng hướng. Mắt rực cam.
+- Tang bào của nàng nhuộm XANH LAM đã xỉn vì tro, chỉ vạt giữa và lớp áo ngoài xanh, lớp trong vẫn xám tro. Gấu cháy đen. Nếp ít và to. Kín đáo, không hở hang.
+- Một tay buông, một tay ngửa đưa ra trước, lòng bàn tay nứt lộ than hồng. Một ống tay áo cháy sém.
 Ảnh vuông, độ phân giải cao nhất, trọn người kể cả vật thần, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
-## Tin 4: vẽ mới Tướng Thần · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi TUONG_THAN_mau1.png (ảnh 2)
+## Tin 4: Tướng Thần · kèm HAU_KHANH_CHOT.png (ảnh 1) rồi TUONG_THAN_mau1.png (ảnh 2)
 ```
-VẼ MỚI một nhân vật, không chỉnh sửa đè lên ảnh nào.
-ẢNH 1 là HẬU KHANH, khuôn chuẩn. Người mới phải CÙNG TỈ LỆ CƠ THỂ với ảnh 1: cỡ đầu bằng đúng cỡ đầu Hậu Khanh khi đặt hai người cạnh nhau, đầu khoảng 1/6 chiều cao người, cùng chiều cao người trong khung hình, cùng góc nghiêng 3/4 sang TRÁI, cùng cách nhìn xuống. Cùng nét vẽ, độ dày viền, độ tối, độ khô của mặt xác chết, cỡ hoa văn, mức sẹo trên giáp.
-ẢNH 2 là TƯỚNG THẦN, CHỈ lấy ý tạo hình: bờm trắng dài, cặp sừng đồ sộ, mặt nạ đồng, xương sườn ngoài ngực, da đen khắc văn đỏ, vương bào đen thêu rồng vàng khoác một vai, đai mặt thú, xích đứt treo chuông. KHÔNG lấy tỉ lệ người, cỡ đầu, mặt và mức chi tiết của ảnh 2, vì đầu ở đó quá nhỏ.
-Đặt hai người cạnh nhau phải thấy cùng một họa sĩ vẽ, cùng một bộ, cùng cỡ. Chi tiết của người này:
-1. ĐẦU to như Hậu Khanh, chưa kể sừng. Mắt vàng NHÌN XUỐNG, sáng rõ. Vai rộng hơn cả ba người kia.
-2. SỪNG THÚ THẬT mọc ra từ đầu, to và uốn cong như ảnh 2, khắc vân đồng, đầu sừng NHỌN, không phải đầu chim.
-3. SẸO NGÀN TRẬN: mặt nạ nứt một đường chéo, đầu một bên sừng mẻ nhẹ, một xương sườn ngoài bị chém hằn sâu, vương bào xé một đường lớn ở tà, vài vết chém cũ trên tay đã khép. Thân vẫn nguyên, không ai phá nổi.
-4. VĂN ĐỎ khắc trên da to, ít, sáng rõ, chảy dồn về giữa ngực.
-5. ÍT CHI TIẾT NHỎ: trên áo MỘT con rồng thêu thật to, viền áo thưa, ba cái chuông. Da khô hằn gân và xương.
-6. CHÂN: bàn chân thú to có vuốt đen, không mang giày, cổ chân đeo vòng đồng đứt xích.
+VẼ MỚI một nhân vật. ẢNH 1 là HẬU KHANH, ẢNH 2 chỉ để lấy ý. Hai người là ANH EM cùng một đám tang, cùng chết một trận, cùng một họa sĩ vẽ. Hãy lấy chính Hậu Khanh ở ảnh 1 làm gốc rồi biến thành TƯỚNG THẦN. Nhìn thoáng qua phải nhận ra ngay "đây là người cùng bộ với Hậu Khanh".
+
+BẮT BUỘC mang đủ các nét chung này của Hậu Khanh:
+- MẶT XÁC KHÔ cùng kiểu: da xám bọc xương, má hóp sâu, gò má và quai hàm sắc, hốc mắt tối, mắt phát sáng, môi mím, đầu hơi cúi, liếc XUỐNG sang trái. Cỡ đầu bằng đầu Hậu Khanh.
+- DẢI TANG vải trắng xỉn buộc quanh đầu, đuôi dải bay ra sau sang phải. TÓC DÀI xõa bay cùng hướng.
+- TANG BÀO vải xám tro ngả nâu mặc dưới giáp: tay áo RỘNG rủ dài, gấu rách tua, có dải hoa văn hồi văn mờ màu nâu chạy dọc tay áo và ở vạt trước. Vải chiếm gần nửa diện tích người.
+- GIÁP ĐỒNG cũ ôm sát người, cùng kiểu vai, ngực, đai vuông, vạt giữa nhọn và các tấm váy giáp xếp lớp, nâu đồng xỉn, sẹo vừa phải.
+- CHÂN quấn vải sẫm, không mang giày giáp.
+- VẬT THẦN dựng SAU LƯNG cao quá đầu, làm nền cho cái đầu.
+- DÁNG mềm, lệch, có gió thổi: thân xoay 3/4 sang TRÁI, một tay nắm vật, tay kia đưa ra. KHÔNG đứng thẳng đối xứng, KHÔNG thành khối hộp như người máy hay tượng đá.
+- MÀU: bốn phần năm người dùng đúng bảng màu xám tro, nâu đồng của ảnh 1. Chỉ một phần năm là màu riêng: đỏ thẫm trong nét khắc trên da và vàng kim ở mắt.
+
+Từ ảnh 2 CHỈ lấy: cặp sừng đồ sộ, mặt nạ đồng, xương sườn ngoài ngực, vương bào đen khoác một vai, xích đứt treo chuông. Không lấy tỉ lệ, mặt, giáp, giày, màu tổng thể của ảnh 2.
+
+Nét RIÊNG của TƯỚNG THẦN:
+- To nhất bộ, hơn Hậu Khanh khoảng một phần ba, vai rộng, tay dài quá gối, đứng uy nghi như vua. Là xác khô, gân và xương hằn lên.
+- Nửa trên mặt đeo MẶT NẠ ĐỒNG nứt chéo, nửa dưới vẫn thấy má hóp và môi mím của xác khô. Mắt vàng kim.
+- Hai SỪNG THÚ xương cổ mọc từ đầu, cong lớn ra hai bên rồi vểnh lên, đầu nhọn, chiếm đúng chỗ quạt cờ của Hậu Khanh. Một đầu sừng mẻ.
+- Bờm tóc trắng xám dày và dài hơn Hậu Khanh, bay cùng hướng.
+- Xương sườn mọc ngoài ngực thay cho giáp ngực. Da xám đen khắc vài chữ cổ to ánh đỏ thẫm.
+- Một bên vai khoác vương bào ĐEN đã mục, thêu một con rồng to màu vàng xỉn, rách gấu như tang bào; bên kia vẫn là tang bào xám tro tay rộng.
+- Cổ tay và eo còn xích đồng đứt, treo ba cái chuông, đúng kiểu xâu thẻ xương của Hậu Khanh. Chân quấn vải, ló vuốt đen.
 Ảnh vuông, độ phân giải cao nhất, trọn người kể cả vật thần, cách mép ít nhất 60 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
