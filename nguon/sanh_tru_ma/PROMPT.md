@@ -17,4 +17,4 @@ Tính năng là VẬT THẬT trong cảnh, game chỉ treo bảng tên: 4 đàn 
 - Bùa (chủ game đề nghị 01/01): bùa phong ấn ở sảnh = **bùa đen chữ đỏ rực**, viền xám tro cháy sém để không chìm vào nền đêm. Bùa vàng chỉ còn là bùa thường (trán cương thi). Đen đỏ = cấm phù trấn Ma Hoàng.
 
 ## Sảnh bản 5: CHỦ GAME CHỐT Ý (01/01): giữ cảnh sảnh cũ, xa xa bóng Ma Hoàng bị phong ấn
-Cầu gỗ vào rừng tre = Lịch Luyện, gian thờ = Thỉnh Thần, cổng niêm phong = Bí Cảnh, Ma Hoàng ló sau cổng; hai bệ thạch sư trống bên phải cho tính năng sau. Bản mẫu ghép bằng `cong_cu/claude/phuc_ma/ghep_sanh_mau.py`. Bỏ ý tường phong ấn khổng lồ (bản 3, 4). Bùa: đen chữ đỏ.
+Cầu gỗ vào rừng tre = Lịch Luyện, gian thờ = Thỉnh Thần, cổng niêm phong = Bí Cảnh, Ma Hoàng ló sau cổng; hai bệ thạch sư trống bên phải cho tính năng sau. Chủ game dặn: để ChatGPT vẽ, Claude KHÔNG tự ghép sửa tranh; prompt gửi kèm 2 tranh gốc (`B_MAU_NET_VE.png`, `SANH_gpt_v1.png`). Bỏ ý tường phong ấn khổng lồ (bản 3, 4). Bùa: đen chữ đỏ.
