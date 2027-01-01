@@ -3130,6 +3130,9 @@ html body #hud #combov[data-cm="3"] #comboDigits{color:#F4D16B!important}
 html body #hud #combov[data-cm="4"] #comboDigits{color:#FF9252!important}
 html body #hud #combov[data-cm="5"] #comboDigits{color:#FF5959!important}
 html body #hud #combov[data-cm="0"] #comboDigits{color:#FFFFFF!important}
+html body #hud #combov #comboBonus{text-shadow:0 1px 2px #000,0 0 3px #000!important;-webkit-text-stroke:0!important}
+/* phần đã tràn: nâu xám, vẫn đọc được số lúc chuỗi đang tụt */
+html body #hud #combov #comboDigits::after{color:#6a5848!important;text-shadow:none!important;font:inherit;letter-spacing:inherit;clip-path:inset(-4px -4px calc((1 - var(--cd,0)) * 100%) -4px)}
 #combov.tierup #comboDigits{animation:cbTier2 .4s ease-out!important;transform-origin:100% 50%}@keyframes cbTier2{0%{transform:scale(1)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
 #combov #comboBonus{transition:opacity .25s}#combov #comboBonus.off{opacity:0}
 #combov.bump #comboDigits,#combov .roll-digit{animation:none!important}
@@ -6472,10 +6475,10 @@ html body #hud{--k:1;--vbw:calc(min(360px,42vw,100vw - 400px - env(safe-area-ins
 @media (max-height:300px) and (pointer:coarse),(max-height:300px){
  html body #hud #skills .skr.s2>.sk.au.au1.au1{--r:calc(235*var(--k) - 13*var(--k));--b:calc(70*var(--k) - 13*var(--k))}
  html body #hud #skills .skr.s2>.sk.au.au2.au2{--r:calc(197*var(--k) - 13*var(--k));--b:calc(70*var(--k) - 13*var(--k))}
- html body #hud #killbox{transform:scale(.4)!important}
+ html body #hud #killbox{transform:scale(.62)!important}
  html body #hud #skills .sk.au .autag{font-size:6px!important}
 }
-@media (max-height:430px) and (min-height:301px){html body #hud #killbox{transform:scale(.62)!important}}
+@media (max-height:430px) and (min-height:301px){html body #hud #killbox{transform:scale(.85)!important}}
 html body #hud #lowVig{background:radial-gradient(ellipse 125% 125% at 50% 50%,rgba(190,20,20,0) 80%,rgba(190,20,20,.30) 100%)!important}
 
 html body #hud #avaLv{display:none!important}
@@ -7301,7 +7304,7 @@ html body #hud #qList .qi.done .qi-fill{background-image:url(assets/ui/hud_v3/qf
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=0101e"></script><script src="view/hero_pm.js?v=0102w"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=1"></script><script src="view/combat_view.js?v=0102a"></script>
+<script src="view/quai_moi.js?v=3112zb"></script><script src="view/hero_pm_data.js?v=0101e"></script><script src="view/hero_pm.js?v=0102w"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=0101b"></script><script src="view/combat_view.js?v=0102a"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -11375,9 +11378,9 @@ function render(){
   c.save();for(const p of G.parts){c.globalCompositeOperation=p.add?'lighter':'source-over';c.globalAlpha=1-p.t/p.T;c.fillStyle=p.c;c.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}c.restore();
   c.textAlign='center';c.lineJoin='round';
   if(KT.hutTick)KT.hutTick();for(const n of PARITY?G.nums:KT.soDam.xep(G.nums,1/ZOOM)){const k=n.t/0.85,crit=n.k==='c';const pop=n.gop?1+Math.max(0,0.12-(G.t-n.pT))*(n.big?3:1.6):crit?1+Math.max(0,0.35-n.t)*2.2:1+Math.max(0,0.12-n.t)*3;const zs=1/ZOOM;
-   const small=!crit&&!n.big&&(n.k==='w'||n.k==='m'||n.k==='b');const base=n.gop?KT.soDam.co(n)*zs*pop:(crit?24:n.k==='p'?19:n.k==='w'||n.k==='m'?16:15)*zs*pop*(n.sc||1)*(small?0.8:n.big&&!crit?1.15:1);c.globalAlpha=(k>0.65?(1-k)/0.35:1)*(small?n.gop?n.dot?0.75:0.85:0.7:1);const y=n.gop?KT.soDam.y(n,zs):n.y+(n.oy||0)-(crit?n.t*30:n.t*42)*zs;const x=n.x+(n.ox||0)+(n.dx||0)*n.t;if(P&&n.k!=='p'&&n.k!=='h'&&n.k!=='d'&&n.k!=='mpn'&&Math.abs(x-P.x)<46&&y>P.y-90&&y<P.y+10)c.globalAlpha*=0.4;
-   c.font=/[^0-9+\-.,%×x ]/i.test(String(n.v))?`800 ${base*0.92}px "Noto Serif","Be Vietnam Pro",serif`/* chữ có dấu tiếng Việt (+1 Đồng Tệ...) không dùng font pixel: Silkscreen thiếu glyph nên lẫn font */:`400 ${base}px Silkscreen,"Be Vietnam Pro",sans-serif`;c.lineWidth=(n.gop?n.big?5:3.2:crit||n.big?5.5:4)*zs;c.strokeStyle='#1a0904';if(LOWFX){c.fillStyle='#1a0904';c.fillText(n.v,x+zs*1.5,y+zs*1.5)}else c.strokeText(n.v,x,y);
-   let fill;if(LOWFX)fill=crit?'#ffb83a':n.k==='w'?'#ff8a4a':({m:'#9ad4ff',p:'#ff4a3a',h:'#7dff9a',d:'#cfe9ff',ne:'#4FE3F0',b:'#ffb36a',mpn:'#6fb8ff',cu:'#7dffc8',cup:'#c084fc'}[n.k]||'#fff');else if(crit){const g=c.createLinearGradient(0,y-base,0,y);g.addColorStop(0,'#fff3a0');g.addColorStop(.5,'#ff9a1c');g.addColorStop(1,'#e2380e');fill=g}
+   const small=!crit&&!n.big&&(n.k==='w'||n.k==='m'||n.k==='b');const base=n.gop?KT.soDam.co(n)*zs*pop:(crit?24:n.k==='p'?19:n.k==='w'||n.k==='m'?16:15)*zs*pop*(n.sc||1)*(small?0.8:n.big&&!crit?1.15:1);c.globalAlpha=(k>0.65?(1-k)/0.35:1)*(small?n.gop?n.dot?0.85:1:0.7:1);const y=n.gop?KT.soDam.y(n,zs):n.y+(n.oy||0)-(crit?n.t*30:n.t*42)*zs;const x=n.x+(n.ox||0)+(n.dx||0)*n.t;if(P&&n.k!=='p'&&n.k!=='h'&&n.k!=='d'&&n.k!=='mpn'&&Math.abs(x-P.x)<46&&y>P.y-90&&y<P.y+10)c.globalAlpha*=0.4;
+   c.font=/[^0-9+\-.,%×x ]/i.test(String(n.v))?`800 ${base*0.92}px "Noto Serif","Be Vietnam Pro",serif`/* chữ có dấu tiếng Việt (+1 Đồng Tệ...) không dùng font pixel: Silkscreen thiếu glyph nên lẫn font */:`400 ${base}px Silkscreen,"Be Vietnam Pro",sans-serif`;if(n.gop||!PARITY&&/^\d+$/.test(String(n.v)))c.font=`400 ${base}px "TDST Pixel",Silkscreen,sans-serif`;/* cùng bộ chữ số với Liên kích */c.lineWidth=(n.gop?n.big?5:3.6:crit||n.big?5.5:4)*zs;c.strokeStyle='#1a0904';if(LOWFX){c.fillStyle='#1a0904';c.fillText(n.v,x+zs*1.5,y+zs*1.5)}else c.strokeText(n.v,x,y);
+   let fill;if(n.gop&&!crit&&!n.dot)fill=n.k==='m'?'#cfe6ff':'#fff1d6';/* đòn thường màu ngà, nhường vàng cam cho bạo kích */else if(LOWFX)fill=crit?'#ffb83a':n.k==='w'?'#ff8a4a':({m:'#9ad4ff',p:'#ff4a3a',h:'#7dff9a',d:'#cfe9ff',ne:'#4FE3F0',b:'#ffb36a',mpn:'#6fb8ff',cu:'#7dffc8',cup:'#c084fc'}[n.k]||'#fff');else if(crit){const g=c.createLinearGradient(0,y-base,0,y);g.addColorStop(0,'#fff3a0');g.addColorStop(.5,'#ff9a1c');g.addColorStop(1,'#e2380e');fill=g}
    else if(n.k==='w'){const g=c.createLinearGradient(0,y-base,0,y);g.addColorStop(0,'#ffd0a0');g.addColorStop(1,'#ff5a2a');fill=g}
    else fill={m:'#9ad4ff',p:'#ff4a3a',h:'#7dff9a',d:'#cfe9ff',ne:'#4FE3F0',b:'#ffb36a',mpn:'#6fb8ff',cu:'#7dffc8',cup:'#c084fc'}[n.k]||'#fff';
    c.fillStyle=fill;c.fillText(n.v,x,y);
@@ -13743,6 +13746,7 @@ function hud(dt){if(P&&!Number.isFinite(P.hp)&&!window.__hpNaN){window.__hpNaN={
   const shown=P.combo>=2||(P.combo===1&&last.cbv>=2);
   if(shown){el.comboDigits.textContent=P.combo;el.comboDigits.setAttribute('aria-label',P.combo)}/* 08/12 V2: không hoạt ảnh theo từng đòn */
   el.combov.classList.toggle('has-combo',shown);el.combov.dataset.cm=P.cbLv||0;last.cbv=P.combo}
+ if(!PARITY){/* màu tối tràn từ trên xuống phủ số theo thời gian còn lại của chuỗi (có từ bản đầu, mất khi đổi Liên kích V2); 0,5 giây đầu chưa tràn cho khỏi chớp giữa hai đòn */const q=P.combo>0?Math.round(40*clamp(((P.comboIdle||0)-0.5)/(COMBO_CFG.grace-0.5),0,1))/40:0;if(last.cbC!==q){last.cbC=q;el.comboDigits.style.setProperty('--cd',q)}}
  if(last.cbU!==P.cbUpT){last.cbU=P.cbUpT;if(P.cbUpT!=null&&!LOWFX||P.cbUpT!=null){el.combov.classList.remove('tierup');void el.combov.offsetWidth;el.combov.classList.add('tierup')}}
  {const on=P.cbShowT>G.t&&P.combo>0,txt=on?comboBonusTxt(P.cbLv||0):'';if(last.cbBt!==txt){last.cbBt=txt;if(txt)el.comboBonus.textContent=txt;el.comboBonus.classList.toggle('off',!txt)}}
  if(P.combo<=0&&last.cbBt){last.cbBt='';el.comboBonus.classList.add('off')}

@@ -85,3 +85,7 @@ ST/giây 8 quái | 1 quái: Mao Sơn 395 | 111, Phá Sát 180 | 77, Truy Nguyệ
 - Gốc `goc/vanh_nut/`, dựng `cong_cu/claude/phuc_ma/dong_goi_vanh_nut.py` → `game/assets_v2/combat_hud/vanh_{thuong,dai,nho}{,_ranh}.webp` (192 px). Nút thường + Lướt = vành A, X = vành đại chiêu, AUTO = vành nhỏ (vành B chưa dùng).
 - `hud_v2_btn.css` viết lại: `::after` = đồng (trên icon), `::before` = rãnh tô `--sect-glow-rgb`, đầy dần theo `--ring-offset`; đang hồi mờ .55, đủ thì sáng; chưa học thì xỉn. Lướt bật V: rãnh vàng trắng + quầng, thay viền vàng cũ.
 - Đã xóa `btn_*.webp`, `ui_btn_ring_*.png`. Kiểm 852×393, 550×278, 1280×720, Mao Sơn 852×393. Chưa thử iPhone thật.
+
+## 01/01 · Liên kích + số sát thương (mọi phái, chỉ hình)
+- Liên kích: GIỮ chữ pixel `TDST Pixel`, 6 mốc màu 0/100/250/500/1000/2000, tiếng, thưởng (`COMBO_CFG`, chủ game thích). Khôi phục màu tối tràn từ trên xuống (`--cd` trên `#comboDigits`, tính từ `P.comboIdle`, bắt đầu sau 0,5 giây, kín lúc 3 giây rồi chuỗi mới tụt); mất từ 08/12. Cỡ trên điện thoại .62→.85 (≤300 px cao: .4→.62), dòng thưởng hết viền lem.
+- Số sát thương: cùng font với Liên kích. Đòn thường ngà 14, bạo kích vàng cam 20, cú mạnh 26, cháy/độc cam nhỏ 11. Gộp số và chữ BẠO KÍCH giữ luật 02/01.

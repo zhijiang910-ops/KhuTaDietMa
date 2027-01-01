@@ -20,13 +20,13 @@ const S = KT.soDam = {
     if (o.manh) { n.big = true; if (o.crit && !(G.t >= G._bkT && G.t - G._bkT < CHU)) { G._bkT = G.t; n.chu = G.t; } }
     return n;
   },
-  co: n => n.dot ? 11 : n.big ? 23 : n.k === 'c' ? 18 : 13,/* cỡ chữ theo px màn hình */
+  co: n => n.dot ? 11 : n.big ? 26 : n.k === 'c' ? 20 : 14,/* cỡ chữ theo px màn hình */
   /* chọn số được vẽ. zs = 1/ZOOM. Số đang hiện được giữ chỗ để không nhấp nháy */
   xep(L, zs) {
     const ra = [], ho = [], diem = n => !n.gop ? 1e6 : (n.vis ? 40 : 0) + (n.big ? 30 : 0) + (n.qt ? 20 : 0) + (n.k === 'c' ? 5 : 0) - (n.dot ? 25 : 0);
     for (const n of L.map(n => [diem(n), n]).sort((a, b) => b[0] - a[0]).map(q => q[1])) {
       if (!n.gop) { ra.push(n); const h = 15 * zs, w = String(n.v).length * h * 0.34; ho.push([n.x - w, n.x + w, n.y - h - n.t * 42 * zs, n.y - n.t * 42 * zs]); continue; }
-      const c = S.co(n) * zs, w = String(n.v).length * c * 0.38 + 2 * zs, y = S.y(n, zs), r = [n.x - w, n.x + w, y - c * (n.chu ? 1.5 : 0.95), y + 2 * zs];
+      const c = S.co(n) * zs, w = String(n.v).length * c * 0.4 + 2 * zs, y = S.y(n, zs), r = [n.x - w, n.x + w, y - c * (n.chu ? 1.5 : 0.95), y + 2 * zs];
       n.vis = !ho.some(q => r[0] < q[1] && r[1] > q[0] && r[2] < q[3] && r[3] > q[2]); if (n.vis) { ho.push(r); ra.push(n); }
     }
     return ra.reverse();/* số quan trọng vẽ sau cùng, nằm trên */
