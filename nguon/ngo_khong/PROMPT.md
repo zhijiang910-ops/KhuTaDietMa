@@ -64,7 +64,7 @@ THỨ TỰ HAI TAY TRÊN GẬY, không được lẫn:
 - Ô 2 và 6: gậy đã vung qua đầu nên đổi chỗ: tay GẦN nắm phía TRƯỚC, gần đầu gậy chạm đất; tay XA nắm phía SAU, trước bụng, thấy rõ dưới cánh tay gần.
 - Ô 3 và 4: tay GẦN nắm phía sau, tay XA nắm phía trước.
 
-CÁCH NẮM KHI TAY GIƠ CAO (ô 1 và 5), theo G1, G2, G4, G5 ở ảnh 4: hai cánh tay làm thành khung quanh đầu, khuỷu bè ra hai bên; cổ tay nằm DƯỚI gậy và thẳng với cẳng tay, mu găng đen ở phía dưới, bốn ngón vòng qua TRÊN thân gậy. Hai bàn tay cách nhau chừng một cái đầu, cùng nắm thật trên một đường thẳng của gậy, không bàn tay nào hụt ra ngoài hay lơ lửng. Ô 3 theo G3. Các ô còn lại bàn tay nắm như G6, ngón cái khép ôm thân gậy.
+CÁCH NẮM KHI TAY GIƠ CAO (ô 1 và 5), theo G1, G2, G4, G5 ở ảnh 4: hai cánh tay làm thành khung quanh đầu, khuỷu bè ra hai bên; cổ tay nằm DƯỚI gậy và thẳng với cẳng tay, ngón tay vòng qua TRÊN thân gậy. Tay GẦN quay mu bàn tay (găng đen) về phía người xem như G4. Tay XA quay lòng bàn tay về phía người xem, thấy ngón cái và bốn đầu ngón ôm gậy như G5. Hai bàn tay cách nhau chừng một cái đầu, cùng nắm thật trên một đường thẳng của gậy, không bàn tay nào hụt ra ngoài hay lơ lửng. Ô 3 theo G3. Các ô còn lại bàn tay nắm như G6, ngón cái khép ôm thân gậy.
 
 SÁU DÁNG:
 Ô 1 LẤY ĐÀ BỔ: hai tay giơ gậy trên đầu, khuỷu tay gần chìa ra SAU gáy, khuỷu tay xa chìa ra TRƯỚC mặt, đầu lọt giữa hai cánh tay. Gậy cách đỉnh đầu một khoảng. Ngực ưỡn, mím môi.
