@@ -63,7 +63,7 @@ Nhân vật trong ảnh đã chốt. Giữ Y NGUYÊN thiết kế, nét vẽ, g�
 - **Tấm H, cào và phun:** (1) Kéo tay khổng lồ ngang qua bụng về bên PHẢI, vai xoay, mắt nhìn sang trái. (2) Đang vung: tay quét ngang trước ngực, khuỷu còn gập, móng mở. (3) Duỗi hết: tay khổng lồ thẳng hết cỡ sang TRÁI, năm móng xòe, chân trước bước dài. (4) Phun: đầu và cổ chúc mạnh tới trước sang trái, miệng há hết cỡ, hai tay hất ra sau, tim sáng rực.
 - **Tấm I, hít hơi và chết:** (1) Hít hơi: đầu ngực ngửa ra sau, ngực phồng căng, miệng mím, hai tay co lại hai bên. (2) Hai chân đi ngang qua nhau, sát nhau dưới thân, người nhô cao, tay khổng lồ buông thõng. (3) Quỵ: hai gối chạm đất, tay khổng lồ chống xuống, đầu gục, tim mờ, ánh đỏ trong vảy tắt dần. (4) Chết: đổ sập nằm nghiêng dài trên đất, đầu bên TRÁI, mão rơi bên cạnh, tay khổng lồ vẫn to y như cũ duỗi thẳng về bên trái, tim tắt đen.
 
-## Cú húc của Huyết Thi Tướng Quân, sheet 4x4 riêng (02/01/2027, chủ game chê bản dùng lại hình phun máu)
+## Cú húc của Hung Thi Tướng Quân, sheet 4x4 riêng (02/01/2027, chủ game chê bản dùng lại hình phun máu)
 Kèm `VFX_MAIN_net_mau.png` (ảnh 1), `HUYET_THI_VUONG_CHOT.png` (ảnh 2). Lắp vào: hàng 1 thay `bhuc`, hàng 2 thay hạt bụi, hàng 3 thay `bdap` theo bước, hàng 4 thay `bdam` và lúc đâm vật cản.
 ```
 Có 2 ảnh kèm. Ảnh 1 là hiệu ứng chiêu của nhân vật chính, lấy làm CHUẨN NÉT VẼ. Ảnh 2 là con boss, chỉ để biết khí chất, KHÔNG vẽ con boss.

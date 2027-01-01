@@ -312,7 +312,7 @@ Tấm 2, 3: dùng lại LUẬT trên, sáu dáng lấy ở 10c (ống tay áo qu
 ### 10g. Huyết Thi Vương ÁO MÃNG bản trùm (02/01, `HUYET_THI_VUONG_ao_mang.png`, `_mat_do.png`), vẽ từ prompt 10 đầu tiên
 Ghép trong trận cao 200 px: Claude đánh giá đẹp và rõ hình hơn trùm đang dùng, đề nghị ĐỔI; chờ chủ game quyết. Sáng 57 (bằng trùm cũ). Ý dùng cả hai ảnh: bình thường không mắt, còn 40 % máu cuồng nộ thì mắt đỏ bật lên. Đổi thì cần khoảng 20 khung (4 đòn giữ nguyên: đập, cào, lao, phun máu), trùm cũ để dành Bí Cảnh.
 
-### 11b. Huyết Thi Tướng Quân (tên mới của trùm Hoang Thôn), TẤM F: 4 khung chạy húc · kèm HUYET_THI_VUONG_CHOT.png (ảnh 1) và HUYET_THI_VUONG_E_sach.png (ảnh 2)
+### 11b. Hung Thi Tướng Quân (tên mới của trùm Hoang Thôn), TẤM F: 4 khung chạy húc · kèm HUYET_THI_VUONG_CHOT.png (ảnh 1) và HUYET_THI_VUONG_E_sach.png (ảnh 2)
 Trong game cú húc đang mượn khung đi bộ 2/19/3/19. Mảng `huc` ở `quai_moi.js`.
 ```
 Ảnh 1 là nhân vật đã chốt. Ảnh 2 là một tấm khung cũ của nó, lấy làm chuẩn cỡ người, nét vẽ và cách xếp lưới. Giữ Y NGUYÊN thiết kế, gương mặt, mão có cánh, tỉ lệ, màu. Vẽ 4 khung nó CHẠY HÚC về bên TRÁI, lưới 2 cột x 2 hàng, 4 ô bằng nhau.
@@ -327,4 +327,25 @@ Chỉ hai chân và độ nhấp nhô của thân thay đổi:
 Khung 1 và 3 phải thấy rõ hai chân đổi chỗ. Bước chạy dài và nặng, không phải đi bộ.
 
 Bốn hình cùng cỡ đầu và cỡ thân, bàn chân chống đất nằm trên cùng một đường ngang trong mỗi hàng. Trọn người, tay và áo choàng trong ô, cách mép ô ít nhất 30 px, không đụng hình bên cạnh. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng, không bụi, không vệt chuyển động, không hiệu ứng. Độ phân giải cao nhất.
+```
+
+### 11c. Hung Thi Tướng Quân, TẤM F SỬA CHÂN (02/01) · kèm HUYET_THI_VUONG_F.png (ảnh 1) và HUYET_THI_VUONG_A_sach.png (ảnh 2)
+Soi cả 25 khung: khung chạy húc 20, 22 chân sau khoảng 200-210 px atlas so với khoảng 137 khi đi (x1,5); cả 20-23 sai quần và giày. Các khung khác đạt. Có hình thì thay F trong dong_goi_boss.py.
+```
+Ảnh 1 là tấm 4 khung CHẠY HÚC cần sửa. Ảnh 2 là chính nhân vật đó lúc đứng và đi, lấy làm chuẩn cho ĐÔI CHÂN. Vẽ lại tấm 4 khung của ảnh 1, CHỈ SỬA HAI CHÂN. Từ thắt lưng trở lên giữ y nguyên: cánh tay gai che ngang trước mặt, đầu, mũ, quả tim, giáp, áo choàng, dây xích, cỡ người, hướng nhìn sang TRÁI, lưới 2 cột x 2 hàng.
+
+Hai lỗi phải sửa:
+1. CHÂN SAU QUÁ DÀI ở khung 1 và khung 3, dài gấp rưỡi chân thật. Người này to ngang, CHÂN NGẮN. Từ hông tới gót không được dài quá 1,1 lần khoảng cách từ đỉnh mũ tới thắt lưng của chính khung đó ở ảnh 2. Đùi và cẳng chân dài bằng nhau. Sải chân hẹp lại: gối chân sau gập rõ, gót hất lên phía sau, không duỗi thẳng ra như đang xoạc.
+2. SAI QUẦN VÀ GIÀY ở cả bốn khung. Phải giống ảnh 2: quần vải RỘNG màu xanh rêu sẫm, ống quần túm vào dưới gối; miếng giáp tròn ở gối; giày ủng da nâu cao tới dưới gối, có nẹp ống chân, MŨI GIÀY CONG LÊN. Ảnh 1 đang vẽ nhầm thành cả chân bọc da nâu bó sát nổi gân, mũi giày tròn.
+
+Vạt váy đỏ rách và ba tấm giáp hông phủ tới nửa đùi, che phần hông, không để lộ nguyên cái đùi.
+
+Nhịp chân bốn khung:
+(1) chân GẦN người xem đạp ra trước, bàn chân chạm đất, chân XA gập gối phía sau.
+(2) chân GẦN chống dưới thân, hơi khuỵu, chân XA co gối đưa lên.
+(3) chân XA đạp ra trước, chạm đất, chân GẦN gập gối phía sau.
+(4) chân XA chống dưới thân, hơi khuỵu, chân GẦN co gối đưa lên.
+Chân ở xa tối hơn chân ở gần một chút để dễ phân biệt.
+
+Bốn hình cùng cỡ đầu, cỡ thân và cỡ chân, bàn chân chống đất nằm trên cùng một đường ngang trong mỗi hàng. Trọn người, cách mép ô ít nhất 30 px. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng, không bụi, không hiệu ứng. Độ phân giải cao nhất.
 ```

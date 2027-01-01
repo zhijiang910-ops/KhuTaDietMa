@@ -247,7 +247,7 @@ function updEnemy(e,dt){
   X.hurtPlayer(e.dmg*(big?1.5:1),e);e.contact=0.9;if(big&&!(X.P.ward&&X.P.ward.kbi)&&!(X.psOn()&&X.psBanner())&&!(X.dhOn()&&X.P.pf.ty_pas4&&X.tyVOn())&&!X.tcFort()){X.P.kx+=ux*-400;X.P.ky+=uy*-400}
  }
 }
-/* Huyết Thi Tướng Quân (tên cũ Huyết Thi Vương), boss Hoang Thôn (số TẠM). Đòn phun máu + vũng độc để dành cho Doanh Câu (Bí Cảnh): cơ chế G.vung còn trong combat.js, VFX bphun còn trong quai_moi.js. dap đập đất · cao cào quét · lao lao tới cào · huc chạy thẳng tới húc.
+/* Hung Thi Tướng Quân (tên cũ Huyết Thi Vương), boss Hoang Thôn (số TẠM). Đòn phun máu + vũng độc để dành cho Doanh Câu (Bí Cảnh): cơ chế G.vung còn trong combat.js, VFX bphun còn trong quai_moi.js. dap đập đất · cao cào quét · lao lao tới cào · huc chạy thẳng tới húc.
    Còn 70% máu: gầm gọi hai quan tài hồi máu (hồi tối đa 15%, 16 giây); phá đủ hai cái thì boss quỵ, đó là lúc dồn sát thương. Còn 40%: cuồng nộ, ra đòn dồn hơn, gọi thêm quân.
    Mọi sát thương đi qua G.haz nên vùng đỏ báo trước luôn đúng vùng trúng; chạm người không mất máu. */
 function huyetThi(e,dt,d,ux,uy,dx,dy){

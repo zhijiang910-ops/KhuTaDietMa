@@ -57,4 +57,4 @@ Nguồn mỗi nơi kể mỗi khác, chỉ Hạn Bạt có gốc cổ rõ trong 
 | Hạn Bạt | Hỏa Thi | Hạn hán, hỏa diễm | Đất nứt lửa, rút nội lực, phải tìm bóng râm |
 | Tướng Thần | Huyết Thi | Hút máu, tốc độ, bất tử | Rút máu thành sợi về người nó để hồi; hạ xong đứng dậy thêm một lần; cực nhanh |
 Chỉ Hạn Bạt có gốc cổ thư; ba tổ kia là truyền thuyết mạng/phim. Lấy tên gọi và truyền thuyết chung, KHÔNG chép thiết lập riêng của phim "Tôi Có Hẹn Với Cương Thi" (tộc Bàn Cổ...), không lấy tạo hình của phim.
-Danh hiệu "Huyết Thi" của Tướng Thần TRÙNG tên trùm Hoang Thôn "Huyết Thi Tướng Quân": đã đề nghị đổi trùm thành "Hung Thi Tướng Quân", chờ chủ game.
+Trùm Hoang Thôn đã đổi thành **Hung Thi Tướng Quân** (chủ game duyệt 02/01) để khỏi trùng danh hiệu "Huyết Thi" của Tướng Thần.
