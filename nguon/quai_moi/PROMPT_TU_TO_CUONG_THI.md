@@ -121,6 +121,18 @@ Nền xám trơn #808080, trọn người kể cả bia, cách mép ít nhất 4
 ### Hạn Bạt tế trời (`HAN_BAT_te_troi.png`): HƯỚNG ĐÚNG, gom lỗi chờ chủ game rồi mới viết MỘT bản sửa
 Hết giống Hậu Khanh, hết giống ma nữ, đúng bộ. Đầu 1/8,2 (nhỏ) · mặt 29 px · sáng thân 55 · 239x293 px. Lỗi gom: (1) đầu nhỏ, cần khoảng 1/6,5; (2) vẫn năm chim nhỏ, chưa phải một Tam Túc Ô khổng lồ; (3) cục đồng chảy ở vai trái người xem không dính vào miếng yếm nào. Mắt khép hờ đạt.
 
+## Tin 3e: Hạn Bạt, bản sửa GOM MỘT LẦN (DÙNG BẢN NÀY, bỏ 3d, 3c, 3) · kèm HAN_BAT_te_troi_2.png
+Bản 2 gần như bản 1, mắt khép kín hơn và cục đồng chảy nhỏ hơn nên lấy làm gốc.
+```
+Ảnh kèm là HẠN BẠT bạn vừa vẽ, tôi đã ưng. GIỮ NGUYÊN mọi thứ: gương mặt, mắt thứ ba khép hờ, mão, tóc, lễ phục, hoa văn, gương đồng, đai và ngọc bội, hai tay, đuôi váy, màu, độ tối, nét vẽ, khung hình. CHỈ SỬA đúng ba chỗ:
+
+1. ĐẦU VÀ CỔ TO LÊN khoảng một phần tư, mão và mắt thứ ba to theo cùng tỉ lệ, đặt lại cho khớp cổ áo. Thân, váy và tay giữ nguyên cỡ.
+2. MẶT TRỜI ĐEN sau lưng: bỏ năm con chim nhỏ và vòng tròn bên trong. Thay bằng MỘT con TAM TÚC Ô (quạ ba chân) khổng lồ chạm nổi bằng đồng, chiếm gần hết mặt đĩa, cánh dang ôm theo vành và nằm gọn trong đĩa, đầu quạ ở phía trên mão, mỏ quay sang trái, mắt quạ là một đốm than. Cùng kiểu nét đồng cổ như con chim cũ. Giữ vết nứt than hồng và chỗ mẻ ở viền.
+3. Bỏ cục đồng chảy dưới vòng cổ bên trái người xem, để vải áo trơn. Thay vào đó, mép dưới tấm GƯƠNG ĐỒNG trước ngực bị chảy mềm, rủ hai giọt đồng nguội.
+
+Nền xám trơn #808080, trọn người, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
+```
+
 ## Tin 3d: Hạn Bạt nữ hoàng tế trời (DÙNG BẢN NÀY, bỏ 3c và 3) · kèm HAN_BAT_DE_NGHI_CHOT.png (ảnh 1) rồi HAN_BAT_lua_xanh_khong_dung.png (ảnh 2)
 Bản lụa xanh theo 3c bị loại: khác Hậu Khanh rồi nhưng thành ma nữ thường (giống cả con Ma Nữ Hoang Thôn), mất uy, mất đồ cổ, lạc bộ. Đầu 1/6,8 · mặt 35 px · sáng 50 · đậm 5 · 224x285 px.
 ```
