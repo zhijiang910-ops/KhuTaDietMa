@@ -20,8 +20,8 @@ if(matchMedia('(any-pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.te
 </script>
 
 
-<script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+(f.indexOf("_btn")>0?"?v=0101":"?v=0912n");document.head.appendChild(l)}
-if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0912n";s.async=false;document.head.appendChild(s)}
+<script>/* ART DIRECTION V2 — bản chính thức duy nhất (12/12 hợp nhất): thanh tiến độ, thanh Boss, HP/MP, joystick, nút kỹ năng, Huyền Mặc 120 px. Không còn tham số bật/tắt. */(function(){try{var q=location.search;var off=[],D=document.documentElement;window.ART2={off:off};D.dataset.art="v2";D.dataset.hud="v2";function css(f){var l=document.createElement("link");l.rel="stylesheet";l.href="assets_v2/"+f+(f.indexOf("_btn")>0||f==="art_v2.css"?"?v=0101":"?v=0912n");document.head.appendChild(l)}
+if(off.indexOf("bar")<0){css("art_v2.css");var s=document.createElement("script");s.src="assets_v2/art_v2.js?v=0101";s.async=false;document.head.appendChild(s)}
 if(off.indexOf("hp")<0)css("combat_hud/hud_v2_hp.css");if(off.indexOf("joy")<0)css("combat_hud/hud_v2_joy.css");if(off.indexOf("btn")<0)css("combat_hud/hud_v2_btn.css")}catch(e){}})();</script>
 <script>/* Trấn Tà Lệnh V2 + Avatar HUD V4: bản chính thức (12/12 hợp nhất) */(function(){var s=document.createElement("script");s.src="assets_v2/ttl/ttl.js?v=1212av3";s.async=false;document.head.appendChild(s)})();</script>
 <link rel="preload" as="image" href="assets/ui/creation/nen-a.webp">
@@ -10231,6 +10231,7 @@ function potBarTick(){const box=el.potBar||(el.potBar=document.getElementById('p
 const HV5_LH={size:.81,ox:0,oy:-.63,fps:5.9,op:1};
 const HV5={G:null,prev:null,done:null,an:null,lastP:0,g:{v:0,d:0},E:null,gk:'',geo:null,healT:-9,hp0:null};
 function hv5Rank(b){if(G.am){const f=G.am.floor|0,enc=AM_ENC[f];if(f>=18)return'daihung';if(enc&&enc.tier==='boss')return'vuong';if(enc&&enc.tier==='mini')return'hung';return'linh'}if(G.arena)return'linh';return'vuong'}
+window.HV5=HV5;/* art_v2.js đọc hoạt ảnh xong ải, vệt máu tụt, icon chủng tộc */
 function hv5Init(){if(HV5.E)return HV5.E;const top=document.getElementById('top');if(!top)return null;
  let h=document.getElementById('hb5');if(!h){h=document.createElement('div');h.id='hb5';h.className='bq';h.setAttribute('aria-hidden','true');
   h.innerHTML='<i class="r5"></i><i class="r5l"></i><i class="pl5"></i><i class="e5L"></i><i class="e5Ll"></i><i class="e5R"></i><i class="e5Rl"></i><span class="c5"><b class="n5"><img class="rc5" alt="" hidden><u></u></b><span class="t5"><span class="tr5"><i class="g5"></i><i class="f5"></i></span><i class="tl5"></i><b class="x5"></b></span><em class="p5"></em><span class="fl5"><i class="f1"></i><i class="f2"></i></span></span>';

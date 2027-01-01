@@ -17,9 +17,9 @@
  function hzUpd(){var d=innerWidth>=1000&&innerHeight>=640&&window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches,z=d?Math.min(1.75,Math.max(1,innerHeight/720)):1;z=Math.round(z*100)/100;var r=document.documentElement.style;if(r.getPropertyValue('--hz')!==String(z)){r.setProperty('--hz',String(z));C.lay=null}}
  hzUpd();addEventListener('resize',function(){hzUpd()});
  function layout(){var h5=document.getElementById('hb5');if(!h5)return;var W=h5.parentNode.clientWidth||h5.offsetWidth||400;
-  var hz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz'))||1,vh=innerHeight/hz,Hmax=Math.max(46,Math.min(96,vh*(vh<=520?.135:.17))),k=Math.min(W/1197,Hmax/208);k=Math.max(.12,k);
+  var hz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz'))||1,vh=innerHeight/hz,Hmax=Math.max(34,Math.min(70,vh*(vh<=520?.108:.124))),k=Math.min(W/1197,Hmax/150);k=Math.max(.12,k);
   var key=W+'|'+Hmax;if(C.lay===key)return;C.lay=key;
-  T.r.style.setProperty('--k',k.toFixed(4));document.documentElement.style.setProperty('--seal',(140*k).toFixed(1)+'px');var hh=Math.round(208*k);T.r.style.setProperty('--h2',hh+'px');h5.style.setProperty('--h2',hh+'px');
+  T.r.style.setProperty('--k',k.toFixed(4));document.documentElement.style.setProperty('--seal',(140*k).toFixed(1)+'px');var hh=Math.round(150*k);T.r.style.setProperty('--h2',hh+'px');h5.style.setProperty('--h2',hh+'px');
   T.r.style.width=Math.round(1197*k)+'px';T.r.style.left=Math.round((W-1197*k)/2)+'px';
   /* chữ: cỡ hiệu dụng ≥10px ở mọi màn */
   var fs=Math.max(34,Math.round(MIN_FS*1.3/k)),fs2=Math.max(30,Math.round(MIN_FS*1.15/k));T.r.style.setProperty('--fs',fs+'px');T.r.style.setProperty('--fs2',fs2+'px')}
@@ -36,16 +36,23 @@
  if(C.lay===undefined||C.lay==='')layout();
   var p=Math.max(0,Math.min(1,o.ratio||0)),pw=Math.round(p*1000)/10;
   if(!boss){
+   /* hoạt ảnh xong ải, cùng nhịp hv5Tick: 0–0,35 lửa chạy hết ống; 0,35–0,62 nhảy vào ấn; ấn nhói tới 0,9 */
+   var an=(typeof HV5!=='undefined'&&HV5.an)||null,e=an?G.t-an.t0:9,AN=an&&e>=0;
+   if(AN&&e<.35){var z=e/.35;p=an.from+(1-an.from)*(1-(1-z)*(1-z));pw=Math.round(p*1000)/10}
+   var lit=!!o.isClear&&(!AN||e>=.62);if(C.lit!==lit){C.lit=lit;r.classList.toggle('lit',lit)}
+   var nh=AN&&e>=.62&&e<.9?(1+.16*Math.sin(Math.PI*(e-.62)/.28)).toFixed(3):'1';if(C.nh!==nh){C.nh=nh;r.style.setProperty('--an',nh)}
    var f=sk('p im fl'),cl='inset(0 '+(100-pw)+'% 0 0)';if(C.fl!==cl){C.fl=cl;f.style.clipPath=cl}
-   var fm=sk('p im fm'),show=!o.isClear&&o.center!=null;var fk=(show?pw:-1);if(C.fm!==fk){C.fm=fk;fm.style.display=show?'':'none';fm.style.transform='translate('+(51+1096*p).toFixed(1)+'px,'+(124).toFixed(1)+'px)'}
-   setTxt('tl',sk('p tx tl'),o.label||'');setTxt('pc',sk('p tx pc'),o.pct||'');setTxt('ct',sk('p tx ct'),o.center||'');
+   var fm=sk('p im fm'),show=(!o.isClear&&o.center!=null)||(AN&&e<.62),X=51+1096*p,Y=124,sc=1;
+   if(AN&&e>=.35&&e<.62){var w=(e-.35)/.27;X=1147-20*w;Y=124+30*w-70*Math.sin(Math.PI*w);sc=1-.5*w}
+   var fk=show?X.toFixed(1)+'|'+Y.toFixed(1):'-';if(C.fm!==fk){C.fm=fk;fm.style.display=show?'':'none';fm.style.transform='translate('+X.toFixed(1)+'px,'+Y.toFixed(1)+'px) scale('+sc.toFixed(2)+')'}
+   setTxt('tl',sk('p tx tl'),o.label||'');setTxt('pc',sk('p tx pc'),o.pct||'');setTxt('ct',sk('p tx ct'),(o.center||'').replace(/^Đã diệt đủ /,''));
    var bm=(!o.boss&&/xuất hiện|giáng lâm/.test(o.center||''))?'1':'0';if(C.bm!==bm){C.bm=bm;r.dataset.bm=bm}
    marks(o,G,p)
   }else{
    var f=sk('b im fl'),g=sk('b im gh');var cl='inset(0 '+(100-pw)+'% 0 0)';if(C.bf!==cl){C.bf=cl;f.style.clipPath=cl}
    var gv=(typeof HV5!=='undefined'&&HV5.g)?Math.round(Math.max(p,HV5.g.v)*1000)/10:pw,cg='inset(0 '+(100-gv)+'% 0 0)';if(C.bg!==cg){C.bg=cg;g.style.clipPath=cg}
    setTxt('nm',sk('b tx nm'),o.label||'');setTxt('bpc',sk('b tx pc'),o.pct||'');setTxt('bct',sk('b tx ct'),o.center||'');
-   var rc=T.q.rc,src=(typeof HV5!=='undefined'&&HV5.E&&HV5.E.c.rc)||'';if(C.rc!==src){C.rc=src;if(src)rc.src=src;else rc.removeAttribute('src')}
+   var rc=T.q.rc,src=(typeof HV5!=='undefined'&&HV5.E&&HV5.E.c.rc)||'';if(C.rc!==src){C.rc=src;r.classList.toggle('coic',!!src);if(src)rc.src=src;else rc.removeAttribute('src')}
   }
  }
 })();
