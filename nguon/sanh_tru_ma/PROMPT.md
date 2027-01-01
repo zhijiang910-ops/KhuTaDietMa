@@ -122,7 +122,9 @@ CẤM: góc xéo, thêm người hay ma, đốm lửa ma trơi (game tự làm �
 Ý chuông của chủ game (01/01): bấm Lịch Luyện = RUNG CHUÔNG chứ không phải đèn lồng; dây chuông lớn nhỏ giăng bằng chu sa, yêu ma qua thì reo cảnh báo người dân. Động (làm bằng code): chuông rung lần lượt từ phía rừng ra, dây căng giật, dải vải bay, tiếng chuông lớn nhỏ khác cao độ, ma trơi lướt qua dưới dây rồi vào rừng.
 
 ### Prompt sảnh v6 (kèm `SANH_gpt_v5.png`; chủ game khen đẹp, sửa 3 chỗ: chuông còn 3 quả lành/sứt/nứt, bùa mòn theo năm tháng, Ma Hoàng xa hơn + xích đúng logic có bùa và ma văn li ti)
-Sửa tiếp đúng bức tranh đính kèm. GIỮ NGUYÊN góc nhìn chính diện, nét vẽ, tông màu, ánh sáng, khổ 1536x1024 và vị trí, kích thước của: cổng, tường, đàn thờ, cầu, hai trụ gỗ, đèn lồng, hai bệ đá, sân, rừng tre, cành cây, hoa. CHỈ sửa 3 chỗ sau:
+Tao gửi 2 ảnh. ẢNH 1 là tranh cần sửa. ẢNH 2 chỉ để học CÁCH GIĂNG DÂY CHU SA, không lấy gì khác từ ảnh 2 (không lấy góc nhìn, bùa vàng, máu, đèn đá).
+
+Sửa tiếp đúng ảnh 1. GIỮ NGUYÊN góc nhìn chính diện, nét vẽ, tông màu, ánh sáng, khổ 1536x1024 và vị trí, kích thước của: cổng, tường, đàn thờ, cầu, hai trụ gỗ, đèn lồng, hai bệ đá, sân, rừng tre, cành cây, hoa. CHỈ sửa 4 chỗ sau:
 
 1. DÂY CHUÔNG: bỏ 7 quả chuông đều nhau, chỉ còn 3 QUẢ, mỗi quả một cỡ, một số phận, treo cao thấp và cách nhau KHÔNG đều:
 - Quả lớn nhất, còn lành, đồng xỉn, treo lệch về bên trái điểm giữa dây, thấp nhất.
@@ -138,4 +140,13 @@ b) Bốn trấn ma điện đứng thành thế VÂY BỐN GÓC quanh hắn, kh�
 c) Bốn sợi xích, mỗi tòa đúng MỘT sợi, đi thẳng từ thân tháp tới Ma Hoàng: hai sợi từ tháp sau khóa hai vai, hai sợi từ tháp trước khóa hai bên ngực. Xích CĂNG THẲNG vì đang ghì, chỉ võng rất nhẹ. Đúng phối cảnh: đoạn gần người xem thì to, càng ra xa càng nhỏ. Không sợi nào cắt nhau, không sợi nào chạy ngang trước mặt một tòa tháp khác, không sợi nào dừng lơ lửng giữa trời. Đầu xích quấn một vòng quanh thân tháp; đầu kia siết vào người hắn làm áo choàng hằn nhăn.
 d) Trên xích có ít bùa: mỗi sợi chỉ 1 lá bùa giấy đen nhỏ, cũ rách, buộc ở chỗ khác nhau, bay nhẹ theo gió. Trên vài mắt xích ở đoạn gần có khắc ma văn li ti, ánh đỏ sẫm rất mờ, nhìn kỹ mới thấy. Không phát sáng cả sợi.
 
+4. DÂY CHU SA TRÊN CỔNG: hiện đang đối xứng như trang trí, bốn nút hoa giống hệt nhau ở bốn góc. Bỏ hết bốn nút đó và giăng lại theo tinh thần ảnh 2, KHÔNG đối xứng:
+- 5 sợi, dày mỏng khác nhau, giăng chằng chịt qua hai cột và cửa: hai sợi trên võng xuống với độ cao lệch nhau, hai sợi chéo bắt ngang giữa cửa ở hai góc khác nhau, một sợi thấp bên trái đã đứt, đầu dây rũ xuống đất.
+- Mỗi sợi bắt đầu và kết thúc ở độ cao khác nhau trên cột. Chỗ buộc là quấn nhiều vòng thô, lộn xộn quanh cột đá, mỗi chỗ một kiểu, bên trái quấn nhiều hơn bên phải.
+- Dây cũ, sờn tưa, màu chu sa sẫm, thấm mưa. Vài tua đỏ nhỏ rủ xuống ở khoảng cách không đều, tối đa 6 tua.
+- Có sợi chạy trên lá bùa, có sợi luồn dưới lá bùa, nhưng không che hai chữ "敕令". Vẫn nhìn rõ cửa và đĩa bát quái, không rối thành mạng nhện.
+- Dây chuông ở đầu cầu cũng vậy: quấn trụ trái nhiều vòng thô, trụ phải ít vòng, hai đầu cao thấp lệch nhau, có đầu dây thừa rủ xuống.
+
 Cấm: góc xéo, thêm người hay ma, ma trơi, thêm đèn, thêm bùa ngoài những lá đã nói, đầu lâu, máu, chữ khác, logo, khung. Không làm tranh sáng lên.
+
+Chủ game thêm (01/01): dây chu sa không được đối xứng, học cách giăng ở sảnh cũ (`D_MAU_DAY_CHU_SA.png`, cắt từ tranh sảnh cũ). Prompt v6 nay gửi kèm 2 ảnh.
