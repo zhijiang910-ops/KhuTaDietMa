@@ -153,3 +153,10 @@ Chủ game thêm (01/01): dây chu sa không được đối xứng, học cách
 
 ## Vỏ chung mọi bảng (01/01/2027, chủ game: làm xong sảnh và giao diện rồi mới thử 3D)
 `<style id="voMoi">` cuối `<head>`: bỏ tranh khung gỗ đầu lâu (có in logo tên cũ), 13 bảng dùng một vỏ: nền Trấn Ma Điện tối, tiêu đề trái trên, menu trái như màn tạo nhân vật, khung nội dung viền mảnh, nở hết màn. Khung ảo cao 117,5% màn nên toạ độ % cũ giữ nguyên. Đã xóa 11 ảnh khung cũ trong `ui/popup`. Còn lại: nội dung trong từng bảng chưa dựng lại, cửa sổ Ngoại Hình còn y phục của phái đã bỏ.
+
+### Tranh sảnh v6 (`SANH_gpt_v6.png`): gần đạt, CHƯA CHỐT. Prompt v7 (kèm đúng ảnh này)
+Chỉ sửa 3 chỗ trong bức tranh đính kèm, mọi thứ khác giữ nguyên từng chi tiết: góc nhìn, màu, ánh sáng, rừng tre, cành cây, cầu, dây và ba quả chuông, đèn lồng, đàn thờ, cổng, mái, tường, hai lá bùa, hai bệ đá, sân, hoa, bốn tháp và vị trí của chúng. Khổ 1536x1024.
+1. MA HOÀNG: phóng to khoảng 1,6 lần so với hiện tại, giữ nguyên chỗ đứng, thẳng trục với cổng, đỉnh mũ miện ở khoảng 15% chiều cao tranh. Vai và thân nhìn ra hình người khoác áo choàng, không lẫn thành quả núi. Mặt nạ trứng nhợt nhạt nhìn rõ, vết nứt và chấm sáng đỏ nhìn rõ. Trăng đỏ to theo, nằm sau đầu. Thân dưới vẫn chìm trong sương và phế tích, vẫn ở xa sau tường. Bốn sợi xích nối lại cho khớp vai và ngực mới, vẫn căng, không cắt nhau.
+2. KHE CỬA: có một vệt sáng đỏ mảnh, âm ỉ, chạy dọc khe giữa hai cánh cửa từ trên xuống dưới, chỗ bị bùa che thì khuất, khớp với vệt phản chiếu đỏ đã có trên bậc thềm và sân.
+3. DÂY CHU SA: sợi thứ hai từ trên xuống đang đứt ngang ở mép đĩa bát quái bên trái và bên phải. Nối nó thành một sợi liền, luồn sau hai lá bùa.
+Cấm: thêm bất cứ thứ gì khác, chữ, logo, khung, người, ma trơi, đèn.
