@@ -110,10 +110,13 @@ CỔNG (dáng và vị trí ảnh 1, hư hại theo ảnh 2): mái sập từng 
 
 ĐÀN THỜ (vị trí ảnh 1, chi tiết ảnh 2): mái sụp lộ xà, cột nẹp gỗ, vải thái cực rách, bàn thờ phủ khăn cũ, lư đồng cắm nhang có khói, hai ngọn nến.
 
-CẦU VÀ RỪNG: cầu gỗ theo ảnh 1, thêm hai quả chuông đồng nhỏ treo ở lan can như ảnh 2, trụ đèn lồng giữ nguyên. Rừng tre tối, lối mòn sâu hun hút và TRỐNG: xóa ba bóng người áo trắng.
+CẦU VÀ DÂY CHUÔNG BÁO MA: đầu cầu có hai trụ gỗ cao hai bên lối đi, trụ bên trái chính là trụ treo đèn lồng. Một sợi dây thừng nhuộm chu sa đỏ sẫm căng giữa hai đầu trụ, võng nhẹ, cao quá đầu người để người vẫn đi qua bên dưới. Trên dây treo một hàng 7 quả chuông đồng cũ LỚN NHỎ khác nhau, quả lớn nhất ở giữa, mỗi quả buộc bằng dây chu sa riêng dài ngắn không đều, dưới quả lắc có dải vải đỏ bạc màu. Đây là dây chuông người dân giăng để báo động: yêu ma đi qua thì chuông tự rung. Các quả chuông phải TÁCH RỜI nhau, không chồng lên nhau, không chạm trụ hay lan can, phía sau là rừng tối để nhìn rõ. Chuông treo đứng yên. Không treo chuông ở chỗ nào khác.
+RỪNG TRE: tối, lối mòn sau cầu sâu hun hút và TRỐNG: xóa ba bóng người áo trắng.
 
 TƯỜNG PHẢI, BỆ VÀ SÂN: tường nứt, đỉnh sụt, rễ cây bám, không thủng lỗ. Hai bệ đá chạm hoa văn cũ như ảnh 2, mặt trên trống. Sân đá ướt nứt như ảnh 2, phản chiếu nhẹ ánh đèn và ánh đỏ của khe cửa; không có mảng sáng trắng vô cớ. Vài khóm bỉ ngạn ở chân tường.
 
 MÀU: u tối, xanh thép và xám tro như ảnh 1, chỉ vài đốm ấm nhỏ. Nét vẽ giữ như hai ảnh.
 
 CẤM: góc xéo, thêm người hay ma, đốm lửa ma trơi (game tự làm động), thêm đèn, thêm bùa chỗ khác, đầu lâu, máu, chữ khác, logo, khung, nút bấm.
+
+Ý chuông của chủ game (01/01): bấm Lịch Luyện = RUNG CHUÔNG chứ không phải đèn lồng; dây chuông lớn nhỏ giăng bằng chu sa, yêu ma qua thì reo cảnh báo người dân. Động (làm bằng code): chuông rung lần lượt từ phía rừng ra, dây căng giật, dải vải bay, tiếng chuông lớn nhỏ khác cao độ, ma trơi lướt qua dưới dây rồi vào rừng.
