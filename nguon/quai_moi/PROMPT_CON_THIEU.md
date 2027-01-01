@@ -284,3 +284,27 @@ Quay mặt sang TRÁI như ảnh kèm, đứng thẳng, hai chân sát nhau, gi�
 ```
 Khi đạt: 10c dùng lại phần LUẬT và dáng, đổi mô tả chi tiết theo mẫu mới.
 MẪU 4 (`THI_QUAN_mau4.png`, vẽ từ con Cương Thi): đúng họ, đúng nét. Đầu 43 % (xin 33 %), vai 26 %; lúc giơ tay vai bị tay che nên số vai chỉ để tham khảo. Claude đề nghị nhận nguyên bản; đang chờ chủ game chọn nguyên bản hay thu đầu còn 80 %.
+
+### 10f. THI QUAN: khung động tác (kèm THI_QUAN_CHOT.png, đã xoá dấu sao). Thay 10c. Lính xương cầm thương: chủ game bảo BỎ (02/01), không làm Tinh Anh nữa; trong game còn giữ vai Thủ Lĩnh ải 4 tới khi Thi Quan có hình
+**Tấm 1, đứng và nhảy**
+```
+Ảnh kèm là MẪU GỐC ĐÃ CHỐT của quái "Thi Quan" trong game tôi. Chép đúng con này, không thiết kế lại. Vẽ MỘT tấm 6 khung chuyển động.
+
+LUẬT, số nhỏ thắng số lớn:
+1. ĐÚNG MỘT CON ở cả 6 khung: mũ quan đen chóp đỏ gắn ngọc đỏ, một lông công sau mũ; lá bùa vàng chữ đỏ dán từ vành mũ che mắt bên trái hình; mắt còn lại đỏ rực; mặt xanh xám, miệng há; một bím tóc sau lưng; áo quan đỏ sẫm cổ tròn, cổ tay đen, miếng thêu hạc vuông trước ngực, chuỗi hạt nâu, gấu áo thêu sóng; giày vải đen đế trắng. Đúng hai tay, hai chân, móng đen dài. Quay mặt sang TRÁI ở mọi khung.
+2. CỠ KHÔNG ĐỔI. Đầu từ viên ngọc đỏ tới cằm cao 142 px ở mọi khung, lệch không quá 4 px. Khung cúi thấp là do gập gối, không phải vẽ nhỏ lại.
+3. TẤM ẢNH 1536x1024, lưới 3 cột x 2 hàng, ô 512x512, đọc trái sang phải rồi xuống hàng. Khi đứng thẳng, người cao 330 px từ viên ngọc đỏ tới đế giày. Mặt đất là đường ngang cách đỉnh ô 440 px, giống nhau ở cả 6 ô. Mỗi con nằm trọn trong ô, cách mép ô ít nhất 20 px kể cả lông công, móng tay, bím tóc.
+4. NÉT, màu, độ sáng y như mẫu, viền đen dày ngoài. Nền xám trơn #808080. Không kẻ ô, không chữ ngoài lá bùa, không số, không bóng đổ, không bụi, không hiệu ứng.
+5. Nó là XÁC CỨNG: hai chân luôn sát nhau, di chuyển bằng NHẢY, không bao giờ bước. Lá bùa, lông công, bím tóc, chuỗi hạt, tà áo đi trễ hơn thân.
+
+SÁU KHUNG, thân và tay đổi rõ theo từng khung, không chỉ đổi chân:
+(1) đứng yên y như mẫu, hai chân sát nhau.
+(2) đứng yên, người hơi chùng, hai tay hạ thấp một chút, lá bùa, lông công và bím tóc đung đưa sang phía khác.
+(3) nhún lấy đà: gối khuỵu, người thấp hẳn xuống, hai tay hạ xuống. Giày chạm đất.
+(4) bật lên: hai chân duỗi thẳng, mũi giày vừa rời đất 20 px, người ngả tới trước, hai tay vung lên, tà áo bị kéo xuống dưới.
+(5) đỉnh cú nhảy: đế giày cách đất 60 px, hai chân co nhẹ, hai tay duỗi thẳng ra trước, tà áo, bím tóc, lông công bay ra sau, lá bùa lật lên.
+(6) đáp đất: giày chạm đất, gối khuỵu sâu, người chúi tới trước, tà áo bung lên, chuỗi hạt nảy lên.
+
+Vẽ xong tự soi từng ô: cỡ đầu, đường chân, hai tay hai chân, lá bùa đúng bên. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.
+```
+Tấm 2, 3: dùng lại LUẬT trên, sáu dáng lấy ở 10c (ống tay áo quét đổi thành hai bàn tay cào ngang; chết: mũ quan, bùa, chuỗi hạt rơi cạnh áo).
