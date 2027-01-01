@@ -53,7 +53,7 @@
     if (a.atkT > 0) { q = 1 - a.atkT / .5; if (q < .22) i = 2; else if (q < .5) { i = 3; up = 12 * Math.sin(Math.PI * (q - .22) / .28); } else i = Math.floor((t + a.ph) * 1.7) & 1 ? 5 : 4; }
     else if (a.mv) { q = (t + a.ph) * 5.5 % 1; i = q < .5 ? 1 : 2; up = 5 * Math.abs(Math.sin(Math.PI * 2 * q)); }
     var k = K[i]; c.save(); c.globalAlpha *= al; c.fillStyle = 'rgba(0,0,0,.32)'; c.beginPath(); c.ellipse(a.x, a.y, 13 - up * .3, 4, 0, 0, 7); c.fill();
-    c.imageSmoothingEnabled = true; c.translate(a.x, a.y + 1 - up); c.scale((a.f < 0 ? -.84 : .84) / S, .84 / S); c.drawImage(im, k[0], k[1], k[2], k[3], -k[4], -k[5], k[2], k[3]); c.restore();
+    c.imageSmoothingEnabled = true; c.translate(a.x, a.y + 1 - up); c.scale((a.f < 0 ? -.8 : .8) / S, .8 / S); c.drawImage(im, k[0], k[1], k[2], k[3], -k[4], -k[5], k[2], k[3]); c.restore();
   };
   /* Hiệu ứng vàng (nguon/ngo_khong/VFX_A, VFX_B; đóng gói cong_cu/claude/ngo_khong_vfx.py). Mỗi loại 3 nhịp: ra, mạnh nhất, tan. Neo: tâm vung, tâm nện, điểm trúng, tâm vòng. */
   var VF = [[457,924,260,85,133,134],[452,310,341,271,145,152],[1048,310,182,230,17,132],[851,776,156,106,76,83],[0,310,450,272,227,221],[0,776,421,146,209,96],[719,924,308,30,283,15],[0,584,443,190,330,99],[840,584,171,176,94,94],[681,776,168,115,83,96],[365,0,486,294,239,252],[0,924,455,97,229,59],[1013,584,387,158,178,76],[853,0,433,291,242,145],[445,584,393,190,205,92],[423,776,256,129,128,95],[0,0,363,308,186,274],[795,310,251,235,125,207]], vi = null;

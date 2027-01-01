@@ -43,4 +43,3 @@ for c,(R,n,w) in((1,(210,9,9)),(2,(120,6,6))):
     x,y=c*CW+256,2*CH+190;d.ellipse((x-R*.32,y-R*.14,x+R*.32,y+R*.14),fill=N)
     for i in range(n):
         a=i*math.tau/n+.2;p=(x+R*.25*math.cos(a),y+R*.11*math.sin(a));q=(x+R*.62*math.cos(a+.16),y+R*.3*math.sin(a+.16));e=(x+R*math.cos(a),y+R*.47*math.sin(a));d.line((p,q,e),fill=N,width=w)
-I.save(D+'/09_SO_DO_VFX_C.png')

@@ -6224,7 +6224,7 @@ html body #hud#hud #diBar#diBar{border-radius:0!important;border:1px solid #5b46
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/ngo_khong.js?v=0101f"></script><script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101b5"></script><script src="view/combat_view.js?v=0102b"></script>
+<script src="view/ngo_khong.js?v=0101g"></script><script src="view/quai_moi.js?v=0101a"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0102a"></script><script src="core/ai.js?v=rm17"></script><script src="core/player.js?v=rm2"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101b5"></script><script src="view/combat_view.js?v=0102b"></script>
 <script src="quai-thuong-atlas.js?v=3112d"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -6514,7 +6514,7 @@ const isWk=()=>P.god&&P.god.def.look==='wukong';
 function staffGlow(c,len,k,alpha){c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=alpha*0.6;drawWkStaff(c,len,k);c.restore()}
 function drawWkStaff(c,len,k){const I=VFX[k],m=STF[k];if(!imgOk(I))return;const W=I.naturalWidth,s=m.w/W,t=m.cap*s,x=-m.w/2,sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=true;
  c.drawImage(I,0,m.cap+14,W,40,x,t-0.5,m.w,Math.max(0,len-2*t+1));c.drawImage(I,0,0,W,m.cap,x,0,m.w,t);c.save();c.translate(0,len);c.scale(1,-1);c.drawImage(I,0,0,W,m.cap,x,0,m.w,t);c.restore();c.imageSmoothingEnabled=sm}
-{const i=new Image();i.src='assets/vfx/wk_crack.png';preDecode(i);VFX.wk_crack=i}/* vết nứt đất (PixelLab, ép dẹt theo góc nhìn) 128x74 */
+{const i=new Image();i.src='assets_v2/phuc_ma/vfx_c_dat.webp?v=2';preDecode(i);VFX.nut_dat=i}/* vết nứt đất vẽ tay, dùng chung với Phi Cước của Phục Ma (01/01/2027 thay vết pixel) */
 const STF={wk_staff:{w:20,cap:117}};
 for(const n of Object.keys(STF)){const i=new Image();i.src='assets_v2/ngo_khong/gay.webp?v=1';preDecode(i);VFX[n]=i}
 for(const n in SPX){const i=new Image();if(LAZY_VFX_RE.test(n))lazyImg(VFX,n,i,'assets/vfx/'+n+'.png',preDecode);else{i.src='assets/vfx/'+n+'.png';preDecode(i);VFX[n]=i}}
@@ -7837,7 +7837,7 @@ const GODS={
   basic:{name:'Như Ý Liên Bổng',g:'棒',cd:0.42,range:145,cast(tg){const a=angTo(tg);P._gN=((P._gN||0)+1)%3;const slam=P._gN===0;if(slam)P._gRoot=G.t+0.36;P._gB=P._gN===2;P._gSl=slam;swing(a,P.sw=-(P.sw||1));if(slam){const fcs=Math.cos(a)<0?-1:1;P.facing=fcs;later(0.1,()=>{if(P.form==='god')nkfx('bo',P.x,P.y,{theo:1,dx:fcs*14,dy:-62,sc:0.82,fx:fcs,T:0.3})},'g');later(0.17,()=>{if(P.form!=='god')return;arc(P.x,P.y-8,a,150,2.2,20*gp(),GOD({kb:220,stun:0.12,nofx:1}),'#ffd36a',1);G.shake=Math.max(G.shake||0,5);nkfx('nen',P.x+fcs*100,P.y+3,{sc:0.5,fx:fcs,T:0.36});cracks(P.x+fcs*100,P.y,60)},'g');return}const fc=Math.cos(a)<0?-1:1,ta=clamp(Math.atan2(Math.sin(a),Math.abs(Math.cos(a))),-0.35,0.35);if(!P._gB){/* Bổ: gậy giơ cao bổ xuống phía trước -> vệt trăng tâm ở tay, quét trên xuống trước mặt; trúng ở khung gậy bổ xuống, đã chạy đi thì hủy */later(0.2,()=>{if(P.form!=='god')return;arc(P.x,P.y-8,a,138,2.4,14*gp(),GOD({kb:120,nofx:1}),'#ffd36a',1);},'g');later(0.11,()=>{if(P.form==='god')nkfx('bo',P.x,P.y,{theo:1,dx:fc*2,dy:-60,sc:0.66,fx:fc,T:0.28})},'g')}
    else{/* Đâm: gậy nằm ngang theo hướng mặt, tia vàng phóng ra từ đầu gậy, trúng theo đường thẳng hẹp và xa hơn */later(0.12,()=>{if(P.form!=='god')return;const aa=fc>0?ta:Math.PI-ta,sp=1;arc(P.x,P.y-8,aa,175,1.1,15*gp(),GOD({kb:150,nofx:sp}),'#ffd36a',1);nkfx('dam',P.x,P.y,{theo:1,dx:fc*118,dy:-57,sc:0.5,fx:fc,T:0.26});},'g')}}},
   skills:[
-   {name:'Bạt Mao Triệu Hầu',g:'猴',hotkey:'Q',cd:9,range:420,desc:'Nhổ một nhúm lông thổi ra 3 khỉ con. Mỗi con tự tìm quái, lao tới cào cắn trong 8 giây.',cast(){P._gBlow=G.t;P._gRoot=G.t+0.55;blowMonkeys(3)}},
+   {name:'Bạt Mao Triệu Hầu',g:'猴',hotkey:'Q',cd:9,range:420,desc:'Nhổ một nhúm lông thổi ra 5 khỉ con. Mỗi con tự tìm quái, lao tới cào cắn trong 8 giây.',cast(){P._gBlow=G.t;P._gRoot=G.t+0.55;blowMonkeys(5)}},
    {name:'Cân Đẩu Trấn Địa',g:'雲',hotkey:'F',cd:5,range:460,desc:'Cưỡi mây lao tới đám quái đông nhất, nện xuống diện rộng.',cast(tg){const t=densest(P.x,P.y,460)||tg;const x0=P.x,y0=P.y,x1=clamp(t.x,30,AW-30),y1=clamp(t.y+10,30,AH-30),D=0.55,cs=vok('wk_cloud');
    /* Cưỡi mây bay thật (24/11): nhân vật lướt theo đường mây 0,55 s rồi mới đáp xuống nện đất */
    P._gFly={x0,y0,x1,y1,t0:G.t,d:D};P._gRoot=Math.max(P._gRoot||0,G.t+D);P.inv=Math.max(P.inv,D+0.15);if(Math.abs(x1-x0)>6)P.facing=x1>x0?1:-1;
@@ -8508,7 +8508,7 @@ const CAPS={get MAX_PARTICLES(){return LOWFX?24:60},get MAX_TRAILS(){return LOWF
 function part(x,y,vx,vy,T,s,c,add,g){const L=G.parts,M=CAPS.MAX_PARTICLES;while(L.length>=M)L.shift();L.push({x,y,vx,vy,t:0,T,s,c,add,g:g||0})}
 function burst(x,y,c,n){n=LOWFX?Math.ceil(n/3):n;for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(40,220);part(x,y,Math.cos(a)*s,Math.sin(a)*s-60,rnd(.3,.7),rnd(2,4),c,1,200)}}
 function fireBurst(x,y,r){const n=LOWFX?6:18;for(let i=0;i<n;i++){const a=rnd(0,TAU),d=rnd(0,r);part(x+Math.cos(a)*d,y+Math.sin(a)*d,rnd(-20,20),rnd(-120,-40),rnd(.4,.8),rnd(3,7),pick(['#ff8a2a','#ffcf4a','#ff4a1a']),1,-40)}}
-function cracks(x,y,r){fx({k:'crack',x,y,r,T:0.85,seed:Math.random()*1000,gr:1});/* nện lớn: thêm vết nứt nhỏ quanh tâm thay vì phóng to một hình */if(r>150){const n=r>220?4:3,a0=Math.random()*TAU;for(let i=0;i<n;i++){const a=a0+i*TAU/n+rnd(-0.3,0.3),d=r*rnd(0.5,0.62);fx({k:'crack',x:x+Math.cos(a)*d,y:y+Math.sin(a)*d*0.55,r:70,sc:1,fl:Math.random()<0.5,T:0.85+rnd(0,0.15),seed:0,gr:1})}}burst(x,y,'#9a7050',10)}
+function cracks(x,y,r){fx({k:'crack',x,y,r:Math.min(r,190),T:r>150?1.3:0.95,seed:Math.random()*1000,gr:1});burst(x,y,'#9a7050',r>150?14:8)}
 /* 08/12 LIÊN KÍCH V2: MỘT cấu hình duy nhất. Thưởng KHÔNG cộng dồn giữa các mốc (chỉ mốc hiện tại). 2000 là mốc thưởng cao nhất, không phải trần đếm. Số baseline, chưa cân bằng cuối. */
 const COMBO_CFG={grace:3,decayEvery:0.5,decayRate:0.10,decayMax:5,freezeBudget:5,sfxGap:1.5,sfxVol:0.42,bonusShow:1.2,upAnim:0.4,
  levels:[{at:0,col:'#FFFFFF',atk:0,spd:0,mp:0},
@@ -8875,7 +8875,7 @@ function updMonkey(a,dt){
   a.tg=best;a.re=1}
  const tg=a.tg;
  if(a.atkT>0){a.atkT-=dt;const k=1-a.atkT/0.5;if(k>0.25&&k<0.6&&tg){const an=Math.atan2(tg.y-a.y,tg.x-a.x);a.x+=Math.cos(an)*120*dt;a.y+=Math.sin(an)*120*dt}
-  if(!a.hit&&k>=0.5&&tg&&!tg.dead&&Math.hypot(tg.x-a.x,tg.y-a.y)<tg.r+42){a.hit=1;hit(tg,25/3*gp(),GOD({kb:30}),a.x,a.y)/* 3 con thay 5, tổng sát thương giữ nguyên */}a.mv=0;return}
+  if(!a.hit&&k>=0.5&&tg&&!tg.dead&&Math.hypot(tg.x-a.x,tg.y-a.y)<tg.r+42){a.hit=1;hit(tg,5*gp(),GOD({kb:30}),a.x,a.y)}a.mv=0;return}
  if(!tg){const d=Math.hypot(P.x-a.x,P.y-a.y);if(d>70){const an=Math.atan2(P.y-a.y,P.x-a.x);a.x+=Math.cos(an)*300*dt;a.y+=Math.sin(an)*300*dt;a.f=Math.cos(an)>=0?1:-1;a.mv=1}else a.mv=0;return}
  const an=Math.atan2(tg.y-a.y,tg.x-a.x),d=Math.hypot(tg.x-a.x,tg.y-a.y);a.f=Math.cos(an)>=0?1:-1;
  if(d>tg.r+26){const sp=320;a.x+=Math.cos(an)*sp*dt;a.y+=Math.sin(an)*sp*dt;a.mv=1}
@@ -9649,7 +9649,7 @@ function drawFx(f){
   case'cloud':{c.globalCompositeOperation='source-over';c.globalAlpha=a*0.85;c.fillStyle='#fff7e8';circle(f.x,f.y-20,16*(1+k));circle(f.x+14,f.y-16,12*(1+k));circle(f.x-14,f.y-15,11*(1+k));break}
   case'throw':{const x=f.x0+(f.x-f.x0)*k,y=f.y0+(f.y-f.y0)*k-Math.sin(k*Math.PI)*60;c.fillStyle='#ffe28a';c.translate(x,y);c.rotate(k*12);c.fillRect(-5,-7,10,14);break}
   case'heal':{c.globalAlpha=a;c.strokeStyle='#7dff9a';c.lineWidth=3;c.beginPath();c.ellipse(f.x,f.y,40+k*30,(40+k*30)*0.5,0,0,TAU);c.stroke();for(let i=0;i<5;i++){const xx=f.x+Math.cos(i*1.3)*30,yy=f.y-20-k*60-i*6;c.fillStyle='#9dffb0';c.fillRect(xx-1.5,yy-5,3,10);c.fillRect(xx-5,yy-1.5,10,3)}break}
-  case'crack':{if(vok('wk_crack')){/* vết nứt pixel: phóng số nguyên theo bán kính, hiện nhanh, mờ dần ở 40% cuối */const I=VFX.wk_crack,sc=f.sc||Math.min(2,Math.max(1,Math.round(f.r/70))),w=I.width*sc,h=I.height*sc;c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=false;c.globalAlpha=0.8*Math.min(1,k/0.06)*(k>0.22?Math.max(0,(1-k)/0.78):1);c.translate(Math.round(f.x),Math.round(f.y));if(f.fl)c.scale(-1,1);c.drawImage(I,-Math.round(w/2),-Math.round(h/2),w,h);break}c.globalCompositeOperation='source-over';c.globalAlpha=a;c.strokeStyle='#ff8a3a';c.lineWidth=2;let s=f.seed;const R=()=>{s=(s*9301+49297)%233280;return s/233280};c.beginPath();for(let i=0;i<9;i++){let an=R()*TAU,x=f.x,y=f.y;c.moveTo(x,y);for(let j=0;j<4;j++){an+=(R()-0.5)*0.8;x+=Math.cos(an)*f.r*0.25;y+=Math.sin(an)*f.r*0.2;c.lineTo(x,y)}}c.stroke();break}
+  case'crack':{if(vok('nut_dat')){const I=VFX.nut_dat,w=f.r*2.3,h=w*I.naturalHeight/I.naturalWidth,n=Math.min(1,k/0.07);c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=true;c.globalAlpha=0.95*n*(k>0.45?(1-k)/0.55:1);c.translate(f.x,f.y);c.scale((f.seed%2<1?-1:1)*(0.75+0.25*n),0.75+0.25*n);c.drawImage(I,-w/2,-h/2,w,h);break}c.globalCompositeOperation='source-over';c.globalAlpha=a;c.strokeStyle='#ff8a3a';c.lineWidth=2;let s=f.seed;const R=()=>{s=(s*9301+49297)%233280;return s/233280};c.beginPath();for(let i=0;i<9;i++){let an=R()*TAU,x=f.x,y=f.y;c.moveTo(x,y);for(let j=0;j<4;j++){an+=(R()-0.5)*0.8;x+=Math.cos(an)*f.r*0.25;y+=Math.sin(an)*f.r*0.2;c.lineTo(x,y)}}c.stroke();break}
   case'spike':{c.globalCompositeOperation='source-over';c.globalAlpha=a;c.fillStyle='#8a6a4a';const h=40*Math.min(1,k*5);for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(f.x+i*12-6,f.y);c.lineTo(f.x+i*12,f.y-h*(i?0.7:1));c.lineTo(f.x+i*12+6,f.y);c.fill()}break}
  }
  c.restore();

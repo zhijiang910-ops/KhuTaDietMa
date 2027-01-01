@@ -245,4 +245,33 @@ HÀNG 3:
 
 **Bước 6 đạt:** `KHI_CON_6.png`, đã ráp (`NK.khi`, `khi_con.webp`). Không cho cầm gậy.
 
-**Bảng A, B đạt (`VFX_A.png`, `VFX_B.png`)**, đã ráp (`cong_cu/claude/ngo_khong_vfx.py`, `NK.hieu`, `nkfx`). Đã xóa `wk_arc/hit/slash/thrust/roar/stomp/whirl/aura_fire`. Còn chờ bảng C để bỏ `wk_cloud/puff/puff2/crack`. Khỉ con: 3 con (trước 5), nhỏ 16%, tổng sát thương giữ.
+**Bảng A, B đạt (`VFX_A.png`, `VFX_B.png`)**, đã ráp (`cong_cu/claude/ngo_khong_vfx.py`, `NK.hieu`, `nkfx`). Đã xóa `wk_arc/hit/slash/thrust/roar/stomp/whirl/aura_fire`. Còn chờ bảng C để bỏ `wk_cloud/puff/puff2/crack`. Khỉ con: 5 con, nhỏ 20% (chủ game chốt).
+
+### Bảng C lần 1 LOẠI (chủ game: sai art với A, B)
+Lỗi prompt: kêu viền đen đặc + sơ đồ hình tròn nên ra nhãn dán và bánh vòng. Lần 2: nền đen, chỉ đính kèm `VFX_B.png`, không sơ đồ. Vết nứt đất không vẽ mới, dùng chung `vfx_c_dat.webp` của Phục Ma.
+```
+Ảnh đính kèm là bảng hiệu ứng của Tôn Ngộ Không, ĐÃ ĐẠT. Vẽ bảng tiếp theo của CHÍNH bộ này, nhìn như cắt ra từ cùng một bảng: cùng những sợi sáng vàng mảnh nhọn hai đầu, lõi trắng kem, thân vàng kim, rìa đồng sẫm tan vào nền đen.
+
+Bảng này là MÂY và KHÍ: mềm và cuộn hơn, làm từ nhiều sợi sáng chồng lên nhau, không phải vật đặc.
+TUYỆT ĐỐI KHÔNG viền đen, không viền nâu, không tô mảng đặc kiểu hoạt hình, không cục tròn, không vòng bánh, không nhãn dán. Không lửa, không khói xám, không xanh ngọc.
+Chỉ vẽ hiệu ứng: không người, không gậy, không chữ, không kẻ ô.
+
+HÀNG 1, CÂN ĐẨU VÂN, dải mây sáng dưới chân đang bay sang PHẢI:
+Ô 1: mây vừa tụ, vài sợi sáng cuộn xoắn ốc chụm lại, nhỏ.
+Ô 2: mây trọn vẹn, dải nằm ngang rộng gần hết ô, cao khoảng một phần ba bề rộng. Các sợi sáng cuộn thành bốn năm xoáy kiểu mây cổ Trung Hoa, dày và sáng nhất ở đầu bên phải, đuôi bên trái kéo thành nhiều sợi dài mảnh bay ngược. Giữa các xoáy có lớp sương vàng nhạt để nhìn ra khối mây. Mép trên ở giữa hơi võng, không có xoáy cao để đặt chân.
+Ô 3: mây tan, các xoáy đứt thành sợi ngắn trôi về bên trái.
+
+HÀNG 2, KHÍ BIẾN HÌNH, lúc nhúm lông hóa thành khỉ con:
+Ô 4: một chớp sáng nhỏ ở giữa ô, vài sợi cong xoáy quanh.
+Ô 5: các sợi sáng cuộn xoáy bung ra xung quanh như hoa nở, dài ngắn không đều, giữa thoáng để lộ con khỉ; có lớp sương vàng nhạt mỏng.
+Ô 6: tan, vài sợi cong ngắn và đốm vàng bay ra xa.
+
+HÀNG 3, LUỒNG HƠI THỔI LÔNG, thổi từ TRÁI sang PHẢI:
+Ô 7: luồng gió vừa ra, vài sợi cong ngắn từ một điểm bên trái, kèm ba bốn sợi lông khỉ nhỏ màu vàng nâu phát sáng nhẹ.
+Ô 8: luồng gió mạnh, từ một điểm bên trái mở rộng dần sang phải thành hình nón, các sợi uốn lượn, mười sợi lông vàng nhỏ cuốn theo.
+Ô 9: gió tan ở phía phải, vài sợi lông vàng còn lơ lửng.
+
+Trong mỗi hàng, ba ô là một hiệu ứng nối tiếp nhau và nằm cùng một chỗ trong ô.
+
+Ảnh 1536x1024, 3 cột 3 hàng đều nhau, nền đen tuyệt đối #000000 phẳng. Mỗi hiệu ứng nằm gọn trong ô, cách mép ô ít nhất 20 px, không lấn ô bên. Không quầng sáng phủ rộng.
+```
