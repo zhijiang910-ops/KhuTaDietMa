@@ -183,3 +183,5 @@ Khỉ nhỏ nên nét phải đơn giản, mảng màu lớn, không vẽ từng
 
 Ảnh 1536x1024, 3 cột 2 hàng, nền xanh thuần #00FF00 phẳng, không kẻ ô. Mỗi con nằm gọn trong ô, không lấn ô bên. Không dùng xanh lá trên người. Không bụi, không vệt, không bóng, không chữ.
 ```
+
+**Chiêu R làm lại (01/01/2027, chủ game gợi ý):** hô → nhảy vọt → gậy trong tay phóng to → bổ xuống trước mặt (`NK.BO`, `NK.gayTo`), không cần hình mới. Chủ game cho phép sáng tạo bộ chiêu Ngộ Không, không cần giống bản cũ.

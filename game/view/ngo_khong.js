@@ -15,10 +15,29 @@
     if (an === 'attack2') return [d < .1 ? 3 : 4, 0];
     return [d < .17 ? 1 : 2, 0];
   };
+  /* Định Hải Trấn Thiên: hô -> nhảy -> gậy phóng to trên cao -> bổ xuống (cham) -> thu. Giây. xa: điểm nện cách người */
+  var B = N.BO = { nhay: .26, dinh: .58, bo: .8, cham: .95, thu: 1.35, het: 1.6, cao: 58, xa: 190, ya: 42, dai: 330, to: 2.7 };
+  function tron(k) { k = k < 0 ? 0 : k > 1 ? 1 : k; return k * k * (3 - 2 * k); }
+  N.bo = function (d) {
+    if (d < B.nhay) return [PHEP ? 18 : 1, 0];
+    if (d < B.cham) { var k = (d - B.nhay) / (B.dinh - B.nhay), r = (d - B.bo) / (B.cham - B.bo); return [d < B.cham - .04 ? 5 : 6, B.cao * (d < B.dinh ? 1 - (1 - k) * (1 - k) : d < B.bo ? 1 : 1 - r * r)]; }
+    return [6, 0];
+  };
+  /* gậy to: vẽ sau lưng người, xoay quanh chỗ hai tay nắm */
+  N.gayTo = function (c, d, x, y, f, ve) {
+    if (d < .42 || d > B.het) return;
+    var g = tron((d - .42) / .3) * (1 - tron((d - B.thu) / (B.het - B.thu))), q = (d - B.bo) / (B.cham - B.bo), duoi = d >= B.cham - .04;
+    var goc = function (q) { q = Math.min(1, q); return q <= 0 ? 158.5 : 158.5 + 221.5 * q * q * (2 - q); };
+    var L = 120 + (B.dai - 120) * g, w = .42 + (B.to - .42) * g, hx = duoi ? 30 : -6, hy = duoi ? -30 : -133;
+    c.save(); c.translate(x + f * hx, y + hy); c.scale(f, 1); var al = c.globalAlpha;
+    for (var i = q > 0 && q < 1.5 ? 3 : 0; i >= 0; i--) { c.save(); c.globalAlpha = al * (i ? .3 - i * .07 : 1); c.rotate((goc(q - i * .16) - 90) * Math.PI / 180); c.translate(0, -34 * w * .5); c.scale(w, w); ve(c, L / w, 'wk_staff'); c.restore(); }
+    c.restore();
+  };
   N.chon = function (G, P) {
     var t = G.t, d;
+    if (P._gBo) return N.bo(t - P._gBo.t0);
     if (P._gFly) return [PHEP ? 17 : 5, 10];
-    if (P._gHold && t < P._gHold.until) return [P._gHold.an === 'troi' ? (PHEP ? 18 : 1) : 4, 0];
+    if (P._gHold && t < P._gHold.until) return [4, 0];
     if (P._gBlow != null && (d = t - P._gBlow) < .73) return [PHEP ? (d < .14 ? 13 : d < .32 ? 14 : d < .58 ? 15 : 16) : 11, 0];
     if (P._gDap && t < P._gDap) return [6, 0];
     if (P.hurt > .05) return [12, 0];
