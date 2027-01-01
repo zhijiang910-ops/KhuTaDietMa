@@ -36,15 +36,15 @@ NGƯỜI THỨ NHẤT: HẬU KHANH, danh hiệu OÁN THI, quyền năng nguyền
 
 ### Tin 1b: sửa Hậu Khanh mẫu 1 · kèm HAU_KHANH_mau1.png (ảnh 1) và HUYET_THI_VUONG_CHOT.png (ảnh 2)
 Đo mẫu 1: đầu 1/11 chiều cao (ở 240 px mặt còn 22 px), thân sáng 115 so với Hung Thi 56, bề ngang cả cánh khoảng 275 px. Dáng uy và ý vật thần đạt; cánh cong nhìn ra thiên thần.
+Chủ game: "nhìn đẹp thật" → giữ vẻ đẹp, chỉ sửa chỗ hỏng trong trận. Tranh mẫu 1 đề nghị giữ làm hình lớn (màn mở Bí Cảnh, Vạn Tượng Lục), chưa chốt.
 ```
-Ảnh 1 là bản HẬU KHANH bạn vừa vẽ. Ảnh 2 là Hung Thi Tướng Quân, chuẩn nét vẽ, độ tối và cỡ đầu. Vẽ lại Hậu Khanh, GIỮ: dáng thẳng bình thản nhìn xuống, tóc trắng dài bay, dải tang trên trán, giáp đồng hoa văn Thương Chu, tang bào, mũi tên cắm ngực, cây giáo lệnh, xâu thẻ xương nguyền. SỬA sáu chỗ:
+Ảnh 1 là bản HẬU KHANH bạn vừa vẽ, tôi rất thích vẻ đẹp và khí thế của nó. Ảnh 2 là Hung Thi Tướng Quân, chuẩn độ tối và cỡ đầu. Vẽ lại ảnh 1 thành bản dùng trong trận. GIỮ NGUYÊN hồn của nó: gương mặt lạnh và đẹp, mắt trắng dã, tóc trắng dài bay, dải tang, giáp đồng hoa văn Thương Chu, tang bào dài, cờ nguyền sau lưng, mũi tên cắm ngực, cây giáo lệnh, xâu thẻ xương, dáng lơ lửng bình thản nhìn xuống. Chỉ sửa năm chỗ:
 
-1. ĐẦU QUÁ NHỎ. Đang khoảng 1/11 chiều cao, phải là 1/6: đầu to gần gấp đôi, thân và chân rút ngắn lại cho chắc. Vai rộng khoảng 2,5 lần bề ngang đầu, cổ ngắn và dày. Mặt phải đọc được khi cả người chỉ còn cao 240 px.
-2. ĐANG GIỐNG THIÊN THẦN PHƯƠNG TÂY. Bỏ hẳn hai khung cánh cong. Thay bằng CỜ LỆNH CẮM SAU LƯNG kiểu võ tướng tuồng cổ: bảy cây giáo gãy cắm chéo sau vai, xòe như nan quạt từ một điểm giữa lưng, mỗi cây một lá cờ tam giác rách viết chữ nguyền đen. Quạt cờ cao quá đầu, hai bên chỉ rộng hơn vai một chút. Không hình nào gợi cánh chim.
-3. MẶT CHƯA PHẢI CƯƠNG THI. Đang là một người đàn ông đẹp. Phải là XÁC KHÔ NGÀN NĂM: da xám chì bọc sát xương, má hóp, hốc mắt sâu đen, hai mắt trắng dã phát sáng, môi khô nứt khép chặt. Lạnh và oai, không đẹp trai. Bàn tay khô, móng đen dài.
-4. QUÁ SÁNG. Trắng ngà đang sáng gấp đôi cả bộ. Tang bào đổi sang xám tro sẫm ngả vàng cũ, gấu áo ám đen, giáp đồng tối hơn. Cả người tối ngang ảnh 2, chỗ sáng nhất chỉ là hai mắt và tóc.
-5. QUÁ NHIỀU NẾP VÀ HOA VĂN NHỎ. Hoa văn giáp còn một phần ba, vẽ to lên. Tà áo chỉ vài nếp lớn. Viền đen ngoài dày như ảnh 2.
-6. HƯỚNG NHÌN. Cả thân nghiêng 3/4 sang TRÁI cùng với mặt, không để ngực quay thẳng ra trước. Chân không để trần: quấn vải tang, mũi chân chúc xuống như đang lơ lửng. Cây giáo ngắn lại, không cao quá quạt cờ, không che tay áo và thân.
+1. ĐẦU TO GẦN GẤP ĐÔI, bằng 1/6 chiều cao người (đang 1/11). Thân và chân rút ngắn lại cho cân. Khi cả người chỉ cao 240 px vẫn phải thấy rõ mặt.
+2. TỐI LẠI. Đang sáng gấp đôi ảnh 2. Tang bào thành xám tro ngả vàng cũ, gấu áo ám đen, giáp đồng trầm hơn. Chỗ sáng nhất chỉ là hai mắt và tóc.
+3. Vẫn đẹp nhưng nhìn ra là NGƯỜI CHẾT: da xám chì, má hơi hóp, quầng mắt đen, vết nứt mảnh ở gò má, môi khô không có máu, móng tay đen dài.
+4. CỜ SAU LƯNG không uốn cong thành cánh chim nữa. Các cây giáo gãy THẲNG, cắm sau lưng, xòe như nan quạt giống cờ lệnh của võ tướng tuồng cổ, cao quá đầu, hẹp bề ngang lại còn khoảng hai phần ba hiện giờ. Cờ vẫn rách và viết chữ nguyền như cũ.
+5. BỚT CHI TIẾT NHỎ: hoa văn ít mà to, tà áo vài nếp lớn, viền đen ngoài dày như ảnh 2. Chân quấn vải tang, không để trần. Thân nghiêng 3/4 sang TRÁI cùng hướng với mặt.
 
 Trọn người, cách mép ít nhất 60 px. Một nhân vật, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng. Ảnh vuông, độ phân giải cao nhất.
 ```
