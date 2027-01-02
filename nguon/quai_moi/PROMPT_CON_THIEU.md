@@ -207,6 +207,45 @@ Riêng khung 6 được miễn luật bốn chân. Chỉ khung 5 và 6 được 
 Thân, tay, chân, thương, cờ GIỮ NGUYÊN cỡ, không phóng theo, không thu nhỏ lại. Không thêm chi tiết, không đổi tư thế. Ảnh vuông, độ phân giải cao nhất, trọn người kể cả mũi thương và lá cờ, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng, không chữ.
 ```
 
+### 11b. Mẫu đầu to ĐẠT, CHỐT (`THU_LINH_AM_BINH_CHOT.png`, 02/01). 12 khung chia 2 tấm x 6 · kèm đúng ảnh đó
+Đo: đầu cả nón 335/938 = 36%; sọ 32 px ở 144 px; sáng 66. Khung cũ chỉ đổi chân, tay và thương đứng yên: lần này thân và thương phải đổi. Ráp: `cao` 144, đóng gói 2 tấm 3x2, đo lại `mat` (mắt đỏ) bằng `tim_mat.py`, `damL` theo mũi thương thật.
+**Tấm 1**
+```
+Ảnh kèm là MẪU GỐC ĐÃ CHỐT của "Thủ Lĩnh Âm Binh" trong game tôi. Chép đúng con này, không thiết kế lại. Vẽ MỘT tấm 6 khung chuyển động.
+
+LUẬT, số nhỏ thắng số lớn:
+1. ĐÚNG MỘT CON ở cả 6 khung: nón lá rách viền đồng; đầu lâu to, hốc mắt bên trái hình đen rỗng, mắt bên phải hình đỏ rực; khăn quàng đỏ rách; giáp vảy đen viền đồng, lồng xương sườn lộ bên hông, MỘT mũi tên cắm ngực; đai đỏ khóa đồng; giáp tay da; tay chân là xương; ủng nâu; MỘT lá cờ đỏ rách cắm sau vai; MỘT cây thương tua đỏ. Đúng hai tay, hai chân, mỗi tay năm ngón xương. Mặt luôn quay sang TRÁI.
+2. CỠ KHÔNG ĐỔI. Đầu từ chóp nón tới cằm cao 118 px ở mọi khung, lệch không quá 4 px. Tay, chân, thân, cây thương dài như nhau ở mọi khung. Cây thương dài 300 px, thẳng, không cong. Người thấp xuống là do gập gối hoặc cúi, không phải vẽ nhỏ lại.
+3. TẤM ẢNH 1536x1024, lưới 3 cột x 2 hàng, ô 512x512, đọc trái sang phải rồi xuống hàng. Khung (1) người cao 330 px từ chóp nón tới đế ủng. Mặt đất là đường ngang cách đỉnh ô 455 px, giống nhau ở cả 6 ô, chân nào chạm đất thì đế ủng nằm đúng đường đó. Hông ở giữa ô theo chiều ngang. Trọn người kể cả mũi thương và lá cờ nằm trong ô, cách mép ô ít nhất 16 px.
+4. NÉT, màu, độ sáng y như mẫu, viền đen dày ngoài. Nền xám trơn #808080. Không kẻ ô, không chữ, không số, không bóng đổ, không bụi, không vệt, không hiệu ứng.
+5. Khăn quàng, cờ, tua thương, vạt áo luôn đi trễ hơn thân.
+
+SÁU KHUNG. Thân, tay, thương và cờ phải đổi theo từng khung, không chỉ đổi chân:
+(1) đứng y như mẫu, thương chống đất.
+(2) đứng, người hạ xuống một chút, đầu cúi nhẹ, vai trùng, cờ và khăn đung đưa sang phía khác.
+Khung 3 tới 6 là ĐI TỚI kiểu lính xung trận: người chúi về trước, hai tay cầm thương chếch ngang hông, mũi thương hướng về trước và hơi chúc xuống, cán không chạm đất:
+(3) bước 1, chạm đất: chân GẦN người xem bước dài ra trước chạm gót, chân XA duỗi sau nhón mũi, người thấp nhất.
+(4) bước 1, qua nhau: chân GẦN đứng trụ hơi gập gối, chân XA co gối nhấc lên đi ngang qua chân trụ, người cao nhất, thương nhấc lên một chút.
+(5) bước 2, chạm đất: chân XA bước dài ra trước chạm gót, chân GẦN duỗi sau nhón mũi, người thấp nhất, cờ tung ngược phía khung 3.
+(6) bước 2, qua nhau: chân XA đứng trụ hơi gập gối, chân GẦN co gối nhấc lên đi ngang qua chân trụ, người cao nhất.
+
+Khung 3 và 5 phải KHÁC CHÂN nhau, khung 4 và 6 cũng vậy. Vẽ xong tự soi từng ô: cỡ đầu, chiều dài thương, đường đất, chân nào ở trước, hai tay hai chân. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.
+```
+**Tấm 2** (gửi tiếp trong cùng cuộc trò chuyện, kèm lại ảnh mẫu)
+```
+Vẽ tiếp TẤM 2 của đúng nhân vật này, dùng y nguyên 5 luật ở tấm 1: cùng cỡ đầu 118 px, cùng thương dài 300 px, cùng lưới 3x2, ô 512x512, mặt đất cách đỉnh ô 455 px, cùng nét và nền. Riêng khung 2, hông được lệch sang phải ô cho đủ chỗ mũi thương; vẫn không chạm mép ô.
+
+SÁU KHUNG:
+(1) lấy đà đâm: hai chân dang rộng, trọng tâm dồn về chân sau, người vặn, hai tay kéo cây thương hẳn về SAU, mũi thương nằm ngang ngực chĩa sang trái, mắt nhìn mục tiêu.
+(2) đâm hết tầm: chân trước bước dài gập gối, chân sau duỗi thẳng, người lao theo, hai tay đẩy thương thẳng ra trước, cán nằm ngang, mũi thương vươn xa nhất về bên trái, cờ và khăn giật ra sau.
+(3) thu đòn: người rút về, thương kéo lại nửa chừng, mũi hơi chúc xuống, chân trước thu vào.
+(4) trúng đòn: giật ngửa ra sau, một chân nhấc, nón bật nghiêng nhưng vẫn dính đầu, hàm há, một tay vẫn giữ thương.
+(5) quỵ: hai gối chạm đất, người gục tới trước, một tay vịn cây thương chống đất, mắt đỏ mờ dần.
+(6) chết: đống xương và giáp nằm rạp trên mặt đất, đầu lâu lăn cạnh nón, hai hốc mắt đen hết, thương và cờ nằm ngang trên đất.
+
+Vẽ xong tự soi từng ô như tấm 1. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.
+```
+
 ## 10. THI QUAN ÁO MÃNG, Thủ Lĩnh mới của Hoang Thôn, tấm mẫu (chủ game 02/01/2027)
 Chủ game: con trong video làm THỦ LĨNH, không thay trùm; Huyết Thi Vương giữ nguyên; lính xương cầm thương xuống TINH ANH (giữ 12 khung, bỏ đòn ba nhát nên không cần vẽ thêm).
 Cao trong game 145 px, lính xương hạ còn 120, trùm 200. Đầu kể cả mũ 35-43 px trong game = khoảng 28 % chiều cao.
