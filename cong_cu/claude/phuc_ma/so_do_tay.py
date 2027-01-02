@@ -12,7 +12,7 @@ def mong(p,a1,a2,tip,c1,c2,cap):
   for x,y in(a1,a2,tip):d.ellipse([(x-7)*k,(y-7)*k,(x+7)*k,(y+7)*k],fill=DEN)
   return im.resize(p.size,Image.LANCZOS)
 P[1]=mong(P[1],(291,228),(340,257),(228,372),(226,292),(305,320),(328,212))   # ô 2: đầu ngón cái ló trên mép bùa
-P[3]=mong(P[3],(155,594),(229,596),(240,765),(150,700),(238,675),(192,558))   # ô 4: ngón cái gập trong lòng bàn tay, đầu ngón chúc xuống
+P[3]=mong(P[3],(262,458),(186,424),(222,262),(262,365),(172,335),(212,466))   # ô 4: ngón cái nằm trong lòng bàn tay, đầu ngón ở trên (vạch đỏ chủ game khoanh), móng chĩa LÊN
 n=np.array(P[2]).astype(int)  # ô 3: bùa cháy thành tro
 r,g,b=n[...,0],n[...,1],n[...,2];vg=(r>140)&(g>95)&(r-b>75)&(g-b>25);yy,xx=np.mgrid[0:n.shape[0],0:n.shape[1]]
 bua=np.zeros(vg.shape,'uint8');cv2.fillPoly(bua,[np.array([(95,350),(130,285),(160,262),(230,285),(330,240),(320,400),(300,545),(318,655),(190,690),(110,550)])],1)
@@ -25,8 +25,8 @@ for x,y,s in((140,270,20),(205,225,26),(270,250,17),(170,165,16),(250,150,22),(3
 for x,y in((160,225),(240,195),(300,135),(190,120)):d.ellipse((x-5,y-5,x+5,y+5),fill=(255,150,40))
 F=lambda s,b=1:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if b else '')+'.ttf',s)
 CW,CH=800,892;B=Image.new('RGB',(CW*2+20,(CH+150)*2+110),(245,245,240));D=ImageDraw.Draw(B);D.text((20,22),'SƠ ĐỒ TAY VUỐT: hễ thấy ngón là PHẢI thấy vuốt đỏ ở đầu ngón',font=F(42),fill=(150,10,10))
-T=[('KHUNG 1: thấy 4 ngón, 4 vuốt đỏ','Ngón cái nằm SAU lá bùa, khuất hẳn.'),('KHUNG 2: thấy ĐỦ 5 ngón, 5 vuốt đỏ','Ngón cái (1) vẽ sẵn rồi, chỉ gắn thêm VUỐT.'),('KHUNG 3: thấy 4 ngón, 4 vuốt đỏ','Bùa đã cháy ĐEN thành tro, vụn tro bay lên.'),('KHUNG 4: thấy ĐỦ 5 ngón, 5 vuốt đỏ','Ngón cái (1) vẽ sẵn rồi, chỉ gắn thêm VUỐT.')]
-V=[{2:(330,110),3:(290,225),4:(285,345),5:(250,605)},{1:(195,250),2:(480,95),3:(440,262),4:(440,395),5:(405,655)},{2:(385,270),3:(385,385),4:(345,475),5:(300,690)},{1:(305,760),2:(480,45),3:(640,200),4:(735,420),5:(735,740)}]
+T=[('KHUNG 1: thấy 4 ngón, 4 vuốt đỏ','Ngón cái nằm SAU lá bùa, khuất hẳn.'),('KHUNG 2: thấy ĐỦ 5 ngón, 5 vuốt đỏ','Ngón cái (1) vẽ sẵn rồi, chỉ gắn thêm VUỐT.'),('KHUNG 3: thấy 4 ngón, 4 vuốt đỏ','Bùa đã cháy ĐEN thành tro, vụn tro bay lên.'),('KHUNG 4: thấy ĐỦ 5 ngón, 5 vuốt đỏ','Ngón cái (1) vẽ sẵn rồi, gắn thêm VUỐT chĩa LÊN.')]
+V=[{2:(330,110),3:(290,225),4:(285,345),5:(250,605)},{1:(195,250),2:(480,95),3:(440,262),4:(440,395),5:(405,655)},{2:(385,270),3:(385,385),4:(345,475),5:(300,690)},{1:(130,300),2:(480,45),3:(640,200),4:(735,420),5:(735,740)}]
 for j,p in enumerate(P):
   x,y=j%2*(CW+20),90+j//2*(CH+160);p=p.crop((0,0,CW,CH));e=ImageDraw.Draw(p)
   for so,(u,v) in V[j].items():e.ellipse((u-27,v-27,u+27,v+27),fill=(255,255,255),outline=(0,90,200),width=6);e.text((u,v),str(so),font=F(36),fill=(0,70,180),anchor='mm')
