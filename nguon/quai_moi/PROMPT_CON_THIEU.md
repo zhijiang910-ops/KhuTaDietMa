@@ -285,6 +285,27 @@ Quay mặt sang TRÁI như ảnh kèm, đứng thẳng, hai chân sát nhau, gi�
 Khi đạt: 10c dùng lại phần LUẬT và dáng, đổi mô tả chi tiết theo mẫu mới.
 MẪU 4 (`THI_QUAN_mau4.png`, vẽ từ con Cương Thi): đúng họ, đúng nét. Đầu 43 % (xin 33 %), vai 26 %; lúc giơ tay vai bị tay che nên số vai chỉ để tham khảo. Claude đề nghị nhận nguyên bản; đang chờ chủ game chọn nguyên bản hay thu đầu còn 80 %.
 
+### 10h. Thi Quan NÂNG LÊN THỦ LĨNH (02/01, chủ game: bản CHOT giống Tinh Anh hơn Thủ Lĩnh; phải hơn quái thường, thua Hung Thi). Chỉ kèm THI_QUAN_CHOT.png. 10f tạm dừng tới khi có mẫu mới
+Lý do: cùng đầu to, cùng bóng đen, cùng lá bùa với Cương Thi, chỉ khác màu áo. Đổi bóng dáng chứ không chồng đồ. Trong trận dự kiến 145 px (Cương Thi 92, Hung Thi 200).
+```
+Ảnh kèm là THI QUAN, xác một viên quan triều Thanh. Nó đang giống một con cương thi lính mặc áo đỏ. Tôi cần nó thành THỦ LĨNH của bọn cương thi lính: nhìn là biết cầm đầu, nhưng vẫn dưới tầm trùm lớn.
+
+GIỮ NGUYÊN: nét vẽ, viền đen dày, cách tô mảng, độ tối; gương mặt xanh xám nhăn nhó, miệng há răng nanh, mắt đỏ rực; mũ quan đen chóp đỏ gắn ngọc; áo quan đỏ sẫm, miếng thêu hạc vuông trước ngực, chuỗi hạt nâu, gấu áo thêu sóng; bím tóc; giày vải đen đế trắng; góc nghiêng quay mặt sang TRÁI.
+
+NÂNG CẤP:
+1. DÁNG: cao lớn hơn, đầu nhỏ lại so với người. Đầu từ viên ngọc trên mũ tới cằm bằng khoảng 1/3 chiều cao người (hiện đang gần 1/2). Thân và chân dài ra, vai rộng khoảng 1,4 lần bề ngang đầu, không tính vành mũ. Ngực dày, người đồ sộ, hơi khom tới trước như sắp vồ.
+2. CỔ ÁO PHI LĨNH: khoác thêm cổ áo triều phục nhà Thanh, bản rộng hình cánh, hai góc nhọn chìa ra và hơi vểnh lên trên hai vai, nền đen viền vàng đồng cũ, thêu sóng thưa, một góc rách. Đây là nét chính làm bóng dáng nó khác lính.
+3. TAY ÁO: dài và rộng hơn, cổ tay móng ngựa đen viền vàng đồng, loe to, mép rách. Hai bàn tay to hơn, móng đen dài hơn, một tay vươn ra trước, một tay co lại ngang hông như sắp cào, không giơ song song như lính.
+4. LÁ BÙA ĐÃ RÁCH: lá bùa vàng trên vành mũ bị xé mất nửa dưới, mép cháy sém, chỉ còn mẩu ngắn trên trán, LỘ CẢ HAI MẮT ĐỎ. Lính còn bị bùa trấn, nó thì không.
+5. MŨ: hai lông công thay vì một, dài hơn, xòe ra sau. Ngọc đỏ to hơn một chút, viền mũ có dải đồng cũ.
+6. ĐAI: thắt đai đen khóa đồng, bên hông treo MỘT quan ấn đồng vuông to bằng nắm tay, buộc dây đỏ sờn.
+7. TÀ ÁO dài tới mắt cá, xẻ bốn vạt, gấu rách, loang bùn đất.
+
+KHÔNG VƯỢT QUÁ: không giáp, không áo choàng, không vai sắt, không gai, không xích, không tim phát sáng, không lửa, không vũ khí. Mấy thứ đó của trùm. Không giống ma cà rồng: không cổ áo dựng đứng, không áo choàng dơi, cổ phi lĩnh nằm xòe trên vai chứ không dựng quanh gáy.
+
+Đúng hai tay, hai chân, đủ ngón. Không thêm vân li ti. Một nhân vật, trọn người kể cả lông công và móng tay, cách mép ít nhất 60 px. Ảnh vuông, độ phân giải cao nhất, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng, không chữ ngoài lá bùa.
+```
+
 ### 10f. THI QUAN: khung động tác (kèm THI_QUAN_CHOT.png, đã xoá dấu sao). Thay 10c. Lính xương cầm thương: chủ game bảo BỎ (02/01), không làm Tinh Anh nữa; trong game còn giữ vai Thủ Lĩnh ải 4 tới khi Thi Quan có hình
 **Tấm 1, đứng và nhảy**
 ```
