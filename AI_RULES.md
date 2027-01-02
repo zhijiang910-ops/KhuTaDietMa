@@ -165,7 +165,10 @@ Chủ game đã bàn kỹ và chốt, KHÔNG hỏi lại, không mời chọn l�
 4. Vẽ khung từng tấm, tấm đầu đạt mới xin tấm sau. Mỗi con một cuộc trò chuyện riêng với AI vẽ.
 5. Hình mới vào thì gỡ hình cũ, không để hai kiểu cùng tồn tại.
 
-**5. Việc đang làm:** vẽ lại HẾT quái theo nét mới (trang gửi `nguon/khoa_art/PROMPT_VE_LAI.html`); Tứ Tổ Cương Thi làm sau.
+**5. Hình mới nào cũng theo luật này, không riêng quái:** nhân vật ba phái chưa có hình (Mao Sơn, Phá Sát, Truy Nguyệt), thần tướng, NPC, vũ khí cầm tay. Nhân vật phái mới: cùng cỡ đầu, cùng tỉ lệ, cùng viền với `MASTER_GANG.png`, khác nhau ở tóc, áo, vũ khí, màu. Ngộ Không đã khớp main. Không dùng lại hình pixel cũ ở map đã remake.
+**6. Lúc ráp:** quái cùng quay mặt một hướng trên tấm vẽ (sang trái), code tự lật. Viền đen đã có sẵn trong hình thì phải gỡ lớp viền sáng lạnh `#a9c6bd` mà `nuong()` trong `quai_moi.js` đang thêm, kẻo thành hai lớp viền; giữ viền đỏ báo sắp đánh.
+
+**7. Việc đang làm:** vẽ lại HẾT quái theo nét mới (trang gửi `nguon/khoa_art/PROMPT_VE_LAI.html`); Tứ Tổ Cương Thi làm sau.
 Hiệu ứng quái dùng chung MỘT sheet `vfx_quai.webp`, chỉ trùm có hình riêng. Trước khi xin vẽ thêm phải hỏi: dùng lại cái đang có được không?
 
 ## Roadmap (chủ game 31/12)

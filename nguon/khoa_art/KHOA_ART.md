@@ -53,6 +53,11 @@ Hình nhân, đồ vật thành tinh: theo thiết kế, không ép.
 **Bộ 2:** Phục Ma, quái, trùm đạt. Ba phái kia còn hiệu ứng cũ, đổi khi remake từng phái.
 **Bộ 3:** HUD trận, biển sảnh, icon Phục Ma đạt. Lệch: 6 icon thanh dưới sảnh `l_*.png` (kiểu pixel, tông tím); icon Bí Cảnh `o_bi_canh*.png` là cổng torii của NHẬT, sai bối cảnh. Chưa soát: icon trang bị, chân dung, nền màn hình.
 
+## Kiểm trong game 02/01/2027: quái còn hình pixel cũ (chưa remake, đừng vẽ hết một lượt)
+Hoang Thôn: 0, sạch. Cổ Miếu 4: Vong Hồn, Cương Thi Hỉ Phục, Oan Hồn Xạ, Điếu Tử Quỷ. Tuyết Sơn 4: Vong Hồn, Oan Hồn Xạ, Địa Ngục Khuyển, Hàn Băng Oán Tù. 18 tầng Địa Ngục gọi 19 loại cũ, gồm cả mấy con trên, chưa kể mini-boss và trùm.
+Đề xuất: làm theo từng map. Hai map sau chỉ có 6 con khác nhau; thay bằng mẫu để dành trước (Ván Quan Tài, Đèn Lồng, Ma Nón, Thi Quan), thiếu mới vẽ thêm. Map chưa remake thì chưa mở cho người chơi.
+Hung Thi bản 3: sáng 40 (main 62) nên đóng gói phải nâng sáng; viền 2,25 px ở cỡ 200, hơi quá mức 2, tấm khung xin viền mảnh lại chút.
+
 ## Prompt vẽ lại mẫu, gom một lượt
 Mở `PROMPT_VE_LAI.html` (ảnh kèm + nút chép). Nguồn duy nhất để sửa: `cong_cu/claude/phuc_ma/trang_prompt.py`, sửa xong chạy lại. Chủ game 02/01: làm HẾT quái một lượt (7 con trong game + 4 mẫu để dành), Tứ Tổ làm sau.
 Thủ Lĩnh Âm Binh cũng vẽ lại mẫu: bỏ prompt sửa 4 khung đi và tấm 2 theo mẫu cũ, kẻo phải làm khung hai lần.
