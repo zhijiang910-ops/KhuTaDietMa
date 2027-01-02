@@ -4,7 +4,7 @@ Nhánh `remake-2.0`. Không đẩy `main`, không gọi PixelLab, không tạo P
 
 ### Cập nhật 02/01 (sau zip Phần 2)
 - Khung đã nhận ở `nguon/quai_moi/khung_moi/`: Thi Vương đủ 5 tấm (tấm đi = bản vẽ lại, đủ hai vạt, đổi chân bằng sáng tối, đã hạ mảng xám ở ống chân), Hung Thi, Sư Tử Đá, Kẻ Dắt Xác, Ma Nữ, Tiểu Cương Thi, Vại Ma.
-- Âm Binh Thương: tấm đứng và đi bản 3 ĐẠT (đầu 40%, đổi chân rõ, vành nón mẻ một chỗ; giáo ô 3-5 ngắn 11% đã nối bằng code). Khung đứng của nó là mẫu mới `net_moi/thu_linh.png`, cỡ 128 cả mũi giáo = 120 tới chóp nón. Chờ tấm đâm/chết.
+- Âm Binh Thương: tấm đứng và đi bản 3 ĐẠT (đầu 40%, đổi chân rõ, vành nón mẻ một chỗ; giáo ô 3-5 ngắn 11% đã nối bằng code). Khung đứng của nó là mẫu mới `net_moi/thu_linh.png`, cỡ 128 cả mũi giáo = 120 tới chóp nón. Tấm đâm/chết ĐẠT, ĐỦ 12 khung. Lúc ráp: ô 2.1 thu 0,94, 2.4 thu ~0,94 (đo lại theo bề ngang nón), 2.2 và 2.3 thu 0,98; ô 2.6 mũi ủng lấn sang ô 2.5 khoảng 17 px nên cắt theo mảng liền, không cắt theo ô; đất 2.4-2.6 cao hơn 10-25 px; đã xóa bóng mềm dưới nón. Mảng liền sẽ gộp giáo nằm đất với xác: giữ cả hai. 
 - Người Giấy: 2 tấm vẽ theo mẫu áo bó cũ, LOẠI, chờ vẽ lại theo mẫu áo xòe.
 - Chủ game dặn: prompt ghi số đo theo quy ước; cỡ trong trận chỉnh bằng code sau khi có hình.
 - Còn chờ: Thi Vương lộ mặt, Hung Thi bước 2 (thử đổi sáng tối hai chân bằng code trước) và ủi vai.
