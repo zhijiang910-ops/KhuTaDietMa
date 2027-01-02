@@ -11,5 +11,5 @@ GIỮ Y NGUYÊN ảnh 2: dáng cả 4 khung, vị trí và cỡ người, hướ
 
 CHỈ SỬA: vẽ liền cổ tay xương chui ra từ trong ống tay áo; vẽ lại cửa tay áo và viền hoa văn chỗ bị sứt; làm sạch viền đen quanh bàn tay cho đều nét với thân; vá các chỗ lem, răng cưa.
 
-Không thêm tay, không thêm ngón, không đổi động tác, không đổi thiết kế. Lưới 2 cột x 2 hàng, nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng, không chạm mép ô.
+Mỗi ngón phải liền từ cổ tay tới vuốt, không có đầu vuốt lơ lửng. Không thêm tay, không thêm ngón (tay 4 ngón cứ để 4 ngón), không đổi động tác, không đổi thiết kế. Lưới 2 cột x 2 hàng, nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng, không chạm mép ô.
 ```

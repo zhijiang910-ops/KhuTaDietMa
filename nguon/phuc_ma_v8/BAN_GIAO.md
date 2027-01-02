@@ -218,3 +218,4 @@ Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2
 - Cách làm từ 02/01 (chủ game): khung đẹp thì GIỮ, chỉ làm lại đúng khung chưa đẹp, không vẽ lại cả tấm. Tấm 2, 3, 5 lấy tấm 4 đã đạt làm chuẩn, kèm 2 hình (`khoa_art/gui_ve_thi_vuong/`).
 - Thi Vương tấm 3 (phun máu) ĐẠT 02/01: đỏ khớp, mặt quỷ trên yếm chép từ tấm 4 bằng `mat_quy.py` (AI hay vẽ lệch mặt quỷ, tấm 2 và 5 làm y vậy). Còn tấm 2, 5.
 - (02/01) Thi Vương tấm 2, 5: gửi vẽ bằng hình SƠ ĐỒ (`khoa_art/gui_ve_thi_vuong/2_SO_DO_*.png` + `PROMPT_SO_DO.md`): tay xương đã duyệt dán sẵn đúng chỗ, AI chỉ vẽ liền mép tay áo. Dựng bằng `so_do_dan_tay.py`. Con nào AI vẽ tay hỏng thì làm sơ đồ kiểu này trước, đừng chỉ tả bằng chữ.
+- (02/01) Chủ game chốt: tay vươn của Thi Vương ở tấm 3 và sơ đồ để BỐN ngón. Đã xóa 3 đầu vuốt lơ lửng (có vuốt mà không có đốt xương) ở tấm 3 khung 1, 2, 4.
