@@ -31,6 +31,20 @@ def ban_tay(d,w,goc,co,mau,cai,cong,xoe=1,so=1,nho=0):
     if so:
       x,y,_=M[-1];x+=math.cos(r)*.1*co;y+=math.sin(r)*.1*co;k=so;d.ellipse([*P((x-k,y-k)),*P((x+k,y+k))],fill='white',outline=(20,20,20),width=Z);d.text(P((x,y)),str(i+1),fill='black',font=F(int(k*1.35)),anchor='mm')
   k=.1*co;d.ellipse([*P((w[0]-k,w[1]-k)),*P((w[0]+k,w[1]+k))],fill=mau)
+# bàn tay ÚP trên đất (đo từ bàn tay chuẩn): gốc, khớp, khớp cuối, đầu vuốt, tính từ cổ tay
+UP=[[(-26,14),(-42,26),(-47,42),(-42,90)],[(0,22),(13,42),(24,54),(37,95)],[(26,18),(50,36),(68,48),(85,93)],[(44,10),(74,24),(96,38),(120,86)],[(52,2),(84,10),(110,24),(136,70)]]
+def tay_up(d,w,mau):
+  P=lambda p:((w[0]+p[0])*Z,(w[1]+p[1])*Z);g=[q[0] for q in UP]
+  d.polygon([P((-12,0))]+[P(x) for x in g]+[P((14,-8))],fill=tuple((c+510)//3 for c in mau),outline=mau,width=3*Z)
+  for i,q in reversed(list(enumerate(UP))):
+    d.line([P((0,0)),P(q[0])],fill=mau,width=int(2.5*Z))
+    for a,b in((q[0],q[1]),(q[1],q[2])):d.line([P(a),P(b)],fill=mau,width=10*Z)
+    e,t=q[2],q[3];m=((e[0]+t[0])/2+6,(e[1]+t[1])/2-5)
+    d.polygon([P((e[0]-6,e[1]+3)),P((m[0]-5,m[1]+2)),P(t),P((m[0]+4,m[1]-3)),P((e[0]+6,e[1]-3))],fill=DO,outline=(90,0,0))
+    for x in q[:3]:
+      a,b=P(x);d.ellipse([a-5*Z,b-5*Z,a+5*Z,b+5*Z],fill='white',outline=mau,width=2*Z)
+    a,b=P((q[1][0]+(-17 if i==0 else 10),q[1][1]-15));d.ellipse([a-8*Z,b-8*Z,a+8*Z,b+8*Z],fill='white',outline=(20,20,20),width=Z);d.text((a,b),str(i+1),fill='black',font=F(11),anchor='mm')
+  a,b=P((0,0));d.ellipse([a-12*Z,b-12*Z,a+12*Z,b+12*Z],fill=mau)
 def dau(d,q,ng,bua,mieng):
   """mũ loe, mặt quay phải, bùa xuống/hất, miệng mở; ng = nghiêng (độ, + là cúi)"""
   a=math.radians(ng);c,s=math.cos(a),math.sin(a);T=lambda L:[((q[0]+x*c-y*s)*Z,(q[1]+x*s+y*c)*Z) for x,y in L]
@@ -56,7 +70,7 @@ def nguoi(d,f,dat):
   for k,m in(('x',XA),('g',GAN)):
     if not f.get(k):continue
     s,e,w,goc,cz,cong,xoe,cai=f[k]
-    C(s,15,m);L(s,e,m,15);C(e,11,'white',m);L(e,w,m,15);ban_tay(d,(w[0],w[1]+ny),goc,cz,m,cai,cong,xoe,8)
+    C(s,15,m);L(s,e,m,15);C(e,11,'white',m);L(e,w,m,15);tay_up(d,(w[0],w[1]+ny),m) if goc is None else ban_tay(d,(w[0],w[1]+ny),goc,cz,m,cai,cong,xoe,8)
   d.text((f['chu'][0]*Z,f['chu'][1]*Z),f['ten'],fill=(20,20,20),font=F(19))
   d.text((f['chu'][0]*Z,(f['chu'][1]+24)*Z),f['phu'],fill=(70,70,70),font=F(13,0))
 # tay: vai, khuỷu, cổ tay, hướng, cỡ, cụp, xòe, bên ngón cái
@@ -81,13 +95,13 @@ TAM=[
 (4,'goi_gam_quy_chet',[
  K(ten='1 GỌI QUAN TÀI',phu='hai tay giơ cao, lòng tay NGỬA lên trời, xòe hết ngón',dau=(320,165),hong=(315,370),cg=((230,465),(165,565)),cx=((390,465),(395,565)),g=((210,215),(125,285),(132,190),-135,94,.8,1.15,1),x=((420,215),(505,285),(478,168),-40,106,-.8,1.2,-1)),
  K(ten='2 GẦM',phu='ngửa đầu há miệng, hai tay dang, lòng tay NGỬA, ngón xòe, vuốt cong LÊN',ng=-16,bua='hat',mieng=1,dau=(930,165),hong=(955,385),cg=((830,465),(735,570)),cx=((1085,465),(1065,570)),g=((850,245),(810,325),(780,362),196,93,1,1.2,1),x=((1040,250),(1060,325),(1090,362),8,106,-1,1.25,-1)),
- K(ten='3 QUỴ',phu='tay cam ÚP BẸT trên đất, vuốt bấu đất; tay xanh tì gối',ng=24,dau=(390,905),hong=(300,1060),cg=((235,1030),(190,1150)),cx=((375,1142),(285,1150)),g=buong((235,905),(150,960),(222,990),55,82),x=((420,940),(470,1020),(425,1052),16,112,.9,.62,1)),
+ K(ten='3 QUỴ',phu='tay cam ÚP trên đất, 5 vuốt bấu đất; gối xanh dựng, tay xanh vắt trên gối',ng=24,dau=(392,905),hong=(300,1065),cg=((215,1012),(205,1158)),cx=((375,1148),(285,1156)),g=buong((232,900),(158,945),(222,968),72,78),x=((420,940),(468,1015),(445,1072),None,0,0,0,0)),
  K(ten='4 CHẾT',phu='nằm sấp, bùa rơi xuống đất, tay kia khuất dưới thân',dy=35,ban=1,ng=62,dau=(1130,1075),co=(1035,1065),hong=(880,1085),cg=((785,1085),(690,1110)),cx=((780,1115),(680,1135)),g=((1015,1070),(920,1080),(950,1103),2,90,.6,.9,-1))]),
 (5,'nhip_tho',[
  K(ten='1 CHỈ TAY TỚI',phu='bàn tay rũ vuốt xuống',dau=(360,150),hong=(335,335),cg=((250,455),(175,572)),cx=((400,450),(425,570)),g=buong((225,190),(140,290),(232,335)),x=((420,195),(415,260),(465,225),8,110,1,1,1)),
  K(ten='2 CO NGƯỜI',phu='tay cam ôm trước bụng',ng=8,dau=(1020,205),hong=(950,360),cg=((870,455),(805,568)),cx=((1040,455),(1010,560)),g=buong((860,195),(770,275),(858,298),84,92),x=((1085,240),(1130,330),(1078,312),158,102,-1,.9,1)),
  K(ten='3 XẢ TAY',phu='hai tay buông, vạt áo bung ra hai bên',dau=(365,798),hong=(340,970),cg=((255,1085),(175,1192)),cx=((410,1080),(430,1190)),g=buong((225,835),(145,930),(220,962)),x=((430,835),(500,905),(470,972),86,118,.25,.85,1)),
- K(ten='4 KHUỴU, CHỐNG ĐẤT',phu='một gối quỳ, tay cam ÚP BẸT trên đất, vuốt bấu đất',ng=8,dau=(1045,860),hong=(960,1030),cg=((840,1060),(800,1190)),cx=((1000,1150),(930,1185)),g=buong((890,845),(755,945),(830,958),88,92),x=((1085,925),(1130,1030),(1068,1098),16,112,.9,.62,1))])]
+ K(ten='4 KHUỴU, CHỐNG ĐẤT',phu='một gối quỳ, tay cam ÚP trên đất, 5 vuốt bấu đất',ng=8,dau=(1045,860),hong=(960,1030),cg=((840,1060),(800,1190)),cx=((1000,1150),(930,1185)),g=buong((890,845),(755,945),(830,958),88,92),x=((1085,925),(1130,1030),(1085,1104),None,0,0,0,0))])]
 mt=Image.open(R+'khoa_art/mau/ban_tay_xuong_chuan.png').convert('RGB')
 for t,ten,KH in TAM:
   n=Image.new('RGB',(1254*Z,1584*Z),'white');
