@@ -1,4 +1,5 @@
 # KHÓA BA BỘ ART (chủ game chốt 02/01/2027). Không mở bộ thứ tư.
+**LUẬT CAO NHẤT: `nguon/khoa_art/ART_STYLE_LOCK.md` (02/01/2027). Chỗ nào dưới đây trái thì bỏ. MASTER chỉ có ba: main, Kẻ Dắt Xác, cương thi nhỏ. Đang DỪNG thiết kế nhân vật mới tới khi chủ game duyệt `BANG_HINH_KHOI.png`.**
 **ĐÈ MỌI SỐ VỀ ĐẦU BÊN DƯỚI (02/01/2027): đầu = 36% chiều cao ở mọi cỡ quái, xem `QUY_CHUAN_MY_THUAT.md`.**
 **Bảng kiểm bắt buộc nằm ở `AI_RULES.md` mục KHÓA ART; cỡ từng con ở `co.json`. File này nói ngược thì theo hai chỗ đó.**
 Đọc file này TRƯỚC mọi việc về hình. Kiểm mẫu còn nguyên: `python3 cong_cu/claude/phuc_ma/khoa_art.py kiem`. Đổi mẫu chỉ khi chủ game nói rõ.

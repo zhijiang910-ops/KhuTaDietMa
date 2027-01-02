@@ -1,4 +1,5 @@
 # QUY CHUẨN MỸ THUẬT (chủ game ban hành 02/01/2027, nguyên văn)
+**LUẬT CAO NHẤT: `nguon/khoa_art/ART_STYLE_LOCK.md` (02/01/2027). Chỗ nào dưới đây trái thì bỏ. MASTER chỉ có ba: main, Kẻ Dắt Xác, cương thi nhỏ. Đang DỪNG thiết kế nhân vật mới tới khi chủ game duyệt `BANG_HINH_KHOI.png`.**
 Mọi prompt vẽ nhân vật, quái, trùm: dán nguyên khối này, kèm 4 ảnh trong `master_style/` (3 master + sơ đồ tỉ lệ), rồi điền phần THIẾT KẾ. Không rút gọn, không sửa câu chữ.
 Mỗi con: MỘT cuộc trò chuyện mới, xin vài bản, chọn một, khóa. Không sửa tới lui trên hình cũ.
 

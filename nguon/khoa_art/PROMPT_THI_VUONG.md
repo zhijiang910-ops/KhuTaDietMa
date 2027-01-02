@@ -1,3 +1,5 @@
+**TẠM DỪNG (02/01/2027), KHÔNG GỬI: soạn trước lệnh dừng của chủ game, phải viết lại sau khi bảng hình khối được duyệt.**
+
 Kèm 4 ảnh trong `master_style/` theo thứ tự tên.
 
 ```
