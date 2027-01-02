@@ -3,7 +3,7 @@
 > **02/01: ĐỦ BỐN TỔ, CHỐT, không vẽ lại mẫu nữa: Hậu Khanh 240 px, Hạn Bạt 240, Doanh Câu 260, Tướng Thần 310 (Claude đề nghị, trước 285). File `*_CHOT.png`, cùng nét với main. Khi đóng gói: nâng sáng nhẹ chân Tướng Thần, tim và văn đỏ phát sáng. Việc kế của bộ này là vẽ khung, làm SAU Hoang Thôn. Mọi tin bên dưới là lịch sử.**
 
 # Tứ Tổ Cương Thi, Bí Cảnh (chủ game 02/01/2027). Mới là tấm MẪU, chưa vẽ khung
-**02/01, chủ game:** con áo mãng đỏ (`HUYET_THI_VUONG_ao_mang.png`, `_mat_do.png`) KHÔNG làm Doanh Câu nữa, cất lại làm **Huyết Thi Vương**, chưa xếp vào map nào, chờ chủ game nghĩ. Đòn phun máu + vũng độc đã code cũng để dành cho nó. Doanh Câu vẽ mới (tin 2).
+**02/01, chủ game:** con áo mãng đỏ (`HUYET_THI_VUONG_ao_mang.png`, `_mat_do.png`) KHÔNG làm Doanh Câu nữa, cất lại làm **Huyết Thi Vương**, chưa xếp vào map nào, chờ chủ game nghĩ. **Đòn phun máu + vũng huyết độc: Hung Thi KHÔNG dùng (chủ game nhắc lại 02/01/2027), để dành cho trùm Tứ Tổ.** Code còn sẵn: `G.vung` trong `combat.js`, VFX `bphun`, kiểm bằng `remake/vung_doc.js`. Chưa chốt con nào; Claude đề xuất Tướng Thần vì hợp bộ hút máu. Doanh Câu vẽ mới (tin 2).
 Cả bốn vẽ trong CÙNG một cuộc trò chuyện, kèm HUYET_THI_VUONG_CHOT.png (Hung Thi) làm chuẩn nét và mốc sức mạnh. Cao dự kiến 220-240 px. Làm khung sau khi xong Hoang Thôn.
 Bốn dáng phải khác nhau ngay khi tô đen: Doanh Câu bè ngang, cõng bia đá · Hậu Khanh lơ lửng, hai chùm cờ gãy như đôi cánh · Hạn Bạt dựng đứng, tóc và dải lụa bốc lên · Tướng Thần khối thú đồ sộ, sừng và bờm.
 
