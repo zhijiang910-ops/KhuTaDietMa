@@ -125,8 +125,9 @@ THIẾT KẾ:
 - Mũ quan vành loe đen viền ngà; trên mũ một đầu lâu nhỏ, từ đó cong ra sau một cuống đốt xương, cuối là chùm tua đỏ sẫm. Mũ nằm ngoài 36% của đầu.
 - Mặt to rõ: da xám khô bọc sọ, hốc mắt đen, mắt đỏ sáng, miệng có nanh. Lá bùa vàng chữ đỏ 敕令 dán từ vành mũ che một bên mặt, vẫn thấy một mắt và miệng.
 - Ý chính: thân là cái xác khô, sống nhờ MỘT bàn tay thịt hút máu nuôi cả cơ thể. Hai tay phải khác hẳn nhau.
-- Tay phía trước là TAY THỊT to như khung: thịt sống đỏ sẫm, căng mọng, không có da, không giáp, không ngọc. Ba đường gân máu to nổi lên từ mu bàn tay, chạy ngược theo cánh tay lên vai rồi lên cổ như ống dẫn máu về thân. Ống tay áo rách toạc tới vai để thấy trọn cánh tay. Năm ngón to, năm vuốt dài cong đỏ đen mọc liền từ ngón. Xòe, buông ngang gối.
+- Tay phía trước là TAY THỊT to như khung: thịt căng phồng màu xám hồng nhợt, khác hẳn cái xác khô. Ba đường gân máu đỏ sáng, to, nổi từ cổ tay chạy ngược lên vai, lan qua ngực trái tới cổ như ống dẫn máu về thân. Ống tay áo rách toạc tới vai để thấy trọn cánh tay. Từ cổ tay xuống là bàn tay quỷ bọc vảy sắt đen: hai gai to ở cẳng tay, một viên ngọc đỏ tròn trên mu bàn tay, năm vuốt sắt đen dài cong, đầu vuốt đỏ, mọc liền từ năm ngón. Xòe, buông ngang gối.
 - Tay kia là TAY XƯƠNG, máu không nuôi tới: nhỏ, xương ngà trơ từ khuỷu xuống, bàn tay xương năm ngón, móng đen ngắn, buông xuôi. Ống tay áo rách ngang khuỷu.
-- Áo choàng đỏ máu sẫm ngả nâu rách thành mảng nhọn to, cổ và vai đen viền ngà; yếm đen trước ngực một hoa văn TRÒN ngà; quần đen, giày đen đế ngà.
-MÀU: áo đỏ máu sẫm ngả nâu, tay thịt đỏ ẩm sáng hơn áo một bậc để tách ra, đen than, ngà xương, một điểm vàng lá bùa. Không đỏ tươi.
+- Áo choàng đỏ máu sẫm ngả nâu rách thành mảng nhọn to, cổ và vai đen viền ngà; yếm đen trước ngực một hoa văn TRÒN ngà; một sợi xích sắt mắt to quấn chéo ngực xuống hông; quần đen, giày đen đế ngà.
+MÀU: áo đỏ máu sẫm ngả nâu, tay thịt xám hồng với gân đỏ sáng, đen than, ngà xương, một điểm vàng lá bùa. Chỉ gân máu và viên ngọc được đỏ sáng.
+Chỉ vẽ nhân vật đứng: không con mồi, không dòng máu, không vũng máu.
 ```

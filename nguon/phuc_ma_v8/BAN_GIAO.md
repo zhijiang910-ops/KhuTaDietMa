@@ -258,3 +258,4 @@ Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2
 - (02/01) Kẻ Dắt Xác bản 2 (`ung_vien/ke_dat_xac_2.webp`): tóc xõa bạc, chuông to, mọi mục đạt; cỡ 87 để đầu 33 px (hết búi tóc nên hình thấp hơn 95). Claude đề xuất chốt, CHỜ chủ game.
 - (02/01, chủ game CHỐT) **Kẻ Dắt Xác bản 2 đã khóa**: `quai_moi/net_moi/ke_dat_xac.png`, cỡ 87. Con thử thứ hai: Huyết Thi Vương, đang chờ hình.
 - (02/01, chủ game) Ý gốc Huyết Thi Vương: **một tay xương, một tay thịt có vuốt hút máu nuôi cơ thể** (gân máu chạy từ bàn tay ngược lên vai, cổ). Bỏ ngọc, bỏ giáp. Prompt đã sửa.
+- (02/01) Chủ game gửi hình Gemini Thi Vương hút máu con heo rừng (`khoa_art/ung_vien/thi_vuong_y_tuong.webp`): nét và tỉ lệ người thật, đầu khoảng 17%, KHÔNG dùng làm mẫu. Lấy ý: tay thịt xám hồng gân đỏ, bàn tay vảy sắt gắn ngọc, xích chéo ngực. Dòng máu hút từ con mồi về tay = làm ĐÒN ĐÁNH bằng VFX, không vẽ vào mẫu đứng. Không kèm hình này khi nhờ vẽ.
