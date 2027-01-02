@@ -117,17 +117,20 @@ MÀU: gỗ nâu mục, da xám xanh, vải ngà, chút rêu. Không đỏ, khôn
 ```
 
 ## 8. HUYẾT THI VƯƠNG
-Ảnh kèm: A_MASTER, B_khung_thi_vuong
+Ảnh kèm: A_MASTER, B_khung_thi_vuong, C_thi_vuong_thiet_ke
 ```
 NHÂN VẬT: HUYẾT THI VƯƠNG, vua cương thi của Hoang Thôn. Trùm to nhất.
-Ảnh B là KHUNG THÂN bằng khối màu. Theo đúng cỡ đầu, bề rộng vai, độ dài tay chân và dáng đứng của khung. Chỉ lấy khối, không vẽ lại con búp bê, không lấy màu của nó.
-THIẾT KẾ:
-- Mũ quan vành loe đen viền ngà; trên mũ một đầu lâu nhỏ, từ đó cong ra sau một cuống đốt xương, cuối là chùm tua đỏ sẫm. Mũ nằm ngoài 36% của đầu.
-- Mặt to rõ: da xám khô bọc sọ, hốc mắt đen, mắt đỏ sáng, miệng có nanh. Lá bùa vàng chữ đỏ 敕令 dán từ vành mũ che một bên mặt, vẫn thấy một mắt và miệng.
-- Ý chính: thân là cái xác khô, sống nhờ MỘT bàn tay thịt hút máu nuôi cả cơ thể. Hai tay phải khác hẳn nhau.
-- Tay phía trước là TAY THỊT to như khung: thịt căng phồng màu xám hồng nhợt, khác hẳn cái xác khô. Ba đường gân máu đỏ sáng, to, nổi từ cổ tay chạy ngược lên vai, lan qua ngực trái tới cổ như ống dẫn máu về thân. Ống tay áo rách toạc tới vai để thấy trọn cánh tay. Từ cổ tay xuống là bàn tay quỷ bọc vảy sắt đen: hai gai to ở cẳng tay, một viên ngọc đỏ tròn trên mu bàn tay, năm vuốt sắt đen dài cong, đầu vuốt đỏ, mọc liền từ năm ngón. Xòe, buông ngang gối.
-- Tay kia là TAY XƯƠNG, máu không nuôi tới: nhỏ, xương ngà trơ từ khuỷu xuống, bàn tay xương năm ngón, móng đen ngắn, buông xuôi. Ống tay áo rách ngang khuỷu.
-- Áo choàng đỏ máu sẫm ngả nâu rách thành mảng nhọn to, cổ và vai đen viền ngà; yếm đen trước ngực một hoa văn TRÒN ngà; một sợi xích sắt mắt to quấn chéo ngực xuống hông; quần đen, giày đen đế ngà.
-MÀU: áo đỏ máu sẫm ngả nâu, tay thịt xám hồng với gân đỏ sáng, đen than, ngà xương, một điểm vàng lá bùa. Chỉ gân máu và viên ngọc được đỏ sáng.
-Chỉ vẽ nhân vật đứng: không con mồi, không dòng máu, không vũng máu.
+Ảnh B là KHUNG THÂN bằng khối màu: theo đúng cỡ đầu so với thân, bề rộng vai, độ dài tay chân. Không vẽ lại con búp bê, không lấy màu của nó.
+Ảnh C là THIẾT KẾ của con này: giữ trang phục, màu, chất liệu, hai cánh tay, độ ngầu. Vẽ MỚI hoàn toàn một tấm, không tô đè lên Ảnh C. Ba chỗ phải khác Ảnh C:
+
+1. ĐẦU TO HƠN: cả cụm mũ, bùa, cằm to hơn Ảnh C khoảng 1,3 lần so với thân, theo Ảnh B. Gần như không thấy cổ.
+2. CHE MẶT: một lá bùa vàng to, chữ đỏ 敕令, dán ở chính giữa vành mũ phía trước, rủ thẳng xuống che kín từ trán tới miệng. Hai bên mép bùa là bóng tối đen, ló ra hai con mắt đỏ sáng, mỗi bên một mắt. Dưới mép bùa chỉ thấy chòm râu bạc nhọn. Không thấy mũi, miệng, răng. Tóc bạc dài vắt ra sau vai.
+3. HAI BÀN TAY ĐỦ 5 NGÓN, tách rời nhau, đếm được từng ngón, không ngón nào bị che:
+- TAY THỊT bên trái ảnh, thấy mu bàn tay, xòe xuống. Từ trái sang phải: út, áp út, giữa dài nhất, trỏ, rồi ngón cái tách ra chĩa vào trong. Năm ngón, năm vuốt đỏ.
+- TAY XƯƠNG bên phải ảnh, thấy mu bàn tay, buông xuống, ngón hơi xòe. Từ trái sang phải: cái tách riêng, trỏ, giữa dài nhất, áp út, út. Năm ngón xương, năm móng đen.
+
+GIỮ như Ảnh C: mũ quan đen viền ngà, đầu lâu trên mũ, cuống đốt xương và chùm tua đỏ vòng ra sau; tay thịt xám hồng nổi gân máu đỏ chạy lên vai và cổ, gai sắt, vòng tay gắn ngọc đỏ; tay xương trơ từ khuỷu; áo đỏ sẫm rách mảng to, vai đen viền ngà, hoa văn tròn trước ngực, xích chéo, vạt đen giữa; giày đen đế ngà.
+MÀU: đỏ máu sẫm, đen than, ngà xương, xám hồng ở tay thịt, một điểm vàng lá bùa. Chỉ mắt, gân máu, ngọc và vuốt được đỏ sáng.
+Chỉ vẽ nhân vật đứng: không con mồi, không máu chảy.
+Trước khi xuất ảnh, đếm lại: tay trái ảnh 5 ngón, tay phải ảnh 5 ngón, mặt bị bùa che kín.
 ```
