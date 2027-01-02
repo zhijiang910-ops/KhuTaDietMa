@@ -6,7 +6,7 @@ Chuẩn nét: main + tiểu cương thi mới (Ảnh A). Mẫu quái cũ ĐÃ X�
 Ảnh A là HAI NHÂN VẬT CHUẨN của game: võ sĩ và cương thi nhỏ. Vẽ MỘT nhân vật mới để đứng chung game với hai con này. Người xem phải tin cả ba do cùng một họa sĩ vẽ, cùng cây bút, cùng cách tô.
 
 LẤY TỪ ẢNH A (bắt buộc):
-1. Tỉ lệ: đầu cao 36% cả người, đo từ đỉnh sọ tới cằm, không tính tóc dựng, mũ, sừng. Gần như không thấy cổ. Thân ngắn. Chân ngắn, khoảng 26% cả người. Bàn tay to bằng nửa bề ngang đầu. Bàn chân to, dày.
+1. Tỉ lệ đầu và thân lấy theo VÕ SĨ, không theo cương thi (cương thi là trẻ con nên đầu to hơn người). Đầu cao 36% cả người, đo từ đỉnh sọ tới cằm, không tính tóc dựng, mũ, sừng. Gần như không thấy cổ. Thân ngắn. Chân ngắn, khoảng 26% cả người. Bàn tay to bằng nửa bề ngang đầu. Bàn chân to, dày.
 2. Hình khối: tay chân là khối tròn đầy, thuôn nhẹ. Không cơ bắp từng múi, không xương khớp kiểu người thật.
 3. Viền: ngoài cùng một đường đen đặc, dày, liền mạch, dày ngang cương thi ở Ảnh A. Nét bên trong mảnh hơn, khoảng một nửa.
 4. Tô: mỗi chất liệu ba tông rõ ranh giới là sáng, vừa, tối. Trong mỗi mảng có vân cọ nhẹ giống vải và găng của Ảnh A, không phẳng lì, không lấm tấm.
