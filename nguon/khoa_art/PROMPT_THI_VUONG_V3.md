@@ -1,5 +1,5 @@
-# Thi Vương mẫu V3: prompt 6 tấm khung (02/01)
-Ảnh 1 = mau/thi_vuong.png, 2 = mau/thi_vuong_hai_tay.png, 3 = mau/thi_vuong_mat.png (tấm 3, 4, 6), 4 = ảnh nhón hai ngón (tấm 6, không để trong repo).
+# Thi Vương mẫu V3: prompt 5 tấm khung (02/01)
+Ảnh 1 = mau/thi_vuong.png, 2 = mau/thi_vuong_hai_tay.png, 3 = mau/thi_vuong_mat.png (tấm 3, 4).
 
 ## Tấm 1: Đứng và đi
 ```
@@ -102,22 +102,4 @@ CỠ: bốn khung cùng một cỡ, đầu bằng nhau, cúi hay quỵ không v�
 Vẽ xong đếm từng khung: tay trái 5 vuốt, tay phải 5 vuốt. Sai thì vẽ lại.
 ```
 
-## Tấm 6: Tự xé bùa
-```
-Ảnh 1 là MẪU ĐÃ KHÓA của "Huyết Thi Vương", trùm trong game tôi. Ảnh 2 là hai bàn tay của nó phóng to. Ảnh 3 là mặt thật của nó dưới lá bùa, chỉ lấy cái mặt, còn mũ theo ảnh 1. Ảnh 4 là DÁNG TAY cầm lá bùa: ngón cái và ngón trỏ nhón lại, ba ngón kia xòe. Chỉ lấy dáng, vẽ bằng ngón xương như ảnh 2. Vẽ MỘT ảnh vuông gồm 4 khung, lưới 2 cột x 2 hàng: tự tay xé lá bùa trên mặt. Chép đúng con trong ảnh 1, đúng nét, đúng màu, không thiết kế lại.
-
-HAI BÀN TAY XƯƠNG, quan trọng nhất: cả hai tay đều là ngón XƯƠNG thon dài, từng đốt nối nhau, vạch khớp rõ, khe hở giữa các ngón, y như ảnh 2. Mỗi tay ĐÚNG 5 ngón, mỗi ngón một vuốt đỏ nhọn. Thấy mu hoặc cạnh bàn tay. CẤM ngón tròn mập, lòng bàn tay có thịt, nắm đấm như tay người.
-
-GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. VẾT CŨ đúng chỗ như ảnh 1: vành mũ mẻ một miếng bên trái lá bùa, đầu lâu nứt ở trán, mặt quỷ nứt góc trên bên phải, vạt xương bên phải sứt góc dưới. Mặt quay PHẢI.
-LÁ BÙA 敕令: khung 1 còn dán trên mặt nên KHÔNG thấy mắt. Từ khung 2 mặt lộ hẳn như ảnh 3: hai mắt đỏ dưới vành mũ, mặt sọ, hai mẩu bùa vàng còn dính ở vành mũ.
-
-CỠ: bốn khung cùng một cỡ, đầu bằng nhau, cúi hay quỵ không vẽ nhỏ lại. Khi đứng thẳng người cao khoảng 80% chiều cao ô. Hai khung cùng hàng đứng chung một mặt đất. Không chạm mép ô, không lấn sang ô bên. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng ngoài than và tro.
-
-4 KHUNG:
-(1) nhón bùa: hai chân đứng yên, tay phải ảnh đưa lên trước mặt như bên TRÁI ảnh 4. Đầu vuốt ngón cái và ngón trỏ kẹp mép DƯỚI lá bùa còn dán trên mặt, ba ngón kia xòe, không che lá bùa.
-(2) xé ra: tay phải ảnh giật sang PHẢI, ngang đầu, như bên PHẢI ảnh 4. Lá bùa nhỏ kẹp giữa HAI ĐẦU VUỐT, rủ xuống phất nhẹ, mép trên rách. Đầu ngửa, miệng gầm.
-(3) bùa cháy: y dáng tay khung 2. Lá bùa đã cháy ĐEN gần hết thành tro, mép còn than hồng đỏ, vụn tro bay lên. Không còn giấy vàng.
-(4) bung sức: hai tay dang rộng, mu bàn tay quay về người xem, ngón co quắp như chân chim ưng, vài vụn tro rơi, miệng há hết cỡ.
-
-Vẽ xong đếm từng khung: tay trái 5 vuốt, tay phải 5 vuốt. Sai thì vẽ lại.
-```
+(Tấm 6 xé bùa: chủ game bỏ 02/01.)
