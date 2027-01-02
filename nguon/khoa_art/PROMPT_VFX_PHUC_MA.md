@@ -1,24 +1,28 @@
 # PROMPT VFX PHỤC MA, NÉT TÔ MẢNG (sinh từ cong_cu/claude/phuc_ma/trang_prompt_vfx.py)
 Ảnh 1 mọi tờ: `CHUAN_VFX.png` (chủ game chốt 02/01/2027).
 
-## X bàn tay, bước 1 (Ảnh 1 `vfx_mau/P_net_dong_main.png`, Ảnh 2 `vfx_mau/T_bong_ban_tay.png`)
+## X bàn tay vuốt hổ (Ảnh 1 `vfx_mau/P_net_dong_main.png`, Ảnh 2 `vfx_mau/U_tay_X_sua.png`)
 ```
-Vẽ MỘT hình duy nhất, ảnh vuông 1254 x 1254: BÀN TAY ĐỒNG KHỔNG LỒ chụp xuống, mu bàn tay là ĐẦU HỔ. Không vẽ lửa, không chia ô.
+SỬA tờ hiệu ứng ở ẢNH 2: BÀN TAY ĐỒNG ĐẦU HỔ, 9 khung, lưới 3 x 3, ảnh vuông 1254 x 1254.
 
-ẢNH 1 là CHUẨN NÉT: găng đồng của nhân vật chính, phóng to. Hãy tưởng tượng chính họa sĩ đó vẽ chiếc găng này phóng lớn, xòe 5 ngón chỉ xuống. Cùng cách tô, cùng độ đơn giản, cùng viền đen dày.
-ẢNH 2 chỉ là BÓNG ĐEN để lấy dáng và vị trí. Mọi chi tiết bên trong tự vẽ theo nét Ảnh 1.
+GIỮ NGUYÊN của Ảnh 2: nét vẽ (viền đen dày, tô mảng), lửa, đầu hổ, đai cổ tay, vành gai, dải lụa, bố cục và thứ tự 9 khung, nền xanh lá.
+CHỈ THIẾT KẾ LẠI NĂM NGÓN TAY và MU BÀN TAY. Ngón hiện giờ trơn, đầu tròn, trông như xúc xích: bỏ hẳn.
+ẢNH 1 là găng đồng của nhân vật chính: lấy hoa văn quẻ bát quái và kiểu giáp của nó.
 
-1. NGÓN TAY: đúng 5 ngón xòe quạt, chỉ xuống dưới. Mỗi ngón là 3 KHỐI ĐỒNG vuông cạnh bo nối nhau, y như các đốt ngón của găng ở Ảnh 1. Khe giữa hai khối đen dày. Mặt khối để TRƠN hoàn toàn. Đầu ngón là khối vuông bo góc, KHÔNG phải ống tròn.
-2. TÔ ĐỒNG: mặt chính phẳng #A67C3C, mép tối #5E4020, một nét sáng mảnh #D9AE62 ở cạnh trên, vài vết sờn nhỏ bằng cọ như Ảnh 1. Hết. Không bóng loáng, không phản chiếu.
-3. VIỀN ĐEN #14100E, dày, liền nét quanh cả hình và quanh từng khối, dày như viền găng Ảnh 1. Không viền vàng, không vệt sáng.
-4. ĐẦU HỔ kiểu hoạt hình, cùng kiểu với găng: khối to, ít chi tiết. Mặt ghép từ khoảng 10 mảng đồng lớn, mày dày xếch, mõm vuông, miệng há đen, 4 răng nanh to màu ngà #E6D3A0, mắt là hai mảng đỏ cam phẳng. 5 vằn đen to trên trán và má. Tai tròn ngắn.
-5. CỔ TAY là đai đồng trơn có một hàng 5 đinh to. Sau đai là vành đồng dày nửa vòng, 5 gai nhọn lớn, trơn.
-6. HAI DẢI LỤA đỏ #B03A2E bay hai bên, mỗi dải 3 tông, viền đen dày, đuôi nhọn.
+NGÓN TAY MỚI, là móng hổ bọc giáp:
+1. ĐẦU NGÓN là VUỐT HỔ bằng đồng: to, cong, nhọn hoắt chỉ xuống dưới, dài bằng một phần ba ngón, có một cạnh gờ chạy giữa chia vuốt thành mặt sáng và mặt tối. Không đầu ngón nào tròn.
+2. ĐỐT GIỮA là tấm giáp đồng GÓC CẠNH hình lục giác dài, mép vát, không phải khúc tròn. Trên mặt khắc MỘT QUẺ BÁT QUÁI gồm 3 vạch ngang đen đậm, to, rõ như trên găng ở Ảnh 1. Mỗi ngón một quẻ khác nhau: vạch liền hoặc vạch đứt đôi.
+3. ĐỐT GỐC là tấm giáp thứ hai chồng mép lên đốt giữa như vảy, mép dưới nhọn hình chữ V, có một đinh tán to ở giữa.
+4. Giữa các tấm giáp lộ lớp da đen của găng, như khe găng ở Ảnh 1.
+5. DÁNG: ngón gập khớp rõ, gốc to, thon dần về vuốt. Ngón cái ngắn, mập, tách xa và chĩa ngang hơn bốn ngón kia. Các ngón dài ngắn khác nhau, ngón giữa dài nhất.
+6. MU BÀN TAY dưới cằm hổ: một tấm giáp đồng hình quạt viền gờ nổi, khắc nét lửa xoắn to hai bên, đối xứng.
 
-CẤM TUYỆT ĐỐI: hoa văn chạm khắc, vòng nhẫn trên ngón, ngón hình ống, lông vẽ từng sợi, mặt hổ tả thực, chuyển màu mịn, ánh kim loại thật.
-NỀN xanh lá phẳng #00B140.
+HOA VĂN chỉ gồm quẻ, đinh tán và hai nét lửa xoắn kể trên: to, đậm, ít, nhìn từ xa vẫn đọc được. Cấm hoa văn li ti, cấm vòng nhẫn, cấm bóng loáng, cấm chuyển màu mịn. Đồng vẫn 3 tông: #A67C3C, #5E4020, #D9AE62. Viền đen #14100E dày.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: thu hình này nhỏ bằng chiếc găng ở Ảnh 1 rồi đặt cạnh. Có giống cùng một bộ đồ không? Có hoa văn nào trên ngón không? Ngón có phải khối vuông không? Sai một điểm thì vẽ lại từ đầu.
+CHÁY THÀNH THAN (khung 5 tới 8): CẢ bàn tay KỂ CẢ ĐẦU HỔ và vành gai cùng sậm dần thành than xám đen, không để đầu hổ vàng trong khi ngón đã đen. Khung 5: quẻ và khe giáp cháy đỏ rực. Khung 6: vuốt nứt, mảnh đầu tiên rơi. Khung 7: giáp ngón vỡ rời. Khung 8: còn đầu hổ than mắt đỏ. Khung 9: mảnh vụn và tàn lửa.
+Cả 9 khung cùng một bàn tay, cùng cỡ, cùng chỗ trong ô. Nền xanh lá phẳng #00B140.
+
+TỰ KIỂM TRƯỚC KHI XUẤT: đủ 5 ngón, ngón nào cũng có vuốt nhọn chưa? Nhìn nhỏ lại có còn giống xúc xích không? Năm quẻ có rõ không? Đầu hổ có đen cùng lúc với ngón không? Sai một điểm thì sửa rồi mới xuất.
 ```
 
 ## 1. Q vòng niệm châu (vẽ lại cho khớp chuẩn) (Ảnh 2: `vfx_mau/E_dang_Q.png`)

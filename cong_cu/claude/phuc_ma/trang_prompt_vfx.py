@@ -9,22 +9,26 @@ NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh
 Z="TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có lõi vàng sáng và nhiều sợi như Ảnh 1 chưa, hay bị phẳng? Có chỗ nào mờ tràn ra ngoài viền không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất."
 D="""ĐỒNG (găng nhân vật chính): mặt phẳng #A67C3C, mép tối #5E4020, nét sáng mảnh #D9AE62, viền #14100E đen dày. Cấm bóng loáng như kim loại thật, cấm hoa văn li ti.
 """
-TAY="""Vẽ MỘT hình duy nhất, ảnh vuông 1254 x 1254: BÀN TAY ĐỒNG KHỔNG LỒ chụp xuống, mu bàn tay là ĐẦU HỔ. Không vẽ lửa, không chia ô.
+TAY="""SỬA tờ hiệu ứng ở ẢNH 2: BÀN TAY ĐỒNG ĐẦU HỔ, 9 khung, lưới 3 x 3, ảnh vuông 1254 x 1254.
 
-ẢNH 1 là CHUẨN NÉT: găng đồng của nhân vật chính, phóng to. Hãy tưởng tượng chính họa sĩ đó vẽ chiếc găng này phóng lớn, xòe 5 ngón chỉ xuống. Cùng cách tô, cùng độ đơn giản, cùng viền đen dày.
-ẢNH 2 chỉ là BÓNG ĐEN để lấy dáng và vị trí. Mọi chi tiết bên trong tự vẽ theo nét Ảnh 1.
+GIỮ NGUYÊN của Ảnh 2: nét vẽ (viền đen dày, tô mảng), lửa, đầu hổ, đai cổ tay, vành gai, dải lụa, bố cục và thứ tự 9 khung, nền xanh lá.
+CHỈ THIẾT KẾ LẠI NĂM NGÓN TAY và MU BÀN TAY. Ngón hiện giờ trơn, đầu tròn, trông như xúc xích: bỏ hẳn.
+ẢNH 1 là găng đồng của nhân vật chính: lấy hoa văn quẻ bát quái và kiểu giáp của nó.
 
-1. NGÓN TAY: đúng 5 ngón xòe quạt, chỉ xuống dưới. Mỗi ngón là 3 KHỐI ĐỒNG vuông cạnh bo nối nhau, y như các đốt ngón của găng ở Ảnh 1. Khe giữa hai khối đen dày. Mặt khối để TRƠN hoàn toàn. Đầu ngón là khối vuông bo góc, KHÔNG phải ống tròn.
-2. TÔ ĐỒNG: mặt chính phẳng #A67C3C, mép tối #5E4020, một nét sáng mảnh #D9AE62 ở cạnh trên, vài vết sờn nhỏ bằng cọ như Ảnh 1. Hết. Không bóng loáng, không phản chiếu.
-3. VIỀN ĐEN #14100E, dày, liền nét quanh cả hình và quanh từng khối, dày như viền găng Ảnh 1. Không viền vàng, không vệt sáng.
-4. ĐẦU HỔ kiểu hoạt hình, cùng kiểu với găng: khối to, ít chi tiết. Mặt ghép từ khoảng 10 mảng đồng lớn, mày dày xếch, mõm vuông, miệng há đen, 4 răng nanh to màu ngà #E6D3A0, mắt là hai mảng đỏ cam phẳng. 5 vằn đen to trên trán và má. Tai tròn ngắn.
-5. CỔ TAY là đai đồng trơn có một hàng 5 đinh to. Sau đai là vành đồng dày nửa vòng, 5 gai nhọn lớn, trơn.
-6. HAI DẢI LỤA đỏ #B03A2E bay hai bên, mỗi dải 3 tông, viền đen dày, đuôi nhọn.
+NGÓN TAY MỚI, là móng hổ bọc giáp:
+1. ĐẦU NGÓN là VUỐT HỔ bằng đồng: to, cong, nhọn hoắt chỉ xuống dưới, dài bằng một phần ba ngón, có một cạnh gờ chạy giữa chia vuốt thành mặt sáng và mặt tối. Không đầu ngón nào tròn.
+2. ĐỐT GIỮA là tấm giáp đồng GÓC CẠNH hình lục giác dài, mép vát, không phải khúc tròn. Trên mặt khắc MỘT QUẺ BÁT QUÁI gồm 3 vạch ngang đen đậm, to, rõ như trên găng ở Ảnh 1. Mỗi ngón một quẻ khác nhau: vạch liền hoặc vạch đứt đôi.
+3. ĐỐT GỐC là tấm giáp thứ hai chồng mép lên đốt giữa như vảy, mép dưới nhọn hình chữ V, có một đinh tán to ở giữa.
+4. Giữa các tấm giáp lộ lớp da đen của găng, như khe găng ở Ảnh 1.
+5. DÁNG: ngón gập khớp rõ, gốc to, thon dần về vuốt. Ngón cái ngắn, mập, tách xa và chĩa ngang hơn bốn ngón kia. Các ngón dài ngắn khác nhau, ngón giữa dài nhất.
+6. MU BÀN TAY dưới cằm hổ: một tấm giáp đồng hình quạt viền gờ nổi, khắc nét lửa xoắn to hai bên, đối xứng.
 
-CẤM TUYỆT ĐỐI: hoa văn chạm khắc, vòng nhẫn trên ngón, ngón hình ống, lông vẽ từng sợi, mặt hổ tả thực, chuyển màu mịn, ánh kim loại thật.
-NỀN xanh lá phẳng #00B140.
+HOA VĂN chỉ gồm quẻ, đinh tán và hai nét lửa xoắn kể trên: to, đậm, ít, nhìn từ xa vẫn đọc được. Cấm hoa văn li ti, cấm vòng nhẫn, cấm bóng loáng, cấm chuyển màu mịn. Đồng vẫn 3 tông: #A67C3C, #5E4020, #D9AE62. Viền đen #14100E dày.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: thu hình này nhỏ bằng chiếc găng ở Ảnh 1 rồi đặt cạnh. Có giống cùng một bộ đồ không? Có hoa văn nào trên ngón không? Ngón có phải khối vuông không? Sai một điểm thì vẽ lại từ đầu."""
+CHÁY THÀNH THAN (khung 5 tới 8): CẢ bàn tay KỂ CẢ ĐẦU HỔ và vành gai cùng sậm dần thành than xám đen, không để đầu hổ vàng trong khi ngón đã đen. Khung 5: quẻ và khe giáp cháy đỏ rực. Khung 6: vuốt nứt, mảnh đầu tiên rơi. Khung 7: giáp ngón vỡ rời. Khung 8: còn đầu hổ than mắt đỏ. Khung 9: mảnh vụn và tàn lửa.
+Cả 9 khung cùng một bàn tay, cùng cỡ, cùng chỗ trong ô. Nền xanh lá phẳng #00B140.
+
+TỰ KIỂM TRƯỚC KHI XUẤT: đủ 5 ngón, ngón nào cũng có vuốt nhọn chưa? Nhìn nhỏ lại có còn giống xúc xích không? Năm quẻ có rõ không? Đầu hổ có đen cùng lúc với ngón không? Sai một điểm thì sửa rồi mới xuất."""
 S=[
 ("Q vòng niệm châu (vẽ lại cho khớp chuẩn)","E_dang_Q.png","Vẽ MỘT tờ hiệu ứng chiêu: VÒNG NIỆM CHÂU ĐỒNG bọc lửa, lưới 3 cột x 3 hàng, 9 ô đều nhau.",D+"""GIỮ NGUYÊN hạt châu, dây đỏ, vị trí, cỡ và thứ tự khung như Ảnh 2. CHỈ vẽ lại LỬA và CHỚP NỔ theo nét Ảnh 1 (lửa trong Ảnh 2 bị phẳng và gấp khúc như sét).
 Vòng nhìn chéo từ trên, bầu dục dẹt, tâm đúng giữa ô, lòng trống. Lửa là các lưỡi dài cong ôm theo chiều xoay, không phủ kín hạt.
@@ -69,14 +73,14 @@ Hàng 2, MÁU BỐC HƠI: cụm 3 lưỡi máu mảnh bốc thẳng lên như ng
 Hàng 3, VẾT CÀO 4 móng, vòng cung quét sang phải: (1) bốn vệt ngắn mảnh (2) bốn vệt dài nhất, tách rời nhau rõ (3) bắt đầu đứt (4) mảnh vụn nhọn.
 Hàng 4, ĐẬP ĐẤT, nằm phẳng, nhìn chéo từ trên nên dẹt: (1) chớp máu ở tâm, vài khe nứt (2) lớn nhất: khe nứt đỏ tỏa ra nhiều nhánh, máu bắn thành lưỡi nhọn, vài tảng đá (3) máu rơi xuống, còn khe nứt (4) khe nứt sẫm sắp tắt. Không vẽ nền đất."""),
 ]
-md="# PROMPT VFX PHỤC MA, NÉT TÔ MẢNG (sinh từ cong_cu/claude/phuc_ma/trang_prompt_vfx.py)\nẢnh 1 mọi tờ: `CHUAN_VFX.png` (chủ game chốt 02/01/2027).\n\n## X bàn tay, bước 1 (Ảnh 1 `vfx_mau/P_net_dong_main.png`, Ảnh 2 `vfx_mau/T_bong_ban_tay.png`)\n```\n"+TAY+"\n```\n"
+md="# PROMPT VFX PHỤC MA, NÉT TÔ MẢNG (sinh từ cong_cu/claude/phuc_ma/trang_prompt_vfx.py)\nẢnh 1 mọi tờ: `CHUAN_VFX.png` (chủ game chốt 02/01/2027).\n\n## X bàn tay vuốt hổ (Ảnh 1 `vfx_mau/P_net_dong_main.png`, Ảnh 2 `vfx_mau/U_tay_X_sua.png`)\n```\n"+TAY+"\n```\n"
 def b64(f,nho={}):
   if f not in nho:
     import io;from PIL import Image;o=io.BytesIO();Image.open(R+'vfx_mau/'+f).convert('RGB').save(o,'JPEG',quality=93,subsampling=0);nho[f]='data:image/jpeg;base64,'+base64.b64encode(o.getvalue()).decode()
   return nho[f]
 def the(t,anh,p):
   return f'<section><h2>{t}</h2>'+''.join(f'<p>{a}:</p><img src="{b64(f)}">' for a,f in anh)+f'<pre>{html.escape(p)}</pre><button onclick="const r=document.createRange();r.selectNodeContents(this.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);let k=0;try{{k=document.execCommand(\'copy\')}}catch(e){{}}this.textContent=k?\'Đã chép\':\'Giữ chữ đang chọn để chép\'">Chép prompt</button></section>'
-h='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Prompt VFX Phục Ma</title><style>body{background:#16131b;color:#eee;font:16px/1.5 system-ui;margin:0 auto;max-width:860px;padding:14px}img{width:100%;max-width:340px;border-radius:6px}pre{white-space:pre-wrap;background:#221e2a;padding:12px;border-radius:6px;font-size:14px;max-height:260px;overflow:auto}button{background:#c9822f;color:#160d04;border:0;border-radius:6px;padding:12px 18px;font-size:16px;font-weight:700}section{border-top:1px solid #444;padding:16px 0}</style><h1>Prompt VFX Phục Ma</h1><p>Tờ bàn tay X có ảnh kèm riêng ghi ngay trong tờ. Các tờ còn lại kèm 2 ảnh: Ảnh 1 chung (dưới đây) và Ảnh 2 trong từng tờ. Nhấn giữ ảnh để lưu.</p><h3>Ảnh 1 · chuẩn nét</h3><img src="'+b64('../CHUAN_VFX.png')+'">'+the('X · bàn tay, bước 1: một hình đứng yên',[('Ảnh 1, nét đồng','P_net_dong_main.png'),('Ảnh 2, bóng dáng','T_bong_ban_tay.png')],TAY)
+h='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Prompt VFX Phục Ma</title><style>body{background:#16131b;color:#eee;font:16px/1.5 system-ui;margin:0 auto;max-width:860px;padding:14px}img{width:100%;max-width:340px;border-radius:6px}pre{white-space:pre-wrap;background:#221e2a;padding:12px;border-radius:6px;font-size:14px;max-height:260px;overflow:auto}button{background:#c9822f;color:#160d04;border:0;border-radius:6px;padding:12px 18px;font-size:16px;font-weight:700}section{border-top:1px solid #444;padding:16px 0}</style><h1>Prompt VFX Phục Ma</h1><p>Tờ bàn tay X có ảnh kèm riêng ghi ngay trong tờ. Các tờ còn lại kèm 2 ảnh: Ảnh 1 chung (dưới đây) và Ảnh 2 trong từng tờ. Nhấn giữ ảnh để lưu.</p><h3>Ảnh 1 · chuẩn nét</h3><img src="'+b64('../CHUAN_VFX.png')+'">'+the('X · bàn tay vuốt hổ, khắc quẻ',[('Ảnh 1, găng main','P_net_dong_main.png'),('Ảnh 2, tờ cần sửa','U_tay_X_sua.png')],TAY)
 for n,(t,f,a,b) in enumerate(S,1):
   p=f"{a}\n\n{C}\n\n{b}\n\n{Z}";md+=f"\n## {n}. {t} (Ảnh 2: `vfx_mau/{f}`)\n```\n{p}\n```\n"
   h+=the(f'{n}. {t}',[('Ảnh 2',f)],p)

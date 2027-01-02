@@ -2,7 +2,7 @@
 import os,numpy as np
 from PIL import Image
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'
-v=np.asarray(Image.open(R+'nguon/khoa_art/ung_vien/vfx_X_tay_1.webp').convert('RGB')).astype(float)
+v=np.asarray(Image.open(R+'nguon/khoa_art/ung_vien/vfx_X_tay_3.webp').convert('RGB')).astype(float)
 g=v[...,1]-np.maximum(v[...,0],v[...,2]);al=np.clip(1-(g-25)/70,0,1)
 v[...,1]=np.where(al<1,np.minimum(v[...,1],np.maximum(v[...,0],v[...,2])),v[...,1])
 i=Image.fromarray(np.dstack([v,al*255]).astype('uint8'));O=Image.new('RGBA',(1536,1536));n=int(512*1.04)
