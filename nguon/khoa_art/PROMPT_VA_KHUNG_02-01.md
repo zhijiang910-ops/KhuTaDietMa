@@ -125,3 +125,17 @@ LUẬT, số nhỏ thắng số lớn:
 
 Vẽ xong tự soi từng ô: cỡ đầu, đường đất, chân nào ở trước, đủ hai tay hai chân, đủ đồ nhận dạng, có chạm mép ô không. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.
 ```
+
+## Hung Thi vươn vuốt nện đất, CHỈ sửa bàn tay khung 1-3 (02/01). Kèm khung_moi/hung_thi/02_Vuon_vuot_nen_dat_4_khung.png + mau/hung_thi_tay.png
+```
+Ảnh 1 là tấm 4 khung "Vươn vuốt nện đất" của "Hung Thi Tướng Quân", tôi đã duyệt người, dáng, cỡ, nét. Ảnh 2 là bàn tay đột biến của nó phóng to, hai góc nhìn. Vẽ lại y nguyên ảnh 1, không đổi người, dáng, cỡ, chỗ đứng, mũ, giáp, xích, tim, áo, chân, màu, nét.
+
+CHỈ VẼ LẠI BÀN TAY ĐỘT BIẾN (tay bên PHẢI ảnh, da tím hồng, móng đen) ở khung 1, 2, 3. Lỗi: ba khung đó chỉ có 3 ngón. Vẽ thành ĐÚNG 5 NGÓN: ngón cái + bốn ngón dài, mỗi ngón một móng đen cong nhọn, năm ngón tách rời, nhìn đếm được đủ 5. Giữ cỡ bàn tay, giữ hướng vươn của cánh tay, giữ gai đen và hai khối đỏ ở cẳng tay.
+- Khung 1: tay giơ ngang đầu, năm ngón xòe cong như móng chim.
+- Khung 2: tay giơ cao hơn đầu, năm ngón xòe cong, sắp bổ xuống.
+- Khung 3: tay đang giáng xuống, năm ngón xòe chúc xuống đất.
+- Khung 4: đã đúng 5 ngón, chép nguyên.
+
+Lưới 2 cột x 2 hàng như ảnh 1, không chạm mép ô, nền xám trơn #808080, không kẻ ô, không bóng đổ, không hiệu ứng.
+Vẽ xong đếm móng đen từng khung: 5, 5, 5, 5. Sai thì vẽ lại.
+```

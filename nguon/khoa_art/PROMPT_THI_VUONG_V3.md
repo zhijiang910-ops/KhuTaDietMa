@@ -7,7 +7,7 @@
 
 HAI BÀN TAY XƯƠNG, quan trọng nhất: cả hai tay đều là ngón XƯƠNG thon dài, từng đốt nối nhau, vạch khớp rõ, khe hở giữa các ngón, y như ảnh 2. Mỗi tay ĐÚNG 5 ngón, mỗi ngón một vuốt đỏ nhọn. Thấy mu hoặc cạnh bàn tay. CẤM ngón tròn mập, lòng bàn tay có thịt, nắm đấm như tay người.
 
-GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. Mặt quay PHẢI.
+GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. VẾT CŨ đúng chỗ như ảnh 1: vành mũ mẻ một miếng bên trái lá bùa, đầu lâu nứt ở trán, mặt quỷ nứt góc trên bên phải, vạt xương bên phải sứt góc dưới. Mặt quay PHẢI.
 LÁ BÙA 敕令 che giữa mặt như ảnh 1, KHÔNG thấy mắt.
 
 CỠ: bốn khung cùng một cỡ, đầu bằng nhau, cúi hay quỵ không vẽ nhỏ lại. Khi đứng thẳng người cao khoảng 80% chiều cao ô. Hai khung cùng hàng đứng chung một mặt đất. Không chạm mép ô, không lấn sang ô bên. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng.
@@ -28,7 +28,7 @@ Vẽ xong đếm từng khung: tay trái 5 vuốt, tay phải 5 vuốt, khung 2 
 
 HAI BÀN TAY XƯƠNG, quan trọng nhất: cả hai tay đều là ngón XƯƠNG thon dài, từng đốt nối nhau, vạch khớp rõ, khe hở giữa các ngón, y như ảnh 2. Mỗi tay ĐÚNG 5 ngón, mỗi ngón một vuốt đỏ nhọn. Thấy mu hoặc cạnh bàn tay. CẤM ngón tròn mập, lòng bàn tay có thịt, nắm đấm như tay người.
 
-GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. Mặt quay PHẢI.
+GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. VẾT CŨ đúng chỗ như ảnh 1: vành mũ mẻ một miếng bên trái lá bùa, đầu lâu nứt ở trán, mặt quỷ nứt góc trên bên phải, vạt xương bên phải sứt góc dưới. Mặt quay PHẢI.
 LÁ BÙA 敕令 che giữa mặt như ảnh 1, KHÔNG thấy mắt.
 
 CỠ: bốn khung cùng một cỡ, đầu bằng nhau, cúi hay quỵ không vẽ nhỏ lại. Khi đứng thẳng người cao khoảng 80% chiều cao ô. Hai khung cùng hàng đứng chung một mặt đất. Không chạm mép ô, không lấn sang ô bên. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng.
@@ -48,7 +48,7 @@ Vẽ xong đếm từng khung: tay trái 5 vuốt, tay phải 5 vuốt. Sai thì
 
 HAI BÀN TAY XƯƠNG, quan trọng nhất: cả hai tay đều là ngón XƯƠNG thon dài, từng đốt nối nhau, vạch khớp rõ, khe hở giữa các ngón, y như ảnh 2. Mỗi tay ĐÚNG 5 ngón, mỗi ngón một vuốt đỏ nhọn. Thấy mu hoặc cạnh bàn tay. CẤM ngón tròn mập, lòng bàn tay có thịt, nắm đấm như tay người.
 
-GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. Mặt quay PHẢI.
+GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. VẾT CŨ đúng chỗ như ảnh 1: vành mũ mẻ một miếng bên trái lá bùa, đầu lâu nứt ở trán, mặt quỷ nứt góc trên bên phải, vạt xương bên phải sứt góc dưới. Mặt quay PHẢI.
 LÁ BÙA 敕令 dán ở mũ, che mặt. KHÔNG thấy mắt, kể cả khi bùa bị hất lên. Lúc há miệng thì lộ hàm sọ răng nhọn như ảnh 3.
 
 CỠ: bốn khung cùng một cỡ, đầu bằng nhau, cúi hay quỵ không vẽ nhỏ lại. Khi đứng thẳng người cao khoảng 80% chiều cao ô. Hai khung cùng hàng đứng chung một mặt đất. Không chạm mép ô, không lấn sang ô bên. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng.
@@ -68,7 +68,7 @@ Vẽ xong đếm từng khung: tay trái 5 vuốt, tay phải 5 vuốt. Sai thì
 
 HAI BÀN TAY XƯƠNG, quan trọng nhất: cả hai tay đều là ngón XƯƠNG thon dài, từng đốt nối nhau, vạch khớp rõ, khe hở giữa các ngón, y như ảnh 2. Mỗi tay ĐÚNG 5 ngón, mỗi ngón một vuốt đỏ nhọn. Thấy mu hoặc cạnh bàn tay. CẤM ngón tròn mập, lòng bàn tay có thịt, nắm đấm như tay người.
 
-GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. Mặt quay PHẢI.
+GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. VẾT CŨ đúng chỗ như ảnh 1: vành mũ mẻ một miếng bên trái lá bùa, đầu lâu nứt ở trán, mặt quỷ nứt góc trên bên phải, vạt xương bên phải sứt góc dưới. Mặt quay PHẢI.
 LÁ BÙA 敕令 dán ở mũ, che mặt. KHÔNG thấy mắt, kể cả khi bùa bị hất lên. Lúc há miệng thì lộ hàm sọ răng nhọn như ảnh 3.
 
 CỠ: bốn khung cùng một cỡ, đầu bằng nhau, cúi hay quỵ không vẽ nhỏ lại. Khi đứng thẳng người cao khoảng 80% chiều cao ô. Hai khung cùng hàng đứng chung một mặt đất. Không chạm mép ô, không lấn sang ô bên. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng.
@@ -88,7 +88,7 @@ Vẽ xong đếm từng khung: tay trái 5 vuốt, tay phải 5 vuốt. Sai thì
 
 HAI BÀN TAY XƯƠNG, quan trọng nhất: cả hai tay đều là ngón XƯƠNG thon dài, từng đốt nối nhau, vạch khớp rõ, khe hở giữa các ngón, y như ảnh 2. Mỗi tay ĐÚNG 5 ngón, mỗi ngón một vuốt đỏ nhọn. Thấy mu hoặc cạnh bàn tay. CẤM ngón tròn mập, lòng bàn tay có thịt, nắm đấm như tay người.
 
-GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. Mặt quay PHẢI.
+GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. VẾT CŨ đúng chỗ như ảnh 1: vành mũ mẻ một miếng bên trái lá bùa, đầu lâu nứt ở trán, mặt quỷ nứt góc trên bên phải, vạt xương bên phải sứt góc dưới. Mặt quay PHẢI.
 LÁ BÙA 敕令 che giữa mặt như ảnh 1, KHÔNG thấy mắt.
 
 CỠ: bốn khung cùng một cỡ, đầu bằng nhau, cúi hay quỵ không vẽ nhỏ lại. Khi đứng thẳng người cao khoảng 80% chiều cao ô. Hai khung cùng hàng đứng chung một mặt đất. Không chạm mép ô, không lấn sang ô bên. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng.
@@ -108,7 +108,7 @@ Vẽ xong đếm từng khung: tay trái 5 vuốt, tay phải 5 vuốt. Sai thì
 
 HAI BÀN TAY XƯƠNG, quan trọng nhất: cả hai tay đều là ngón XƯƠNG thon dài, từng đốt nối nhau, vạch khớp rõ, khe hở giữa các ngón, y như ảnh 2. Mỗi tay ĐÚNG 5 ngón, mỗi ngón một vuốt đỏ nhọn. Thấy mu hoặc cạnh bàn tay. CẤM ngón tròn mập, lòng bàn tay có thịt, nắm đấm như tay người.
 
-GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. Mặt quay PHẢI.
+GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. VẾT CŨ đúng chỗ như ảnh 1: vành mũ mẻ một miếng bên trái lá bùa, đầu lâu nứt ở trán, mặt quỷ nứt góc trên bên phải, vạt xương bên phải sứt góc dưới. Mặt quay PHẢI.
 LÁ BÙA 敕令: khung 1 còn dán trên mặt nên KHÔNG thấy mắt. Từ khung 2 mặt lộ hẳn như ảnh 3: hai mắt đỏ dưới vành mũ, mặt sọ, hai mẩu bùa vàng còn dính ở vành mũ.
 
 CỠ: bốn khung cùng một cỡ, đầu bằng nhau, cúi hay quỵ không vẽ nhỏ lại. Khi đứng thẳng người cao khoảng 80% chiều cao ô. Hai khung cùng hàng đứng chung một mặt đất. Không chạm mép ô, không lấn sang ô bên. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng ngoài than và tro.
