@@ -8,4 +8,4 @@
  "ma_nu": {"cao": 119, "vai": "linh"},
  "thu_linh": {"cao": 154, "vai": "thu linh", "cho": true},
  "hung_thi": {"cao": 154, "vai": "thu linh", "cho": true},
- "thi_vuong": {"cao": 193, "sang": 0.72, "vai": "trum map", "cho": true}}
+ "thi_vuong": {"cao": 193, "sang": 0.72, "vien": "#d63e30", "vien_dam": 0.8, "vai": "trum map", "cho": true}}
