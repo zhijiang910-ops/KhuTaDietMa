@@ -84,7 +84,7 @@ Vẽ xong đếm vuốt đỏ từng khung: mỗi khung đủ 5. Sai thì vẽ l
 TAY VUỐT (tay bên PHẢI ảnh): chép Y NGUYÊN bàn tay trong ảnh 1, mu bàn tay hướng lên, ĐÚNG NĂM NGÓN tách rời, mỗi đầu ngón một vuốt đỏ sẫm. Chỉ xoay cả bàn tay theo cánh tay, không đổi sang nắm đấm, không lật lòng bàn tay. Lá bùa bị MẮC VÀO ĐẦU VUỐT chứ không nắm trong tay.
 TAY THƯỜNG (tay bên TRÁI ảnh): nhỏ hơn, không vuốt đỏ. Hai tay không đổi bên.
 GIỮ ĐỦ: mũ vành xương mẻ một chỗ, đầu lâu và tua đỏ bay về TRÁI, áo đỏ viền hồi văn, yếm đen hoa văn tròn, HAI vạt màu xương dưới yếm, hài đế trắng. Mặt quay PHẢI.
-MẶT: khung 1 còn bùa, không thấy mắt. Khung 2, 3, 4 mất bùa, mũ và mặt giống Y ảnh 2: mũ thấp hai vành xương, hai mẩu giấy vàng, khe mắt đỏ dưới vành mũ, hàm sọ há.
+MẶT: khung 1 còn bùa, không thấy mắt. Khung 2, 3, 4 mất bùa, mũ và mặt giống Y ảnh 2: mũ thấp hai vành xương, hai mẩu giấy vàng, hai khe mắt đỏ hẹp nằm trên băng mũ giữa hai vành, hàm sọ há rộng.
 Cỡ đầu và người bằng ảnh 1, cúi hay quỵ không vẽ nhỏ lại. Mặt đất cùng một đường ở mỗi hàng, không chạm mép ô. Nền xám trơn #808080, không kẻ ô, không bóng đổ, không hiệu ứng.
 
 4 KHUNG:
