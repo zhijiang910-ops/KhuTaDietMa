@@ -205,7 +205,7 @@ Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2
 4. Xong hết giao diện mới thử 3D Mao Sơn (`nguon/thu_3d/PROMPT.md`).
 5. Chưa kiểm: iPhone thật, FPS máy thật sau khi tăng bầy quái (`CAI_CFG.ep`).
 
-**Thi Vương MẪU V3 ĐÃ KHÓA (02/01, chủ game bỏ hết bản cũ, kể cả tấm 1):** `khoa_art/mau/thi_vuong.png`, giữ đầu như hình gốc (42 px trong trận; đã thử phóng 50 px, bỏ). Khác bản cũ: HAI tay đều xương, mỗi tay đủ 5 vuốt đỏ; yếm mặt quỷ; cuống tua là đốt xương. Prompt 6 tấm khung: `khoa_art/PROMPT_THI_VUONG_V3.md`. Chưa có khung nào. Tấm xé bùa NHÓN hai ngón (cái + trỏ); còn bùa thì không thấy mắt. Mọi ghi chú cũ về khung Thi Vương ở trên hết hiệu lực.
+**Thi Vương MẪU V3 ĐÃ KHÓA (02/01, chủ game bỏ hết bản cũ, kể cả tấm 1):** `khoa_art/mau/thi_vuong.png`, giữ đầu như hình gốc (42 px trong trận; đã thử phóng 50 px, bỏ). Khác bản cũ: HAI tay đều xương, mỗi tay đủ 5 vuốt đỏ; yếm mặt quỷ; cuống tua là đốt xương. Hình kèm và prompt tấm 2-5: `khoa_art/gui_ve_thi_vuong/`. Chưa có khung nào. Tấm xé bùa NHÓN hai ngón (cái + trỏ); còn bùa thì không thấy mắt. Mọi ghi chú cũ về khung Thi Vương ở trên hết hiệu lực.
 
 **SOÁT CẢ BỘ 02/01 (art + cỡ):** 9 mẫu đạt viền 0,88-1,88 px, cỡ theo `co.json`. Thi Vương đã có vết cũ (mũ mẻ, sọ nứt, mặt quỷ nứt, vạt xương phải sứt), bản chủ game gửi lại là MẪU CUỐI. Khung đã nhận:
 - ĐẠT, chỉ chỉnh cỡ từng khung lúc ráp (`do_khung.py` ghi hệ số): Âm Binh, Kẻ Dắt Xác, Ma Nữ, Vại Ma, Tiểu Cương Thi, Sư Tử Đá (tấm 1 nhỏ 10%, tấm 3 to 10%; khung 1.4 thiếu chuông), Hung Thi tấm 1 và 4.
