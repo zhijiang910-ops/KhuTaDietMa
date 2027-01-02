@@ -149,7 +149,7 @@ Chỉ giữ main và tiểu cương thi mới. Ba cửa, mỗi con phải qua th
 3. **Khung động tác** chỉ làm cho con đã khóa. Con đầu tiên phải chạy thử trong game cạnh main và được duyệt rồi mới làm khung các con sau.
 Vẽ hai con thử trước: Kẻ Dắt Xác (dễ) và Huyết Thi Vương (khó nhất). Hai con này chưa chốt thì chưa vẽ sáu con còn lại.
 ### VFX ĐỔI HẾT SANG NÉT MAIN (chủ game 02/01/2027, đè luật "VFX không vẽ theo nét nhân vật")
-Cả dàn VFX vẽ lại theo nét main: viền sẫm cùng tông, mảnh hơn viền nhân vật, tô 3 tông, mảng đặc, không quầng sáng. Cấm để hai nét lẫn nhau trong game: thay một lần cả dàn. Thứ tự: tờ mẫu (`nguon/khoa_art/PROMPT_VFX_MAU.md`) -> chủ game chốt -> khóa làm chuẩn bộ 2 mới -> vẽ hết. Chưa chốt tờ mẫu thì chưa vẽ tờ nào khác, game giữ VFX cũ.
+Cả dàn VFX vẽ lại theo nét main: viền sẫm cùng tông, mảnh hơn viền nhân vật, tô 3 tông, mảng đặc, không quầng sáng. Chủ game duyệt thay dần trên bản remake, tờ nào đạt thì thay tờ đó; bản phát hành phải đủ cả dàn. Thứ tự: tờ mẫu (`nguon/khoa_art/PROMPT_VFX_MAU.md`) -> chủ game chốt -> khóa làm chuẩn bộ 2 mới -> vẽ hết. **Nét đã chọn: tô mảng phẳng**, mẫu lửa `nguon/khoa_art/vfx_mau/C_net_lua.png`, mẫu máu `nguon/khoa_art/ung_vien/vfx_mau_2.webp`, mẫu đồng `nguon/khoa_art/ung_vien/vfx_Q_1.webp`. Mảng đặc che quái nên vệt ABC (đánh liên tục) phải mảnh và tan nhanh; chỉ chiêu lớn được to. Trước khi chốt ABC phải quay cảnh đông quái.
 ### VFX ĐỂ CHATGPT VẼ, CLAUDE KHÔNG VẼ BẰNG CODE (chủ game mắng 02/01/2027)
 Cần hiệu ứng mới thì viết prompt cho ChatGPT, không tự vẽ bằng canvas, không làm "tạm". Code chỉ đặt, xoay, chạy khung, mờ dần hình đã vẽ.
 ### SO VỚI MAIN LUÔN ĐÚNG TỈ LỆ QUY ƯỚC (chủ game 02/01/2027)
