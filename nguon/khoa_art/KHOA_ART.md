@@ -17,7 +17,7 @@ Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền 
 
 ## Soát 02/01/2027
 **Vẽ lại, đang trong game (mẫu trước, khung sau), khoảng 104 khung:** Hung Thi 25 (mẫu đã khóa), Sư Tử Đá 19, Ma Nữ 12, Kẻ Dắt Xác 12, Cương Thi 12, Vại Ma 12, Người Giấy 12.
-**Đạt:** main, Thủ Lĩnh Âm Binh (đang sửa 4 khung đi), Doanh Câu.
+**Đạt:** main, Doanh Câu, Thủ Lĩnh Âm Binh theo tấm khung bản B (viền 78%, đang sửa 4 khung đi; ảnh `_CHOT` cũ chỉ 56% nên KHÔNG dùng làm chuẩn nét).
 **Sửa mẫu, chưa có khung nên chưa gấp:** Hậu Khanh, Hạn Bạt, Tướng Thần (bớt hoa văn, mặt và đầu to hơn).
 **Mẫu cũ chưa dùng, vẽ lại nếu lấy ra dùng:** Đèn Lồng, Ván Quan Tài, Ma Nón, Thi Quan.
 **Bộ 2:** Phục Ma, quái, trùm đạt. Ba phái kia còn hiệu ứng cũ, đổi khi remake từng phái.
