@@ -1,28 +1,35 @@
 # PROMPT VFX PHỤC MA, NÉT TÔ MẢNG (sinh từ cong_cu/claude/phuc_ma/trang_prompt_vfx.py)
 Ảnh 1 mọi tờ: `CHUAN_VFX.png` (chủ game chốt 02/01/2027).
 
-## X bàn tay vuốt hổ (Ảnh 1 `vfx_mau/P_net_dong_main.png`, Ảnh 2 `vfx_mau/U_tay_X_sua.png`)
+## X bàn tay Trấn Ngục Ấn (Ảnh 1 `vfx_mau/P_net_dong_main.png`, Ảnh 2 `vfx_mau/U_tay_X_sua.png`, Ảnh 3 `vfx_mau/F_dang_X_tay.png`)
 ```
-SỬA tờ hiệu ứng ở ẢNH 2: BÀN TAY ĐỒNG ĐẦU HỔ, 9 khung, lưới 3 x 3, ảnh vuông 1254 x 1254.
+Vẽ tờ hiệu ứng đại chiêu PHỤC MA TRẤN NGỤC ẤN: một BÀN TAY NGƯỜI khổng lồ bằng đồng từ trời ÁP XUỐNG đất như đóng ấn. Lưới 3 x 3, 9 khung, ảnh vuông 1254 x 1254.
 
-GIỮ NGUYÊN của Ảnh 2: nét vẽ (viền đen dày, tô mảng), lửa, đầu hổ, đai cổ tay, vành gai, dải lụa, bố cục và thứ tự 9 khung, nền xanh lá.
-CHỈ THIẾT KẾ LẠI NĂM NGÓN TAY và MU BÀN TAY. Ngón hiện giờ trơn, đầu tròn, trông như xúc xích: bỏ hẳn.
-ẢNH 1 là găng đồng của nhân vật chính: lấy hoa văn quẻ bát quái và kiểu giáp của nó.
+ẢNH 3 là THIẾT KẾ GỐC của chiêu, phải giữ: bàn tay người 5 ngón xòe ép xuống, đầu hổ gầm trên mu bàn tay, đai cổ tay, vành hào quang gai, hai dải lụa đỏ, ngón tay có đai hoa văn, thứ tự 9 khung.
+ẢNH 2 là NÉT VẼ phải dùng: viền đen dày, tô mảng, lửa có viền. Lấy nét của Ảnh 2 vẽ lại thiết kế của Ảnh 3.
+ẢNH 1 là găng đồng của nhân vật chính: màu đồng, kiểu đốt giáp, quẻ bát quái khắc to.
 
-NGÓN TAY MỚI, là móng hổ bọc giáp:
-1. ĐẦU NGÓN là VUỐT HỔ bằng đồng: to, cong, nhọn hoắt chỉ xuống dưới, dài bằng một phần ba ngón, có một cạnh gờ chạy giữa chia vuốt thành mặt sáng và mặt tối. Không đầu ngón nào tròn.
-2. ĐỐT GIỮA là tấm giáp đồng GÓC CẠNH hình lục giác dài, mép vát, không phải khúc tròn. Trên mặt khắc MỘT QUẺ BÁT QUÁI gồm 3 vạch ngang đen đậm, to, rõ như trên găng ở Ảnh 1. Mỗi ngón một quẻ khác nhau: vạch liền hoặc vạch đứt đôi.
-3. ĐỐT GỐC là tấm giáp thứ hai chồng mép lên đốt giữa như vảy, mép dưới nhọn hình chữ V, có một đinh tán to ở giữa.
-4. Giữa các tấm giáp lộ lớp da đen của găng, như khe găng ở Ảnh 1.
-5. DÁNG: ngón gập khớp rõ, gốc to, thon dần về vuốt. Ngón cái ngắn, mập, tách xa và chĩa ngang hơn bốn ngón kia. Các ngón dài ngắn khác nhau, ngón giữa dài nhất.
-6. MU BÀN TAY dưới cằm hổ: một tấm giáp đồng hình quạt viền gờ nổi, khắc nét lửa xoắn to hai bên, đối xứng.
+NGÓN TAY (Ảnh 2 vẽ hỏng chỗ này: trơn, tròn đều, như xúc xích):
+1. Là ngón tay NGƯỜI đeo giáp đồng. CẤM vuốt, cấm móng nhọn, cấm chân thú.
+2. Hình ngón thật: gốc to, thắt nhẹ ở khớp, phình ở đốt, đầu ngón bè ra và hơi dẹt vì đang ép xuống. Không phải ống tròn đều.
+3. Năm ngón khác nhau: ngón cái ngắn, mập, xòe ngang; ngón giữa dài nhất; ngón út nhỏ nhất.
+4. Đầu ngón: tấm đồng che móng, hình chữ nhật bo góc, có gờ viền nổi bao quanh.
+5. Đốt giữa: MỘT ĐAI HOA VĂN quấn ngang ngón như Ảnh 3, nhưng vẽ to và thưa: chỉ 2 tới 3 cuộn mây hoặc chữ hồi vuông, nét khắc đen đậm dày.
+6. Đốt gốc: khắc MỘT QUẺ BÁT QUÁI ba vạch đen to như găng ở Ảnh 1, mỗi ngón một quẻ.
+7. Giữa các đốt là khe đen dày, khớp chồng lên nhau như giáp.
 
-HOA VĂN chỉ gồm quẻ, đinh tán và hai nét lửa xoắn kể trên: to, đậm, ít, nhìn từ xa vẫn đọc được. Cấm hoa văn li ti, cấm vòng nhẫn, cấm bóng loáng, cấm chuyển màu mịn. Đồng vẫn 3 tông: #A67C3C, #5E4020, #D9AE62. Viền đen #14100E dày.
+MU BÀN TAY: tấm đồng rộng nối năm ngón với đầu hổ, mỗi bên một cuộn mây khắc to.
+ĐẦU HỔ, đai cổ tay, vành gai, dải lụa: vẽ như Ảnh 2.
+Hoa văn chỉ gồm những thứ kể trên, to, đậm, nhìn từ xa vẫn rõ. Cấm chạm khắc li ti, cấm bóng loáng, cấm chuyển màu mịn. Đồng 3 tông: #A67C3C, #5E4020, #D9AE62. Viền đen #14100E dày.
 
-CHÁY THÀNH THAN (khung 5 tới 8): CẢ bàn tay KỂ CẢ ĐẦU HỔ và vành gai cùng sậm dần thành than xám đen, không để đầu hổ vàng trong khi ngón đã đen. Khung 5: quẻ và khe giáp cháy đỏ rực. Khung 6: vuốt nứt, mảnh đầu tiên rơi. Khung 7: giáp ngón vỡ rời. Khung 8: còn đầu hổ than mắt đỏ. Khung 9: mảnh vụn và tàn lửa.
-Cả 9 khung cùng một bàn tay, cùng cỡ, cùng chỗ trong ô. Nền xanh lá phẳng #00B140.
+9 KHUNG, cùng một bàn tay, cùng cỡ, cùng chỗ trong ô:
+Hàng 1: (1) tay vừa hiện, ít lửa (2) đang giáng xuống, lửa bốc ngược lên (3) ÁP XUỐNG ĐẤT, lửa nhọn tóe ngang ra mọi phía từ dưới các ngón.
+Hàng 2: (1) tay đè yên, hoa văn và quẻ rực cam (2) CẢ bàn tay lẫn đầu hổ nguội thành than xám đen, hoa văn còn cháy đỏ (3) đầu các ngón bắt đầu vỡ.
+Hàng 3: (1) năm ngón vỡ vụn (2) còn đầu hổ than và cổ tay đang vỡ (3) vài mảnh than, tàn lửa.
+Đầu hổ phải sậm cùng lúc với ngón, không để vàng khi ngón đã đen.
+NỀN xanh lá phẳng #00B140 toàn tờ, không phải nền tối như Ảnh 3. Mỗi hình cách mép ô ít nhất 20 px. Không chữ số, không khung.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: đủ 5 ngón, ngón nào cũng có vuốt nhọn chưa? Nhìn nhỏ lại có còn giống xúc xích không? Năm quẻ có rõ không? Đầu hổ có đen cùng lúc với ngón không? Sai một điểm thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: nhìn có ra bàn tay người đang ép xuống không, hay ra xúc xích, ra chân thú? Hoa văn và quẻ có rõ không? Viền có đen dày như Ảnh 2 không? Sai thì sửa rồi mới xuất.
 ```
 
 ## 1. Q vòng niệm châu (vẽ lại cho khớp chuẩn) (Ảnh 2: `vfx_mau/E_dang_Q.png`)

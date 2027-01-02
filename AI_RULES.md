@@ -152,6 +152,8 @@ Vẽ hai con thử trước: Kẻ Dắt Xác (dễ) và Huyết Thi Vương (kh�
 Cả dàn VFX vẽ lại theo đúng tờ này: viền sẫm mảnh khép kín, rìa đỏ sẫm rộng, nhiều sợi thuôn dài, lõi vàng (lửa) hoặc sợi sáng (máu) chạy dọc thân, không quầng sáng tràn ra ngoài viền. Mọi prompt VFX kèm nó làm Ảnh 1; vật có đồng kèm thêm ảnh găng main. Tô phẳng như miếng dán cũng là SAI. Tờ nào đạt thì thay trên bản remake, phát hành phải đủ cả dàn. Mảng đặc che quái nên vệt ABC phải mảnh, tan nhanh; quay cảnh đông quái trước khi chốt ABC. `khoa_art.py kiem` canh file này.
 ### SAI NÉT LÀ LOẠI (chủ game 02/01/2027: "không đồng bộ thì loại, tao không chấp nhận sai")
 Tờ VFX nào về cũng phải soi PHÓNG TO cạnh găng và viền của main (không chỉ nhìn ảnh trận thu nhỏ), rồi mới phán. Loại ngay nếu: viền mỏng hoặc không đen ở vật đặc; kim loại bóng loáng, chuyển màu mịn; hoa văn khắc li ti; vệt sáng viền vàng quanh vật; lửa nhòe. Không nói "du di được". Vật có đồng thì prompt phải kèm `nguon/khoa_art/vfx_mau/P_net_dong_main.png` làm chuẩn. Tờ bị loại không vào game.
+### ĐỔI NÉT KHÔNG ĐỔI THIẾT KẾ (chủ game mắng 02/01/2027)
+Vẽ lại VFX là đổi NÉT. Hình dáng, vật thể, ý nghĩa chiêu giữ như bản gốc trong game. Trước khi viết prompt phải đọc tên và mô tả chiêu. Muốn đổi thiết kế thì hỏi trước, không tự chế (đã sai: biến bàn tay Trấn Ngục Ấn thành vuốt hổ).
 ### VFX ĐỂ CHATGPT VẼ, CLAUDE KHÔNG VẼ BẰNG CODE (chủ game mắng 02/01/2027)
 Cần hiệu ứng mới thì viết prompt cho ChatGPT, không tự vẽ bằng canvas, không làm "tạm". Code chỉ đặt, xoay, chạy khung, mờ dần hình đã vẽ.
 ### SO VỚI MAIN LUÔN ĐÚNG TỈ LỆ QUY ƯỚC (chủ game 02/01/2027)
