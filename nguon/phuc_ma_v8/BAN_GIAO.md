@@ -233,3 +233,4 @@ Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2
 - (02/01, mẫu chủ game gửi, đè mọi dòng tay máu/vuốt đen) Thi Vương tay XA đeo GĂNG VUỐT QUỶ (găng đen gân đỏ, vòng đồng, vuốt đỏ sẫm; mặt nạ đồng + ngọc đỏ trên MU tay), tay GẦN xương trắng. Ảnh gốc bị tươi, đã hạ bằng `ha_tuoi.py`, trả mặt quỷ lên yếm, bỏ sợi khói. Khung AI gửi về bị tươi thì chạy `ha_tuoi.py` rồi so mẫu.
 - (02/01, chủ game CHỐT) Yếm Thi Vương dùng HOA VĂN TRÒN cũ, bỏ mặt quỷ. Không chạy `mat_quy.py` cho con này nữa.
 - (02/01, chủ game) Mẫu Thi Vương còn sửa: lòi nhẹ cổ tay xương giữa tay áo và găng, thu găng còn ~85% (`PROMPT_0_SUA_CO_TAY.md`). Chờ hình rồi mới vẽ khung.
+- (02/01, CHỐT mẫu) Thi Vương = thân và cánh tay dài của mẫu cũ + găng vuốt quỷ cỡ to (ghép code), cổ tay xương bầu, mép găng da rách, yếm hoa văn tròn, tay gần vuốt đen. Bỏ bước `PROMPT_0_SUA_CO_TAY`.

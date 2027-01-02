@@ -9,8 +9,8 @@ Vẽ 4 khung của đúng nhân vật ảnh 1, mỗi khung đúng dáng một ô
 BÀN TAY quan trọng nhất: vẽ theo bàn tay chuẩn ở góc dưới ảnh 2. Tay xương có đốt, mỗi ngón liền từ cổ tay tới vuốt. Ảnh tay chuẩn đó chỉ để xem cấu tạo, màu thì theo ảnh 1. Đúng 5 ngón: ngón giữa (3) dài nhất, rồi áp út (4), trỏ (2), út (5), ngón cái (1) ngắn nhất và mọc tách ra từ gốc bàn tay. Hướng tay, độ xòe, lòng tay ngửa hay úp, vuốt cong lên hay cụp xuống đều theo sơ đồ và dòng chữ nhỏ đầu ô. Ngón khuất sau thân hay sau ngón khác thì để khuất. Cổ tay chui ra từ trong ống tay áo.
 
 HAI TAY KHÁC NHAU, khung nào cũng vậy:
-- Tay CAM trong sơ đồ đeo GĂNG VUỐT QUỶ y như ảnh 1: to hơn tay kia, găng đen nâu có gân đỏ, mỗi ngón có đốt xương trắng kẹp giữa hai vòng đồng, đầu ngón là vuốt dài đỏ sẫm bóng. MU BÀN TAY có mặt nạ đồng và viên ngọc đỏ. Giữa miệng tay áo và cổ găng luôn lộ một đoạn ngắn cổ tay XƯƠNG như ảnh 1. Khung nào thấy mu tay thì vẽ mặt nạ và ngọc; khung nào lòng tay quay ra hoặc ngửa lên thì mặt nạ và ngọc nằm phía sau, KHÔNG vẽ chúng lên lòng bàn tay.
-- Tay XANH là tay xương trắng trần, nhỏ hơn, vuốt màu xương, không găng, không máu.
+- Tay CAM trong sơ đồ đeo GĂNG VUỐT QUỶ y như ảnh 1: to hơn tay kia, găng đen nâu có gân đỏ, mỗi ngón có đốt xương trắng kẹp giữa hai vòng đồng, đầu ngón là vuốt dài đỏ sẫm bóng. MU BÀN TAY có mặt nạ đồng và viên ngọc đỏ. Cổ găng là mép da rách tua, ôm vào cổ tay XƯƠNG lộ ngắn từ trong bóng tối ống tay áo như ảnh 1; không vẽ vòng đồng ở cổ tay, không vẽ xương thành thanh thẳng như máy. Cánh tay áo dài như ảnh 1, không rút ngắn. Khung nào thấy mu tay thì vẽ mặt nạ và ngọc; khung nào lòng tay quay ra hoặc ngửa lên thì mặt nạ và ngọc nằm phía sau, KHÔNG vẽ chúng lên lòng bàn tay.
+- Tay XANH là tay xương trắng trần, nhỏ hơn, vuốt ĐEN BÓNG có mảng sáng xám, không găng, không máu.
 Không đổi chỗ hai tay, không đeo găng cả hai tay. Không vẽ khói hay sợi đỏ bay quanh ngọc.
 
 MẶT: bình thường lá bùa 敕令 rủ che mặt, hai mắt đỏ ló hai bên bùa. Ô nào sơ đồ vẽ bùa hất lên và miệng há thì lộ mặt SỌ: mắt đỏ, hàm răng nhọn há to. Không vẽ máu phun.
