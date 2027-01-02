@@ -9,7 +9,7 @@ Nhánh `remake-2.0`. Không đẩy `main`, không gọi PixelLab, không tạo P
 - Chủ game dặn: prompt ghi số đo theo quy ước; cỡ trong trận chỉnh bằng code sau khi có hình.
 - **Thi Vương vẽ lại: tấm 1 (đứng và đi) ĐẠT** (cỡ 0,99-1,02, đủ 5 vuốt, đổi chân, không mắt; mặt đất ô 1.3-1.4 thấp hơn 15-25 px, kéo lúc ráp). Tấm 2-6 CHỜ, file 02-06 đang là bản cũ vá ngón.
 - **Chủ game chốt: Thi Vương còn bùa thì KHÔNG thấy mắt, xé bùa (40% máu) mắt đỏ mới lộ.** Mẫu đã bỏ mắt (`bo_mat_thi_vuong.py`, chạy sau `them_ngon.py`); lúc ráp bỏ luôn đốm mắt `matDo` khi còn bùa.
-- **Chủ game đổi ý: Thi Vương VẼ LẠI HẾT 6 tấm** (`nguon/khoa_art/PROMPT_THI_VUONG_VE_LAI_HET.md`), không dùng khung vá ngón; đếm đủ 5 vuốt từng khung rồi mới nhận.
+- **Chủ game đổi ý: Thi Vương VẼ LẠI HẾT 6 tấm** (`nguon/khoa_art/PROMPT_THI_VUONG_5_TAM.md`), không dùng khung vá ngón; đếm đủ 5 vuốt từng khung rồi mới nhận.
 - Tay vuốt Thi Vương đủ 5 ngón (chủ game bắt: mẫu gốc chỉ vẽ 4, khung lúc 3 lúc 4 lúc 5): `them_ngon.py` thêm ngón bằng chính ngón của mẫu vào 15 ô + hai mẫu. Các ô bốn ngón còn lại (2.1, 2.3, 5.2, 5.3, 5.4, 6.1) ngón kia khuất sau bàn tay.
 - Đổi chân bằng code XONG (`cong_cu/claude/phuc_ma/doi_chan.py`, gốc ở `_goc/`): Hung Thi khung 4 (chân trước tối), Kẻ Dắt Xác 5-6, Vại Ma 5-6. Thứ tự đi Hung Thi: 2, 3, 4, 3.
 - Chủ game chốt: ĐỦ CẢ BỘ rồi mới ráp. Còn chờ hình: Người Giấy 2 tấm, (Thi Vương XONG hình: tấm xé bùa `06_Xe_bua`, mẫu lộ mặt `net_moi/thi_vuong_lo_mat.png`; chủ game CHỐT cái đầu như AI vẽ: mũ thấp, hai mẩu bùa vàng, mặt sọ há hàm; đừng ghép đầu khác. Khung cũ dưới 40% máu thay đầu bằng chính đầu này lúc ráp), Hung Thi ủi vai. Âm Binh Thương có 3 bản tấm 2, dùng bản 1 (màu khớp tấm 1 nhất, tầm đâm dài nhất).
