@@ -258,6 +258,18 @@ Không anime dễ thương, không mắt to, không thêm máu, không thêm chi
 ### Tướng Thần mẫu 2 (`TUONG_THAN_mau2.png`, 02/01): nét đạt, Claude đề nghị chốt, CHỜ chủ game gật
 Đầu 1/5,1 chiều cao người. Ở 285 px cả gạc cao 298, thấp hơn Doanh Câu kể bia (320), nhìn chưa ra trùm cuối: đề nghị người 310 px. Khi đóng gói nâng sáng nhẹ gạc và chân, tim và văn đỏ cho phát sáng.
 
+### Tin 4c: Tướng Thần cân lại tay chân · chỉ kèm TUONG_THAN_mau2.png
+Chủ game 02/01: bắp chân to thêm một tí, tay và chân hơi lệch. Đo: cẳng tay rộng ~150, bắp chân ~98 (bằng 2/3 cẳng tay); bàn tay kể vuốt ~260, dài hơn đầu (~225).
+```
+Ảnh kèm là TƯỚNG THẦN bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN mọi thứ: mặt nạ, gạc, bờm, rễ cây, xương sườn, đinh đồng, vương bào thêu rồng, đai, chuông, vạt, xích, văn đỏ, dáng đứng, màu, nét vẽ, cách tô, khung hình, chiều cao người. CHỈ cân lại tay và chân, vì tay đang quá to so với chân:
+
+1. BẮP CHÂN to ra khoảng 25%, cả hai chân bằng nhau: bắp nở dày ở nửa trên, thon dần xuống cổ chân. Khoeo chân và phần đùi lộ dưới khố dày theo cho liền khối, không phình cục. Vẫn là bắp thịt khô gân guốc, không tròn mập.
+2. CỔ CHÂN to ra khoảng 15%, vòng đồng ở cổ chân nới theo cho ôm khít. Bàn chân giữ nguyên cỡ và chỗ đứng.
+3. HAI BÀN TAY nhỏ lại khoảng 10%, kể cả vuốt, hai bàn bằng nhau. Cẳng tay, bắp tay, vòng đồng cổ tay giữ nguyên. Bàn tay vẫn to, vuốt vẫn dài, buông thong thả.
+
+Nhìn tổng thể: hai chân phải đủ sức đỡ thân trên. Không kéo dài chân, không đổi tư thế, không thêm chi tiết. Ảnh vuông, độ phân giải cao nhất, trọn người, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
+```
+
 ## Tin 4b: Tướng Thần (DÙNG BẢN NÀY, bỏ tin 4) · kèm HUYET_THI_VUONG_CHOT.png (ảnh 1, Hung Thi) rồi TUONG_THAN_mau1.png (ảnh 2)
 ```
 VẼ MỚI nhân vật TƯỚNG THẦN, thủy tổ mạnh nhất và trùm CUỐI CÙNG trong bốn thủy tổ cương thi.
