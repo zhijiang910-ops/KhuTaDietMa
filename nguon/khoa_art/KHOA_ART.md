@@ -9,6 +9,17 @@
 
 Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền mảnh và tối hơn nhân vật, để người và quái nổi lên. Giữ nguyên, không vẽ lại.
 
+## Điều gì làm hình giống hay khác game, xếp theo độ nặng (02/01/2027)
+1. **Bề dày viền ở cỡ trận.** Cùng một hình Hung Thi: cao 200 px viền 1,9; phóng 310 px viền 3,0. Vậy "vẽ cùng nét" chưa đủ: con NHỎ phải vẽ viền DÀY hơn trên tấm, con TO vẽ mảnh hơn, để vào trận ra gần bằng nhau. Đích: quái thường khoảng 1,2 px, Thủ Lĩnh 1,3, trùm 1,7-1,9.
+   Bề dày viền trên tấm vẽ, tính cho người cao 900 px (tấm khác cỡ thì nhân theo): Vại Ma 16 · Sư Tử Đá 15 · Người Giấy 14 · Cương Thi 12 · Kẻ Dắt Xác 11 · Ma Nữ 10 · Thủ Lĩnh 8 · Hung Thi 8 · Hậu Khanh, Hạn Bạt 6 · Doanh Câu 6 · Tướng Thần 6.
+2. **Lượng chi tiết theo cỡ.** Con nhỏ ít chi tiết và chi tiết to; con to được nhiều hơn. Chi tiết nào ở cỡ trận nhỏ hơn 2 px thì bỏ.
+3. **Cách tô:** ba mức màu, ranh giới sắc.
+4. **Tỉ lệ đầu với thân** (đầu to thân gọn), rồi mới tới cỡ đầu giữa các loài.
+Đầu gần bằng nhau nhưng HÌNH BÓNG phải khác nhau rõ: tô đen từng con vẫn nhận ra. Đừng ép đầu bằng nhau tới mức con nào cũng một khuôn.
+
+## CỬA CUỐI, chống remake lần nữa: CẢNH MẪU trước khi vẽ khung hàng loạt
+Chỉ vẽ dáng mẫu Hung Thi, Cương Thi, Ma Nữ, Sư Tử Đá (một nhỏ, một cỡ người, một thú, một trùm) rồi dựng thành một ảnh trận thật: đúng map, đúng cỡ, có main, hiệu ứng, HUD, cỡ điện thoại. Chủ game gật CẢNH đó thì mới khóa và vẽ khoảng 104 khung. Không gật thì chỉ mất 4 hình.
+
 ## Tỉ lệ trùm (chủ game chốt 02/01/2027)
 Mỗi trùm GIỮ chiều cao riêng (Hung Thi 200, Hậu Khanh và Hạn Bạt 240, Doanh Câu 260, Tướng Thần 285-310 px), phóng bằng code `cao` trong `quai_moi.js`. Điều cần khóa là tỉ lệ đầu (đỉnh mũ tới cằm) so với chiều cao người KHÔNG lệch nhau nhiều: chuẩn 27% theo Hung Thi, cho phép khoảng **24 tới 30%**. Trùm khổng lồ thì đầu to theo là ĐÚNG, không thu lại cho bằng con nhỏ.
 Vật đeo sau lưng, sừng, cờ không tính vào chiều cao người. Doanh Câu đang 17%, lệch nhiều nên sửa mẫu một lần (prompt dưới); ba tổ kia đo rồi con nào ngoài khoảng mới sửa. Cả bốn chưa có khung nào.
@@ -40,7 +51,7 @@ Hình nhân, đồ vật thành tinh: theo thiết kế, không ép.
 **Bộ 2:** Phục Ma, quái, trùm đạt. Ba phái kia còn hiệu ứng cũ, đổi khi remake từng phái.
 **Bộ 3:** HUD trận, biển sảnh, icon Phục Ma đạt. Lệch: 6 icon thanh dưới sảnh `l_*.png` (kiểu pixel, tông tím); icon Bí Cảnh `o_bi_canh*.png` là cổng torii của NHẬT, sai bối cảnh. Chưa soát: icon trang bị, chân dung, nền màn hình.
 
-## Prompt đổi nét MẪU, dùng chung cho 6 quái (mỗi con một cuộc trò chuyện mới)
+## Prompt đổi nét MẪU, dùng chung cho 6 quái (mỗi con một cuộc trò chuyện mới; thay [SỐ] theo bảng bề dày viền ở trên)
 Kèm: (1) `MASTER_GANG.png` (2) `HUNG_THI_NET_CHOT.png` (3) mẫu con cần đổi: `CHO_DA_mau`, `MA_NU_mau`, `XAC_DEO_CHUONG_mau`, `CUONG_THI_mau`, `VAI_MA_mau`, `NGUOI_GIAY_mau`.
 ```
 Ảnh 1 là NHÂN VẬT CHÍNH của game tôi, chuẩn nét vẽ. Ảnh 2 là một con quái đã vẽ đúng chuẩn đó, xem để biết quái u ám mà vẫn cùng nét thì ra sao. Ảnh 3 là con quái CẦN VẼ LẠI.
@@ -51,6 +62,7 @@ GIỮ NGUYÊN của ảnh 3: thiết kế, tư thế, hướng quay mặt, trang
 
 ĐỔI cách vẽ:
 CÁCH VẼ, bắt buộc, lấy NHÂN VẬT CHÍNH làm chuẩn nét:
+- Bề dày viền ngoài khoảng [SỐ] px khi người cao 900 px trong ảnh. Con này trong game rất nhỏ nên viền phải dày như vậy, chi tiết phải ít và to.
 - Viền ngoài đen đặc, DÀY và đều, dứt khoát, không đứt quãng. Nét trong mảnh hơn viền ngoài khoảng một nửa, ít nét.
 - Mỗi chất liệu đúng 3 mức: sáng, vừa, tối. Ranh giới giữa các mức SẮC, không chuyển bóng mềm, không mờ.
 - Bỏ vết sạn, vết bẩn, vết xước, vân li ti. Mỗi mảng lớn chỉ giữ 2 đến 3 vệt to.
