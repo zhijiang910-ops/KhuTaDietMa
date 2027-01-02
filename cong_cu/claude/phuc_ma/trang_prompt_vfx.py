@@ -14,7 +14,7 @@ S=[
 Ô 1 (trên trái): đáy hố còn lửa đỏ cam.
 Ô 2 (trên phải): nguội bớt, còn vệt than đỏ sẫm trong các ngón.
 Ô 3 (dưới trái): tắt hẳn, than đen, vài đốm đỏ nhỏ.
-Ô 4 (dưới phải): VÒNG LỬA tròn đều nhìn thẳng từ trên, không dẹt, lòng trống hoàn toàn (nền xanh lá). Vành là các lưỡi lửa nhọn nối đuôi chạy theo chiều kim đồng hồ, quấn một dải xanh ngọc mảnh. Dày đều để xoay không bị giật."""),
+Ô 4 (dưới phải): VÒNG LỬA tròn đều nhìn thẳng từ trên, không dẹt, lòng trống hoàn toàn (nền xanh lá). Vành là các lưỡi lửa nhọn nối đuôi chạy theo chiều kim đồng hồ, quấn một dải xanh ngọc #3FA79A mảnh. Dày đều để xoay không bị giật."""),
 ("X · cột lửa, lưỡi lửa, khói","H_dang_X_lua.png","Vẽ MỘT tờ hiệu ứng lửa và khói, 4 cột đều nhau. Nửa trên tờ là hàng 1 (ô cao gấp đôi bề ngang). Nửa dưới chia đôi thành hàng 2 và hàng 3 (ô vuông).","""Mỗi hàng 4 khung trái sang phải là một chuyển động liền, chân hình nằm giữa đáy ô.
 Hàng 1, CỘT LỬA bốc thẳng đứng: (1) vừa bùng, thấp (2) cao nhất, gần hết ô, thân xoắn, quấn một dải xanh ngọc (3) thấp lại, xòe nhiều lưỡi (4) đứt thành vài lưỡi nhọn bay lên.
 Hàng 2, LƯỠI LỬA MẢNH bốc từ kẽ đất: (1) nhú lên (2) dài nhất, uốn chữ S (3) rời đất bay lên (4) còn hai ba mảnh nhọn.

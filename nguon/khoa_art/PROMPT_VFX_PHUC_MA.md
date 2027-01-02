@@ -15,7 +15,7 @@ Ba ô đầu là CÙNG MỘT hố đất lún do chính bàn tay ở Ảnh 1 ấ
 Ô 1 (trên trái): đáy hố còn lửa đỏ cam.
 Ô 2 (trên phải): nguội bớt, còn vệt than đỏ sẫm trong các ngón.
 Ô 3 (dưới trái): tắt hẳn, than đen, vài đốm đỏ nhỏ.
-Ô 4 (dưới phải): VÒNG LỬA tròn đều nhìn thẳng từ trên, không dẹt, lòng trống hoàn toàn (nền xanh lá). Vành là các lưỡi lửa nhọn nối đuôi chạy theo chiều kim đồng hồ, quấn một dải xanh ngọc mảnh. Dày đều để xoay không bị giật.
+Ô 4 (dưới phải): VÒNG LỬA tròn đều nhìn thẳng từ trên, không dẹt, lòng trống hoàn toàn (nền xanh lá). Vành là các lưỡi lửa nhọn nối đuôi chạy theo chiều kim đồng hồ, quấn một dải xanh ngọc #3FA79A mảnh. Dày đều để xoay không bị giật.
 
 TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
