@@ -205,4 +205,4 @@ Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2
 4. Xong hết giao diện mới thử 3D Mao Sơn (`nguon/thu_3d/PROMPT.md`).
 5. Chưa kiểm: iPhone thật, FPS máy thật sau khi tăng bầy quái (`CAI_CFG.ep`).
 
-**Thi Vương sửa tay xương (02/01):** chủ game chê tay siết thành tay người mập. Prompt mới 4 tấm (6, 4, 2, 3) ở `khoa_art/PROMPT_THI_VUONG_5_TAM.md`, ảnh nền `mau/thi_vuong_tam{2..6}_nen.png` (tấm 2-5 đã xóa mắt, nắn mép bùa bằng `nen_tay_xuong.py`), mẫu tay `mau/thi_vuong_tay_xuong.png`. Tấm 5 định dùng bản `thi_vuong_tam5_nen.png`, chờ chủ game gật.
+**Thi Vương làm lại (02/01, chủ game):** CHỈ 4 khung tấm 1 (đứng, đi) được duyệt; 20 khung tấm 2-6 đã xóa khỏi repo, KHÔNG dùng lại. Lý do: tay siết/ngửa thành tay người mập. Prompt vẽ mới 5 tấm ở `khoa_art/PROMPT_THI_VUONG_5_TAM.md`, kèm `mau/thi_vuong_tam1_dat.png`, `thi_vuong_tay_xuong.png`, `thi_vuong_lo_mat.png`. Mọi ghi chú cũ về tấm 2-6 ở trên hết hiệu lực.
