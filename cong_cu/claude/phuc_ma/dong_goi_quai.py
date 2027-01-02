@@ -5,6 +5,9 @@ from PIL import Image,ImageFilter,ImageDraw
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/';F,N,S=sys.argv[1:4]
 J=R+f'nguon/quai_moi/do/{N}.json'  # luật chủ game 31/12: chưa đo hoặc đo không đạt thì không đóng gói (EP=1 chỉ khi chủ game cho)
 if not os.environ.get('EP') and not (os.path.exists(J) and json.load(open(J))['dat']):sys.exit(f'DỪNG: {N} chưa đo hoặc KHÔNG ĐẠT. Chạy do_quai.py trước.')
+if not os.environ.get('EP'):  # khóa nét theo main (chủ game 02/01/2027): viền mảnh là không cho đóng gói
+  import subprocess;cao=next((v[N][0] for m,v in json.load(open(os.path.dirname(os.path.abspath(__file__))+'/bang_cao.json')).items() if m[0]!='_' and N in v),0)
+  if not cao or subprocess.run([sys.executable,os.path.dirname(os.path.abspath(__file__))+'/do_net.py',F,str(cao),'4x3']).returncode:sys.exit('DỪNG: nét chưa khớp main, xem do_net.py.')
 im=Image.open(F).convert('RGB');a=np.array(im).astype('float32');W,H=im.width//4,im.height//3
 g=np.median(a[:8].reshape(-1,3),0);r,b=a[...,0],a[...,2];lum=a.mean(2);sat=a.max(2)-a.min(2)
 # dấu sao: xám sáng, không màu, ở ô cuối

@@ -4,6 +4,8 @@ Giữ thiết kế, trang phục, dáng, màu. Chỉ đổi CÁCH VẼ. Làm m�
 
 Thứ tự: 1 Hung Thi (25 khung) · 2 Ma Nữ (12) · 3 Kẻ Dắt Xác (16) · 4 Hậu Khanh, Hạn Bạt, Tướng Thần sửa mẫu, chưa có khung nào. Sư Tử Đá chỉnh nhẹ, để sau cùng. Không vẽ lại: Vại Ma, Cương Thi, Người Giấy, Doanh Câu.
 
+Đo viền bằng `do_net.py` 02/01 (main = 100%, cần từ 70%): Vại Ma 33, Người Giấy 33, Sư Tử Đá 33, Cương Thi 44, Kẻ Dắt Xác 56, Ma Nữ 56 (chỉ phủ 36% chu vi): KHÔNG ĐẠT. Hung Thi cũ 78 (rớt ở cách tô), Hung Thi nét mới 100, Thủ Lĩnh tấm 1 bản B 78, Tướng Thần 89, Hậu Khanh 100, Hạn Bạt 122, Doanh Câu 167.
+
 ## Khối dùng chung, chép nguyên vào mọi prompt
 ```
 CÁCH VẼ, bắt buộc, lấy NHÂN VẬT CHÍNH làm chuẩn nét:
