@@ -8,6 +8,7 @@
 | DS-4 | Dị Sự 2 lớp (chặng 5 ải, 24%), 1/lượt, thưởng chính, hook Dị Sự Lục | Claude phiên Dị Sự | khối `06/12 EVENT ENGINE` (`diDeck`, `diElig`, `diDeckClear`, `diLog`, `DISU_CFG.loot`), 1 dòng `finishWave` | DONE 07/12 · test `disu_spawn.js` | Hỉ Khí +12 May mắn chờ P0; đồ độc quyền chưa có chỉ số riêng |
 | DS-5 | Điều kiện kích hoạt tự nhiên từng Dị Sự, truy Âm Binh +24, cột Đả Tường, `diLibView` | Claude phiên Dị Sự | khối `06/12 EVENT ENGINE` (`diTrack`, `diDueTick`, `diSpawnTry`, `diLibView`, `dtShuffle`) + test `disu_*` | DONE 07/12 | `RANDOM_HORROR_EVENTS.md` mục 18 |
 | DS-6 | Nghiệm thu kỹ thuật Prompt 14 (định sẵn theo seed, AFK, phân bố) | Claude phiên Dị Sự | `diDesig`, `diList`, `diTrack` + `disu_spawn.js` | DONE 07/12 · Prompt 14 xong kỹ thuật, cân bằng chuyển Alpha | `RANDOM_HORROR_EVENTS.md` mục 19 |
+| MS-GIAY | Skill tiểu nhân giấy vàng cho Mao Sơn (chủ game 02/01/2027) | chưa giao | `nguon/mao_son/Y_TUONG_SKILL.md` | TODO, làm khi remake Mao Sơn, chiêu chưa chốt | |
 | DS-3 | Dị Sự ải Boss; sprite Huyết Quan riêng | chưa giao | | TODO (backlog) | |
 | P0 | Chỉ số / trang bị (S0–S3) | Claude phiên P0 | công thức chiến đấu, chỉ số, trang bị | DOING (S0–S3 DONE 07/12, migration BẬT) | S4 phối hợp Prompt 07 (Combat Lab), S6 + P03 Trấn Tà DONE 07/12 (`test30/p03_tranta.js`), S5 Alpha; Prompt 02 DONE 07/12 (`EQUIPMENT_DESIGN.md`, dữ liệu chưa kích hoạt, test `test30/equip_p02.js`) |
 | BAL | Cân bằng số liệu toàn game | chưa giao | | TODO | làm tập trung sau |
