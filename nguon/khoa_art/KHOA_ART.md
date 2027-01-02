@@ -13,18 +13,16 @@ Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền 
 Mỗi trùm GIỮ chiều cao riêng (Hung Thi 200, Hậu Khanh và Hạn Bạt 240, Doanh Câu 260, Tướng Thần 285-310 px), phóng bằng code `cao` trong `quai_moi.js`. Điều cần khóa là tỉ lệ đầu (đỉnh mũ tới cằm) so với chiều cao người KHÔNG lệch nhau nhiều: chuẩn 27% theo Hung Thi, cho phép khoảng **24 tới 30%**. Trùm khổng lồ thì đầu to theo là ĐÚNG, không thu lại cho bằng con nhỏ.
 Vật đeo sau lưng, sừng, cờ không tính vào chiều cao người. Doanh Câu đang 17%, lệch nhiều nên sửa mẫu một lần (prompt dưới); ba tổ kia đo rồi con nào ngoài khoảng mới sửa. Cả bốn chưa có khung nào.
 
-## Cỡ đầu theo LOÀI, logic đời thật nhưng NÉN LẠI (chủ game 02/01/2027)
-Gốc là đầu người = 100% = đầu main khoảng 42 px trong trận (tính cả tóc). Đời thật chỉ quyết định THỨ TỰ con nào to hơn con nào; mức chênh nén lại, chênh quá thì nhìn như asset hai game khác nhau. **Trần chung cho quái không phải trùm: 70% tới 140% đầu người.** Các số là Claude đề xuất, sửa được.
+## Cỡ đầu theo loài: NHẮM CHỪNG, chênh ít (chủ game 02/01/2027)
+Gốc là đầu main khoảng 42 px trong trận (tính cả tóc). Đời thật chỉ cho biết con nào to hơn; trong game chỉ chênh vài px, chênh nhiều là nhìn như asset hai game. Số dưới để ước, không phải cửa chặn; lệch thêm 1-2 px không sao, nhìn cả bộ thuận mắt là được.
 | Loài | So với đầu người | px trong trận |
 |---|---|---|
-| Khỉ nhỏ, cáo | 70-75% | 29-32 |
-| Chó, sói | 75-80% | 32-34 |
-| Sư tử đá giữ làng | 80-85% | 34-36 |
-| Người, xác sống, ma, xương người | 85-105% | 35-44 |
-| Hổ, gấu, sư tử thật | 115-125% | 48-53 |
-| Vượn trưởng thành | 125-135% | 53-57 |
-| Trâu, ngựa | 130-140% | 55-59 |
-Cấp bậc: Tinh Anh phóng cả con x1,25, Thủ Lĩnh x1,1-1,25, vẫn không vượt trần 140%. Trùm theo mục Tỉ lệ trùm.
+| Khỉ nhỏ, cáo | nhỏ hơn 5-7 px | 35-37 |
+| Chó, sói, sư tử đá giữ làng | nhỏ hơn 3-5 px | 37-39 |
+| Người, xác sống, ma, xương người | bằng, xê dịch vài px | 38-44 |
+| Hổ, gấu | to hơn 3-5 px | 45-47 |
+| Vượn trưởng thành, trâu, ngựa | to hơn 5-8 px | 47-50 |
+Cấp bậc: Tinh Anh phóng cả con x1,25, Thủ Lĩnh x1,1-1,25. Trùm theo mục Tỉ lệ trùm.
 Cùng một game còn nhờ: mọi con cùng kiểu đầu to thân gọn, và **viền đen trong trận phải dày gần nhau, 0,8 tới 2 px** (main 1,1). Con vẽ rồi phóng hay thu bằng code thì viền đổi theo, nên đo `do_net.py` ở đúng cỡ trận cuối cùng.
 Hình nhân, đồ vật thành tinh: theo thiết kế, không ép.
 
