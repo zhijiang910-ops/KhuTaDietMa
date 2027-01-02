@@ -1,3 +1,5 @@
+**ĐÃ THAY bằng `PROMPT_VE_LAI_LAN3.md`.**
+
 Kèm 3 ảnh trong `master_style/` theo thứ tự: `1_main`, `3_cuong_thi`, `2_ke_dat_xac`. Chỉ tô lại bề mặt, không thiết kế lại.
 
 ```

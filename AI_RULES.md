@@ -140,7 +140,7 @@ Công cụ: đóng gói THỬ ra thư mục tạm, chạy `cong_cu/claude/phuc_m
 Ý chủ game đưa ra là đề xuất. Claude phải xét: hay thì duyệt, không hợp thì loại hoặc sửa, và nói rõ lý do ngắn gọn cho chủ game hiểu. Không gật theo mọi ý.
 
 ## KHÓA ART: nét vẽ, cỡ đầu, tỉ lệ (chủ game chốt 02/01/2027, BẮT BUỘC)
-**LUẬT CAO NHẤT: `nguon/khoa_art/ART_STYLE_LOCK.md` (02/01/2027). Chỗ nào dưới đây trái thì bỏ. MASTER chỉ có ba: main, Kẻ Dắt Xác, cương thi nhỏ. Đang DỪNG thiết kế nhân vật mới tới khi chủ game duyệt `BANG_HINH_KHOI.png`.**
+**LUẬT CAO NHẤT: `nguon/khoa_art/ART_STYLE_LOCK.md` (02/01/2027). Chỗ nào dưới đây trái thì bỏ. Chuẩn nét: main và cương thi nhỏ mới. Vẽ quái: dùng `nguon/khoa_art/PROMPT_VE_LAI_LAN3.md`; nhận hình nào phải chạy `cong_cu/claude/phuc_ma/cham_quai.py` và mở ảnh đặt cạnh main rồi mới nói.**
 **Quy chuẩn mỹ thuật của chủ game: `nguon/khoa_art/QUY_CHUAN_MY_THUAT.md` (02/01/2027). Prompt vẽ nhân vật nào cũng phải dán nguyên khối đó + 3 ảnh `nguon/khoa_art/master_style/`; luật cũ nào trái thì theo quy chuẩn này.**
 ### BẢNG KIỂM HÌNH (bắt buộc; mỗi dòng là một lần chủ game đã phải nhắc)
 Chạy `python3 cong_cu/claude/phuc_ma/kiem_mau.py <ảnh> <tên> <ra.png>`, MỞ ảnh ra, trả lời đủ từng dòng rồi mới nói đạt. Một dòng không đạt là KHÔNG ĐẠT: sửa hoặc báo ngay, cấm "hơi lệch nhưng cho qua".

@@ -1,7 +1,7 @@
 # LUẬT MỸ THUẬT CAO NHẤT (02/01/2027)
 Mọi luật art khác trái với file này đều bỏ. Ảnh MASTER: `master_style/` (`1_main`, `2_ke_dat_xac`, `3_cuong_thi`; `0_BA_MASTER` xếp cạnh nhau).
 **Phần II ra SAU và đè phần I: bảng "đầu nhỏ dần theo cấp bậc" ở mục 04 phần I ĐÃ BỊ HỦY. Mọi cấp dùng chung một hệ hình khối.**
-Hình khối đang trình duyệt: `BANG_HINH_KHOI.png` (dựng: `cong_cu/claude/phuc_ma/bang_hinh_khoi.py`). Chủ game chưa duyệt thì KHÔNG thiết kế nhân vật mới, KHÔNG gửi prompt nhân vật.
+**Cập nhật sau (02/01, chủ game): vẽ lại hết quái, chuẩn nét là main + cương thi mới, theo `PROMPT_VE_LAI_LAN3.md`.** Khung hình khối: `BANG_HINH_KHOI.png`.
 
 # PHẦN I (nguyên văn chủ game)
 TRU MA — ART STYLE LOCK
