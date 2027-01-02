@@ -9,7 +9,7 @@ Vẽ 4 khung của đúng nhân vật ảnh 1, mỗi khung đúng dáng một ô
 BÀN TAY quan trọng nhất: vẽ theo bàn tay chuẩn ở góc dưới ảnh 2. Tay xương có đốt, mỗi ngón liền từ cổ tay tới vuốt. Ảnh tay chuẩn đó chỉ để xem cấu tạo, màu thì theo ảnh 1. Đúng 5 ngón: ngón giữa (3) dài nhất, rồi áp út (4), trỏ (2), út (5), ngón cái (1) ngắn nhất và mọc tách ra từ gốc bàn tay. Hướng tay, độ xòe, lòng tay ngửa hay úp, vuốt cong lên hay cụp xuống đều theo sơ đồ và dòng chữ nhỏ đầu ô. Ngón khuất sau thân hay sau ngón khác thì để khuất. Cổ tay chui ra từ trong ống tay áo.
 
 HAI TAY KHÁC NHAU, khung nào cũng vậy:
-- Tay CAM trong sơ đồ đeo GĂNG VUỐT QUỶ y như ảnh 1: to hơn tay kia, găng đen nâu có gân đỏ, mỗi ngón có đốt xương trắng kẹp giữa hai vòng đồng, đầu ngón là vuốt dài đỏ sẫm bóng. MU BÀN TAY có mặt nạ đồng và viên ngọc đỏ. Khung nào thấy mu tay thì vẽ mặt nạ và ngọc; khung nào lòng tay quay ra hoặc ngửa lên thì mặt nạ và ngọc nằm phía sau, KHÔNG vẽ chúng lên lòng bàn tay.
+- Tay CAM trong sơ đồ đeo GĂNG VUỐT QUỶ y như ảnh 1: to hơn tay kia, găng đen nâu có gân đỏ, mỗi ngón có đốt xương trắng kẹp giữa hai vòng đồng, đầu ngón là vuốt dài đỏ sẫm bóng. MU BÀN TAY có mặt nạ đồng và viên ngọc đỏ. Giữa miệng tay áo và cổ găng luôn lộ một đoạn ngắn cổ tay XƯƠNG như ảnh 1. Khung nào thấy mu tay thì vẽ mặt nạ và ngọc; khung nào lòng tay quay ra hoặc ngửa lên thì mặt nạ và ngọc nằm phía sau, KHÔNG vẽ chúng lên lòng bàn tay.
 - Tay XANH là tay xương trắng trần, nhỏ hơn, vuốt màu xương, không găng, không máu.
 Không đổi chỗ hai tay, không đeo găng cả hai tay. Không vẽ khói hay sợi đỏ bay quanh ngọc.
 
