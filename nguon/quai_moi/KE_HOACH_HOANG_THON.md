@@ -76,4 +76,4 @@ Map 1 chốt 5 quái thường + Thủ Lĩnh + trùm. Đèn Lồng Ma và Ván Q
 ## 02/01/2027 · Đổi vai trùm (chủ game chốt)
 - Trùm Hoang Thôn đổi tên **Hung Thi Tướng Quân** (Claude đặt, chủ game cho chọn tên "... Tướng Quân"). Bỏ phun máu, thêm **húc** (`huc` trong `huyetThi`): báo 1,05 giây, chạy tới 820 px, 125% công, hất văng chéo sang bên; đâm nhà/cây/mép map thì choáng 1,7 giây. VFX dùng lại hình máu có sẵn (`QM.huc`: luồng máu quanh thân, nứt đất theo bước, nổ khi trúng), không cần vẽ thêm. Kiểm `remake/boss_huc.js`. Đòn còn: đập, cào, lao, húc. Số TẠM.
 - Con áo mãng đỏ (`HUYET_THI_VUONG_ao_mang*.png`) = **Huyết Thi Vương**, CẤT LẠI, chưa xếp map, chờ chủ game nghĩ (02/01, không làm Doanh Câu nữa). Đòn phun máu + vũng huyết độc (`G.vung`, `bphun`, `remake/vung_doc.js`) để dành cho nó; mắt đỏ bật khi cuồng nộ. Tứ Tổ Cương Thi là Bí Cảnh mới, làm SAU Hoang Thôn, cả bốn vẽ mới.
-- Tứ Tổ (02/01): đủ bốn mẫu ĐÃ CHỐT (, , ,  ; 240 / 240 / 260 / 310 px). Vẽ khung SAU khi xong Hoang Thôn.
+- Tứ Tổ (02/01): đủ bốn mẫu ĐÃ CHỐT (`HAU_KHANH`, `HAN_BAT`, `DOANH_CAU`, `TUONG_THAN` + `_CHOT.png`; 240 / 240 / 260 / 310 px). Vẽ khung SAU khi xong Hoang Thôn.
