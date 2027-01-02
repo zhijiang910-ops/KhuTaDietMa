@@ -144,7 +144,7 @@ Công cụ: đóng gói THỬ ra thư mục tạm, chạy `cong_cu/claude/phuc_m
 Chạy `python3 cong_cu/claude/phuc_ma/kiem_mau.py <ảnh> <tên> <ra.png>`, MỞ ảnh ra, trả lời đủ từng dòng rồi mới nói đạt. Một dòng không đạt là KHÔNG ĐẠT: sửa hoặc báo ngay, cấm "hơi lệch nhưng cho qua".
 1. **Khối đầu** (tính cả tóc hoặc mũ, bỏ đuôi tóc, chóp nón, cờ, sừng): con cỡ người 30-38 px, main 32. Chênh main quá 6 px là lỗi.
 2. **Mặt ngang:** main 20, cỡ người 15-20. Con đội nón, mũ bắt buộc đo riêng dòng này, không lấy chóp nón tới cằm. Ngoại lệ đã xét: Hung Thi 12-13 (mũ sắt ôm sát, thân vạm vỡ).
-3. **Con nhỏ thì THÂN nhỏ, đầu giữ cỡ** (như Tiểu Cương Thi). Cấm thu cả con cho nhỏ rồi để đầu bé theo; cấm phóng cả con để bù đầu. Phải sửa MẪU.
+3. **Con nhỏ thì THÂN nhỏ, đầu giữ cỡ** (như Tiểu Cương Thi). Cấm thu cả con cho nhỏ rồi để đầu bé theo; cấm phóng cả con để bù đầu. Phải sửa MẪU. Nhưng "giữ cỡ" không phải to hơn: **thứ bậc đầu theo đời thật, đầu trẻ con và búp bê không được to hơn đầu người lớn** (so khối đầu bằng px ở cỡ trận, không so phần trăm; con đội nón so phần sọ và mặt, bỏ nón). Chủ game bắt lỗi 02/01: Người Giấy từng to đầu hơn Âm Binh Thương.
 4. **Viền trong trận 0,8-2 px.** Dày quá: gọt bằng `got_vien.py`. Mỏng quá: vẽ lại.
 5. **Cỡ:** trùm map khoảng 200, trùm Bí Cảnh 240-260 và không quá 260 (tính người, không kể cờ, bia, sừng), thủ lĩnh khoảng 160, lính thấp hơn hoặc xấp xỉ main. Cỡ chỉ ghi ở `nguon/khoa_art/co.json`. Đổi cỡ bằng code là làm lại dòng 1, 2, 4.
 6. **Dấu vết thời gian, trận mạc:** con từng chinh chiến hoặc đã cũ có 3-5 dấu LỚN (giáp vỡ, vết chém, vải rách, đá mẻ, rêu) hợp lai lịch; không vết xước li ti; ghi vào phần NHẬN DẠNG của prompt, khung nào cũng đúng chỗ.
