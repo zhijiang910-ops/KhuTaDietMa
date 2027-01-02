@@ -1,33 +1,22 @@
 # PROMPT VFX PHỤC MA, NÉT TÔ MẢNG (sinh từ cong_cu/claude/phuc_ma/trang_prompt_vfx.py)
 Ảnh 1 mọi tờ: `CHUAN_VFX.png` (chủ game chốt 02/01/2027).
 
-## X bàn tay, khắc đều chữ (Ảnh 1 `vfx_mau/U_tay_X_sua.png`, Ảnh 2 `vfx_mau/V_so_do_khac_ngon.png`, Ảnh 3 `vfx_mau/W_niem_chau.png`)
+## X bàn tay, sửa cổ tay (Ảnh 1 `vfx_mau/U_tay_X_sua.png`, Ảnh 2 `vfx_mau/W_co_tay_main.png`)
 ```
-SỬA tờ hiệu ứng ở ẢNH 1 (bàn tay đồng đầu hổ, 9 khung, lưới 3 x 3, 1254 x 1254). CHỈ sửa HAI chỗ: (A) vành gai sau đầu hổ, (B) phần khắc trên năm ngón tay. Mọi thứ khác giữ y nguyên từng nét: dáng tay, mặt hổ, mu tay, lụa đỏ, lửa, màu, viền, vị trí 9 khung, nền xanh lá.
+SỬA NHỎ tờ hiệu ứng ở ẢNH 1 (bàn tay đồng đầu hổ, 9 khung, lưới 3 x 3, 1254 x 1254). CHỈ sửa MỘT chỗ: phần CỔ TAY phía sau và trên đầu hổ. Mọi thứ khác giữ y nguyên từng nét: năm ngón, quẻ, chữ hồi, mu tay, mặt hổ, lửa, màu, viền, vị trí 9 khung, nền xanh lá.
 
-(A) BỎ VÀNH GAI VÀ ĐAI ĐINH, vì nhìn như vương miện. Thay bằng CHUỖI NIỆM CHÂU quấn cổ tay:
-- Cổ tay đồng trơn mọc thẳng lên sau đầu hổ, ngắn, quấn HAI VÒNG hạt châu đồng to xâu dây đỏ, như vòng đeo tay. Hạt vẽ như ẢNH 3, hạt giữa to hơn hạt hai bên.
-- Mỗi vòng thấy khoảng 6 hạt ở mặt trước. Mỗi hạt tròn rõ, khắc một chữ hồi 回 đơn giản, không khắc chữ khác.
-- Đầu dây đỏ buông một tua ngắn bên phải. Phía trên cổ tay là lửa, không có gì nhọn.
-- CẤM gai, cấm tia, cấm vành tròn sau đầu, cấm thứ gì giống vương miện hay hào quang.
-- Khung 5 tới 7: chuỗi hạt cũng thành than, chữ trên hạt cháy đỏ. Khung 8: dây đứt, hạt văng ra. Khung 9: còn hai hạt than rơi cùng mảnh vụn.
+BỎ HẲN HAI VÒNG HẠT CHÂU, vì chúng xếp trên đầu hổ nhìn như tóc xoăn đội khăn. Bỏ luôn nút thắt và tua đỏ nhỏ của chuỗi hạt.
 
-(B) KHẮC ĐỀU NĂM NGÓN
-LỖI ĐANG CÓ: ba ngón giữa có hai chữ hồi, hai ngón ngoài không có hoặc chỉ hiện ở vài khung; chữ hồi khung 1 tới 3 bị biến dạng như chữ P, chữ G; quẻ đổi khác nhau giữa các khung.
+THAY BẰNG BAO CỔ TAY của chính nhân vật, xem ẢNH 2:
+1. Cổ tay thẳng đứng mọc lên từ sau đầu hổ, cao bằng khoảng nửa đầu hổ, bề ngang hẹp hơn đầu hổ một chút, mép trên phẳng ngang.
+2. Thân bao là da đen xám #3A3336 trơn, có MỘT đai đồng ở mép trên và MỘT đai đồng ở sát đầu hổ. Đai phẳng, trơn, không đinh, không gai, không hoa văn.
+3. Giữa hai đai quấn dải vải đỏ #B03A2E. Hai dải lụa đỏ dài hiện có bay ra từ chính chỗ quấn này, giữ nguyên dáng và vị trí lụa.
+4. Mép trên cổ tay có vài lưỡi lửa thấp bốc lên, như lửa đang cháy ở chỗ cắt. Không có gì khác phía trên.
+CẤM: hạt châu, vành tròn, hào quang, gai, tia, mũ, khăn, tóc, vương miện. Nhìn vào phải ra ngay là cổ tay đeo bao giáp nối vào mu bàn tay, không phải con hổ đội mũ.
 
-ẢNH 2 là SƠ ĐỒ KHẮC, làm đúng theo đó:
-1. Cả NĂM ngón đều chia 3 đốt như nhau: đốt gốc khắc quẻ, đốt giữa khắc chữ hồi, đốt đầu là tấm che móng trơn có gờ. Hai ngón ngoài cùng cũng phải đủ 3 đốt, thu nhỏ theo cỡ ngón.
-2. ĐỐT GIỮA: mỗi ngón đúng MỘT chữ hồi 回, là hai ô vuông lồng nhau khép kín, nằm chính giữa đốt. Năm chữ cùng kiểu, cùng tỉ lệ với bề ngang ngón. Không để hở nét, không biến thành chữ khác.
-3. ĐỐT GỐC: mỗi ngón một quẻ 3 vạch, nằm chính giữa, trái sang phải:
-Ngón 1: liền, đứt, liền.
-Ngón 2: đứt, liền, đứt.
-Ngón 3: liền, liền, liền.
-Ngón 4: đứt, đứt, liền.
-Ngón 5: liền, liền, đứt.
-4. Chữ và quẻ nghiêng theo chiều từng ngón, nét khắc dày bằng nhau ở cả năm ngón.
-5. Chín khung dùng CHUNG một bộ khắc này. Khung 1 tới 3 nét khắc đen #14100E. Khung 4 rực cam trên đồng. Khung 5, 6 rực cam đỏ trên than. Khung 7 chữ vỡ theo mảnh ngón. Khung 8, 9 không còn ngón.
+CHÁY: khung 5 tới 7 bao cổ tay cũng thành than xám đen, hai đai cháy đỏ ở mép. Khung 8: cổ tay nứt, vỡ nửa trên, vẫn còn đầu hổ. Khung 9: chỉ còn mảnh vụn và tàn lửa, không có hạt châu.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: còn gai hay vương miện không? Đếm từng khung 1 tới 6, mỗi khung phải đủ 5 quẻ và 5 chữ hồi. Thứ tự quẻ có giống nhau ở mọi khung không? Thiếu hay méo một chữ thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: còn hạt châu nào không? Đầu hổ có trông như đang đội mũ không? Năm ngón và chữ khắc có bị đổi không? Sai thì sửa rồi mới xuất.
 ```
 
 ## 1. Q vòng niệm châu (vẽ lại cho khớp chuẩn) (Ảnh 2: `vfx_mau/E_dang_Q.png`)
