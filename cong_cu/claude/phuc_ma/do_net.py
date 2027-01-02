@@ -27,4 +27,4 @@ def do(im,cao,K=4):
 if __name__=='__main__':
   luoi=tuple(map(int,sys.argv[3].split('x'))) if len(sys.argv)>3 else (1,1)
   m0,c0=do(tach(R+'nguon/phuc_ma_v8/master/MASTER_GANG.png'),105);v,c=do(tach(sys.argv[1],luoi),float(sys.argv[2]))
-  ok=v>=m0*.7 and c>=c0*.85;print(f'main: viền {m0:.2f} px, phủ {c0:.0f}% | hình này: viền {v:.2f} px ({v/m0*100:.0f}%), phủ {c:.0f}%');print('ĐẠT viền' if ok else 'KHÔNG ĐẠT viền (cần từ 70% bề dày và 85% độ phủ của main)');sys.exit(0 if ok else 1)
+  ok=v>=m0*.7 and c>=c0*.85 and v<=2.05;print(f'main: viền {m0:.2f} px, phủ {c0:.0f}% | hình này: viền {v:.2f} px ({v/m0*100:.0f}%), phủ {c:.0f}%');print('ĐẠT viền' if ok else 'KHÔNG ĐẠT viền (cần từ 70% bề dày và 85% độ phủ của main, và KHÔNG QUÁ 2 px; dày quá thì gọt bằng got_vien.py)');sys.exit(0 if ok else 1)
