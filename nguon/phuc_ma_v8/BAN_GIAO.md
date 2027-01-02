@@ -210,3 +210,4 @@ Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2
 **SOÁT CẢ BỘ 02/01 (art + cỡ):** 9 mẫu đạt viền 0,88-1,88 px, cỡ theo `co.json`. Thi Vương đã có vết cũ (mũ mẻ, sọ nứt, mặt quỷ nứt, vạt xương phải sứt), bản chủ game gửi lại là MẪU CUỐI. Khung đã nhận:
 - ĐẠT, chỉ chỉnh cỡ từng khung lúc ráp (`do_khung.py` ghi hệ số): Âm Binh, Kẻ Dắt Xác, Ma Nữ, Vại Ma, Tiểu Cương Thi, Sư Tử Đá (tấm 1 nhỏ 10%, tấm 3 to 10%; khung 1.4 thiếu chuông), Hung Thi tấm 1 và 4.
 - PHẢI VẼ: Hung Thi tấm 2 khung 1-3 (tay vuốt chỉ 3 ngón, prompt trong `PROMPT_VA_KHUNG_02-01.md`, ảnh tay `mau/hung_thi_tay.png`); Hung Thi tấm 3 ủi vai (hai khung trùng, tay vươn ra thay vì gập); Người Giấy 2 tấm; Thi Vương 6 tấm.
+- Thi Vương tấm 1 (đứng, đi) ĐẠT 02/01: cỡ 0,98-1,01, 40 vuốt đủ, có đổi chân; đất hàng trên 567-569, hàng dưới 599. Còn tấm 2-6.
