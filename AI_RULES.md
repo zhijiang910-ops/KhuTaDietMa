@@ -141,7 +141,7 @@ Công cụ: đóng gói THỬ ra thư mục tạm, chạy `cong_cu/claude/phuc_m
 
 ## KHÓA ART: nét vẽ, cỡ đầu, tỉ lệ (chủ game chốt 02/01/2027, BẮT BUỘC)
 - **Đo đầu con đội nón, mũ (02/01/2027):** không lấy chóp nón tới cằm làm cỡ đầu. Đo thêm BỀ NGANG KHUÔN MẶT ở cỡ trận và so ảnh cạnh main: main 20 px, quái cỡ người khoảng 15 đến 18 (mẫu so: `nguon/khoa_art/so_khuon_mat.png`). Hạ chiều cao một con bằng code thì phải đo lại đầu.
-- **Cỡ trùm (chủ game 02/01/2027):** trùm map khoảng 200 px, trùm Bí Cảnh 240 đến 260 px, KHÔNG vượt 260. Thủ lĩnh thấp hơn trùm của map đó rõ rệt (khoảng 150).
+- **Cỡ trùm (chủ game 02/01/2027):** trùm map khoảng 200 px, trùm Bí Cảnh 240 đến 260 px, KHÔNG vượt 260. Thủ lĩnh thấp hơn trùm của map đó rõ rệt (khoảng 160).
 - **Dấu vết trận mạc và thời gian (chủ game 02/01/2027):** mẫu mới từ nay, con nào từng chinh chiến hoặc đã cũ thì phải có dấu vết: giáp vỡ, vết chém, tà thủng, vải rách, đá mẻ, rêu, đồng xỉn; chọn thứ hợp lai lịch từng con. Vẽ 3 đến 5 dấu LỚN, hình rõ, thấy được ở cỡ trong trận; không rải vết xước li ti (phạm luật không vân vụn). Dấu vết là một phần nhận dạng: khung nào cũng đúng chỗ, đúng số lượng, và phải ghi vào phần NHẬN DẠNG của prompt. Mẫu: `nguon/quai_moi/net_moi/thu_linh.png`.
 Chủ game đã bàn kỹ và chốt, KHÔNG hỏi lại, không mời chọn lại. Đây là luật cao nhất về hình; câu nào ở file khác nói ngược thì theo mục này. Chi tiết, bảng mẫu, số liệu: `nguon/khoa_art/KHOA_ART.md` (đọc trước mọi việc về hình).
 **Vì sao:** bản cũ phải remake vì như một đống asset của nhiều game khác nhau; remake rồi vẫn suýt lặp lại do chỉ khóa bằng chữ, duyệt từng con trên nền xám, lấy con vừa vẽ làm chuẩn cho con sau. Chủ game không muốn remake thêm lần nào nữa.

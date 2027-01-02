@@ -29,7 +29,7 @@ Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền 
 Vẽ dáng mẫu cả 7 con trong game cùng Hung Thi rồi dựng thành một ảnh trận thật: đúng map, đúng cỡ, có main, hiệu ứng, HUD, cỡ điện thoại. Chủ game gật CẢNH đó thì mới khóa và vẽ khoảng 104 khung. Không gật thì chỉ mất mấy hình mẫu.
 
 ## Tỉ lệ trùm (chủ game chốt 02/01/2027)
-Mỗi trùm GIỮ chiều cao riêng (Thi Vương 200, Hung Thi 150, Hậu Khanh và Hạn Bạt 240, Doanh Câu 250, Tướng Thần 260 px; trùm map ~200, trùm Bí Cảnh tối đa 260, chủ game chốt), phóng bằng code `cao` trong `quai_moi.js`. Điều cần khóa là tỉ lệ đầu (đỉnh mũ tới cằm) so với chiều cao người KHÔNG lệch nhau nhiều: chuẩn 27% theo Hung Thi, cho phép khoảng **24 tới 30%**. Trùm khổng lồ thì đầu to theo là ĐÚNG, không thu lại cho bằng con nhỏ.
+Mỗi trùm GIỮ chiều cao riêng (Thi Vương 200, Hung Thi 160, Hậu Khanh và Hạn Bạt 240, Doanh Câu 250, Tướng Thần 260 px; trùm map ~200, trùm Bí Cảnh tối đa 260, chủ game chốt), phóng bằng code `cao` trong `quai_moi.js`. Điều cần khóa là tỉ lệ đầu (đỉnh mũ tới cằm) so với chiều cao người KHÔNG lệch nhau nhiều: chuẩn 27% theo Hung Thi, cho phép khoảng **24 tới 30%**. Trùm khổng lồ thì đầu to theo là ĐÚNG, không thu lại cho bằng con nhỏ.
 Vật đeo sau lưng, sừng, cờ không tính vào chiều cao người. Doanh Câu đang 17%, lệch nhiều nên sửa mẫu một lần (prompt dưới); ba tổ kia đo rồi con nào ngoài khoảng mới sửa. Cả bốn chưa có khung nào.
 
 ## Cỡ đầu theo loài: NHẮM CHỪNG, chênh ít (chủ game 02/01/2027)
