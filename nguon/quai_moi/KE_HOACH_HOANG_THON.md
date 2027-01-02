@@ -92,3 +92,4 @@ Map 1 chốt 5 quái thường + Thủ Lĩnh + trùm. Đèn Lồng Ma và Ván Q
 - **Rà đầu cả bộ 02/01 (`khoa_art/so_dau_ca_bo.png`):** chỉ Âm Binh Thương và Người Giấy phải sửa mẫu. Tứ Tổ trong ảnh đó bị thu nhỏ SAI vì tính cả cờ, bia; 240-260 là chiều cao người. Đo lại khi vẽ theo nét mới, đầu đích 24-30%.
 - Cỡ đổi 02/01 (chủ game thấy đầu lệch nhau): Kẻ Dắt Xác 100 xuống 90 (khối đầu cả tóc 42 còn 38), Người Giấy GIỮ 80, sửa mẫu cho thân nhỏ lại còn đầu giữ cỡ (chủ game sửa ý Claude phóng cả con lên 86); main khoảng 32 không kể đuôi tóc. Kẻ Dắt Xác chỉ đổi số.
 - **Người Giấy 72 px** (chủ game bắt lỗi logic: 80 px thì mặt 23 px, to hơn mặt ông lính 19 px). Giờ khối đầu 27, mặt 21. Mẫu giữ nguyên, chỉ đổi số.
+- **Tiểu Cương Thi 82 xuống 72 px** cùng lý do: đứa trẻ mà khối đầu cả mũ 39, mặt 21-22, to hơn mặt người lớn. Giờ 35 và 19. Chỉ đổi số.

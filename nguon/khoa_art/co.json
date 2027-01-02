@@ -1,6 +1,6 @@
 {"_": "NGUON DUY NHAT cua co trong tran (px). Doi co thi doi o day. cao = ca hinh mau trong net_moi; vai = loai; cho = dang cho mau moi",
  "main": {"cao": 105, "vai": "main"},
- "cuong_thi": {"cao": 82, "vai": "linh nho"},
+ "cuong_thi": {"cao": 72, "vai": "linh nho"},
  "nguoi_giay": {"cao": 72, "vai": "linh nho"},
  "vai_ma": {"cao": 68, "vai": "linh nho"},
  "su_tu_da": {"cao": 70, "vai": "thu"},
