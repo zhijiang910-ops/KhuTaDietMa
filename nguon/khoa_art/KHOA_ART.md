@@ -13,19 +13,20 @@ Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền 
 Mỗi trùm GIỮ chiều cao riêng (Hung Thi 200, Hậu Khanh và Hạn Bạt 240, Doanh Câu 260, Tướng Thần 285-310 px), phóng bằng code `cao` trong `quai_moi.js`. Điều cần khóa là tỉ lệ đầu (đỉnh mũ tới cằm) so với chiều cao người KHÔNG lệch nhau nhiều: chuẩn 27% theo Hung Thi, cho phép khoảng **24 tới 30%**. Trùm khổng lồ thì đầu to theo là ĐÚNG, không thu lại cho bằng con nhỏ.
 Vật đeo sau lưng, sừng, cờ không tính vào chiều cao người. Doanh Câu đang 17%, lệch nhiều nên sửa mẫu một lần (prompt dưới); ba tổ kia đo rồi con nào ngoài khoảng mới sửa. Cả bốn chưa có khung nào.
 
-## Cỡ đầu theo LOÀI, logic đời thật (chủ game 02/01/2027)
-Gốc là đầu người = 100% = đầu main khoảng 42 px trong trận (tính cả tóc). Loài nào ngoài đời đầu to nhỏ ra sao so với người thì trong game y vậy. Ví dụ của chủ game: người 50, chó 30-35, vượn trưởng thành 80. Số chó, vượn là của chủ game; các loài khác là Claude ước, sửa được.
+## Cỡ đầu theo LOÀI, logic đời thật nhưng NÉN LẠI (chủ game 02/01/2027)
+Gốc là đầu người = 100% = đầu main khoảng 42 px trong trận (tính cả tóc). Đời thật chỉ quyết định THỨ TỰ con nào to hơn con nào; mức chênh nén lại, chênh quá thì nhìn như asset hai game khác nhau. **Trần chung cho quái không phải trùm: 70% tới 140% đầu người.** Các số là Claude đề xuất, sửa được.
 | Loài | So với đầu người | px trong trận |
 |---|---|---|
+| Khỉ nhỏ, cáo | 70-75% | 29-32 |
+| Chó, sói | 75-80% | 32-34 |
+| Sư tử đá giữ làng | 80-85% | 34-36 |
 | Người, xác sống, ma, xương người | 85-105% | 35-44 |
-| Khỉ nhỏ, cáo | 45-60% | 19-25 |
-| Chó, sói | 60-70% | 25-30 |
-| Sư tử đá giữ làng (tượng nhỏ, có bờm) | 75-85% | 32-36 |
-| Hổ, gấu, sư tử thật | 130-150% | 55-63 |
-| Vượn trưởng thành | 160% | 67 |
-| Trâu, ngựa (Ngưu Đầu, Mã Diện) | 170-200% | 71-84 |
-Cấp bậc nhân thêm lên trên số của loài: quái thường x1 · Tinh Anh x1,25 (phóng cả con) · Thủ Lĩnh x1,1-1,25 · Trùm theo mục Tỉ lệ trùm ở trên, không thấp hơn số của loài. Ví dụ sói thường 27 px, Lang Vương làm trùm thì to hẳn là đúng.
-Yêu tinh khổng lồ, hình nhân, đồ vật thành tinh: theo thiết kế, không ép.
+| Hổ, gấu, sư tử thật | 115-125% | 48-53 |
+| Vượn trưởng thành | 125-135% | 53-57 |
+| Trâu, ngựa | 130-140% | 55-59 |
+Cấp bậc: Tinh Anh phóng cả con x1,25, Thủ Lĩnh x1,1-1,25, vẫn không vượt trần 140%. Trùm theo mục Tỉ lệ trùm.
+Cùng một game còn nhờ: mọi con cùng kiểu đầu to thân gọn, và **viền đen trong trận phải dày gần nhau, 0,8 tới 2 px** (main 1,1). Con vẽ rồi phóng hay thu bằng code thì viền đổi theo, nên đo `do_net.py` ở đúng cỡ trận cuối cùng.
+Hình nhân, đồ vật thành tinh: theo thiết kế, không ép.
 
 ## Quy trình, thiếu bước nào thì không được ghi CHỐT
 1. Prompt luôn kèm ảnh mẫu đúng bộ (bộ 1: luôn có `MASTER_GANG.png`). Không lấy con vừa vẽ làm chuẩn cho con sau.
