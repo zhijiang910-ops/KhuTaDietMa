@@ -25,7 +25,7 @@ def ban_tay(d,w,goc,co,mau,cai,cong,xoe=1,so=1,nho=0):
     e=q[-1];r=math.radians(t);n=(-math.sin(r),math.cos(r));L=.27*co*(.85 if i in(0,4) else 1);b=.052*co;M=[]
     for s in range(9):
       u=s/8;M.append((e[0]+math.cos(r)*L*u+n[0]*cong*L*.35*u*u,e[1]+math.sin(r)*L*u+n[1]*cong*L*.35*u*u,b*(1-u)))
-    d.polygon([P((x+n[0]*k,y+n[1]*k)) for x,y,k in M]+[P((x-n[0]*k,y-n[1]*k)) for x,y,k in M[::-1]],fill=(45,45,50) if mau==GAN else DO,outline=(0,0,0) if mau==GAN else (90,0,0))
+    d.polygon([P((x+n[0]*k,y+n[1]*k)) for x,y,k in M]+[P((x-n[0]*k,y-n[1]*k)) for x,y,k in M[::-1]],fill=(232,214,186) if mau==GAN else DO,outline=(70,60,50) if mau==GAN else (90,0,0))
     for p in q:
       k=.036*co;d.ellipse([*P((p[0]-k,p[1]-k)),*P((p[0]+k,p[1]+k))],fill='white',outline=mau,width=2*Z)
     if so:
@@ -115,6 +115,6 @@ for t,ten,KH in TAM:
   n.paste(mt.resize((400*Z,272*Z),3),(14*Z,1298*Z));d.text((14*Z,1264*Z),'BÀN TAY CHUẨN: cấu tạo mọi bàn tay như vầy',fill=DO,font=F(19))
   ban_tay(d,(510,1385),4,212,XA,1,1,.95,13)
   y=1270
-  for s,b in(('1 = ngón cái, 2 tới 5 = bốn ngón dài',1),('Ngón nào cũng có đốt xương liền từ cổ tay',0),('tới VUỐT. Chấm trắng = khớp.',0),('Dài ngắn: GIỮA (3) dài nhất, rồi 4, 2, 5;',1),('ngón CÁI (1) ngắn nhất.',1),('Ngón khuất thì cứ để khuất.',0),('Xanh = bên GẦN: xương TRẮNG, vuốt ĐEN',1),('Cam = bên XA: tay MÁU to, vuốt ĐỎ',1),('Vạch xám = mặt đất',0)):
+  for s,b in(('1 = ngón cái, 2 tới 5 = bốn ngón dài',1),('Ngón nào cũng có đốt xương liền từ cổ tay',0),('tới VUỐT. Chấm trắng = khớp.',0),('Dài ngắn: GIỮA (3) dài nhất, rồi 4, 2, 5;',1),('ngón CÁI (1) ngắn nhất.',1),('Ngón khuất thì cứ để khuất.',0),('Xanh = bên GẦN: tay XƯƠNG TRẮNG',1),('Cam = bên XA: GĂNG VUỐT ĐỎ, to',1),('Vạch xám = mặt đất',0)):
     d.text((845*Z,y*Z),s,fill=GAN if s[0]=='X' else (200,95,0) if s[:3]=='Cam' else (30,30,30),font=F(15,b));y+=32
   n.resize((1881,2376),1).save(O+f'/SO_DO_{t}_{ten}.png')
