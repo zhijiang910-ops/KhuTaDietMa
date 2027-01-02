@@ -4,7 +4,7 @@
  "nguoi_giay": {"cao": 77, "vai": "linh nho"},
  "vai_ma": {"cao": 77, "vai": "linh nho"},
  "su_tu_da": {"cao": 77, "vai": "thu"},
- "ke_dat_xac": {"cao": 105, "vai": "linh"},
+ "ke_dat_xac": {"cao": 95, "vai": "linh"},
  "ma_nu": {"cao": 119, "vai": "linh"},
  "thu_linh": {"cao": 154, "vai": "thu linh", "cho": true},
  "hung_thi": {"cao": 154, "vai": "thu linh", "cho": true},

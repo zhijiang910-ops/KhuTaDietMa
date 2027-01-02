@@ -150,6 +150,7 @@ Chỉ giữ main và tiểu cương thi mới. Ba cửa, mỗi con phải qua th
 Vẽ hai con thử trước: Kẻ Dắt Xác (dễ) và Huyết Thi Vương (khó nhất). Hai con này chưa chốt thì chưa vẽ sáu con còn lại.
 ### SO VỚI MAIN LUÔN ĐÚNG TỈ LỆ QUY ƯỚC (chủ game 02/01/2027)
 Đem bất kỳ con quái nào đặt cạnh main (ảnh so, ảnh kèm prompt, bảng, ghép thử) đều phải đưa về đúng cỡ trong `nguon/khoa_art/co.json` so với main 105, chân cùng một mặt đất. Cấm phóng hai con cao bằng nhau. So xong nói luôn đầu con đó mấy px, main 32 px.
+**Lính thường dạng người: lấy CÁI ĐẦU làm gốc, chỉnh cỡ sao cho đầu ngang main (32-33 px), Claude được tự chỉnh, không phải hỏi** (`cham_quai.py` in sẵn số). Thủ lĩnh 154 và trùm 193 theo bảng cỡ đã chốt.
 ### BẢNG KIỂM HÌNH (bắt buộc; mỗi dòng là một lần chủ game đã phải nhắc)
 Chạy `python3 cong_cu/claude/phuc_ma/kiem_mau.py <ảnh> <tên> <ra.png>`, MỞ ảnh ra, trả lời đủ từng dòng rồi mới nói đạt. Một dòng không đạt là KHÔNG ĐẠT: sửa hoặc báo ngay, cấm "hơi lệch nhưng cho qua".
 1. **Khối đầu** (tính cả tóc hoặc mũ, bỏ đuôi tóc, chóp nón, cờ, sừng): con cỡ người 30-38 px, main 32. Chênh main quá 6 px là lỗi.

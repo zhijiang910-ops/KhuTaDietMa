@@ -23,6 +23,7 @@ if __name__=='__main__':
         print(f'{t}: {b[k]:.1f}  | main {a[0][k]:.1f}, cương thi {a[1][k]:.1f}  {kq}')
     if len(sys.argv)>6:
         y0,y1,y2=map(float,sys.argv[4:7]);p=(y1-y0)/(y2-y0)*100;print(f'Đầu/cao: {p:.0f}%','PASS' if 33<=p<=41 else 'FAIL',f'| đầu ở cỡ trận {(y1-y0)*co[ten]["cao"]/tach(f).height:.0f} px, main 32 px')
+        print(f'Cỡ để đầu ngang main (lính thường): {32.5*tach(f).height/(y1-y0):.0f} px')
     else:print('Đầu/cao: UNVERIFIED (đưa y đỉnh sọ, cằm, đế)')
     # LUẬT CHỦ GAME 02/01: so với main thì mọi con phải về đúng cỡ quy ước (co.json), cấm kéo cao bằng nhau
     L=[('MAIN',M,co['main']['cao']),('CON MỚI',i,co[ten]['cao']),('CƯƠNG THI',C,co['cuong_thi']['cao'])];k=900/max(c for _,_,c in L)
