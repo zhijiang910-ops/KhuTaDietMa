@@ -8,7 +8,7 @@ Nhánh `remake-2.0`. Không đẩy `main`, không gọi PixelLab, không tạo P
 - Người Giấy: 2 tấm vẽ theo mẫu áo bó cũ, LOẠI, chờ vẽ lại theo mẫu áo xòe.
 - Chủ game dặn: prompt ghi số đo theo quy ước; cỡ trong trận chỉnh bằng code sau khi có hình.
 - Đổi chân bằng code XONG (`cong_cu/claude/phuc_ma/doi_chan.py`, gốc ở `_goc/`): Hung Thi khung 4 (chân trước tối), Kẻ Dắt Xác 5-6, Vại Ma 5-6. Thứ tự đi Hung Thi: 2, 3, 4, 3.
-- Chủ game chốt: ĐỦ CẢ BỘ rồi mới ráp. Còn chờ hình: Người Giấy 2 tấm, Thi Vương lộ mặt + tấm xé bùa (khung cũ dưới 40% máu ghép đầu bằng code), Hung Thi ủi vai. Âm Binh Thương có 3 bản tấm 2, dùng bản 1 (màu khớp tấm 1 nhất, tầm đâm dài nhất).
+- Chủ game chốt: ĐỦ CẢ BỘ rồi mới ráp. Còn chờ hình: Người Giấy 2 tấm, Thi Vương tấm xé bùa (mẫu lộ mặt XONG: `net_moi/thi_vuong_lo_mat.png`, mặt sọ khung gầm do chủ game chọn, ghép bằng `ghep_mat_thi_vuong_{1_can,2_ghep}.py`; khung cũ dưới 40% máu cũng ghép mặt này bằng code), Hung Thi ủi vai. Âm Binh Thương có 3 bản tấm 2, dùng bản 1 (màu khớp tấm 1 nhất, tầm đâm dài nhất).
 
 ## ĐANG Ở ĐÂU (cuối phiên 31/12, phần này mới nhất, mâu thuẫn với dưới thì theo phần này)
 Bộ chiêu đã chốt và có trong game: 4 chủ động Q F C X, buff V, Lướt, đánh thường ABC, 5 nội tại. Không ấn (ấn của Mao Sơn). Hổ = biểu tượng, Liên Châu = dấu ấn; Q (xa) và C2 (gần) xài hết châu. Chi tiết ở cuối `BO_CHIEU_CHOT.md`.

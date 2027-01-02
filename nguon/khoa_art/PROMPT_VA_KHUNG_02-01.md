@@ -49,6 +49,8 @@ Vẽ xong tự soi từng ô: cỡ đầu, đường đất, chân nào ở trư
 
 ## Thi Vương dạng lộ mặt (dưới 40% máu). Kèm mau/thi_vuong.png
 
+KHÔNG DÙNG NỮA: mẫu lộ mặt đã ghép xong bằng code, `mau/thi_vuong_lo_mat.png`.
+
 ```
 Ảnh kèm là MẪU ĐÃ KHÓA của "Huyết Thi Vương", trùm trong game tôi. Vẽ dạng CUỒNG NỘ của đúng con này: lá bùa trên mặt đã cháy mất, lộ mặt thật. CHỈ ĐỔI CÁI MẶT, mọi thứ khác chép y nguyên: dáng, góc nhìn, cỡ đầu, mũ, đầu lâu, tua đỏ, áo bào, hai tay, yếm có ĐÚNG HAI vạt màu xương ở dưới, giày, màu, nét.
 
@@ -63,7 +65,7 @@ NÉT như ảnh kèm: viền đen đặc dày đều, 3 mức màu ranh giới s
 Nền xám trơn #808080, ảnh vuông 1254x1254 hoặc lớn hơn, trọn người không chạm mép. Không chữ, không bóng đổ.
 ```
 
-## Thi Vương xé bùa, 4 khung. Kèm mau/thi_vuong.png + hình lộ mặt đã gật, cùng cuộc trò chuyện
+## Thi Vương xé bùa, 4 khung. Kèm mau/thi_vuong.png + mau/thi_vuong_lo_mat.png
 
 ```
 Ảnh 1 là "Huyết Thi Vương" còn lá bùa. Ảnh 2 là đúng con đó sau khi bùa cháy mất, lộ mặt thật. Vẽ MỘT ảnh riêng chỉ chứa 4 khung nối từ ảnh 1 sang ảnh 2: tự tay xé bùa. Chép đúng con này, không thiết kế lại.
