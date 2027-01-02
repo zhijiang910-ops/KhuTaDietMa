@@ -1,5 +1,5 @@
 # QUY CHUẨN MỸ THUẬT (chủ game ban hành 02/01/2027, nguyên văn)
-Mọi prompt vẽ nhân vật, quái, trùm: dán nguyên khối này, kèm 3 ảnh trong `master_style/`, rồi điền phần THIẾT KẾ. Không rút gọn, không sửa câu chữ.
+Mọi prompt vẽ nhân vật, quái, trùm: dán nguyên khối này, kèm 4 ảnh trong `master_style/` (3 master + sơ đồ tỉ lệ), rồi điền phần THIẾT KẾ. Không rút gọn, không sửa câu chữ.
 Mỗi con: MỘT cuộc trò chuyện mới, xin vài bản, chọn một, khóa. Không sửa tới lui trên hình cũ.
 
 ```
@@ -25,3 +25,16 @@ Nhân vật mới khi đặt cạnh ba nhân vật MASTER phải tạo cảm gi�
 THIẾT KẾ NHÂN VẬT MỚI:
 [Điền mô tả nhân vật tại đây.]
 ```
+
+## TỈ LỆ (sơ đồ chủ game gửi 02/01/2027, `master_style/4_TI_LE.png`, đã đo)
+Đầu = 36% chiều cao ở MỌI cỡ. Chỉ chiều cao đổi:
+
+| Cỡ | So với main | Main 105 px thì | Đang dùng |
+|---|---|---|---|
+| Quái nhỏ | 0,74 | 77 | Cương Thi, Người Giấy 72 · Sư Tử Đá 74 · Vại Ma 68 |
+| Main | 1,00 | 105 | 105 |
+| Quái lớn | 1,13 | 119 | Kẻ Dắt Xác 90, Ma Nữ 102 (chưa đổi, chờ chủ game) |
+| Thủ lĩnh | 1,46 | 154 | Hung Thi 160 |
+| Trùm | 1,84 | 193 | Thi Vương 200 |
+
+Đè mọi luật cũ về đầu trùm (22%, 24-30%, "so bằng px trong trận").

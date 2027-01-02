@@ -1,4 +1,4 @@
-Làm SAU khi Thi Vương chốt. Kèm 3 ảnh `master_style/`.
+Làm SAU khi Thi Vương chốt. Kèm 4 ảnh trong `master_style/` theo thứ tự tên.
 
 ```
 QUY CHUẨN MỸ THUẬT CỐ ĐỊNH — GAME TRU MA
@@ -21,11 +21,13 @@ NGHIÊM CẤM:
 Vẽ tả thực, giải phẫu người thật, render 3D, bóng chuyển mịn, texture phức tạp, ánh sáng điện ảnh, quá nhiều chi tiết nhỏ, viền mảnh, phong cách anime thông thường hoặc minh họa fantasy bán hiện thực.
 Nhân vật mới khi đặt cạnh ba nhân vật MASTER phải tạo cảm giác được vẽ bởi cùng một họa sĩ, thuộc cùng một game và cùng một bộ asset.
 THIẾT KẾ NHÂN VẬT MỚI:
-Ba ảnh MASTER chỉ để lấy KIỂU VẼ, không lấy lại nhân vật, quần áo hay đạo cụ trong đó. Chỉ vẽ MỘT nhân vật mới.
+Ba ảnh MASTER (ảnh 1 tới 3) chỉ để lấy KIỂU VẼ, không lấy lại nhân vật, quần áo hay đạo cụ trong đó. Chỉ vẽ MỘT nhân vật mới.
+
+Ảnh 4 là SƠ ĐỒ TỈ LỆ của game, chỉ xem tỉ lệ, không lấy hình. Nhân vật này là cột "Thủ lĩnh". MỌI cỡ quái đều semi-chibi như nhau: ĐẦU cao khoảng 36% chiều cao toàn thân (gần 3 đầu một người), thân ngắn gọn, chân ngắn. Con to thì phóng to CẢ ĐẦU, không được vẽ thân cao đầu nhỏ kiểu người thật.
 
 HUNG THI, thủ lĩnh bãi tha ma, xác chết khổng lồ bật nắp quan tài chui lên. Vào game cao 160 px (quái thường trong ảnh mẫu cao 70 tới 100 px).
 
-Dáng: quay sang PHẢI, to bè gần bằng bề cao, lưng gù, vai rất rộng, chân ngắn to, khom tới như trâu sắp húc. Đầu cao khoảng 1/4 toàn thân, thụt giữa hai vai.
+Dáng: quay sang PHẢI, to bè gần bằng bề cao, lưng gù, vai rất rộng, chân ngắn to, khom tới như trâu sắp húc. Đầu to, cao khoảng 36% toàn thân, thụt giữa hai vai.
 
 Ba điểm nhận dạng, nhìn bóng đen là ra:
 1. Lưng cõng NỬA CỖ QUAN TÀI gỗ mục vỡ, ván gãy chìa nhọn sau đầu, buộc bằng hai dây thừng to chéo ngực.

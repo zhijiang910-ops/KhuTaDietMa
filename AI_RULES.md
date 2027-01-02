@@ -172,7 +172,7 @@ Chủ game đã bàn kỹ và chốt, KHÔNG hỏi lại, không mời chọn l�
 
 **3. Cỡ đầu, tỉ lệ**
 - Lấy đầu main làm thước (khối đầu 32 px; 42 là tính cả đuôi tóc). Ngoài đời chỉ cho biết loài nào to hơn loài nào; trong game chỉ CHÊNH VÀI PX, chênh nhiều là nhìn như hai game. Ví dụ của chủ game: đầu chó nhỏ hơn đầu người 3-5 px. Số là để nhắm chừng, lệch 1-2 px không sao.
-- Trùm: mỗi con cao khác nhau, chỉnh bằng code. Tỉ lệ đầu với thân giữa các trùm không lệch nhau nhiều: khoảng 24-30% chiều cao. Trùm khổng lồ thì đầu to theo là đúng.
+- Trùm: mỗi con cao khác nhau, chỉnh bằng code. Tỉ lệ đầu với thân giữa các trùm không lệch nhau nhiều: **36% chiều cao ở MỌI cỡ, từ quái nhỏ tới trùm** (sơ đồ chủ game 02/01, bảng trong `QUY_CHUAN_MY_THUAT.md`; đè mọi số cũ).
 - Trùm, thủ lĩnh to nhỏ thì phóng đều bằng code. Con LÍNH mà đầu lệch thì sửa mẫu theo bảng kiểm dòng 3.
 - Đầu gần bằng nhau nhưng hình bóng từng con phải khác nhau rõ.
 
