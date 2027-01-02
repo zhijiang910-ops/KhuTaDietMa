@@ -231,9 +231,21 @@ Khung 3 tới 6 là ĐI TỚI kiểu lính xung trận: người chúi về trư
 
 Khung 3 và 5 phải KHÁC CHÂN nhau, khung 4 và 6 cũng vậy. Vẽ xong tự soi từng ô: cỡ đầu, chiều dài thương, đường đất, chân nào ở trước, hai tay hai chân. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.
 ```
-**Tấm 2** (gửi tiếp trong cùng cuộc trò chuyện, kèm lại ảnh mẫu)
+**Tấm 1, SỬA 4 KHUNG ĐI** (02/01, đo xong: dùng bản B, sai hai chỗ) · kèm `THU_LINH_tam1_banB.png` (ảnh 1) và `THU_LINH_AM_BINH_CHOT.png` (ảnh 2)
 ```
-Vẽ tiếp TẤM 2 của đúng nhân vật này, dùng y nguyên 5 luật ở tấm 1: cùng cỡ đầu 118 px, cùng thương dài 300 px, cùng lưới 3x2, ô 512x512, mặt đất cách đỉnh ô 455 px, cùng nét và nền. Riêng khung 2, hông được lệch sang phải ô cho đủ chỗ mũi thương; vẫn không chạm mép ô.
+Ảnh 1 là tấm 6 khung của Thủ Lĩnh Âm Binh, gần đạt. Ảnh 2 là mẫu gốc. Hãy SỬA ảnh 1, không vẽ lại từ đầu: giữ nguyên lưới 3x2, cỡ người, cỡ đầu, vị trí từng con, nét, màu, nền xám, cờ, khăn, thương. Khung 1 và 2 giữ nguyên hoàn toàn. Chỉ sửa đúng hai việc:
+
+1. KHUNG 5 (hàng dưới, ô giữa) đang SAI CHÂN: nó đang bước cùng một chân với khung 3. Khung 5 phải ĐỔI CHÂN:
+   - Chân đang ở TRƯỚC (phía trái ảnh) phải là chân XA người xem: gốc đùi nằm SAU vạt giáp, bị vạt áo che nhiều hơn, cả xương lẫn ủng tô TỐI hơn một bậc, không có vết máu đỏ.
+   - Chân đang ở SAU (phía phải ảnh) phải là chân GẦN người xem: đùi nằm TRƯỚC vạt áo sau, nhìn rõ từ gối trở xuống, tô SÁNG, có vết máu đỏ trên ống chân.
+   Dáng bước, độ dài chân, chỗ đặt ủng giữ như cũ. Khung 3 giữ nguyên chân, để đặt cạnh nhau là thấy ngay khác chân.
+2. KHUNG 3, 4, 5, 6: cẳng tay phía mũi thương (bên trái ảnh) đang trơ xương, thiếu GIÁP TAY DA. Thêm lại đúng ống giáp tay da nâu đen viền đồng như khung 1 và như ảnh 2, ôm từ dưới khuỷu tới cổ tay. Hai tay phải có giáp tay giống nhau.
+
+Không thêm gì khác. Ảnh 1536x1024. Gửi xong tự soi: khung 3 và khung 5 chân trước có khác nhau không, đủ 8 ống giáp tay ở bốn khung đi chưa.
+```
+**Tấm 2** (gửi tiếp trong cùng cuộc trò chuyện, kèm lại ảnh mẫu VÀ `THU_LINH_tam1_banB.png`)
+```
+Vẽ tiếp TẤM 2 của đúng nhân vật này, dùng y nguyên 5 luật ở tấm 1. CỠ NGƯỜI BẰNG ĐÚNG tấm 1 đính kèm: đầu từ chóp nón tới cằm cao 134 px, thương dài 355 px, cùng lưới 3x2, ô 512x512, mặt đất cách đỉnh ô 440 px, cùng nét và nền. Cả hai cẳng tay luôn có ống giáp tay da. Riêng khung 2, hông được lệch sang phải ô cho đủ chỗ mũi thương; vẫn không chạm mép ô.
 
 SÁU KHUNG:
 (1) lấy đà đâm: hai chân dang rộng, trọng tâm dồn về chân sau, người vặn, hai tay kéo cây thương hẳn về SAU, mũi thương nằm ngang ngực chĩa sang trái, mắt nhìn mục tiêu.

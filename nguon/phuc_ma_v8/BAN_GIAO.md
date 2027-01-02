@@ -160,9 +160,13 @@ Nhịp đánh của quái (chủ game 02/01): bỏ mất máu do chạm người
 ### PHIÊN MỚI ĐỌC ĐOẠN NÀY TRƯỚC (02/01/2027, hết hạn mức giữa chừng)
 ### ĐANG DỞ (cập nhật 02/01/2027, chủ game chuyển phiên vì hết hạn mức). Làm từ đây trước
 1. **Thủ Lĩnh Âm Binh ải 4** (chủ game lấy lại con nón lá, đầu phóng 30%). Mẫu chốt `nguon/quai_moi/THU_LINH_AM_BINH_CHOT.png`, cao 144 px trong trận. Prompt 2 tấm x 6 khung: mục 11b `nguon/quai_moi/PROMPT_CON_THIEU.md`.
-   - Tấm 1 (đứng 2, đi 4) ĐÃ VỀ hai bản: `THU_LINH_tam1_banA.png`, `_banB.png`. Mới nhìn bằng mắt, CHƯA ĐO: nghiêng về **bản B** vì mọi khung nằm gọn trong ô; bản A mũi thương khung 3 và 6 lấn sang ô bên. Nghi khung 3 và 5 cùng chân trước, phải soi kỹ.
+   - Tấm 1 ĐÃ ĐO 02/01, **chọn bản B, CHƯA ĐẠT, chờ hình sửa** (prompt "Tấm 1, SỬA 4 KHUNG ĐI" mục 11b). Bản A loại: khung 2, 3, 5, 6 chạm mép ô, khung 3 đầu 104%, có bóng đổ dưới ủng, sáng lệch 9%.
+   - Số bản B (so khung 1): nét đạt khi đặt cạnh main và Hung Thi; đầu 99-102,5% (SIFT); vành nón 164-172 px; thương 339-370 px; cẳng tay gần 42-52 px (ước, khuỷu lẫn trong giáp); gối tới gót 78 px lúc đứng, 83-88 px lúc đi (+8 tới +13%, khoảng 3-4 px trong trận, các khung đi đều nhau nên chấp nhận); sáng lệch tối đa 4%, màu 6%; đất mỗi hàng lệch tối đa 4 px (hàng dưới cao hơn hàng trên 11 px, `ghep_tam.py` tự kéo); không mảnh rời, không dấu sao, không chạm mép.
+   - HAI LỖI: khung 5 cùng chân trước với khung 3; bốn khung đi mất giáp tay da ở cẳng tay phía mũi thương.
+   - Khung 2 cúi quá tay (đầu tụt 14 px trong trận, ống chân dài 18%): khai `dung: [0, 0]`, đừng cho đứng đổi qua lại 0-1 kẻo gật gù liên tục.
+   - Ráp: `ghep_tam.py <tấm 1> <tấm 2> ra.png` (tấm khác cỡ thì `PHONG=1,x`), rồi `EP=1 SAO=0 LO=9 Z=1.5 NEO=1:265,2:261,3:226,4:272,5:252,6:226,... dong_goi_quai.py ra.png thu_linh_am_binh <tmp>`. `NEO` = x khóa đai từng khung, đo lại trên hình cuối. Đóng gói thử cho `goc` 250. Nhớ đổi 132 thành 144 trong `bang_cao.json`, và đo `do_quai.py` trước khi dùng thật (EP=1 chỉ để thử).
    - Tấm 2 (lấy đà, đâm, thu, trúng đòn, quỵ, chết) CHƯA có, prompt đã đưa chủ game, chờ hình.
-   - ĐO ĐỦ 9 mục rồi mới ráp (AI_RULES). `dong_goi_quai.py` đang nhận lưới 4x3, phải cho nhận 2 tấm 3x2. Ráp vào `D.tacvuong` ở `game/view/quai_moi.js`: `cao` 144, đo lại `mat` (`tim_mat.py`), `damL` theo mũi thương thật, đổi `?v=`. Hiện ải 4 chạy bộ khung cũ.
+   - Tấm 2 về cũng ĐO ĐỦ 9 mục rồi mới ráp (AI_RULES). Ráp vào `D.tacvuong` ở `game/view/quai_moi.js`: `cao` 144, đo lại `mat` (`tim_mat.py`), `damL` theo mũi thương thật, đổi `?v=`. Hiện ải 4 chạy bộ khung cũ.
 2. **Hình nhân vật/quái mới về: việc ĐẦU TIÊN là so nét với main và Hung Thi**, rồi so cỡ mặt với con cùng loài ở cỡ trận (luật ở AI_RULES mục "Hạn chế số kiểu art").
 3. **Tứ Tổ Cương Thi** đủ bốn mẫu, ĐÃ CHỐT, đúng nét: `HAU_KHANH`, `HAN_BAT`, `DOANH_CAU`, `TUONG_THAN` + `_CHOT.png` (240 / 240 / 260 / 310 px). Vẽ khung SAU khi xong Hoang Thôn.
 4. **Thi Quan** (`THI_QUAN_CHOT.png`) cất để dành, không làm Thủ Lĩnh; dùng lại thì phóng đầu 18% trước (10j).
