@@ -17,15 +17,16 @@ CÁCH VẼ, bắt buộc, lấy NHÂN VẬT CHÍNH làm chuẩn nét:
 - Màu vẫn u ám, lạnh, ít bão hòa hơn nhân vật chính; chỉ tăng chênh lệch sáng tối giữa các mảng.
 ```
 
-## 1. Hung Thi, mẫu nét mới · kèm HUNG_THI_net_moi_ban1.png (1), HUYET_THI_VUONG_CHOT.png (2), DOANH_CAU_CHOT.png (3), nguon/phuc_ma_v8/master/MASTER_GANG.png (4)
+## 1. Hung Thi: MẪU NÉT ĐÃ KHÓA `HUNG_THI_NET_CHOT.png` (viền 100% main; cỡ trùm chỉnh bằng code, không bắt vẽ lại đầu hay vai)
+Đổi nét từng tấm khung, gửi MỘT tấm, đo `do_net.py <ảnh> 200 2x2` đạt rồi mới gửi tấm sau: A_sach, B, C, D_sach, E_sach, F, G_sach (chỉ khung 1), chet. Kèm: `HUNG_THI_NET_CHOT.png` (1), tấm khung cũ (2), `MASTER_GANG.png` (3).
 ```
-Ảnh 1 là trùm "Hung Thi Tướng Quân" bản nét mới, gần đạt. Ảnh 2 là THIẾT KẾ GỐC của nó. Ảnh 3 là một trùm khác đã đúng kiểu, xem để biết một trùm to nặng dùng nét dày ra sao. Ảnh 4 là NHÂN VẬT CHÍNH, chuẩn nét vẽ. Hãy SỬA ảnh 1, chỉ vẽ MỘT con Hung Thi, không vẽ nhân vật ở ảnh 3 và 4.
+Ảnh 1 là trùm "Hung Thi Tướng Quân", MẪU ĐÃ KHÓA về nét vẽ, đầu, mặt, tỉ lệ và màu. Ảnh 2 là tấm 4 khung động tác cũ của chính con này, nét vẽ cũ đã BỎ, chỉ dùng để lấy DÁNG. Ảnh 3 là nhân vật chính, chỉ để so độ dày viền, không vẽ nó vào.
 
-1. ĐẦU đang hơi to, nhìn thành lính chibi. Thu đều cả khối đầu và mũ: từ đỉnh mũ tới cằm bằng khoảng 30% chiều cao người (đang 38%, ảnh 2 là 26%). Mặt vẫn rõ: hai mắt đỏ, mũi khuyết, hàm nanh.
-2. VAI VÀ TAY trả lại sự đồ sộ như ảnh 2: vai rộng, lưng gù, giáp vai to, cánh tay đột biến to và dài gần chạm gối. Nhìn bóng đen là biết trùm nặng nề.
-3. CÁNH TAY ĐỘT BIẾN: bớt khoảng hai phần ba số gân và vết nứt. Chỉ giữ 3 đến 4 đường gân to đi theo bắp, còn lại là mảng phẳng ba mức màu.
-4. Chi tiết về đúng ảnh 2: gai ở cổ tay màu xám đen như đá, không phải trắng ngà; một lá bùa vàng dán trước trán, chữ son đơn giản vài nét; trái tim đỏ rực giữa ngực; dây xích quấn người; áo choàng đỏ sẫm rách.
-5. Dáng đứng, hướng quay mặt sang TRÁI, số ngón tay, hai chân giữ như ảnh 2.
+Vẽ lại ảnh 2 thành tấm mới: ĐÚNG 4 dáng đó, đúng thứ tự, đúng chỗ đứng trong lưới 2x2, nhưng con trùm trong cả 4 ô phải là con ở ảnh 1.
+
+1. Cả 4 ô cùng một con y hệt ảnh 1: đầu to như ảnh 1, mũ cánh, lá bùa vàng trước trán, hai mắt đỏ, trái tim đỏ giữa ngực, xích, giáp, áo choàng, tay đột biến. Cỡ đầu, cỡ người bằng nhau ở mọi ô. Chân đứng cùng một đường đất trong mỗi hàng.
+2. Dáng tay, chân, thân, hướng quay mặt sang TRÁI của từng ô chép theo ảnh 2. Không đổi dáng, không đổi chân nào trước chân nào sau.
+3. Tay đột biến: chỉ 3 đến 4 đường gân to, bỏ các vết nứt nhỏ.
 
 CÁCH VẼ, bắt buộc, lấy NHÂN VẬT CHÍNH làm chuẩn nét:
 - Viền ngoài đen đặc, DÀY và đều, dứt khoát, không đứt quãng. Nét trong mảnh hơn viền ngoài khoảng một nửa, ít nét.
@@ -35,5 +36,8 @@ CÁCH VẼ, bắt buộc, lấy NHÂN VẬT CHÍNH làm chuẩn nét:
 - Ánh sáng chính từ TRÊN xuống, không hắt mạnh từ một bên.
 - Màu vẫn u ám, lạnh, ít bão hòa hơn nhân vật chính; chỉ tăng chênh lệch sáng tối giữa các mảng.
 
-Không thêm chi tiết mới. Ảnh vuông, độ phân giải cao nhất, trọn người kể cả tà áo, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng, không chữ.
+Đủ hai tay hai chân, mỗi tay năm ngón. Mỗi con nằm trọn trong ô, không chạm mép, không lấn ô bên. Ảnh vuông, độ phân giải cao nhất, nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không khói, không hiệu ứng.
 ```
+
+## Viền đen chạy bằng code cho 6 quái còn lại (đang thử, chưa vào game)
+Thử 02/01: bóng đen nở ra 1,1 px trận đặt sau hình, đo lại 0,88 tới 1,38 px, phủ 100% (main 1,12). Ảnh `nguon/tham_chieu/vien_den_quai_truoc_sau_02-01.jpg`. Chữa viền, KHÔNG chữa cách tô: Ma Nữ, Kẻ Dắt Xác vẫn phải vẽ lại. Khi vào game: sửa `nuong()` trong `game/view/quai_moi.js`, thay lớp viền lạnh #a9c6bd; giữ viền đỏ báo đòn.
