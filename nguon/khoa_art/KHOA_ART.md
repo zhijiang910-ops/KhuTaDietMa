@@ -20,7 +20,7 @@ Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền 
 Đầu gần bằng nhau nhưng HÌNH BÓNG phải khác nhau rõ: tô đen từng con vẫn nhận ra. Đừng ép đầu bằng nhau tới mức con nào cũng một khuôn.
 
 ## CỬA CUỐI, chống remake lần nữa: CẢNH MẪU trước khi vẽ khung hàng loạt
-Chỉ vẽ dáng mẫu Hung Thi, Cương Thi, Ma Nữ, Sư Tử Đá (một nhỏ, một cỡ người, một thú, một trùm) rồi dựng thành một ảnh trận thật: đúng map, đúng cỡ, có main, hiệu ứng, HUD, cỡ điện thoại. Chủ game gật CẢNH đó thì mới khóa và vẽ khoảng 104 khung. Không gật thì chỉ mất 4 hình.
+Vẽ dáng mẫu cả 7 con trong game cùng Hung Thi rồi dựng thành một ảnh trận thật: đúng map, đúng cỡ, có main, hiệu ứng, HUD, cỡ điện thoại. Chủ game gật CẢNH đó thì mới khóa và vẽ khoảng 104 khung. Không gật thì chỉ mất mấy hình mẫu.
 
 ## Tỉ lệ trùm (chủ game chốt 02/01/2027)
 Mỗi trùm GIỮ chiều cao riêng (Hung Thi 200, Hậu Khanh và Hạn Bạt 240, Doanh Câu 260, Tướng Thần 285-310 px), phóng bằng code `cao` trong `quai_moi.js`. Điều cần khóa là tỉ lệ đầu (đỉnh mũ tới cằm) so với chiều cao người KHÔNG lệch nhau nhiều: chuẩn 27% theo Hung Thi, cho phép khoảng **24 tới 30%**. Trùm khổng lồ thì đầu to theo là ĐÚNG, không thu lại cho bằng con nhỏ.
@@ -47,49 +47,12 @@ Hình nhân, đồ vật thành tinh: theo thiết kế, không ép.
 
 ## Soát 02/01/2027
 **Vẽ lại, đang trong game (mẫu trước, khung sau), khoảng 104 khung:** Hung Thi 25 (mẫu đã khóa), Sư Tử Đá 19, Ma Nữ 12, Kẻ Dắt Xác 12, Cương Thi 12, Vại Ma 12, Người Giấy 12.
-**Đạt:** main, Doanh Câu, Thủ Lĩnh Âm Binh theo tấm khung bản B (viền 78%, đang sửa 4 khung đi; ảnh `_CHOT` cũ chỉ 56% nên KHÔNG dùng làm chuẩn nét).
+**Đạt:** main, Hung Thi bản 3. Mọi con khác vẽ lại mẫu, kể cả Thủ Lĩnh Âm Binh và Tứ Tổ.
 **Sửa mẫu, chưa có khung nên chưa gấp:** Hậu Khanh, Hạn Bạt, Tướng Thần (bớt hoa văn, mặt và đầu to hơn).
 **Mẫu cũ chưa dùng, vẽ lại nếu lấy ra dùng:** Đèn Lồng, Ván Quan Tài, Ma Nón, Thi Quan.
 **Bộ 2:** Phục Ma, quái, trùm đạt. Ba phái kia còn hiệu ứng cũ, đổi khi remake từng phái.
 **Bộ 3:** HUD trận, biển sảnh, icon Phục Ma đạt. Lệch: 6 icon thanh dưới sảnh `l_*.png` (kiểu pixel, tông tím); icon Bí Cảnh `o_bi_canh*.png` là cổng torii của NHẬT, sai bối cảnh. Chưa soát: icon trang bị, chân dung, nền màn hình.
 
-## Prompt đổi nét MẪU (mỗi con một cuộc trò chuyện mới)
-Kèm: (1) `MASTER_GANG.png` (2) `HUNG_THI_NET_CHOT.png` (3) mẫu con cần đổi. Thay [SỐ] và [RIÊNG] theo bảng.
-| Con (ảnh 3) | SỐ | RIÊNG |
-|---|---|---|
-| `CUONG_THI_mau` | 12 | mắt xanh ngọc sáng gắt, nanh dài hơn, móng tay dài nhọn, lá bùa to che một mắt, vạt áo rách nhọn. |
-| `MA_NU_mau` | 10 | tóc đen gom 8 tới 10 lọn lớn nhọn, không sợi rời; áo trắng ngà rách nhọn, nửa dưới tan thành vài dải vải nhọn, có viền đen đủ; bỏ hai làn khói; miệng há, mắt trắng lục sáng gắt. |
-| `CHO_DA_mau` | 15 | bờm là 7 tới 9 cuộn đá lớn; thân là khối đá to, chỉ 3 vết nứt lớn; rêu vài mảng phẳng; mắt sáng xanh, nanh to, vuốt đá nhọn. |
-| `XAC_DEO_CHUONG_mau` | 11 | tóc gom lọn lớn; hốc mắt đen sâu có đốm sáng nhỏ; chuông đồng to rõ, xích ít mắt mà to; vạt áo rách nhọn. |
-| `VAI_MA_mau` | 16 | vại là khối lớn, 3 tới 4 vết nứt to; miệng lởm chởm nhọn; lửa lục là mảng phẳng sắc mép; tay rơm gom bó lớn. |
-| `NGUOI_GIAY_mau` | 14 | mặt giấy gập góc cạnh, nụ cười rộng rợn, hai má đỏ tròn, mắt lục sáng; khung tre to ít đốt; áo giấy rách nhọn. |
-```
-Ảnh 1 là NHÂN VẬT CHÍNH của game tôi, chuẩn nét vẽ. Ảnh 2 là trùm đã vẽ đúng chuẩn, xem để biết quái dữ tợn mà vẫn cùng nét thì ra sao. Ảnh 3 là con quái CẦN VẼ LẠI.
-
-Vẽ lại đúng MỘT con ở ảnh 3 bằng cách vẽ của ảnh 1 và ảnh 2. Không vẽ nhân vật ở ảnh 1 và ảnh 2.
-
-GIỮ NGUYÊN của ảnh 3: thiết kế, tư thế, hướng quay mặt, trang phục, đồ cầm, màu chính, tỉ lệ đầu với thân, số tay chân và ngón. Không thêm đồ mới.
-
-CÁCH VẼ:
-- Viền ngoài đen đặc, liền, dứt khoát, dày khoảng [SỐ] px khi con quái cao 900 px trong ảnh. Con này trong game rất nhỏ nên viền phải dày như vậy. Nét trong mảnh bằng một nửa, ít nét.
-- Mỗi chất liệu đúng 3 mức sáng, vừa, tối, ranh giới SẮC. Không chuyển bóng mềm, không vân li ti, không vết bẩn.
-- Chi tiết ít và TO, thu nhỏ còn 90 px vẫn đọc được. Tóc và vải gom lọn lớn, đầu nhọn.
-- Mảng đen đặc mép sắc ở chỗ khuất: dưới mũ hoặc tóc, dưới cằm, nách, trong lòng áo, giữa hai chân. Khoảng một phần tư người.
-- Vệt sáng gắt, gọn ở mép. Ánh sáng chính từ trên xuống. Màu lạnh, u ám.
-- Mặt dữ: gờ mày hạ thấp, hốc mắt đen sâu, mắt sáng nhỏ và gắt.
-RIÊNG CON NÀY: [RIÊNG]
-
-Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
-```
-
-## Prompt đưa Tứ Tổ về tỉ lệ chung (làm sau khi Hung Thi xong, mỗi con một cuộc trò chuyện)
-Kèm: (1) mẫu tổ cần sửa `DOANH_CAU_CHOT` / `HAU_KHANH_CHOT` / `HAN_BAT_CHOT` / `TUONG_THAN_CHOT` (2) `HUNG_THI_NET_CHOT.png` (3) `MASTER_GANG.png`.
-```
-Ảnh 1 là trùm CẦN SỬA. Ảnh 2 là trùm khác, chuẩn về TỈ LỆ và NÉT VẼ. Ảnh 3 là nhân vật chính, chuẩn nét. Chỉ vẽ MỘT con ở ảnh 1.
-
-1. TỈ LỆ: đầu kể cả mũ, từ đỉnh mũ tới cằm, bằng khoảng 27% chiều cao người (trong khoảng 24 tới 30%) tính từ đỉnh mũ tới đế giày, như ảnh 2. Không tính vật đeo sau lưng, sừng, cờ. Phóng đều cả khối đầu: mặt, mũ, râu tóc cùng to theo. Cổ và vai đỡ khớp với đầu mới, thân vẫn đồ sộ, tay chân giữ nguyên.
-2. NÉT: viền ngoài đen dày, liền; nét trong mảnh và ít; mỗi chất liệu đúng 3 mức màu, ranh giới sắc; không vân vụn, không chuyển bóng mềm. Bớt một nửa số hoa văn vuông nhỏ, giữ hoa văn lớn.
-3. GIỮ NGUYÊN: thiết kế, tư thế, hướng quay mặt, trang phục, đồ mang, màu, số ngón.
-
-Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
-```
+## Prompt vẽ lại mẫu, gom một lượt
+Mở `PROMPT_VE_LAI.html` (ảnh kèm + nút chép). Nguồn duy nhất để sửa: `cong_cu/claude/phuc_ma/trang_prompt.py`, sửa xong chạy lại. Chủ game 02/01: làm HẾT quái một lượt (7 con trong game + 4 mẫu để dành), Tứ Tổ làm sau.
+Thủ Lĩnh Âm Binh cũng vẽ lại mẫu: bỏ prompt sửa 4 khung đi và tấm 2 theo mẫu cũ, kẻo phải làm khung hai lần.
