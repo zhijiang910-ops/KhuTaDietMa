@@ -4,7 +4,7 @@ a=cv2.imread(sys.argv[1]).astype(float);f=cv2.imread('/home/user/KhuTaDietMa/ngu
 H,W=a.shape[:2];x0,y0,x1,y1=262,200,358,304;c=f[y0:y1,x0:x1];v=c.astype(int);s=((c.max(2)>75)&~((v[...,2]-v[...,0]>75)&(v[...,1]>90))).astype('uint8');n,L,st,_=cv2.connectedComponentsWithStats(s)
 for k in range(1,n): # bỏ mảng dính mép (viền cổ, tay áo)
   x,y,w,h,ar=st[k]
-  if x==0 or x+w==x1-x0 or y+h==y1-y0 or ar<60:s[L==k]=0
+  if x==0 or x+w==x1-x0 or y+h==y1-y0 or ar<25:s[L==k]=0
 ys,xs=np.where(s);sw=xs.max()-xs.min();C=((xs.max()+xs.min())/2,(ys.max()+ys.min())/2);K=cv2.dilate(s,np.ones((5,5)))*255
 for t in sys.argv[3:]:
   cx,cy,w,g=map(float,t.split(','));z=w/sw;T=cv2.getRotationMatrix2D(C,-g,z);T[:,2]+=[cx-C[0],cy-C[1]]
