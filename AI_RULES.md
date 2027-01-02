@@ -152,7 +152,7 @@ Chạy `python3 cong_cu/claude/phuc_ma/kiem_mau.py <ảnh> <tên> <ra.png>`, M�
 8. **Vũ khí dài thẳng:** lưỡi lệch cán quá 2 độ là lỗi.
 9. **Khung động tác:** đặt cạnh mẫu, đối chiếu từng món nhận dạng và tay nào bên nào TRƯỚC, rồi mới đo cỡ. Mỗi ảnh một tấm, không gộp. Prompt phải có khối KHÓA BÊN nếu hai tay khác nhau.
 10. **Đòn đã bỏ thì không xin khung:** đối chiếu kế hoạch chiêu mới nhất (cuối `KE_HOACH_HOANG_THON.md`), không chép danh sách khung cũ.
-11. **Đứng cạnh nhau** cả bộ nhìn có cùng một game không, con nào chọi mắt thì nói ra trước khi chủ game phải chỉ.
+11. **Đứng cạnh nhau** cả bộ nhìn có cùng một game không, con nào chọi mắt thì nói ra trước khi chủ game phải chỉ. So cả ĐỘ ĐẦY của thân: con cùng hạng mà gầy hẳn, tay chân dưới 4 px ở cỡ trận thì thêm khối (áo, tóc, đồ mang).
 
 **Ghi luật:** chủ game nhắc điều gì về hình thì trong CHÍNH lượt đó thêm hoặc sửa một dòng ở bảng này (không rải nơi khác) và xóa câu cũ nói ngược.
 
