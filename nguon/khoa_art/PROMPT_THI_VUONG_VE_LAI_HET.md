@@ -117,9 +117,9 @@ Vẽ xong đếm vuốt đỏ từng khung, soi cỡ đầu, đường đất, m
 LUẬT BÀN TAY: hễ nhìn thấy đầu ngón nào là phải thấy VUỐT ĐỎ ở đầu ngón đó. Không có mẩu ngón trụi. Ngón nào khuất thì khuất hẳn, không ló ra một khúc.
 
 KHUNG 1: tay đúng rồi, giữ nguyên. Thấy bốn ngón 2, 3, 4, 5; ngón cái nằm sau lá bùa, khuất hẳn.
-KHUNG 2: thấy ĐỦ NĂM vuốt đỏ. Mẩu ngón trụi phía trên chính là ngón cái: vẽ nó trọn vẹn, vòng theo mép trên lá bùa sang trái rồi cụp xuống, đầu có vuốt đỏ, như số 1 trong sơ đồ.
+KHUNG 2: bàn tay giữ nguyên, CHỈ THÊM MỘT CÁI MÓNG. Ngón cái đã vẽ sẵn (khúc ngón ló ra trên mép lá bùa, cạnh ngón trỏ) nhưng đầu ngón đang trụi: gắn vuốt đỏ vào đầu ngón đó, chĩa xuống đè lên lá bùa, như số 1 trong sơ đồ.
 KHUNG 3: tay giữ nguyên, bốn vuốt đỏ, ngón cái khuất sau bùa. LÁ BÙA ĐÃ CHÁY THÀNH TRO: phần còn trong tay cháy đen, mép trên nham nhở còn viền than hồng mảnh, hai chữ chỉ còn hằn đỏ than; nửa trên vỡ thành vụn tro đen bay lên. Không còn giấy vàng, không còn ngọn lửa lớn.
-KHUNG 4: thấy ĐỦ NĂM vuốt đỏ. Bàn tay đang thiếu ngón cái: thêm ngón cái mọc ở cạnh TRÊN lòng bàn tay, sát cổ tay, chĩa chéo lên phía TRÁI ảnh, tách khỏi ngón trỏ, đầu có vuốt đỏ, như số 1 trong sơ đồ. Xương và khớp giống các ngón kia.
+KHUNG 4: bàn tay giữ nguyên, CHỈ THÊM MỘT CÁI MÓNG, KHÔNG thêm ngón mới. Ngón cái đã vẽ sẵn, gập trong lòng bàn tay, đầu ngón tròn chúc xuống cạnh cổ tay, nhưng đang trụi: gắn vuốt đỏ vào đúng đầu ngón đó, chĩa xuống dưới, như số 1 trong sơ đồ.
 
 MẶT ở khung 2, 3, 4 giống ảnh 3: hai mắt đỏ thấy rõ dưới vành mũ, cùng một đường ngang, không bị vành mũ che mất.
 
