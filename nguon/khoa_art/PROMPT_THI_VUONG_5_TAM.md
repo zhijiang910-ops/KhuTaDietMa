@@ -77,22 +77,18 @@ Cỡ đầu và người bằng ảnh 1, cúi hay quỵ không vẽ nhỏ lại.
 Vẽ xong đếm vuốt đỏ từng khung: mỗi khung đủ 5. Sai thì vẽ lại.
 ```
 
-## Tấm 6: Xé bùa
+## Tấm 6: Xé bùa, siết chặt bàn tay (ảnh 1 = mau/thi_vuong_tam6_nen.png, không cần ảnh khác)
 ```
-Ảnh 1 là tấm khung ĐÃ ĐẠT của "Huyết Thi Vương" trong game tôi. Ảnh 2 là cái đầu của nó phóng to, khi mất lá bùa. Vẽ MỘT ảnh mới gồm 4 khung: tự tay xé bùa. Đúng nhân vật, đúng cỡ, đúng nét, đúng lưới 2 cột x 2 hàng của ảnh 1. Không thiết kế lại.
+Ảnh kèm là tấm 4 khung "Tự tay xé bùa" của "Huyết Thi Vương", tôi đã duyệt. Vẽ lại y nguyên tấm này: người, dáng, cỡ, chỗ đứng, áo, chân, mũ, MẶT, nét, màu không đổi một chút nào. CHỈ VẼ LẠI BÀN TAY VUỐT (tay bên PHẢI ảnh) cho SIẾT CHẶT.
 
-TAY VUỐT (tay bên PHẢI ảnh): chép Y NGUYÊN bàn tay trong ảnh 1, mu bàn tay hướng lên, ĐÚNG NĂM NGÓN tách rời, mỗi đầu ngón một vuốt đỏ sẫm. Chỉ xoay cả bàn tay theo cánh tay, không đổi sang nắm đấm, không lật lòng bàn tay. Lá bùa bị MẮC VÀO ĐẦU VUỐT chứ không nắm trong tay.
-TAY THƯỜNG (tay bên TRÁI ảnh): nhỏ hơn, không vuốt đỏ. Hai tay không đổi bên.
-GIỮ ĐỦ: mũ vành xương mẻ một chỗ, đầu lâu và tua đỏ bay về TRÁI, áo đỏ viền hồi văn, yếm đen hoa văn tròn, HAI vạt màu xương dưới yếm, hài đế trắng. Mặt quay PHẢI.
-MẶT: khung 1 còn bùa, không thấy mắt. Khung 2, 3, 4 mất bùa, mũ và mặt giống Y ảnh 2: mũ thấp hai vành xương, hai mẩu giấy vàng, hai khe mắt đỏ hẹp nằm trên băng mũ giữa hai vành, hàm sọ há rộng.
-Cỡ đầu và người bằng ảnh 1, cúi hay quỵ không vẽ nhỏ lại. Mặt đất cùng một đường ở mỗi hàng, không chạm mép ô. Nền xám trơn #808080, không kẻ ô, không bóng đổ, không hiệu ứng.
+KHUNG 1: bàn tay chộp mạnh lá bùa trên mặt. Bốn ngón dài co gập, vuốt cắm xuyên vào giấy, lá bùa nhăn rúm quanh đầu vuốt. Ngón cái khuất sau lá bùa.
+KHUNG 2: nắm đấm siết lá bùa vừa giật ra. Bốn ngón dài gập sát nhau quấn quanh lá bùa, ngón cái gập chéo đè lên phía trước, khớp ngón gồ lên. Lá bùa bị bóp nhàu ở giữa, hai đầu loe ra, không phẳng như tờ giấy.
+KHUNG 3: nắm đấm siết chặt hơn nữa, giơ ngang đầu. Lá bùa cháy ĐEN thành tro trong nắm tay, than hồng đỏ lọt qua kẽ ngón, vụn tro đen bay lên. Không còn giấy vàng.
+KHUNG 4: tay dang ra, các ngón co quắp như móng chim ưng, gân và khớp gồ, vuốt chĩa vào trong như đang bóp nát không khí, vài vụn tro rơi.
 
-4 KHUNG:
-(1) tay vuốt đưa lên trước mặt, năm đầu vuốt móc vào mép PHẢI lá bùa, lá bùa vẫn dán trên mặt.
-(2) giật ra: tay vuốt vung sang PHẢI, lá bùa vàng 敕令 rách mép, mắc trên đầu vuốt, mặt thật vừa lộ, thân vặn theo.
-(3) lá bùa trên đầu vuốt cháy ĐEN thành tro, còn viền than hồng mảnh, vụn tro bay lên; mặt cúi gằm.
-(4) gầm: hai tay dang rộng, ngửa ngực, miệng há hết cỡ, bùa không còn, vài vụn tro rơi.
+LUẬT MÓNG: bàn tay có năm ngón. Hễ thấy đầu ngón nào là đầu ngón đó phải có vuốt đỏ sẫm, không đầu ngón nào trụi. Khung 1 thấy 4 vuốt, khung 2, 3, 4 thấy đủ 5 vuốt (bốn ngón dài + ngón cái). Bàn tay vẫn to như cũ.
+Khung 1 còn lá bùa nên KHÔNG thấy mắt.
 
-Vẽ xong đếm vuốt đỏ từng khung: mỗi khung đủ 5. Sai thì vẽ lại.
+Lưới 2 cột x 2 hàng như ảnh kèm, nền xám trơn #808080, không kẻ ô, không bóng đổ, không hiệu ứng ngoài than hồng và tro ở khung 3, 4.
+Vẽ xong đếm vuốt: 4, 5, 5, 5. Sai thì vẽ lại.
 ```
-

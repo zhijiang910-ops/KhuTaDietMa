@@ -7,7 +7,7 @@ Nhánh `remake-2.0`. Không đẩy `main`, không gọi PixelLab, không tạo P
 - Âm Binh Thương: tấm đứng và đi bản 3 ĐẠT (đầu 40%, đổi chân rõ, vành nón mẻ một chỗ; giáo ô 3-5 ngắn 11% đã nối bằng code). Khung đứng của nó là mẫu mới `net_moi/thu_linh.png`, cỡ 128 cả mũi giáo = 120 tới chóp nón. Tấm đâm/chết ĐẠT, ĐỦ 12 khung. Lúc ráp: ô 2.1 thu 0,94, 2.4 thu ~0,94 (đo lại theo bề ngang nón), 2.2 và 2.3 thu 0,98; ô 2.6 mũi ủng lấn sang ô 2.5 khoảng 17 px nên cắt theo mảng liền, không cắt theo ô; đất 2.4-2.6 cao hơn 10-25 px; đã xóa bóng mềm dưới nón. Mảng liền sẽ gộp giáo nằm đất với xác: giữ cả hai. 
 - Người Giấy: 2 tấm vẽ theo mẫu áo bó cũ, LOẠI, chờ vẽ lại theo mẫu áo xòe.
 - Chủ game dặn: prompt ghi số đo theo quy ước; cỡ trong trận chỉnh bằng code sau khi có hình.
-- **Mặt lộ của Thi Vương chủ game CHỐT LẦN CUỐI: đầu trong `_goc/mat_chot_tam6.png`** (mũ thấp hai vành, hai mẩu vàng, khe mắt đỏ, hàm sọ). Ảnh kèm `mau/thi_vuong_lo_mat.png` = cắt phóng to đầu này.
+- **Thi Vương tấm 6 chủ game CHỐT người, mũ, mặt theo `06_Xe_bua_4_khung.png` (vành mũ loe, mặt sọ có mũi, hai mắt đỏ dưới vành)**; chỉ vẽ lại bàn tay siết chặt. Ảnh kèm `mau/thi_vuong_tam6_nen.png`.
 - **Thi Vương vẽ lại: tấm 1 (đứng và đi) ĐẠT** (cỡ 0,99-1,02, đủ 5 vuốt, đổi chân, không mắt; mặt đất ô 1.3-1.4 thấp hơn 15-25 px, kéo lúc ráp). Tấm 2-6 CHỜ, file 02-06 đang là bản cũ vá ngón.
 - **Chủ game chốt: Thi Vương còn bùa thì KHÔNG thấy mắt, xé bùa (40% máu) mắt đỏ mới lộ.** Mẫu đã bỏ mắt (`bo_mat_thi_vuong.py`, chạy sau `them_ngon.py`); lúc ráp bỏ luôn đốm mắt `matDo` khi còn bùa.
 - **Chủ game đổi ý: Thi Vương VẼ LẠI HẾT 6 tấm** (`nguon/khoa_art/PROMPT_THI_VUONG_5_TAM.md`), không dùng khung vá ngón; đếm đủ 5 vuốt từng khung rồi mới nhận.
