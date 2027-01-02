@@ -9,58 +9,6 @@ NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh
 Z="TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất."
 D="""ĐỒNG (găng nhân vật chính): mặt phẳng #A67C3C, mép tối #5E4020, nét sáng mảnh #D9AE62, viền #14100E đen dày. Cấm bóng loáng như kim loại thật, cấm hoa văn li ti.
 """
-LUA="""Vẽ MỘT tờ hoạt hình LỬA gồm 9 khung, lưới 3 cột x 3 hàng, ảnh vuông 1254 x 1254. CHỈ VẼ LỬA, KHÔNG VẼ BÀN TAY. Lửa này nằm phía SAU một bàn tay khổng lồ giáng từ trời xuống.
-
-ẢNH 1 là chuẩn nét lửa (chỉ xem lửa quanh bàn tay).
-ẢNH 2 cho biết bàn tay nằm ở đâu trong từng ô (bóng đen). Lửa phải ôm quanh bóng đó, mọc ra từ sau lưng nó. Trong tờ vẽ ra KHÔNG được còn bóng đen: chỗ bóng đen để lửa phủ qua hoặc để nền xanh lá.
-
-NÉT LỬA y như lửa quanh bàn tay ở ẢNH 1: viền nâu đỏ sẫm #4A140C liền nét khép kín, tô mảng 3 tông ranh giới sắc: rìa đỏ cam #D8420E, giữa cam #F68A12, lõi vàng #FFD71F. Lưỡi lửa cong, to, đầu nhọn hoắt. Cấm quầng sáng, cấm nhòe, cấm trong suốt, cấm sợi li ti, cấm trắng lóa, cấm gấp khúc như tia sét.
-
-9 KHUNG là một chuyển động liền, mỗi khung lửa một dáng khác hẳn khung trước:
-Hàng 1, ĐANG RƠI, gió thổi lửa ngược LÊN TRÊN:
-(1) LỬA NHẠT: 6 tới 8 lưỡi mảnh, ngắn, chỉ hai tông đỏ cam sẫm, chưa có lõi vàng.
-(2) LỬA ĐẬM DẦN: lưỡi dài gấp đôi, dày, bắt đầu có lõi vàng, kéo lên hai bên.
-(3) NHƯ SAO BĂNG: lửa ôm trọn hai bên, kéo thành đuôi dài vút lên quá đầu bàn tay tới sát mép trên ô, đầu dưới nhọn lại.
-Hàng 2, CHẠM ĐẤT:
-(4) NỔ: lửa tóe ngang sát đất thành hình ngôi sao dẹt, gai lửa nhọn dài hai bên, phần trên ngắn lại.
-(5) BÙNG TO NHẤT: lửa cuộn lên như hoa sen nở, các cánh lửa lớn cong ra ngoài, cao quá đầu bàn tay, gần đầy ô.
-(6) lửa ngả ra ngoài, ngọn bắt đầu xoắn, vài lưỡi đứt rời bay lên.
-Hàng 3, ĐÈ RỒI TÀN:
-(7) lửa cháy đều quanh bàn tay, cao ngang mu tay.
-(8) cùng cỡ với (7) nhưng các lưỡi uốn ngược chiều, để (7) và (8) đổi qua lại thành lửa liếm.
-(9) LỬA TÀN: thấp sát đất, đứt thành 5 tới 6 lưỡi rời màu đỏ cam sẫm, hết lõi vàng.
-
-NỀN xanh lá phẳng #00B140, kể cả khe hở giữa các lưỡi lửa. Lửa không chạm mép ô (cách ít nhất 8 px). Không người, không bàn tay, không chữ số, không khung, không kẻ lưới.
-
-TỰ KIỂM TRƯỚC KHI XUẤT: có lỡ vẽ bàn tay hay để sót bóng đen không? Chín khung có khác dáng rõ không, hay na ná nhau? Khung 5 có phải khung to nhất không? Sai thì sửa rồi mới xuất."""
-CHAN="""Vẽ MỘT tờ hoạt hình CHẤN ĐẤT gồm 6 khung, lưới 2 cột x 3 hàng, mỗi ô 627 x 418, ảnh vuông 1254 x 1254. Đây là mặt đất nổ tung khi một bàn tay khổng lồ giáng xuống. KHÔNG vẽ bàn tay.
-
-ẢNH 1 là chuẩn nét: viền sẫm liền nét, tô mảng, đá và lửa như trong ảnh.
-ẢNH 2 cho biết vùng hố nằm ở đâu (bầu dục đen). Hiệu ứng mọc ra từ MÉP bầu dục đó tỏa ra ngoài. Bên trong bầu dục để TRỐNG nền xanh lá, vì hố và bàn tay đã có sẵn.
-
-GÓC NHÌN chéo từ trên: vòng sóng là bầu dục DẸT (cao bằng khoảng hai phần ba rộng). Đá bay thì bay lên cao.
-ĐÁ xám nâu lạnh #4A4550, #332F3A, #1E1B24, viền #120F16, cục to góc cạnh. 
-NÉT LỬA y như lửa quanh bàn tay ở ẢNH 1: viền nâu đỏ sẫm #4A140C liền nét khép kín, tô mảng 3 tông ranh giới sắc: rìa đỏ cam #D8420E, giữa cam #F68A12, lõi vàng #FFD71F. Lưỡi lửa cong, to, đầu nhọn hoắt. Cấm quầng sáng, cấm nhòe, cấm trong suốt, cấm sợi li ti, cấm trắng lóa, cấm gấp khúc như tia sét.
-
-6 KHUNG là một vụ nổ liền mạch:
-(1) VỪA CHẠM: vòng lửa dẹt mỏng bật ra sát mép bầu dục, đất gồ lên thành vành, 8 khe nứt cháy đỏ ngắn.
-(2) NỔ: đất đá quanh vành bật tung, 10 tới 12 tảng đá to nghiêng dựng đứng, lửa phụt lên giữa các tảng, khe nứt dài gấp đôi.
-(3) MẠNH NHẤT: vòng lửa nở rộng gần hết bề ngang ô, mép ngoài là lưỡi lửa nhọn rạp về phía ngoài, đá bay lên cao ở hai bên và phía sau, khe nứt chạy tới sát mép ô.
-(4) vòng lửa đứt thành 6 tới 8 đoạn cong, đá ở điểm cao nhất, bụi đất vẽ bằng mảng đặc có viền màu #5A5460.
-(5) đá rơi xuống, lửa chỉ còn vài lưỡi thấp, bụi loang ngoài rìa.
-(6) tàn: vài tảng đá nằm quanh vành, khe nứt còn hơi đỏ, vài tàn lửa bay lên.
-
-NỀN xanh lá phẳng #00B140, kể cả bên trong bầu dục. Không chạm mép ô (cách ít nhất 8 px). Không người, không bàn tay, không chữ số, không khung, không kẻ lưới.
-
-TỰ KIỂM TRƯỚC KHI XUẤT: trong bầu dục có trống không? Vòng sóng có dẹt theo mặt đất không, hay tròn dựng đứng? Khung 3 có phải khung rộng nhất không? Sai thì sửa rồi mới xuất."""
-HO="""SỬA NHỎ tờ ở ẢNH 1 (ba hố bàn tay và một vòng lửa, lưới 2 x 2, 1254 x 1254). CHỈ sửa MỘT chỗ: đáy NGÓN GIỮA của cả ba hố đang có một ô vuông lồng nhau như con dấu. XÓA HẲN hình đó.
-Chỗ vừa xóa vẽ tiếp đáy hố giống hệt bốn ngón bên cạnh:
-- Hố 1 (trên trái): lửa cam vàng bốc từ đáy ngón, lưỡi lửa nhọn như ngón kế bên.
-- Hố 2 (trên phải): lửa đỏ sẫm như ngón kế bên.
-- Hố 3 (dưới trái): đáy than đen, vài lưỡi đỏ nhỏ ở mép dưới như ngón kế bên.
-Năm ngón phải cùng một kiểu, không ngón nào có chữ, dấu, ô vuông hay hoa văn.
-Mọi thứ khác giữ y nguyên từng nét: dáng hố, đá, khe nứt, màu, viền, vị trí bốn ô, vòng lửa, nền xanh lá #00B140.
-TỰ KIỂM TRƯỚC KHI XUẤT: còn ô vuông hay chữ nào trong hố không? Ba hố có còn trùng khít nhau không? Sai thì sửa rồi mới xuất."""
 S=[
 ("X · lưỡi lửa kẽ đất, khói","H_dang_X_lua.png","Vẽ MỘT tờ hiệu ứng lửa và khói, lưới 4 cột x 2 hàng, mỗi ô 313 x 627.","""Trong Ảnh 2 chỉ xem hai hàng dưới (lưỡi lửa mảnh và khói), bỏ qua hàng cột lửa to.
 Mỗi hàng 4 khung trái sang phải là một chuyển động liền, chân hình nằm giữa đáy ô.
@@ -102,7 +50,7 @@ def b64(f,nho={}):
   return nho[f]
 def the(t,anh,p):
   return f'<section><h2>{t}</h2>'+''.join(f'<p>{a}:</p><img src="{b64(f)}">' for a,f in anh)+f'<pre>{html.escape(p)}</pre><button onclick="const r=document.createRange();r.selectNodeContents(this.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);let k=0;try{{k=document.execCommand(\'copy\')}}catch(e){{}}this.textContent=k?\'Đã chép\':\'Giữ chữ đang chọn để chép\'">Chép prompt</button></section>'
-h='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Prompt VFX Phục Ma</title><style>body{background:#16131b;color:#eee;font:16px/1.5 system-ui;margin:0 auto;max-width:860px;padding:14px}img{width:100%;max-width:340px;border-radius:6px}pre{white-space:pre-wrap;background:#221e2a;padding:12px;border-radius:6px;font-size:14px;max-height:260px;overflow:auto}button{background:#c9822f;color:#160d04;border:0;border-radius:6px;padding:12px 18px;font-size:16px;font-weight:700}section{border-top:1px solid #444;padding:16px 0}</style><h1>Prompt VFX Phục Ma</h1><p>Mỗi tờ kèm 2 ảnh: Ảnh 1 chung (dưới đây) và Ảnh 2 trong từng tờ. Nhấn giữ ảnh để lưu.</p><h3>Ảnh 1 · chuẩn nét</h3><img src="'+b64('../CHUAN_VFX.png')+'">'+the('X · lửa quanh bàn tay, 9 khung',[('Ảnh 1','../CHUAN_VFX.png'),('Ảnh 2','X1_bong_tay_9_o.png')],LUA)+the('X · chấn đất, 6 khung',[('Ảnh 1','../CHUAN_VFX.png'),('Ảnh 2','X2_vung_ho_6_o.png')],CHAN)+the('X · hố: xóa con dấu (sửa nhỏ, chỉ kèm một ảnh)',[('Ảnh 1, tờ cần sửa','G_dang_X_ho.png')],HO)
+h='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Prompt VFX Phục Ma</title><style>body{background:#16131b;color:#eee;font:16px/1.5 system-ui;margin:0 auto;max-width:860px;padding:14px}img{width:100%;max-width:340px;border-radius:6px}pre{white-space:pre-wrap;background:#221e2a;padding:12px;border-radius:6px;font-size:14px;max-height:260px;overflow:auto}button{background:#c9822f;color:#160d04;border:0;border-radius:6px;padding:12px 18px;font-size:16px;font-weight:700}section{border-top:1px solid #444;padding:16px 0}</style><h1>Prompt VFX Phục Ma</h1><p>Mỗi tờ kèm 2 ảnh: Ảnh 1 chung (dưới đây) và Ảnh 2 trong từng tờ. Nhấn giữ ảnh để lưu.</p><h3>Ảnh 1 · chuẩn nét</h3><img src="'+b64('../CHUAN_VFX.png')+'">'
 for n,(t,f,a,b) in enumerate(S,1):
   p=f"{a}\n\n{C}\n\n{b}\n\n{Z}";md+=f"\n## {n}. {t} (Ảnh 2: `vfx_mau/{f}`)\n```\n{p}\n```\n"
   h+=the(f'{n}. {t}',[('Ảnh 2',f)],p)

@@ -1,11 +1,11 @@
-"""Đóng vfx_x_ho.webp (3 ô 627x470: nóng, than, sắp tắt; tờ 2) và vfx_x_vong.webp (600, tờ 1) nền xanh lá."""
+"""Đóng vfx_x_ho.webp (3 ô 627x470: nóng, than, sắp tắt; tờ 4, không con dấu) và vfx_x_vong.webp (600, tờ 1) nền xanh lá."""
 import os,numpy as np
 from PIL import Image
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/';G=R+'game/assets_v2/phuc_ma/'
 def tach(f):
   v=np.asarray(Image.open(R+'nguon/khoa_art/ung_vien/'+f).convert('RGB')).astype(float).copy();g=v[...,1]-np.maximum(v[...,0],v[...,2]);al=np.clip(1-(g-25)/70,0,1)
   v[...,1]=np.where(al<1,np.minimum(v[...,1],np.maximum(v[...,0],v[...,2])),v[...,1]);return v,al
-v,al=tach('vfx_X_ho_2.webp')
+v,al=tach('vfx_X_ho_4.webp')
 def ho(a,l): # vết xanh ngọc sót trong đá -> màu đất
   t=(l>0)&(a[...,1]>a[...,0]+18);a[t]=(51,47,58);return a
 i=lambda a,l:Image.fromarray(np.dstack([a,l*255]).astype('uint8'))

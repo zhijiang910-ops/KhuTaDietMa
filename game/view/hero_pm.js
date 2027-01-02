@@ -26,7 +26,7 @@
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_trung.webp?v=3112za';
     var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=0201net2';
-    var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_ho.webp?v=0201net2';
+    var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_ho.webp?v=0201net4';
     var lc = S.lcimg = new Image(), lce = function () { if (pend) pend.delete(lc); }; if (pend) pend.add(lc); lc.onload = function () { S.lcok = true; lce(); }; lc.onerror = lce; lc.src = 'assets_v2/phuc_ma/vfx_x_luatay.webp?v=0201';
     var tr = S.trimg = new Image(), tre = function () { if (pend) pend.delete(tr); }; if (pend) pend.add(tr); tr.onload = function () { S.trok = true; tre(); }; tr.onerror = tre; tr.src = 'assets_v2/phuc_ma/vfx_x_taytran.webp?v=0201';
     var dt = S.dtimg = new Image(), dte = function () { if (pend) pend.delete(dt); }; if (pend) pend.add(dt); dt.onload = function () { S.dtok = true; dte(); }; dt.onerror = dte; dt.src = 'assets_v2/phuc_ma/vfx_x_dat.webp?v=0201';
