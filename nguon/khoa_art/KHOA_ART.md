@@ -19,6 +19,10 @@ Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền 
 4. **Tỉ lệ đầu với thân** (đầu to thân gọn), rồi mới tới cỡ đầu giữa các loài.
 Đầu gần bằng nhau nhưng HÌNH BÓNG phải khác nhau rõ: tô đen từng con vẫn nhận ra. Đừng ép đầu bằng nhau tới mức con nào cũng một khuôn.
 
+> **Cảnh mẫu ĐÃ ĐƯỢC GẬT 02/01/2027** (`CANH_TRAN_toan_man_02-01.jpg`). Đang xin khung: `PROMPT_KHUNG.html`.
+
+**Dấu vết trận mạc và thời gian (chủ game 02/01/2027):** mẫu mới từ nay, con nào từng chinh chiến hoặc đã cũ thì phải có dấu vết: giáp vỡ, vết chém, tà thủng, vải rách, đá mẻ, rêu, đồng xỉn; chọn thứ hợp lai lịch từng con. Vẽ 3 đến 5 dấu LỚN, hình rõ, thấy được ở cỡ trong trận; không rải vết xước li ti (phạm luật không vân vụn). Dấu vết là một phần nhận dạng: khung nào cũng đúng chỗ, đúng số lượng, và phải ghi vào phần NHẬN DẠNG của prompt. Mẫu: `nguon/quai_moi/net_moi/thu_linh.png`.
+
 ## CỬA CUỐI, chống remake lần nữa: CẢNH MẪU trước khi vẽ khung hàng loạt
 Vẽ dáng mẫu cả 7 con trong game cùng Hung Thi rồi dựng thành một ảnh trận thật: đúng map, đúng cỡ, có main, hiệu ứng, HUD, cỡ điện thoại. Chủ game gật CẢNH đó thì mới khóa và vẽ khoảng 104 khung. Không gật thì chỉ mất mấy hình mẫu.
 
