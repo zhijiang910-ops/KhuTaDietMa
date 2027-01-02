@@ -227,3 +227,4 @@ Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2
 - (02/01, chủ game) Thi Vương tay GẦN xương trắng đổi vuốt ĐEN BÓNG (mảng sáng xám), tay máu giữ vuốt đỏ. Mẫu, sơ đồ, prompt đã sửa (`mong_den_thi_vuong.py`).
 - (02/01, chủ game CHỐT, đè các dòng tay trắng vuốt đen) **Thi Vương CỤT tay gần, chỉ đánh bằng MỘT tay máu.** Bước 0 vẽ lại mẫu (`PROMPT_0_MAU_CUT_TAY.md`), đạt mới khóa `1_MAU.png` + `mau/` + `net_moi/`, rồi vẽ 20 khung theo 5 sơ đồ một tay. Mẫu đang nằm trong `mau/` vẫn là bản hai tay, chờ thay.
 - (02/01) Chủ game gợi ý tay gần BỊ PHONG ẤN (bùa, xích) thay vì cụt: prompt `PROMPT_0_MAU_PHONG_AN.md`. Mẫu nào đạt thì khóa mẫu đó; nếu là phong ấn thì sửa tay xanh trong sơ đồ thành bọc tay trói trước bụng trước khi vẽ khung.
+- (02/01, chốt ý) Tay gần Thi Vương: buông thõng sát hông, ống tay áo RŨ dài che kín, 2 vòng xích + 3 lá bùa ngoài tay áo, không lộ bàn tay (đè bản cụt và bản bọc tay trước bụng).
