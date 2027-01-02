@@ -194,6 +194,19 @@ Vẽ TẤM 3: 6 khung. Ảnh 1 là mẫu gốc, ảnh 2 là tấm chạy đã đ
 Riêng khung 6 được miễn luật bốn chân. Chỉ khung 5 và 6 được có đá rời, không khung nào có bụi.
 ```
 
+## 11. THỦ LĨNH ÂM BINH: phóng đầu (chủ game 02/01: lấy lại nó làm Thủ Lĩnh ải 4, đầu cho bằng Tiểu Cương Thi) · chỉ kèm THU_LINH_AM_BINH_mau4.png
+Đo cỡ trận: Tiểu đầu cả mũ 39 px, mặt rộng 26; Thủ Lĩnh (132 px) đầu cả nón 39, sọ rộng 24. Phóng 30%: 51 / 31, người 144 px. Xong mẫu thì vẽ lại 12 khung (các dáng như `THU_LINH_AM_BINH_12_khung.png`). Thi Quan (10h-10j) cất để dành, không làm Thủ Lĩnh nữa.
+```
+Ảnh kèm là THỦ LĨNH ÂM BINH, nhân vật đã chốt của game tôi. GIỮ NGUYÊN mọi thứ: nét vẽ, cách tô, màu, độ tối, dáng đứng, giáp, khăn quàng, mũi tên, lồng xương sườn, đai, giáp tay, hai tay, hai chân, cây thương, lá cờ sau lưng, khung hình. CHỈ sửa ĐẦU, vì đầu đang quá nhỏ so với người:
+
+1. Phóng to ĐỀU cả khối đầu lên 30%: đầu lâu, hai hốc mắt, mắt đỏ, hàm răng và NÓN LÁ cùng to theo một tỉ lệ. Cằm giữ nguyên chỗ, đầu to lên phía trên và ra hai bên. Cả đầu lẫn nón, từ chóp nón tới cằm, bằng khoảng 35% chiều cao người tính từ chóp nón tới đế giày.
+2. Hộp sọ rộng gần bằng hai phần ba bề ngang vai. Mặt to rõ, nhận ra được hốc mắt và hàm răng khi thu nhỏ. Mắt đỏ to theo, vẫn một mắt đỏ một hốc đen.
+3. Cổ và khăn quàng dày theo một chút để đỡ được cái đầu, liền khối, không để đầu lơ lửng.
+4. Nón lá to ra thì che bớt cán cờ phía sau, cờ vẫn cắm sau vai. Nón không che mắt, không chạm mũi thương.
+
+Thân, tay, chân, thương, cờ GIỮ NGUYÊN cỡ, không phóng theo, không thu nhỏ lại. Không thêm chi tiết, không đổi tư thế. Ảnh vuông, độ phân giải cao nhất, trọn người kể cả mũi thương và lá cờ, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng, không chữ.
+```
+
 ## 10. THI QUAN ÁO MÃNG, Thủ Lĩnh mới của Hoang Thôn, tấm mẫu (chủ game 02/01/2027)
 Chủ game: con trong video làm THỦ LĨNH, không thay trùm; Huyết Thi Vương giữ nguyên; lính xương cầm thương xuống TINH ANH (giữ 12 khung, bỏ đòn ba nhát nên không cần vẽ thêm).
 Cao trong game 145 px, lính xương hạ còn 120, trùm 200. Đầu kể cả mũ 35-43 px trong game = khoảng 28 % chiều cao.

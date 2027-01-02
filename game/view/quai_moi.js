@@ -19,7 +19,9 @@
     dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 190 };
   D.manu = { src: 'ma_nu', hon: [0.8, 0.5], cao: 112, goc: 213, f: [[0,0,203,215,-103,-213],[205,0,183,221,-89,-217],[390,0,225,205,-120,-204],[617,0,214,207,-113,-206],[0,223,207,208,-111,-207],[209,223,175,221,-95,-216],[386,223,180,205,-104,-202],[568,223,234,214,-107,-211],[804,223,204,215,-103,-215],[0,446,186,225,-78,-219],[188,446,175,220,-93,-220],[365,446,230,76,-110,-66]],
     dung: [0, 1], di: [2, 3, 4, 3], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 200 };
-  D.tacvuong = Object.assign({}, D.cuongthi, { cao: 132 });/* Thi Quan, Thủ Lĩnh ải 4: hình TẠM, chờ 3 tấm khung Thi Quan */
+  /* Thủ Lĩnh Âm Binh: cao = tới chóp nón (cờ còn vượt lên trên); lao = nhích người tới trước lúc đâm thương */
+  D.tacvuong = { src: 'thu_linh_am_binh', cao: 132, goc: 261, lao: 34, thu: -16, mat: [[2,-211],[4,-209],[4,-211],[4,-215],[4,-209],[4,-211],[14,-198],[33,-192],[10,-205],[-18,-212],null,null], f: [[0,0,210,268,-110,-267],[212,0,210,264,-110,-263],[424,0,210,259,-110,-261],[636,0,208,267,-109,-267],[0,270,208,261,-109,-262],[210,270,208,265,-109,-264],[420,270,258,247,-105,-246],[680,270,276,244,-83,-243],[0,537,257,256,-106,-255],[259,537,245,270,-129,-269],[506,537,195,256,-101,-257],[703,537,273,139,-131,-137]],
+    dung: [0, 1], di: [2, 3, 4, 5], danh: [6, 7, 8], dau: 9, vo: [10, 11], nhip: 170 };
   D.linhcuongthi = Object.assign({}, D.cuongthi, { cao: 128 });/* thủ lĩnh cương thi ở Âm Giới tầng 2 */
   D.elite = Object.assign({}, D.datxac, { cao: 126 });/* chỉ còn là đường dự phòng */
   /* Huyết Thi Vương, boss Hoang Thôn (dong_goi_boss.py): 0-1 đứng, 2-3 bước, 4-5 đập, 6-7 cào, 8 gầm, 9 phun, 10 quỵ, 11 chết */
@@ -152,6 +154,7 @@
   S.vuot = function (e, t) { var f = e.f < 0 ? -1 : 1; S.vfx('bcao', f * 232, -78 + Math.sin(e.aAng || 0) * 80, 205, t, { f: -f, e: e, T: 0.3 }); };
   /* cú húc: luồng máu quấn quanh người, loe ở phía tay húc, đuôi kéo ra sau; mỗi bước chân giẫm nứt đất một phát */
   S.huc = function (e, t, buoc) { var a = e.aAng; /* mũi gió ép: chờ sheet VFX húc riêng (PROMPT_VFX_BOSS.md), chủ game không ưng luồng máu mượn tạm */if (buoc) S.vfx('bdap', e.x - Math.cos(a) * 20, e.y - Math.sin(a) * 14, 150, t, { al: 0.6, T: 0.5 }); };
+  S.dam = function (e, a, len, big, t) { e._qa = t; var L = len - 20; S.vfx('dam', e.x + Math.cos(a) * len, e.y - 62 + Math.sin(a) * len, L, t, { a: a + Math.PI, h: Math.min(1, 200 / L), T: big ? 0.4 : 0.3 }); };
   S.corpse = function (c, q) {
     var d = get(q.type); if (!d) return false; var u = q.t, i = u < (d.xac || (d.bung ? 0.2 : 0.26)) ? d.vo[0] : d.vo[1], k = d.cao / (d.goc || 108) * (q.sc || 1);
     c.save(); c.translate(q.x, q.y); c.scale(q.f < 0 ? -1 : 1, 1); if (d.bung && i === d.vo[0]) { var z = 0.9 + 0.35 * Math.min(1, u / 0.2); c.scale(z, z); } if (d.xac) c.globalAlpha *= Math.min(1, Math.max(0, (7 - u) / 1.2)); else if (u > 1.1) c.globalAlpha *= Math.max(0, (1.8 - u) / 0.7);

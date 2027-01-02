@@ -6390,7 +6390,7 @@ html body #inv .ipf.v3 .ipDetPanel #ipAct#ipAct .cbtns .btn.khoaB.on{color:#ffc9
 </section>
 
 <script src="view/map_lon.js?v=8"></script>
-<script src="view/ngo_khong.js?v=0201b"></script><script src="view/lo_luyen.js?v=0201k"></script><script src="view/quai_moi.js?v=0201q"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0201c"></script><script src="core/ai.js?v=0201q"></script><script src="core/player.js?v=0201b"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101b5"></script><script src="view/combat_view.js?v=0201q"></script>
+<script src="view/ngo_khong.js?v=0201b"></script><script src="view/lo_luyen.js?v=0201k"></script><script src="view/quai_moi.js?v=0201r"></script><script src="view/hero_pm_data.js?v=0101v"></script><script src="view/hero_pm.js?v=0101y"></script><script src="core/base.js?v=rm1"></script><script src="core/registry.js?v=rm1"></script><script src="core/save_store.js?v=rm1"></script><script src="core/telemetry.js?v=rm1"></script><script src="core/combat.js?v=0201c"></script><script src="core/ai.js?v=0201r"></script><script src="core/player.js?v=0201b"></script><script src="view/so_dam.js?v=0101c"></script><script src="view/sanh.js?v=0101b5"></script><script src="view/combat_view.js?v=0201r"></script>
 <script src="quai-thuong-atlas.js?v=0201q"></script>
 <script src="quai-cap-cao-atlas.js?v=3112b"></script>
 <script src="quai-thu-linh-atlas.js?v=3112j"></script>
@@ -6535,7 +6535,7 @@ let _hqOff=false;
 const BOSS_T=1.03,BOSS_REL={diemvuong:0.82};/* Phán Quan bỏ thu 0,88: thu hệ số lẻ làm viền lởm chởm (đo 24/11), nay vẽ ở tỉ lệ nguyên (nét), cao hơn các trùm khác ~14% *//* Ngưu Đầu thấp nhất (141 px) nên nâng 15% để không lùn hơn Mã Diện (chủ game) */
 function espScale(m){if(!ESPR_PX.has(m[0])){_hqOff=false;return m[1]}const d=DPR*ZOOM,n=Math.max(1,Math.round(BOSS_T*d)),r=BOSS_REL[m[0]]||1;if(r===1){_hqOff=true;return n/d}_hqOff=false;return n*r/d}
 /* nhịp ra đòn (mili giây từ lúc vung tới lúc trúng) của quái vẽ mới: số liệu của game, không lấy theo ảnh nữa */
-const NHIP_DON=Object.fromEntries(Object.entries({cuongthi:275,giaynhan:190,hoa:185,elite:365,linhcuongthi:230,tacvuong:275}).map(([k,v])=>[k,{anims:{attack:{impact:v}}}]));
+const NHIP_DON=Object.fromEntries(Object.entries({cuongthi:275,giaynhan:190,hoa:185,elite:365,linhcuongthi:230,tacvuong:310}).map(([k,v])=>[k,{anims:{attack:{impact:v}}}]));
 function mobArt(e){if(NHIP_DON[e.type])return NHIP_DON[e.type];const m=ESPR[e.type],h=m&&CH[m[0]];return h&&h.meta.pack?h.meta:null}
 function mobFrame(clip,ms,loop){
  if(loop)ms=ms%clip.total;
@@ -8047,7 +8047,7 @@ ET.quailiem={name:'Quỷ Liềm Ác Đồ',hp:300,spd:118,dmg:17,r:26,xp:14,armo
 ET.tac={name:'Âm binh gác trại',hp:40,spd:92,dmg:12,r:14,xp:2,ai:'chase'};
 ET.tacdao={name:'Âm binh cầm đao',hp:62,spd:76,dmg:15,r:16,xp:3,armor:8,ai:'thrust'};
 ET.tacxa={name:'Oan hồn cung thủ',hp:32,spd:74,dmg:10,r:14,xp:2,ai:'ranged'};
-ET.tacvuong={name:'Thi Quan',hp:520,spd:72,dmg:22,r:30,xp:30,armor:18,ai:'slammer',elite:1};
+ET.tacvuong={name:'Thủ Lĩnh Âm Binh',hp:520,spd:72,dmg:22,r:30,xp:30,armor:18,ai:'slammer',elite:1};
 ET.soi={name:'Ma khuyển',hp:26,spd:160,dmg:11,r:14,xp:2,ai:'charger'};
 ET.langvuong={name:'Ma Khuyển Vương',hp:600,spd:92,dmg:24,r:30,xp:30,armor:14,ai:'charger',elite:1};
 ET.coc={name:'Cọc gỗ',hp:1e9,spd:0,dmg:0,r:16,xp:0,ai:'dummy'};
@@ -8179,10 +8179,10 @@ for(const [k,v] of Object.entries({cuongthi:{n:'Cương Thi Trăm Năm',k:'nhay'
 /* loại có thể hóa Tinh Anh = quái thường của ải hoặc tầng đang chơi, trừ con tự nổ */
 function taPool(){if(PARITY||!G)return[];const F=G.am&&G.am.F,L=F&&F.pool||(G.route?routePool(curMap(),G.sw||1,G.wave||1):WAVE_TYPES[Math.max(0,Math.min(WAVE_TYPES.length-1,(G.wave||1)-1))])||[];const Q=[...new Set(L)].filter(t=>ET[t]&&!ET[t].elite&&!ET[t].boss&&ET[t].ai!=='bomber');const R=Q.filter(t=>ET[t].ta);return R.length?R:Q}
 if(!PARITY)for(const [k,v] of Object.entries({nhay:'cuongthi cuongthi2 linhcuongthi',huc:'can',luot:'manu denma tieu xa tacxa dieutu',giat:'giaynhan',le:'datxac',lac:'hoa'}))for(const t of v.split(' '))if(ET[t])ET[t].nhip=k;
-/* 02/01/2027 (chủ game: xóa lính thương pixel cũ vì sai art, xóa Thủ Lĩnh nón lá vì đầu nhỏ). Khóa cũ còn trong bảng quái của map chưa làm lại thì sinh con khác thay; có hình Ván Quan Tài thì bỏ 'can' khỏi đây */
+/* 02/01/2027 (chủ game: xóa lính thương pixel cũ vì sai art). Khóa cũ còn trong bảng quái của map chưa làm lại thì sinh con khác thay; có hình Ván Quan Tài thì bỏ 'can' khỏi đây */
 const QUAI_THAY=PARITY?{}:{can:'cuongthi',tacdao:'cuongthi'};
-if(!PARITY)for(const [k,tam,kc] of [['giaynhan',62,52],['cuongthi',70,58],['datxac',0,76],['hoa',0,60],['manu',0,105],['denma',0,105],['tacvuong',92,74],['can',74,64]])if(ET[k]){if(tam)ET[k].tam=tam;ET[k].kc=kc}/* tầm đánh và khoảng cách đứng riêng từng quái (px, TẠM) */
-if(!PARITY){ET.manu.nang=50;/* đạn vẽ ngang tay, vùng trúng vẫn ở mặt đất; quái có nang luôn quay mặt về người chơi */Object.assign(ET.tacvuong,{name:'Thi Quan',ai:'chase',tl:1,nhip:'nhay',ta:{n:'Thi Quan',k:'nhay'}});/* Thủ Lĩnh ải 4: cào + nhảy đè. Hình TẠM dùng cương thi cỡ lớn, chờ khung Thi Quan. Số TẠM */}
+if(!PARITY)for(const [k,tam,kc] of [['giaynhan',62,52],['cuongthi',70,58],['datxac',0,76],['hoa',0,60],['manu',0,105],['denma',0,105],['tacvuong',0,92],['can',74,64]])if(ET[k]){if(tam)ET[k].tam=tam;ET[k].kc=kc}/* tầm đánh và khoảng cách đứng riêng từng quái (px, TẠM) */
+if(!PARITY){ET.manu.nang=50;/* đạn vẽ ngang tay, vùng trúng vẫn ở mặt đất; quái có nang luôn quay mặt về người chơi */Object.assign(ET.tacvuong,{ai:'thrust',bo:1,giu:118,dam:195,damL:235,damW:46,damT:0.75});}
 ESPR.denma=[ESPR.hoaquy[0],ESPR.hoaquy[1]*0.7];/* hình tạm, chờ ảnh mới */
 const AM_THU_LINH={
  linhcuongthi:['linh_02_cuong_thi','Hắc Giáp Cương Thi','cuongthi'],
@@ -9183,7 +9183,7 @@ function hudNoteTick(wTimeLbl,dt,eliteUp){const wt=el.wtimeEl||(el.wtimeEl=$('#w
  if(HUDP.tmTest&&G.state==='play'&&!G._tmTest&&G.t>1){G._tmTest=1;hudTimer('Thử đồng hồ (giả lập)',20)}
  const obj=String(wTimeLbl||'').replace(/\s*·?\s*\d\d:\d\d\s*/,'').trim();
  if(obj!==HN.obj){HN.obj=obj;if(obj){hudNote(obj,/^(Phá|Hạ|Chọn|Bước|Mở)/.test(obj)?2:1);if(HN.txt===obj)HN.ok=/^(Hoàn thành|Qua ải|Chiến thắng|Nhận thưởng|Đã )/.test(obj)}}
- if(eliteUp&&!HN.elite){const q=G.enemies.find(e=>e.ta&&!e.dead);hudNote(G.enemies.some(e=>e.type==='tacvuong'&&!e.dead)?'Thi Quan xuất hiện':q?'Tinh Anh: '+((ET[q.type].ta||{}).n||ET[q.type].name):'Tinh Anh xuất hiện',3)};HN.elite=!!eliteUp;
+ if(eliteUp&&!HN.elite){const q=G.enemies.find(e=>e.ta&&!e.dead);hudNote(G.enemies.some(e=>e.type==='tacvuong'&&!e.dead)?'Thủ Lĩnh Âm Binh xuất hiện':q?'Tinh Anh: '+((ET[q.type].ta||{}).n||ET[q.type].name):'Tinh Anh xuất hiện',3)};HN.elite=!!eliteUp;
  let txt='',cls='';
  const tm=G.hudTm;if(tm){const r=tm.end-G.t;if(r<=0)G.hudTm=null;else{const s=Math.ceil(r);txt=(tm.label?tm.label+' · ':'')+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');cls=tm.dg||r<=5?'tm dg':'tm';const rr=tm.T>0?clamp(r/tm.T,0,1).toFixed(3):'1';if(last.hnR!==rr){last.hnR=rr;wt.style.setProperty('--r',rr)}}}
  if(!txt&&HN.t>0){HN.t-=dt;txt=HN.txt;cls=HN.ok?'ok':HN.pr>=3?'dg':HN.pr===2?'mc':''}
@@ -9589,7 +9589,7 @@ const QUAI_HAZARD_RGB={
  manhba:'124,201,155',vongxuyenqt:'180,169,144',phanquan:'214,110,177',diemvuong:'245,100,57'
 };
 /* Chủ game 31/12: chỉ Thủ Lĩnh, kẻ canh tầng và trùm hiện vùng tấn công; quái thường và Tinh Anh báo đòn bằng tư thế. Bẫy, sự kiện (không có src) vẫn hiện. Vùng ẩn vẫn gây sát thương như cũ */
-function hazHien(h){const e=h.src;if(!e||h.mine||!e.type)return true;return !!(e.boss||e.amG||(ET[e.type]||{}).tl)}
+function hazHien(h){const e=h.src;if(!e||h.mine||!e.type)return true;return !!(e.boss||e.amG||(ET[e.type]||{}).bo)}
 function drawHaz(h){
  if(!hazHien(h))return;
  const c=X,k=Math.min(1,h.t/h.T),tint=h.src&&QUAI_HAZARD_RGB[h.src.type];c.save();
@@ -12006,7 +12006,7 @@ function gainBook(k,saveNow=true){
  const catN={base:'Cơ Bản 1/10',pas:'Nội Tại 1/5',sk:'Chiêu Thức 1/3'}[m.cat]||'Bí Tịch';
  return {k:BOOKS[k]?k:'dichcan',realK:k,g:m.g,n:m.n,txt:m.n+' · +1 Phôi ('+catN+', mở Kỹ Năng → Bí Tịch để lĩnh ngộ)'}}
 function renderBooks(){const box=$('#bookBox');if(!box)return;const B=books(),ks=Object.keys(BOOKS),own=ks.filter(k=>B[k]).length;
- box.innerHTML=`<h3 style="margin-top:12px">Bí tịch <span class="dim sm">(${own}/${ks.length})</span></h3><div class="books">${ks.map(k=>{const d=BOOKS[k],n=B[k]||0;return `<div class="book${n?'':' no'}" title="${d.n}: ${d.d} mỗi tầng"><b>${d.g}</b><span>${d.n}</span><em>${n?'Tầng '+n+'/'+BOOKMAX:'Chưa có'}</em></div>`}).join('')}</div><p class="dim sm" style="margin:4px 0 0">Rơi từ rương báu của Thi Quan và Ma Khuyển Vương. Mỗi tầng cộng chỉ số vĩnh viễn.</p><h3 style="margin-top:10px">Nguyên liệu</h3><div class="mats"><span><i class="mt duoc"></i>${MATN.duoc} <b>${mats().duoc||0}</b></span><span><i class="mt hiem"></i>${MATN.hiem} <b>${mats().hiem||0}</b></span><span><i class="mt thiet"></i>${MATN.thiet} <b>${mats().thiet||0}</b></span></div>${secHTML()}`}
+ box.innerHTML=`<h3 style="margin-top:12px">Bí tịch <span class="dim sm">(${own}/${ks.length})</span></h3><div class="books">${ks.map(k=>{const d=BOOKS[k],n=B[k]||0;return `<div class="book${n?'':' no'}" title="${d.n}: ${d.d} mỗi tầng"><b>${d.g}</b><span>${d.n}</span><em>${n?'Tầng '+n+'/'+BOOKMAX:'Chưa có'}</em></div>`}).join('')}</div><p class="dim sm" style="margin:4px 0 0">Rơi từ rương báu của Thủ Lĩnh Âm Binh và Ma Khuyển Vương. Mỗi tầng cộng chỉ số vĩnh viễn.</p><h3 style="margin-top:10px">Nguyên liệu</h3><div class="mats"><span><i class="mt duoc"></i>${MATN.duoc} <b>${mats().duoc||0}</b></span><span><i class="mt hiem"></i>${MATN.hiem} <b>${mats().hiem||0}</b></span><span><i class="mt thiet"></i>${MATN.thiet} <b>${mats().thiet||0}</b></span></div>${secHTML()}`}
 const DAN={hothe:{n:'Hộ Thể Đan',g:'護',T:60,c:'#7df0c8',d:'Giải độc, choáng, chậm. Miễn nhiễm 60 giây.'},cuong:{n:'Cuồng Huyết Đan',g:'狂',T:45,c:'#ff8a3a',d:'+25% sát thương trong 45 giây.'}};
 function bfOn(k){return !!(P&&P.bf&&P.bf[k]>0)}
 function useDan(k,picked){try{tbcMark('dan',k)}catch(e){}
@@ -12050,7 +12050,7 @@ function openRob(){const e=G.ev,N=EV_NPC[e.npc],cost=robCost(),lv=G.level,sontra
  </div>`;
  evDialog({h:'Ác tặc chặn đường',name:N.n,npc:e.npc,bg:N.bg,a:'Định mệnh',b:'Kết quả',
   say:mode==='lose'?'Hắc hắc, đường này do bọn ta cai quản! Khôn hồn để lại ít lộ phí rồi cút!':mode==='duel'?'Ái chà, tên tiểu tử này dám trừng mắt nhìn ta? Đỡ lấy một đao xem bản lĩnh tới đâu!':(sontrai?'Thú vị! Bắt sống hắn giải về Quỷ Môn Trại cho Đại Vương định đoạt!':'Grừ... mùi linh huyết thượng hạng! Kéo hắn xuống Ma Khuyển Huyệt!'),
-  task:(mode==='lose'?cost.t:mode==='duel'?'Giao chiến trực tiếp với '+N.n+' ngay trên bản đồ (45 giây)':(sontrai?'Tiến vào Quỷ Môn Trại · Hạ âm binh và Thi Quan':'Tiến vào Ma Khuyển Huyệt · Hạ bầy khuyển và Ma Khuyển Vương'))+cards,
+  task:(mode==='lose'?cost.t:mode==='duel'?'Giao chiến trực tiếp với '+N.n+' ngay trên bản đồ (45 giây)':(sontrai?'Tiến vào Quỷ Môn Trại · Hạ âm binh và Thủ Lĩnh Âm Binh':'Tiến vào Ma Khuyển Huyệt · Hạ bầy khuyển và Ma Khuyển Vương'))+cards,
   rew:mode==='lose'?'Không có phần thưởng':mode==='duel'?'Túi chiến lợi phẩm: Tiền đồng, Bình thuốc, cơ hội nhận Trang bị & Phôi Bí Tịch':'Bảo Rương Sào Huyệt: Tỷ lệ cao rơi Phôi Bí Tịch (3 hệ) + Trang bị cấp '+lv+'–'+(lv+9),
   btns:[[mode==='lose'?'Đành chịu':mode==='duel'?'Rút binh khí!':'Theo vào Sào Huyệt!','gold',robChoice]]})}
 function robChoice(){const e=G.ev;if(!e)return;const mode=e.robMode||'duel',N=EV_NPC[e.npc];
@@ -12073,7 +12073,7 @@ function enterArena(kind){const A={kind,map:G.cfg.map,decor:decor.slice(),patche
   const sg=G.stage,L=kind==='sontrai'?{mob:['tac','tac','tacdao','tacxa'],boss:'tacvuong'}:{mob:['soi','soi','soi','toc'],boss:'langvuong'},n=10+3*sg+G.sw;
   A.bossT=L.boss;A.bossOut=false;A.chest=null;A.total=n;
   for(let i=0;i<n;i++){const a=rnd(0,TAU),d=rnd(330,560);G.spawnQ.push({x:clamp(P.x+Math.cos(a)*d,80,AW-80),y:clamp(P.y+Math.sin(a)*d*0.8,120,AH-80),type:pick(L.mob),t:0.8+i*0.12})}
-  notice(MAPS[kind].name,kind==='sontrai'?'Hạ hết âm binh, Thi Quan sẽ ra mặt':'Diệt bầy ma khuyển, Ma Khuyển Vương sẽ xuất hiện');renderQuests()})}
+  notice(MAPS[kind].name,kind==='sontrai'?'Hạ hết âm binh, Thủ Lĩnh Âm Binh sẽ ra mặt':'Diệt bầy ma khuyển, Ma Khuyển Vương sẽ xuất hiện');renderQuests()})}
 function arenaTick(dt){const A=G.arena;const alive=G.enemies.filter(e=>!e.dead&&!e.nm).length+G.spawnQ.length;
  if(!A.bossOut&&alive<=2){A.bossOut=true;const a=rnd(0,TAU);G.spawnQ.push({x:clamp(P.x+Math.cos(a)*360,120,AW-120),y:clamp(P.y+Math.sin(a)*280,160,AH-120),type:A.bossT,t:1.2,big:1});notice(ET[A.bossT].name,'xuất hiện!');G.shake=12}
  const b=G.enemies.find(e=>e.nm&&!e.dead);A.prog=A.chest?'':b?Math.ceil(b.hp/b.mhp*100)+'%':A.bossOut?'':'còn '+alive;
@@ -12088,7 +12088,7 @@ function openTacLoot(){const A=G.arena;A.chest.open=true;G.paused=true;joy.on=fa
  const bk=Math.random()<(lang?0.42:0.36)+lk?gainBook():null,coins=Math.round((35+22*st)*rnd(.8,1.2));G.coins+=coins;
  const dk=pick(['hothe','cuong']);useDan(dk,false);const pk=Math.random()<.5?'hp':'mp',pp=pots();let potTxt='';if(Math.random()<0.6&&pp[pk]<POTMAX){pp[pk]++;updPots(true);potTxt=' · +1 '+POT[pk].n}
  persist();G.chestItems=items;
- $('#hud').hidden=true;$('#tlTitle').textContent='Rương báu · '+MAPS[A.kind].name;$('#tlSub').textContent=(lang?'Ma Khuyển Vương':'Thi Quan')+' bại trận.'+(items.length?' Trang bị đã cất vào kho đồ.':' Lần này không có trang bị.');
+ $('#hud').hidden=true;$('#tlTitle').textContent='Rương báu · '+MAPS[A.kind].name;$('#tlSub').textContent=(lang?'Ma Khuyển Vương':'Thủ Lĩnh Âm Binh')+' bại trận.'+(items.length?' Trang bị đã cất vào kho đồ.':' Lần này không có trang bị.');
  $('#tlList').innerHTML=items.map(it=>`<div class="lcard t${it.tier} on"><div class="lh">${itemEl(it,0)}<div><b class="tname">${it.name}</b><small>${ilv(it)}${TIERS[it.tier].n} · ${SLOTS[it.slot].n} ${gearDiffBadge(it)}</small></div></div><div class="istat">${itemStats(it)}</div><button class="btn${eqMap()[it.slot]?'':' gold'}" data-eq="${it.id}">Trang bị ngay</button></div>`).join('');
  $('#tlExtra').innerHTML=(bk?`<div class="tlbook"><b>${bk.g||(BOOKS[bk.k]&&BOOKS[bk.k].g)||'書'}</b><span>Bí tịch: ${bk.txt}</span></div>`:'')+`<div class="tlcoin">+${coins} tiền đồng · ${DAN[dk].n} (đã dùng)${potTxt}</div>`;
  paintIcons($('#tacloot'));paintChestArt(true,'#tlArt');$('#tacloot').hidden=false}
@@ -13245,12 +13245,12 @@ DISU_MECH.escort={
  draw(e,c){if(e.mode!=='esc')return;const bob=Math.sin(G.t*2)*3;c.fillStyle='rgba(0,0,0,.35)';ell(e.x,e.y,28,8);
   const H=diPropDraw(c,DISU_DEFS.quytannuong.prop,e.x,e.y-6+bob,0.62)||60;const w=56,y=e.y-H-18,f=clamp(e.kh/e.km,0,1);c.fillStyle='#1a0608';c.fillRect(e.x-w/2-1,y-1,w+2,7);c.fillStyle='#e0486a';c.fillRect(e.x-w/2,y,w*f,5)}};
 /* ---------- Âm Binh Mượn Đường · né / chặn / nộp ---------- */
-function abPuppets(e){const C=DISU_CFG.ab,L=[];for(let i=0;i<C.n;i++){const en=spawnEnemy(i===0?'datxac':'cuongthi',e.cx,e.cy);if(!en)continue;const k=G.enemies.indexOf(en);if(k>=0)G.enemies.splice(k,1);en._pp=1;en.f=e.dir;L.push(en)}return L}
+function abPuppets(e){const C=DISU_CFG.ab,L=[];for(let i=0;i<C.n;i++){const en=spawnEnemy(i===0?'tacvuong':'cuongthi',e.cx,e.cy);if(!en)continue;const k=G.enemies.indexOf(en);if(k>=0)G.enemies.splice(k,1);en._pp=1;en.f=e.dir;L.push(en)}return L}
 DISU_MECH.evade={
  offer(e){const cost=diCoinCost(0.10,20);return[
   {t:'Nhường đường',d:'Tránh khỏi hành lang khi đoàn âm binh đi qua · bị chạm ≥2 lần thì bị truy kích',fn:()=>{const C=DISU_CFG.ab;diSt(e,'fight');
    Object.assign(e,{mode:'yield',cx:P.x,cy:clamp(P.y,200,AH-160),dir:diRand(e)<0.5?1:-1,ph:0,hits:0,hcd:0,T:C.warn+C.march,t:C.warn+C.march,goal:'Nhường đường âm binh',cond:'Thắng: bị chạm tối đa 1 lần',prog:'Chạm 0/1',vis:1});e.pp=abPuppets(e);evBegin(e)}},
-  {t:'Chặn đường',d:'Hạ 12 âm binh và Thi Quan dẫn đầu · 50 giây',fn:()=>{diSt(e,'fight');Object.assign(e,{mode:'block',T:50,t:50,k:0,goal:'Chặn đoàn âm binh',cond:'Thua: hết 50 giây'});
+  {t:'Chặn đường',d:'Hạ 12 âm binh và Thủ Lĩnh Âm Binh dẫn đầu · 50 giây',fn:()=>{diSt(e,'fight');Object.assign(e,{mode:'block',T:50,t:50,k:0,goal:'Chặn đoàn âm binh',cond:'Thua: hết 50 giây'});
    diRingSpawn(e,['can','tac','tacdao'],12,P.x,P.y,260,380);diSpawn(e,'tacvuong',P.x+300,P.y,{elite:1});e.need=e.mobs.length;e.prog='0/'+e.need;e.pf=0;evBegin(e)}},
   {t:'Dâng lễ · −'+cost+' tiền',d:'Đoàn quân vòng qua, tặng lộc nhỏ',dis:(G.coins|0)<cost?'Khóa: thiếu tiền':'',fn:()=>{if(!diPayCoins(e,cost)){evClose(e);return}e.on=true;evWin(e,DISU_CFG.ab.rew.gift(G.sw|0),'Âm Binh Mượn Đường · Dâng lễ')}}]},
  tick(e,dt){if(e.mode!=='yield')return;const C=DISU_CFG.ab,T=C.warn+C.march;e.ph=T-e.t;e.hcd-=dt;
@@ -14692,7 +14692,7 @@ const EXPEDITION_META={
   recCp:[0,1450,2150,3100,4350,5900],
   eliteName:'Quỷ Liềm Ác Đồ',bossName:'Ngưu Ma Vương · Hộ Điện',
   forkA:'Linh Tuyền Cổ Tự (Suối Tịnh Tâm hồi huyết)',
-  forkB:'Sào Huyệt Ác Tặc (Đột kích Thi Quan săn rương)',
+  forkB:'Sào Huyệt Ác Tặc (Đột kích Thủ Lĩnh Âm Binh săn rương)',
   mobs:['Cương Thi Hỉ Phục','Oan Hồn Xạ','Điếu Tử Quỷ','Tiểu Cương Thi','Vong Hồn'],
   herbs:'Huyền Thiết · Tuyết Sâm · Băng Tâm Liên',
   palette:['#120e18','#261a32','#43264e','#c48aff'],

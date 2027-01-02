@@ -13,7 +13,7 @@ Vẽ khung bằng Gemini, đóng gói `cong_cu/claude/phuc_ma/dong_goi_quai.py`,
 | Bắn xa 2, chùm 3 | Đèn Lồng Ma | `denma` | lướt | để dành map 2 |
 | Trâu, nện chuông trước mặt | Kẻ Dắt Xác | `datxac` | lê bước | đã vào game, thêm 4 khung đi (31/12) |
 | Tinh Anh | một con trong bầy hóa mạnh | `elite` → `taPool` | theo con gốc | đã vào game |
-| Thủ Lĩnh | **Thi Quan** (02/01, thay Thủ Lĩnh Âm Binh) | `tacvuong` | nhảy | hình TẠM là Cương Thi cỡ lớn 132 px, cào + nhảy đè; mẫu mới đã đạt, 150 px, chờ 3 tấm khung (10i) |
+| Thủ Lĩnh | **Thủ Lĩnh Âm Binh** nón lá cầm thương (02/01 chủ game lấy lại) | `tacvuong` | đi bộ | đang chạy 12 khung cũ, 3 đòn thương; chờ mẫu đầu to 30% (mục 11 `PROMPT_CON_THIEU.md`) rồi vẽ lại 12 khung, người 144 px |
 | Trùm ải 5 | Huyết Thi Vương (chủ game chốt) | `boss` | | tên đã đổi, hình còn là Ngưu Ma Vương cũ, chờ hình mới |
 
 Dáng đi: khai báo `ET[loại].nhip`, công thức một chỗ ở `KT.nhipDi` (`game/core/ai.js`), dùng chung cho tốc độ và hình (`dangDi` trong `index.html`). Quái mới PHẢI chọn dáng đi; linh hồn thì `luot`.
@@ -32,12 +32,12 @@ Quái thường < Tinh Anh < Thủ Lĩnh (chỉ nhỉnh hơn quái thường m�
 Chiều cao từng con: `cong_cu/claude/phuc_ma/bang_cao.json` (mỗi con một chiều cao riêng).
 
 ## 02/01: bậc cương thi (chủ game hỏi vì sao cùng cương thi mà khác nhau)
-Chết càng lâu, oán càng nặng thì càng mềm khớp và càng mạnh. **Tiểu Cương Thi** (`cuongthi`): xác dân mới chết, còn bùa trấn che mắt, cứng đờ, chỉ nhảy. **Cương Thi Trăm Năm**: Tinh Anh của nó. **Thi Quan**: quan chết lâu năm, bùa đã rách, khớp mềm, bước đi được, gọi lính. **Hung Thi Tướng Quân**: trùm. **Tứ Tổ**: gốc của cả loài. Trong game luôn gọi con lính là Tiểu Cương Thi, không gọi trống "Cương Thi".
+Chết càng lâu, oán càng nặng thì càng mềm khớp và càng mạnh. **Tiểu Cương Thi** (`cuongthi`): xác dân mới chết, còn bùa trấn che mắt, cứng đờ, chỉ nhảy. **Cương Thi Trăm Năm**: Tinh Anh của nó. **Thi Quan** (`THI_QUAN_CHOT.png`, CẤT để dành, không làm Thủ Lĩnh Hoang Thôn): quan chết lâu năm, bùa đã rách, khớp mềm, bước đi được, gọi lính. **Hung Thi Tướng Quân**: trùm. **Tứ Tổ**: gốc của cả loài. Trong game luôn gọi con lính là Tiểu Cương Thi, không gọi trống "Cương Thi".
 
 ## 02/01: đã xóa quái (chủ game)
 - **Lính thương pixel cũ** (`can`, `tacdao`): sai art. Map chưa làm lại còn ghi hai khóa này thì sinh Cương Thi thay, luật ở `QUAI_THAY` (`index.html`).
-- **Thủ Lĩnh Âm Binh nón lá**: đầu nhỏ sai cỡ. Xóa hình và đòn thương (`thuLinhDanh`).
-- 21 ảnh `*_am.png` đời 24/11 không còn chỗ gọi. Dị Sự Âm Binh Mượn Đường: Kẻ Dắt Xác dẫn đoàn Cương Thi.
+- Thủ Lĩnh Âm Binh nón lá: đã xóa rồi LẤY LẠI cùng ngày (đòn `thuLinhDanh`).
+- 21 ảnh `*_am.png` đời 24/11 không còn chỗ gọi. Dị Sự Âm Binh Mượn Đường: Thủ Lĩnh Âm Binh dẫn đoàn Tiểu Cương Thi.
 
 ## Tầm đánh từng quái (chủ game 31/12: không áp sát gây rối mắt; ra khỏi tầm thì dí theo)
 Khai báo `ET[loại].tam` (khoảng cách ra đòn) và `ET[loại].kc` (khoảng cách gần nhất được đứng), px, số TẠM. Tinh Anh x1,2. Quái mới BẮT BUỘC có `kc`.
