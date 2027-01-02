@@ -1,15 +1,15 @@
-# Prompt dùng hình SƠ ĐỒ (02/01, thay PROMPT.md cho tấm 2 và 5)
-Gửi mỗi lần 2 hình: `1_TAM4_DA_DAT.png` trước, rồi `2_SO_DO_tam2_huyet_trao.png` (hoặc `2_SO_DO_tam5_nhip_tho.png`).
-Sơ đồ dựng bằng `cong_cu/claude/phuc_ma/so_do_dan_tay.py`: khung cũ + tay xương, mặt quỷ, cuống đốt xương lấy từ các khung đã duyệt.
+# Prompt dùng SƠ ĐỒ QUE (02/01, bản chốt cho tấm 2 và 5)
+Mỗi lần gửi 2 hình: `1_TAM4_DA_DAT.png`, rồi `2_SO_DO_tam2_huyet_trao.png` (hoặc `2_SO_DO_tam5_nhip_tho.png`). Hai lần dùng chung prompt.
+Sơ đồ dựng bằng `cong_cu/claude/phuc_ma/so_do_que_thi_vuong.py`. `khong_gui/` là bản ghép thô, chỉ để script lấy bóng, không gửi.
 
 ```
-Ảnh 1 là tấm khung ĐÃ ĐẠT của trùm "Huyết Thi Vương" trong game tôi, là chuẩn về nét và màu. Ảnh 2 là bản GHÉP THÔ 4 khung của cùng con này: bàn tay xương đã được dán sẵn đúng chỗ, đúng hướng, nhưng mép cắt còn lởm chởm và cửa tay áo quanh bàn tay bị sứt.
+Ảnh 1 là tấm khung ĐÃ ĐẠT của trùm "Huyết Thi Vương" trong game tôi: chuẩn về nhân vật, nét, màu, cỡ. Ảnh 2 là SƠ ĐỒ QUE 4 động tác cần vẽ.
 
-Vẽ lại ảnh 2 thành bản hoàn chỉnh, sạch như ảnh 1.
+Vẽ 4 khung mới của đúng nhân vật ảnh 1, mỗi khung đúng dáng một ô trong sơ đồ: đầu, vai, khuỷu, cổ tay, hông, gối, bàn chân nằm đúng chỗ que. Xanh là tay chân bên trái hình, cam là tay chân bên phải hình. Bóng xám là chỗ đứng và cỡ người, áo và tua mũ bay theo bóng đó.
 
-GIỮ Y NGUYÊN ảnh 2: dáng cả 4 khung, vị trí và cỡ người, hướng và dáng từng bàn tay, từng ngón tay, vuốt đỏ, mặt quỷ trên yếm, lá bùa 敕令, hai mắt đỏ, mũ, cuống đốt xương, chân.
+BÀN TAY là phần quan trọng nhất: vẽ theo bàn tay chuẩn ở góc dưới ảnh 2. Tay xương có đốt, mỗi ngón liền từ cổ tay tới vuốt đỏ. Đúng 5 ngón: ngón giữa (3) dài nhất, rồi áp út (4), trỏ (2), út (5), ngón cái (1) ngắn nhất và mọc tách ra từ gốc bàn tay. Hướng bàn tay và độ xòe theo sơ đồ. Ngón khuất sau thân hay sau ngón khác thì để khuất. Cổ tay chui ra từ trong ống tay áo.
 
-CHỈ SỬA: vẽ liền cổ tay xương chui ra từ trong ống tay áo; vẽ lại cửa tay áo và viền hoa văn chỗ bị sứt; làm sạch viền đen quanh bàn tay cho đều nét với thân; vá các chỗ lem, răng cưa.
+Giữ đúng như ảnh 1: mũ có sọ và cuống đốt xương, lá bùa 敕令 che mặt với hai mắt đỏ ló hai bên, yếm mặt quỷ, áo đỏ rách nhiều lớp, viền hoa văn tay áo, giày đen đế ngà, mặt quay sang phải.
 
-Mỗi ngón phải liền từ cổ tay tới vuốt, không có đầu vuốt lơ lửng. Không thêm tay, không thêm ngón (tay 4 ngón cứ để 4 ngón), không đổi động tác, không đổi thiết kế. Lưới 2 cột x 2 hàng, nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng, không chạm mép ô.
+Chỉ vẽ nhân vật. KHÔNG vẽ que, chấm khớp, số, chữ hay bóng xám của sơ đồ. Lưới 2 cột x 2 hàng đúng thứ tự sơ đồ, bốn khung cùng cỡ người, ảnh vuông, nền xám trơn #808080, không kẻ ô, không bóng đổ, không hiệu ứng, không chạm mép ô.
 ```
