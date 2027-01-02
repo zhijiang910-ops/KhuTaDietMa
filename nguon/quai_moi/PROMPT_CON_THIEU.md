@@ -306,7 +306,33 @@ KHÔNG VƯỢT QUÁ: không giáp, không áo choàng, không vai sắt, không 
 Đúng hai tay, hai chân, đủ ngón. Không thêm vân li ti. Một nhân vật, trọn người kể cả lông công và móng tay, cách mép ít nhất 60 px. Ảnh vuông, độ phân giải cao nhất, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng, không chữ ngoài lá bùa.
 ```
 
-### 10f. THI QUAN: khung động tác (kèm THI_QUAN_CHOT.png, đã xoá dấu sao). Thay 10c. Lính xương cầm thương: chủ game bảo BỎ (02/01), không làm Tinh Anh nữa; trong game còn giữ vai Thủ Lĩnh ải 4 tới khi Thi Quan có hình
+### 10i. THI QUAN THỦ LĨNH: ĐẠT (`THI_QUAN_CHOT.png` mới; bản đầu to cũ: `THI_QUAN_ban_tinh_anh.png`). Khung động tác, thay 10f
+Đo: đầu 1/3,5; sáng 56 (Hung Thi 47, bản cũ 69); 150 px trong trận, rộng 114. Nó không còn bị bùa trấn nên BƯỚC ĐI chúi người, không nhảy như lính (khi ráp bỏ `nhip:'nhay'` ở `ET.tacvuong`). Ấn đồng đang giống ổ khóa, sửa luôn trong khung. Ba tấm x 6, tấm trước đạt mới vẽ tấm sau.
+Tấm 2: nhảy đè (lấy đà, trên không, đáp cắm vuốt) + cào quét (kéo tay ra sau, quét ngang, thu). Tấm 3: gọi lính (cúi, ngửa mặt gào giơ tay), trúng đòn, quỵ, đổ, đống áo.
+**Tấm 1, đứng và đi**
+```
+Ảnh kèm là MẪU GỐC ĐÃ CHỐT của quái "Thi Quan" trong game tôi. Chép đúng con này, không thiết kế lại. Vẽ MỘT tấm 6 khung chuyển động.
+
+LUẬT, số nhỏ thắng số lớn:
+1. ĐÚNG MỘT CON ở cả 6 khung: mũ quan đen viền đồng, chóp đỏ gắn ngọc đỏ; HAI lông công sau mũ; mẩu bùa vàng rách trên trán, lộ cả hai mắt đỏ; mặt xanh xám, miệng há răng nanh; một bím tóc sau lưng; cổ áo phi lĩnh đen hai góc nhọn trên vai; áo quan đỏ sẫm, miếng thêu hạc vuông, chuỗi hạt nâu, đai đen khóa đồng, tà xẻ vạt gấu thêu sóng rách; tay áo loe viền đồng; quần đen, tất trắng, giày vải đen đế trắng. Đúng hai tay, hai chân, mỗi tay năm ngón, móng dài. Quay mặt sang TRÁI ở mọi khung.
+2. CỠ KHÔNG ĐỔI. Đầu từ viên ngọc đỏ tới cằm cao 97 px ở mọi khung, lệch không quá 3 px. Tay, chân, thân dài như nhau ở mọi khung, người thấp xuống là do gập gối hoặc cúi, không phải vẽ nhỏ lại.
+3. TẤM ẢNH 1536x1024, lưới 3 cột x 2 hàng, ô 512x512, đọc trái sang phải rồi xuống hàng. Khung (1) người cao 340 px từ viên ngọc đỏ tới đế giày. Mặt đất là đường ngang cách đỉnh ô 450 px, giống nhau ở cả 6 ô, chân nào chạm đất thì đế giày nằm đúng đường đó. Hông ở giữa ô theo chiều ngang. Mỗi con nằm trọn trong ô, cách mép ô ít nhất 20 px kể cả lông công, móng tay, bím tóc.
+4. NÉT, màu, độ sáng y như mẫu, viền đen dày ngoài. Nền xám trơn #808080. Không kẻ ô, không chữ ngoài lá bùa, không số, không bóng đổ, không bụi, không hiệu ứng.
+5. ẤN ĐỒNG bên hông sửa lại: khối vuông đặc, trên lưng có núm hình con thú nằm, dây đỏ buộc qua núm. Không có quai cong, không giống ổ khóa.
+6. Lông công, bím tóc, chuỗi hạt, ấn đồng, tà áo luôn đi trễ hơn thân.
+
+SÁU KHUNG. Đi kiểu xác sống dữ tợn: người chúi tới trước, hai tay thủ trước ngực sẵn sàng cào, bước dài nặng nề. Tay, thân và tà áo phải đổi theo từng khung, không chỉ đổi chân:
+(1) đứng thủ thế y như mẫu.
+(2) đứng thủ thế, người hạ thấp một chút, hai bàn tay khép lại nửa nắm, lông công và bím tóc đung đưa sang phía khác.
+(3) bước 1, chạm đất: chân GẦN người xem bước dài ra trước chạm gót, chân XA duỗi sau nhón mũi, người chúi.
+(4) bước 1, qua nhau: chân GẦN đứng trụ hơi gập gối, chân XA co gối nhấc lên đi ngang qua chân trụ, người cao nhất.
+(5) bước 2, chạm đất: chân XA bước dài ra trước chạm gót, chân GẦN duỗi sau nhón mũi, người chúi, tà áo tung sang phía ngược khung 3.
+(6) bước 2, qua nhau: chân XA đứng trụ hơi gập gối, chân GẦN co gối nhấc lên đi ngang qua chân trụ, người cao nhất.
+
+Khung 3 và 5 phải KHÁC CHÂN nhau, khung 4 và 6 cũng vậy. Vẽ xong tự soi từng ô: cỡ đầu, đường đất, chân nào ở trước, hai tay hai chân, đủ hai lông công. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.
+```
+
+### 10f. THI QUAN: khung động tác (BỎ, kèm THI_QUAN_ban_tinh_anh.png, đã xoá dấu sao). Thay 10c. Lính xương cầm thương: chủ game bảo BỎ (02/01), không làm Tinh Anh nữa; trong game còn giữ vai Thủ Lĩnh ải 4 tới khi Thi Quan có hình
 **Tấm 1, đứng và nhảy**
 ```
 Ảnh kèm là MẪU GỐC ĐÃ CHỐT của quái "Thi Quan" trong game tôi. Chép đúng con này, không thiết kế lại. Vẽ MỘT tấm 6 khung chuyển động.
