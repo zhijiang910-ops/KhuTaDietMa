@@ -6,7 +6,7 @@ Vẽ khung bằng Gemini, đóng gói `cong_cu/claude/phuc_ma/dong_goi_quai.py`,
 | Vai | Quái | Loại trong code | Dáng đi | Trạng thái |
 |---|---|---|---|---|
 | Bầy đông, yếu | Người Giấy | `giaynhan` | giật cục | đã vào game |
-| Trâu, áp sát | Cương Thi | `cuongthi` | NHẢY cà tưng, chỉ tiến khi trên không | đã vào game |
+| Trâu, áp sát | Tiểu Cương Thi | `cuongthi` | NHẢY cà tưng, chỉ tiến khi trên không | đã vào game |
 | Húc thẳng, có giáp | Ván Quan Tài | `can` | nhảy nặng | để dành map 2 |
 | Đếm ngược rồi nổ | Vại Ma | `hoa` | lắc lư | đã vào game: áp sát 120 px thì đếm 5 giây, nổ bán kính 125, 42 sát thương (TẠM) |
 | Bắn xa | Ma Nữ | `manu` | lướt | đã vào game, 12 khung (31/12), đạn bay ngang tay |
@@ -30,6 +30,9 @@ Quái đã có hình mới thì hình cũ gỡ hẳn khỏi game (đã gỡ Ma T
 ## Thang độ ngầu (chủ game 31/12)
 Quái thường < Tinh Anh < Thủ Lĩnh (chỉ nhỉnh hơn quái thường một chút, vẫn cùng dáng) << Trùm. Chi tiết hoành tráng nhất, cỡ lớn nhất, màu riêng để dành cho Huyết Thi Vương.
 Chiều cao từng con: `cong_cu/claude/phuc_ma/bang_cao.json` (mỗi con một chiều cao riêng).
+
+## 02/01: bậc cương thi (chủ game hỏi vì sao cùng cương thi mà khác nhau)
+Chết càng lâu, oán càng nặng thì càng mềm khớp và càng mạnh. **Tiểu Cương Thi** (`cuongthi`): xác dân mới chết, còn bùa trấn che mắt, cứng đờ, chỉ nhảy. **Cương Thi Trăm Năm**: Tinh Anh của nó. **Thi Quan**: quan chết lâu năm, bùa đã rách, khớp mềm, bước đi được, gọi lính. **Hung Thi Tướng Quân**: trùm. **Tứ Tổ**: gốc của cả loài. Trong game luôn gọi con lính là Tiểu Cương Thi, không gọi trống "Cương Thi".
 
 ## 02/01: đã xóa quái (chủ game)
 - **Lính thương pixel cũ** (`can`, `tacdao`): sai art. Map chưa làm lại còn ghi hai khóa này thì sinh Cương Thi thay, luật ở `QUAI_THAY` (`index.html`).
