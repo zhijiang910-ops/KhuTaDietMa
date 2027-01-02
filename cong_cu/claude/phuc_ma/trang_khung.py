@@ -12,7 +12,7 @@ dict(n='Huyết Thi Vương',f='thi_vuong',luoi='2x2',huong='PHẢI',dau=0,cho=0
 - Tay bên TRÁI ảnh (phía lưng) là tay thường: bàn tay xương nhỏ hơn hẳn, đầu ngón KHÔNG đỏ.
 - Hai tay KHÔNG BAO GIỜ đổi bên cho nhau.
 - Chùm tua đỏ luôn mọc từ đầu lâu trên mũ và bay về phía TRÁI ảnh. Giáp vai gãy góc ở bên TRÁI ảnh, vành mũ mẻ ở bên PHẢI ảnh.
-- Lá bùa vàng có hai chữ 敕令, mép dưới cháy sém, luôn dán dưới vành mũ, che giữa mặt; hai mắt đỏ lộ hai bên.
+- Lá bùa vàng có hai chữ 敕令, mép dưới cháy sém, luôn dán dưới vành mũ, che giữa mặt; khi còn bùa KHÔNG thấy mắt.
 - Mặt luôn hướng sang PHẢI ảnh.''',nd='mũ quan đen vành xương, đầu lâu nứt trên chóp mũ, áo bào đỏ tay rất rộng viền hồi văn màu xương, giáp vai đen viền xương, yếm đen dài có một hoa văn tròn, ĐÚNG HAI vạt ngắn màu xương thò ra dưới hai góc yếm (mỗi góc một vạt, đối xứng, đi và chạy cũng phải thấy đủ hai); yếm dài bằng nhau ở mọi khung, mép dưới ngang gối, chỉ lay sang bên chứ không ngắn lại, váy đỏ rách, quần đen, hài đen đế trắng',
  tam=[('Đứng và đi',['đứng thủ thế y như ảnh 1','bước 1: chân GẦN người xem ra trước chạm đất, thân chúi nhẹ, tay áo và váy kéo ra sau','hai chân qua nhau: chân GẦN (sáng) làm trụ, chân XA (tối) nhấc thấp đi ngang qua sau chân trụ, bàn chân chỉ rời đất một chút, người cao nhất','bước 2: chân XA ra trước chạm đất, chân GẦN ở sau, tay áo và váy kéo ra sau']),
  ('Huyết trảo',['thu thế: kéo tay vuốt về sát ngực, vai xoay','lấy đà: tay vuốt giơ cao quá vai, vuốt xòe, thân ngửa nhẹ ra sau, mặt VẪN hướng sang PHẢI','đang quét: tay vuốt ở ngang ngực phía trước, khuỷu còn gập, tay áo căng theo','quét hết tầm: tay vuốt duỗi thẳng hết cỡ sang PHẢI, năm vuốt xòe rộng, người chồm theo']),

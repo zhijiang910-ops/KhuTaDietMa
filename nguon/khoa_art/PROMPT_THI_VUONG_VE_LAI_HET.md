@@ -14,7 +14,7 @@ KHÓA BÊN ("trái", "phải" là của TẤM ẢNH):
 - Tay bên PHẢI ảnh (phía mặt nhìn tới) là TAY VUỐT: bàn tay xương rất LỚN, vuốt dài đỏ sẫm.
 - Tay bên TRÁI ảnh (phía lưng) là tay thường: bàn tay xương nhỏ hơn hẳn, đầu ngón KHÔNG đỏ.
 - Hai tay KHÔNG BAO GIỜ đổi bên. Chùm tua đỏ mọc từ đầu lâu trên mũ, bay về phía TRÁI ảnh. Mặt luôn hướng sang PHẢI ảnh.
-- Lá bùa vàng có hai chữ 敕令, mép dưới cháy sém, dán dưới vành mũ, che giữa mặt; hai mắt đỏ lộ hai bên.
+- Lá bùa vàng có hai chữ 敕令, mép dưới cháy sém, dán dưới vành mũ, che giữa mặt. Khi lá bùa còn trên mặt thì KHÔNG THẤY MẮT: hai bên lá bùa chỉ là bóng đen, không mắt đỏ, không đốm sáng. Mắt đỏ chỉ lộ ở tấm 6 sau khi bùa bị xé.
 
 NHẬN DẠNG, khung nào cũng đủ: mũ quan đen vành xương có một chỗ mẻ, đầu lâu nứt trên chóp mũ, áo bào đỏ tay rất rộng viền hồi văn màu xương, giáp vai đen viền xương, yếm đen dài có một hoa văn tròn, ĐÚNG HAI vạt ngắn màu xương thò ra dưới hai góc yếm (đi cũng phải thấy đủ hai), yếm dài bằng nhau ở mọi khung, váy đỏ rách, quần đen, hài đen đế trắng.
 
@@ -37,7 +37,7 @@ Vẽ xong tự soi từng ô: đếm đủ 5 vuốt đỏ, cỡ đầu, đườn
 
 ## Tấm 2
 ```
-Vẽ tiếp tấm 2: Huyết trảo, 4 khung, MỘT ảnh riêng. Đúng nhân vật vừa vẽ, cùng cỡ người, cùng nét, cùng lưới. Kèm lại ảnh 1 và ảnh 2. Giữ nguyên toàn bộ BÀN TAY, KHÓA BÊN, NHẬN DẠNG và LUẬT của tấm 1. Giữ lá bùa như ảnh 1.
+Vẽ tiếp tấm 2: Huyết trảo, 4 khung, MỘT ảnh riêng. Đúng nhân vật vừa vẽ, cùng cỡ người, cùng nét, cùng lưới. Kèm lại ảnh 1 và ảnh 2. Giữ nguyên toàn bộ BÀN TAY, KHÓA BÊN, NHẬN DẠNG và LUẬT của tấm 1. Giữ lá bùa như ảnh 1, không thấy mắt.
 
 Nhắc lại: tay vuốt ĐÚNG NĂM NGÓN, thấy đủ 5 vuốt đỏ tách rời ở mọi khung. Tay vuốt luôn ở bên PHẢI ảnh. Vành mũ rộng 27%, người không vẽ nhỏ lại. Đủ hai vạt dưới yếm. Mặt đất ở 92% chiều cao ô, cách mép ô ít nhất 16 px. Nền xám trơn #808080, không kẻ ô, không bóng đổ.
 
@@ -52,7 +52,7 @@ Vẽ xong đếm vuốt đỏ từng khung, soi cỡ đầu, đường đất, m
 
 ## Tấm 3
 ```
-Vẽ tiếp tấm 3: Phun máu, 4 khung, MỘT ảnh riêng. Đúng nhân vật vừa vẽ, cùng cỡ người, cùng nét, cùng lưới. Kèm lại ảnh 1 và ảnh 2. Giữ nguyên toàn bộ BÀN TAY, KHÓA BÊN, NHẬN DẠNG và LUẬT của tấm 1. Miệng và mặt dưới lá bùa giống mặt sọ trong ảnh 2.
+Vẽ tiếp tấm 3: Phun máu, 4 khung, MỘT ảnh riêng. Đúng nhân vật vừa vẽ, cùng cỡ người, cùng nét, cùng lưới. Kèm lại ảnh 1 và ảnh 2. Giữ nguyên toàn bộ BÀN TAY, KHÓA BÊN, NHẬN DẠNG và LUẬT của tấm 1. Miệng dưới lá bùa giống hàm sọ trong ảnh 2; bùa che hoặc bóng vành mũ phủ nên vẫn KHÔNG thấy mắt.
 
 Nhắc lại: tay vuốt ĐÚNG NĂM NGÓN, thấy đủ 5 vuốt đỏ tách rời ở mọi khung. Tay vuốt luôn ở bên PHẢI ảnh. Vành mũ rộng 27%, người không vẽ nhỏ lại. Đủ hai vạt dưới yếm. Mặt đất ở 92% chiều cao ô, cách mép ô ít nhất 16 px. Nền xám trơn #808080, không kẻ ô, không bóng đổ.
 
@@ -67,7 +67,7 @@ Vẽ xong đếm vuốt đỏ từng khung, soi cỡ đầu, đường đất, m
 
 ## Tấm 4
 ```
-Vẽ tiếp tấm 4: Gọi quan tài, gầm, quỵ, chết, 4 khung, MỘT ảnh riêng. Đúng nhân vật vừa vẽ, cùng cỡ người, cùng nét, cùng lưới. Kèm lại ảnh 1 và ảnh 2. Giữ nguyên toàn bộ BÀN TAY, KHÓA BÊN, NHẬN DẠNG và LUẬT của tấm 1. Miệng và mặt dưới lá bùa giống mặt sọ trong ảnh 2.
+Vẽ tiếp tấm 4: Gọi quan tài, gầm, quỵ, chết, 4 khung, MỘT ảnh riêng. Đúng nhân vật vừa vẽ, cùng cỡ người, cùng nét, cùng lưới. Kèm lại ảnh 1 và ảnh 2. Giữ nguyên toàn bộ BÀN TAY, KHÓA BÊN, NHẬN DẠNG và LUẬT của tấm 1. Miệng dưới lá bùa giống hàm sọ trong ảnh 2; bùa che hoặc bóng vành mũ phủ nên vẫn KHÔNG thấy mắt.
 
 Nhắc lại: tay vuốt ĐÚNG NĂM NGÓN, thấy đủ 5 vuốt đỏ tách rời ở mọi khung. Tay vuốt luôn ở bên PHẢI ảnh. Vành mũ rộng 27%, người không vẽ nhỏ lại. Đủ hai vạt dưới yếm. Mặt đất ở 92% chiều cao ô, cách mép ô ít nhất 16 px. Nền xám trơn #808080, không kẻ ô, không bóng đổ.
 
@@ -75,14 +75,14 @@ Nhắc lại: tay vuốt ĐÚNG NĂM NGÓN, thấy đủ 5 vuốt đỏ tách r�
 (1) gọi: đứng thẳng, hai tay dang rộng hai bên và nâng cao quá vai, lòng bàn tay ngửa lên, mỗi bàn tay thấy đủ năm ngón cong lên, tay áo xòe rộng.
 (2) gầm cuồng nộ: khuỵu gối, ngửa mặt, lá bùa bay lật lên lộ miệng há hết cỡ, hai tay bung xuống hai bên, năm ngón xòe.
 (3) quỵ: một gối chạm đất, tay vuốt chống đất xòe đủ năm ngón, đầu gục, tua mũ rủ xuống.
-(4) chết: nằm sấp trên đất, áo bào xẹp trải rộng, mũ lăn cạnh, lá bùa rơi, mắt tắt.
+(4) chết: nằm sấp trên đất, áo bào xẹp trải rộng, mũ lăn cạnh, lá bùa rơi, không thấy mắt.
 
 Vẽ xong đếm vuốt đỏ từng khung, soi cỡ đầu, đường đất, mép ô. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.
 ```
 
 ## Tấm 5
 ```
-Vẽ tiếp tấm 5: Nhịp thở và thu đòn, 4 khung, MỘT ảnh riêng. Đúng nhân vật vừa vẽ, cùng cỡ người, cùng nét, cùng lưới. Kèm lại ảnh 1 và ảnh 2. Giữ nguyên toàn bộ BÀN TAY, KHÓA BÊN, NHẬN DẠNG và LUẬT của tấm 1. Giữ lá bùa như ảnh 1.
+Vẽ tiếp tấm 5: Nhịp thở và thu đòn, 4 khung, MỘT ảnh riêng. Đúng nhân vật vừa vẽ, cùng cỡ người, cùng nét, cùng lưới. Kèm lại ảnh 1 và ảnh 2. Giữ nguyên toàn bộ BÀN TAY, KHÓA BÊN, NHẬN DẠNG và LUẬT của tấm 1. Giữ lá bùa như ảnh 1, không thấy mắt.
 
 Nhắc lại: tay vuốt ĐÚNG NĂM NGÓN, thấy đủ 5 vuốt đỏ tách rời ở mọi khung. Tay vuốt luôn ở bên PHẢI ảnh. Vành mũ rộng 27%, người không vẽ nhỏ lại. Đủ hai vạt dưới yếm. Mặt đất ở 92% chiều cao ô, cách mép ô ít nhất 16 px. Nền xám trơn #808080, không kẻ ô, không bóng đổ.
 
@@ -97,13 +97,13 @@ Vẽ xong đếm vuốt đỏ từng khung, soi cỡ đầu, đường đất, m
 
 ## Tấm 6
 ```
-Vẽ tiếp tấm 6: Tự tay xé bùa, 4 khung, MỘT ảnh riêng. Đúng nhân vật vừa vẽ, cùng cỡ người, cùng nét, cùng lưới. Kèm lại ảnh 1 và ảnh 2. Giữ nguyên toàn bộ BÀN TAY, KHÓA BÊN, NHẬN DẠNG và LUẬT của tấm 1. Khung 1 theo ảnh 1. Khung 2, 3, 4 đã mất bùa: mũ và mặt giống Y ảnh 2. Chính tay vuốt bên PHẢI ảnh xé bùa. Lửa chỉ có ở khung 3, nhỏ, nằm trên lá bùa, viền đen sắc như nét của người.
+Vẽ tiếp tấm 6: Tự tay xé bùa, 4 khung, MỘT ảnh riêng. Đúng nhân vật vừa vẽ, cùng cỡ người, cùng nét, cùng lưới. Kèm lại ảnh 1 và ảnh 2. Giữ nguyên toàn bộ BÀN TAY, KHÓA BÊN, NHẬN DẠNG và LUẬT của tấm 1. Khung 1 theo ảnh 1. Khung 2, 3, 4 đã mất bùa: mũ và mặt giống Y ảnh 2, hai mắt đỏ cùng một đường ngang, cùng độ dày, giống nhau ở cả ba khung. Chính tay vuốt bên PHẢI ảnh xé bùa. Lửa chỉ có ở khung 3, nhỏ, nằm trên lá bùa, viền đen sắc như nét của người.
 
 Nhắc lại: tay vuốt ĐÚNG NĂM NGÓN, thấy đủ 5 vuốt đỏ tách rời ở mọi khung. Tay vuốt luôn ở bên PHẢI ảnh. Vành mũ rộng 27%, người không vẽ nhỏ lại. Đủ hai vạt dưới yếm. Mặt đất ở 92% chiều cao ô, cách mép ô ít nhất 16 px. Nền xám trơn #808080, không kẻ ô, không bóng đổ.
 
 4 KHUNG, mỗi khung khác nhau rõ về dáng:
-(1) cúi đầu, tay vuốt chộp lá bùa trên mặt: bốn ngón dài đè lên bùa, ngón cái kẹp phía dưới, đếm được đủ năm; mắt đỏ lộ giữa kẽ ngón.
-(2) giật mạnh: tay vuốt kéo lá bùa rời khỏi mặt sang PHẢI, năm ngón nắm quanh bùa, mặt thật vừa lộ, thân vặn theo.
+(1) cúi đầu, tay vuốt chộp lá bùa trên mặt: bốn ngón dài đè lên bùa, ngón cái kẹp phía dưới, đếm được đủ năm; chưa thấy mắt.
+(2) giật mạnh: tay vuốt kéo lá bùa rời khỏi mặt sang PHẢI, năm ngón nắm quanh bùa, mặt thật vừa lộ, HAI mắt đỏ bừng sáng lần đầu, thân vặn theo.
 (3) tay vuốt giơ cao ngang đầu, lá bùa cháy trong nắm tay, cháy đen còn một nửa; mặt thật lộ hết, cúi gằm.
 (4) gầm: dang rộng hai tay, năm ngón xòe, ngửa ngực, miệng há hết cỡ, bùa không còn, vài mẩu tro đen nhỏ rơi dưới tay vuốt.
 
