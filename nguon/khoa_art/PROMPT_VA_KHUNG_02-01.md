@@ -15,19 +15,55 @@
 Dáng đứng, góc nhìn quay PHẢI như ảnh kèm. Nền xám trơn #808080, ảnh vuông 1254x1254 hoặc lớn hơn, trọn người kể cả mũi giáo không chạm mép. Không chữ, không bóng đổ, không hiệu ứng.
 ```
 
-## Thi Vương bước 2. Kèm mau/thi_vuong.png + khung_moi/thi_vuong/01
+## Thi Vương tấm 1, vẽ lại cả tấm (mất hai vạt dưới yếm + cùng chân). Kèm mau/thi_vuong.png
 
 ```
-Ảnh 1 là MẪU ĐÃ KHÓA của "Huyết Thi Vương". Ảnh 2 là tấm 4 khung đi của nó. Trong ảnh 2, khung 2 (trên phải) và khung 4 (dưới phải) đang cùng một chân bước ra trước nên nhân vật đi cà nhắc. Vẽ lại RIÊNG khung 4, thành MỘT ảnh vuông chỉ có một nhân vật.
+Ảnh 1 là MẪU ĐÃ KHÓA của "Huyết Thi Vương" trong game tôi. Chép đúng con này, không thiết kế lại. Vẽ MỘT ảnh riêng chỉ chứa 4 khung động tác: Đứng và đi. Không gộp tấm khác vào cùng ảnh.
 
-ĐỔI CHÂN, đây là điều quan trọng nhất:
-- Chân bước ra PHÍA TRƯỚC (bên PHẢI ảnh) là chân XA: tô TỐI, phần đùi bị vạt áo và chân kia che.
-- Chân ở PHÍA SAU (bên TRÁI ảnh) là chân GẦN: tô SÁNG, nằm đè lên trước chân tối, nhón gót, mũi chân còn chạm đất.
-- Hông xoay theo: vạt yếm đen lệch về phía sau một chút, váy đỏ xòe qua hai bên.
+KHÓA BÊN, sai một dòng là hỏng cả tấm. "Trái", "phải" là trái phải của TẤM ẢNH:
+- Tay bên PHẢI ảnh (phía mặt nhìn tới) là TAY VUỐT: bàn tay xương rất LỚN, năm vuốt dài, đầu vuốt đỏ sẫm.
+- Tay bên TRÁI ảnh (phía lưng) là tay thường: bàn tay xương nhỏ hơn hẳn, đầu ngón KHÔNG đỏ.
+- Hai tay KHÔNG BAO GIỜ đổi bên cho nhau.
+- Chùm tua đỏ luôn mọc từ đầu lâu trên mũ và bay về phía TRÁI ảnh. Giáp vai gãy góc ở bên TRÁI ảnh, vành mũ mẻ ở bên PHẢI ảnh.
+- Lá bùa vàng có hai chữ 敕令, mép dưới cháy sém, luôn dán dưới vành mũ, che giữa mặt; hai mắt đỏ lộ hai bên.
+- Mặt luôn hướng sang PHẢI ảnh.
 
-Giữ y nguyên từ thắt lưng trở lên như khung 4 của ảnh 2: đầu, tay, vai, mọi món nhận dạng, tay nào ở bên nào, cùng cỡ đầu so với thân. Nét, màu như ảnh 1. Mặt quay PHẢI.
-Nền xám trơn #808080, ảnh 1254x1254, người cao khoảng 75% ảnh, trọn người không chạm mép. Không chữ thêm, không bóng đổ, không bụi, không vệt chuyển động.
+NHẬN DẠNG, khung nào cũng phải đủ: mũ quan đen vành xương, đầu lâu nứt trên chóp mũ, áo bào đỏ tay rất rộng viền hồi văn màu xương, giáp vai đen viền xương, yếm đen dài có một hoa văn tròn, ĐÚNG HAI vạt ngắn màu xương thò ra dưới hai góc yếm (mỗi góc một vạt, đối xứng, đi và chạy cũng phải thấy đủ hai), váy đỏ rách, quần đen, hài đen đế trắng.
+
+LUẬT, số nhỏ thắng số lớn:
+1. CỠ KHÔNG ĐỔI. Mọi khung cùng một con, cùng cỡ đầu, cùng độ dài tay, chân, thân, đồ cầm. Người thấp xuống là do gập gối hoặc cúi, không phải vẽ nhỏ lại. Bề ngang vành mũ luôn bằng 27% chiều cao đứng thẳng tính từ vành mũ tới đế hài. Bàn tay vuốt lớn luôn cùng cỡ.
+2. LƯỚI 2 cột x 2 hàng, ảnh 1254x1254 hoặc lớn hơn, đọc trái sang phải rồi xuống hàng. Người đứng thẳng cao 60% chiều cao ô. Mặt đất ở 88% chiều cao ô, giống nhau ở mọi ô. Hông ở giữa ô theo chiều ngang. Trọn người nằm trong ô, cách mép ô ít nhất 16 px, không lấn sang ô bên.
+3. Luôn quay mặt sang PHẢI, cùng góc nhìn như ảnh mẫu.
+4. NÉT y như ảnh mẫu: viền ngoài đen đặc, liền, dày đều và dày bằng ảnh mẫu theo tỉ lệ; nét trong mảnh bằng một nửa; mỗi chất liệu 3 mức màu ranh giới sắc; mảng đen lớn ở chỗ khuất. Không vân vụn, không bóng mềm.
+5. Khi đi, hai khung bước phải ĐỔI CHÂN. Chân GẦN là chân không bị gì che, tô sáng; chân XA bị chân kia hoặc vạt áo che bớt, tô tối hơn hẳn. Khung bước 1: chân SÁNG ở phía trước, chân TỐI ở phía sau. Khung bước 2 NGƯỢC LẠI: chân TỐI duỗi ra phía trước, chân SÁNG ở phía sau và che lên đùi chân tối. Hai khung cùng chân sáng ở trước là SAI. Tóc, vải, đồ cầm luôn đi trễ hơn thân.
+6. Nền xám trơn #808080. Không kẻ ô, không số, không chữ ngoài chữ trên bùa, không vệt đất, không bóng đổ, không bụi, không vệt chuyển động, không hiệu ứng.
+
+4 KHUNG, mỗi khung phải khác nhau rõ về dáng:
+(1) đứng thủ thế y như ảnh 1.
+(2) bước 1: chân GẦN người xem ra trước chạm đất, thân chúi nhẹ, tay áo và váy kéo ra sau.
+(3) hai chân qua nhau: chân GẦN (sáng) làm trụ, chân XA (tối) nhấc thấp đi ngang qua sau chân trụ, bàn chân chỉ rời đất một chút, người cao nhất.
+(4) bước 2: chân XA ra trước chạm đất, chân GẦN ở sau, tay áo và váy kéo ra sau.
+
+Vẽ xong tự soi từng ô: cỡ đầu, đường đất, chân nào ở trước, đủ hai tay hai chân, đủ đồ nhận dạng, có chạm mép ô không. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.
 ```
+
+## Thi Vương dạng lộ mặt (dưới 40% máu). Kèm mau/thi_vuong.png
+
+```
+Ảnh kèm là MẪU ĐÃ KHÓA của "Huyết Thi Vương", trùm trong game tôi. Vẽ dạng CUỒNG NỘ của đúng con này: lá bùa trên mặt đã cháy mất, lộ mặt thật. CHỈ ĐỔI CÁI MẶT, mọi thứ khác chép y nguyên: dáng, góc nhìn, cỡ đầu, mũ, đầu lâu, tua đỏ, áo bào, hai tay, yếm có ĐÚNG HAI vạt màu xương ở dưới, giày, màu, nét.
+
+MẶT THẬT, nằm đúng chỗ lá bùa cũ, dưới vành mũ:
+1. Mặt xác khô của một ông vua Đông Á già: da xám xanh bọc sát xương, gò má cao, má hóp sâu, mũi chỉ còn hai lỗ, trán nhăn cau xuống.
+2. Hai mắt đỏ rực như ảnh kèm, cùng chỗ, to và sáng hơn một chút, hốc mắt đen sâu.
+3. Miệng rách rộng tới gần mang tai, há ra, hai hàng răng nhọn so le, trong miệng đen.
+4. Dấu vết của lá bùa: một vệt da cháy đen chạy dọc từ trán xuống mũi, còn hai mẩu giấy vàng cháy sém dính ở mép trán.
+5. Mặt phải đọc được khi thu nhỏ: mảng sáng da xám nổi trên nền đen của cổ áo, ít nét, nét lớn.
+
+NÉT như ảnh kèm: viền đen đặc dày đều, 3 mức màu ranh giới sắc, không vân vụn. Không lửa, không khói, không hào quang, không máu chảy.
+Nền xám trơn #808080, ảnh vuông 1254x1254 hoặc lớn hơn, trọn người không chạm mép. Không chữ, không bóng đổ.
+```
+
+Mẫu lộ mặt được gật rồi mới viết tiếp: (a) một tấm 4 khung XÉ BÙA: tay vuốt chộp lá bùa, giật ra, bùa bốc cháy trong tay, gầm lộ mặt; (b) gửi từng tấm khung cũ cho AI sửa đúng cái mặt thành dạng không bùa (dùng chung một prompt, 4 tấm: đi, huyết trảo, phun máu, nhịp thở).
 
 ## Hung Thi bước 2. Kèm mau/hung_thi.png + khung_moi/hung_thi/01
 

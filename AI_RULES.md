@@ -150,7 +150,7 @@ Chạy `python3 cong_cu/claude/phuc_ma/kiem_mau.py <ảnh> <tên> <ra.png>`, M�
 6. **Dấu vết thời gian, trận mạc:** con từng chinh chiến hoặc đã cũ có 3-5 dấu LỚN (giáp vỡ, vết chém, vải rách, đá mẻ, rêu) hợp lai lịch; không vết xước li ti; ghi vào phần NHẬN DẠNG của prompt, khung nào cũng đúng chỗ.
 7. **Mặt người là người Đông Á;** đồ vật, kiến trúc đúng cổ trang Á Đông, không Nhật, không phương Tây.
 8. **Vũ khí dài thẳng:** lưỡi lệch cán quá 2 độ là lỗi.
-9. **Khung động tác:** đặt cạnh mẫu, đối chiếu từng món nhận dạng và tay nào bên nào TRƯỚC, rồi mới đo cỡ. Mỗi ảnh một tấm, không gộp. Prompt phải có khối KHÓA BÊN nếu hai tay khác nhau.
+9. **Khung động tác:** đặt cạnh mẫu, đối chiếu từng món nhận dạng và tay nào bên nào TRƯỚC, rồi mới đo cỡ. Phải ĐẾM cả món nhỏ (vạt áo, dây, chuông, khuy) trên mẫu rồi đếm lại ở từng khung; phóng to chân để xem hai bước có đổi chân. Món nào đếm được thì ghi số lượng vào prompt. Mỗi ảnh một tấm, không gộp. Prompt phải có khối KHÓA BÊN nếu hai tay khác nhau.
 10. **Đòn đã bỏ thì không xin khung:** đối chiếu kế hoạch chiêu mới nhất (cuối `KE_HOACH_HOANG_THON.md`), không chép danh sách khung cũ.
 11. **Đứng cạnh nhau** cả bộ nhìn có cùng một game không, con nào chọi mắt thì nói ra trước khi chủ game phải chỉ. So cả ĐỘ ĐẦY của thân: con cùng hạng mà gầy hẳn, tay chân dưới 4 px ở cỡ trận thì thêm khối (áo, tóc, đồ mang).
 
