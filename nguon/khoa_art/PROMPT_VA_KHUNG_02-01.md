@@ -100,7 +100,7 @@ Các khung cũ lúc dưới 40% máu: KHÔNG vẽ lại. Đầu là khối cứn
 Vẽ tiếp tấm 3 của đúng nhân vật này, cùng cỡ người, cùng nét, cùng lưới với tấm trước. Ảnh kèm vẫn là MẪU ĐÃ KHÓA của "Hung Thi Tướng Quân" trong game tôi. Chép đúng con này, không thiết kế lại. Vẽ MỘT ảnh riêng chỉ chứa 4 khung động tác: Ủi vai, suốt 4 khung tay đột biến GẬP NGANG trước ngực, khuỷu tay và gai chĩa ra trước, KHÔNG vươn bàn tay ra. Không gộp tấm khác vào cùng ảnh.
 
 KHÓA BÊN, sai một dòng là hỏng cả tấm. "Trái", "phải" là trái phải của TẤM ẢNH:
-- Tay bên PHẢI ảnh (phía mặt nhìn tới) là TAY ĐỘT BIẾN: da trần tím hồng từ VAI xuống, KHÔNG có giáp vai; gai đen và hai khối đỏ ở cẳng tay; móng đen dài.
+- Tay bên PHẢI ảnh (phía mặt nhìn tới) là TAY ĐỘT BIẾN: da trần tím hồng từ VAI xuống, KHÔNG có giáp vai; gai đen và hai khối đỏ ở cẳng tay; móng đen dài, ĐỦ NĂM NGÓN ở mọi khung.
 - Tay bên TRÁI ảnh (phía lưng) là TAY NGƯỜI: giáp vai lớn có ba vết chém đỏ, tay áo đỏ, giáp cẳng tay nâu, bàn tay xanh xám cầm đoạn xích.
 - Hai tay KHÔNG BAO GIỜ đổi bên cho nhau. Cả người chỉ có MỘT miếng giáp vai.
 - Tim là TRÁI TIM NGƯỜI THẬT có cuống mạch, nằm lệch trái ngực; KHÔNG vẽ hình trái tim như lá bài.
