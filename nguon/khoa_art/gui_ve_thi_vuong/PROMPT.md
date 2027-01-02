@@ -8,12 +8,12 @@ Việc cần làm: vẽ lại ảnh 3, GIỮ Y NGUYÊN 4 KHUNG: đúng dáng, đ
 GIỮ Y NGUYÊN CÁI MẶT của ảnh 3 ở từng khung: lá bùa 敕令, hai mắt đỏ, mặt sọ và hàm răng lúc bùa hất lên. Không vẽ lại mặt khác.
 
 NHỮNG THỨ PHẢI THAY theo ảnh 1 và 2:
-- HAI BÀN TAY: thay tay mập của ảnh 3 bằng tay XƯƠNG như ảnh 2, giữ hướng tay cũ. Ngón là đốt xương thon dài, vạch khớp rõ, khe hở giữa các ngón. Lòng bàn tay cũng là các thanh xương, không có thịt. Mỗi tay ĐÚNG 5 ngón, mỗi ngón một vuốt đỏ nhọn, CẢ HAI tay, kể cả tay bên trái ảnh và khung nằm chết.
+- HAI BÀN TAY: thay tay mập của ảnh 3 bằng tay XƯƠNG như ảnh 2, giữ hướng tay cũ. Ngón là đốt xương thon dài, vạch khớp rõ, khe hở giữa các ngón. Lòng bàn tay cũng là các thanh xương, không có thịt. Bàn tay xòe thì đủ 5 ngón. Ngón nào nhìn thấy thì có một vuốt đỏ nhọn, cả tay bên trái ảnh. Ngón hay tay nào khuất trong ảnh 3 thì cứ để khuất, KHÔNG xoay tay hay lôi thêm tay ra cho đủ số.
 - YẾM: hoa văn tròn đổi thành MẶT QUỶ.
 - CUỐNG TUA trên mũ: dây đỏ đổi thành ĐỐT XƯƠNG.
 - ÁO: váy và tay áo đỏ rách nhiều lớp như ảnh 1, màu đỏ như ảnh 1.
 - VẾT CŨ: vành mũ mẻ một miếng bên trái lá bùa, đầu lâu nứt ở trán, mặt quỷ nứt góc trên bên phải, vạt xương bên phải sứt góc dưới.
 
 Đúng nét, đúng tỉ lệ đầu và thân của ảnh 1. Bốn khung cùng một cỡ. Không chạm mép ô. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng.
-Vẽ xong đếm từng khung: tay trái 5 vuốt, tay phải 5 vuốt. Sai thì vẽ lại.
+Vẽ xong so từng khung với ảnh 3: dáng tay phải y như cũ, chỉ khác là tay xương. Sai thì vẽ lại.
 ```
