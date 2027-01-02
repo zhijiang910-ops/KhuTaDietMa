@@ -1,7 +1,7 @@
 # KHÓA BA BỘ ART (chủ game chốt 02/01/2027). Không mở bộ thứ tư.
 Đọc file này TRƯỚC mọi việc về hình. Kiểm mẫu còn nguyên: `python3 cong_cu/claude/phuc_ma/khoa_art.py kiem`. Đổi mẫu chỉ khi chủ game nói rõ.
 
-> **CHỦ GAME ĐÃ CHỌN HƯỚNG 3 (02/01/2027): vẽ lại hết quái theo `HUNG_THI_NET_CHOT.png` (bản 3, ngầu).** Đã xem cảnh so 3 hướng (`SO_SANH_3_HUONG_02-01.jpg`), đừng mời chọn lại. Rủi ro đã biết: map vẽ nhiều chất hơn quái mới; xử lý khi dựng cảnh mẫu (viền và ép mảng cho vật cảnh bằng máy, `ep_net.py`), không để dồn cuối.
+> **CHỦ GAME ĐÃ CHỌN HƯỚNG 3 (02/01/2027): vẽ lại hết quái theo `HUNG_THI_NET_CHOT.png` (bản 3, ngầu).** Đã xem cảnh so 3 hướng (`SO_SANH_3_HUONG_02-01.jpg`), đừng mời chọn lại. Lo map lệch với quái mới: đã chạy trong game thật 02/01 (`CANH_TRAN_*.jpg`), hợp, không phải sửa map.
 
 | Bộ | Gồm | Bảng mẫu | Nhận ra bằng |
 |---|---|---|---|
