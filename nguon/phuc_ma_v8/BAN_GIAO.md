@@ -158,6 +158,17 @@ Nhịp đánh của quái (chủ game 02/01): bỏ mất máu do chạm người
 02/01 (tiếp): bầy ép `CAI_CFG.ep`; Luyện Khí theo sơ đồ (kho trái 2 cột | lò | kết quả, thẻ Tẩy Luyện ra dòng mới rồi chọn Giữ cũ/Nhận mới, `save.rf`); Bí Cảnh trang tầng 3 cột (`window.__amPage`, `amTang`); Nhân Vật thêm thanh tu vi, giữ 16 chỉ số trên một trang thay 3 thẻ. CSS `<style id="lkSoDo">`. Còn xấu: hình trận Hợp Nhất.
 
 ### PHIÊN MỚI ĐỌC ĐOẠN NÀY TRƯỚC (02/01/2027, hết hạn mức giữa chừng)
+### ĐANG DỞ (cập nhật 02/01/2027, chủ game chuyển phiên vì hết hạn mức). Làm từ đây trước
+1. **Thủ Lĩnh Âm Binh ải 4** (chủ game lấy lại con nón lá, đầu phóng 30%). Mẫu chốt `nguon/quai_moi/THU_LINH_AM_BINH_CHOT.png`, cao 144 px trong trận. Prompt 2 tấm x 6 khung: mục 11b `nguon/quai_moi/PROMPT_CON_THIEU.md`.
+   - Tấm 1 (đứng 2, đi 4) ĐÃ VỀ hai bản: `THU_LINH_tam1_banA.png`, `_banB.png`. Mới nhìn bằng mắt, CHƯA ĐO: nghiêng về **bản B** vì mọi khung nằm gọn trong ô; bản A mũi thương khung 3 và 6 lấn sang ô bên. Nghi khung 3 và 5 cùng chân trước, phải soi kỹ.
+   - Tấm 2 (lấy đà, đâm, thu, trúng đòn, quỵ, chết) CHƯA có, prompt đã đưa chủ game, chờ hình.
+   - ĐO ĐỦ 9 mục rồi mới ráp (AI_RULES). `dong_goi_quai.py` đang nhận lưới 4x3, phải cho nhận 2 tấm 3x2. Ráp vào `D.tacvuong` ở `game/view/quai_moi.js`: `cao` 144, đo lại `mat` (`tim_mat.py`), `damL` theo mũi thương thật, đổi `?v=`. Hiện ải 4 chạy bộ khung cũ.
+2. **Hình nhân vật/quái mới về: việc ĐẦU TIÊN là so nét với main và Hung Thi**, rồi so cỡ mặt với con cùng loài ở cỡ trận (luật ở AI_RULES mục "Hạn chế số kiểu art").
+3. **Tứ Tổ Cương Thi** đủ bốn mẫu, ĐÃ CHỐT, đúng nét: `HAU_KHANH`, `HAN_BAT`, `DOANH_CAU`, `TUONG_THAN` + `_CHOT.png` (240 / 240 / 260 / 310 px). Vẽ khung SAU khi xong Hoang Thôn.
+4. **Thi Quan** (`THI_QUAN_CHOT.png`) cất để dành, không làm Thủ Lĩnh; dùng lại thì phóng đầu 18% trước (10j).
+5. Đã xóa lính thương pixel; `QUAI_THAY` trong `index.html` thay nó bằng Tiểu Cương Thi ở map chưa làm lại. Con lính luôn gọi là **Tiểu Cương Thi**.
+6. Còn chờ: sheet VFX húc 4x4 của Hung Thi (`PROMPT_VFX_BOSS.md` cuối file). Chưa kiểm iPhone thật.
+
 **LUẬT SỐ 1: hình mới phải ĐO HẾT 9 mục rồi mới ráp vào game** (`AI_RULES.md` mục "ĐO HẾT RỒI MỚI RÁP"). Chủ game đã phải nhắc nhiều lần.
 Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2/ . Không làm trên main. Cấm PixelLab.
 1. Sư Tử Đá ĐÃ VÀO GAME (19 khung, `SU_TU_DA_1_CHAY/2_DANH/3_VO_CHET_gpt.png`, đóng gói `dong_goi_su_tu.py`, tự ghi `D.choda`). Cỡ đầu tấm chạy lệch tối đa 1,7%; soi bằng `do_su_tu.py`. Tấm đánh có hai bản: dùng bản B (giơ chân quá đầu, mắt sáng), bản A chỉ lấy khung 3 làm dáng đứng vì `CHO_DA_mau.png` khác nét đá và đuôi. Đòn gần thay phiên cào, nện (`e._gk`). Kiểm: `remake/su_tu_da.js`. **Chủ game duyệt 02/01, giữ dáng đứng của bộ mới.** Luật 9c (đầu lệch ≤4/115 px) đo bằng `do_dau_sift.py`: tấm chạy đạt (tối đa 2,2); rớt: chồm +5,6 (khung cào 2), dựng người -6,4 (nện 1), lấy đà +4,6, bay -4,1, đống đá +11 (đã thu lại khi đóng gói); trúng đòn ngửa đầu quá nên không đo được. Vào game lệch khoảng 1-2 px.
