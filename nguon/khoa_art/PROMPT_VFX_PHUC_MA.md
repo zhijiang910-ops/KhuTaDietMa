@@ -1,10 +1,18 @@
 # PROMPT VFX PHỤC MA, NÉT TÔ MẢNG (sinh từ cong_cu/claude/phuc_ma/trang_prompt_vfx.py)
 Ảnh 1 mọi tờ: `CHUAN_VFX.png` (chủ game chốt 02/01/2027).
 
-## X bàn tay, khắc đều chữ (Ảnh 1 `vfx_mau/U_tay_X_sua.png`, Ảnh 2 `vfx_mau/V_so_do_khac_ngon.png`)
+## X bàn tay, khắc đều chữ (Ảnh 1 `vfx_mau/U_tay_X_sua.png`, Ảnh 2 `vfx_mau/V_so_do_khac_ngon.png`, Ảnh 3 `vfx_mau/W_niem_chau.png`)
 ```
-SỬA NHỎ tờ hiệu ứng ở ẢNH 1 (bàn tay đồng đầu hổ, 9 khung, lưới 3 x 3, 1254 x 1254). CHỈ sửa phần KHẮC TRÊN NĂM NGÓN TAY. Mọi thứ khác giữ y nguyên từng nét: dáng tay, đầu hổ, mu tay, vành gai, lụa, lửa, màu, viền, vị trí 9 khung, nền xanh lá.
+SỬA tờ hiệu ứng ở ẢNH 1 (bàn tay đồng đầu hổ, 9 khung, lưới 3 x 3, 1254 x 1254). CHỈ sửa HAI chỗ: (A) vành gai sau đầu hổ, (B) phần khắc trên năm ngón tay. Mọi thứ khác giữ y nguyên từng nét: dáng tay, mặt hổ, mu tay, lụa đỏ, lửa, màu, viền, vị trí 9 khung, nền xanh lá.
 
+(A) BỎ VÀNH GAI VÀ ĐAI ĐINH, vì nhìn như vương miện. Thay bằng CHUỖI NIỆM CHÂU quấn cổ tay:
+- Cổ tay đồng trơn mọc thẳng lên sau đầu hổ, ngắn, quấn HAI VÒNG hạt châu đồng to xâu dây đỏ, như vòng đeo tay. Hạt vẽ như ẢNH 3, hạt giữa to hơn hạt hai bên.
+- Mỗi vòng thấy khoảng 6 hạt ở mặt trước. Mỗi hạt tròn rõ, khắc một chữ hồi 回 đơn giản, không khắc chữ khác.
+- Đầu dây đỏ buông một tua ngắn bên phải. Phía trên cổ tay là lửa, không có gì nhọn.
+- CẤM gai, cấm tia, cấm vành tròn sau đầu, cấm thứ gì giống vương miện hay hào quang.
+- Khung 5 tới 7: chuỗi hạt cũng thành than, chữ trên hạt cháy đỏ. Khung 8: dây đứt, hạt văng ra. Khung 9: còn hai hạt than rơi cùng mảnh vụn.
+
+(B) KHẮC ĐỀU NĂM NGÓN
 LỖI ĐANG CÓ: ba ngón giữa có hai chữ hồi, hai ngón ngoài không có hoặc chỉ hiện ở vài khung; chữ hồi khung 1 tới 3 bị biến dạng như chữ P, chữ G; quẻ đổi khác nhau giữa các khung.
 
 ẢNH 2 là SƠ ĐỒ KHẮC, làm đúng theo đó:
@@ -19,7 +27,7 @@ Ngón 5: liền, liền, đứt.
 4. Chữ và quẻ nghiêng theo chiều từng ngón, nét khắc dày bằng nhau ở cả năm ngón.
 5. Chín khung dùng CHUNG một bộ khắc này. Khung 1 tới 3 nét khắc đen #14100E. Khung 4 rực cam trên đồng. Khung 5, 6 rực cam đỏ trên than. Khung 7 chữ vỡ theo mảnh ngón. Khung 8, 9 không còn ngón.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: đếm từng khung 1 tới 6, mỗi khung phải đủ 5 quẻ và 5 chữ hồi. Thứ tự quẻ có giống nhau ở mọi khung không? Thiếu hay méo một chữ thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: còn gai hay vương miện không? Đếm từng khung 1 tới 6, mỗi khung phải đủ 5 quẻ và 5 chữ hồi. Thứ tự quẻ có giống nhau ở mọi khung không? Thiếu hay méo một chữ thì sửa rồi mới xuất.
 ```
 
 ## 1. Q vòng niệm châu (vẽ lại cho khớp chuẩn) (Ảnh 2: `vfx_mau/E_dang_Q.png`)
