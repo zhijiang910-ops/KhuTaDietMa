@@ -1,6 +1,14 @@
 # Bàn giao skill Phục Ma (31/12, đọc trước, rồi đọc `BO_CHIEU_CHOT.md`)
 Nhánh `remake-2.0`. Không đẩy `main`, không gọi PixelLab, không tạo PR.
 
+
+### Cập nhật 02/01 (sau zip Phần 2)
+- Khung đã nhận ở `nguon/quai_moi/khung_moi/`: Thi Vương đủ 5 tấm (tấm đi = bản vẽ lại, đủ hai vạt, đổi chân bằng sáng tối, đã hạ mảng xám ở ống chân), Hung Thi, Sư Tử Đá, Kẻ Dắt Xác, Ma Nữ, Tiểu Cương Thi, Vại Ma.
+- Âm Binh Thương: hai tấm đầu LOẠI, đầu chỉ 35% người (mẫu đòi 39%; trước đó báo đạt là sai). Ảnh kèm dựng lại: thân của tấm mới + đầu phóng 1,3 = 42% tính tới chóp râu. Chờ vẽ lại 2 tấm.
+- Người Giấy: 2 tấm vẽ theo mẫu áo bó cũ, LOẠI, chờ vẽ lại theo mẫu áo xòe.
+- Chủ game dặn: prompt ghi số đo theo quy ước; cỡ trong trận chỉnh bằng code sau khi có hình.
+- Còn chờ: Thi Vương lộ mặt, Hung Thi bước 2 (thử đổi sáng tối hai chân bằng code trước) và ủi vai.
+
 ## ĐANG Ở ĐÂU (cuối phiên 31/12, phần này mới nhất, mâu thuẫn với dưới thì theo phần này)
 Bộ chiêu đã chốt và có trong game: 4 chủ động Q F C X, buff V, Lướt, đánh thường ABC, 5 nội tại. Không ấn (ấn của Mao Sơn). Hổ = biểu tượng, Liên Châu = dấu ấn; Q (xa) và C2 (gần) xài hết châu. Chi tiết ở cuối `BO_CHIEU_CHOT.md`.
 Vừa xong: Q 3 dáng ném, F 2 dáng gồng, C2 dậm chân, loạt đấm F đều đã dùng găng to (`bo_gang/D13..D16`). Xả Thân báo bằng 5 vệt lửa mờ sau lưng.
