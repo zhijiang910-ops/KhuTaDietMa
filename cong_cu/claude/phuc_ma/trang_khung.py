@@ -8,7 +8,7 @@ DI='hai khung bước phải ĐỔI CHÂN. Chân GẦN là chân không bị gì
 C=[
 dict(n='Huyết Thi Vương',f='thi_vuong',luoi='2x2',huong='PHẢI',dau=0,cho=0,cao='60%',them='Bề ngang vành mũ luôn bằng 27% chiều cao đứng thẳng tính từ vành mũ tới đế hài. Bàn tay vuốt lớn luôn cùng cỡ.',
  khoa='''KHÓA BÊN, sai một dòng là hỏng cả tấm. "Trái", "phải" là trái phải của TẤM ẢNH:
-- Tay bên PHẢI ảnh (phía mặt nhìn tới) là TAY VUỐT: bàn tay xương rất LỚN, năm vuốt dài, đầu vuốt đỏ sẫm.
+- Tay bên PHẢI ảnh (phía mặt nhìn tới) là TAY VUỐT: bàn tay xương rất LỚN, ĐÚNG NĂM NGÓN (một ngón cái, bốn ngón dài), ngón nào cũng có vuốt đỏ sẫm.
 - Tay bên TRÁI ảnh (phía lưng) là tay thường: bàn tay xương nhỏ hơn hẳn, đầu ngón KHÔNG đỏ.
 - Hai tay KHÔNG BAO GIỜ đổi bên cho nhau.
 - Chùm tua đỏ luôn mọc từ đầu lâu trên mũ và bay về phía TRÁI ảnh. Giáp vai gãy góc ở bên TRÁI ảnh, vành mũ mẻ ở bên PHẢI ảnh.

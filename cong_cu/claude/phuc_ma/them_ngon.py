@@ -32,8 +32,9 @@ for f in sorted(glob.glob(D+'0*.png')):
     x,y=(np.array(b)+c_)/2;kq.append(Image.fromarray(a.clip(0,255).astype('uint8')).crop((int(x-90),int(y-85),int(x+80),int(y+85))).resize((340,340),3))
   Image.fromarray(a.clip(0,255).astype('uint8')).save(f)
 for f in('thi_vuong','thi_vuong_lo_mat'):
-  im=goc(N+f+'.png').convert('RGBA');e2=(max(im.size)+80)/1100;c=lambda p:((770+p[0]*350/400)*e2-(max(im.size)+80-im.width)/2,(270+(p[1]-20)*350/400)*e2-(max(im.size)+80-im.height)/2)
-  w=ngon(c((165,125)),c((352,218)),im.size);al=w[...,3:];u=np.dstack([np.where(al>0,w[...,:3]*255/np.maximum(al,1),0),al]).clip(0,255).astype('uint8');o=Image.fromarray(u);o.alpha_composite(im);o.save(N+f+'.png');g=Image.new('RGB',im.size,(128,128,128));g.paste(o,(0,0),o)
+  im=goc(N+f+'.png').convert('RGBA');e2=(max(im.size)+80)/1100;w0,h0=im.size;c=lambda p:((770+p[0]*350/400)*e2-(max(w0,h0)+80-w0)/2,(270+(p[1]-20)*350/400)*e2-(max(w0,h0)+80-h0)/2)
+  rong=Image.new('RGBA',(im.width+60,im.height),(0,0,0,0));rong.paste(im,(0,0));im=rong
+  w=ngon(c((165,125)),c((352,218)),im.size);al=w[...,3:];u=np.dstack([np.where(al>0,w[...,:3]*255/np.maximum(al,1),0),al]).clip(0,255).astype('uint8');o=Image.fromarray(u);o.alpha_composite(im);o=o.crop(o.getbbox());im=o;o.save(N+f+'.png');g=Image.new('RGB',im.size,(128,128,128));g.paste(o,(0,0),o)
   x,y=c((230,190));kq.append(g.crop((int(x-230),int(y-200),int(x+170),int(y+200))).resize((340,340),3));z=Image.new('RGB',(max(im.size)+80,)*2,(128,128,128));z.paste(o,((z.width-im.width)//2,(z.height-im.height)//2),o);z.resize((1100,1100),3).save(R+f'khoa_art/mau/{f}.png')
 Z=Image.new('RGB',(340*6,340*3))
 for i,c in enumerate(kq):Z.paste(c,(i%6*340,i//6*340))
