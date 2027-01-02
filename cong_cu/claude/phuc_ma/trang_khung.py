@@ -6,6 +6,19 @@ from trang_prompt import anh,R
 M=R+'nguon/quai_moi/net_moi/'
 DI='chân GẦN người xem và chân XA phải đổi nhau: khung bước 1 chân GẦN ở trước, khung bước 2 chân XA ở trước (chân XA tô tối hơn một bậc)'
 C=[
+dict(n='Huyết Thi Vương',f='thi_vuong',luoi='2x2',huong='PHẢI',dau=0,cho=0,cao='60%',them='Bề ngang vành mũ luôn bằng 27% chiều cao đứng thẳng tính từ vành mũ tới đế hài. Bàn tay vuốt lớn luôn cùng cỡ.',
+ khoa='''KHÓA BÊN, sai một dòng là hỏng cả tấm. "Trái", "phải" là trái phải của TẤM ẢNH:
+- Tay bên PHẢI ảnh (phía mặt nhìn tới) là TAY VUỐT: bàn tay xương rất LỚN, năm vuốt dài, đầu vuốt đỏ sẫm.
+- Tay bên TRÁI ảnh (phía lưng) là tay thường: bàn tay xương nhỏ hơn hẳn, đầu ngón KHÔNG đỏ.
+- Hai tay KHÔNG BAO GIỜ đổi bên cho nhau.
+- Chùm tua đỏ luôn mọc từ đầu lâu trên mũ và bay về phía TRÁI ảnh. Giáp vai gãy góc ở bên TRÁI ảnh, vành mũ mẻ ở bên PHẢI ảnh.
+- Lá bùa vàng có hai chữ 敕令, mép dưới cháy sém, luôn dán dưới vành mũ, che giữa mặt; hai mắt đỏ lộ hai bên.
+- Mặt luôn hướng sang PHẢI ảnh.''',nd='mũ quan đen vành xương, đầu lâu nứt trên chóp mũ, áo bào đỏ tay rất rộng viền hồi văn màu xương, giáp vai đen viền xương, yếm đen dài có một hoa văn tròn, váy đỏ rách, quần đen, hài đen đế trắng',
+ tam=[('Đứng và đi',['đứng thủ thế y như ảnh 1','bước 1: chân GẦN người xem ra trước chạm đất, thân chúi nhẹ, tay áo và váy kéo ra sau','hai chân qua nhau: một chân trụ, chân kia nhấc thấp đi ngang, người cao nhất','bước 2: chân XA ra trước chạm đất, chân GẦN ở sau, tay áo và váy kéo ra sau']),
+ ('Huyết trảo',['thu thế: kéo tay vuốt về sát ngực, vai xoay','lấy đà: tay vuốt giơ cao quá vai, vuốt xòe, thân ngửa nhẹ ra sau, mặt VẪN hướng sang PHẢI','đang quét: tay vuốt ở ngang ngực phía trước, khuỷu còn gập, tay áo căng theo','quét hết tầm: tay vuốt duỗi thẳng hết cỡ sang PHẢI, năm vuốt xòe rộng, người chồm theo']),
+ ('Phun máu',['hít hơi: thân ngửa ra sau, ngực căng, hai tay kéo ra sau','sắp phun: đầu bắt đầu chúi, lá bùa bị hơi hất phồng lên, lộ cái miệng xác khô rộng đầy răng nhọn','phun: cả người chúi tới trước, lá bùa bay lật lên trên, miệng há hết cỡ hướng sang PHẢI, KHÔNG vẽ thứ phun ra','thu lại: miệng khép, lá bùa rơi về chỗ cũ, người đang đứng thẳng lên']),
+ ('Gọi quan tài, gầm, quỵ, chết',['gọi: đứng thẳng, hai tay dang rộng hai bên và nâng cao quá vai, lòng bàn tay ngửa lên, tay áo xòe rộng','gầm cuồng nộ: khuỵu gối, ngửa mặt, lá bùa bay lật lên lộ miệng há hết cỡ, hai tay bung xuống hai bên, mắt rực hơn','quỵ: một gối chạm đất, tay vuốt chống đất, đầu gục, tua mũ rủ xuống','chết: nằm sấp trên đất, áo bào xẹp trải rộng, mũ lăn cạnh, lá bùa rơi, mắt tắt']),
+ ('Nhịp thở và thu đòn',['đứng như ảnh 1 nhưng vai hạ nhẹ, tay áo và tua đổi hướng lay, hai bàn chân đặt y chỗ cũ','thu tay sau cú quét: tay vuốt rút về ngang bụng, người lùi lại','hạ tay sau khi gọi: hai tay đang xuống ngang hông, tay áo còn bay lên','gượng dậy sau khi quỵ: tay vuốt còn chống đất, gối vừa nhấc khỏi đất, đầu ngẩng lên'])]),
 dict(n='Hung Thi Tướng Quân',f='hung_thi',luoi='2x2',huong='PHẢI',dau=27,cho=0,khoa='''KHÓA BÊN, sai một dòng là hỏng cả tấm. "Trái", "phải" là trái phải của TẤM ẢNH:
 - Tay bên PHẢI ảnh (phía mặt nhìn tới) là TAY ĐỘT BIẾN: da trần tím hồng từ VAI xuống, KHÔNG có giáp vai; gai đen và hai khối đỏ ở cẳng tay; móng đen dài.
 - Tay bên TRÁI ảnh (phía lưng) là TAY NGƯỜI: giáp vai lớn có ba vết chém đỏ, tay áo đỏ, giáp cẳng tay nâu, bàn tay xanh xám cầm đoạn xích.
@@ -61,7 +74,7 @@ LUẬT, số nhỏ thắng số lớn:
 {N} KHUNG, mỗi khung phải khác nhau rõ về dáng:
 {ds}
 
-Vẽ xong tự soi từng ô: cỡ đầu, đường đất, chân nào ở trước, đủ hai tay hai chân, đủ đồ nhận dạng, có chạm mép ô không. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.'''.replace('đủ hai tay hai chân, ','đủ bốn chân, ' if c['f']=='su_tu_da' else '' if c['f']=='ma_nu' else 'đủ hai tay hai chân, ').replace(f'5. Khi đi, {DI}. Tóc',('5. Khi đi, '+DI+'. Tóc') if c['f'] in('hung_thi','ke_dat_xac','vai_ma','nguoi_giay','thu_linh') else '5. Tóc')
+Vẽ xong tự soi từng ô: cỡ đầu, đường đất, chân nào ở trước, đủ hai tay hai chân, đủ đồ nhận dạng, có chạm mép ô không. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.'''.replace('đủ hai tay hai chân, ','đủ bốn chân, ' if c['f']=='su_tu_da' else '' if c['f']=='ma_nu' else 'đủ hai tay hai chân, ').replace(f'5. Khi đi, {DI}. Tóc',('5. Khi đi, '+DI+'. Tóc') if c['f'] in('thi_vuong','hung_thi','ke_dat_xac','vai_ma','nguoi_giay','thu_linh') else '5. Tóc')
 if __name__=='__main__':
   import tempfile;from PIL import Image
   o=[];i=0

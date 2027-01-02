@@ -1,6 +1,6 @@
 > **CŨ, chỉ để tra lại (02/01/2027).** Nét vẽ và cỡ đầu theo `AI_RULES.md` mục KHÓA ART; prompt mới ở `nguon/khoa_art/PROMPT_VE_LAI.html`. Đừng gửi prompt trong file này mà chưa đối chiếu.
 
-> **02/01: ĐỦ BỐN TỔ, CHỐT, không vẽ lại mẫu nữa: Hậu Khanh 240 px, Hạn Bạt 240, Doanh Câu 260, Tướng Thần 310 (Claude đề nghị, trước 285). File `*_CHOT.png`, cùng nét với main. Khi đóng gói: nâng sáng nhẹ chân Tướng Thần, tim và văn đỏ phát sáng. Việc kế của bộ này là vẽ khung, làm SAU Hoang Thôn. Mọi tin bên dưới là lịch sử.**
+> **02/01: ĐỦ BỐN TỔ, CHỐT, không vẽ lại mẫu nữa: Hậu Khanh 240 px, Hạn Bạt 240, Doanh Câu 250, Tướng Thần 260 (chủ game: trùm Bí Cảnh 240-260, không quá 260). File `*_CHOT.png`, cùng nét với main. Khi đóng gói: nâng sáng nhẹ chân Tướng Thần, tim và văn đỏ phát sáng. Việc kế của bộ này là vẽ khung, làm SAU Hoang Thôn. Mọi tin bên dưới là lịch sử.**
 
 # Tứ Tổ Cương Thi, Bí Cảnh (chủ game 02/01/2027). Mới là tấm MẪU, chưa vẽ khung
 **02/01, chủ game:** con áo mãng đỏ (`HUYET_THI_VUONG_ao_mang.png`, `_mat_do.png`) KHÔNG làm Doanh Câu nữa, cất lại làm **Huyết Thi Vương**, chưa xếp vào map nào, chờ chủ game nghĩ. **Đòn phun máu + vũng huyết độc đã giao cho Huyết Thi Vương, trùm map 1 (chủ game chốt 02/01/2027). Tứ Tổ KHÔNG dùng; Tướng Thần có bộ rút máu riêng.**
