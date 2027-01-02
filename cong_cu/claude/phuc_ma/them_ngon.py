@@ -23,7 +23,7 @@ def px(o,p):
   r,j=int(o[0])-1,int(o[2])-1;b=[round(v*kk) for v in V[o]];q=min(490/(b[2]-b[0]),390/(b[3]-b[1]));return b[0]+(p[0]*2000/1913-j*500)/q,b[1]+(p[1]*2000/1913-r*404-4)/q
 kq=[]
 # (đã bỏ phần vá từng khung: cả sáu tấm vẽ lại đủ năm ngón; chỉ còn vá hai ảnh mẫu)
-for f in('thi_vuong','thi_vuong_lo_mat'):
+for f in('thi_vuong',):
   im=goc(N+f+'.png').convert('RGBA');e2=(max(im.size)+80)/1100;w0,h0=im.size;c=lambda p:((770+p[0]*350/400)*e2-(max(w0,h0)+80-w0)/2,(270+(p[1]-20)*350/400)*e2-(max(w0,h0)+80-h0)/2)
   rong=Image.new('RGBA',(im.width+60,im.height),(0,0,0,0));rong.paste(im,(0,0));im=rong
   w=ngon(c((165,125)),c((352,218)),im.size);al=w[...,3:];u=np.dstack([np.where(al>0,w[...,:3]*255/np.maximum(al,1),0),al]).clip(0,255).astype('uint8');o=Image.fromarray(u);o.alpha_composite(im);o=o.crop(o.getbbox());im=o;o.save(N+f+'.png');g=Image.new('RGB',im.size,(128,128,128));g.paste(o,(0,0),o)
