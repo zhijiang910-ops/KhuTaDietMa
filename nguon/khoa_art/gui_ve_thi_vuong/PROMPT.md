@@ -6,7 +6,7 @@
 
 Vẽ 4 khung của đúng nhân vật ảnh 1, mỗi khung đúng dáng một ô trong sơ đồ: đầu, vai, khuỷu, cổ tay, hông, gối, bàn chân nằm đúng chỗ que. Xanh là tay chân GẦN người xem, cam là tay chân XA người xem. Dòng chữ nhỏ đầu ô tả động tác. Áo và tua mũ bay theo động tác. Bàn chân đứng trên vạch đất.
 
-BÀN TAY quan trọng nhất: vẽ theo bàn tay chuẩn ở góc dưới ảnh 2. Tay xương có đốt, mỗi ngón liền từ cổ tay tới vuốt đỏ. Đúng 5 ngón: ngón giữa (3) dài nhất, rồi áp út (4), trỏ (2), út (5), ngón cái (1) ngắn nhất và mọc tách ra từ gốc bàn tay. Hướng tay và độ xòe theo sơ đồ. Ngón khuất sau thân hay sau ngón khác thì để khuất. Cổ tay chui ra từ trong ống tay áo.
+BÀN TAY quan trọng nhất: vẽ theo bàn tay chuẩn ở góc dưới ảnh 2. Tay xương có đốt, mỗi ngón liền từ cổ tay tới vuốt đỏ. Đúng 5 ngón: ngón giữa (3) dài nhất, rồi áp út (4), trỏ (2), út (5), ngón cái (1) ngắn nhất và mọc tách ra từ gốc bàn tay. Hướng tay, độ xòe, lòng tay ngửa hay úp, vuốt cong lên hay cụp xuống đều theo sơ đồ và dòng chữ nhỏ đầu ô. Ngón khuất sau thân hay sau ngón khác thì để khuất. Cổ tay chui ra từ trong ống tay áo.
 
 MẶT: bình thường lá bùa 敕令 rủ che mặt, hai mắt đỏ ló hai bên bùa. Ô nào sơ đồ vẽ bùa hất lên và miệng há thì lộ mặt SỌ: mắt đỏ, hàm răng nhọn há to. Không vẽ máu phun.
 
