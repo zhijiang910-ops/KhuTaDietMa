@@ -140,6 +140,7 @@ Công cụ: đóng gói THỬ ra thư mục tạm, chạy `cong_cu/claude/phuc_m
 Ý chủ game đưa ra là đề xuất. Claude phải xét: hay thì duyệt, không hợp thì loại hoặc sửa, và nói rõ lý do ngắn gọn cho chủ game hiểu. Không gật theo mọi ý.
 
 ## Hạn chế số kiểu art (chủ game 31/12)
+**ĐỌC `nguon/khoa_art/KHOA_ART.md` TRƯỚC MỌI VIỆC VỀ HÌNH: ba bộ art đã khóa kèm bảng mẫu và quy trình (02/01/2027). Mâu thuẫn với phần dưới thì theo file đó.**
 Bản cũ hỏng vì quá nhiều kiểu art. Remake chỉ có BA bộ, không mở bộ thứ tư:
 1. Nhân vật, quái, map: nét vẽ tay viền tối u ám như main và quái đã duyệt.
 2. Hiệu ứng: MỘT nét chung (sợi mịn như VFX main), khác nhau chỉ ở màu.

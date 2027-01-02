@@ -2,7 +2,7 @@
 Luật: `AI_RULES.md` mục "Hạn chế số kiểu art". Ảnh so cả bộ: `nguon/tham_chieu/so_net_ca_bo_02-01.jpg`.
 Giữ thiết kế, trang phục, dáng, màu. Chỉ đổi CÁCH VẼ. Làm một con mẫu cho đạt rồi mới đổi sang các tấm khung, sửa thẳng trên tấm khung cũ để giữ nguyên dáng và vị trí.
 
-Thứ tự: 1 Hung Thi (25 khung) · 2 Ma Nữ (12) · 3 Kẻ Dắt Xác (16) · 4 Hậu Khanh, Hạn Bạt, Tướng Thần sửa mẫu, chưa có khung nào. Sư Tử Đá chỉnh nhẹ, để sau cùng. Không vẽ lại: Vại Ma, Cương Thi, Người Giấy, Doanh Câu.
+Danh sách vẽ lại và prompt mẫu: `nguon/khoa_art/KHOA_ART.md`. File này chỉ giữ prompt tấm khung Hung Thi.
 
 Đo viền bằng `do_net.py` 02/01 (main = 100%, cần từ 70%): Vại Ma 33, Người Giấy 33, Sư Tử Đá 33, Cương Thi 44, Kẻ Dắt Xác 56, Ma Nữ 56 (chỉ phủ 36% chu vi): KHÔNG ĐẠT. Hung Thi cũ 78 (rớt ở cách tô), Hung Thi nét mới 100, Thủ Lĩnh tấm 1 bản B 78, Tướng Thần 89, Hậu Khanh 100, Hạn Bạt 122, Doanh Câu 167.
 
@@ -38,6 +38,3 @@ CÁCH VẼ, bắt buộc, lấy NHÂN VẬT CHÍNH làm chuẩn nét:
 
 Đủ hai tay hai chân, mỗi tay năm ngón. Mỗi con nằm trọn trong ô, không chạm mép, không lấn ô bên. Ảnh vuông, độ phân giải cao nhất, nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không khói, không hiệu ứng.
 ```
-
-## Viền đen chạy bằng code cho 6 quái còn lại (đang thử, chưa vào game)
-Thử 02/01: bóng đen nở ra 1,1 px trận đặt sau hình, đo lại 0,88 tới 1,38 px, phủ 100% (main 1,12). Ảnh `nguon/tham_chieu/vien_den_quai_truoc_sau_02-01.jpg`. Chữa viền, KHÔNG chữa cách tô: Ma Nữ, Kẻ Dắt Xác vẫn phải vẽ lại. Khi vào game: sửa `nuong()` trong `game/view/quai_moi.js`, thay lớp viền lạnh #a9c6bd; giữ viền đỏ báo đòn.

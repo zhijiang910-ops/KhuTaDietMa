@@ -1,0 +1,45 @@
+# KHÓA BA BỘ ART (chủ game chốt 02/01/2027). Không mở bộ thứ tư.
+Đọc file này TRƯỚC mọi việc về hình. Kiểm mẫu còn nguyên: `python3 cong_cu/claude/phuc_ma/khoa_art.py kiem`. Đổi mẫu chỉ khi chủ game nói rõ.
+
+| Bộ | Gồm | Bảng mẫu | Nhận ra bằng |
+|---|---|---|---|
+| 1 | main, quái, trùm | `MAU_BO_1_nhan_vat.png` | viền ngoài đen dày liền, nét trong mảnh, 3 mức màu ranh giới sắc, ít vụn, sáng từ trên |
+| 2 | mọi hiệu ứng | `MAU_BO_2_hieu_ung.png` | sợi lửa/khí thuôn nhọn, lõi sáng rìa sẫm, KHÔNG viền đen, không khói mờ thành đám; mỗi phái chỉ khác màu |
+| 3 | khung, nút, thanh, icon | `MAU_BO_3_giao_dien.png` | đồng cổ nổi khối, lòng đen hoặc đỏ sẫm; icon chiêu vẽ đầy, sáng trên nền đen |
+
+Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền mảnh và tối hơn nhân vật, để người và quái nổi lên. Giữ nguyên, không vẽ lại.
+
+## Quy trình, thiếu bước nào thì không được ghi CHỐT
+1. Prompt luôn kèm ảnh mẫu đúng bộ (bộ 1: luôn có `MASTER_GANG.png`). Không lấy con vừa vẽ làm chuẩn cho con sau.
+2. Hình về: `do_net.py` (bộ 1), rồi đặt vào ảnh so CẢ BỘ và gửi chủ game nhìn. Đồ tối sát mép làm `do_net.py` báo đạt nhầm, nên số đạt không thay được mắt.
+3. Chủ game gật mẫu rồi mới vẽ khung. Tấm khung đầu đạt rồi mới vẽ tấm sau.
+4. Hình mới vào thì gỡ hình cũ trong cùng lần ráp.
+
+## Soát 02/01/2027
+**Vẽ lại, đang trong game (mẫu trước, khung sau), khoảng 104 khung:** Hung Thi 25 (mẫu đã khóa), Sư Tử Đá 19, Ma Nữ 12, Kẻ Dắt Xác 12, Cương Thi 12, Vại Ma 12, Người Giấy 12.
+**Đạt:** main, Thủ Lĩnh Âm Binh (đang sửa 4 khung đi), Doanh Câu.
+**Sửa mẫu, chưa có khung nên chưa gấp:** Hậu Khanh, Hạn Bạt, Tướng Thần (bớt hoa văn, mặt và đầu to hơn).
+**Mẫu cũ chưa dùng, vẽ lại nếu lấy ra dùng:** Đèn Lồng, Ván Quan Tài, Ma Nón, Thi Quan.
+**Bộ 2:** Phục Ma, quái, trùm đạt. Ba phái kia còn hiệu ứng cũ, đổi khi remake từng phái.
+**Bộ 3:** HUD trận, biển sảnh, icon Phục Ma đạt. Lệch: 6 icon thanh dưới sảnh `l_*.png` (kiểu pixel, tông tím); icon Bí Cảnh `o_bi_canh*.png` là cổng torii của NHẬT, sai bối cảnh. Chưa soát: icon trang bị, chân dung, nền màn hình.
+
+## Prompt đổi nét MẪU, dùng chung cho 6 quái (mỗi con một cuộc trò chuyện mới)
+Kèm: (1) `MASTER_GANG.png` (2) `HUNG_THI_NET_CHOT.png` (3) mẫu con cần đổi: `CHO_DA_mau`, `MA_NU_mau`, `XAC_DEO_CHUONG_mau`, `CUONG_THI_mau`, `VAI_MA_mau`, `NGUOI_GIAY_mau`.
+```
+Ảnh 1 là NHÂN VẬT CHÍNH của game tôi, chuẩn nét vẽ. Ảnh 2 là một con quái đã vẽ đúng chuẩn đó, xem để biết quái u ám mà vẫn cùng nét thì ra sao. Ảnh 3 là con quái CẦN VẼ LẠI.
+
+Vẽ lại đúng MỘT con ở ảnh 3 bằng cách vẽ của ảnh 1 và ảnh 2. Không vẽ nhân vật ở ảnh 1 và ảnh 2.
+
+GIỮ NGUYÊN của ảnh 3: thiết kế, tư thế, hướng quay mặt, trang phục, đồ cầm, màu, tỉ lệ đầu với thân, số tay chân và ngón. Không thêm chi tiết.
+
+ĐỔI cách vẽ:
+CÁCH VẼ, bắt buộc, lấy NHÂN VẬT CHÍNH làm chuẩn nét:
+- Viền ngoài đen đặc, DÀY và đều, dứt khoát, không đứt quãng. Nét trong mảnh hơn viền ngoài khoảng một nửa, ít nét.
+- Mỗi chất liệu đúng 3 mức: sáng, vừa, tối. Ranh giới giữa các mức SẮC, không chuyển bóng mềm, không mờ.
+- Bỏ vết sạn, vết bẩn, vết xước, vân li ti. Mỗi mảng lớn chỉ giữ 2 đến 3 vệt to.
+- Tóc và vải gom thành lọn lớn, nếp lớn, đầu nhọn. Không vẽ từng sợi.
+- Ánh sáng chính từ TRÊN xuống, không hắt mạnh từ một bên.
+- Màu vẫn u ám, lạnh, ít bão hòa hơn nhân vật chính; chỉ tăng chênh lệch sáng tối giữa các mảng.
+
+Đặt ba con cạnh nhau phải như cùng một người vẽ. Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng, không chữ ngoài lá bùa nếu ảnh 3 có.
+```
