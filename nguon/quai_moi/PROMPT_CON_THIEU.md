@@ -1,3 +1,5 @@
+> **CŨ, chỉ để tra lại (02/01/2027).** Nét vẽ và cỡ đầu theo `AI_RULES.md` mục KHÓA ART; prompt mới ở `nguon/khoa_art/PROMPT_VE_LAI.html`. Đừng gửi prompt trong file này mà chưa đối chiếu.
+
 # Prompt các con Hoang Thôn còn thiếu (31/12/2026)
 Thứ tự: 1 Thủ Lĩnh · 2 Ma Nữ · 3 Kẻ Dắt Xác (4 khung đi) · 4 Đèn Lồng (dáng đứng) · 5 Huyết Thi Vương (ý tưởng) · 6 Ván Quan Tài. Mỗi con mở cuộc trò chuyện mới, kèm đúng ảnh ghi ở đầu.
 

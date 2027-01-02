@@ -139,16 +139,34 @@ Công cụ: đóng gói THỬ ra thư mục tạm, chạy `cong_cu/claude/phuc_m
 ## Đồng phát triển (chủ game 31/12)
 Ý chủ game đưa ra là đề xuất. Claude phải xét: hay thì duyệt, không hợp thì loại hoặc sửa, và nói rõ lý do ngắn gọn cho chủ game hiểu. Không gật theo mọi ý.
 
-## Hạn chế số kiểu art (chủ game 31/12)
-**ĐỌC `nguon/khoa_art/KHOA_ART.md` TRƯỚC MỌI VIỆC VỀ HÌNH: ba bộ art đã khóa kèm bảng mẫu và quy trình (02/01/2027). Mâu thuẫn với phần dưới thì theo file đó.**
-Bản cũ hỏng vì quá nhiều kiểu art. Remake chỉ có BA bộ, không mở bộ thứ tư:
-1. Nhân vật, quái, map: nét vẽ tay viền tối u ám như main và quái đã duyệt.
-2. Hiệu ứng: MỘT nét chung (sợi mịn như VFX main), khác nhau chỉ ở màu.
-3. HUD và icon: một bộ khung, một kiểu icon.
-**Cửa kiểm bộ 1 (02/01, Claude đã để lọt ba tổ cương thi tả thực, chủ game mắng):** hình nhân vật hoặc quái mới về, VIỆC ĐẦU TIÊN là đặt cạnh main (`nguon/phuc_ma_v8/master/MASTER_GANG.png`) và Hung Thi (`nguon/quai_moi/HUYET_THI_VUONG_CHOT.png`), soi viền mực đậm nhạt, tô mảng rõ sáng tối, mặt cường điệu. Lệch nét thì trả ngay, không khen đẹp, không đo tiếp, không ghi CHỐT. Sau nét thì đặt đúng cỡ trận cạnh con CÙNG LOÀI: con bậc cao, mặt không được nhỏ hơn con bậc thấp. Ảnh kèm làm chuẩn nét luôn là Hung Thi, không lấy con vừa vẽ làm chuẩn cho con sau (lệch dồn dần). Prompt chép nguyên đoạn "CÁCH VẼ" ở Tin 5 `nguon/quai_moi/PROMPT_TU_TO_CUONG_THI.md`; cấm viết "tả thực", "tranh vẽ mịn", "tô bóng rõ khối".
-**CỬA ĐO NÉT, BẮT BUỘC:** hình mới về chạy `python3 cong_cu/claude/phuc_ma/do_net.py <ảnh> <cao trận px> [cột x hàng]` TRƯỚC mọi việc khác; không đạt thì không khen, không ghi CHỐT, không xin thêm khung. Đạt viền rồi vẫn phải nhìn cách tô trên ảnh so cả bộ. Lý do có luật này: trước đây chỉ khóa bằng chữ, lại lấy Cương Thi (viền bằng 44% main) làm ảnh chuẩn cho con sau nên lệch dồn. Ảnh chuẩn nét kèm prompt LUÔN có `MASTER_GANG.png`.
-**KHÓA NÉT (chủ game 02/01/2027, thắng mọi câu cũ nói khác về nét):** chuẩn nét DUY NHẤT là main (`MASTER_GANG.png`); trùm to lấy thêm `DOANH_CAU_CHOT.png` làm mẫu chuyển nét đó sang dáng đồ sộ. KHÔNG dùng Hung Thi cũ làm chuẩn nét nữa, nó đang phải sửa. Viền ngoài dày, nét trong mảnh, ba mức màu ranh giới sắc, ít chi tiết vụn, sáng từ trên. Không ép trùm thành chibi. Màu main ấm, quái lạnh tối: giữ. Khối prompt chung và thứ tự sửa: `nguon/quai_moi/PROMPT_DONG_BO_NET.md`. Chưa đạt nét thì không vẽ thêm khung. Hình mới phải đặt vào ảnh so CẢ BỘ, không chỉ cạnh một hai con.
-Quái dùng chung MỘT sheet `vfx_quai.webp`; quái mới lấy lại hình trong đó, không vẽ thêm. Chỉ trùm được có hình riêng. Có hình mới thì gỡ hình cũ, không để hai kiểu cùng tồn tại. Trước khi xin vẽ thêm phải hỏi: dùng lại cái đang có được không?
+## KHÓA ART: nét vẽ, cỡ đầu, tỉ lệ (chủ game chốt 02/01/2027, BẮT BUỘC)
+Chủ game đã bàn kỹ và chốt, KHÔNG hỏi lại, không mời chọn lại. Đây là luật cao nhất về hình; câu nào ở file khác nói ngược thì theo mục này. Chi tiết, bảng mẫu, số liệu: `nguon/khoa_art/KHOA_ART.md` (đọc trước mọi việc về hình).
+**Vì sao:** bản cũ phải remake vì như một đống asset của nhiều game khác nhau; remake rồi vẫn suýt lặp lại do chỉ khóa bằng chữ, duyệt từng con trên nền xám, lấy con vừa vẽ làm chuẩn cho con sau. Chủ game không muốn remake thêm lần nào nữa.
+
+**1. Chỉ có BA bộ art**, không mở bộ thứ tư: (1) nhân vật, quái, map; (2) hiệu ứng, một nét chung, khác nhau ở màu; (3) HUD và icon. Kiểm mẫu còn nguyên: `khoa_art.py kiem`.
+
+**2. Nét vẽ**
+- Chuẩn nét là MAIN (`MASTER_GANG.png`). Giữ main, không vẽ lại main. Chuẩn cho quái và trùm: `HUNG_THI_NET_CHOT.png`. Mọi prompt vẽ quái kèm đúng hai ảnh này.
+- Viền ngoài đen đặc dày liền, nét trong mảnh và ít; mỗi chất liệu 3 mức màu ranh giới sắc; không vân vụn, không bóng mềm; sáng từ trên. Main màu ấm, quái lạnh tối.
+- Ngầu bằng mảng đen lớn, vệt sáng gắt, mắt sáng, hình bóng gai góc, KHÔNG bằng gân, vết nứt, vết bẩn li ti.
+- Viền trong TRẬN phải dày gần nhau, khoảng 0,8-2 px. Phóng thu bằng code làm viền đổi theo, nên con nhỏ phải vẽ viền dày hơn trên tấm, con to vẽ mảnh hơn (số từng con ở KHOA_ART).
+- Con nhỏ thì chi tiết ít và to.
+
+**3. Cỡ đầu, tỉ lệ**
+- Lấy đầu main làm thước (khoảng 42 px trong trận). Ngoài đời chỉ cho biết loài nào to hơn loài nào; trong game chỉ CHÊNH VÀI PX, chênh nhiều là nhìn như hai game. Ví dụ của chủ game: đầu chó nhỏ hơn đầu người 3-5 px. Số là để nhắm chừng, lệch 1-2 px không sao.
+- Trùm: mỗi con cao khác nhau, chỉnh bằng code. Tỉ lệ đầu với thân giữa các trùm không lệch nhau nhiều: khoảng 24-30% chiều cao. Trùm khổng lồ thì đầu to theo là đúng.
+- Không bắt vẽ lại chỉ vì cỡ người to nhỏ: phóng đều cả con bằng code.
+- Đầu gần bằng nhau nhưng hình bóng từng con phải khác nhau rõ.
+
+**4. Cửa kiểm, theo thứ tự, thiếu bước nào thì không được khen, không ghi CHỐT**
+1. Hình về: so nét trước tiên, `do_net.py <ảnh> <cao trận>`. Máy chỉ đo được viền, đồ tối sát mép làm nó báo đạt nhầm.
+2. Đặt vào ảnh so CẢ BỘ (không chỉ cạnh một hai con) và gửi chủ game nhìn. Lệch thì trả ngay.
+3. Đủ mẫu thì dựng CẢNH TRẬN thật: map, main, HUD, hiệu ứng, cỡ điện thoại. Chủ game gật cảnh rồi mới vẽ khung hàng loạt.
+4. Vẽ khung từng tấm, tấm đầu đạt mới xin tấm sau. Mỗi con một cuộc trò chuyện riêng với AI vẽ.
+5. Hình mới vào thì gỡ hình cũ, không để hai kiểu cùng tồn tại.
+
+**5. Việc đang làm:** vẽ lại HẾT quái theo nét mới (trang gửi `nguon/khoa_art/PROMPT_VE_LAI.html`); Tứ Tổ Cương Thi làm sau.
+Hiệu ứng quái dùng chung MỘT sheet `vfx_quai.webp`, chỉ trùm có hình riêng. Trước khi xin vẽ thêm phải hỏi: dùng lại cái đang có được không?
 
 ## Roadmap (chủ game 31/12)
 Theo roadmap đã lưu: `GAME_ROADMAP.md`, `WORLD_STORY_MASTER.md` (12 map, 4 hồi), `RAID_DESIGN_MASTER.md` (8 Bí Cảnh). Hỏi về map, boss, bí cảnh thì đọc ba file này trước, không lập roadmap mới.
