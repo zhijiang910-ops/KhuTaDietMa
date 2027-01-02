@@ -13,6 +13,16 @@ Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền 
 Mỗi trùm GIỮ chiều cao riêng (Hung Thi 200, Hậu Khanh và Hạn Bạt 240, Doanh Câu 260, Tướng Thần 285-310 px), phóng bằng code `cao` trong `quai_moi.js`. Điều cần khóa là tỉ lệ đầu (đỉnh mũ tới cằm) so với chiều cao người KHÔNG lệch nhau nhiều: chuẩn 27% theo Hung Thi, cho phép khoảng **24 tới 30%**. Trùm khổng lồ thì đầu to theo là ĐÚNG, không thu lại cho bằng con nhỏ.
 Vật đeo sau lưng, sừng, cờ không tính vào chiều cao người. Doanh Câu đang 17%, lệch nhiều nên sửa mẫu một lần (prompt dưới); ba tổ kia đo rồi con nào ngoài khoảng mới sửa. Cả bốn chưa có khung nào.
 
+## Cỡ đầu giữa các loài trong trận (chủ game 02/01/2027)
+Lấy đầu main (khoảng 42 px, tính cả tóc) làm thước, các loài chênh nhau hợp lý, không con nào lệch hẳn:
+| Loài | Đầu so với main | px |
+|---|---|---|
+| Người, xác sống, ma cỡ người | 85 tới 105% | 35-44 |
+| Thú cỡ chó (Sư Tử Đá) | khoảng 80%, nhỏ hơn đầu người vài px | 32-37 |
+| Thủ Lĩnh | 110 tới 125% | 46-52 |
+| Trùm | 24 tới 30% chiều cao của chính nó | từ 48 |
+Hình nhân, đồ vật thành tinh (Người Giấy, Vại Ma): theo thiết kế, không ép.
+
 ## Quy trình, thiếu bước nào thì không được ghi CHỐT
 1. Prompt luôn kèm ảnh mẫu đúng bộ (bộ 1: luôn có `MASTER_GANG.png`). Không lấy con vừa vẽ làm chuẩn cho con sau.
 2. Hình về: `do_net.py` (bộ 1), rồi đặt vào ảnh so CẢ BỘ và gửi chủ game nhìn. Đồ tối sát mép làm `do_net.py` báo đạt nhầm, nên số đạt không thay được mắt.
