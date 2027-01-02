@@ -25,7 +25,7 @@
     if (S.vimg || !S.on) return;
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_trung.webp?v=3112za';
-    var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=0201net';
+    var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=0201net2';
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_ho.webp?v=2';
     var lc = S.lcimg = new Image(), lce = function () { if (pend) pend.delete(lc); }; if (pend) pend.add(lc); lc.onload = function () { S.lcok = true; lce(); }; lc.onerror = lce; lc.src = 'assets_v2/phuc_ma/vfx_x_lua.webp?v=1';
     var vg = S.vgimg = new Image(), vge = function () { if (pend) pend.delete(vg); }; if (pend) pend.add(vg); vg.onload = function () { S.vgok = true; vge(); }; vg.onerror = vge; vg.src = 'assets_v2/phuc_ma/vfx_x_vong.webp?v=1';

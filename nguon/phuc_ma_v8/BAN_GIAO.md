@@ -292,3 +292,4 @@ Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2
 - (02/01, chủ game) Tờ X lần 4 được, trừ chữ khắc không đều (ngón ngoài thiếu chữ hồi, chữ méo, quẻ đổi giữa khung). Prompt sửa nhỏ + sơ đồ `vfx_mau/V_so_do_khac_ngon.png`. Về thì đổi tên file trong `dong_vfx_x_tay.py`, đo lại LECH, chạy, đổi ?v=.
 - (02/01, chủ game) Vành gai sau tay X 'như nữ thần tự do': thay bằng hai vòng niệm châu quấn cổ tay (ảnh kèm `vfx_mau/W_niem_chau.png`), gộp vào prompt khắc chữ.
 - (02/01, chủ game) Hai vòng niệm châu 'hơi kì' (như tóc xoăn): bỏ. Ba tờ vừa gửi, chữ khắc đều đạt, lấy tờ thứ hai làm nền (`ung_vien/vfx_X_tay_5.webp`). Cổ tay đổi thành bao da đen hai đai đồng quấn vải đỏ như găng main (`vfx_mau/W_co_tay_main.png`).
+- (02/01, chủ game: 'lấy cái này đại đi') X bàn tay lần 5 (hai vòng niệm châu) ĐÃ RÁP, 0 lỗi. Nét tờ này = `CHUAN_VFX.png`, đã khóa, ĐÈ mọi chuẩn VFX trước. Q đang ráp cùng nét nên giữ. Còn 8 tờ trong `PROMPT_VFX_PHUC_MA.html`.

@@ -1,71 +1,33 @@
 # PROMPT VFX PHỤC MA, NÉT TÔ MẢNG (sinh từ cong_cu/claude/phuc_ma/trang_prompt_vfx.py)
 Ảnh 1 mọi tờ: `CHUAN_VFX.png` (chủ game chốt 02/01/2027).
 
-## X bàn tay, sửa cổ tay (Ảnh 1 `vfx_mau/U_tay_X_sua.png`, Ảnh 2 `vfx_mau/W_co_tay_main.png`)
-```
-SỬA NHỎ tờ hiệu ứng ở ẢNH 1 (bàn tay đồng đầu hổ, 9 khung, lưới 3 x 3, 1254 x 1254). CHỈ sửa MỘT chỗ: phần CỔ TAY phía sau và trên đầu hổ. Mọi thứ khác giữ y nguyên từng nét: năm ngón, quẻ, chữ hồi, mu tay, mặt hổ, lửa, màu, viền, vị trí 9 khung, nền xanh lá.
-
-BỎ HẲN HAI VÒNG HẠT CHÂU, vì chúng xếp trên đầu hổ nhìn như tóc xoăn đội khăn. Bỏ luôn nút thắt và tua đỏ nhỏ của chuỗi hạt.
-
-THAY BẰNG BAO CỔ TAY của chính nhân vật, xem ẢNH 2:
-1. Cổ tay thẳng đứng mọc lên từ sau đầu hổ, cao bằng khoảng nửa đầu hổ, bề ngang hẹp hơn đầu hổ một chút, mép trên phẳng ngang.
-2. Thân bao là da đen xám #3A3336 trơn, có MỘT đai đồng ở mép trên và MỘT đai đồng ở sát đầu hổ. Đai phẳng, trơn, không đinh, không gai, không hoa văn.
-3. Giữa hai đai quấn dải vải đỏ #B03A2E. Hai dải lụa đỏ dài hiện có bay ra từ chính chỗ quấn này, giữ nguyên dáng và vị trí lụa.
-4. Mép trên cổ tay có vài lưỡi lửa thấp bốc lên, như lửa đang cháy ở chỗ cắt. Không có gì khác phía trên.
-CẤM: hạt châu, vành tròn, hào quang, gai, tia, mũ, khăn, tóc, vương miện. Nhìn vào phải ra ngay là cổ tay đeo bao giáp nối vào mu bàn tay, không phải con hổ đội mũ.
-
-CHÁY: khung 5 tới 7 bao cổ tay cũng thành than xám đen, hai đai cháy đỏ ở mép. Khung 8: cổ tay nứt, vỡ nửa trên, vẫn còn đầu hổ. Khung 9: chỉ còn mảnh vụn và tàn lửa, không có hạt châu.
-
-TỰ KIỂM TRƯỚC KHI XUẤT: còn hạt châu nào không? Đầu hổ có trông như đang đội mũ không? Năm ngón và chữ khắc có bị đổi không? Sai thì sửa rồi mới xuất.
-```
-
-## 1. Q vòng niệm châu (vẽ lại cho khớp chuẩn) (Ảnh 2: `vfx_mau/E_dang_Q.png`)
-```
-Vẽ MỘT tờ hiệu ứng chiêu: VÒNG NIỆM CHÂU ĐỒNG bọc lửa, lưới 3 cột x 3 hàng, 9 ô đều nhau.
-
-ẢNH 1 là CHUẨN NÉT DUY NHẤT (hai hàng trên là lửa, hai hàng dưới là máu). Tờ mới phải trông như vẽ tiếp thêm hàng vào chính tờ đó: cùng viền, cùng cách tô, cùng độ sáng, cùng độ dày sợi.
-ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2.
-NÉT LỬA như Ảnh 1: viền ngoài nâu đỏ sẫm #4A100E, mảnh, khép kín, thuôn nhỏ ở đầu nhọn. Từ ngoài vào: rìa đỏ sẫm #5A1512 và #7B1814 khá rộng, đỏ #A01C0E, cam #E44E08, cam vàng #F78D10, lõi vàng #FDDA54 sáng rực chạy dọc giữa thân. Thân lửa gồm nhiều sợi thuôn dài ôm nhau chạy theo chiều chuyển động, mép tách thành nhiều lưỡi nhọn. Điểm một hai dải xanh ngọc #6FD9C4.
-CẤM: tô phẳng như miếng dán, lõi gấp khúc như tia sét, quầng sáng hay khói mờ tràn ra ngoài viền, thân lửa trong suốt, đầu tròn phồng, bóng đổ.
-NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh vuông 1254 x 1254. Mỗi hình cách mép ô ít nhất 20 px, không chạm ô bên, đúng cỡ và chỗ trong ô như Ảnh 2. Không người, không chữ số, không khung, không kẻ lưới.
-
-ĐỒNG (găng nhân vật chính): mặt phẳng #A67C3C, mép tối #5E4020, nét sáng mảnh #D9AE62, viền #14100E đen dày. Cấm bóng loáng như kim loại thật, cấm hoa văn li ti.
-GIỮ NGUYÊN hạt châu, dây đỏ, vị trí, cỡ và thứ tự khung như Ảnh 2. CHỈ vẽ lại LỬA và CHỚP NỔ theo nét Ảnh 1 (lửa trong Ảnh 2 bị phẳng và gấp khúc như sét).
-Vòng nhìn chéo từ trên, bầu dục dẹt, tâm đúng giữa ô, lòng trống. Lửa là các lưỡi dài cong ôm theo chiều xoay, không phủ kín hạt.
-Hàng 1: ba khung vòng đang xoay theo chiều kim đồng hồ.
-Hàng 2: (1) khung xoay thứ tư, nối lại được khung đầu (2) dây đứt, hạt bắt đầu văng (3) còn 6 hạt rời, vài tàn lửa.
-Hàng 3: (1) hạt chụm vào, giữa lóe một chùm tia nhọn nhỏ (2) nổ: chớp lõi vàng, tia lửa nhiều sợi tỏa ngang theo mặt đất, hạt văng ra (3) hạt rời bay xa, tàn lửa sắp tắt.
-
-TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có lõi vàng sáng và nhiều sợi như Ảnh 1 chưa, hay bị phẳng? Có chỗ nào mờ tràn ra ngoài viền không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
-```
-
-## 2. X · hố in bàn tay, vòng lửa (Ảnh 2: `vfx_mau/G_dang_X_ho.png`)
+## 1. X · hố in bàn tay, vòng lửa (Ảnh 2: `vfx_mau/G_dang_X_ho.png`)
 ```
 Vẽ MỘT tờ hiệu ứng mặt đất, lưới 2 cột x 2 hàng, 4 ô đều nhau.
 
-ẢNH 1 là CHUẨN NÉT DUY NHẤT (hai hàng trên là lửa, hai hàng dưới là máu). Tờ mới phải trông như vẽ tiếp thêm hàng vào chính tờ đó: cùng viền, cùng cách tô, cùng độ sáng, cùng độ dày sợi.
-ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2.
-NÉT LỬA như Ảnh 1: viền ngoài nâu đỏ sẫm #4A100E, mảnh, khép kín, thuôn nhỏ ở đầu nhọn. Từ ngoài vào: rìa đỏ sẫm #5A1512 và #7B1814 khá rộng, đỏ #A01C0E, cam #E44E08, cam vàng #F78D10, lõi vàng #FDDA54 sáng rực chạy dọc giữa thân. Thân lửa gồm nhiều sợi thuôn dài ôm nhau chạy theo chiều chuyển động, mép tách thành nhiều lưỡi nhọn. Điểm một hai dải xanh ngọc #6FD9C4.
-CẤM: tô phẳng như miếng dán, lõi gấp khúc như tia sét, quầng sáng hay khói mờ tràn ra ngoài viền, thân lửa trong suốt, đầu tròn phồng, bóng đổ.
+ẢNH 1 là CHUẨN NÉT DUY NHẤT: tờ bàn tay đại chiêu đã vào game. Tờ mới phải trông như cùng người đó vẽ tiếp: cùng viền, cùng cách tô mảng, cùng lửa. Không vẽ lại bàn tay trong Ảnh 1.
+ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2 (phát sáng mờ, sợi li ti).
+NÉT LỬA như lửa quanh bàn tay ở Ảnh 1: viền nâu đỏ sẫm #4A140C liền nét khép kín, tô mảng 3 tông ranh giới sắc: rìa đỏ cam #D8420E, giữa cam #F68A12, lõi vàng #FFD71F. Lưỡi lửa cong, to, ít, đầu nhọn hoắt, đuôi thuôn. Lõi vàng chảy theo chiều cong của lưỡi lửa.
+CẤM: quầng sáng, khói nhòe, chuyển màu mịn, trong suốt, sợi li ti, trắng lóa, bóng đổ, đầu tròn phồng.
 NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh vuông 1254 x 1254. Mỗi hình cách mép ô ít nhất 20 px, không chạm ô bên, đúng cỡ và chỗ trong ô như Ảnh 2. Không người, không chữ số, không khung, không kẻ lưới.
 
-Ba ô đầu là CÙNG MỘT hố đất lún hình bàn tay 5 ngón xòe, ngón chỉ xuống dưới, nhìn chéo từ trên nên dẹt, rộng gần hết ô. Ba ô trùng khít dáng, cỡ, vị trí, chỉ khác độ nóng. Hố LÕM xuống: thành hố trên có bóng tối, đáy thấp hơn mặt đất. Quanh hố là mép đất nứt, vài tảng đá to, vài khe nứt nhọn. Đất đá xám nâu lạnh #4A4550, #332F3A, #1E1B24, viền #120F16.
+Ba ô đầu là CÙNG MỘT hố đất lún do chính bàn tay ở Ảnh 1 ấn xuống: 5 ngón xòe đúng dáng, đúng độ dài ngắn, đầu ngón vuông bo góc như Ảnh 1, đáy ngón giữa hằn một chữ hồi 回. Ngón chỉ xuống dưới, nhìn chéo từ trên nên dẹt, rộng gần hết ô. Ba ô trùng khít dáng, cỡ, vị trí, chỉ khác độ nóng. Hố LÕM xuống: thành hố trên có bóng tối, đáy thấp hơn mặt đất. Quanh hố là mép đất nứt, vài tảng đá to, vài khe nứt nhọn. Đất đá xám nâu lạnh #4A4550, #332F3A, #1E1B24, viền #120F16.
 Ô 1 (trên trái): đáy hố còn lửa đỏ cam.
 Ô 2 (trên phải): nguội bớt, còn vệt than đỏ sẫm trong các ngón.
 Ô 3 (dưới trái): tắt hẳn, than đen, vài đốm đỏ nhỏ.
 Ô 4 (dưới phải): VÒNG LỬA tròn đều nhìn thẳng từ trên, không dẹt, lòng trống hoàn toàn (nền xanh lá). Vành là các lưỡi lửa nhọn nối đuôi chạy theo chiều kim đồng hồ, quấn một dải xanh ngọc mảnh. Dày đều để xoay không bị giật.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có lõi vàng sáng và nhiều sợi như Ảnh 1 chưa, hay bị phẳng? Có chỗ nào mờ tràn ra ngoài viền không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 3. X · cột lửa, lưỡi lửa, khói (Ảnh 2: `vfx_mau/H_dang_X_lua.png`)
+## 2. X · cột lửa, lưỡi lửa, khói (Ảnh 2: `vfx_mau/H_dang_X_lua.png`)
 ```
 Vẽ MỘT tờ hiệu ứng lửa và khói, 4 cột đều nhau. Nửa trên tờ là hàng 1 (ô cao gấp đôi bề ngang). Nửa dưới chia đôi thành hàng 2 và hàng 3 (ô vuông).
 
-ẢNH 1 là CHUẨN NÉT DUY NHẤT (hai hàng trên là lửa, hai hàng dưới là máu). Tờ mới phải trông như vẽ tiếp thêm hàng vào chính tờ đó: cùng viền, cùng cách tô, cùng độ sáng, cùng độ dày sợi.
-ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2.
-NÉT LỬA như Ảnh 1: viền ngoài nâu đỏ sẫm #4A100E, mảnh, khép kín, thuôn nhỏ ở đầu nhọn. Từ ngoài vào: rìa đỏ sẫm #5A1512 và #7B1814 khá rộng, đỏ #A01C0E, cam #E44E08, cam vàng #F78D10, lõi vàng #FDDA54 sáng rực chạy dọc giữa thân. Thân lửa gồm nhiều sợi thuôn dài ôm nhau chạy theo chiều chuyển động, mép tách thành nhiều lưỡi nhọn. Điểm một hai dải xanh ngọc #6FD9C4.
-CẤM: tô phẳng như miếng dán, lõi gấp khúc như tia sét, quầng sáng hay khói mờ tràn ra ngoài viền, thân lửa trong suốt, đầu tròn phồng, bóng đổ.
+ẢNH 1 là CHUẨN NÉT DUY NHẤT: tờ bàn tay đại chiêu đã vào game. Tờ mới phải trông như cùng người đó vẽ tiếp: cùng viền, cùng cách tô mảng, cùng lửa. Không vẽ lại bàn tay trong Ảnh 1.
+ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2 (phát sáng mờ, sợi li ti).
+NÉT LỬA như lửa quanh bàn tay ở Ảnh 1: viền nâu đỏ sẫm #4A140C liền nét khép kín, tô mảng 3 tông ranh giới sắc: rìa đỏ cam #D8420E, giữa cam #F68A12, lõi vàng #FFD71F. Lưỡi lửa cong, to, ít, đầu nhọn hoắt, đuôi thuôn. Lõi vàng chảy theo chiều cong của lưỡi lửa.
+CẤM: quầng sáng, khói nhòe, chuyển màu mịn, trong suốt, sợi li ti, trắng lóa, bóng đổ, đầu tròn phồng.
 NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh vuông 1254 x 1254. Mỗi hình cách mép ô ít nhất 20 px, không chạm ô bên, đúng cỡ và chỗ trong ô như Ảnh 2. Không người, không chữ số, không khung, không kẻ lưới.
 
 Mỗi hàng 4 khung trái sang phải là một chuyển động liền, chân hình nằm giữa đáy ô.
@@ -73,17 +35,17 @@ Hàng 1, CỘT LỬA bốc thẳng đứng: (1) vừa bùng, thấp (2) cao nh�
 Hàng 2, LƯỠI LỬA MẢNH bốc từ kẽ đất: (1) nhú lên (2) dài nhất, uốn chữ S (3) rời đất bay lên (4) còn hai ba mảnh nhọn.
 Hàng 3, KHÓI THAN vẽ bằng mảng đặc có viền như lửa, KHÔNG nhòe, màu #5A5460, #3E3946, #28242F, viền #16131B: (1) làn nhỏ (2) cuộn lên uốn cong, đầu có một hai cuộn xoắn (3) to nhất, bắt đầu rách (4) vài mảnh khói nhọn rời.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có lõi vàng sáng và nhiều sợi như Ảnh 1 chưa, hay bị phẳng? Có chỗ nào mờ tràn ra ngoài viền không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 4. Đánh thường A B C + trúng đòn (Ảnh 2: `vfx_mau/I_dang_ABC.png`)
+## 3. Đánh thường A B C + trúng đòn (Ảnh 2: `vfx_mau/I_dang_ABC.png`)
 ```
 Vẽ MỘT tờ hiệu ứng đòn đấm đá thường, đánh sang phải, lưới 3 cột x 4 hàng, 12 ô đều nhau.
 
-ẢNH 1 là CHUẨN NÉT DUY NHẤT (hai hàng trên là lửa, hai hàng dưới là máu). Tờ mới phải trông như vẽ tiếp thêm hàng vào chính tờ đó: cùng viền, cùng cách tô, cùng độ sáng, cùng độ dày sợi.
-ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2.
-NÉT LỬA như Ảnh 1: viền ngoài nâu đỏ sẫm #4A100E, mảnh, khép kín, thuôn nhỏ ở đầu nhọn. Từ ngoài vào: rìa đỏ sẫm #5A1512 và #7B1814 khá rộng, đỏ #A01C0E, cam #E44E08, cam vàng #F78D10, lõi vàng #FDDA54 sáng rực chạy dọc giữa thân. Thân lửa gồm nhiều sợi thuôn dài ôm nhau chạy theo chiều chuyển động, mép tách thành nhiều lưỡi nhọn. Điểm một hai dải xanh ngọc #6FD9C4.
-CẤM: tô phẳng như miếng dán, lõi gấp khúc như tia sét, quầng sáng hay khói mờ tràn ra ngoài viền, thân lửa trong suốt, đầu tròn phồng, bóng đổ.
+ẢNH 1 là CHUẨN NÉT DUY NHẤT: tờ bàn tay đại chiêu đã vào game. Tờ mới phải trông như cùng người đó vẽ tiếp: cùng viền, cùng cách tô mảng, cùng lửa. Không vẽ lại bàn tay trong Ảnh 1.
+ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2 (phát sáng mờ, sợi li ti).
+NÉT LỬA như lửa quanh bàn tay ở Ảnh 1: viền nâu đỏ sẫm #4A140C liền nét khép kín, tô mảng 3 tông ranh giới sắc: rìa đỏ cam #D8420E, giữa cam #F68A12, lõi vàng #FFD71F. Lưỡi lửa cong, to, ít, đầu nhọn hoắt, đuôi thuôn. Lõi vàng chảy theo chiều cong của lưỡi lửa.
+CẤM: quầng sáng, khói nhòe, chuyển màu mịn, trong suốt, sợi li ti, trắng lóa, bóng đổ, đầu tròn phồng.
 NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh vuông 1254 x 1254. Mỗi hình cách mép ô ít nhất 20 px, không chạm ô bên, đúng cỡ và chỗ trong ô như Ảnh 2. Không người, không chữ số, không khung, không kẻ lưới.
 
 Đòn này đánh liên tục nên vệt phải MẢNH, GỌN, thoáng, không phải mảng lửa to. Vòng cung rỗng ruột, chỗ dày nhất của vệt không quá một phần mười bề ngang ô.
@@ -92,17 +54,17 @@ Hàng 2, ĐẤM VÒNG: (1) cung nhỏ vừa ra (2) cung lớn cong về phải, 
 Hàng 3, ĐÁ QUÉT: (1) một vệt lưỡi liềm hất lên (2) cung to nhất, hai đầu thuôn dài, chỗ chạm bên phải tóe tia nhọn nhỏ (3) hai mảnh cung vỡ, vài tàn lửa.
 Hàng 4, TRÚNG ĐÒN: (1) chớp nhỏ 6 tia nhọn (2) chớp lớn nhất, khoảng 10 tia nhọn dài ngắn xen kẽ, vài mảnh đá nhỏ văng (3) tàn lửa và mảnh đá rời bay ra.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có lõi vàng sáng và nhiều sợi như Ảnh 1 chưa, hay bị phẳng? Có chỗ nào mờ tràn ra ngoài viền không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 5. F Hổ Quyền (Ảnh 2: `vfx_mau/K_dang_F.png`)
+## 4. F Hổ Quyền (Ảnh 2: `vfx_mau/K_dang_F.png`)
 ```
 Vẽ MỘT tờ hiệu ứng chiêu HỔ QUYỀN LỬA, đánh sang phải, lưới 4 cột x 4 hàng, 16 ô đều nhau.
 
-ẢNH 1 là CHUẨN NÉT DUY NHẤT (hai hàng trên là lửa, hai hàng dưới là máu). Tờ mới phải trông như vẽ tiếp thêm hàng vào chính tờ đó: cùng viền, cùng cách tô, cùng độ sáng, cùng độ dày sợi.
-ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2.
-NÉT LỬA như Ảnh 1: viền ngoài nâu đỏ sẫm #4A100E, mảnh, khép kín, thuôn nhỏ ở đầu nhọn. Từ ngoài vào: rìa đỏ sẫm #5A1512 và #7B1814 khá rộng, đỏ #A01C0E, cam #E44E08, cam vàng #F78D10, lõi vàng #FDDA54 sáng rực chạy dọc giữa thân. Thân lửa gồm nhiều sợi thuôn dài ôm nhau chạy theo chiều chuyển động, mép tách thành nhiều lưỡi nhọn. Điểm một hai dải xanh ngọc #6FD9C4.
-CẤM: tô phẳng như miếng dán, lõi gấp khúc như tia sét, quầng sáng hay khói mờ tràn ra ngoài viền, thân lửa trong suốt, đầu tròn phồng, bóng đổ.
+ẢNH 1 là CHUẨN NÉT DUY NHẤT: tờ bàn tay đại chiêu đã vào game. Tờ mới phải trông như cùng người đó vẽ tiếp: cùng viền, cùng cách tô mảng, cùng lửa. Không vẽ lại bàn tay trong Ảnh 1.
+ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2 (phát sáng mờ, sợi li ti).
+NÉT LỬA như lửa quanh bàn tay ở Ảnh 1: viền nâu đỏ sẫm #4A140C liền nét khép kín, tô mảng 3 tông ranh giới sắc: rìa đỏ cam #D8420E, giữa cam #F68A12, lõi vàng #FFD71F. Lưỡi lửa cong, to, ít, đầu nhọn hoắt, đuôi thuôn. Lõi vàng chảy theo chiều cong của lưỡi lửa.
+CẤM: quầng sáng, khói nhòe, chuyển màu mịn, trong suốt, sợi li ti, trắng lóa, bóng đổ, đầu tròn phồng.
 NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh vuông 1254 x 1254. Mỗi hình cách mép ô ít nhất 20 px, không chạm ô bên, đúng cỡ và chỗ trong ô như Ảnh 2. Không người, không chữ số, không khung, không kẻ lưới.
 
 ĐỒNG (găng nhân vật chính): mặt phẳng #A67C3C, mép tối #5E4020, nét sáng mảnh #D9AE62, viền #14100E đen dày. Cấm bóng loáng như kim loại thật, cấm hoa văn li ti.
@@ -111,17 +73,17 @@ Hàng 2, ĐẦU HỔ GẦM quay phải: (1) đầu hổ nhỏ, miệng hé (2) l
 Hàng 3, ĐUÔI LỬA sau lưng hổ, gốc thu nhỏ bên trái, xòe rộng về bên phải để nối vào gáy hổ: (1) vừa bùng, ngắn (2) dài nhất, quấn một dải xanh ngọc (3) cùng đuôi đó, các lưỡi lửa uốn khác đi (4) đứt thành vài lưỡi rời.
 Hàng 4, MỘT CÚ ĐẤM NHANH: (1) vệt lửa mảnh kéo dọc cánh tay sang phải (2) đầu vệt nén thành cung nhỏ trước nắm đấm (3) nổ thành chùm 5 gai lửa nhọn bắn về phải (4) cung vỡ, vài tia sắp tắt. Chỗ nắm đấm để trống, không vẽ tay.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có lõi vàng sáng và nhiều sợi như Ảnh 1 chưa, hay bị phẳng? Có chỗ nào mờ tràn ra ngoài viền không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 6. C Phi cước, dậm đất (Ảnh 2: `vfx_mau/L_dang_C.png`)
+## 5. C Phi cước, dậm đất (Ảnh 2: `vfx_mau/L_dang_C.png`)
 ```
 Vẽ MỘT tờ hiệu ứng chiêu PHI CƯỚC LỬA rồi DẬM ĐẤT, lưới 3 cột x 4 hàng, 12 ô đều nhau.
 
-ẢNH 1 là CHUẨN NÉT DUY NHẤT (hai hàng trên là lửa, hai hàng dưới là máu). Tờ mới phải trông như vẽ tiếp thêm hàng vào chính tờ đó: cùng viền, cùng cách tô, cùng độ sáng, cùng độ dày sợi.
-ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2.
-NÉT LỬA như Ảnh 1: viền ngoài nâu đỏ sẫm #4A100E, mảnh, khép kín, thuôn nhỏ ở đầu nhọn. Từ ngoài vào: rìa đỏ sẫm #5A1512 và #7B1814 khá rộng, đỏ #A01C0E, cam #E44E08, cam vàng #F78D10, lõi vàng #FDDA54 sáng rực chạy dọc giữa thân. Thân lửa gồm nhiều sợi thuôn dài ôm nhau chạy theo chiều chuyển động, mép tách thành nhiều lưỡi nhọn. Điểm một hai dải xanh ngọc #6FD9C4.
-CẤM: tô phẳng như miếng dán, lõi gấp khúc như tia sét, quầng sáng hay khói mờ tràn ra ngoài viền, thân lửa trong suốt, đầu tròn phồng, bóng đổ.
+ẢNH 1 là CHUẨN NÉT DUY NHẤT: tờ bàn tay đại chiêu đã vào game. Tờ mới phải trông như cùng người đó vẽ tiếp: cùng viền, cùng cách tô mảng, cùng lửa. Không vẽ lại bàn tay trong Ảnh 1.
+ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2 (phát sáng mờ, sợi li ti).
+NÉT LỬA như lửa quanh bàn tay ở Ảnh 1: viền nâu đỏ sẫm #4A140C liền nét khép kín, tô mảng 3 tông ranh giới sắc: rìa đỏ cam #D8420E, giữa cam #F68A12, lõi vàng #FFD71F. Lưỡi lửa cong, to, ít, đầu nhọn hoắt, đuôi thuôn. Lõi vàng chảy theo chiều cong của lưỡi lửa.
+CẤM: quầng sáng, khói nhòe, chuyển màu mịn, trong suốt, sợi li ti, trắng lóa, bóng đổ, đầu tròn phồng.
 NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh vuông 1254 x 1254. Mỗi hình cách mép ô ít nhất 20 px, không chạm ô bên, đúng cỡ và chỗ trong ô như Ảnh 2. Không người, không chữ số, không khung, không kẻ lưới.
 
 Hàng 1, LỬA ÔM BÀN CHÂN đang bay sang phải, nằm ngang: mũi bên phải cong tròn ôm trước bàn chân, sau là 5 tới 6 lưỡi lửa dài bay về trái, giữa mũi để trống chỗ bàn chân. Ba khung là cùng ngọn lửa, lưỡi uốn khác nhau, chạy lặp vòng được.
@@ -130,17 +92,17 @@ Hàng 3 và 4 nằm PHẲNG trên đất, nhìn chéo từ trên nên dẹt (cao
 Hàng 3: (1) chớp ở tâm, khe nứt cháy đỏ tỏa ra 6 tới 8 nhánh nhọn (2) vòng lửa dẹt nở rộng nhất, lòng trống (3) vòng xoắn thành 5 cánh lửa cong hút vào tâm.
 Hàng 4: (1) 5 cánh xoáy thu nhỏ, chặt hơn (2) chụm vào tâm, chớp nhọn, khe nứt cháy (3) chỉ còn khe nứt cháy đỏ sắp nguội, trùng dáng với khe nứt ở hàng 3 khung 1. Không vẽ nền đất, chỉ vẽ khe nứt và lửa.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có lõi vàng sáng và nhiều sợi như Ảnh 1 chưa, hay bị phẳng? Có chỗ nào mờ tràn ra ngoài viền không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 7. Lướt hóa hổ (Ảnh 2: `vfx_mau/M_dang_luot_ho.png`)
+## 6. Lướt hóa hổ (Ảnh 2: `vfx_mau/M_dang_luot_ho.png`)
 ```
 Vẽ MỘT tờ hiệu ứng lướt: người hóa MÃNH HỔ LỬA phóng sang phải, lưới 3 cột x 4 hàng, 12 ô đều nhau.
 
-ẢNH 1 là CHUẨN NÉT DUY NHẤT (hai hàng trên là lửa, hai hàng dưới là máu). Tờ mới phải trông như vẽ tiếp thêm hàng vào chính tờ đó: cùng viền, cùng cách tô, cùng độ sáng, cùng độ dày sợi.
-ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2.
-NÉT LỬA như Ảnh 1: viền ngoài nâu đỏ sẫm #4A100E, mảnh, khép kín, thuôn nhỏ ở đầu nhọn. Từ ngoài vào: rìa đỏ sẫm #5A1512 và #7B1814 khá rộng, đỏ #A01C0E, cam #E44E08, cam vàng #F78D10, lõi vàng #FDDA54 sáng rực chạy dọc giữa thân. Thân lửa gồm nhiều sợi thuôn dài ôm nhau chạy theo chiều chuyển động, mép tách thành nhiều lưỡi nhọn. Điểm một hai dải xanh ngọc #6FD9C4.
-CẤM: tô phẳng như miếng dán, lõi gấp khúc như tia sét, quầng sáng hay khói mờ tràn ra ngoài viền, thân lửa trong suốt, đầu tròn phồng, bóng đổ.
+ẢNH 1 là CHUẨN NÉT DUY NHẤT: tờ bàn tay đại chiêu đã vào game. Tờ mới phải trông như cùng người đó vẽ tiếp: cùng viền, cùng cách tô mảng, cùng lửa. Không vẽ lại bàn tay trong Ảnh 1.
+ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2 (phát sáng mờ, sợi li ti).
+NÉT LỬA như lửa quanh bàn tay ở Ảnh 1: viền nâu đỏ sẫm #4A140C liền nét khép kín, tô mảng 3 tông ranh giới sắc: rìa đỏ cam #D8420E, giữa cam #F68A12, lõi vàng #FFD71F. Lưỡi lửa cong, to, ít, đầu nhọn hoắt, đuôi thuôn. Lõi vàng chảy theo chiều cong của lưỡi lửa.
+CẤM: quầng sáng, khói nhòe, chuyển màu mịn, trong suốt, sợi li ti, trắng lóa, bóng đổ, đầu tròn phồng.
 NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh vuông 1254 x 1254. Mỗi hình cách mép ô ít nhất 20 px, không chạm ô bên, đúng cỡ và chỗ trong ô như Ảnh 2. Không người, không chữ số, không khung, không kẻ lưới.
 
 Cùng một con hổ ở mọi khung: thân là lửa cam có vằn sẫm to, đủ 4 chân, đầu hổ tai tròn ngắn, hai dải lửa xanh ngọc bay dọc thân. Chân hổ và chân lửa chạm gần đáy ô.
@@ -149,17 +111,17 @@ Hàng 2: (1) hổ chồm tới, nửa thân sau bắt đầu tan thành lửa (2
 Hàng 3, VỆT SAU LƯNG HỔ nằm ngang, mảnh: (1) bóng đầu hổ bằng vài lưỡi lửa thưa (2) ba vệt dài mảnh (3) hai vệt sắp tắt.
 Hàng 4, LỬA ĐẠP ĐẤT, gốc ở đáy ô: (1) tia lửa hất chéo lên phải (2) bụi lửa xòe to nhất, nhiều lưỡi nhọn (3) tách thành vài lưỡi thấp sắp tắt.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có lõi vàng sáng và nhiều sợi như Ảnh 1 chưa, hay bị phẳng? Có chỗ nào mờ tràn ra ngoài viền không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 8. Lướt thường + Hổ Trảo (Ảnh 2: `vfx_mau/N_dang_luot_vuot.png`)
+## 7. Lướt thường + Hổ Trảo (Ảnh 2: `vfx_mau/N_dang_luot_vuot.png`)
 ```
 Vẽ MỘT tờ hiệu ứng gồm hai phần. Nửa trên: 2 cột x 2 hàng, 4 ô ngang dài (mỗi ô 627 x 313). Nửa dưới: 1 hàng 3 ô (mỗi ô 418 x 627).
 
-ẢNH 1 là CHUẨN NÉT DUY NHẤT (hai hàng trên là lửa, hai hàng dưới là máu). Tờ mới phải trông như vẽ tiếp thêm hàng vào chính tờ đó: cùng viền, cùng cách tô, cùng độ sáng, cùng độ dày sợi.
-ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2.
-NÉT LỬA như Ảnh 1: viền ngoài nâu đỏ sẫm #4A100E, mảnh, khép kín, thuôn nhỏ ở đầu nhọn. Từ ngoài vào: rìa đỏ sẫm #5A1512 và #7B1814 khá rộng, đỏ #A01C0E, cam #E44E08, cam vàng #F78D10, lõi vàng #FDDA54 sáng rực chạy dọc giữa thân. Thân lửa gồm nhiều sợi thuôn dài ôm nhau chạy theo chiều chuyển động, mép tách thành nhiều lưỡi nhọn. Điểm một hai dải xanh ngọc #6FD9C4.
-CẤM: tô phẳng như miếng dán, lõi gấp khúc như tia sét, quầng sáng hay khói mờ tràn ra ngoài viền, thân lửa trong suốt, đầu tròn phồng, bóng đổ.
+ẢNH 1 là CHUẨN NÉT DUY NHẤT: tờ bàn tay đại chiêu đã vào game. Tờ mới phải trông như cùng người đó vẽ tiếp: cùng viền, cùng cách tô mảng, cùng lửa. Không vẽ lại bàn tay trong Ảnh 1.
+ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2 (phát sáng mờ, sợi li ti).
+NÉT LỬA như lửa quanh bàn tay ở Ảnh 1: viền nâu đỏ sẫm #4A140C liền nét khép kín, tô mảng 3 tông ranh giới sắc: rìa đỏ cam #D8420E, giữa cam #F68A12, lõi vàng #FFD71F. Lưỡi lửa cong, to, ít, đầu nhọn hoắt, đuôi thuôn. Lõi vàng chảy theo chiều cong của lưỡi lửa.
+CẤM: quầng sáng, khói nhòe, chuyển màu mịn, trong suốt, sợi li ti, trắng lóa, bóng đổ, đầu tròn phồng.
 NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh vuông 1254 x 1254. Mỗi hình cách mép ô ít nhất 20 px, không chạm ô bên, đúng cỡ và chỗ trong ô như Ảnh 2. Không người, không chữ số, không khung, không kẻ lưới.
 
 NỬA TRÊN, VỆT LỬA SÁT ĐẤT khi người lướt sang phải, đáy hình nằm gần đáy ô, đáy phẳng:
@@ -167,24 +129,24 @@ NỬA TRÊN, VỆT LỬA SÁT ĐẤT khi người lướt sang phải, đáy hì
 NỬA DƯỚI, VẾT CÀO HỔ chéo từ trên trái xuống dưới phải, hình nằm giữa ô:
 (1) ba vệt mảnh vừa rạch (2) ba vệt lớn nhất, hai đầu thuôn nhọn, mép lửa rách, ba vệt tách rời nhau rõ (3) ba vệt đứt khúc thành mảnh nhọn sắp tắt.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có lõi vàng sáng và nhiều sợi như Ảnh 1 chưa, hay bị phẳng? Có chỗ nào mờ tràn ra ngoài viền không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 9. Máu Huyết Thi Vương: tơ hút, bốc hơi, cào, đập đất (Ảnh 2: `vfx_mau/S_dang_mau.png`)
+## 8. Máu Huyết Thi Vương: tơ hút, bốc hơi, cào, đập đất (Ảnh 2: `vfx_mau/S_dang_mau.png`)
 ```
 Vẽ MỘT tờ hiệu ứng MÁU ĐỘC, lưới 4 cột x 4 hàng, 16 ô đều nhau.
 
-ẢNH 1 là CHUẨN NÉT DUY NHẤT (hai hàng trên là lửa, hai hàng dưới là máu). Tờ mới phải trông như vẽ tiếp thêm hàng vào chính tờ đó: cùng viền, cùng cách tô, cùng độ sáng, cùng độ dày sợi.
-ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2.
-NÉT LỬA như Ảnh 1: viền ngoài nâu đỏ sẫm #4A100E, mảnh, khép kín, thuôn nhỏ ở đầu nhọn. Từ ngoài vào: rìa đỏ sẫm #5A1512 và #7B1814 khá rộng, đỏ #A01C0E, cam #E44E08, cam vàng #F78D10, lõi vàng #FDDA54 sáng rực chạy dọc giữa thân. Thân lửa gồm nhiều sợi thuôn dài ôm nhau chạy theo chiều chuyển động, mép tách thành nhiều lưỡi nhọn. Điểm một hai dải xanh ngọc #6FD9C4.
-CẤM: tô phẳng như miếng dán, lõi gấp khúc như tia sét, quầng sáng hay khói mờ tràn ra ngoài viền, thân lửa trong suốt, đầu tròn phồng, bóng đổ.
+ẢNH 1 là CHUẨN NÉT DUY NHẤT: tờ bàn tay đại chiêu đã vào game. Tờ mới phải trông như cùng người đó vẽ tiếp: cùng viền, cùng cách tô mảng, cùng lửa. Không vẽ lại bàn tay trong Ảnh 1.
+ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2 (phát sáng mờ, sợi li ti).
+NÉT LỬA như lửa quanh bàn tay ở Ảnh 1: viền nâu đỏ sẫm #4A140C liền nét khép kín, tô mảng 3 tông ranh giới sắc: rìa đỏ cam #D8420E, giữa cam #F68A12, lõi vàng #FFD71F. Lưỡi lửa cong, to, ít, đầu nhọn hoắt, đuôi thuôn. Lõi vàng chảy theo chiều cong của lưỡi lửa.
+CẤM: quầng sáng, khói nhòe, chuyển màu mịn, trong suốt, sợi li ti, trắng lóa, bóng đổ, đầu tròn phồng.
 NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh vuông 1254 x 1254. Mỗi hình cách mép ô ít nhất 20 px, không chạm ô bên, đúng cỡ và chỗ trong ô như Ảnh 2. Không người, không chữ số, không khung, không kẻ lưới.
 
-Tờ này KHÔNG có lửa. Theo đúng hai hàng MÁU của Ảnh 1: viền đỏ đen sẫm mảnh #2A0708, thân #430B0C và #580C11 chiếm phần lớn, sợi sáng #891419, #BD3E37 chạy dọc thân, lõi sợi sáng nhất #E8606A rất mảnh. Đầu nào cũng nhọn.
+Tờ này KHÔNG có lửa, chỉ có máu, vẽ cùng nét với lửa ở Ảnh 1: viền đỏ đen sẫm #24060A liền nét, tô mảng 3 tông ranh giới sắc: rìa #4A0A14, chính #7E1420, sáng #C0262C. Đầu nào cũng nhọn. Cấm đỏ hồng, cấm tím.
 Hàng 1, TƠ MÁU BỊ HÚT nằm ngang: mỗi khung một bó 3 sợi máu bện lỏng, hai đầu thuôn nhọn, dài gần hết ô, cao không quá một phần tư ô. Bốn khung là cùng bó tơ uốn sóng lệch dần, chạy lặp vòng được.
 Hàng 2, MÁU BỐC HƠI: cụm 3 lưỡi máu mảnh bốc thẳng lên như ngọn lửa, chân tách rời nhau: (1) vừa bốc (2) cao nhất (3) ngọn rách rời (4) vài mảnh nhọn bay lên.
 Hàng 3, VẾT CÀO 4 móng, vòng cung quét sang phải: (1) bốn vệt ngắn mảnh (2) bốn vệt dài nhất, tách rời nhau rõ (3) bắt đầu đứt (4) mảnh vụn nhọn.
 Hàng 4, ĐẬP ĐẤT, nằm phẳng, nhìn chéo từ trên nên dẹt: (1) chớp máu ở tâm, vài khe nứt (2) lớn nhất: khe nứt đỏ tỏa ra nhiều nhánh, máu bắn thành lưỡi nhọn, vài tảng đá (3) máu rơi xuống, còn khe nứt (4) khe nứt sẫm sắp tắt. Không vẽ nền đất.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có lõi vàng sáng và nhiều sợi như Ảnh 1 chưa, hay bị phẳng? Có chỗ nào mờ tràn ra ngoài viền không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
