@@ -1,7 +1,7 @@
-"""Sơ đồ QUE cho Thi Vương tấm 2, 5: người que màu + bàn tay 5 ngón có khớp, có vuốt, nền bóng mờ để đúng chỗ đúng cỡ. python3 -I so_do_que_thi_vuong.py <thư mục ra>"""
-import sys,math,numpy as np
-from PIL import Image,ImageDraw,ImageFont,ImageFilter
-R='/home/user/KhuTaDietMa/nguon/';D=R+'khoa_art/gui_ve_thi_vuong/';O=sys.argv[1];Z=2
+"""Sơ đồ QUE cho trọn 5 tấm Thi Vương: người que màu + bàn tay 5 ngón có khớp, có vuốt. python3 -I so_do_que_thi_vuong.py <thư mục ra>"""
+import sys,math
+from PIL import Image,ImageDraw,ImageFont
+R='/home/user/KhuTaDietMa/nguon/';O=sys.argv[1];Z=2
 F=lambda s,b=1:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf'%('-Bold' if b else ''),s*Z)
 GAN,XA,THAN,DO=(30,90,220),(240,130,20),(70,70,75),(205,15,25)
 # ngón: gốc trên lòng bàn tay (dọc, ngang), lệch góc, dài, cong mỗi đốt. 0 = ngón cái
@@ -31,44 +31,72 @@ def ban_tay(d,w,goc,co,mau,cai,cong,xoe=1,so=1,nho=0):
     if so:
       x,y,_=M[-1];x+=math.cos(r)*.1*co;y+=math.sin(r)*.1*co;k=so;d.ellipse([*P((x-k,y-k)),*P((x+k,y+k))],fill='white',outline=(20,20,20),width=Z);d.text(P((x,y)),str(i+1),fill='black',font=F(int(k*1.35)),anchor='mm')
   k=.1*co;d.ellipse([*P((w[0]-k,w[1]-k)),*P((w[0]+k,w[1]+k))],fill=mau)
-def nguoi(d,f):
-  P=lambda p:(p[0]*Z,p[1]*Z);L=lambda a,b,c,w:d.line([P(a),P(b)],fill=c,width=w*Z)
-  def C(p,r,c,v=None):d.ellipse([*P((p[0]-r,p[1]-r)),*P((p[0]+r,p[1]+r))],fill=c,outline=v,width=3*Z)
-  h=f['hong'];co=((f['g'][0][0]+f['x'][0][0])/2,(f['g'][0][1]+f['x'][0][1])/2)
+def dau(d,q,ng,bua,mieng):
+  """mũ loe, mặt quay phải, bùa xuống/hất, miệng mở; ng = nghiêng (độ, + là cúi)"""
+  a=math.radians(ng);c,s=math.cos(a),math.sin(a);T=lambda L:[((q[0]+x*c-y*s)*Z,(q[1]+x*s+y*c)*Z) for x,y in L]
+  d.ellipse([(q[0]-42)*Z,(q[1]-42)*Z,(q[0]+42)*Z,(q[1]+42)*Z],fill=(215,190,150),outline=THAN,width=3*Z)
+  d.polygon(T([(38,-9),(58,5),(37,17)]),fill=THAN)
+  d.polygon(T([(-64,-66),(64,-66),(40,-16),(-40,-16)]),fill=THAN);d.line(T([(-66,-66),(66,-66)]),fill=(200,180,150),width=6*Z)
+  if mieng:d.polygon(T([(8,8),(50,4),(48,34),(14,36)]),fill=(120,0,10),outline='white',width=2*Z)
+  if bua=='xuong':d.polygon(T([(4,-18),(38,-18),(40,48),(6,48)]),fill=(255,190,60),outline=(120,70,0),width=2*Z)
+  else:d.polygon(T([(8,-20),(36,-22),(78,-42),(92,-14),(44,-4),(10,0)]),fill=(255,190,60),outline=(120,70,0),width=2*Z)
+  for x in(0,43):
+    e=T([(x,-4)])[0];d.ellipse([e[0]-5*Z,e[1]-4*Z,e[0]+5*Z,e[1]+4*Z],fill=(235,0,0))
+def nguoi(d,f,dat):
+  ny=f['dy'] if 'dy' in f else dat-9-max(f['cg'][1][1],f['cx'][1][1])
+  P=lambda p:(p[0]*Z,(p[1]+ny)*Z);L=lambda a,b,c,w:d.line([P(a),P(b)],fill=c,width=w*Z)
+  def C(p,r,c,v=None):
+    x,y=P(p);d.ellipse([x-r*Z,y-r*Z,x+r*Z,y+r*Z],fill=c,outline=v,width=3*Z)
+  h=f['hong'];x0=f.get('x');co=f.get('co') or ((f['g'][0][0]+x0[0][0])/2,(f['g'][0][1]+x0[0][1])/2)
   for (g,c),m in((f['cx'],XA),(f['cg'],GAN)):
-    L(h,g,m,15);L(g,c,m,15);C(g,9,'white',m);L(c,(c[0]+34,c[1]),m,14)
-  L(co,h,THAN,40);C(h,22,THAN);L(f['g'][0],f['x'][0],THAN,16)
-  q=f['dau'];C(q,42,(215,190,150),THAN);d.polygon([P((q[0]+38,q[1]-9)),P((q[0]+58,q[1]+5)),P((q[0]+37,q[1]+17))],fill=THAN)
-  L((q[0]-62,q[1]-34),(q[0]+62,q[1]-34),THAN,9)
-  for k,m,cai in(('x',XA,1),('g',GAN,-1)):
-    s,e,w,goc,cz,cong,xoe=f[k]
-    C(s,15,m);L(s,e,m,15);C(e,10,'white',m);L(e,w,m,15);ban_tay(d,w,goc,cz,m,cai,cong,xoe,8)
-  d.text(P(f['chu']),f['ten'],fill=(20,20,20),font=F(19))
-  if f.get('phu'):d.text(P((f['chu'][0],f['chu'][1]+24)),f['phu'],fill=(70,70,70),font=F(13,0))
-DO_=[
-(2,'2_SO_DO_tam2_huyet_trao',[
- dict(ten='1 THU TAY LẤY ĐÀ',phu='tay cam kéo về trước ngực',chu=(14,10),dau=(338,142),hong=(310,350),cg=((240,455),(180,560)),cx=((375,450),(400,555)),g=((212,200),(160,290),(240,335),88,95,-.25,.8),x=((415,200),(475,285),(425,262),165,100,-1,.9)),
- dict(ten='2 GIƠ CAO',phu='bàn tay xòe hết cỡ',chu=(641,10),dau=(940,150),hong=(930,350),cg=((865,455),(805,565)),cx=((1000,450),(1050,560)),g=((820,195),(752,285),(800,335),85,95,-.25,.8),x=((1012,195),(1105,225),(1085,142),-50,112,1,1.1)),
- dict(ten='3 CÀO XUỐNG',phu='vuốt chúi về trước',chu=(14,637),dau=(352,775),hong=(310,990),cg=((235,1085),(135,1180)),cx=((370,1080),(400,1175)),g=((210,830),(112,915),(165,930),85,95,-.25,.8),x=((395,830),(385,895),(435,850),14,112,1,1)),
- dict(ten='4 CÀO HẾT TẦM',phu='người chồm, tay duỗi thẳng',chu=(641,637),dau=(965,815),hong=(895,1025),cg=((800,1085),(680,1170)),cx=((990,1085),(980,1178)),g=((825,850),(690,880),(728,925),82,92,-.25,.8),x=((1020,848),(1050,872),(1088,852),0,106,1,1.1))]),
-(5,'2_SO_DO_tam5_nhip_tho',[
- dict(ten='1 CHỈ TAY TỚI',phu='bàn tay rũ vuốt xuống',chu=(14,10),dau=(360,150),hong=(335,335),cg=((250,455),(175,572)),cx=((400,450),(425,570)),g=((225,190),(140,290),(232,335),88,95,-.25,.8),x=((420,195),(415,260),(465,225),8,110,1,1)),
- dict(ten='2 CO NGƯỜI',phu='tay cam ôm trước bụng',chu=(641,10),dau=(1020,205),hong=(950,360),cg=((870,455),(805,568)),cx=((1040,455),(1010,560)),g=((860,195),(770,275),(858,298),84,92,-.25,.8),x=((1085,240),(1130,330),(1078,312),158,102,-1,.9)),
- dict(ten='3 XẢ TAY',phu='hai tay buông, vạt áo bung',chu=(14,637),dau=(365,798),hong=(340,970),cg=((255,1085),(175,1192)),cx=((410,1080),(430,1190)),g=((225,835),(145,930),(220,962),88,95,-.25,.8),x=((430,835),(500,905),(470,972),86,118,.25,.85)),
- dict(ten='4 KHUỴU CHỐNG ĐẤT',phu='bàn tay này là CHUẨN cho mọi tay',chu=(641,637),dau=(1045,860),hong=(960,1030),cg=((840,1060),(800,1190)),cx=((1000,1150),(930,1185)),g=((890,845),(755,945),(830,958),88,92,-.25,.8),x=((1085,925),(1130,1020),(1085,1112),2,112,1,.95))])]
-XOA={2:[(1120,80,72),(1115,90,82),(530,850,66),(1195,850,98)],5:[(540,240,72),(1170,1160,82)]}
-mt=Image.open(R+'quai_moi/khung_moi/thi_vuong/04_Goi_gam_quy_chet_4_khung.png').convert('RGB')
-for t,ten,K in DO_:
-  a=np.asarray(Image.open(D+'khong_gui/'+ten+'.png').convert('RGB')).astype(int);m=(np.abs(a-128).max(2)>14)
-  for x,y,r in XOA[t]:
-    Y,X=np.ogrid[:1254,:1254];m&=(X-x)**2+(Y-y)**2>r*r
-  n=Image.new('RGB',(1254,1254+330),'white');n.paste((226,228,234),(0,0),Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.GaussianBlur(1)))
-  n=n.resize((1254*Z,1584*Z),3);d=ImageDraw.Draw(n)
+    L(h,g,m,15);L(g,c,m,15);C(g,10,'white',m);b=f.get('ban',0);L(c,(c[0]+34*(1-b),c[1]-26*b),m,14)
+  L(co,h,THAN,40);C(h,22,THAN)
+  if x0:L(f['g'][0],x0[0],THAN,16)
+  q=f['dau'];dau(d,(q[0],q[1]+ny),f.get('ng',0),f.get('bua','xuong'),f.get('mieng',0))
+  for k,m in(('x',XA),('g',GAN)):
+    if not f.get(k):continue
+    s,e,w,goc,cz,cong,xoe,cai=f[k]
+    C(s,15,m);L(s,e,m,15);C(e,11,'white',m);L(e,w,m,15);ban_tay(d,(w[0],w[1]+ny),goc,cz,m,cai,cong,xoe,8)
+  d.text((f['chu'][0]*Z,f['chu'][1]*Z),f['ten'],fill=(20,20,20),font=F(19))
+  d.text((f['chu'][0]*Z,(f['chu'][1]+24)*Z),f['phu'],fill=(70,70,70),font=F(13,0))
+# tay: vai, khuỷu, cổ tay, hướng, cỡ, cụp, xòe, bên ngón cái
+buong=lambda s,e,w,goc=88,cz=95:(s,e,w,goc,cz,-.25,.8,-1)
+K=dict
+TAM=[
+(1,'dung_va_di',[
+ K(ten='1 ĐỨNG',phu='hai chân chạm đất, tay cam chìa tới',dau=(325,150),hong=(310,360),cg=((228,460),(205,555)),cx=((345,460),(330,555)),g=buong((225,195),(165,285),(240,275),55,90),x=((380,195),(395,255),(435,215),5,112,1,1,1)),
+ K(ten='2 BƯỚC: CHÂN CAM TRƯỚC',phu='chân cam ra trước, chân xanh ở sau',dau=(965,155),hong=(945,365),cg=((870,460),(775,555)),cx=((1010,455),(1035,555)),g=buong((865,200),(805,290),(880,280),55,90),x=((1020,200),(1035,260),(1073,220),5,110,1,1,1)),
+ K(ten='3 ĐỔI CHÂN',phu='đứng bằng chân cam, chân xanh nhấc lên bước qua',dau=(330,775),hong=(312,985),cg=((345,1075),(270,1130)),cx=((305,1085),(290,1185)),g=buong((230,820),(170,910),(245,900),55,90),x=((385,820),(400,880),(440,840),5,110,1,1,1)),
+ K(ten='4 BƯỚC: CHÂN XANH TRƯỚC',phu='chân xanh ra trước, chân cam ở sau',dau=(968,780),hong=(945,990),cg=((1010,1080),(1040,1182)),cx=((875,1085),(775,1182)),g=buong((868,825),(808,915),(883,905),55,90),x=((1022,825),(1037,885),(1075,845),5,110,1,1,1))]),
+(2,'huyet_trao',[
+ K(ten='1 THU TAY LẤY ĐÀ',phu='tay cam kéo về trước ngực',dau=(338,142),hong=(310,350),cg=((240,455),(180,560)),cx=((375,450),(400,555)),g=buong((212,200),(160,290),(240,335)),x=((415,200),(475,285),(425,262),165,100,-1,.9,1)),
+ K(ten='2 GIƠ CAO',phu='bàn tay xòe hết cỡ',dau=(935,150),hong=(930,350),cg=((865,455),(805,565)),cx=((1000,450),(1050,560)),g=buong((820,195),(752,285),(800,335)),x=((1012,195),(1105,225),(1085,142),-50,110,1,1.1,1)),
+ K(ten='3 CÀO XUỐNG',phu='vuốt chúi về trước',ng=6,dau=(352,775),hong=(310,990),cg=((235,1085),(135,1180)),cx=((370,1080),(400,1175)),g=buong((210,830),(112,915),(165,930)),x=((395,830),(385,895),(435,850),14,112,1,1,1)),
+ K(ten='4 CÀO HẾT TẦM',phu='người chồm, tay duỗi thẳng',ng=10,dau=(965,815),hong=(895,1025),cg=((800,1085),(690,1170)),cx=((990,1085),(980,1178)),g=buong((825,850),(700,880),(738,925)),x=((1020,848),(1050,872),(1088,852),0,106,1,1.1,1))]),
+(3,'phun_mau',[
+ K(ten='1 HÍT HƠI',phu='ưỡn ngực, hai tay dang, lòng tay mở',ng=-6,dau=(345,150),hong=(350,350),cg=((245,455),(165,560)),cx=((415,455),(425,560)),g=((235,205),(205,290),(162,312),165,90,.4,1,1),x=((425,205),(440,275),(472,300),0,105,1,1,1)),
+ K(ten='2 HÁ MIỆNG',phu='cúi tới, bùa bắt đầu bay, lộ mặt sọ',ng=14,bua='hat',mieng=1,dau=(1005,190),hong=(955,370),cg=((845,460),(765,560)),cx=((1020,460),(1020,560)),g=buong((865,230),(770,290),(745,350),100),x=((1045,245),(1055,310),(1090,305),0,105,1,1,1)),
+ K(ten='3 PHUN HẾT CỠ',phu='chồm thấp nhất, miệng há to, không vẽ máu',ng=20,bua='hat',mieng=1,dau=(430,860),hong=(335,1040),cg=((200,1090),(95,1180)),cx=((420,1090),(390,1180)),g=buong((265,865),(160,895),(128,950),100),x=((415,910),(440,975),(472,960),0,103,1,1,1)),
+ K(ten='4 THU NGƯỜI',phu='đứng thẳng lại, bùa rủ che mặt',dau=(975,780),hong=(955,985),cg=((860,1090),(780,1180)),cx=((1025,1090),(1035,1180)),g=buong((850,825),(775,900),(785,970)),x=((1035,830),(1055,895),(1090,875),0,105,1,1,1))]),
+(4,'goi_gam_quy_chet',[
+ K(ten='1 GỌI QUAN TÀI',phu='hai tay giơ cao, lòng tay ngửa lên trời',dau=(320,165),hong=(315,370),cg=((230,465),(165,565)),cx=((390,465),(395,565)),g=((210,215),(125,285),(112,205),-108,100,.5,.9,1),x=((420,215),(505,285),(505,200),-72,108,-.5,.9,-1)),
+ K(ten='2 GẦM',phu='ngửa đầu, bùa hất lên, lộ mặt sọ há miệng',ng=-16,bua='hat',mieng=1,dau=(930,185),hong=(945,385),cg=((840,470),(765,570)),cx=((1050,470),(1070,570)),g=((840,240),(800,325),(778,385),165,88,.4,1,1),x=((1035,245),(1055,335),(1085,370),0,108,1,1.1,1)),
+ K(ten='3 QUỴ',phu='tay cam chống đất, tay xanh tì gối',ng=24,dau=(390,905),hong=(300,1060),cg=((235,1030),(190,1150)),cx=((375,1142),(285,1150)),g=buong((235,905),(150,960),(222,990),55,82),x=((420,940),(470,1010),(432,1066),-4,108,1,1,1)),
+ K(ten='4 CHẾT',phu='nằm sấp, bùa rơi xuống đất, tay kia khuất dưới thân',dy=35,ban=1,ng=62,dau=(1130,1075),co=(1035,1065),hong=(880,1085),cg=((785,1085),(690,1110)),cx=((780,1115),(680,1135)),g=((1015,1070),(920,1080),(950,1103),2,90,.6,.9,-1))]),
+(5,'nhip_tho',[
+ K(ten='1 CHỈ TAY TỚI',phu='bàn tay rũ vuốt xuống',dau=(360,150),hong=(335,335),cg=((250,455),(175,572)),cx=((400,450),(425,570)),g=buong((225,190),(140,290),(232,335)),x=((420,195),(415,260),(465,225),8,110,1,1,1)),
+ K(ten='2 CO NGƯỜI',phu='tay cam ôm trước bụng',ng=8,dau=(1020,205),hong=(950,360),cg=((870,455),(805,568)),cx=((1040,455),(1010,560)),g=buong((860,195),(770,275),(858,298),84,92),x=((1085,240),(1130,330),(1078,312),158,102,-1,.9,1)),
+ K(ten='3 XẢ TAY',phu='hai tay buông, vạt áo bung ra hai bên',dau=(365,798),hong=(340,970),cg=((255,1085),(175,1192)),cx=((410,1080),(430,1190)),g=buong((225,835),(145,930),(220,962)),x=((430,835),(500,905),(470,972),86,118,.25,.85,1)),
+ K(ten='4 KHUỴU, CHỐNG ĐẤT',phu='một gối quỳ, tay cam chống đất',ng=8,dau=(1045,860),hong=(960,1030),cg=((840,1060),(800,1190)),cx=((1000,1150),(930,1185)),g=buong((890,845),(755,945),(830,958),88,92),x=((1085,925),(1130,1020),(1085,1112),2,112,1,.95,1))])]
+mt=Image.open(R+'khoa_art/mau/ban_tay_xuong_chuan.png').convert('RGB')
+for t,ten,KH in TAM:
+  n=Image.new('RGB',(1254*Z,1584*Z),'white');d=ImageDraw.Draw(n)
   for l in((627,0,627,1254),(0,627,1254,627),(0,1254,1254,1254)):d.line([v*Z for v in l],fill=(150,150,150),width=3*Z)
-  for f in K:nguoi(d,f)
-  n.paste(mt.crop((370,1030,620,1200)).resize((400*Z,272*Z),3),(14*Z,1298*Z));d.text((14*Z,1264*Z),'BÀN TAY CHUẨN: mọi bàn tay vẽ như vầy',fill=DO,font=F(19))
+  for i,f in enumerate(KH):
+    x,y=i%2*627,i//2*627;f['chu']=(x+14,y+8);d.line([(x+20)*Z,(y+588)*Z,(x+607)*Z,(y+588)*Z],fill=(190,190,190),width=4*Z);nguoi(d,f,y+588)
+  n.paste(mt.resize((400*Z,272*Z),3),(14*Z,1298*Z));d.text((14*Z,1264*Z),'BÀN TAY CHUẨN: mọi bàn tay vẽ như vầy',fill=DO,font=F(19))
   ban_tay(d,(510,1385),4,212,XA,1,1,.95,13)
   y=1270
-  for s,b in(('1 = ngón cái, 2 tới 5 = bốn ngón dài',1),('Ngón nào cũng có đốt xương liền từ cổ tay',0),('tới VUỐT ĐỎ. Chấm trắng = khớp.',0),('Dài ngắn: GIỮA (3) dài nhất, rồi 4, 2, 5;',1),('ngón CÁI (1) ngắn nhất.',1),('Ngón khuất thì cứ để khuất.',0),('Xanh = tay chân bên trái hình',1),('Cam = tay chân bên phải hình',1),('Bóng xám = chỗ đứng và cỡ người',0)):
+  for s,b in(('1 = ngón cái, 2 tới 5 = bốn ngón dài',1),('Ngón nào cũng có đốt xương liền từ cổ tay',0),('tới VUỐT ĐỎ. Chấm trắng = khớp.',0),('Dài ngắn: GIỮA (3) dài nhất, rồi 4, 2, 5;',1),('ngón CÁI (1) ngắn nhất.',1),('Ngón khuất thì cứ để khuất.',0),('Xanh = tay chân GẦN người xem',1),('Cam = tay chân XA người xem',1),('Vạch xám = mặt đất',0)):
     d.text((850*Z,y*Z),s,fill=GAN if s[0]=='X' else (200,95,0) if s[:3]=='Cam' else (30,30,30),font=F(16,b));y+=32
-  n.resize((1881,2376),1).save(O+f'/que_tam{t}.png')
+  n.resize((1881,2376),1).save(O+f'/SO_DO_{t}_{ten}.png')

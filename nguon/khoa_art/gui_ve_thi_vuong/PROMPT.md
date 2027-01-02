@@ -1,13 +1,16 @@
-# Thi Vương tấm 2, 3, 5 (02/01). Chỉ kèm 2 hình: 1_TAM4_DA_DAT + 2_CU của tấm đó
-Khung nào hỏng thì cắt riêng khung đó làm lại, KHÔNG vẽ lại cả tấm.
+# Thi Vương: vẽ lại trọn 20 khung (02/01)
+5 lượt, mỗi lượt 2 hình: `1_MAU.png` + một `SO_DO_x`. Một prompt chung cho cả 5. Từ lượt 2, kèm thêm tấm 1 vừa vẽ đạt làm ảnh 3.
+
 ```
-Ảnh 1 là tấm khung ĐÃ ĐẠT của trùm "Huyết Thi Vương" trong game tôi, là chuẩn về nhân vật, nét, màu, cỡ. Ảnh 2 là một tấm khung khác của cùng con này nhưng còn thiết kế CŨ.
+Ảnh 1 là MẪU trùm "Huyết Thi Vương" trong game tôi: chuẩn về nhân vật, nét, màu, tỉ lệ thân. Ảnh 2 là SƠ ĐỒ QUE 4 động tác cần vẽ. (Nếu có ảnh 3: đó là tấm khung đã vẽ đạt, vẽ cho cùng cỡ và cùng nét với nó.)
 
-Vẽ lại ảnh 2 cho ra đúng con trong ảnh 1, để hai tấm đặt cạnh nhau như cùng một người vẽ.
+Vẽ 4 khung của đúng nhân vật ảnh 1, mỗi khung đúng dáng một ô trong sơ đồ: đầu, vai, khuỷu, cổ tay, hông, gối, bàn chân nằm đúng chỗ que. Xanh là tay chân GẦN người xem, cam là tay chân XA người xem. Dòng chữ nhỏ đầu ô tả động tác. Áo và tua mũ bay theo động tác. Bàn chân đứng trên vạch đất.
 
-GIỮ Y NGUYÊN của ảnh 2: dáng 4 khung, hướng tay chân, vị trí trong lưới 2 cột x 2 hàng, cỡ người, cái mặt ở từng khung (lá bùa 敕令, hai mắt đỏ, mặt sọ và hàm răng lúc bùa hất lên). Không thêm, không đổi động tác. Tay, ngón nào khuất thì cứ để khuất, không lôi thêm tay ra.
+BÀN TAY quan trọng nhất: vẽ theo bàn tay chuẩn ở góc dưới ảnh 2. Tay xương có đốt, mỗi ngón liền từ cổ tay tới vuốt đỏ. Đúng 5 ngón: ngón giữa (3) dài nhất, rồi áp út (4), trỏ (2), út (5), ngón cái (1) ngắn nhất và mọc tách ra từ gốc bàn tay. Hướng tay và độ xòe theo sơ đồ. Ngón khuất sau thân hay sau ngón khác thì để khuất. Cổ tay chui ra từ trong ống tay áo.
 
-CHỈ THAY theo ảnh 1: hai bàn tay thành tay XƯƠNG có đốt, vuốt đỏ ở mọi ngón nhìn thấy (bàn tay xòe thì đủ 5 ngón); hoa văn tròn trên yếm thành MẶT QUỶ; cuống tua đỏ trên mũ thành ĐỐT XƯƠNG; áo đỏ rách nhiều lớp.
+MẶT: bình thường lá bùa 敕令 rủ che mặt, hai mắt đỏ ló hai bên bùa. Ô nào sơ đồ vẽ bùa hất lên và miệng há thì lộ mặt SỌ: mắt đỏ, hàm răng nhọn há to. Không vẽ máu phun.
 
-Nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng, không chạm mép ô.
+Giữ đúng như ảnh 1: mũ có sọ và cuống đốt xương, tua đỏ, yếm mặt quỷ, áo đỏ rách nhiều lớp, viền hoa văn tay áo, giày đen đế ngà, thân không mập không gầy hơn mẫu, mặt quay sang phải.
+
+Chỉ vẽ nhân vật. KHÔNG vẽ que, chấm khớp, số, chữ hay vạch đất của sơ đồ. Lưới 2 cột x 2 hàng đúng thứ tự sơ đồ, bốn khung cùng cỡ người, ảnh vuông, nền xám trơn #808080, không kẻ ô, không bóng đổ, không hiệu ứng, không chạm mép ô.
 ```
