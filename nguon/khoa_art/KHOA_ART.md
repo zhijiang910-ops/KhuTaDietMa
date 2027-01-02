@@ -1,4 +1,5 @@
 # KHÓA BA BỘ ART (chủ game chốt 02/01/2027). Không mở bộ thứ tư.
+**Bảng kiểm bắt buộc nằm ở `AI_RULES.md` mục KHÓA ART; cỡ từng con ở `co.json`. File này nói ngược thì theo hai chỗ đó.**
 Đọc file này TRƯỚC mọi việc về hình. Kiểm mẫu còn nguyên: `python3 cong_cu/claude/phuc_ma/khoa_art.py kiem`. Đổi mẫu chỉ khi chủ game nói rõ.
 
 > **CHỦ GAME ĐÃ CHỌN HƯỚNG 3 (02/01/2027): vẽ lại hết quái theo `HUNG_THI_NET_CHOT.png` (bản 3, ngầu).** Đã xem cảnh so 3 hướng (`SO_SANH_3_HUONG_02-01.jpg`), đừng mời chọn lại. Lo map lệch với quái mới: đã chạy trong game thật 02/01 (`CANH_TRAN_*.jpg`), hợp, không phải sửa map.
@@ -21,8 +22,6 @@ Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền 
 
 > **Cảnh mẫu ĐÃ ĐƯỢC GẬT 02/01/2027** (`CANH_TRAN_toan_man_02-01.jpg`). Đang xin khung: `PROMPT_KHUNG.html`.
 
-**Dấu vết trận mạc và thời gian (chủ game 02/01/2027):** mẫu mới từ nay, con nào từng chinh chiến hoặc đã cũ thì phải có dấu vết: giáp vỡ, vết chém, tà thủng, vải rách, đá mẻ, rêu, đồng xỉn; chọn thứ hợp lai lịch từng con. Vẽ 3 đến 5 dấu LỚN, hình rõ, thấy được ở cỡ trong trận; không rải vết xước li ti (phạm luật không vân vụn). Dấu vết là một phần nhận dạng: khung nào cũng đúng chỗ, đúng số lượng, và phải ghi vào phần NHẬN DẠNG của prompt. Mẫu: `nguon/quai_moi/net_moi/thu_linh.png`.
-
 **Bài học 02/01, tấm khung Hung Thi đầu tiên bị loại** (`hung_thi_khung_lech_mau.png`): cỡ các khung đều nhau nhưng thành con khác: hai tay đổi bên, tim thành hình lá bài, hai giáp vai, mất xích chéo. Từ nay: prompt khung phải có khối KHÓA BÊN (trái phải theo tấm ảnh); mỗi ảnh chỉ một tấm, cấm gộp; đo đều nhau CHƯA đủ, phải đặt cạnh mẫu đối chiếu từng món nhận dạng trước, rồi mới đo cỡ.
 
 ## CỬA CUỐI, chống remake lần nữa: CẢNH MẪU trước khi vẽ khung hàng loạt
@@ -33,7 +32,7 @@ Mỗi trùm GIỮ chiều cao riêng (Thi Vương 200, Hung Thi 160, Hậu Khanh
 Vật đeo sau lưng, sừng, cờ không tính vào chiều cao người. Doanh Câu đang 17%, lệch nhiều nên sửa mẫu một lần (prompt dưới); ba tổ kia đo rồi con nào ngoài khoảng mới sửa. Cả bốn chưa có khung nào.
 
 ## Cỡ đầu theo loài: NHẮM CHỪNG, chênh ít (chủ game 02/01/2027)
-Gốc là đầu main khoảng 42 px trong trận (tính cả tóc). Đời thật chỉ cho biết con nào to hơn; trong game chỉ chênh vài px, chênh nhiều là nhìn như asset hai game. Số dưới để ước, không phải cửa chặn; lệch thêm 1-2 px không sao, nhìn cả bộ thuận mắt là được.
+Số dưới đo cả đuôi tóc, chóp mũ (main 42); khi kiểm dùng khối đầu, main 32. Đời thật chỉ cho biết con nào to hơn; trong game chỉ chênh vài px, chênh nhiều là nhìn như asset hai game. Số dưới để ước, không phải cửa chặn; lệch thêm 1-2 px không sao, nhìn cả bộ thuận mắt là được.
 | Loài | So với đầu người | px trong trận |
 |---|---|---|
 | Khỉ nhỏ, cáo | nhỏ hơn 5-7 px | 35-37 |

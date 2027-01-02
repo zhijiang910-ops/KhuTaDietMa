@@ -140,9 +140,22 @@ Công cụ: đóng gói THỬ ra thư mục tạm, chạy `cong_cu/claude/phuc_m
 Ý chủ game đưa ra là đề xuất. Claude phải xét: hay thì duyệt, không hợp thì loại hoặc sửa, và nói rõ lý do ngắn gọn cho chủ game hiểu. Không gật theo mọi ý.
 
 ## KHÓA ART: nét vẽ, cỡ đầu, tỉ lệ (chủ game chốt 02/01/2027, BẮT BUỘC)
-- **Đo đầu con đội nón, mũ (02/01/2027):** không lấy chóp nón tới cằm làm cỡ đầu. Đo thêm BỀ NGANG KHUÔN MẶT ở cỡ trận và so ảnh cạnh main: main 20 px, quái cỡ người khoảng 15 đến 18 (mẫu so: `nguon/khoa_art/so_khuon_mat.png`). Hạ chiều cao một con bằng code thì phải đo lại đầu. Mắt nhìn cả KHỐI ĐẦU (tóc, mũ), nên đo cả khối (main 32, không kể đuôi tóc) và đặt các con cạnh nhau mà nhìn, không chỉ đọc số. **Con nhỏ thì vẽ THÂN nhỏ, đầu giữ cỡ (như Tiểu Cương Thi); không thu nhỏ cả con rồi để đầu bé theo, cũng không phóng cả con để bù cái đầu** (chủ game 02/01).
-- **Cỡ trùm (chủ game 02/01/2027):** trùm map khoảng 200 px, trùm Bí Cảnh 240 đến 260 px, KHÔNG vượt 260. Thủ lĩnh thấp hơn trùm của map đó rõ rệt (khoảng 160).
-- **Dấu vết trận mạc và thời gian (chủ game 02/01/2027):** mẫu mới từ nay, con nào từng chinh chiến hoặc đã cũ thì phải có dấu vết: giáp vỡ, vết chém, tà thủng, vải rách, đá mẻ, rêu, đồng xỉn; chọn thứ hợp lai lịch từng con. Vẽ 3 đến 5 dấu LỚN, hình rõ, thấy được ở cỡ trong trận; không rải vết xước li ti (phạm luật không vân vụn). Dấu vết là một phần nhận dạng: khung nào cũng đúng chỗ, đúng số lượng, và phải ghi vào phần NHẬN DẠNG của prompt. Mẫu: `nguon/quai_moi/net_moi/thu_linh.png`.
+### BẢNG KIỂM HÌNH (bắt buộc; mỗi dòng là một lần chủ game đã phải nhắc)
+Chạy `python3 cong_cu/claude/phuc_ma/kiem_mau.py <ảnh> <tên> <ra.png>`, MỞ ảnh ra, trả lời đủ từng dòng rồi mới nói đạt. Một dòng không đạt là KHÔNG ĐẠT: sửa hoặc báo ngay, cấm "hơi lệch nhưng cho qua".
+1. **Khối đầu** (tính cả tóc hoặc mũ, bỏ đuôi tóc, chóp nón, cờ, sừng): con cỡ người 30-38 px, main 32. Chênh main quá 6 px là lỗi.
+2. **Mặt ngang:** main 20, cỡ người 15-20. Con đội nón, mũ bắt buộc đo riêng dòng này, không lấy chóp nón tới cằm. Ngoại lệ đã xét: Hung Thi 12-13 (mũ sắt ôm sát, thân vạm vỡ).
+3. **Con nhỏ thì THÂN nhỏ, đầu giữ cỡ** (như Tiểu Cương Thi). Cấm thu cả con cho nhỏ rồi để đầu bé theo; cấm phóng cả con để bù đầu. Phải sửa MẪU.
+4. **Viền trong trận 0,8-2 px.** Dày quá: gọt bằng `got_vien.py`. Mỏng quá: vẽ lại.
+5. **Cỡ:** trùm map khoảng 200, trùm Bí Cảnh 240-260 và không quá 260 (tính người, không kể cờ, bia, sừng), thủ lĩnh khoảng 160, lính thấp hơn hoặc xấp xỉ main. Cỡ chỉ ghi ở `nguon/khoa_art/co.json`. Đổi cỡ bằng code là làm lại dòng 1, 2, 4.
+6. **Dấu vết thời gian, trận mạc:** con từng chinh chiến hoặc đã cũ có 3-5 dấu LỚN (giáp vỡ, vết chém, vải rách, đá mẻ, rêu) hợp lai lịch; không vết xước li ti; ghi vào phần NHẬN DẠNG của prompt, khung nào cũng đúng chỗ.
+7. **Mặt người là người Đông Á;** đồ vật, kiến trúc đúng cổ trang Á Đông, không Nhật, không phương Tây.
+8. **Vũ khí dài thẳng:** lưỡi lệch cán quá 2 độ là lỗi.
+9. **Khung động tác:** đặt cạnh mẫu, đối chiếu từng món nhận dạng và tay nào bên nào TRƯỚC, rồi mới đo cỡ. Mỗi ảnh một tấm, không gộp. Prompt phải có khối KHÓA BÊN nếu hai tay khác nhau.
+10. **Đòn đã bỏ thì không xin khung:** đối chiếu kế hoạch chiêu mới nhất (cuối `KE_HOACH_HOANG_THON.md`), không chép danh sách khung cũ.
+11. **Đứng cạnh nhau** cả bộ nhìn có cùng một game không, con nào chọi mắt thì nói ra trước khi chủ game phải chỉ.
+
+**Ghi luật:** chủ game nhắc điều gì về hình thì trong CHÍNH lượt đó thêm hoặc sửa một dòng ở bảng này (không rải nơi khác) và xóa câu cũ nói ngược.
+
 Chủ game đã bàn kỹ và chốt, KHÔNG hỏi lại, không mời chọn lại. Đây là luật cao nhất về hình; câu nào ở file khác nói ngược thì theo mục này. Chi tiết, bảng mẫu, số liệu: `nguon/khoa_art/KHOA_ART.md` (đọc trước mọi việc về hình).
 **Vì sao:** bản cũ phải remake vì như một đống asset của nhiều game khác nhau; remake rồi vẫn suýt lặp lại do chỉ khóa bằng chữ, duyệt từng con trên nền xám, lấy con vừa vẽ làm chuẩn cho con sau. Chủ game không muốn remake thêm lần nào nữa.
 
@@ -156,9 +169,9 @@ Chủ game đã bàn kỹ và chốt, KHÔNG hỏi lại, không mời chọn l�
 - Con nhỏ thì chi tiết ít và to.
 
 **3. Cỡ đầu, tỉ lệ**
-- Lấy đầu main làm thước (khoảng 42 px trong trận). Ngoài đời chỉ cho biết loài nào to hơn loài nào; trong game chỉ CHÊNH VÀI PX, chênh nhiều là nhìn như hai game. Ví dụ của chủ game: đầu chó nhỏ hơn đầu người 3-5 px. Số là để nhắm chừng, lệch 1-2 px không sao.
+- Lấy đầu main làm thước (khối đầu 32 px; 42 là tính cả đuôi tóc). Ngoài đời chỉ cho biết loài nào to hơn loài nào; trong game chỉ CHÊNH VÀI PX, chênh nhiều là nhìn như hai game. Ví dụ của chủ game: đầu chó nhỏ hơn đầu người 3-5 px. Số là để nhắm chừng, lệch 1-2 px không sao.
 - Trùm: mỗi con cao khác nhau, chỉnh bằng code. Tỉ lệ đầu với thân giữa các trùm không lệch nhau nhiều: khoảng 24-30% chiều cao. Trùm khổng lồ thì đầu to theo là đúng.
-- Không bắt vẽ lại chỉ vì cỡ người to nhỏ: phóng đều cả con bằng code.
+- Trùm, thủ lĩnh to nhỏ thì phóng đều bằng code. Con LÍNH mà đầu lệch thì sửa mẫu theo bảng kiểm dòng 3.
 - Đầu gần bằng nhau nhưng hình bóng từng con phải khác nhau rõ.
 
 **4. Cửa kiểm, theo thứ tự, thiếu bước nào thì không được khen, không ghi CHỐT**
@@ -170,9 +183,9 @@ Chủ game đã bàn kỹ và chốt, KHÔNG hỏi lại, không mời chọn l�
 5. Hình mới vào thì gỡ hình cũ, không để hai kiểu cùng tồn tại.
 
 **5. Hình mới nào cũng theo luật này, không riêng quái:** nhân vật ba phái chưa có hình (Mao Sơn, Phá Sát, Truy Nguyệt), thần tướng, NPC, vũ khí cầm tay. Nhân vật phái mới: cùng cỡ đầu, cùng tỉ lệ, cùng viền với `MASTER_GANG.png`, khác nhau ở tóc, áo, vũ khí, màu. Ngộ Không đã đo: viền 100-120% main, cùng tỉ lệ, GIỮ, không vẽ lại (màu đậm hơn main là chủ ý vì là thần tướng). Không dùng lại hình pixel cũ ở map đã remake.
-**6. Lúc ráp:** quái cùng quay mặt một hướng trên tấm vẽ (sang trái), code tự lật. Viền đen đã có sẵn trong hình thì phải gỡ lớp viền sáng lạnh `#a9c6bd` mà `nuong()` trong `quai_moi.js` đang thêm, kẻo thành hai lớp viền; giữ viền đỏ báo sắp đánh.
+**6. Lúc ráp:** mẫu và khung mới đều quay PHẢI (`net_moi/`), code tự lật; `dong_goi_quai.py` còn giả định quay trái, phải sửa lúc ráp. Viền đen đã có sẵn trong hình thì phải gỡ lớp viền sáng lạnh `#a9c6bd` mà `nuong()` trong `quai_moi.js` đang thêm, kẻo thành hai lớp viền; giữ viền đỏ báo sắp đánh.
 
-**7. Việc đang làm:** vẽ lại HẾT quái theo nét mới (trang gửi `nguon/khoa_art/PROMPT_VE_LAI.html`); Tứ Tổ Cương Thi làm sau.
+**7. Việc đang làm:** vẽ khung theo nét mới (trang gửi `nguon/khoa_art/PROMPT_KHUNG.html`); Tứ Tổ Cương Thi làm sau.
 Hiệu ứng quái dùng chung MỘT sheet `vfx_quai.webp`, chỉ trùm có hình riêng. Trước khi xin vẽ thêm phải hỏi: dùng lại cái đang có được không?
 
 ## Roadmap (chủ game 31/12)

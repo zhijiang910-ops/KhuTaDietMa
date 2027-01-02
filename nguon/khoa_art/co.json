@@ -1,0 +1,11 @@
+{"_": "NGUON DUY NHAT cua co trong tran (px). Doi co thi doi o day. cao = ca hinh mau trong net_moi; vai = loai; cho = dang cho mau moi",
+ "main": {"cao": 105, "vai": "main"},
+ "cuong_thi": {"cao": 82, "vai": "linh nho"},
+ "nguoi_giay": {"cao": 80, "vai": "linh nho", "cho": "than nho lai, dau giu co"},
+ "vai_ma": {"cao": 68, "vai": "linh nho"},
+ "su_tu_da": {"cao": 70, "vai": "thu"},
+ "ke_dat_xac": {"cao": 90, "vai": "linh"},
+ "ma_nu": {"cao": 102, "vai": "linh"},
+ "thu_linh": {"cao": 121, "vai": "linh", "cho": "dau to len", "ghi": "Am Binh Thuong, 121 ca mui giao = 105 toi chop non"},
+ "hung_thi": {"cao": 160, "vai": "thu linh"},
+ "thi_vuong": {"cao": 200, "vai": "trum map"}}

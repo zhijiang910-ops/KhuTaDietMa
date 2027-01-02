@@ -7,7 +7,7 @@ Repo có chứa asset mua có giấy phép (`game/assets/`, `nguon/pack_wuxia/`)
 Tình trạng hệ thống: `TONG_HOP_TINH_NANG.md`. Tài liệu bàn giao Tây Du cũ (`BAT_DAU_CLAUDE.md`, `HANDOFF_CHATGPT.md`, `tai_lieu/`, `QA_*`, `demo/`) đã xóa 24/11, xem lại bằng lịch sử git. Khi mâu thuẫn, file này và code game là bản đúng.
 
 ## BẮT BUỘC ĐỌC `AI_RULES.md` (chủ game 06/12)
-**Đụng tới hình (nhân vật, quái, hiệu ứng, UI): đọc mục "KHÓA ART" trong `AI_RULES.md` trước, chủ game đã chốt 02/01/2027, không hỏi lại.**
+**Đụng tới hình (nhân vật, quái, hiệu ứng, UI): đọc mục "KHÓA ART" và trả lời đủ BẢNG KIỂM HÌNH trong `AI_RULES.md` trước khi nói đạt, chủ game đã chốt 02/01/2027, không hỏi lại.**
 Quy tắc làm việc chung (tiết kiệm token, khởi động phiên, phối hợp nhiều tài khoản, bàn giao) nằm DUY NHẤT ở `AI_RULES.md`. Đọc file đó đầu mỗi phiên, rồi `TASK_QUEUE.md`, phần liên quan của `TIEN_TRIEN.md`, `DECISIONS.md`. Đọc file này theo phạm vi (grep mục cần), không đọc hết. Luật chủ game bên dưới vẫn nguyên hiệu lực.
 
 ## BẮT BUỘC ĐỌC KHI ĐỤNG RIG, ANIMATION, VFX CỦA BẢN 2.0 (chủ game 30/12)

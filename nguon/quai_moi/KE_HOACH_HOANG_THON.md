@@ -89,5 +89,5 @@ Map 1 chốt 5 quái thường + Thủ Lĩnh + trùm. Đèn Lồng Ma và Ván Q
 - **Địa trảo** (cắm tay xuống đất, vuốt xương trồi dưới chân người chơi): chủ game BỎ khỏi Thi Vương 02/01, cất cho con khác. Claude gợi ý Hậu Khanh (Tứ Tổ, gọi xác chết dậy), chưa chốt.
 - **Cỡ trùm (chủ game 02/01): trùm map ~200 px, trùm Bí Cảnh 240-260 px, không vượt 260.** Tướng Thần 310 xuống 260, Doanh Câu 260 xuống 250.
 - Khung Thi Vương: 5 tấm 2x2, 20 khung (`PROMPT_KHUNG.html`). Cuồng nộ: bùa chỉ cháy bằng VFX và mắt rực, KHÔNG vẽ bộ khung mất bùa thứ hai; mặt lộ ra lúc phun và lúc gầm.
-- **Rà đầu cả bộ 02/01 (`khoa_art/so_dau_ca_bo.png`):** chỉ Âm Binh Thương phải sửa mẫu. Tứ Tổ ở 240-260 px đầu còn 24-35 px (Tướng Thần nhỏ nhất) vì chiều cao tính cả cờ, bia, gương, sừng: khi vẽ lại theo nét mới phải phóng đầu. Lúc đó hỏi lại 240-260 tính cả đồ trên lưng hay chỉ thân.
+- **Rà đầu cả bộ 02/01 (`khoa_art/so_dau_ca_bo.png`):** chỉ Âm Binh Thương và Người Giấy phải sửa mẫu. Tứ Tổ trong ảnh đó bị thu nhỏ SAI vì tính cả cờ, bia; 240-260 là chiều cao người. Đo lại khi vẽ theo nét mới, đầu đích 24-30%.
 - Cỡ đổi 02/01 (chủ game thấy đầu lệch nhau): Kẻ Dắt Xác 100 xuống 90 (khối đầu cả tóc 42 còn 38), Người Giấy GIỮ 80, sửa mẫu cho thân nhỏ lại còn đầu giữ cỡ (chủ game sửa ý Claude phóng cả con lên 86); main khoảng 32 không kể đuôi tóc. Kẻ Dắt Xác chỉ đổi số.
