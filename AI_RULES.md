@@ -160,6 +160,7 @@ Chủ game đã bàn kỹ và chốt, KHÔNG hỏi lại, không mời chọn l�
 
 **4. Cửa kiểm, theo thứ tự, thiếu bước nào thì không được khen, không ghi CHỐT**
 1. Hình về: so nét trước tiên, `do_net.py <ảnh> <cao trận>`. Máy chỉ đo được viền, đồ tối sát mép làm nó báo đạt nhầm.
+   Con cầm vũ khí dài: kẻ trục lưỡi và trục cán, lệch quá 1-2 độ thì trả sửa TRƯỚC khi vẽ khung (Thủ Lĩnh Âm Binh từng lệch 5 độ, chủ game phát hiện).
 2. Đặt vào ảnh so CẢ BỘ (không chỉ cạnh một hai con) và gửi chủ game nhìn. Lệch thì trả ngay.
 3. Đủ mẫu thì dựng CẢNH TRẬN thật: map, main, HUD, hiệu ứng, cỡ điện thoại. Chủ game gật cảnh rồi mới vẽ khung hàng loạt.
 4. Vẽ khung từng tấm, tấm đầu đạt mới xin tấm sau. Mỗi con một cuộc trò chuyện riêng với AI vẽ.
