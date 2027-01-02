@@ -81,8 +81,8 @@ Vẽ xong đếm vuốt đỏ từng khung: mỗi khung đủ 5. Sai thì vẽ l
 ```
 Ảnh kèm là tấm 4 khung "Tự tay xé bùa" của "Huyết Thi Vương", tôi đã duyệt. Vẽ lại y nguyên tấm này: người, dáng, cỡ, chỗ đứng, áo, chân, mũ, MẶT, nét, màu không đổi một chút nào. CHỈ VẼ LẠI BÀN TAY VUỐT (tay bên PHẢI ảnh) cho SIẾT CHẶT.
 
-KHUNG 1: bàn tay chộp mạnh lá bùa trên mặt. Bốn ngón dài co gập, vuốt cắm xuyên vào giấy, lá bùa nhăn rúm quanh đầu vuốt. Ngón cái khuất sau lá bùa.
-KHUNG 2: nắm đấm siết lá bùa vừa giật ra. Bốn ngón dài gập sát nhau quấn quanh lá bùa, ngón cái gập chéo đè lên phía trước, khớp ngón gồ lên. Lá bùa bị bóp nhàu ở giữa, hai đầu loe ra, không phẳng như tờ giấy.
+KHUNG 1: bàn tay chộp mạnh lá bùa trên mặt. Bốn ngón dài co gập, vuốt cắm xuyên vào giấy, lá bùa nhăn rúm quanh đầu vuốt. CHỈ THẤY BỐN NGÓN, BỐN VUỐT: ngón cái nằm phía sau lá bùa, khuất hẳn, KHÔNG vẽ thêm ngón thứ năm.
+KHUNG 2: nắm đấm siết lá bùa vừa giật ra. Bốn ngón dài gập sát nhau quấn quanh lá bùa, ngón cái gập chéo đè lên phía trước, khớp ngón gồ lên. Lá bùa bị bóp nhàu ở giữa, hai đầu loe ra, không phẳng như tờ giấy. NGÓN TRỎ (ngón kế ngón cái) trong ảnh kèm đang quá dài, vòng như cái cầu qua đỉnh lá bùa: vẽ NGẮN LẠI còn khoảng hai phần ba, dài bằng ba ngón kia, gập gọn đè lên mép trên lá bùa.
 KHUNG 3: nắm đấm siết chặt hơn nữa, giơ ngang đầu. Lá bùa cháy ĐEN thành tro trong nắm tay, than hồng đỏ lọt qua kẽ ngón, vụn tro đen bay lên. Không còn giấy vàng.
 KHUNG 4: tay dang ra, các ngón co quắp như móng chim ưng, gân và khớp gồ, vuốt chĩa vào trong như đang bóp nát không khí, vài vụn tro rơi.
 
