@@ -1,6 +1,8 @@
 # KHÓA BA BỘ ART (chủ game chốt 02/01/2027). Không mở bộ thứ tư.
 Đọc file này TRƯỚC mọi việc về hình. Kiểm mẫu còn nguyên: `python3 cong_cu/claude/phuc_ma/khoa_art.py kiem`. Đổi mẫu chỉ khi chủ game nói rõ.
 
+> **ĐANG CHỜ CHỦ GAME CHỌN (02/01), chưa vẽ lại con nào.** Chủ game thấy quái vẽ phẳng mất ngầu. Dựng cảnh trận (`SO_SANH_3_HUONG_02-01.jpg`, bỏ thử ở `cong_cu/claude/phuc_ma/ep_net.py`): hướng 2 = GIỮ hình cũ, máy thêm viền đen và ép mảng sáng tối, vừa giữ chất vừa gần main, áp được cho mọi khung sẵn có. Claude nghiêng về hướng 2. Chọn hướng 2 thì mục "Vẽ lại" bên dưới bỏ, Tứ Tổ và Hung Thi bản phẳng cất đi. `HUNG_THI_net_moi_ban3_ngau.png` là bản phẳng ngầu nhất, để dành nếu chọn hướng 3.
+
 | Bộ | Gồm | Bảng mẫu | Nhận ra bằng |
 |---|---|---|---|
 | 1 | main, quái, trùm | `MAU_BO_1_nhan_vat.png` | viền ngoài đen dày liền, nét trong mảnh, 3 mức màu ranh giới sắc, ít vụn, sáng từ trên |
