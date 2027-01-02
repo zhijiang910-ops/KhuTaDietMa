@@ -112,9 +112,9 @@ for t,ten,KH in TAM:
   for l in((627,0,627,1254),(0,627,1254,627),(0,1254,1254,1254)):d.line([v*Z for v in l],fill=(150,150,150),width=3*Z)
   for i,f in enumerate(KH):
     x,y=i%2*627,i//2*627;f['chu']=(x+14,y+8);d.line([(x+20)*Z,(y+588)*Z,(x+607)*Z,(y+588)*Z],fill=(190,190,190),width=4*Z);nguoi(d,f,y+588)
-  n.paste(mt.resize((400*Z,272*Z),3),(14*Z,1298*Z));d.text((14*Z,1264*Z),'BÀN TAY CHUẨN: mọi bàn tay vẽ như vầy',fill=DO,font=F(19))
+  n.paste(mt.resize((400*Z,272*Z),3),(14*Z,1298*Z));d.text((14*Z,1264*Z),'BÀN TAY CHUẨN: cấu tạo mọi bàn tay như vầy',fill=DO,font=F(19))
   ban_tay(d,(510,1385),4,212,XA,1,1,.95,13)
   y=1270
-  for s,b in(('1 = ngón cái, 2 tới 5 = bốn ngón dài',1),('Ngón nào cũng có đốt xương liền từ cổ tay',0),('tới VUỐT ĐỎ. Chấm trắng = khớp.',0),('Dài ngắn: GIỮA (3) dài nhất, rồi 4, 2, 5;',1),('ngón CÁI (1) ngắn nhất.',1),('Ngón khuất thì cứ để khuất.',0),('Xanh = tay chân GẦN người xem',1),('Cam = tay chân XA người xem',1),('Vạch xám = mặt đất',0)):
-    d.text((850*Z,y*Z),s,fill=GAN if s[0]=='X' else (200,95,0) if s[:3]=='Cam' else (30,30,30),font=F(16,b));y+=32
+  for s,b in(('1 = ngón cái, 2 tới 5 = bốn ngón dài',1),('Ngón nào cũng có đốt xương liền từ cổ tay',0),('tới VUỐT ĐỎ. Chấm trắng = khớp.',0),('Dài ngắn: GIỮA (3) dài nhất, rồi 4, 2, 5;',1),('ngón CÁI (1) ngắn nhất.',1),('Ngón khuất thì cứ để khuất.',0),('Xanh = bên GẦN, tay XƯƠNG TRẮNG',1),('Cam = bên XA, tay MÁU (to hơn)',1),('Vạch xám = mặt đất',0)):
+    d.text((845*Z,y*Z),s,fill=GAN if s[0]=='X' else (200,95,0) if s[:3]=='Cam' else (30,30,30),font=F(16,b));y+=32
   n.resize((1881,2376),1).save(O+f'/SO_DO_{t}_{ten}.png')
