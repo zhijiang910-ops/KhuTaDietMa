@@ -1,12 +1,9 @@
 {
  "nguon/quai_moi/net_moi/cuong_thi.png": "221f1db73fdc989069681983bb287636b91fa383a47717876551e8f829a4cc41",
+ "nguon/quai_moi/net_moi/ke_dat_xac.png": "2ea801b1e36fdeef4a393c6adbfa187f6ce913ee59a27963290f1ae208746d6d",
+ "nguon/quai_moi/net_moi/thi_vuong.png": "b7df13466f614d83f9ae08e4792c03c9081c473c1b5d464a1e42584ae96ccf69",
  "nguon/phuc_ma_v8/master/MASTER_GANG.png": "639611df75fe02626001f934b8a43a3bf40827bbcc2a261e96959a30398757e9",
- "game/assets_v2/phuc_ma/vfx_abc_don.webp": "1ecaf5b8632d9aa185dc2ae7d9314e5712b94acf311823f491430707d061f602",
- "game/assets_v2/phuc_ma/vfx_f_ho.webp": "2f307ae72b3f4b9e1123b48eda8d07b4ecbd1b488027c40463aa8d8a9f6132a8",
- "game/assets_v2/phuc_ma/vfx_x_lua.webp": "93ee1e43fcd9f3d979ccc61f36d9407b15d4253608bedd338554c6f302ff8a5f",
- "game/assets_v2/phuc_ma/vfx_luot_ho.webp": "5e03bf87cd67cfa689f2993f084eaf3fabb0d11e734ebfb860925efc1d091419",
- "game/assets_v2/phuc_ma/vfx_vuot.webp": "b9c9c0b144f6bca9447bb16ad05b641a1c38b0a40b0b404aa1d42b5bdaab92b1",
- "game/assets_v2/quai/vfx_quai.webp": "bee2d882f8830cd9753f887095e11881841872f01c891c36b571e717cc2b8369",
+ "nguon/khoa_art/CHUAN_VFX.png": "945a1598d149608b1eb46ab3b9a1de2d55777c25551839b79f2061fbb2e9d68f",
  "game/assets_v2/hud/tb_khung.webp": "ea0e2b63cc620e213d3d2f5125521e6f2a4b4c1640e39a7a59208a3489989647",
  "game/assets_v2/combat_hud/mn_khung.webp": "f87a8e19e898bd9a29dd6255fca13d3b3fe4fb03d847a65e4830777672a062e0",
  "game/assets_v2/combat_hud/vanh_dai.webp": "9b4698c705f80293f477030de49e74968824bb2af8c8dd0ec1cfa376c282a18a",
@@ -15,7 +12,5 @@
  "game/assets/ui/quyen/qc_f.webp": "59cb4d1f7da02fcb7b515ee1ad5163a20cd131594e8da993aaf11f0a788c5e7c",
  "game/assets/ui/quyen/qc_q.webp": "7f7e52159a3c27cdccf78362963d6ffba35ac5b52a202ec7bbb659f2865f997c",
  "game/assets/ui/quyen/tc_c.webp": "fc2dcfb8b8762e0ea98ca66715e3404c88bd70ba3a61705fdd643dc0dc3364af",
- "game/assets/ui/quyen/tc_x.webp": "4994fbfc9a3874c06ae85708799fb7baf7c26cc0641266aa7def750a6f849b8e",
- "nguon/quai_moi/net_moi/ke_dat_xac.png": "2ea801b1e36fdeef4a393c6adbfa187f6ce913ee59a27963290f1ae208746d6d",
- "nguon/quai_moi/net_moi/thi_vuong.png": "b7df13466f614d83f9ae08e4792c03c9081c473c1b5d464a1e42584ae96ccf69"
+ "game/assets/ui/quyen/tc_x.webp": "4994fbfc9a3874c06ae85708799fb7baf7c26cc0641266aa7def750a6f849b8e"
 }

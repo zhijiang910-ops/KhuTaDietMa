@@ -2,7 +2,7 @@
 import sys,os,json,hashlib
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/';J=R+'nguon/khoa_art/khoa.json';Q='nguon/quai_moi/';G='game/assets_v2/'
 BO={'1_nhan_vat':['nguon/phuc_ma_v8/master/MASTER_GANG.png',Q+'net_moi/cuong_thi.png'],
-'2_hieu_ung':[G+'phuc_ma/'+f+'.webp' for f in('vfx_abc_don','vfx_f_ho','vfx_x_lua','vfx_luot_ho','vfx_vuot')]+[G+'quai/vfx_quai.webp'],
+'2_hieu_ung':['nguon/khoa_art/CHUAN_VFX.png'], # chủ game chốt 02/01/2027: chuẩn VFX duy nhất
 '3_giao_dien':[G+'hud/tb_khung.webp',G+'combat_hud/mn_khung.webp',G+'combat_hud/vanh_dai.webp',G+'hud/tb_mat_do.webp','game/assets/ui/lobby/bien3_quymon.webp']+['game/assets/ui/quyen/'+f+'.webp' for f in('qc_f','qc_q','tc_c','tc_x')]}
 h=lambda f:hashlib.sha256(open(R+f,'rb').read()).hexdigest() if os.path.exists(R+f) else 'MẤT'
 def dung():
