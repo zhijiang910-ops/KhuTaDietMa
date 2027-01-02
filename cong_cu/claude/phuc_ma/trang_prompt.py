@@ -1,4 +1,4 @@
-"""Dựng trang gửi prompt vẽ lại mẫu (7 con trong game, 4 mẫu để dành, Tứ Tổ): python3 trang_prompt.py <ra.html>. Nội dung từng con sửa ở CON, khối chung ở KHUNG."""
+"""Dựng trang gửi prompt vẽ lại mẫu (7 con trong game, 4 mẫu để dành, Tứ Tổ): python3 trang_prompt.py <ra.html> [nhóm, vd 1]. Nội dung từng con sửa ở CON, khối chung ở KHUNG."""
 import sys,os,base64,io,html
 from PIL import Image
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/';Q=R+'nguon/quai_moi/'
@@ -45,6 +45,7 @@ T={1:('Làm một lượt: 7 con đang trong game','Hung Thi đã có mẫu. Đ�
 if __name__=='__main__':
   A=anh(R+'nguon/phuc_ma_v8/master/MASTER_GANG.png');B=anh(Q+'HUNG_THI_NET_CHOT.png');o=[];g0=0
   for k,(g,n,f,so,nho,r) in enumerate(CON):
+    if len(sys.argv)>2 and str(g) not in sys.argv[2]:continue
     assert os.path.exists(Q+f+'.png'),f
     if g!=g0:o.append(f'<h2>{T[g][0]}</h2><p class="m">{T[g][1]}</p>');g0=g
     o.append(f'<section><div class="t"><h3>{n}</h3><button data-k="{k}">Chép prompt</button></div><div class="a"><figure><img src="{anh(Q+f+".png")}" alt="{n}"><figcaption>Ảnh 3: {f}</figcaption></figure></div><textarea id="p{k}" readonly rows="9">{html.escape(prompt(n,f,so,nho,r))}</textarea></section>')
