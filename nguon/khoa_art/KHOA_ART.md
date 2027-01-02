@@ -1,7 +1,7 @@
 # KHÓA BA BỘ ART (chủ game chốt 02/01/2027). Không mở bộ thứ tư.
 Đọc file này TRƯỚC mọi việc về hình. Kiểm mẫu còn nguyên: `python3 cong_cu/claude/phuc_ma/khoa_art.py kiem`. Đổi mẫu chỉ khi chủ game nói rõ.
 
-> **ĐANG CHỜ CHỦ GAME CHỌN (02/01), chưa vẽ lại con nào.** Chủ game thấy quái vẽ phẳng mất ngầu. Dựng cảnh trận (`SO_SANH_3_HUONG_02-01.jpg`, bỏ thử ở `cong_cu/claude/phuc_ma/ep_net.py`): hướng 2 = GIỮ hình cũ, máy thêm viền đen và ép mảng sáng tối, vừa giữ chất vừa gần main, áp được cho mọi khung sẵn có. Claude nghiêng về hướng 2. Chọn hướng 2 thì mục "Vẽ lại" bên dưới bỏ, Tứ Tổ và Hung Thi bản phẳng cất đi. `HUNG_THI_net_moi_ban3_ngau.png` là bản phẳng ngầu nhất, để dành nếu chọn hướng 3.
+> **CHỦ GAME ĐÃ CHỌN HƯỚNG 3 (02/01/2027): vẽ lại hết quái theo `HUNG_THI_NET_CHOT.png` (bản 3, ngầu).** Đã xem cảnh so 3 hướng (`SO_SANH_3_HUONG_02-01.jpg`), đừng mời chọn lại. Rủi ro đã biết: map vẽ nhiều chất hơn quái mới; xử lý khi dựng cảnh mẫu (viền và ép mảng cho vật cảnh bằng máy, `ep_net.py`), không để dồn cuối.
 
 | Bộ | Gồm | Bảng mẫu | Nhận ra bằng |
 |---|---|---|---|
@@ -53,26 +53,33 @@ Hình nhân, đồ vật thành tinh: theo thiết kế, không ép.
 **Bộ 2:** Phục Ma, quái, trùm đạt. Ba phái kia còn hiệu ứng cũ, đổi khi remake từng phái.
 **Bộ 3:** HUD trận, biển sảnh, icon Phục Ma đạt. Lệch: 6 icon thanh dưới sảnh `l_*.png` (kiểu pixel, tông tím); icon Bí Cảnh `o_bi_canh*.png` là cổng torii của NHẬT, sai bối cảnh. Chưa soát: icon trang bị, chân dung, nền màn hình.
 
-## Prompt đổi nét MẪU, dùng chung cho 6 quái (mỗi con một cuộc trò chuyện mới; thay [SỐ] theo bảng bề dày viền ở trên)
-Kèm: (1) `MASTER_GANG.png` (2) `HUNG_THI_NET_CHOT.png` (3) mẫu con cần đổi: `CHO_DA_mau`, `MA_NU_mau`, `XAC_DEO_CHUONG_mau`, `CUONG_THI_mau`, `VAI_MA_mau`, `NGUOI_GIAY_mau`.
+## Prompt đổi nét MẪU (mỗi con một cuộc trò chuyện mới)
+Kèm: (1) `MASTER_GANG.png` (2) `HUNG_THI_NET_CHOT.png` (3) mẫu con cần đổi. Thay [SỐ] và [RIÊNG] theo bảng.
+| Con (ảnh 3) | SỐ | RIÊNG |
+|---|---|---|
+| `CUONG_THI_mau` | 12 | mắt xanh ngọc sáng gắt, nanh dài hơn, móng tay dài nhọn, lá bùa to che một mắt, vạt áo rách nhọn. |
+| `MA_NU_mau` | 10 | tóc đen gom 8 tới 10 lọn lớn nhọn, không sợi rời; áo trắng ngà rách nhọn, nửa dưới tan thành vài dải vải nhọn, có viền đen đủ; bỏ hai làn khói; miệng há, mắt trắng lục sáng gắt. |
+| `CHO_DA_mau` | 15 | bờm là 7 tới 9 cuộn đá lớn; thân là khối đá to, chỉ 3 vết nứt lớn; rêu vài mảng phẳng; mắt sáng xanh, nanh to, vuốt đá nhọn. |
+| `XAC_DEO_CHUONG_mau` | 11 | tóc gom lọn lớn; hốc mắt đen sâu có đốm sáng nhỏ; chuông đồng to rõ, xích ít mắt mà to; vạt áo rách nhọn. |
+| `VAI_MA_mau` | 16 | vại là khối lớn, 3 tới 4 vết nứt to; miệng lởm chởm nhọn; lửa lục là mảng phẳng sắc mép; tay rơm gom bó lớn. |
+| `NGUOI_GIAY_mau` | 14 | mặt giấy gập góc cạnh, nụ cười rộng rợn, hai má đỏ tròn, mắt lục sáng; khung tre to ít đốt; áo giấy rách nhọn. |
 ```
-Ảnh 1 là NHÂN VẬT CHÍNH của game tôi, chuẩn nét vẽ. Ảnh 2 là một con quái đã vẽ đúng chuẩn đó, xem để biết quái u ám mà vẫn cùng nét thì ra sao. Ảnh 3 là con quái CẦN VẼ LẠI.
+Ảnh 1 là NHÂN VẬT CHÍNH của game tôi, chuẩn nét vẽ. Ảnh 2 là trùm đã vẽ đúng chuẩn, xem để biết quái dữ tợn mà vẫn cùng nét thì ra sao. Ảnh 3 là con quái CẦN VẼ LẠI.
 
 Vẽ lại đúng MỘT con ở ảnh 3 bằng cách vẽ của ảnh 1 và ảnh 2. Không vẽ nhân vật ở ảnh 1 và ảnh 2.
 
-GIỮ NGUYÊN của ảnh 3: thiết kế, tư thế, hướng quay mặt, trang phục, đồ cầm, màu, tỉ lệ đầu với thân, số tay chân và ngón. Không thêm chi tiết.
+GIỮ NGUYÊN của ảnh 3: thiết kế, tư thế, hướng quay mặt, trang phục, đồ cầm, màu chính, tỉ lệ đầu với thân, số tay chân và ngón. Không thêm đồ mới.
 
-ĐỔI cách vẽ:
-CÁCH VẼ, bắt buộc, lấy NHÂN VẬT CHÍNH làm chuẩn nét:
-- Bề dày viền ngoài khoảng [SỐ] px khi người cao 900 px trong ảnh. Con này trong game rất nhỏ nên viền phải dày như vậy, chi tiết phải ít và to.
-- Viền ngoài đen đặc, DÀY và đều, dứt khoát, không đứt quãng. Nét trong mảnh hơn viền ngoài khoảng một nửa, ít nét.
-- Mỗi chất liệu đúng 3 mức: sáng, vừa, tối. Ranh giới giữa các mức SẮC, không chuyển bóng mềm, không mờ.
-- Bỏ vết sạn, vết bẩn, vết xước, vân li ti. Mỗi mảng lớn chỉ giữ 2 đến 3 vệt to.
-- Tóc và vải gom thành lọn lớn, nếp lớn, đầu nhọn. Không vẽ từng sợi.
-- Ánh sáng chính từ TRÊN xuống, không hắt mạnh từ một bên.
-- Màu vẫn u ám, lạnh, ít bão hòa hơn nhân vật chính; chỉ tăng chênh lệch sáng tối giữa các mảng.
+CÁCH VẼ:
+- Viền ngoài đen đặc, liền, dứt khoát, dày khoảng [SỐ] px khi con quái cao 900 px trong ảnh. Con này trong game rất nhỏ nên viền phải dày như vậy. Nét trong mảnh bằng một nửa, ít nét.
+- Mỗi chất liệu đúng 3 mức sáng, vừa, tối, ranh giới SẮC. Không chuyển bóng mềm, không vân li ti, không vết bẩn.
+- Chi tiết ít và TO, thu nhỏ còn 90 px vẫn đọc được. Tóc và vải gom lọn lớn, đầu nhọn.
+- Mảng đen đặc mép sắc ở chỗ khuất: dưới mũ hoặc tóc, dưới cằm, nách, trong lòng áo, giữa hai chân. Khoảng một phần tư người.
+- Vệt sáng gắt, gọn ở mép. Ánh sáng chính từ trên xuống. Màu lạnh, u ám.
+- Mặt dữ: gờ mày hạ thấp, hốc mắt đen sâu, mắt sáng nhỏ và gắt.
+RIÊNG CON NÀY: [RIÊNG]
 
-Đặt ba con cạnh nhau phải như cùng một người vẽ. Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng, không chữ ngoài lá bùa nếu ảnh 3 có.
+Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
 ## Prompt đưa Tứ Tổ về tỉ lệ chung (làm sau khi Hung Thi xong, mỗi con một cuộc trò chuyện)

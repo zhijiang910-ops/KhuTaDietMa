@@ -30,7 +30,7 @@ def canh(boss,kieu,quai):
 q=[('CUONG_THI_mau.png',92,110,700),('MA_NU_mau.png',112,1130,600),('XAC_DEO_CHUONG_mau.png',100,160,460)]
 im=Image.open(Q+'HUYET_THI_VUONG_CHOT.png').convert('RGB');ar=np.array(im);H,W=ar.shape[:2]
 c0=tach(Q+'HUYET_THI_VUONG_CHOT.png');a0=np.array(c0);h0,w0=a0.shape[:2];yy,xx=np.mgrid[:h0,:w0];z=(xx>w0*.915)&(xx<w0*.985)&(yy>h0*.82)&(yy<h0*.935)&(a0[...,:3].max(2).astype(int)-a0[...,:3].min(2)<30)&(a0[...,:3].mean(2)>105);z=nd.binary_dilation(z,iterations=4);a0[z,3]=0;Image.fromarray(a0).save('/tmp/cu_sach.png')
-cu='/tmp/cu_sach.png';N=Q+'HUNG_THI_net_moi_ban3_ngau.png'
+cu='/tmp/cu_sach.png';N=Q+'HUNG_THI_NET_CHOT.png'
 A=[('1. HINH CU',canh(cu,0,q)),('2. HINH CU + VIEN DEN + EP MANG (code)',canh(cu,1,q)),('3. TRUM VE LAI (hinh vua gui), quai cu',canh(N,0,q))]
 K=Image.new('RGB',(1500,2430));d=ImageDraw.Draw(K)
 for i,(t,a) in enumerate(A):K.paste(a.convert('RGB'),(0,i*812));d.text((10,i*812+8),t,fill='yellow')
