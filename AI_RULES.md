@@ -142,6 +142,12 @@ Công cụ: đóng gói THỬ ra thư mục tạm, chạy `cong_cu/claude/phuc_m
 ## KHÓA ART: nét vẽ, cỡ đầu, tỉ lệ (chủ game chốt 02/01/2027, BẮT BUỘC)
 **LUẬT CAO NHẤT: `nguon/khoa_art/ART_STYLE_LOCK.md` (02/01/2027). Chỗ nào dưới đây trái thì bỏ. Chuẩn nét: main và cương thi nhỏ mới. Vẽ quái: dùng `nguon/khoa_art/PROMPT_VE_LAI_LAN3.md`; nhận hình nào phải chạy `cong_cu/claude/phuc_ma/cham_quai.py` và mở ảnh đặt cạnh main rồi mới nói.**
 **Quy chuẩn mỹ thuật của chủ game: `nguon/khoa_art/QUY_CHUAN_MY_THUAT.md` (02/01/2027). Prompt vẽ nhân vật nào cũng phải dán nguyên khối đó + 3 ảnh `nguon/khoa_art/master_style/`; luật cũ nào trái thì theo quy chuẩn này.**
+### REMAKE LẦN 3: LÀM LẠI TỪ ĐẦU, KHÔNG CÓ LẦN 4 (chủ game 02/01/2027)
+Chỉ giữ main và tiểu cương thi mới. Ba cửa, mỗi con phải qua theo thứ tự, không được nhảy:
+1. **Mẫu đứng:** vẽ theo `nguon/khoa_art/PROMPT_VE_LAI_LAN3.md`. Chạy `cham_quai.py`, mở ảnh so cạnh main ở cả cỡ lớn lẫn cỡ trận, báo cả chỗ lệch. Trượt thì vẽ mới, KHÔNG vá, không "gần đạt".
+2. **Chủ game nói chốt** mới chép vào `net_moi/<ten>.png` và chạy `khoa_art.py duyet <ten>`. Claude không tự chốt. Đã khóa thì không đổi chuẩn, không đổi mẫu, không mời chọn hướng mới.
+3. **Khung động tác** chỉ làm cho con đã khóa. Con đầu tiên phải chạy thử trong game cạnh main và được duyệt rồi mới làm khung các con sau.
+Vẽ hai con thử trước: Kẻ Dắt Xác (dễ) và Huyết Thi Vương (khó nhất). Hai con này chưa chốt thì chưa vẽ sáu con còn lại.
 ### BẢNG KIỂM HÌNH (bắt buộc; mỗi dòng là một lần chủ game đã phải nhắc)
 Chạy `python3 cong_cu/claude/phuc_ma/kiem_mau.py <ảnh> <tên> <ra.png>`, MỞ ảnh ra, trả lời đủ từng dòng rồi mới nói đạt. Một dòng không đạt là KHÔNG ĐẠT: sửa hoặc báo ngay, cấm "hơi lệch nhưng cho qua".
 1. **Khối đầu** (tính cả tóc hoặc mũ, bỏ đuôi tóc, chóp nón, cờ, sừng): con cỡ người 30-38 px, main 32. Chênh main quá 6 px là lỗi.

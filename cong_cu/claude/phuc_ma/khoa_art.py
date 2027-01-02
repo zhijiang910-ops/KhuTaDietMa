@@ -17,6 +17,9 @@ def dung():
     K.crop((0,0,2200,min(1200,y+H))).save(R+f'nguon/khoa_art/MAU_BO_{b}.png')
 c=sys.argv[1]
 if c=='dung':dung()
-elif c=='khoa':json.dump({f:h(f) for L in BO.values() for f in L},open(J,'w'),indent=1)
+elif c=='khoa':
+  cu=json.load(open(J)) if os.path.exists(J) else {};k={f:v for f,v in cu.items() if f.startswith(Q+'net_moi/') and os.path.exists(R+f)};json.dump({**k,**{f:h(f) for L in BO.values() for f in L}},open(J,'w'),indent=1)
+elif c=='duyet': # duyet <ten>: CHỈ chạy khi chủ game đã nói chốt con đó; net_moi/<ten>.png thành mẫu khóa
+  f=Q+'net_moi/'+sys.argv[2]+'.png';d=json.load(open(J));assert h(f)!='MẤT',f;assert f not in d,'đã khóa, muốn đổi phải có lệnh chủ game';d[f]=h(f);json.dump(d,open(J,'w'),indent=1);print('ĐÃ KHÓA',f)
 else:
   s=[f for f,v in json.load(open(J)).items() if h(f)!=v];print('MẪU BỊ ĐỔI: '+', '.join(s) if s else 'Ba bộ mẫu còn nguyên');sys.exit(bool(s))
