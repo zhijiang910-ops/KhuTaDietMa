@@ -44,7 +44,7 @@ Vẽ xong đếm từng khung: tay trái 5 vuốt, tay phải 5 vuốt. Sai thì
 
 ## Tấm 3: Phun máu
 ```
-Ảnh 1 là MẪU ĐÃ KHÓA của "Huyết Thi Vương", trùm trong game tôi. Ảnh 2 là hai bàn tay của nó phóng to. Ảnh 3 là mặt thật của nó dưới lá bùa, chỉ lấy cái mặt, còn mũ theo ảnh 1. Vẽ MỘT ảnh vuông gồm 4 khung, lưới 2 cột x 2 hàng: phun máu. Chép đúng con trong ảnh 1, đúng nét, đúng màu, không thiết kế lại.
+Ảnh 1 là MẪU ĐÃ KHÓA của "Huyết Thi Vương", trùm trong game tôi. Ảnh 2 là hai bàn tay của nó phóng to. Ảnh 3 là cái đầu của nó khi lá bùa bị hất lên, lộ mặt. Vẽ MỘT ảnh vuông gồm 4 khung, lưới 2 cột x 2 hàng: phun máu. Chép đúng con trong ảnh 1, đúng nét, đúng màu, không thiết kế lại.
 
 HAI BÀN TAY XƯƠNG, quan trọng nhất: cả hai tay đều là ngón XƯƠNG thon dài, từng đốt nối nhau, vạch khớp rõ, khe hở giữa các ngón, y như ảnh 2. Mỗi tay ĐÚNG 5 ngón, mỗi ngón một vuốt đỏ nhọn. Thấy mu hoặc cạnh bàn tay. CẤM ngón tròn mập, lòng bàn tay có thịt, nắm đấm như tay người.
 
@@ -64,18 +64,18 @@ Vẽ xong đếm từng khung: tay trái 5 vuốt, tay phải 5 vuốt. Sai thì
 
 ## Tấm 4: Gọi, gầm, quỵ, chết
 ```
-Ảnh 1 là MẪU ĐÃ KHÓA của "Huyết Thi Vương", trùm trong game tôi. Ảnh 2 là hai bàn tay của nó phóng to. Ảnh 3 là mặt thật của nó dưới lá bùa, chỉ lấy cái mặt, còn mũ theo ảnh 1. Vẽ MỘT ảnh vuông gồm 4 khung, lưới 2 cột x 2 hàng: gọi, gầm, quỵ, chết. Chép đúng con trong ảnh 1, đúng nét, đúng màu, không thiết kế lại.
+Ảnh 1 là MẪU ĐÃ KHÓA của "Huyết Thi Vương", trùm trong game tôi. Ảnh 2 là hai bàn tay của nó phóng to. Ảnh 3 là cái đầu của nó khi lá bùa bị hất lên, lộ mặt. Vẽ MỘT ảnh vuông gồm 4 khung, lưới 2 cột x 2 hàng: gọi, gầm, quỵ, chết. Chép đúng con trong ảnh 1, đúng nét, đúng màu, không thiết kế lại.
 
 HAI BÀN TAY XƯƠNG, quan trọng nhất: cả hai tay đều là ngón XƯƠNG thon dài, từng đốt nối nhau, vạch khớp rõ, khe hở giữa các ngón, y như ảnh 2. Mỗi tay ĐÚNG 5 ngón, mỗi ngón một vuốt đỏ nhọn. Thấy mu hoặc cạnh bàn tay. CẤM ngón tròn mập, lòng bàn tay có thịt, nắm đấm như tay người.
 
 GIỮ ĐỦ ở mọi khung: mũ vành xương, đầu lâu trên mũ, cuống tua bằng ĐỐT XƯƠNG nối tua đỏ bay về TRÁI, cổ áo và vai đen viền xương, áo đỏ rách, viền hồi văn ở hai tay áo, yếm đen có MẶT QUỶ trước ngực, HAI vạt màu xương dưới yếm, giày đen đế trắng. VẾT CŨ đúng chỗ như ảnh 1: vành mũ mẻ một miếng bên trái lá bùa, đầu lâu nứt ở trán, mặt quỷ nứt góc trên bên phải, vạt xương bên phải sứt góc dưới. Mặt quay PHẢI.
-LÁ BÙA 敕令 dán ở mũ, che mặt. KHÔNG thấy mắt, kể cả khi bùa bị hất lên. Lúc há miệng thì lộ hàm sọ răng nhọn như ảnh 3.
+LÁ BÙA 敕令 luôn dính ở vành mũ. Khung 1, 3, 4 bùa che mặt, KHÔNG thấy mắt. Riêng khung 2 bùa hất tung lên sang PHẢI, lộ mặt sọ và hai mắt đỏ y như ảnh 3.
 
 CỠ: bốn khung cùng một cỡ, đầu bằng nhau, cúi hay quỵ không vẽ nhỏ lại. Khi đứng thẳng người cao khoảng 80% chiều cao ô. Hai khung cùng hàng đứng chung một mặt đất. Không chạm mép ô, không lấn sang ô bên. Nền xám trơn #808080, không kẻ ô, không chữ, không bóng đổ, không hiệu ứng.
 
 4 KHUNG:
 (1) gọi: đứng thẳng, hai tay dang rộng nâng quá vai, mu bàn tay quay về người xem, ngón co quắp chĩa lên trời, tay áo xòe rộng.
-(2) gầm: khuỵu gối, ngửa mặt, lá bùa bay lật lên, miệng há hết cỡ, hai tay bung xuống hai bên.
+(2) gầm: khuỵu gối, ngửa mặt, lá bùa còn dính mũ hất tung lên, lộ mặt sọ mắt đỏ như ảnh 3, miệng há hết cỡ, hai tay bung xuống hai bên.
 (3) quỵ: một gối chạm đất, tay phải ảnh chống đất, tay kia buông trên gối, đầu gục, tua rủ xuống.
 (4) chết: nằm sấp trên đất, áo xẹp trải rộng, mũ lăn cạnh, lá bùa rơi, hai tay úp trên đất.
 
