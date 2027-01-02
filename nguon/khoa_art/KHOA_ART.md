@@ -9,6 +9,11 @@
 
 Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền mảnh và tối hơn nhân vật, để người và quái nổi lên. Giữ nguyên, không vẽ lại.
 
+## Tỉ lệ trùm (chủ game chốt 02/01/2027)
+Mọi trùm vẽ CÙNG một tỉ lệ: đầu (đỉnh mũ tới cằm) = **27% chiều cao người**, lấy theo Hung Thi; cùng cỡ đầu trên tấm vẽ. Trùm to hay nhỏ CHỈ do code phóng đều cả con (`cao` trong `quai_moi.js`), không bắt vẽ lại, không phóng riêng đầu. Vật đeo sau lưng, sừng, cờ không tính vào chiều cao người.
+Đầu trong trận khi phóng: Hung Thi 200 px → 54; Hậu Khanh, Hạn Bạt 240 → 65; Doanh Câu 260 → 70; Tướng Thần 310 → 84. Bậc cao hơn tự có đầu to hơn.
+Hiện Doanh Câu đang 17% nên phải sửa mẫu một lần (prompt dưới). Ba tổ kia đo rồi sửa cùng cách. Cả bốn chưa có khung nào.
+
 ## Quy trình, thiếu bước nào thì không được ghi CHỐT
 1. Prompt luôn kèm ảnh mẫu đúng bộ (bộ 1: luôn có `MASTER_GANG.png`). Không lấy con vừa vẽ làm chuẩn cho con sau.
 2. Hình về: `do_net.py` (bộ 1), rồi đặt vào ảnh so CẢ BỘ và gửi chủ game nhìn. Đồ tối sát mép làm `do_net.py` báo đạt nhầm, nên số đạt không thay được mắt.
@@ -42,4 +47,16 @@ CÁCH VẼ, bắt buộc, lấy NHÂN VẬT CHÍNH làm chuẩn nét:
 - Màu vẫn u ám, lạnh, ít bão hòa hơn nhân vật chính; chỉ tăng chênh lệch sáng tối giữa các mảng.
 
 Đặt ba con cạnh nhau phải như cùng một người vẽ. Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng, không chữ ngoài lá bùa nếu ảnh 3 có.
+```
+
+## Prompt đưa Tứ Tổ về tỉ lệ chung (làm sau khi Hung Thi xong, mỗi con một cuộc trò chuyện)
+Kèm: (1) mẫu tổ cần sửa `DOANH_CAU_CHOT` / `HAU_KHANH_CHOT` / `HAN_BAT_CHOT` / `TUONG_THAN_CHOT` (2) `HUNG_THI_NET_CHOT.png` (3) `MASTER_GANG.png`.
+```
+Ảnh 1 là trùm CẦN SỬA. Ảnh 2 là trùm khác, chuẩn về TỈ LỆ và NÉT VẼ. Ảnh 3 là nhân vật chính, chuẩn nét. Chỉ vẽ MỘT con ở ảnh 1.
+
+1. TỈ LỆ: đầu kể cả mũ, từ đỉnh mũ tới cằm, bằng đúng 27% chiều cao người tính từ đỉnh mũ tới đế giày, như ảnh 2. Không tính vật đeo sau lưng, sừng, cờ. Phóng đều cả khối đầu: mặt, mũ, râu tóc cùng to theo. Cổ và vai đỡ khớp với đầu mới, thân vẫn đồ sộ, tay chân giữ nguyên.
+2. NÉT: viền ngoài đen dày, liền; nét trong mảnh và ít; mỗi chất liệu đúng 3 mức màu, ranh giới sắc; không vân vụn, không chuyển bóng mềm. Bớt một nửa số hoa văn vuông nhỏ, giữ hoa văn lớn.
+3. GIỮ NGUYÊN: thiết kế, tư thế, hướng quay mặt, trang phục, đồ mang, màu, số ngón.
+
+Ảnh vuông, độ phân giải cao nhất, trọn người, cách mép ít nhất 50 px, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
