@@ -258,16 +258,18 @@ Không anime dễ thương, không mắt to, không thêm máu, không thêm chi
 ### Tướng Thần mẫu 2 (`TUONG_THAN_mau2.png`, 02/01): nét đạt, Claude đề nghị chốt, CHỜ chủ game gật
 Đầu 1/5,1 chiều cao người. Ở 285 px cả gạc cao 298, thấp hơn Doanh Câu kể bia (320), nhìn chưa ra trùm cuối: đề nghị người 310 px. Khi đóng gói nâng sáng nhẹ gạc và chân, tim và văn đỏ cho phát sáng.
 
-### Tin 4c: Tướng Thần cân lại tay chân · chỉ kèm TUONG_THAN_mau2.png
-Chủ game 02/01: bắp chân to thêm một tí, tay và chân hơi lệch. Đo: cẳng tay rộng ~150, bắp chân ~98 (bằng 2/3 cẳng tay); bàn tay kể vuốt ~260, dài hơn đầu (~225).
+### Tin 4d: Tướng Thần sửa GOM MỘT LẦN (thay 4c) · chỉ kèm TUONG_THAN_mau2.png
 ```
-Ảnh kèm là TƯỚNG THẦN bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN mọi thứ: mặt nạ, gạc, bờm, rễ cây, xương sườn, đinh đồng, vương bào thêu rồng, đai, chuông, vạt, xích, văn đỏ, dáng đứng, màu, nét vẽ, cách tô, khung hình, chiều cao người. CHỈ cân lại tay và chân, vì tay đang quá to so với chân:
+Ảnh kèm là TƯỚNG THẦN bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN: dáng đứng, hướng nhìn, bờm, rễ cây, xương sườn, tim đỏ, đinh đồng, vương bào thêu rồng, đai mặt thú, chuông, vạt áo, khố, xích, màu, nét vẽ, cách tô, khung hình, chiều cao người. CHỈ sửa đúng 6 chỗ:
 
-1. BẮP CHÂN to ra khoảng 25%, cả hai chân bằng nhau: bắp nở dày ở nửa trên, thon dần xuống cổ chân. Khoeo chân và phần đùi lộ dưới khố dày theo cho liền khối, không phình cục. Vẫn là bắp thịt khô gân guốc, không tròn mập.
-2. CỔ CHÂN to ra khoảng 15%, vòng đồng ở cổ chân nới theo cho ôm khít. Bàn chân giữ nguyên cỡ và chỗ đứng.
-3. HAI BÀN TAY nhỏ lại khoảng 10%, kể cả vuốt, hai bàn bằng nhau. Cẳng tay, bắp tay, vòng đồng cổ tay giữ nguyên. Bàn tay vẫn to, vuốt vẫn dài, buông thong thả.
+1. BẮP CHÂN to ra khoảng 25%, hai chân bằng nhau: nở dày ở nửa trên, thon xuống cổ chân. Khoeo và phần đùi lộ dưới khố dày theo cho liền khối. Cổ chân to ra khoảng 15%, vòng đồng cổ chân nới theo cho ôm khít. Bàn chân giữ nguyên cỡ và chỗ đứng. Không kéo dài chân.
+2. HAI BÀN TAY nhỏ lại khoảng 10%, kể cả vuốt, hai bàn bằng nhau. Cánh tay và vòng cổ tay giữ nguyên.
+3. MẶT NẠ: đang mỏng như kính đeo mắt dạ hội. Mở rộng lên che KÍN cả trán tới chân tóc, hai bên ôm sát thái dương chỗ gốc gạc, thành mặt nạ đồng mặt thú thời Thương Chu giống mặt thú ở đai lưng: gờ mày dày cuộn lên, sống mũi to. Hai lỗ mắt vẫn rỗng đen. Không còn khoảng trán trống. Miệng và cằm vẫn lộ.
+4. CHẤT XÁC KHÔ: má hóp sâu hơn, môi khô. Bụng đang có múi khỏe như lực sĩ, đổi thành bụng lép hõm vào dưới xương sườn, da khô bọc gân và rễ cây. Vai, ngực, bề rộng thân giữ nguyên.
+5. GẠC: nhánh dày hơn khoảng 25%, màu nâu xám sáng hơn một bậc để không chìm vào nền tối. Hình dáng, số nhánh, vị trí giữ nguyên.
+6. VĂN ĐỎ TRÊN CÁNH TAY: đang giống chữ viết, đổi thành hoa văn lôi văn vuông cuộn như trên đai, vẫn ba hình, ít, to, đỏ thẫm. Không chữ.
 
-Nhìn tổng thể: hai chân phải đủ sức đỡ thân trên. Không kéo dài chân, không đổi tư thế, không thêm chi tiết. Ảnh vuông, độ phân giải cao nhất, trọn người, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
+Không đổi tư thế, không thêm món đồ nào. Ảnh vuông, độ phân giải cao nhất, trọn người kể cả gạc và tà áo, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
 ```
 
 ## Tin 4b: Tướng Thần (DÙNG BẢN NÀY, bỏ tin 4) · kèm HUYET_THI_VUONG_CHOT.png (ảnh 1, Hung Thi) rồi TUONG_THAN_mau1.png (ảnh 2)
