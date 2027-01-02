@@ -224,3 +224,4 @@ Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2
 - Dựng sơ đồ que cho con đã có khung: PHẢI lót khung cũ dưới sơ đồ rồi so từng ô trước khi gửi (`so_do_que_thi_vuong.py <ra> <thư mục nền 1..5.png>`). Lần đầu không so nên khung gầm sai tay (phải dang, lòng tay ngửa, vuốt cong lên).
 - Sơ đồ có tay chống đất: dùng `tay_up()` (đo từng đốt theo bàn tay chuẩn), không dùng `ban_tay()` vì ra tay treo.
 - (02/01, chốt) Thi Vương: tay XA (to) là tay HUYẾT TRẢO thấm máu sẫm từ gốc ngón ra, vuốt đỏ tươi; tay GẦN (nhỏ) xương trắng. Đã khóa vào mẫu. Kiểm khung phải soi: không đổi chỗ hai tay, không nhuộm cả hai. Nhuộm bằng `tay_mau_thi_vuong.py`.
+- (02/01, chủ game) Thi Vương tay GẦN xương trắng đổi vuốt ĐEN BÓNG (mảng sáng xám), tay máu giữ vuốt đỏ. Mẫu, sơ đồ, prompt đã sửa (`mong_den_thi_vuong.py`).
