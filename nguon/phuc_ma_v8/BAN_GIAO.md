@@ -234,3 +234,6 @@ Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2
 - (02/01, chủ game CHỐT) Yếm Thi Vương dùng HOA VĂN TRÒN cũ, bỏ mặt quỷ. Không chạy `mat_quy.py` cho con này nữa.
 - (02/01, chủ game) Mẫu Thi Vương còn sửa: lòi nhẹ cổ tay xương giữa tay áo và găng, thu găng còn ~85% (`PROMPT_0_SUA_CO_TAY.md`). Chờ hình rồi mới vẽ khung.
 - (02/01, CHỐT mẫu) Thi Vương = thân và cánh tay dài của mẫu cũ + găng vuốt quỷ cỡ to (ghép code), cổ tay xương bầu, mép găng da rách, yếm hoa văn tròn, tay gần vuốt đen. Bỏ bước `PROMPT_0_SUA_CO_TAY`.
+- (02/01, chủ game ra lệnh) **BỎ tạo hình Hung Thi cũ** (giáp đen áo đỏ, tim đỏ, tay vuốt) vì giống Huyết Thi Vương. Đã xóa mẫu + 16 khung (lấy lại: `git checkout ee145f4e -- <đường dẫn>`); giữ `HUNG_THI_NET_CHOT.png` chỉ để tra kiểu nét. Vẽ lại con mới: cõng quan tài vỡ, khiên nắp quan tài, nắm đấm quấn vải liệm (`khoa_art/gui_ve_hung_thi/PROMPT_MAU.md`). Chiêu giữ: ủi vai, nện đất.
+- CHƯA gỡ trong game: `ET.htv` / `D.htv` tên "Hung Thi Tướng Quân" đang là TRÙM ải 5 Hoang Thôn. Gỡ CÙNG LÚC ráp Huyết Thi Vương, gỡ sớm là map mất trùm.
+- (02/01, chủ game) Mẫu Thi Vương đổi lần nữa: thân hình 1 + hai cánh tay (xương trần trái, tay cơ giáp gai ngọc đỏ phải) và áo rách của hình 2: `PROMPT_0_GHEP_HAI_HINH.md`. Có mẫu thì phải sửa lại mục HAI TAY trong `PROMPT.md` và chữ trong sơ đồ.

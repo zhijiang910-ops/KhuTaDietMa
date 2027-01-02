@@ -8,6 +8,7 @@ from do_net import tach,do,R
 def main(a):
   moi=dict([(a[1],a[0])]) if len(a)>2 else {};ra=a[-1];C={k:v for k,v in json.load(open(R+'nguon/khoa_art/co.json')).items() if k!='_'};assert all(k in C for k in moi),'tên phải có trong co.json';Z=4;loi=[];gay=[];H=[];F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',19)
   for k,v in C.items():
+    if v.get('cho') and not moi.get(k):continue
     p=moi.get(k) or (R+'nguon/phuc_ma_v8/master/MASTER_GANG.png' if k=='main' else R+f'nguon/quai_moi/net_moi/{k}.png');i=tach(p);vi=do(i,v['cao'])[0];ok=.78<=vi<=2.05
     if not ok:loi.append(k)
     al=np.array(i)[...,3]>128;day=al[int(i.height*.45):int(i.height*.85)].sum(1).mean()/i.height*100  # bề ngang thân so với chiều cao
