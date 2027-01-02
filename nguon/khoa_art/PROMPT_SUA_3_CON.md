@@ -30,20 +30,19 @@ CÁCH VẼ, cả ba con:
 Con 1 thấp nhất, con 2 cao gần bằng con 1, con 3 cao gần gấp đôi con 1. Ảnh 1536x1024, độ phân giải cao nhất, trọn người kể cả mũi thương và cờ, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng, không chữ ngoài chữ trên bùa.
 ```
 
-# Sửa cây giáo Thủ Lĩnh Âm Binh (chủ game 02/01) · kèm BO_3_CON_goc.png (1), giao_lech.png (2)
-Đo: cán nghiêng 7,9 độ, lưỡi 2,6 độ, mũi lệch trục 21 px; hai ngạnh lưỡi cao thấp khác nhau.
+# Sửa giáo Thủ Lĩnh + bỏ vải Sư Tử Đá (chủ game 02/01) · kèm BO_3_CON_goc.png (1), giao_lech.png (2), su_tu_da_can_sua.png (3)
+Đo giáo: cán nghiêng 7,9 độ, lưỡi 2,6 độ, mũi lệch trục 21 px; hai ngạnh lưỡi cao thấp khác nhau.
 ```
-Ảnh 1 có ba con quái. Chỉ lấy con THỨ BA bên phải: Thủ Lĩnh Âm Binh đội nón, cầm giáo, có cờ sau lưng. Vẽ lại riêng MỘT con này, GIỮ NGUYÊN mọi thứ: nét vẽ, viền đen dày, màu, mặt, nón, tóc, giáp, dáng đứng, hai tay, hai chân, lá cờ. Chỉ sửa CÂY GIÁO.
+Vẽ MỘT tấm ngang gồm HAI con, đứng cách xa nhau, cùng quay mặt sang PHẢI: con bên trái là SƯ TỬ ĐÁ ở ảnh 3, con bên phải là THỦ LĨNH ÂM BINH ở ảnh 1 (con thứ ba, đội nón, cầm giáo, có cờ). Không vẽ hai con kia của ảnh 1. GIỮ NGUYÊN nét vẽ, viền đen dày, màu, thiết kế, tư thế. Chỉ sửa đúng hai chỗ:
 
-Lỗi hiện giờ, xem ảnh 2: đường xanh là trục cán giáo, đường vàng là trục lưỡi giáo. Lưỡi bị bẻ lệch sang phải, không thẳng hàng với cán, hai bên lưỡi cao thấp khác nhau.
+1. SƯ TỬ ĐÁ: XÓA HẲN hai dải vải đỏ bay phía sau đầu. Chỗ đó chỉ còn bờm đá cuộn và khoảng nền trống, vẽ liền bờm phần bị vải che. Giữ vòng cổ đỏ gọn quanh cổ và quả chuông đồng. Không thêm dải vải, nơ hay dây nào khác.
 
-CÂY GIÁO ĐÚNG:
+2. CÂY GIÁO của Thủ Lĩnh: hiện lưỡi giáo bị bẻ lệch so với cán, xem ảnh 2: đường xanh là trục cán, đường vàng là trục lưỡi. Vẽ lại cây giáo:
 - Là MỘT thanh thẳng tuyệt đối từ mũi nhọn tới đuôi. Mũi nhọn, sống giữa lưỡi, khâu đồng, cán gỗ, bàn tay nắm, đuôi đồng đều nằm trên CÙNG MỘT đường thẳng.
-- Cây giáo nghiêng nhẹ, đầu trên ngả ra xa người khoảng 5 độ. Đuôi chống đất, tách khỏi ủng, không đè lên ủng.
-- Lưỡi giáo cân đối hai bên qua sống giữa: hình lá nhọn, hai ngạnh bằng nhau và cao bằng nhau, không khuyết.
-- Cán dày đều từ trên xuống dưới. Khâu đồng ôm đều quanh cán, không lệch.
-- Tua đỏ buộc đều quanh cổ giáo, rủ xuống, không kéo cong cán.
-- Bàn tay nắm trọn cán: bốn ngón vòng phía trước, ngón cái khép lại.
+- Nghiêng nhẹ khoảng 5 độ, đầu trên ngả ra xa người. Đuôi chống đất, tách khỏi ủng.
+- Lưỡi cân đối hai bên qua sống giữa: hình lá nhọn, hai ngạnh bằng nhau và cao bằng nhau, không khuyết.
+- Cán dày đều từ trên xuống dưới, khâu đồng ôm đều. Tua đỏ buộc quanh cổ giáo, rủ xuống.
+- Bàn tay nắm trọn cán, bốn ngón vòng phía trước, ngón cái khép lại.
 
-Không vẽ hai con kia. Không vẽ đường xanh, đường vàng. Ảnh vuông, độ phân giải cao nhất, trọn người kể cả mũi giáo và lá cờ, cách mép ít nhất 50 px, nền xám trơn #808080, KHÔNG vệt đất, không bóng đổ, không khói, không hiệu ứng, không chữ.
+Không vẽ đường xanh, đường vàng. Hai con dày viền bằng nhau. Ảnh 1536x1024, độ phân giải cao nhất, trọn người kể cả mũi giáo và lá cờ, cách mép ít nhất 50 px, nền xám trơn #808080, KHÔNG vệt đất, không bóng đổ, không khói, không hiệu ứng, không chữ.
 ```
