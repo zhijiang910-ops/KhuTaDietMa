@@ -148,6 +148,10 @@ Chỉ giữ main và tiểu cương thi mới. Ba cửa, mỗi con phải qua th
 2. **Chủ game nói chốt** mới chép vào `net_moi/<ten>.png` và chạy `khoa_art.py duyet <ten>`. Claude không tự chốt. Đã khóa thì không đổi chuẩn, không đổi mẫu, không mời chọn hướng mới.
 3. **Khung động tác** chỉ làm cho con đã khóa. Con đầu tiên phải chạy thử trong game cạnh main và được duyệt rồi mới làm khung các con sau.
 Vẽ hai con thử trước: Kẻ Dắt Xác (dễ) và Huyết Thi Vương (khó nhất). Hai con này chưa chốt thì chưa vẽ sáu con còn lại.
+### HIỆU ỨNG KHÔNG VẼ THEO NÉT NHÂN VẬT (chủ game nhắc 02/01/2027, Claude đã làm sai một lần)
+Viền đen, tô mảng chỉ dành cho NGƯỜI và QUÁI (bộ 1). Mọi VFX, kể cả VFX của quái mới, theo bộ 2: sợi năng lượng thuôn nhọn, lõi sáng rìa sẫm, KHÔNG viền đen, nền đen khi xin vẽ. Prompt VFX nào cũng kèm `nguon/quai_moi/VFX_MAIN_net_mau.png` làm Ảnh 1. Trước khi viết prompt VFX phải MỞ `nguon/khoa_art/MAU_BO_2_hieu_ung.png`.
+### VFX ĐỂ CHATGPT VẼ, CLAUDE KHÔNG VẼ BẰNG CODE (chủ game mắng 02/01/2027)
+Cần hiệu ứng mới thì viết prompt cho ChatGPT, không tự vẽ bằng canvas, không làm "tạm". Code chỉ đặt, xoay, chạy khung, mờ dần hình đã vẽ.
 ### SO VỚI MAIN LUÔN ĐÚNG TỈ LỆ QUY ƯỚC (chủ game 02/01/2027)
 Đem bất kỳ con quái nào đặt cạnh main (ảnh so, ảnh kèm prompt, bảng, ghép thử) đều phải đưa về đúng cỡ trong `nguon/khoa_art/co.json` so với main 105, chân cùng một mặt đất. Cấm phóng hai con cao bằng nhau. So xong nói luôn đầu con đó mấy px, main 32 px.
 **Lính thường dạng người: lấy CÁI ĐẦU làm gốc, chỉnh cỡ sao cho đầu ngang main (32-33 px), Claude được tự chỉnh, không phải hỏi** (`cham_quai.py` in sẵn số). Thủ lĩnh 154 và trùm 193 theo bảng cỡ đã chốt.
