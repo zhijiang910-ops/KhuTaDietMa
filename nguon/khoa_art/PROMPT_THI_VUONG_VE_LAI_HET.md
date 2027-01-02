@@ -110,3 +110,19 @@ Nhắc lại: tay vuốt ĐÚNG NĂM NGÓN, thấy đủ 5 vuốt đỏ tách r�
 Vẽ xong đếm vuốt đỏ từng khung, soi cỡ đầu, đường đất, mép ô. Ô nào sai thì vẽ lại cả tấm rồi mới gửi.
 ```
 
+## Tấm 6, sửa theo sơ đồ tay (kèm tấm 6 vừa vẽ + mau/so_do_tay_xe_bua.png + mau/thi_vuong_lo_mat.png)
+```
+Ảnh 1 là tấm "Tự tay xé bùa" bạn vừa vẽ. Ảnh 2 là SƠ ĐỒ BÀN TAY phóng to của TAY VUỐT ở từng khung, số 1 là ngón cái, 2 tới 5 là bốn ngón dài. Ảnh 3 là mẫu mặt khi mất bùa. Vẽ lại tấm này, giữ y nguyên người, dáng, cỡ, chỗ đứng, áo, chân của ảnh 1. CHỈ SỬA những chỗ dưới đây.
+
+LUẬT BÀN TAY: hễ nhìn thấy đầu ngón nào là phải thấy VUỐT ĐỎ ở đầu ngón đó. Không có mẩu ngón trụi. Ngón nào khuất thì khuất hẳn, không ló ra một khúc.
+
+KHUNG 1: tay đúng rồi, giữ nguyên. Thấy bốn ngón 2, 3, 4, 5; ngón cái nằm sau lá bùa, khuất hẳn.
+KHUNG 2: thấy ĐỦ NĂM vuốt đỏ. Mẩu ngón trụi phía trên chính là ngón cái: vẽ nó trọn vẹn, vòng theo mép trên lá bùa sang trái rồi cụp xuống, đầu có vuốt đỏ, như số 1 trong sơ đồ.
+KHUNG 3: tay giữ nguyên, bốn vuốt đỏ, ngón cái khuất sau bùa. LÁ BÙA ĐÃ CHÁY THÀNH TRO: phần còn trong tay cháy đen, mép trên nham nhở còn viền than hồng mảnh, hai chữ chỉ còn hằn đỏ than; nửa trên vỡ thành vụn tro đen bay lên. Không còn giấy vàng, không còn ngọn lửa lớn.
+KHUNG 4: thấy ĐỦ NĂM vuốt đỏ. Bàn tay đang thiếu ngón cái: thêm ngón cái mọc ở cạnh TRÊN lòng bàn tay, sát cổ tay, chĩa chéo lên phía TRÁI ảnh, tách khỏi ngón trỏ, đầu có vuốt đỏ, như số 1 trong sơ đồ. Xương và khớp giống các ngón kia.
+
+MẶT ở khung 2, 3, 4 giống ảnh 3: hai mắt đỏ thấy rõ dưới vành mũ, cùng một đường ngang, không bị vành mũ che mất.
+
+Sơ đồ chỉ để hiểu, KHÔNG chép số, chữ, vòng tròn xanh vào hình. Vẫn lưới 2 cột x 2 hàng, nền xám trơn #808080, không kẻ ô, không bóng đổ, nét viền đen dày đều như ảnh 1.
+Vẽ xong đếm vuốt đỏ của tay vuốt: khung 1 = 4, khung 2 = 5, khung 3 = 4, khung 4 = 5. Sai số nào thì vẽ lại.
+```
