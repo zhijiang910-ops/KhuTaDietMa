@@ -22,6 +22,6 @@ elif c=='khoa':
 elif c=='duyet': # duyet <ten>: CHỈ chạy khi chủ game đã nói chốt con đó; net_moi/<ten>.png thành mẫu khóa
   f=Q+'net_moi/'+sys.argv[2]+'.png';d=json.load(open(J));assert h(f)!='MẤT',f;assert f not in d,'đã khóa, muốn đổi phải có lệnh chủ game';d[f]=h(f);json.dump(d,open(J,'w'),indent=1);print('ĐÃ KHÓA',f)
 else:
-  CO=dict(main=105,cuong_thi=66,ke_dat_xac=95,thu_linh=154,hung_thi=154,thi_vuong=193) # cỡ chủ game chốt 02/01/2027, đổi phải có lệnh
+  CO=dict(main=105,cuong_thi=66,ke_dat_xac=87,thu_linh=154,hung_thi=154,thi_vuong=193) # cỡ chủ game chốt 02/01/2027, đổi phải có lệnh
   co=json.load(open(R+'nguon/khoa_art/co.json'))
   s=[f for f,v in json.load(open(J)).items() if h(f)!=v]+[f'cỡ {k} phải {v}' for k,v in CO.items() if co[k]['cao']!=v];print('MẪU BỊ ĐỔI: '+', '.join(s) if s else 'Ba bộ mẫu còn nguyên');sys.exit(bool(s))

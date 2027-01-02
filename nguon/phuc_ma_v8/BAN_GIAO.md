@@ -255,3 +255,4 @@ Nhánh `remake-2.0`, link thử https://zhijiang910-ops.github.io/KhuTaDietMa/v2
 - (02/01, chủ game) Kẻ Dắt Xác 119 trông như thủ lĩnh -> hạ 95 (đầu 33 px, ngang main; thân còn khoảng 2/3 diện tích). Nguyên tắc: lính thường đầu xấp xỉ main. Khi tóc hết búi thì chiều cao ảnh ngắn lại, tính lại `cao` để ĐẦU vẫn khoảng 33 px. Chuông vẽ to hơn khoảng 1,4 lần (vũ khí nện), không dùng VFX hóa lớn; VFX chỉ là sóng chấn đúng vùng đòn.
 - (02/01, chủ game CHỐT) Kẻ Dắt Xác cỡ **105** (đầu 36 px), đè số 95 ở dòng trên. Cỡ này đo trên bản 1 còn búi tóc; bản hết búi thì tính lại `cao` để ĐẦU vẫn 36 px, không phóng người lên bù chỗ búi.
 - (02/01, chủ game, bản cuối) Kẻ Dắt Xác về **95**; cho Claude tự chỉnh cỡ lính thường miễn đầu bằng main. Luật ở `AI_RULES.md`.
+- (02/01) Kẻ Dắt Xác bản 2 (`ung_vien/ke_dat_xac_2.webp`): tóc xõa bạc, chuông to, mọi mục đạt; cỡ 87 để đầu 33 px (hết búi tóc nên hình thấp hơn 95). Claude đề xuất chốt, CHỜ chủ game.
