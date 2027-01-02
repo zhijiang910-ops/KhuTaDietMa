@@ -1,26 +1,34 @@
 # PROMPT VFX PHỤC MA, NÉT TÔ MẢNG (sinh từ cong_cu/claude/phuc_ma/trang_prompt_vfx.py)
 Ảnh 1 mọi tờ: `vfx_mau/C_net_lua.png`. Q đã xong và đã ráp.
 
-## 1. X · bàn tay (Ảnh 2: `vfx_mau/F_dang_X_tay.png`)
+## X bàn tay, vẽ lại (Ảnh 1 `P_net_dong_main.png`, Ảnh 2 `C_net_lua.png`, Ảnh 3 `F_dang_X_tay.png`)
 ```
-Vẽ MỘT tờ hiệu ứng đại chiêu: BÀN TAY ĐỒNG KHỔNG LỒ ĐẦU HỔ giáng từ trời xuống, lưới 3 cột x 3 hàng, 9 ô đều nhau.
+Vẽ LẠI TỪ ĐẦU một tờ hiệu ứng đại chiêu: BÀN TAY ĐỒNG KHỔNG LỒ ĐẦU HỔ, lưới 3 cột x 3 hàng, 9 ô đều nhau, ảnh vuông 1254 x 1254.
 
-ẢNH 1 là CHUẨN NÉT: viền liền mảnh, tô mảng 3 tông ranh giới sắc, mảng đặc, đầu lửa nhọn. Phải trông như cùng một người vẽ với Ảnh 1.
-ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2 (phát sáng mờ, sợi li ti).
-NÉT: viền nâu đỏ rất sẫm #2A0C08, không đen tuyền, thuôn nhỏ ở đầu nhọn. Lửa: lõi #F2B544, chính #D9601F, rìa #8A2314, điểm xanh ngọc #3FA79A rất ít. Lõi vàng chảy mượt, thuôn dài theo lưỡi lửa, CẤM gấp khúc như tia sét. Cấm trong suốt, quầng sáng, nhòe, chuyển màu mịn, bóng đổ, trắng lóa.
-NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh vuông 1254 x 1254. Mỗi hình cách mép ô ít nhất 20 px, không chạm ô bên, đúng cỡ và chỗ trong ô như Ảnh 2. Không người, không chữ số, không khung, không kẻ lưới.
+ẢNH 1 là CHUẨN NÉT ĐỒNG: găng đồng của nhân vật chính, phóng to. Bàn tay khổng lồ phải trông như chính chiếc găng này phóng lớn lên: cùng người vẽ, cùng cách tô, cùng độ đơn giản.
+ẢNH 2 là CHUẨN NÉT LỬA.
+ẢNH 3 là bản vẽ trước, ĐÃ BỊ LOẠI vì tô kiểu tả thực, quá nhiều hoa văn. CHỈ lấy bố cục: dáng bàn tay, vị trí, cỡ, thứ tự 9 khung. CẤM chép cách tô và hoa văn của Ảnh 3.
 
-Đồng cổ: sáng #C08A45, chính #7D5427, tối #3E2614.
-Thiết kế giữ như Ảnh 2: bàn tay đồng cổ chụp xuống, đúng 5 ngón xòe, ngón chỉ xuống dưới, mu bàn tay là đầu hổ gầm nhìn thẳng, cổ tay có vòng đai, hai dải lụa đỏ sẫm bay hai bên, sau cổ tay là vòng hào quang có 5 mũi nhọn vẽ bằng mảng đặc.
-Đơn giản hóa: mỗi ngón 2 đốt giáp to, mặt hổ nét to rõ, bỏ hoa văn li ti. CẢ 9 KHUNG cùng một bàn tay, cùng cỡ, cùng vị trí; chỉ lửa và độ cháy thay đổi.
-Hàng 1: (1) tay đồng tối vừa hiện, viền lửa mỏng (2) lửa bốc ngược lên từ các ngón vì đang rơi nhanh (3) chạm đất, lửa nhọn tóe mạnh nhất quanh đầu ngón.
-Hàng 2: (1) tay nóng rực, lửa dịu (2) tay nguội thành than đen nứt đỏ (3) than, đầu các ngón bắt đầu vỡ.
-Hàng 3: (1) năm ngón vỡ vụn, rơi mảnh than nhọn (2) ngón mất hết, còn đầu hổ và cổ tay đang vỡ (3) còn vài mảnh than, tàn lửa quanh cổ tay. Phần đã vỡ biến mất hẳn, không để lại nét mờ.
+ĐỒNG (quan trọng nhất)
+1. Mỗi ngón chỉ gồm ĐÚNG 3 khối đồng lớn xếp nối nhau, khối vuông cạnh bo như đốt găng ở Ảnh 1. Giữa hai khối là một khe đen dày. Mặt mỗi khối để TRƠN: cấm khắc hoa văn, cấm vòng nhẫn, cấm đường gân, cấm vết xước.
+2. Mỗi khối chỉ 3 tông, ranh giới sắc: mặt chính #A67C3C phẳng chiếm hơn nửa, một dải tối #5E4020 ở mép dưới, một nét sáng #D9AE62 mảnh viền mép trên. Cấm chuyển màu mịn, cấm bóng loáng, cấm ánh phản chiếu kiểu kim loại thật.
+3. Viền ngoài cả bàn tay ĐEN #14100E, DÀY, liền nét, dày như viền găng ở Ảnh 1. Cấm viền vàng, cấm vệt sáng chạy quanh ngón.
+4. Đầu hổ trên mu bàn tay vẽ kiểu hoạt hình, mảng to: khoảng 10 mảng lớn cho cả mặt, mày và mõm là khối dày, mắt là hai mảng vàng phẳng, răng nanh to, 5 vằn đen lớn trên trán và má. Cấm vẽ lông từng sợi, cấm mặt hổ tả thực.
+5. Cổ tay là một đai đồng trơn có một hàng đinh to. Vòng hào quang sau cổ tay là một vành đồng dày với 5 gai lớn, trơn. Hai dải lụa đỏ #B03A2E, mỗi dải 3 tông, viền đen dày.
 
-TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Có chỗ nào mờ, phát sáng, gấp khúc như sét không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
+LỬA theo Ảnh 2: mảng đặc, lưỡi nhọn, lõi #F2B544, chính #D9601F, rìa #8A2314, viền nâu sẫm #2A0C08. Cấm sợi li ti, cấm quầng sáng, cấm nhòe, cấm trong suốt, cấm gấp khúc như tia sét.
+
+CẢ 9 KHUNG cùng một bàn tay, đúng 5 ngón xòe chỉ xuống dưới, cùng cỡ, cùng chỗ trong ô:
+Hàng 1: (1) tay đồng vừa hiện, vài lưỡi lửa nhỏ (2) lửa bốc ngược lên từ các ngón vì đang rơi nhanh (3) chạm đất, lửa nhọn tóe mạnh nhất quanh đầu ngón.
+Hàng 2: (1) tay còn đó, lửa dịu (2) đồng nguội thành than: cùng các khối đó đổi sang xám đen #3A332F và #241F1D, trong khe giữa các khối cháy đỏ #D9481F (3) khối đầu ngón bắt đầu rời ra.
+Hàng 3: (1) các khối ngón vỡ rời, rơi xuống (2) ngón mất hết, còn đầu hổ và cổ tay (3) còn vài cục than và tàn lửa. Phần đã vỡ biến mất hẳn.
+
+NỀN xanh lá phẳng #00B140 toàn tờ, kể cả các khe hở. Mỗi hình cách mép ô ít nhất 20 px. Không người, không chữ số, không khung, không kẻ lưới.
+
+TỰ KIỂM TRƯỚC KHI XUẤT: thu bàn tay nhỏ bằng chiếc găng ở Ảnh 1 rồi đặt cạnh nhau. Có giống một bộ không? Viền có dày và đen bằng không? Còn hoa văn nào trên ngón không? Còn chỗ nào bóng loáng như kim loại thật không? Còn một lỗi cũng phải vẽ lại rồi mới xuất.
 ```
 
-## 2. X · hố in bàn tay, vòng lửa (Ảnh 2: `vfx_mau/G_dang_X_ho.png`)
+## 1. X · hố in bàn tay, vòng lửa (Ảnh 2: `vfx_mau/G_dang_X_ho.png`)
 ```
 Vẽ MỘT tờ hiệu ứng mặt đất, lưới 2 cột x 2 hàng, 4 ô đều nhau.
 
@@ -38,7 +46,7 @@ Ba ô đầu là CÙNG MỘT hố đất lún hình bàn tay 5 ngón xòe, ngón
 TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Có chỗ nào mờ, phát sáng, gấp khúc như sét không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 3. X · cột lửa, lưỡi lửa, khói (Ảnh 2: `vfx_mau/H_dang_X_lua.png`)
+## 2. X · cột lửa, lưỡi lửa, khói (Ảnh 2: `vfx_mau/H_dang_X_lua.png`)
 ```
 Vẽ MỘT tờ hiệu ứng lửa và khói, 4 cột đều nhau. Nửa trên tờ là hàng 1 (ô cao gấp đôi bề ngang). Nửa dưới chia đôi thành hàng 2 và hàng 3 (ô vuông).
 
@@ -55,7 +63,7 @@ Hàng 3, KHÓI THAN vẽ bằng mảng đặc có viền như lửa, KHÔNG nhò
 TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Có chỗ nào mờ, phát sáng, gấp khúc như sét không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 4. Đánh thường A B C + trúng đòn (Ảnh 2: `vfx_mau/I_dang_ABC.png`)
+## 3. Đánh thường A B C + trúng đòn (Ảnh 2: `vfx_mau/I_dang_ABC.png`)
 ```
 Vẽ MỘT tờ hiệu ứng đòn đấm đá thường, đánh sang phải, lưới 3 cột x 4 hàng, 12 ô đều nhau.
 
@@ -73,7 +81,7 @@ Hàng 4, TRÚNG ĐÒN: (1) chớp nhỏ 6 tia nhọn (2) chớp lớn nhất, kh
 TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Có chỗ nào mờ, phát sáng, gấp khúc như sét không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 5. F Hổ Quyền (Ảnh 2: `vfx_mau/K_dang_F.png`)
+## 4. F Hổ Quyền (Ảnh 2: `vfx_mau/K_dang_F.png`)
 ```
 Vẽ MỘT tờ hiệu ứng chiêu HỔ QUYỀN LỬA, đánh sang phải, lưới 4 cột x 4 hàng, 16 ô đều nhau.
 
@@ -91,7 +99,7 @@ Hàng 4, MỘT CÚ ĐẤM NHANH: (1) vệt lửa mảnh kéo dọc cánh tay san
 TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Có chỗ nào mờ, phát sáng, gấp khúc như sét không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 6. C Phi cước, dậm đất (Ảnh 2: `vfx_mau/L_dang_C.png`)
+## 5. C Phi cước, dậm đất (Ảnh 2: `vfx_mau/L_dang_C.png`)
 ```
 Vẽ MỘT tờ hiệu ứng chiêu PHI CƯỚC LỬA rồi DẬM ĐẤT, lưới 3 cột x 4 hàng, 12 ô đều nhau.
 
@@ -109,7 +117,7 @@ Hàng 4: (1) 5 cánh xoáy thu nhỏ, chặt hơn (2) chụm vào tâm, chớp n
 TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Có chỗ nào mờ, phát sáng, gấp khúc như sét không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 7. Lướt hóa hổ (Ảnh 2: `vfx_mau/M_dang_luot_ho.png`)
+## 6. Lướt hóa hổ (Ảnh 2: `vfx_mau/M_dang_luot_ho.png`)
 ```
 Vẽ MỘT tờ hiệu ứng lướt: người hóa MÃNH HỔ LỬA phóng sang phải, lưới 3 cột x 4 hàng, 12 ô đều nhau.
 
@@ -127,7 +135,7 @@ Hàng 4, LỬA ĐẠP ĐẤT, gốc ở đáy ô: (1) tia lửa hất chéo lên
 TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Có chỗ nào mờ, phát sáng, gấp khúc như sét không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
 
-## 8. Lướt thường + Hổ Trảo (Ảnh 2: `vfx_mau/N_dang_luot_vuot.png`)
+## 7. Lướt thường + Hổ Trảo (Ảnh 2: `vfx_mau/N_dang_luot_vuot.png`)
 ```
 Vẽ MỘT tờ hiệu ứng gồm hai phần. Nửa trên: 2 cột x 2 hàng, 4 ô ngang dài (mỗi ô 627 x 313). Nửa dưới: 1 hàng 3 ô (mỗi ô 418 x 627).
 
