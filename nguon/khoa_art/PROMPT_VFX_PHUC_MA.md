@@ -1,31 +1,24 @@
 # PROMPT VFX PHỤC MA, NÉT TÔ MẢNG (sinh từ cong_cu/claude/phuc_ma/trang_prompt_vfx.py)
 Ảnh 1 mọi tờ: `CHUAN_VFX.png` (chủ game chốt 02/01/2027).
 
-## X bàn tay, vẽ lại (Ảnh 1 `P_net_dong_main.png`, Ảnh 2 `CHUAN_VFX.png`, Ảnh 3 `F_dang_X_tay.png`)
+## X bàn tay, bước 1 (Ảnh 1 `vfx_mau/P_net_dong_main.png`, Ảnh 2 `vfx_mau/T_bong_ban_tay.png`)
 ```
-Vẽ LẠI TỪ ĐẦU một tờ hiệu ứng đại chiêu: BÀN TAY ĐỒNG KHỔNG LỒ ĐẦU HỔ, lưới 3 cột x 3 hàng, 9 ô đều nhau, ảnh vuông 1254 x 1254.
+Vẽ MỘT hình duy nhất, ảnh vuông 1254 x 1254: BÀN TAY ĐỒNG KHỔNG LỒ chụp xuống, mu bàn tay là ĐẦU HỔ. Không vẽ lửa, không chia ô.
 
-ẢNH 1 là CHUẨN NÉT ĐỒNG: găng đồng của nhân vật chính, phóng to. Bàn tay khổng lồ phải trông như chính chiếc găng này phóng lớn lên: cùng người vẽ, cùng cách tô, cùng độ đơn giản.
-ẢNH 2 là CHUẨN NÉT LỬA.
-ẢNH 3 là bản vẽ trước, ĐÃ BỊ LOẠI vì tô kiểu tả thực, quá nhiều hoa văn. CHỈ lấy bố cục: dáng bàn tay, vị trí, cỡ, thứ tự 9 khung. CẤM chép cách tô và hoa văn của Ảnh 3.
+ẢNH 1 là CHUẨN NÉT: găng đồng của nhân vật chính, phóng to. Hãy tưởng tượng chính họa sĩ đó vẽ chiếc găng này phóng lớn, xòe 5 ngón chỉ xuống. Cùng cách tô, cùng độ đơn giản, cùng viền đen dày.
+ẢNH 2 chỉ là BÓNG ĐEN để lấy dáng và vị trí. Mọi chi tiết bên trong tự vẽ theo nét Ảnh 1.
 
-ĐỒNG (quan trọng nhất)
-1. Mỗi ngón chỉ gồm ĐÚNG 3 khối đồng lớn xếp nối nhau, khối vuông cạnh bo như đốt găng ở Ảnh 1. Giữa hai khối là một khe đen dày. Mặt mỗi khối để TRƠN: cấm khắc hoa văn, cấm vòng nhẫn, cấm đường gân, cấm vết xước.
-2. Mỗi khối chỉ 3 tông, ranh giới sắc: mặt chính #A67C3C phẳng chiếm hơn nửa, một dải tối #5E4020 ở mép dưới, một nét sáng #D9AE62 mảnh viền mép trên. Cấm chuyển màu mịn, cấm bóng loáng, cấm ánh phản chiếu kiểu kim loại thật.
-3. Viền ngoài cả bàn tay ĐEN #14100E, DÀY, liền nét, dày như viền găng ở Ảnh 1. Cấm viền vàng, cấm vệt sáng chạy quanh ngón.
-4. Đầu hổ trên mu bàn tay vẽ kiểu hoạt hình, mảng to: khoảng 10 mảng lớn cho cả mặt, mày và mõm là khối dày, mắt là hai mảng vàng phẳng, răng nanh to, 5 vằn đen lớn trên trán và má. Cấm vẽ lông từng sợi, cấm mặt hổ tả thực.
-5. Cổ tay là một đai đồng trơn có một hàng đinh to. Vòng hào quang sau cổ tay là một vành đồng dày với 5 gai lớn, trơn. Hai dải lụa đỏ #B03A2E, mỗi dải 3 tông, viền đen dày.
+1. NGÓN TAY: đúng 5 ngón xòe quạt, chỉ xuống dưới. Mỗi ngón là 3 KHỐI ĐỒNG vuông cạnh bo nối nhau, y như các đốt ngón của găng ở Ảnh 1. Khe giữa hai khối đen dày. Mặt khối để TRƠN hoàn toàn. Đầu ngón là khối vuông bo góc, KHÔNG phải ống tròn.
+2. TÔ ĐỒNG: mặt chính phẳng #A67C3C, mép tối #5E4020, một nét sáng mảnh #D9AE62 ở cạnh trên, vài vết sờn nhỏ bằng cọ như Ảnh 1. Hết. Không bóng loáng, không phản chiếu.
+3. VIỀN ĐEN #14100E, dày, liền nét quanh cả hình và quanh từng khối, dày như viền găng Ảnh 1. Không viền vàng, không vệt sáng.
+4. ĐẦU HỔ kiểu hoạt hình, cùng kiểu với găng: khối to, ít chi tiết. Mặt ghép từ khoảng 10 mảng đồng lớn, mày dày xếch, mõm vuông, miệng há đen, 4 răng nanh to màu ngà #E6D3A0, mắt là hai mảng đỏ cam phẳng. 5 vằn đen to trên trán và má. Tai tròn ngắn.
+5. CỔ TAY là đai đồng trơn có một hàng 5 đinh to. Sau đai là vành đồng dày nửa vòng, 5 gai nhọn lớn, trơn.
+6. HAI DẢI LỤA đỏ #B03A2E bay hai bên, mỗi dải 3 tông, viền đen dày, đuôi nhọn.
 
-LỬA theo đúng hai hàng lửa của Ảnh 2: viền mảnh #4A100E, rìa đỏ sẫm rộng #5A1512 #7B1814, cam #E44E08 #F78D10, lõi vàng #FDDA54 sáng, nhiều sợi thuôn dài ôm nhau, mép nhiều lưỡi nhọn. Cấm quầng sáng tràn ngoài viền, cấm trong suốt, cấm gấp khúc như tia sét.
+CẤM TUYỆT ĐỐI: hoa văn chạm khắc, vòng nhẫn trên ngón, ngón hình ống, lông vẽ từng sợi, mặt hổ tả thực, chuyển màu mịn, ánh kim loại thật.
+NỀN xanh lá phẳng #00B140.
 
-CẢ 9 KHUNG cùng một bàn tay, đúng 5 ngón xòe chỉ xuống dưới, cùng cỡ, cùng chỗ trong ô:
-Hàng 1: (1) tay đồng vừa hiện, vài lưỡi lửa nhỏ (2) lửa bốc ngược lên từ các ngón vì đang rơi nhanh (3) chạm đất, lửa nhọn tóe mạnh nhất quanh đầu ngón.
-Hàng 2: (1) tay còn đó, lửa dịu (2) đồng nguội thành than: cùng các khối đó đổi sang xám đen #3A332F và #241F1D, trong khe giữa các khối cháy đỏ #D9481F (3) khối đầu ngón bắt đầu rời ra.
-Hàng 3: (1) các khối ngón vỡ rời, rơi xuống (2) ngón mất hết, còn đầu hổ và cổ tay (3) còn vài cục than và tàn lửa. Phần đã vỡ biến mất hẳn.
-
-NỀN xanh lá phẳng #00B140 toàn tờ, kể cả các khe hở. Mỗi hình cách mép ô ít nhất 20 px. Không người, không chữ số, không khung, không kẻ lưới.
-
-TỰ KIỂM TRƯỚC KHI XUẤT: thu bàn tay nhỏ bằng chiếc găng ở Ảnh 1 rồi đặt cạnh nhau. Có giống một bộ không? Viền có dày và đen bằng không? Còn hoa văn nào trên ngón không? Còn chỗ nào bóng loáng như kim loại thật không? Còn một lỗi cũng phải vẽ lại rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: thu hình này nhỏ bằng chiếc găng ở Ảnh 1 rồi đặt cạnh. Có giống cùng một bộ đồ không? Có hoa văn nào trên ngón không? Ngón có phải khối vuông không? Sai một điểm thì vẽ lại từ đầu.
 ```
 
 ## 1. Q vòng niệm châu (vẽ lại cho khớp chuẩn) (Ảnh 2: `vfx_mau/E_dang_Q.png`)
