@@ -5,14 +5,14 @@
 ```
 Ảnh kèm là bản ghép thô của nhân vật "Âm Binh Thương" trong game tôi: đầu và nón vừa được phóng to nên quanh vành nón, tóc, cán cờ và vai còn vết vá. Vẽ lại SẠCH đúng nhân vật này, liền một khối như vẽ một lần. Không thiết kế lại.
 
-1. TỈ LỆ giữ y như ảnh kèm: đầu to, mặt rộng; từ chóp nón tới cằm bằng 42% chiều cao từ chóp nón tới đế ủng. Không thu nhỏ đầu lại.
+1. TỈ LỆ, sửa đúng một chỗ: nhân vật đang hơi lùn so với cái đầu. GIỮ NGUYÊN cỡ đầu và nón, kéo DÀI thân và chân thêm khoảng 12%: bụng dài hơn một chút, hai ống chân dài hơn rõ, vai rộng thêm một chút. Từ chóp nón tới cằm còn 38% đến 39% chiều cao từ chóp nón tới đế ủng. Giáo dài thêm theo người, mũi giáo vẫn cao hơn chóp nón.
 2. ĐẦU: mặt xác đàn ông Đông Á da xám, một mắt đỏ rực, mắt kia trắng đục, râu cằm đen, nanh vàng, cau có. Nón tre ngang trán, không che mắt. Tóc đen dài gom thành 4 đến 5 lọn lớn, bay về phía TRÁI ảnh, nằm SAU cán giáo.
 3. CỜ đỏ rách buộc trên cán gỗ sau lưng, phía PHẢI ảnh; cán cờ thấy liền từ dưới vành nón ra, không đứt, không nhòe.
 4. GIÁO ở tay bên TRÁI ảnh, thẳng tuyệt đối: đuôi cán, khâu đồng, giữa lưỡi, mũi nằm trên một đường thẳng. Tua đỏ dưới khâu đồng.
 5. GIÁP vảy đen viền đồng: ba vết chém chéo rách ngực, mép giáp vai gãy, tà giáp thủng lỗ, váy và tay áo đỏ nâu rách, giáp cẳng tay hai bên, ủng nâu. Đúng chỗ như ảnh kèm.
 6. NÉT: viền ngoài đen đặc, liền, dày đều, khoảng 1/75 chiều cao người; nét trong mảnh bằng một nửa; mỗi chất liệu 3 mức màu ranh giới sắc; mảng đen lớn ở chỗ khuất. Không vân vụn, không bóng mềm.
 
-Dáng đứng, góc nhìn quay PHẢI y như ảnh kèm. Nền xám trơn #808080, ảnh vuông 1254x1254 hoặc lớn hơn, trọn người kể cả mũi giáo không chạm mép. Không chữ, không bóng đổ, không hiệu ứng.
+Dáng đứng, góc nhìn quay PHẢI như ảnh kèm. Nền xám trơn #808080, ảnh vuông 1254x1254 hoặc lớn hơn, trọn người kể cả mũi giáo không chạm mép. Không chữ, không bóng đổ, không hiệu ứng.
 ```
 
 ## Thi Vương bước 2. Kèm mau/thi_vuong.png + khung_moi/thi_vuong/01
