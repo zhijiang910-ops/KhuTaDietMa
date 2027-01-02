@@ -8499,7 +8499,7 @@ function startWave(sw){
  P.hp=S.hp;P.mp=Math.max(P.mp,S.mp*0.6);P.hidden=0;P.dash=0;P.vx=0;P.vy=0;P.inv=Math.max(P.inv||0,0.85);{const ms=mapStart(sw);P.x=ms[0];P.y=ms[1];P._hx=null;if(MAPS[G.cfg.map]&&MAPS[G.cfg.map].mask)ht2Dst()}G.cam.x=P.x;G.cam.y=P.y;if(PARITY&&sw>1)fx({k:'ring',x:P.x,y:P.y,r0:14,r1:115,c:'#6ef5c8',T:0.42});
  if(G.route&&G.path==='ven'&&sw>=3&&sw<5)G.wTarget=Math.round(G.wTarget*0.72);
  caiInitWave(G.wTarget);
- G.tl=!PARITY&&!!G.route&&sw===4&&ROUTE_MOBS[curMap()]===MAP1_REMAKE;/* Thủ Lĩnh chốt ải 4 */G.eliteT=[];const ne=ELITES[n-1]+(G.route&&G.path==='trai'&&sw>=3&&sw<5?2:0);for(let i=0;i<ne;i++)G.eliteT.push(Math.round(G.wTarget*(0.25+0.6*i/Math.max(1,ne))));G.eliteMarks=G.eliteT.slice();
+ G.tl=false;/* 02/01 chủ game bỏ Thủ Lĩnh Âm Binh khỏi Hoang Thôn; Hung Thi mới sẽ vào chỗ này (ải 4) */G.eliteT=[];const ne=ELITES[n-1]+(G.route&&G.path==='trai'&&sw>=3&&sw<5?2:0);for(let i=0;i<ne;i++)G.eliteT.push(Math.round(G.wTarget*(0.25+0.6*i/Math.max(1,ne))));G.eliteMarks=G.eliteT.slice();
  spawnBrk(true);G.heal=null;if(G.danNext){const k=G.danNext;G.danNext=null;later(0.6,()=>useDan(k,true))}
  if(G.route){const rp=rprog();rp.best[G.star]=Math.max(rp.best[G.star]||0,sw);persist();
   if(G.path==='ven'&&sw>=3&&sw<5){const a=RNG.range('ai',0,TAU);G.heal={x:clamp(P.x+Math.cos(a)*230,160,AW-160),y:clamp(P.y+Math.sin(a)*170,200,AH-140),r:72,t:0};[G.heal.x,G.heal.y]=htPt(G.heal.x,G.heal.y,72)}

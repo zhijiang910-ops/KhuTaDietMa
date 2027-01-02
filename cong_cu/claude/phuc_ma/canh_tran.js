@@ -1,6 +1,6 @@
 // Dựng CẢNH TRẬN trong game thật bằng hình mẫu quái (đè QM.draw lúc thử): node canh_tran.js <thư mục ảnh>. _1 = hình mới, _0 = hình cũ. Ảnh mẫu quay PHẢI.
 const L=require('/home/user/KhuTaDietMa/cong_cu/claude/rec_lib'),fs=require('fs');const Q='/home/user/KhuTaDietMa/nguon/quai_moi/',S=process.argv[2]+'/';
-const CO=JSON.parse(require('fs').readFileSync(__dirname+'/../../../nguon/khoa_art/co.json')),I={};for(const[k,n]of Object.entries({cuongthi:'cuong_thi',manu:'ma_nu',choda:'su_tu_da',datxac:'ke_dat_xac',hoa:'vai_ma',giaynhan:'nguoi_giay',tacvuong:'thu_linh',htv:'thi_vuong'}))I[k]=[n,CO[n].cao];
+const CO=JSON.parse(require('fs').readFileSync(__dirname+'/../../../nguon/khoa_art/co.json')),I={};for(const[k,n]of Object.entries({cuongthi:'cuong_thi',manu:'ma_nu',choda:'su_tu_da',datxac:'ke_dat_xac',hoa:'vai_ma',giaynhan:'nguoi_giay',htv:'thi_vuong'}))I[k]=[n,CO[n].cao];
 (async()=>{const {b,pg,errs}=await L.open('/home/user/KhuTaDietMa/game',{w:852,h:393,dsf:2,mobile:true,seed:false,compat:false,real:true});await pg.goto('http://game.test/');await pg.waitForTimeout(3500);
 await pg.evaluate(()=>{document.querySelector('#crDice').click();document.querySelectorAll('#create .tnSect')[1].click();document.querySelector('#crGo').click()});await pg.waitForTimeout(1000);
 await pg.evaluate(()=>TDST.EV("document.querySelector('#lbGo').click()"));await pg.waitForTimeout(400);await pg.evaluate(()=>document.querySelector('#startBtn').click());await pg.waitForTimeout(6000);

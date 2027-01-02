@@ -1,7 +1,7 @@
 """KHÓA BA BỘ ART. python3 khoa_art.py kiem  -> mã 1 nếu file mẫu bị đổi/mất · dung -> dựng lại 3 bảng mẫu · khoa -> ghi lại dấu vân tay (CHỈ khi chủ game cho đổi mẫu)"""
 import sys,os,json,hashlib
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/';J=R+'nguon/khoa_art/khoa.json';Q='nguon/quai_moi/';G='game/assets_v2/'
-BO={'1_nhan_vat':['nguon/phuc_ma_v8/master/MASTER_GANG.png',Q+'HUNG_THI_NET_CHOT.png',Q+'net_moi/BO_7_CON_goc.png',Q+'net_moi/BO_3_CON_goc.png',Q+'net_moi/su_tu_da.png',Q+'net_moi/thu_linh.png',Q+'net_moi/thi_vuong.png',Q+'net_moi/nguoi_giay.png'],
+BO={'1_nhan_vat':['nguon/phuc_ma_v8/master/MASTER_GANG.png',Q+'HUNG_THI_NET_CHOT.png',Q+'net_moi/BO_7_CON_goc.png',Q+'net_moi/BO_3_CON_goc.png',Q+'net_moi/su_tu_da.png',Q+'net_moi/nguoi_giay.png'],
 '2_hieu_ung':[G+'phuc_ma/'+f+'.webp' for f in('vfx_abc_don','vfx_f_ho','vfx_x_lua','vfx_luot_ho','vfx_vuot')]+[G+'quai/vfx_quai.webp'],
 '3_giao_dien':[G+'hud/tb_khung.webp',G+'combat_hud/mn_khung.webp',G+'combat_hud/vanh_dai.webp',G+'hud/tb_mat_do.webp','game/assets/ui/lobby/bien3_quymon.webp']+['game/assets/ui/quyen/'+f+'.webp' for f in('qc_f','qc_q','tc_c','tc_x')]}
 h=lambda f:hashlib.sha256(open(R+f,'rb').read()).hexdigest() if os.path.exists(R+f) else 'MẤT'

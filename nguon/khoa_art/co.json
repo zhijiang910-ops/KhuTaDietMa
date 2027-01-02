@@ -6,6 +6,5 @@
  "su_tu_da": {"cao": 74, "vai": "thu"},
  "ke_dat_xac": {"cao": 90, "vai": "linh"},
  "ma_nu": {"cao": 102, "vai": "linh"},
- "thu_linh": {"cao": 128, "vai": "linh", "ghi": "Am Binh Thuong, 128 ca mui giao = 120 toi chop non"},
  "hung_thi": {"cao": 160, "vai": "thu linh", "cho": true},
- "thi_vuong": {"cao": 200, "vai": "trum map"}}
+ "thi_vuong": {"cao": 200, "vai": "trum map", "cho": true}}
