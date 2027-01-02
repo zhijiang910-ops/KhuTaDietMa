@@ -1,35 +1,25 @@
 # PROMPT VFX PHỤC MA, NÉT TÔ MẢNG (sinh từ cong_cu/claude/phuc_ma/trang_prompt_vfx.py)
 Ảnh 1 mọi tờ: `CHUAN_VFX.png` (chủ game chốt 02/01/2027).
 
-## X bàn tay Trấn Ngục Ấn (Ảnh 1 `vfx_mau/P_net_dong_main.png`, Ảnh 2 `vfx_mau/U_tay_X_sua.png`, Ảnh 3 `vfx_mau/F_dang_X_tay.png`)
+## X bàn tay, khắc đều chữ (Ảnh 1 `vfx_mau/U_tay_X_sua.png`, Ảnh 2 `vfx_mau/V_so_do_khac_ngon.png`)
 ```
-Vẽ tờ hiệu ứng đại chiêu PHỤC MA TRẤN NGỤC ẤN: một BÀN TAY NGƯỜI khổng lồ bằng đồng từ trời ÁP XUỐNG đất như đóng ấn. Lưới 3 x 3, 9 khung, ảnh vuông 1254 x 1254.
+SỬA NHỎ tờ hiệu ứng ở ẢNH 1 (bàn tay đồng đầu hổ, 9 khung, lưới 3 x 3, 1254 x 1254). CHỈ sửa phần KHẮC TRÊN NĂM NGÓN TAY. Mọi thứ khác giữ y nguyên từng nét: dáng tay, đầu hổ, mu tay, vành gai, lụa, lửa, màu, viền, vị trí 9 khung, nền xanh lá.
 
-ẢNH 3 là THIẾT KẾ GỐC của chiêu, phải giữ: bàn tay người 5 ngón xòe ép xuống, đầu hổ gầm trên mu bàn tay, đai cổ tay, vành hào quang gai, hai dải lụa đỏ, ngón tay có đai hoa văn, thứ tự 9 khung.
-ẢNH 2 là NÉT VẼ phải dùng: viền đen dày, tô mảng, lửa có viền. Lấy nét của Ảnh 2 vẽ lại thiết kế của Ảnh 3.
-ẢNH 1 là găng đồng của nhân vật chính: màu đồng, kiểu đốt giáp, quẻ bát quái khắc to.
+LỖI ĐANG CÓ: ba ngón giữa có hai chữ hồi, hai ngón ngoài không có hoặc chỉ hiện ở vài khung; chữ hồi khung 1 tới 3 bị biến dạng như chữ P, chữ G; quẻ đổi khác nhau giữa các khung.
 
-NGÓN TAY (Ảnh 2 vẽ hỏng chỗ này: trơn, tròn đều, như xúc xích):
-1. Là ngón tay NGƯỜI đeo giáp đồng. CẤM vuốt, cấm móng nhọn, cấm chân thú.
-2. Hình ngón thật: gốc to, thắt nhẹ ở khớp, phình ở đốt, đầu ngón bè ra và hơi dẹt vì đang ép xuống. Không phải ống tròn đều.
-3. Năm ngón khác nhau: ngón cái ngắn, mập, xòe ngang; ngón giữa dài nhất; ngón út nhỏ nhất.
-4. Đầu ngón: tấm đồng che móng, hình chữ nhật bo góc, có gờ viền nổi bao quanh.
-5. Đốt giữa: MỘT ĐAI HOA VĂN quấn ngang ngón như Ảnh 3, nhưng vẽ to và thưa: chỉ 2 tới 3 cuộn mây hoặc chữ hồi vuông, nét khắc đen đậm dày.
-6. Đốt gốc: khắc MỘT QUẺ BÁT QUÁI ba vạch đen to như găng ở Ảnh 1, mỗi ngón một quẻ.
-7. Giữa các đốt là khe đen dày, khớp chồng lên nhau như giáp.
+ẢNH 2 là SƠ ĐỒ KHẮC, làm đúng theo đó:
+1. Cả NĂM ngón đều chia 3 đốt như nhau: đốt gốc khắc quẻ, đốt giữa khắc chữ hồi, đốt đầu là tấm che móng trơn có gờ. Hai ngón ngoài cùng cũng phải đủ 3 đốt, thu nhỏ theo cỡ ngón.
+2. ĐỐT GIỮA: mỗi ngón đúng MỘT chữ hồi 回, là hai ô vuông lồng nhau khép kín, nằm chính giữa đốt. Năm chữ cùng kiểu, cùng tỉ lệ với bề ngang ngón. Không để hở nét, không biến thành chữ khác.
+3. ĐỐT GỐC: mỗi ngón một quẻ 3 vạch, nằm chính giữa, trái sang phải:
+Ngón 1: liền, đứt, liền.
+Ngón 2: đứt, liền, đứt.
+Ngón 3: liền, liền, liền.
+Ngón 4: đứt, đứt, liền.
+Ngón 5: liền, liền, đứt.
+4. Chữ và quẻ nghiêng theo chiều từng ngón, nét khắc dày bằng nhau ở cả năm ngón.
+5. Chín khung dùng CHUNG một bộ khắc này. Khung 1 tới 3 nét khắc đen #14100E. Khung 4 rực cam trên đồng. Khung 5, 6 rực cam đỏ trên than. Khung 7 chữ vỡ theo mảnh ngón. Khung 8, 9 không còn ngón.
 
-MU BÀN TAY: tấm đồng rộng nối năm ngón với đầu hổ, mỗi bên một cuộn mây khắc to.
-ĐẦU HỔ, đai cổ tay, vành gai, dải lụa: vẽ như Ảnh 2.
-Hoa văn chỉ gồm những thứ kể trên, to, đậm, nhìn từ xa vẫn rõ. Cấm chạm khắc li ti, cấm bóng loáng, cấm chuyển màu mịn. Đồng 3 tông: #A67C3C, #5E4020, #D9AE62. Viền đen #14100E dày.
-
-9 KHUNG, cùng một bàn tay, cùng cỡ, cùng chỗ trong ô:
-Hàng 1: (1) tay vừa hiện, ít lửa (2) đang giáng xuống, lửa bốc ngược lên (3) ÁP XUỐNG ĐẤT, lửa nhọn tóe ngang ra mọi phía từ dưới các ngón.
-Hàng 2: (1) tay đè yên, hoa văn và quẻ rực cam (2) CẢ bàn tay lẫn đầu hổ nguội thành than xám đen, hoa văn còn cháy đỏ (3) đầu các ngón bắt đầu vỡ.
-Hàng 3: (1) năm ngón vỡ vụn (2) còn đầu hổ than và cổ tay đang vỡ (3) vài mảnh than, tàn lửa.
-Đầu hổ phải sậm cùng lúc với ngón, không để vàng khi ngón đã đen.
-NỀN xanh lá phẳng #00B140 toàn tờ, không phải nền tối như Ảnh 3. Mỗi hình cách mép ô ít nhất 20 px. Không chữ số, không khung.
-
-TỰ KIỂM TRƯỚC KHI XUẤT: nhìn có ra bàn tay người đang ép xuống không, hay ra xúc xích, ra chân thú? Hoa văn và quẻ có rõ không? Viền có đen dày như Ảnh 2 không? Sai thì sửa rồi mới xuất.
+TỰ KIỂM TRƯỚC KHI XUẤT: đếm từng khung 1 tới 6, mỗi khung phải đủ 5 quẻ và 5 chữ hồi. Thứ tự quẻ có giống nhau ở mọi khung không? Thiếu hay méo một chữ thì sửa rồi mới xuất.
 ```
 
 ## 1. Q vòng niệm châu (vẽ lại cho khớp chuẩn) (Ảnh 2: `vfx_mau/E_dang_Q.png`)
