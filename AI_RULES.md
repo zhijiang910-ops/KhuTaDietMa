@@ -148,8 +148,8 @@ Chỉ giữ main và tiểu cương thi mới. Ba cửa, mỗi con phải qua th
 2. **Chủ game nói chốt** mới chép vào `net_moi/<ten>.png` và chạy `khoa_art.py duyet <ten>`. Claude không tự chốt. Đã khóa thì không đổi chuẩn, không đổi mẫu, không mời chọn hướng mới.
 3. **Khung động tác** chỉ làm cho con đã khóa. Con đầu tiên phải chạy thử trong game cạnh main và được duyệt rồi mới làm khung các con sau.
 Vẽ hai con thử trước: Kẻ Dắt Xác (dễ) và Huyết Thi Vương (khó nhất). Hai con này chưa chốt thì chưa vẽ sáu con còn lại.
-### HIỆU ỨNG KHÔNG VẼ THEO NÉT NHÂN VẬT (chủ game nhắc 02/01/2027, Claude đã làm sai một lần)
-Viền đen, tô mảng chỉ dành cho NGƯỜI và QUÁI (bộ 1). Mọi VFX, kể cả VFX của quái mới, theo bộ 2: sợi năng lượng thuôn nhọn, lõi sáng rìa sẫm, KHÔNG viền đen, nền đen khi xin vẽ. Prompt VFX nào cũng kèm `nguon/quai_moi/VFX_MAIN_net_mau.png` làm Ảnh 1. Trước khi viết prompt VFX phải MỞ `nguon/khoa_art/MAU_BO_2_hieu_ung.png`.
+### VFX ĐỔI HẾT SANG NÉT MAIN (chủ game 02/01/2027, đè luật "VFX không vẽ theo nét nhân vật")
+Cả dàn VFX vẽ lại theo nét main: viền sẫm cùng tông, mảnh hơn viền nhân vật, tô 3 tông, mảng đặc, không quầng sáng. Cấm để hai nét lẫn nhau trong game: thay một lần cả dàn. Thứ tự: tờ mẫu (`nguon/khoa_art/PROMPT_VFX_MAU.md`) -> chủ game chốt -> khóa làm chuẩn bộ 2 mới -> vẽ hết. Chưa chốt tờ mẫu thì chưa vẽ tờ nào khác, game giữ VFX cũ.
 ### VFX ĐỂ CHATGPT VẼ, CLAUDE KHÔNG VẼ BẰNG CODE (chủ game mắng 02/01/2027)
 Cần hiệu ứng mới thì viết prompt cho ChatGPT, không tự vẽ bằng canvas, không làm "tạm". Code chỉ đặt, xoay, chạy khung, mờ dần hình đã vẽ.
 ### SO VỚI MAIN LUÔN ĐÚNG TỈ LỆ QUY ƯỚC (chủ game 02/01/2027)
