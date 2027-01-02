@@ -9,6 +9,19 @@ NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh
 Z="TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất."
 D="""ĐỒNG (găng nhân vật chính): mặt phẳng #A67C3C, mép tối #5E4020, nét sáng mảnh #D9AE62, viền #14100E đen dày. Cấm bóng loáng như kim loại thật, cấm hoa văn li ti.
 """
+THEM="""Vẽ THÊM 4 KHUNG cho bàn tay đại chiêu ở ẢNH 1. Tờ mới: ảnh vuông 1254 x 1254, lưới 2 cột x 2 hàng, mỗi ô MỘT bàn tay.
+
+BÀN TAY trong cả 4 khung phải Y HỆT bàn tay ở Ảnh 1 (lấy khung 3 hàng 1 làm gốc): cùng dáng, đầu hổ, hai vòng hạt, lụa đỏ, mu tay, năm quẻ, năm chữ hồi, cùng nét viền đen dày. Bốn khung cùng cỡ, cùng chỗ giữa ô. CHỈ LỬA, màu nóng của chữ khắc và dải lụa thay đổi, để ghép vào thành một chuyển động liền: lửa nhạt, đậm dần, bùng lên, rồi tàn.
+
+KHUNG 1 (trên trái), ĐANG RƠI, LỬA CÒN NHẠT: chỉ 6 tới 8 lưỡi lửa mảnh, ngắn, màu đỏ cam sẫm #B8360F và #D8420E, chưa có lõi vàng, bám mép ngón và bị gió thổi ngược LÊN TRÊN. Lụa bay ngược lên. Chữ khắc đen.
+KHUNG 2 (trên phải), SẮP CHẠM, LỬA ĐẬM: lửa dài gấp ba, nhiều lưỡi, kéo thẳng ngược lên dọc hai bên bàn tay tới ngang đầu hổ, đã có lõi vàng #FFD71F. Mũi ngón có chóp lửa nhọn chỉ xuống. Chữ khắc đen, mép chữ bắt đầu đỏ.
+KHUNG 3 (dưới trái), NGAY SAU KHI CHẠM, LỬA BÙNG TO NHẤT: lửa tóe ngang ra mọi phía và cuộn cao hơn đầu hổ, lưỡi lửa to, cong ra ngoài, KHÁC DÁNG với khung 3 của Ảnh 1. Chữ khắc rực cam vàng.
+KHUNG 4 (dưới phải), LỬA TÀN: lửa dưới đất hạ thấp còn một phần ba, đứt thành các lưỡi rời bay lên, màu ngả về đỏ cam, lõi vàng còn rất ít. Chữ khắc vẫn rực cam. Đầu năm ngón và mép mu tay bắt đầu sậm thành than xám đen, lan lên khoảng một phần ba ngón, phần còn lại vẫn đồng.
+
+LỬA cùng nét Ảnh 1: viền nâu đỏ sẫm #4A140C liền nét, tô mảng 3 tông ranh giới sắc, đầu nhọn hoắt. "Nhạt" nghĩa là ít lưỡi và màu sẫm, KHÔNG vẽ trong suốt. Cấm quầng sáng, cấm nhòe, cấm sợi li ti.
+NỀN xanh lá phẳng #00B140. Mỗi hình cách mép ô ít nhất 24 px, lửa cũng không được chạm mép ô. Không chữ số, không khung, không kẻ lưới.
+
+TỰ KIỂM TRƯỚC KHI XUẤT: bốn bàn tay có trùng khít nhau và giống Ảnh 1 không? Đủ 5 quẻ, 5 chữ hồi ở mỗi khung không? Nhìn lần lượt 1, 2, 3, 4 có thấy lửa nhạt, đậm, bùng, tàn không, hay bốn hình na ná nhau? Sai thì sửa rồi mới xuất."""
 HO="""SỬA NHỎ tờ ở ẢNH 1 (ba hố bàn tay và một vòng lửa, lưới 2 x 2, 1254 x 1254). CHỈ sửa MỘT chỗ: đáy NGÓN GIỮA của cả ba hố đang có một ô vuông lồng nhau như con dấu. XÓA HẲN hình đó.
 Chỗ vừa xóa vẽ tiếp đáy hố giống hệt bốn ngón bên cạnh:
 - Hố 1 (trên trái): lửa cam vàng bốc từ đáy ngón, lưỡi lửa nhọn như ngón kế bên.
@@ -58,7 +71,7 @@ def b64(f,nho={}):
   return nho[f]
 def the(t,anh,p):
   return f'<section><h2>{t}</h2>'+''.join(f'<p>{a}:</p><img src="{b64(f)}">' for a,f in anh)+f'<pre>{html.escape(p)}</pre><button onclick="const r=document.createRange();r.selectNodeContents(this.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);let k=0;try{{k=document.execCommand(\'copy\')}}catch(e){{}}this.textContent=k?\'Đã chép\':\'Giữ chữ đang chọn để chép\'">Chép prompt</button></section>'
-h='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Prompt VFX Phục Ma</title><style>body{background:#16131b;color:#eee;font:16px/1.5 system-ui;margin:0 auto;max-width:860px;padding:14px}img{width:100%;max-width:340px;border-radius:6px}pre{white-space:pre-wrap;background:#221e2a;padding:12px;border-radius:6px;font-size:14px;max-height:260px;overflow:auto}button{background:#c9822f;color:#160d04;border:0;border-radius:6px;padding:12px 18px;font-size:16px;font-weight:700}section{border-top:1px solid #444;padding:16px 0}</style><h1>Prompt VFX Phục Ma</h1><p>Mỗi tờ kèm 2 ảnh: Ảnh 1 chung (dưới đây) và Ảnh 2 trong từng tờ. Nhấn giữ ảnh để lưu.</p><h3>Ảnh 1 · chuẩn nét</h3><img src="'+b64('../CHUAN_VFX.png')+'">'+the('X · hố: xóa con dấu (sửa nhỏ, chỉ kèm một ảnh)',[('Ảnh 1, tờ cần sửa','G_dang_X_ho.png')],HO)
+h='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Prompt VFX Phục Ma</title><style>body{background:#16131b;color:#eee;font:16px/1.5 system-ui;margin:0 auto;max-width:860px;padding:14px}img{width:100%;max-width:340px;border-radius:6px}pre{white-space:pre-wrap;background:#221e2a;padding:12px;border-radius:6px;font-size:14px;max-height:260px;overflow:auto}button{background:#c9822f;color:#160d04;border:0;border-radius:6px;padding:12px 18px;font-size:16px;font-weight:700}section{border-top:1px solid #444;padding:16px 0}</style><h1>Prompt VFX Phục Ma</h1><p>Mỗi tờ kèm 2 ảnh: Ảnh 1 chung (dưới đây) và Ảnh 2 trong từng tờ. Nhấn giữ ảnh để lưu.</p><h3>Ảnh 1 · chuẩn nét</h3><img src="'+b64('../CHUAN_VFX.png')+'">'+the('X · thêm 4 khung bàn tay (chỉ kèm một ảnh)',[('Ảnh 1','../CHUAN_VFX.png')],THEM)+the('X · hố: xóa con dấu (sửa nhỏ, chỉ kèm một ảnh)',[('Ảnh 1, tờ cần sửa','G_dang_X_ho.png')],HO)
 for n,(t,f,a,b) in enumerate(S,1):
   p=f"{a}\n\n{C}\n\n{b}\n\n{Z}";md+=f"\n## {n}. {t} (Ảnh 2: `vfx_mau/{f}`)\n```\n{p}\n```\n"
   h+=the(f'{n}. {t}',[('Ảnh 2',f)],p)
