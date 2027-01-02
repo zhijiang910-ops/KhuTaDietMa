@@ -15,7 +15,7 @@ Không đổi chỗ hai tay, không đeo găng cả hai tay. Không vẽ khói h
 
 MẶT: bình thường lá bùa 敕令 rủ che mặt, hai mắt đỏ ló hai bên bùa. Ô nào sơ đồ vẽ bùa hất lên và miệng há thì lộ mặt SỌ: mắt đỏ, hàm răng nhọn há to. Không vẽ máu phun.
 
-Giữ đúng như ảnh 1, MÀU y như ảnh 1 (đỏ trầm, không được tươi lên): mũ có sọ và cuống đốt xương, tua đỏ, yếm mặt quỷ, áo đỏ rách nhiều lớp, viền hoa văn tay áo, giày đen đế ngà, thân không mập không gầy hơn mẫu, mặt quay sang phải.
+Giữ đúng như ảnh 1, MÀU y như ảnh 1 (đỏ trầm, không được tươi lên): mũ có sọ và cuống đốt xương, tua đỏ, yếm đen có hoa văn TRÒN trước ngực (không phải mặt quỷ), áo đỏ rách nhiều lớp, viền hoa văn tay áo, giày đen đế ngà, thân không mập không gầy hơn mẫu, mặt quay sang phải.
 
 Chỉ vẽ nhân vật. KHÔNG vẽ que, chấm khớp, số, chữ hay vạch đất của sơ đồ. Lưới 2 cột x 2 hàng đúng thứ tự sơ đồ, bốn khung cùng cỡ người, ảnh vuông, nền xám trơn #808080, không kẻ ô, không bóng đổ, không hiệu ứng, không chạm mép ô.
 ```
