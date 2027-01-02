@@ -23,6 +23,8 @@ Vật cảnh (nhà, mộ, quan tài, cỏ) thuộc bộ 1 nhưng CỐ Ý viền 
 
 **Dấu vết trận mạc và thời gian (chủ game 02/01/2027):** mẫu mới từ nay, con nào từng chinh chiến hoặc đã cũ thì phải có dấu vết: giáp vỡ, vết chém, tà thủng, vải rách, đá mẻ, rêu, đồng xỉn; chọn thứ hợp lai lịch từng con. Vẽ 3 đến 5 dấu LỚN, hình rõ, thấy được ở cỡ trong trận; không rải vết xước li ti (phạm luật không vân vụn). Dấu vết là một phần nhận dạng: khung nào cũng đúng chỗ, đúng số lượng, và phải ghi vào phần NHẬN DẠNG của prompt. Mẫu: `nguon/quai_moi/net_moi/thu_linh.png`.
 
+**Bài học 02/01, tấm khung Hung Thi đầu tiên bị loại** (`hung_thi_khung_lech_mau.png`): cỡ các khung đều nhau nhưng thành con khác: hai tay đổi bên, tim thành hình lá bài, hai giáp vai, mất xích chéo. Từ nay: prompt khung phải có khối KHÓA BÊN (trái phải theo tấm ảnh); mỗi ảnh chỉ một tấm, cấm gộp; đo đều nhau CHƯA đủ, phải đặt cạnh mẫu đối chiếu từng món nhận dạng trước, rồi mới đo cỡ.
+
 ## CỬA CUỐI, chống remake lần nữa: CẢNH MẪU trước khi vẽ khung hàng loạt
 Vẽ dáng mẫu cả 7 con trong game cùng Hung Thi rồi dựng thành một ảnh trận thật: đúng map, đúng cỡ, có main, hiệu ứng, HUD, cỡ điện thoại. Chủ game gật CẢNH đó thì mới khóa và vẽ khoảng 104 khung. Không gật thì chỉ mất mấy hình mẫu.
 
