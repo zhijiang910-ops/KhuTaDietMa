@@ -89,13 +89,13 @@ Cỡ đầu và người bằng ảnh 1, cúi hay quỵ không vẽ nhỏ lại.
 Vẽ xong tự kiểm từng khung: tay là xương hay tay người; vuốt đỏ đủ 5, 5, 5, 5. Sai thì vẽ lại.
 ```
 
-## Tấm 6: Tự xé bùa (3 ảnh)
+## Tấm 6: Tự xé bùa (4 ảnh, ảnh 4 = bàn tay nhón hai ngón, chủ game chụp, KHÔNG để trong repo)
 ```
-Ảnh 1 là tấm khung ĐÃ ĐẠT của "Huyết Thi Vương" trong game tôi. Ảnh 2 là bàn tay của nó phóng to: bên trái là TAY VUỐT, bên phải là TAY THƯỜNG. Ảnh 3 là mặt thật của nó dưới lá bùa. Khung 2, 3, 4 chép đúng cái đầu này: mũ, hai mẩu bùa vàng còn dính, mắt đỏ, hàm sọ. Vẽ MỘT ảnh mới gồm 4 khung: tự tay xé lá bùa trên mặt. Đúng nhân vật, đúng cỡ, đúng nét, đúng màu, đúng lưới 2 cột x 2 hàng của ảnh 1. Không thiết kế lại.
+Ảnh 1 là tấm khung ĐÃ ĐẠT của "Huyết Thi Vương" trong game tôi. Ảnh 2 là bàn tay của nó phóng to: bên trái là TAY VUỐT, bên phải là TAY THƯỜNG. Ảnh 3 là mặt thật của nó dưới lá bùa. Khung 2, 3, 4 chép đúng cái đầu này: mũ, hai mẩu bùa vàng còn dính, mắt đỏ, hàm sọ. Ảnh 4 là DÁNG TAY cầm lá bùa: ngón cái và ngón trỏ nhón lại, ba ngón kia xòe ra. Chỉ lấy dáng, KHÔNG lấy da thịt: vẽ bằng ngón xương như ảnh 2. Vẽ MỘT ảnh mới gồm 4 khung: tự tay xé lá bùa trên mặt. Đúng nhân vật, đúng cỡ, đúng nét, đúng màu, đúng lưới 2 cột x 2 hàng của ảnh 1. Không thiết kế lại.
 
 HAI BÀN TAY LÀ XƯƠNG, đây là điều quan trọng nhất. Ngón là các ĐỐT XƯƠNG thon dài nối nhau, vạch khớp tối giữa các đốt, khe đen hở giữa các ngón, cổ tay gầy, đúng như ảnh 2. Gập hay siết vẫn là xương, gãy góc ở từng khớp.
 CẤM: ngón tròn mập, lòng bàn tay có thịt, nắm đấm tròn như tay người, nếp da. Luôn nhìn thấy MU bàn tay hoặc cạnh bàn tay, không phơi lòng bàn tay.
-TAY VUỐT (bên PHẢI ảnh): to, năm ngón, đầu ngón nào nhìn thấy là đầu ngón đó có một vuốt đỏ sẫm cong nhọn.
+TAY VUỐT (bên PHẢI ảnh): to, năm ngón, mỗi đầu ngón một vuốt đỏ sẫm cong nhọn. Cả 4 khung đều thấy đủ 5 vuốt.
 TAY THƯỜNG (bên TRÁI ảnh): nhỏ hơn, năm ngón xương trơn, không vuốt đỏ. Hai tay không đổi bên.
 
 GIỮ ĐỦ: mũ vành xương mẻ một chỗ, đầu lâu và tua đỏ bay về TRÁI, áo đỏ viền hồi văn, yếm đen hoa văn tròn, HAI vạt màu xương dưới yếm, hài đế trắng. Mặt quay PHẢI.
@@ -103,10 +103,10 @@ LÁ BÙA 敕令: khung 1 còn dán trên mặt nên KHÔNG thấy mắt. Từ kh
 Cỡ đầu và người bằng ảnh 1, cúi hay quỵ không vẽ nhỏ lại. Mặt đất cùng một đường ở mỗi hàng, không chạm mép ô. Nền xám trơn #808080, không kẻ ô, không bóng đổ, không hiệu ứng ngoài than và tro.
 
 4 KHUNG:
-(1) chộp bùa: hai chân đứng yên, tay vuốt đưa lên mặt, bốn ngón xương co gập, vuốt cắm xuyên giấy, giấy nhăn quanh đầu vuốt. Ngón cái khuất sau lá bùa nên CHỈ THẤY 4 VUỐT.
-(2) giật ra: tay vuốt giật lá bùa sang PHẢI, ngang đầu. Bàn tay khép lại như càng gắp: bốn ngón xương ở một bên, ngón cái ở bên kia, kẹp chặt lá bùa nhàu nát ở giữa. Các ngón dài bằng nhau, khe hở giữa các ngón thấy giấy vàng. Đầu ngửa, miệng gầm.
-(3) bóp cháy: vẫn bàn tay càng gắp đó, siết chặt hơn. Lá bùa đã cháy ĐEN thành tro, than hồng đỏ lọt qua khe giữa các đốt xương, vụn tro bay lên. Không còn giấy vàng.
+(1) nhón bùa: hai chân đứng yên, tay vuốt đưa lên trước mặt, dáng tay như bên TRÁI ảnh 4. Đầu vuốt ngón cái và ngón trỏ kẹp mép DƯỚI lá bùa còn dán trên mặt, ba ngón kia xòe ra, không che lá bùa.
+(2) xé ra: tay vuốt giật sang PHẢI, ngang đầu, dáng tay như bên PHẢI ảnh 4. Lá bùa nhỏ bị kẹp giữa HAI ĐẦU VUỐT ngón cái và ngón trỏ, rủ xuống và phất nhẹ, mép trên rách. Ba ngón kia xòe. Đầu ngửa, miệng gầm.
+(3) bùa cháy: y dáng tay khung 2. Lá bùa kẹp giữa hai đầu vuốt đã cháy ĐEN gần hết thành tro, mép còn than hồng đỏ, vụn tro bay lên. Không còn giấy vàng.
 (4) bung sức: hai tay dang rộng, mu bàn tay quay về người xem, ngón xương co quắp như chân chim ưng, vài vụn tro rơi, miệng há hết cỡ.
 
-Vẽ xong tự kiểm từng khung: tay là xương hay tay người; vuốt đỏ đủ 4, 5, 5, 5. Sai thì vẽ lại.
+Vẽ xong tự kiểm từng khung: tay là xương hay tay người; vuốt đỏ đủ 5, 5, 5, 5. Sai thì vẽ lại.
 ```
