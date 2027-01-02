@@ -1,9 +1,9 @@
 # PROMPT VFX PHỤC MA, NÉT TÔ MẢNG (sinh từ cong_cu/claude/phuc_ma/trang_prompt_vfx.py)
 Ảnh 1 mọi tờ: `CHUAN_VFX.png` (chủ game chốt 02/01/2027).
 
-## 1. X · cột lửa, lưỡi lửa, khói (Ảnh 2: `vfx_mau/H_dang_X_lua.png`)
+## 1. X · lưỡi lửa kẽ đất, khói (Ảnh 2: `vfx_mau/H_dang_X_lua.png`)
 ```
-Vẽ MỘT tờ hiệu ứng lửa và khói, 4 cột đều nhau. Nửa trên tờ là hàng 1 (ô cao gấp đôi bề ngang). Nửa dưới chia đôi thành hàng 2 và hàng 3 (ô vuông).
+Vẽ MỘT tờ hiệu ứng lửa và khói, lưới 4 cột x 2 hàng, mỗi ô 313 x 627.
 
 ẢNH 1 là CHUẨN NÉT DUY NHẤT: tờ bàn tay đại chiêu đã vào game. Tờ mới phải trông như cùng người đó vẽ tiếp: cùng viền, cùng cách tô mảng, cùng lửa. Không vẽ lại bàn tay trong Ảnh 1.
 ẢNH 2 chỉ để lấy DÁNG, THỨ TỰ KHUNG, VỊ TRÍ trong ô. KHÔNG chép cách tô của Ảnh 2 (phát sáng mờ, sợi li ti).
@@ -11,10 +11,10 @@ NÉT LỬA như lửa quanh bàn tay ở Ảnh 1: viền nâu đỏ sẫm #4A140
 CẤM: quầng sáng, khói nhòe, chuyển màu mịn, trong suốt, sợi li ti, trắng lóa, bóng đổ, đầu tròn phồng.
 NỀN xanh lá phẳng #00B140 toàn tờ, kể cả khe hở trong hình. Ảnh vuông 1254 x 1254. Mỗi hình cách mép ô ít nhất 20 px, không chạm ô bên, đúng cỡ và chỗ trong ô như Ảnh 2. Không người, không chữ số, không khung, không kẻ lưới.
 
+Trong Ảnh 2 chỉ xem hai hàng dưới (lưỡi lửa mảnh và khói), bỏ qua hàng cột lửa to.
 Mỗi hàng 4 khung trái sang phải là một chuyển động liền, chân hình nằm giữa đáy ô.
-Hàng 1, CỘT LỬA bốc thẳng đứng: (1) vừa bùng, thấp (2) cao nhất, gần hết ô, thân xoắn, quấn một dải xanh ngọc (3) thấp lại, xòe nhiều lưỡi (4) đứt thành vài lưỡi nhọn bay lên.
-Hàng 2, LƯỠI LỬA MẢNH bốc từ kẽ đất: (1) nhú lên (2) dài nhất, uốn chữ S (3) rời đất bay lên (4) còn hai ba mảnh nhọn.
-Hàng 3, KHÓI THAN vẽ bằng mảng đặc có viền như lửa, KHÔNG nhòe, màu #5A5460, #3E3946, #28242F, viền #16131B: (1) làn nhỏ (2) cuộn lên uốn cong, đầu có một hai cuộn xoắn (3) to nhất, bắt đầu rách (4) vài mảnh khói nhọn rời.
+Hàng 1, LƯỠI LỬA MẢNH bốc từ kẽ đất: (1) nhú lên (2) dài nhất, uốn chữ S (3) rời đất bay lên (4) còn hai ba mảnh nhọn.
+Hàng 2, KHÓI THAN vẽ bằng mảng đặc có viền như lửa, KHÔNG nhòe, màu #5A5460, #3E3946, #28242F, viền #16131B: (1) làn nhỏ (2) cuộn lên uốn cong, đầu có một hai cuộn xoắn (3) to nhất, bắt đầu rách (4) vài mảnh khói nhọn rời.
 
 TỰ KIỂM TRƯỚC KHI XUẤT: cùng nét với Ảnh 1 chưa? Lửa có giống lửa quanh bàn tay ở Ảnh 1 không? Viền có liền và khép kín không? Có chỗ nào mờ hay phát sáng không? Đủ số ô, đúng vị trí chưa? Sai thì sửa rồi mới xuất.
 ```
