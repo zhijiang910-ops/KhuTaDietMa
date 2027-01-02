@@ -22,10 +22,12 @@ if __name__=='__main__':
         lo,hi=min(x[k] for x in a),max(x[k] for x in a);kq='' if k in('dam','sang') else ('PASS' if lo*.75<=b[k]<=hi*1.35 else 'FAIL')
         print(f'{t}: {b[k]:.1f}  | main {a[0][k]:.1f}, cương thi {a[1][k]:.1f}  {kq}')
     if len(sys.argv)>6:
-        y0,y1,y2=map(float,sys.argv[4:7]);p=(y1-y0)/(y2-y0)*100;print(f'Đầu/cao: {p:.0f}%','PASS' if 33<=p<=41 else 'FAIL')
+        y0,y1,y2=map(float,sys.argv[4:7]);p=(y1-y0)/(y2-y0)*100;print(f'Đầu/cao: {p:.0f}%','PASS' if 33<=p<=41 else 'FAIL',f'| đầu ở cỡ trận {(y1-y0)*co[ten]["cao"]/tach(f).height:.0f} px, main 32 px')
     else:print('Đầu/cao: UNVERIFIED (đưa y đỉnh sọ, cằm, đế)')
-    F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',22);B=Image.new('RGB',(3400,1500),(150,)*3);d=ImageDraw.Draw(B);x=30
-    for t,j,c in(('MAIN',M,co['main']['cao']),('CON MỚI',i,co[ten]['cao']),('CƯƠNG THI',C,co['cuong_thi']['cao'])):
-        q=j.resize((int(j.width*720/j.height),720),3);B.paste(q,(x,50),q);d.text((x,14),f'{t} ({c}px)',font=F,fill=0)
-        z=j.resize((max(1,int(j.width*c/j.height)),c),3);z=z.resize((z.width*3,z.height*3),3);B.paste(z,(x,1480-z.height),z);x+=max(q.width,z.width)+50
-    d.line((0,50+.36*720,x,50+.36*720),fill=(0,220,220),width=2);B.crop((0,0,x,1500)).save(ra);print('MỞ ẢNH RA XEM:',ra)
+    # LUẬT CHỦ GAME 02/01: so với main thì mọi con phải về đúng cỡ quy ước (co.json), cấm kéo cao bằng nhau
+    L=[('MAIN',M,co['main']['cao']),('CON MỚI',i,co[ten]['cao']),('CƯƠNG THI',C,co['cuong_thi']['cao'])];k=900/max(c for _,_,c in L)
+    F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',22);B=Image.new('RGB',(3400,1600),(150,)*3);d=ImageDraw.Draw(B);x=30
+    for t,j,c in L:
+        q=j.resize((int(j.width*c*k/j.height),int(c*k)),3);B.paste(q,(x,960-q.height),q);d.text((x,14),f'{t} {c}px = {c/co["main"]["cao"]:.2f} main',font=F,fill=0)
+        z=j.resize((max(1,int(j.width*c/j.height)),c),3);z=z.resize((z.width*3,z.height*3),3);B.paste(z,(x,1580-z.height),z);x+=max(q.width,z.width,330)+50
+    d.line((0,960-105*k,x,960-105*k),fill=(0,200,200),width=2);B.crop((0,0,x,1600)).save(ra);print('MỞ ẢNH RA XEM:',ra)
