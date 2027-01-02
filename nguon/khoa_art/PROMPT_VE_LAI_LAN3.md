@@ -1,5 +1,5 @@
 # VẼ LẠI HẾT QUÁI MAP 1, LẦN 3 (02/01/2027)
-Chuẩn: main + cương thi (Ảnh A). Ảnh kèm: `ve_lai_lan3/` (dựng bằng `anh_kem_lan3.py`). Mỗi con một cuộc trò chuyện MỚI. Chấm: `cham_quai.py`. Mỗi prompt = KHỐI CHUNG + khối của con đó.
+Chuẩn nét: main + tiểu cương thi mới (Ảnh A). Mẫu quái cũ ĐÃ XÓA, vẽ mới từ chữ, KHÔNG kèm hình quái cũ. Ảnh kèm: `ve_lai_lan3/`. Mỗi con một cuộc trò chuyện MỚI, prompt = KHỐI CHUNG + khối con đó. Chấm: `cham_quai.py`.
 
 ## KHỐI CHUNG
 ```
@@ -20,65 +20,93 @@ Toàn thân nhìn nghiêng ba phần tư, quay sang PHẢI, không chạm mép �
 ```
 
 ## 1. KẺ DẮT XÁC
-Kèm theo thứ tự: A_MASTER, B_ke_dat_xac
+Ảnh kèm: A_MASTER, B_khung_ke_dat_xac
 ```
 NHÂN VẬT: KẺ DẮT XÁC, xác sống già dắt bầy cương thi bằng tiếng chuông. Quái lớn.
-Ảnh B là thiết kế cũ của đúng con này. Giữ dáng, trang phục, màu chủ đạo của Ảnh B; bỏ cách tô phẳng và nhạt của nó, tô lại theo Ảnh A.
-GIỮ: lưng khom, đầu chúi trước vai; tóc đen rối lọn to; mặt sọ xám xanh, hốc mắt đen, mắt sáng xanh ngọc, miệng nhe răng; áo đỏ nâu sẫm rách, đai buộc giữa bụng có dải vải rủ; ống chân quấn vải, chân trần; một tay buông trước người, tay kia cầm quai chuông đồng to.
-CHỈNH: chuông đồng cùng chất với găng của võ sĩ. Gấu áo rách thành 5 tới 6 mảng nhọn to, không vụn.
+Ảnh B là KHUNG THÂN bằng khối màu. Theo đúng cỡ đầu, bề rộng vai, độ dài tay chân và dáng đứng của khung. Chỉ lấy khối, không vẽ lại con búp bê, không lấy màu của nó.
+THIẾT KẾ:
+- Lưng khom, đầu chúi trước vai.
+- Tóc đen rối chia lọn to. Mặt sọ xám xanh, hốc mắt đen, mắt sáng xanh ngọc, miệng há nhe răng.
+- Áo vải đỏ nâu sẫm rách, gấu áo thành 5 tới 6 mảng nhọn to. Đai buộc giữa bụng có dải vải rủ xuống.
+- Ống chân quấn vải, chân trần to.
+- Một tay buông trước người. Tay phía trước cầm quai một cái chuông đồng to bằng nửa đầu, đồng cùng chất với găng của võ sĩ.
+MÀU: đỏ nâu sẫm, xám xanh, đen, một điểm đồng ở chuông.
 ```
 
 ## 2. MA NỮ
-Kèm theo thứ tự: A_MASTER, B_ma_nu
+Ảnh kèm: A_MASTER
 ```
 NHÂN VẬT: MA NỮ, oan hồn áo tang bay là là. Quái lớn.
-Ảnh B là thiết kế cũ của đúng con này. Giữ dáng, trang phục, màu chủ đạo của Ảnh B; bỏ cách tô phẳng và nhạt của nó, tô lại theo Ảnh A.
-GIỮ: không có chân, thân dưới là vạt áo kéo đuôi ra sau bên trái; tóc đen rất dài bay ngược ra sau thành 5 tới 6 lọn to; mặt nhợt xám xanh, mắt sáng xanh lục, miệng há thét; áo tang trắng ngà cũ rách; hai tay chìa tới trước, ngón cong như vuốt.
-CHỈNH: đầu to hơn Ảnh B cho đúng 36% chiều cao hình tính từ đỉnh sọ tới chót áo. Cánh tay ngắn và dày hơn. Đuôi áo gom thành 4 tới 5 dải to.
+THIẾT KẾ:
+- Không có chân. Thân dưới là vạt áo kéo đuôi ra sau về bên trái, chia 4 tới 5 dải to nhọn.
+- Chiều cao hình tính từ đỉnh sọ tới chót áo, đầu chiếm 36% của khoảng đó.
+- Người nghiêng lao tới trước. Hai tay chìa ra, ngắn và dày, ống tay áo rộng, ngón cong như vuốt.
+- Tóc đen rất dài bay ngược ra sau, chia 5 tới 6 lọn to.
+- Mặt xám nhợt, hốc mắt đen, mắt sáng xanh lục, miệng há thét.
+- Áo tang trắng ngà cũ, cổ chéo, đai vải nâu sẫm.
+MÀU: trắng ngà ố, đen, xám nhợt, một điểm xanh lục ở mắt.
 ```
 
 ## 3. NGƯỜI GIẤY
-Kèm theo thứ tự: A_MASTER, B_nguoi_giay
+Ảnh kèm: A_MASTER
 ```
 NHÂN VẬT: NGƯỜI GIẤY, búp bê giấy đốt cho người chết, bị nhập hồn. Quái nhỏ.
-Ảnh B là thiết kế cũ của đúng con này. Giữ dáng, trang phục, màu chủ đạo của Ảnh B; bỏ cách tô phẳng và nhạt của nó, tô lại theo Ảnh A.
-GIỮ: đầu to nghiêng về một bên; tóc đen cắt ngang trán, búi nhỏ trên đỉnh buộc dây đỏ; mặt giấy trắng ngà, hai má tròn đỏ, hốc mắt đen với chấm sáng xanh lục, miệng cười đỏ kéo tới má; áo giấy trắng ngà xòe, viền và đai đỏ; hai lỗ thủng ở vạt áo lộ nan tre; bàn tay và chân bằng nan tre.
-CHỈNH: thân và áo phải quay sang phải cùng mặt, không đứng thẳng mặt trước. Giấy có nếp gấp to và vân giấy nhẹ, ố vàng ở mép. Đầu cao 38 tới 40% vì là búp bê trẻ con.
+THIẾT KẾ:
+- Búp bê trẻ con: đầu cao 38 tới 40% cả người, nghiêng về một bên.
+- Tóc đen cắt ngang trán, búi nhỏ trên đỉnh buộc dây đỏ.
+- Mặt giấy trắng ngà, hai má tròn đỏ, hốc mắt đen với một chấm sáng xanh lục, miệng cười đỏ kéo tới má.
+- Áo giấy trắng ngà xòe như cái chuông, viền và đai đỏ, nếp gấp giấy to, mép ố vàng. Một lỗ thủng lớn ở vạt áo lộ nan tre.
+- Bàn tay và chân bằng nan tre, khớp tròn, chân ngắn.
+- Hai tay dang thấp cứng đơ như con rối. Thân và áo quay sang phải cùng mặt, không đứng thẳng mặt trước.
+MÀU: trắng ngà, đỏ trầm, đen, vàng tre.
 ```
 
 ## 4. VẠI MA
-Kèm theo thứ tự: A_MASTER, B_vai_ma
+Ảnh kèm: A_MASTER
 ```
-NHÂN VẬT: VẠI MA, cái vại sành đựng cốt bị quỷ chiếm. Quái nhỏ. Con này không có đầu riêng: thân vại là đầu, bỏ qua mục 1 về cỡ đầu.
-Ảnh B là thiết kế cũ của đúng con này. Giữ dáng, trang phục, màu chủ đạo của Ảnh B; bỏ cách tô phẳng và nhạt của nó, tô lại theo Ảnh A.
-GIỮ: vại sành nâu bụng tròn, miệng vại dày có vết nứt, hai quai; lỗ vỡ to giữa bụng vại lộ ánh xanh lục với một mắt tròn và hàm răng nhọn; hai tay quỷ xanh lục thò ra hai bên; hai chân ngắn to bằng đất nung.
-CHỈNH: cái mặt trong lỗ vỡ lệch sang phải theo hướng nhìn. Ánh xanh chỉ nằm trong lỗ vỡ, không tỏa ra ngoài. Sành có vân đất và 3 tới 4 vết nứt to. Tay chân mập, bàn tay to.
+NHÂN VẬT: VẠI MA, vại sành đựng cốt bị quỷ chiếm. Quái nhỏ. Con này không có đầu riêng, cái vại chính là đầu, nên bỏ qua cỡ đầu ở mục 1.
+THIẾT KẾ:
+- Vại sành nâu bụng tròn, chiếm khoảng 70% chiều cao. Miệng vại dày có một vết nứt to, hai quai hai bên.
+- Giữa bụng vại một lỗ vỡ lớn, lệch sang phải theo hướng nhìn. Trong lỗ tối có ánh xanh lục, một con mắt tròn và hàm răng nhọn. Ánh xanh chỉ nằm trong lỗ.
+- Hai tay quỷ xanh lục thò ra hai bên vại, ngắn, mập, bàn tay to.
+- Hai chân đất nung ngắn to, đứng dang.
+- Sành có vân đất, thêm 3 vết nứt to.
+MÀU: nâu đất nung, xanh lục trầm.
 ```
 
 ## 5. SƯ TỬ ĐÁ
-Kèm theo thứ tự: A_MASTER, B_su_tu_da
+Ảnh kèm: A_MASTER
 ```
-NHÂN VẬT: SƯ TỬ ĐÁ, tượng đá gác cổng nghĩa địa sống dậy. Quái bốn chân, cỡ nhỏ. Bỏ qua mục 1: con này đầu và bờm chiếm khoảng nửa bề cao, chân ngắn to.
-Ảnh B là thiết kế cũ của đúng con này. Giữ dáng, trang phục, màu chủ đạo của Ảnh B; bỏ cách tô phẳng và nhạt của nó, tô lại theo Ảnh A.
-GIỮ: dáng bốn chân hạ thấp sắp vồ, mặt quay phải; bờm cuộn xoáy to; đuôi cuộn tròn; mắt sáng xanh lục, miệng nhe nanh; vòng cổ dây thừng đỏ đeo MỘT quả chuông đồng tròn; mảng rêu xanh trên lưng.
-CHỈNH: đá xám ngả nâu ấm để hợp màu với võ sĩ, tách khỏi nền. Có vân đá to, 3 tới 4 vết mẻ lớn. Đủ bốn chân.
+NHÂN VẬT: SƯ TỬ ĐÁ, tượng sư tử đá kiểu Trung Hoa gác cổng nghĩa địa, sống dậy. Quái nhỏ, bốn chân. Bỏ qua tỉ lệ người ở mục 1: đầu và bờm chiếm khoảng nửa bề cao, chân ngắn to.
+THIẾT KẾ:
+- Hạ thấp mình sắp vồ, quay sang phải, thấy đủ bốn chân, bàn chân to có vuốt.
+- Bờm đá thành các xoắn ốc tròn to. Đuôi đá cuộn một vòng lớn.
+- Mày cau, mắt sáng xanh lục, miệng nhe nanh.
+- Vòng cổ dây thừng đỏ trầm đeo MỘT quả chuông đồng tròn.
+- Đá có vân to, 3 vết mẻ lớn, một mảng rêu trên lưng.
+MÀU: đá xám ngả nâu ấm, sáng tối rõ để tách khỏi nền xám; đỏ trầm, đồng, rêu.
 ```
 
 ## 6. THỦ LĨNH ÂM BINH
-Kèm theo thứ tự: A_MASTER, B_thu_linh, C_khung_thu_linh
+Ảnh kèm: A_MASTER, B_khung_thu_linh
 ```
 NHÂN VẬT: THỦ LĨNH ÂM BINH, tướng lính chết trận dẫn đầu toán âm binh. Thủ lĩnh.
-Ảnh C là KHUNG THÂN bằng khối màu. Theo đúng cỡ đầu, bề rộng vai, độ dài tay chân và dáng đứng của khung. Chỉ lấy khối, không vẽ lại con búp bê, không lấy màu của nó.
-Ảnh B là thiết kế trang phục. Lấy món đồ của Ảnh B, nhưng thân hình của Ảnh B còn đầu nhỏ, người cao: bỏ thân đó, dùng thân của Ảnh C.
-GIỮ: nón lá rộng có chóp; tóc đen dài xõa; mặt sọ xám, mắt sáng vàng xanh, miệng nhe răng, chòm râu nhỏ; khăn quàng đỏ; giáp vai và giáp váy sắt xám viền đồng; đai da khóa đồng tròn; vạt đỏ rách; ủng da quấn dây; thương dài mũi sắt, tua đỏ; dải khăn đỏ rách bay sau đầu.
-CHỈNH: nón đội trên sọ, sọ tới cằm vẫn đủ 36%. Bớt đồ: mỗi mảnh giáp tối đa một đinh tán, cán thương chỉ hai vòng đồng. Nắm tay to như khung. Cán thương thẳng tuyệt đối từ đầu tới cuối.
+Ảnh B là KHUNG THÂN bằng khối màu. Theo đúng cỡ đầu, bề rộng vai, độ dài tay chân và dáng đứng của khung. Chỉ lấy khối, không vẽ lại con búp bê, không lấy màu của nó.
+THIẾT KẾ:
+- Nón lá rộng có chóp, đội trên sọ, vành mẻ một chỗ. Sọ tới cằm vẫn đủ 36%, nón nằm ngoài số đó.
+- Tóc đen dài xõa hai bên. Mặt sọ xám, hốc mắt đen, mắt sáng xanh lục, miệng nhe răng, chòm râu ngắn.
+- Khăn quàng đỏ trầm quanh cổ, một dải khăn rách bay ra sau.
+- Giáp sắt xám viền đồng: hai miếng vai to, ba miếng váy giáp to. Mỗi miếng tối đa một đinh tán. Đai da khóa đồng tròn.
+- Vạt áo đỏ rách dưới váy giáp, quần phồng, ủng vải quấn dây.
+- Tay phía sau cầm thương dựng đứng: mũi sắt to, chùm tua đỏ, cán gỗ trơn hai vòng đồng, thẳng tuyệt đối từ đầu tới cuối. Tay phía trước nắm đấm to.
+MÀU: sắt xám, đồng, đỏ trầm, nâu, màu rơm.
 ```
 
 ## 7. HUNG THI
-Kèm theo thứ tự: A_MASTER, C_khung_hung_thi
+Ảnh kèm: A_MASTER, B_khung_hung_thi
 ```
 NHÂN VẬT: HUNG THI, xác chết khổng lồ bật nắp quan tài chui lên. Thủ lĩnh bãi tha ma.
-Ảnh C là KHUNG THÂN bằng khối màu. Theo đúng cỡ đầu, bề rộng vai, độ dài tay chân và dáng đứng của khung. Chỉ lấy khối, không vẽ lại con búp bê, không lấy màu của nó. Khối tối sau lưng là quan tài, khối tối ở tay phải là nắp quan tài, hai khối tròn vàng là nắm đấm.
+Ảnh B là KHUNG THÂN bằng khối màu. Theo đúng cỡ đầu, bề rộng vai, độ dài tay chân và dáng đứng của khung. Chỉ lấy khối, không vẽ lại con búp bê, không lấy màu của nó. Khối tối sau lưng là quan tài, khối tối ở tay phải là nắp quan tài, hai khối tròn vàng là nắm đấm.
 THIẾT KẾ:
 - Lưng cõng nửa cỗ quan tài gỗ mục vỡ, ván gãy chìa nhọn sau đầu, hai dây thừng to buộc chéo ngực.
 - Cánh tay phía trước đeo tấm nắp quan tài làm khiên, mép mẻ, bốn đinh to.
@@ -89,11 +117,10 @@ MÀU: gỗ nâu mục, da xám xanh, vải ngà, chút rêu. Không đỏ, khôn
 ```
 
 ## 8. HUYẾT THI VƯƠNG
-Kèm theo thứ tự: A_MASTER, B_thi_vuong_mon, C_khung_thi_vuong
+Ảnh kèm: A_MASTER, B_khung_thi_vuong
 ```
 NHÂN VẬT: HUYẾT THI VƯƠNG, vua cương thi của Hoang Thôn. Trùm to nhất.
-Ảnh C là KHUNG THÂN bằng khối màu. Theo đúng cỡ đầu, bề rộng vai, độ dài tay chân và dáng đứng của khung. Chỉ lấy khối, không vẽ lại con búp bê, không lấy màu của nó.
-Ảnh B chỉ là hai MÓN ĐỒ nhận dạng: cái mũ và bàn tay quỷ. Lấy ý, vẽ lại bằng nét của Ảnh A, bớt chi tiết.
+Ảnh B là KHUNG THÂN bằng khối màu. Theo đúng cỡ đầu, bề rộng vai, độ dài tay chân và dáng đứng của khung. Chỉ lấy khối, không vẽ lại con búp bê, không lấy màu của nó.
 THIẾT KẾ:
 - Mũ quan vành loe đen viền ngà; trên mũ một đầu lâu nhỏ, từ đó cong ra sau một cuống đốt xương, cuối là chùm tua đỏ sẫm. Mũ nằm ngoài 36% của đầu.
 - Mặt to rõ: da xám nhợt, hốc mắt đen, mắt đỏ sáng, miệng có nanh. Lá bùa vàng chữ đỏ 敕令 dán từ vành mũ che một bên mặt, vẫn thấy một mắt và miệng.
