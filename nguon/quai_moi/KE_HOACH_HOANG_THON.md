@@ -83,6 +83,6 @@ Map 1 chốt 5 quái thường + Thủ Lĩnh + trùm. Đèn Lồng Ma và Ván Q
 
 ## 02/01/2027 · Đổi vai map 1 theo đề xuất 1 (chủ game đề xuất, Claude phản biện và chọn; CHƯA sửa code)
 - **Trùm ải 5 = Huyết Thi Vương** (áo bào đỏ), ~220 px. Chiêu dự kiến: huyết trảo quét ngang, địa trảo (vuốt trồi dưới chân người chơi), 70% máu gọi hai quan tài, 40% bùa cháy lộ mặt. Đòn phun máu + vũng: Claude đề nghị trả về cho nó, CHỜ CHỦ GAME CHỐT (trước đó chủ game nói để dành Tứ Tổ).
-- **Thủ lĩnh ải 4 = Hung Thi Tướng Quân**, ~160 px, hai đòn: ủi vai (đâm vật cản thì choáng), vươn vuốt nện đất có VFX. Khung rút còn 16.
+- **Thủ lĩnh ải 4 = Hung Thi Tướng Quân**, ~160 px, chỉ thu nhỏ bằng code, KHÔNG vẽ lại (đầu ~48 px, viền 1,9 px, ảnh `khoa_art/co_map1.png`), hai đòn: ủi vai (đâm vật cản thì choáng), vươn vuốt nện đất có VFX. Khung rút còn 16.
 - **Âm Binh Thương** (mẫu Thủ Lĩnh cũ, giữ cờ) = quái thường đâm tầm dài, ~105 px, từ ải 3, dùng lại ở map khác và Địa Ngục (chủ game 02/01).
 - Map 2 giữ trùm Huyết Nhục La Hán, không dùng cương thi. Số đều TẠM.
