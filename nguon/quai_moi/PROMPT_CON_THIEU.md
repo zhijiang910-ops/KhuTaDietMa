@@ -306,7 +306,18 @@ KHÔNG VƯỢT QUÁ: không giáp, không áo choàng, không vai sắt, không 
 Đúng hai tay, hai chân, đủ ngón. Không thêm vân li ti. Một nhân vật, trọn người kể cả lông công và móng tay, cách mép ít nhất 60 px. Ảnh vuông, độ phân giải cao nhất, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng, không chữ ngoài lá bùa.
 ```
 
-### 10i. THI QUAN THỦ LĨNH: ĐẠT (`THI_QUAN_CHOT.png` mới; bản đầu to cũ: `THI_QUAN_ban_tinh_anh.png`). Khung động tác, thay 10f
+### 10j. Thi Quan: phóng ĐẦU 18% trước khi vẽ khung (chủ game 02/01: đầu nhỏ hơn Tiểu Cương Thi) · chỉ kèm THI_QUAN_CHOT.png
+Đo ở cỡ trận (Tiểu 92 px / Thi Quan 150 px): đầu cả mũ cao 39 / 42, vành mũ rộng 36 / 34, mặt rộng 26 / 23. Đích: 50, 40, 27. Luật rút ra: cùng loài thì con bậc cao mặt không được nhỏ hơn con bậc thấp khi đặt đúng cỡ trận. Xong thì đo lại rồi đổi số đầu trong 10i (khoảng 108 px khi người cao 340).
+```
+Ảnh kèm là THI QUAN bạn vừa vẽ, tôi rất ưng. GIỮ NGUYÊN mọi thứ: gương mặt, mũ, bùa rách, cổ áo, áo quan, chuỗi hạt, tay, chân, dáng đứng, màu, nét vẽ, cách tô, khung hình. CHỈ sửa 2 chỗ:
+
+1. ĐẦU TO RA 18%: phóng đều cả khối đầu gồm mặt, tai, mũ quan, ngọc đỏ, mẩu bùa, gốc lông công. Cằm giữ nguyên chỗ, đầu to lên phía trên và ra hai bên, ngọc đỏ cao lên theo. Mặt to rõ, mắt đỏ to theo. Cổ dày theo một chút cho liền khối. Hai lông công giữ nguyên độ dài, không chạm mép ảnh. Vai, thân, tay, chân GIỮ NGUYÊN cỡ, không phóng theo, không thu nhỏ.
+2. ẤN ĐỒNG bên hông đang giống ổ khóa: đổi thành khối ấn vuông đặc, trên lưng có núm hình con thú nằm, dây đỏ buộc qua núm. Không có quai cong. Cỡ và chỗ treo giữ nguyên.
+
+Không đổi tư thế, không thêm chi tiết. Ảnh vuông, độ phân giải cao nhất, trọn người, nền xám trơn #808080, không bóng đổ, không khói, không hiệu ứng.
+```
+
+### 10i. THI QUAN THỦ LĨNH: KHUNG (làm 10j trước; `THI_QUAN_CHOT.png` mới; bản đầu to cũ: `THI_QUAN_ban_tinh_anh.png`). Khung động tác, thay 10f
 Đo: đầu 1/3,5; sáng 56 (Hung Thi 47, bản cũ 69); 150 px trong trận, rộng 114. Nó không còn bị bùa trấn nên BƯỚC ĐI chúi người, không nhảy như lính (khi ráp bỏ `nhip:'nhay'` ở `ET.tacvuong`). Ấn đồng đang giống ổ khóa, sửa luôn trong khung. Ba tấm x 6, tấm trước đạt mới vẽ tấm sau.
 Tấm 2: nhảy đè (lấy đà, trên không, đáp cắm vuốt) + cào quét (kéo tay ra sau, quét ngang, thu). Tấm 3: gọi lính (cúi, ngửa mặt gào giơ tay), trúng đòn, quỵ, đổ, đống áo.
 **Tấm 1, đứng và đi**
