@@ -25,12 +25,11 @@
     if (S.vimg || !S.on) return;
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_trung.webp?v=3112za';
-    var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=3112pm1';
+    var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=0201net';
     var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_ho.webp?v=2';
     var lc = S.lcimg = new Image(), lce = function () { if (pend) pend.delete(lc); }; if (pend) pend.add(lc); lc.onload = function () { S.lcok = true; lce(); }; lc.onerror = lce; lc.src = 'assets_v2/phuc_ma/vfx_x_lua.webp?v=1';
     var vg = S.vgimg = new Image(), vge = function () { if (pend) pend.delete(vg); }; if (pend) pend.add(vg); vg.onload = function () { S.vgok = true; vge(); }; vg.onerror = vge; vg.src = 'assets_v2/phuc_ma/vfx_x_vong.webp?v=1';
     var kh = S.khimg = new Image(), khe = function () { if (pend) pend.delete(kh); }; if (pend) pend.add(kh); kh.onload = function () { S.khok = true; khe(); }; kh.onerror = khe; kh.src = 'assets_v2/phuc_ma/vfx_x_khoi.webp?v=2';
-    var th = S.thimg = new Image(), the = function () { if (pend) pend.delete(th); }; if (pend) pend.add(th); th.onload = function () { S.thok = true; the(); }; th.onerror = the; th.src = 'assets_v2/phuc_ma/vfx_x_ra.webp?v=1';
     var h2 = S.hoimg = new Image(), h2e = function () { if (pend) pend.delete(h2); }; if (pend) pend.add(h2); h2.onload = function () { S.hoiok = true; h2e(); }; h2.onerror = h2e; h2.src = 'assets_v2/phuc_ma/vfx_x_hoi.webp?v=1';
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=0201net';
     var u = S.cimg = new Image(), uend = function () { if (pend) pend.delete(u); }; if (pend) pend.add(u); u.onload = function () { S.cok = true; uend(); }; u.onerror = uend; u.src = 'assets_v2/phuc_ma/vfx_c.webp?v=1';
@@ -125,10 +124,11 @@
     c.restore();
   }
   /* chính bàn chưởng vàng cháy rụi (cùng chỗ, cùng cỡ với khung cuối của bàn chưởng): khung 0 vàng -> 5 cháy đen -> rã từng mảng từ đầu ngón lên -> 15 tàn lửa. Nằm trên hố nên rã tới đâu lộ hố tới đó */
+  var TM = [3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8];/* 16 nấc cháy rụi -> ô của vfx_x.webp (3x3 ô 512: 0-3 giáng, 4 than, 5-7 vỡ dần, 8 mảnh vụn) */
   function tayThan(c, t, x, y) {
-    if (!S.thok || t < TT[0] || t >= TT[3]) return; var g0 = c.globalAlpha, q = t < TT[1] ? 5 * (t - TT[0]) / (TT[1] - TT[0]) : Math.min(15, 5 + 10 * (t - TT[1]) / (TT[2] - TT[1])), j = Math.floor(q), u = q - j, v = t > TT[2] ? (TT[3] - t) / (TT[3] - TT[2]) : 1;
-    var ve = function (i, a) { if (a > 0.01) { c.globalAlpha = g0 * a; c.drawImage(S.thimg, i % 4 * 448, (i >> 2) * 448, 448, 448, -XW * 0.5, -XW * 0.62, XW, XW); } };
-    c.save(); c.translate(x, y); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (t < 0.92) luaCoTay(c, t); ve(j, v); if (u > 0 && j < 15) ve(j + 1, u * v * 0.9); c.restore();
+    if (!S.xok || t < TT[0] || t >= TT[3]) return; var g0 = c.globalAlpha, q = t < TT[1] ? 5 * (t - TT[0]) / (TT[1] - TT[0]) : Math.min(15, 5 + 10 * (t - TT[1]) / (TT[2] - TT[1])), j = Math.floor(q), u = q - j, v = t > TT[2] ? (TT[3] - t) / (TT[3] - TT[2]) : 1;
+    var ve = function (i, a) { if (a > 0.01) { c.globalAlpha = g0 * a; i = TM[i]; c.drawImage(S.ximg, i % 3 * 512, (i / 3 | 0) * 512, 512, 512, -XW * 0.5, -XW * 0.62, XW, XW); } };
+    c.save(); c.translate(x, y); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; if (t < 0.92) luaCoTay(c, t); ve(j, v); if (u > 0 && j < 15 && TM[j + 1] !== TM[j]) ve(j + 1, u * v * 0.9); c.restore();
   }
   /* khói nhẹ bốc từ hố, chỉ khi bàn tay đã rụi gần hết và hố nguội dần */
   function khoi(c, t, x, y) {
