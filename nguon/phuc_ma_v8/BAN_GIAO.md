@@ -7,7 +7,8 @@ Nhánh `remake-2.0`. Không đẩy `main`, không gọi PixelLab, không tạo P
 - Âm Binh Thương: tấm đứng và đi bản 3 ĐẠT (đầu 40%, đổi chân rõ, vành nón mẻ một chỗ; giáo ô 3-5 ngắn 11% đã nối bằng code). Khung đứng của nó là mẫu mới `net_moi/thu_linh.png`, cỡ 128 cả mũi giáo = 120 tới chóp nón. Tấm đâm/chết ĐẠT, ĐỦ 12 khung. Lúc ráp: ô 2.1 thu 0,94, 2.4 thu ~0,94 (đo lại theo bề ngang nón), 2.2 và 2.3 thu 0,98; ô 2.6 mũi ủng lấn sang ô 2.5 khoảng 17 px nên cắt theo mảng liền, không cắt theo ô; đất 2.4-2.6 cao hơn 10-25 px; đã xóa bóng mềm dưới nón. Mảng liền sẽ gộp giáo nằm đất với xác: giữ cả hai. 
 - Người Giấy: 2 tấm vẽ theo mẫu áo bó cũ, LOẠI, chờ vẽ lại theo mẫu áo xòe.
 - Chủ game dặn: prompt ghi số đo theo quy ước; cỡ trong trận chỉnh bằng code sau khi có hình.
-- Còn chờ: Thi Vương lộ mặt, Hung Thi bước 2 (thử đổi sáng tối hai chân bằng code trước) và ủi vai.
+- Đổi chân bằng code XONG (`cong_cu/claude/phuc_ma/doi_chan.py`, gốc ở `_goc/`): Hung Thi khung 4 (chân trước tối), Kẻ Dắt Xác 5-6, Vại Ma 5-6. Thứ tự đi Hung Thi: 2, 3, 4, 3.
+- Chủ game chốt: ĐỦ CẢ BỘ rồi mới ráp. Còn chờ hình: Người Giấy 2 tấm, Thi Vương lộ mặt + tấm xé bùa (khung cũ dưới 40% máu ghép đầu bằng code), Hung Thi ủi vai. Âm Binh Thương có 3 bản tấm 2, dùng bản 1 (màu khớp tấm 1 nhất, tầm đâm dài nhất).
 
 ## ĐANG Ở ĐÂU (cuối phiên 31/12, phần này mới nhất, mâu thuẫn với dưới thì theo phần này)
 Bộ chiêu đã chốt và có trong game: 4 chủ động Q F C X, buff V, Lướt, đánh thường ABC, 5 nội tại. Không ấn (ấn của Mao Sơn). Hổ = biểu tượng, Liên Châu = dấu ấn; Q (xa) và C2 (gần) xài hết châu. Chi tiết ở cuối `BO_CHIEU_CHOT.md`.
