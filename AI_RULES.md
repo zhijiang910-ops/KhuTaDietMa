@@ -154,6 +154,8 @@ Viền sẫm liền nét, tô mảng 3 tông ranh giới sắc, lưỡi lửa co
 Tờ VFX nào về cũng phải soi PHÓNG TO cạnh găng và viền của main (không chỉ nhìn ảnh trận thu nhỏ), rồi mới phán. Loại ngay nếu: viền mỏng hoặc không đen ở vật đặc; kim loại bóng loáng, chuyển màu mịn; hoa văn khắc li ti; vệt sáng viền vàng quanh vật; lửa nhòe. Không nói "du di được". Vật có đồng thì prompt phải kèm `nguon/khoa_art/vfx_mau/P_net_dong_main.png` làm chuẩn. Tờ bị loại không vào game.
 ### ĐỔI NÉT KHÔNG ĐỔI THIẾT KẾ (chủ game mắng 02/01/2027)
 Vẽ lại VFX là đổi NÉT. Hình dáng, vật thể, ý nghĩa chiêu giữ như bản gốc trong game. Trước khi viết prompt phải đọc tên và mô tả chiêu. Muốn đổi thiết kế thì hỏi trước, không tự chế (đã sai: biến bàn tay Trấn Ngục Ấn thành vuốt hổ).
+### RÁP VFX PHẢI KIỂM LOGIC (chủ game 02/01/2027)
+Ráp hình mới xong phải đo, không chỉ nhìn: vùng hình trên đất trùng vùng gây sát thương, lúc hình chạm trùng lúc trừ máu, hình còn cháy thì còn gây cháy và tắt cùng nhau, hai hướng mặt, Tạm dừng đứng yên. Lệch thì chỉnh HÌNH cho khớp, không đổi số chiêu. Mẫu: thả quái sát trong và sát ngoài mép vùng, xem con nào mất máu.
 ### VFX ĐỂ CHATGPT VẼ, CLAUDE KHÔNG VẼ BẰNG CODE (chủ game mắng 02/01/2027)
 Cần hiệu ứng mới thì viết prompt cho ChatGPT, không tự vẽ bằng canvas, không làm "tạm". Code chỉ đặt, xoay, chạy khung, mờ dần hình đã vẽ.
 ### SO VỚI MAIN LUÔN ĐÚNG TỈ LỆ QUY ƯỚC (chủ game 02/01/2027)

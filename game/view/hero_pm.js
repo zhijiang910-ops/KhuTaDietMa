@@ -26,9 +26,9 @@
     var v = S.vimg = new Image(), vend = function () { if (pend) pend.delete(v); }; if (pend) pend.add(v);
     v.onload = function () { S.vok = true; vend(); }; v.onerror = vend; v.src = 'assets_v2/phuc_ma/vfx_trung.webp?v=3112za';
     var w = S.ximg = new Image(), wend = function () { if (pend) pend.delete(w); }; if (pend) pend.add(w); w.onload = function () { S.xok = true; wend(); }; w.onerror = wend; w.src = 'assets_v2/phuc_ma/vfx_x.webp?v=0201net2';
-    var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_ho.webp?v=2';
+    var g = S.gimg = new Image(), gend = function () { if (pend) pend.delete(g); }; if (pend) pend.add(g); g.onload = function () { S.gok = true; gend(); }; g.onerror = gend; g.src = 'assets_v2/phuc_ma/vfx_x_ho.webp?v=0201net2';
     var lc = S.lcimg = new Image(), lce = function () { if (pend) pend.delete(lc); }; if (pend) pend.add(lc); lc.onload = function () { S.lcok = true; lce(); }; lc.onerror = lce; lc.src = 'assets_v2/phuc_ma/vfx_x_lua.webp?v=1';
-    var vg = S.vgimg = new Image(), vge = function () { if (pend) pend.delete(vg); }; if (pend) pend.add(vg); vg.onload = function () { S.vgok = true; vge(); }; vg.onerror = vge; vg.src = 'assets_v2/phuc_ma/vfx_x_vong.webp?v=1';
+    var vg = S.vgimg = new Image(), vge = function () { if (pend) pend.delete(vg); }; if (pend) pend.add(vg); vg.onload = function () { S.vgok = true; vge(); }; vg.onerror = vge; vg.src = 'assets_v2/phuc_ma/vfx_x_vong.webp?v=0201net';
     var kh = S.khimg = new Image(), khe = function () { if (pend) pend.delete(kh); }; if (pend) pend.add(kh); kh.onload = function () { S.khok = true; khe(); }; kh.onerror = khe; kh.src = 'assets_v2/phuc_ma/vfx_x_khoi.webp?v=2';
     var h2 = S.hoimg = new Image(), h2e = function () { if (pend) pend.delete(h2); }; if (pend) pend.add(h2); h2.onload = function () { S.hoiok = true; h2e(); }; h2.onerror = h2e; h2.src = 'assets_v2/phuc_ma/vfx_x_hoi.webp?v=1';
     var h = S.himg = new Image(), hend = function () { if (pend) pend.delete(h); }; if (pend) pend.add(h); h.onload = function () { S.hok = true; hend(); }; h.onerror = hend; h.src = 'assets_v2/phuc_ma/vfx_q.webp?v=0201net';
@@ -108,9 +108,9 @@
   /* quái đứng sát: dời hình (tay + hố) ra xa người tối đa 62 px để không che nhân vật; vùng sát thương giữ nguyên */
   S.palmDx = function (HERO, P, x) { if (!S.xok || !S.active(HERO, P)) return 0; var d = x - P.x; return Math.max(0, Math.min(62, 150 - Math.abs(d))) * (Math.abs(d) < 8 ? (P.facing < 0 ? -1 : 1) : d < 0 ? -1 : 1); };
   /* lửa đỏ, lửa xanh bốc hơi nhẹ từ kẽ ngón và mép vết tay suốt lúc đất còn cháy. Mờ, mảnh, lệch nhịp; vết nguội thì thấp dần rồi tắt. HO: chỗ bốc (px từ điểm chạm) */
-  /* hố dùng ma trận KH (ô 768x512 -> px game quanh điểm chạm), chỉ LẬT GƯƠNG + phóng đều cho ngón cao thấp cùng bên với bàn chưởng vàng. Không bóp, không nghiêng (31/12 chủ game chê méo); TT: mốc bàn chưởng cháy rụi */
-  var KH = [-0.585, 0, 0, 0.585, 234, -146], TT = [0.80, 1.25, 2.65, 2.80];
-  var HO = [[-130, 36], [88, 86], [-42, -34], [154, 4], [-84, 82], [50, -38], [2, 108]], HT0 = 1.15, HT1 = 4.5;
+  /* hố nét mới vẽ theo đúng bàn tay: KH = [phóng, dời x, dời y] đưa ô 627x470 về px game quanh điểm chạm. Thân hố 169x128 phủ đúng vùng trúng và vùng cháy PMX 176x120: đổi hố hoặc PMX thì phải khớp lại. TT: mốc bàn chưởng cháy rụi */
+  var KH = [0.62, -192, -135], TT = [0.80, 1.25, 2.65, 2.80];
+  var HO = [[-124, 1], [81, 66], [-68, 70], [127, 11], [10, 94], [-6, -24], [56, -58]], HT0 = 1.15, HT1 = 4.5;
   function bocHoi(c, t, x, y, it) {
     if (!S.hoiok || t < HT0) return; var g0 = c.globalAlpha, i, n, u, q, f, h, k, a, sx, R = function (m, j) { var v = Math.sin(m * 12.9898 + j * 78.233) * 43758.5453; return v - Math.floor(v); };
     c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium';
@@ -163,13 +163,13 @@
     return true;
   };
   /* hố bàn tay lún dưới đất: 4 khung nguội dần, có ngay từ lúc chạm (nằm dưới bàn tay), chuyển mượt sang nhau. Trả false nếu ảnh chưa có để dùng hố cũ */
-  var GT = [0.48, 2.4, 3.3, 4.3], GE = 4.9;
+  var GT = [0.48, 2.0, 3.4], GE = 4.9;
   S.scar = function (c, HERO, P, t, x, y) {
     if (!S.gok || !S.xok || !S.active(HERO, P)) return false; if (t < GT[0] || t >= GE) return true;
-    var j = 0, a = t > GE - 0.5 ? (GE - t) / 0.5 : 1, u, z = 0.9 + 0.1 * Math.min(1, (t - GT[0]) / 0.09); while (j < 3 && t >= GT[j + 1]) j++;
-    var ve = function (i, al) { c.globalAlpha = al; c.drawImage(S.gimg, i % 2 * 640, (i >> 1) * 427, 640, 427, 0, 0, 768, 512); };
-    c.save(); c.translate(x, y); c.scale(z, z); c.transform(KH[0], KH[1], KH[2], KH[3], KH[4], KH[5]); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium';
-    u = j < 3 ? Math.max(0, (t - GT[j]) / (GT[j + 1] - GT[j]) * 1.6 - 0.6) : 0; if (j === 1 || j === 2) u = Math.max(0, Math.min(1, u + 0.16 * Math.sin(t * 9) * (j === 2 ? 1 - u : 1)));/* than còn cháy: sáng tối phập phồng */ ve(j, a); if (u > 0) ve(j + 1, a * u); c.restore(); return true;
+    var j = 0, a = t > GE - 0.5 ? (GE - t) / 0.5 : 1, u, z = KH[0] * (0.9 + 0.1 * Math.min(1, (t - GT[0]) / 0.09)); while (j < 2 && t >= GT[j + 1]) j++;
+    var ve = function (i, al) { c.globalAlpha = al; c.drawImage(S.gimg, i * 627, 0, 627, 470, KH[1] / KH[0], KH[2] / KH[0], 627, 470); };
+    c.save(); c.translate(x, y); c.scale(z, z); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    u = j < 2 ? Math.max(0, (t - GT[j]) / (GT[j + 1] - GT[j]) * 1.6 - 0.6) : 0; if (j === 1) u = Math.max(0, Math.min(1, u + 0.16 * Math.sin(t * 9) * (1 - u)));/* than còn cháy: sáng tối phập phồng */ ve(j, a); if (u > 0) ve(j + 1, a * u); c.restore(); return true;
   };
   /* X: vòng lửa hiện dưới đất chỗ bàn tay sắp giáng (thay trận sao cũ). Trả false nếu ảnh chưa có */
   S.vongX = function (c, HERO, P, t, x, y) {
